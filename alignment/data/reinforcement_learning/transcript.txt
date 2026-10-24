@@ -1,0 +1,1291 @@
+
+
+Okay. So last time we talked about Markov decision processes.
+8:19
+And these are essentially search problems.
+8:24
+Except for where the consequences of your actions are uncertainty.
+8:28
+And but we know the dynamics of the world.
+8:32
+And in this unit we're going to talk about reinforcement learning where you don't know the dynamics of the world.
+8:36
+And I'm going to talk about what that means exactly. But first let's just review MDPs.
+8:42
+There's a lot of concepts here that it's good useful to swap into your head,
+8:48
+because as we go into reinforcement learning, it's basically the same set of ideas but in a slightly different context.
+8:52
+So remember, a Markov decision process or MDP consists of the following set of properties.
+9:00
+One is a starting state for every state, we have a set of actions that you can take for every state and action.
+9:10
+We have a distribution over next states s prime, and then doing that transition will give you a particular reward.
+9:21
+And then there's a is N test to see if you're done or not.
+9:30
+And then finally there is a discount factor which basically defines the utility of a particular rollout which I'll mention a little bit later as well.
+9:35
+Okay. And the main difference with the search problem from last time is that now you
+9:46
+have transitions and rewards instead of just a successor function and a cost.
+9:50
+But the structure, the bone, the backbone of the MDP is pretty much the same as a search problem.
+9:53
+Okay, so remember our familiar example with a flaky tram where you have locations one through N and taking the tram has a failure probability of 0.4.
+10:02
+So the starting state is one. And then from one you might have an action walk that goes with probability to two.
+10:13
+But tram can either take you to two with probability 0.6, or take you back to one with probability 0.4, and then is and is just a test.
+10:23
+So here is a depiction of MDP. You have all your your states here.
+10:36
+And then remember that there's also these nodes which are the action nodes.
+10:41
+So from a state you take an action that takes you to an action node.
+10:48
+And then from the action node um are where the transition arrows come.
+10:52
+So with 0.4 probability we go back to one and 0.6 probability we go to two.
+10:58
+Okay. So hopefully that should be familiar what an MDP is.
+11:05
+And then we talked about what is the solution look like to an MDP. Unlike search problems it can't just be a sequence of actions that's predetermined.
+11:10
+You need to define a policy. And a policy says for every given state, I know how to act in that state.
+11:19
+Okay. So one particular policy that we talked about is a policy that just takes the tram whenever it's possible to,
+11:28
+um, and otherwise you walk and the policy takes a state, returns an action.
+11:36
+Okay. So now given a MDP and a policy, you can combine them to get a rollout, and a rollout is a record of what happened.
+11:43
+So you start in a state S0, which is usually the starting state, and then you take action A0, you get reward R0,
+11:52
+you go to state one, you take action A1, you get reward R1, go to state S2, and so on and so forth.
+12:00
+So in order to generate a rollout you can just call this.
+12:09
+We went over to this last time and it generates a sequence of steps.
+12:15
+And you can visualize this as a path through the MDP graph where here it looks like the tram failed and then it succeeded,
+12:19
+and then it succeeded and succeeded. And then you walk and you and you walk until the end.
+12:28
+Okay. So notice that even though the policy is deterministic, the MDP transition make the rollout random.
+12:34
+So every time you do a rollout, you might end up with something different. And each rollout has a utility.
+12:42
+This is where discounting comes in. Utility is the sum of the rewards, except for that subsequent rewards are, um, discounted more and more.
+12:50
+So you have gamma. Let's say it's 0.9, then it's 0.9 times R1 and then 0.81 times R2 and so on and so forth.
+12:59
+And the definition of the value of the policy is just the expectation of the utility.
+13:07
+If you did it infinite times, um, you have infinite rollouts in your average through utilities.
+13:13
+That would be by definition the value or expected utility of that policy.
+13:19
+Okay. So that's just the kind of the definition of what MDPs and policies and values are.
+13:26
+Now we talked well last time we talked about also how do you compute these things.
+13:32
+So there's two computations. And we develop algorithms to that compute them via recurrences.
+13:38
+So the first recurrence is policy evaluation. This algorithm given a fixed policy we compute the value of that policy.
+13:43
+And then second is value iteration which allows us to, given an MDP find the optimal policy.
+13:52
+Both are based on essentially the same type of equations here.
+13:59
+So remember in policy evaluation we define two types of values.
+14:05
+One is VPI which is the expected utility.
+14:11
+If you are dropped in state's and you follow policy Pi, what is the the expected utility of that.
+14:16
+And then CuPy s a which is known as a q value which is expected utility of taking action in state's first and then following policy pi.
+14:23
+So you can think about these values as labeling the nodes of MDP.
+14:33
+So these are the v values are on the the state nodes and the q-value sit on the the action nodes.
+14:37
+Okay, so given these two definitions we can define a recurrence that relates them.
+14:49
+So here's the recurrence. Um so from a given state if you want to compute how valuable this is.
+14:55
+Well the value of this is simply following the policy to the action node and looking at the value of that node.
+15:03
+So that's the first part. And then from an action node the value of this is you consider all possible next steps.
+15:10
+What can happen. You can go to this s prime or this s prime. You wait it by the probability of that transition.
+15:18
+And then the value is you pick up an immediate reward of doing this transition.
+15:24
+And then the discounted future value of starting at that state's prime.
+15:29
+Okay. So then the policy iteration evaluation basically starts with all zeros for the values.
+15:39
+And then you iterate. And um visually you can think about this as incrementally computing the values for each
+15:47
+of these values for each of these states and eventually converges into in this case -12.
+15:54
+Right. Okay. So value iteration is where you don't or you're not given a fixed policy.
+16:06
+But I want to compute the optimal policy and also the value of the optimal policy.
+16:12
+So you define two types of values in this case v opt and q opt.
+16:17
+And these are just the optimal versions of what we did in policy evaluation.
+16:23
+V opt is the expected utility of starting in a particular state's and then following the optimal policy.
+16:29
+And then Q opt is expected utility of taking an action a first in SAS and then following the optimal policy.
+16:35
+And then the recurrence is pretty much the the same.
+16:46
+It's a lot of symbols, but hopefully it's it's should be familiar. So for let's show look at this diagram here.
+16:51
+So if you're at a particular state's and you want to know what is the optimal value, I can get there.
+17:00
+Well there are a few different actions. I don't have a policy so I don't know which one.
+17:05
+So I'm going to take the max over all possible actions of the value of these.
+17:09
+Q so this should kind of remind you of in dynamic programing when we first search problems,
+17:15
+and then you access the value of these action nodes and then the the value of an action node is pretty much exactly the same as for policy evaluation.
+17:21
+The only difference is that you have opt instead of pi. Okay.
+17:35
+And then once you've computed these Q values, you can take the argmax with respect to the action.
+17:41
+And that will give you the optimal action to take. And this would be the optimal policy or an optimal policy.
+17:49
+Okay. So in value iteration it's the same idea.
+17:58
+You just iterate these equations. And then along the way you also are computing the optimal policy along with the optimal value.
+18:02
+So naturally the optimal value here is larger than the value of an arbitrary policy.
+18:11
+Okay. Let me pause there. Any questions about MDPs.
+18:22
+Okay. I will move on then. So now we're going to do something kind of wacky.
+18:43
+We're going to try to find the optimal policy. But suppose you don't know the MDP okay.
+18:53
+Hmm. So now you can't use any of these algorithms. So what are you going to do.
+18:59
+So that's the setting in reinforcement learning. Okay.
+19:03
+So I'm going to introduce a setting. This is a completely well not a completely different setting but a different setting.
+19:07
+And here's the picture you should have in your head. So you have an agent and the H.
+19:13
+And you have the environment. So the agent is going to perform actions.
+19:19
+And that sends something to the environment. And the environment is going to reply with.
+19:25
+Here you go. Here's a reward. And here's a little observation for you to digest.
+19:31
+And the agent is going to do something and then send the next action and you get reward and observations and so on.
+19:37
+So one of the beautiful things about reinforcement learning is it's so general, right.
+19:43
+Basically any problem you can think about it as a reinforcement learning problem.
+19:48
+That doesn't mean necessarily are always the best and most efficient way to solve it,
+19:52
+but it does have this sort of universality that I think is appealing.
+19:56
+Okay. So agent produces an action environment produces reward and observation.
+20:01
+That's it. Okay. So intuitively what's going on is what should a good agent do.
+20:05
+Well the good agent should try to try various actions to find ones that could lead to good reward.
+20:11
+Right. I don't know because the agent doesn't know what the environment is, doesn't have the MVP and they assume the agent starts from scratch.
+20:19
+So I don't know what's going on. So it has to try different actions.
+20:26
+And then based on the experiences of the rewards and observations,
+20:31
+then it should learn to either keep doing those actions that are good and not do the actions that are that are bad.
+20:36
+Okay, so you touch a hot stove and oops, that was negative reward. So you learn not to do that again.
+20:44
+Okay. But the challenge in reinforcement learning is that you take actions and you take a bunch of actions.
+20:51
+You might not get reward immediately, right? You might get rewarded much later on.
+21:00
+And then so there's going to be this credit assignment of like, hmm, when did what actions led to actually the good outcome?
+21:04
+So that's going to be a big part of the challenge of reinforcement learning.
+21:13
+So a bit of terminology on um, agent I'm going to use the word agent and RL algorithm interchangeably because the agent is the algorithm
+21:19
+that essentially has this interface of sending actions and receiving rewards and observations.
+21:30
+And then of course, these days people talk about agents, agents, agents everywhere.
+21:35
+Usually they mean language model agents, which are basically language models that make tool calls.
+21:40
+And you can think about the tool call as essentially an action, because a tool call kind of interacts with the world.
+21:46
+Um, typically with these elements, um, the, the context is the, the, the environment returns some object stuff, um, some output.
+21:53
+And these are simply stored in the context for the language model.
+22:05
+And you usually don't update the parameters.
+22:09
+Whereas in the reinforcement learning setting we are going to be talking about how you update the parameters of the agent.
+22:13
+Okay. But you know, given this abstraction, a language model agent is an agent.
+22:22
+It's you don't nothing here says you have to. There's parameters or you have to do anything.
+22:27
+This is just the kind of the interface. Okay.
+22:33
+Reinforcement learning is I, you know, one of the nice things that it does have a lot of, um, you know, metaphors for life.
+22:40
+So as you learn RL, maybe you can reflect on your life and use the language of, for example, exploration, exploitation in your daily life.
+22:48
+So, um, so in MDPs, we don't remember, we don't know what the outcomes are going to be.
+22:58
+Right? When you flip a coin, you don't know what the outcome is going to be, but at least you know the probabilities, right?
+23:06
+Assuming it's a fair coin in RL, you don't even know what the probabilities are.
+23:12
+You flip a coin, it's like, oh heads, okay, that's cool. And then you do it again or maybe and and you sort of have to learn what's going on.
+23:17
+And that's sort of like real life. You have to just try things and maybe they work and sometimes they don't.
+23:24
+Um, in this lecture we're going to assume that the environment is an unknown MDP.
+23:34
+The agent doesn't have the MDP, but there is some MDP out there. Um, this is not really, um, assuming too much because MDPs are so, so general.
+23:42
+Um, the but we're also going to assume that the observation you get is actually the state.
+23:52
+And that is a pretty big assumption. Um, but it'll be nice to simplify it.
+23:58
+I mean, even with these assumptions, it can be quite hard. Um, and in real life, you only observe part of that state.
+24:06
+So if you're a robot, you only observe, for example, the camera that you have or various sensors you have.
+24:13
+You don't know the position of every single atom.
+24:19
+Um, and those are called partially observable Markov decision processes, which we don't really talk about here.
+24:22
+In some cases in reinforcement learning, you actually do have the state.
+24:30
+So people use RL for playing fully observable games like go or solving math problems.
+24:34
+And those you do have the full state. So it's not a crazy assumption, but it is a crazy assumption if you think you're in the physical world.
+24:41
+Um, okay. So so any questions so far about what the reinforcement learning setup is.
+24:52
+So I want to distinguish reinforcement learning which is this picture.
+25:03
+This is the setting from reinforcement learning algorithms which is you know I'll show some this time and next time.
+25:07
+And sometimes I hear people say, oh, reinforcement learning kind of doesn't work.
+25:16
+Or you know, they make a comment on reinforcement learning. It's really about the algorithm as opposed to the setting.
+25:21
+The setting is very general and doesn't really commit too much.
+25:26
+Okay. Any any questions about RL? All right.
+25:31
+So let's define an environment. So we're going to have our flaky tram example again.
+25:38
+And we're going to assume that this is not known to the agent. So now let's just define a simplest agent.
+25:45
+And this is just like to warm up a little bit. The simplest agent is just going to wrap a policy right.
+25:50
+So I'm going to call this static agent. And this is just going to have a policy which is again this take the tram whenever possible.
+25:58
+So what is the agent do. If you remember this diagram it has to put output actions and then get rewards and observations.
+26:06
+So in code what this looks like is that an agent is a class. And I can call get action on a state.
+26:14
+And then it returns to action.
+26:22
+And then in the case of static action, I'm just going to invoke the policy and and get an action.
+26:25
+Um, and then the second part is the agent gets reward and observations.
+26:34
+So what does that look like. So here is incorporate feedback which we'll see a lot.
+26:40
+Um this is the environment telling the agent something happened.
+26:46
+You were at state one. You walked. You got a reward of minus one.
+26:50
+You ended up in state two and you have not reached the end. That's what this says.
+26:55
+And it's a function call that says, okay, experience life.
+27:00
+This is this is what you have here. And then the static agent says, okay, I'm not going to do anything.
+27:03
+Okay. So, um, so now given an agent, um, I can rule out and this is basically the same type of rollout as a policy on an MVP,
+27:11
+but the function names are different, so we'll just go through this.
+27:24
+So you start at the start state. And this is this is basically the simulator.
+27:28
+The simulator says okay we're not that end. We have this agent we call Get Action on it.
+27:34
+It's going to give me action. And then I'm going to simulate the environment.
+27:41
+So the environment says I'm the MVP. I have this state and this action.
+27:47
+I'm going to sample a next step. And I'm going to end up in this case the tram goes forward.
+27:52
+And then oh and then I'm going to call incorporate feedback.
+28:00
+So every time the environment advances I'm going to tell the agent, oh you were at state.
+28:04
+At a particular state you took an action, you got this reward, you ended up here and then are you done or not?
+28:11
+Okay. And this, this kind of loops. And you, you say that the agent chooses another action, the environment transitions,
+28:20
+and then the agent, you send the feedback to the the agent and so on and so forth.
+28:30
+Okay. And this gives you a rollout just like we had before.
+28:38
+And with the discount and the utility as everything is defined as, as before.
+28:42
+The only difference is that the agent has state now and can do things,
+28:49
+whereas a policy does not have state policy is literally a function that maps state to action.
+28:54
+It's a fixed object. You call the policy with this state, you're going to get the same answer every time.
+28:59
+For deterministic policies, whereas the agent is going to evolve over time.
+29:06
+That's the difference. So what the agent sees is these these rollouts.
+29:10
+It was like I was in state one. Um, I took the tram.
+29:16
+I ended up in two. I took the tram. Oh, I'm so into. Mm.
+29:20
+Um, took the tram for eight, and I walk and I walk.
+29:24
+Okay, so that's what it sees. It doesn't see this whole graph.
+29:29
+It doesn't see these probabilities. It doesn't see the cos. It just sees anything that it sees.
+29:33
+It has to kind of actively go out and experience okay.
+29:38
+So it never sees the MDP only sees the states action and rewards. Okay.
+29:43
+So you can generate multiple rollouts. Um, as, as we've done in the past.
+29:51
+Um, if you do ten trials, basically we generate call the rollout ten times.
+29:57
+Each time you get a utility, you can average these utilities. And that gives you some sort of estimate of the value.
+30:03
+Um, well, of the expected utility of this, um, of this agent.
+30:10
+Okay. So I'm going to throw out this lecture. I'm going to maintain this kind of leaderboard of different algorithms.
+30:18
+So this is a static agent that has a fixed policy.
+30:25
+And it gets an estimated utility of -11.8.
+30:29
+And remember it doesn't do anything with a feedback. And it doesn't change over time.
+30:34
+So this is the picture. You have an agent, you have an environment. And inside this agent is just a policy.
+30:39
+And every time you ask for an action it just agent says, hey policy, what do you think?
+30:45
+And then sends an action. And then environment sends back reward and observations and the agent just throws it away.
+30:50
+Okay. So again the difference between a policy and agent policy maps state to action.
+30:59
+It's a mathematical function doesn't change over time. An agent is an algorithm that also can map state to action.
+31:03
+But it does change over time. And it also takes in feedback.
+31:11
+And the intuition is that the agent should use this feedback to improve its internal policy, unlike the static agent.
+31:19
+And now the question is how should we perform this update?
+31:27
+Okay, I'll pause there. Any questions about the reinforcement learning setup or the static agent difference between policies and agents?
+31:31
+Yeah. So trying to keep the probability of all the successes same.
+31:48
+And just using that to decide the next, uh, successor state.
+31:53
+Um, because there is no knowledge of probability in reinforcement learning.
+31:58
+So can we say the probability is same across all? The other question is, can you say that the probability is the same across all successors?
+32:03
+Um, that is probably not a good. I mean, the agent can do whatever it wants, but that is probably not a good idea.
+32:13
+I should try to learn something about what is happening in the world.
+32:18
+So? So maybe I can ask you, you guys, how would you perform this update if you were an agent in acting in the world?
+32:23
+You know what? What do you do? Yeah, well, my intuition is we need a partially random policy,
+32:30
+because if we start with a static policy and we just implement the same policy every time,
+32:35
+we don't have any information about, like, other candidate policies to try out those.
+32:40
+Yeah. Yeah. Okay. So the intuition is, is good that you need to explore different things.
+32:44
+You can't just like fix a policy and just do that. And because then you won't learn about what else is out there.
+32:50
+Okay. So we're going to talk about a few different algorithms for to be precise.
+32:57
+And these are different ways of estimating um doing reinforcement learning.
+33:02
+Okay. So the first idea here is called model based reinforcement learning.
+33:10
+So again, here is our failure. Familiar? Um, you know, flaky tram.
+33:14
+Um, you know, what makes RL hard is that we don't know the MDP.
+33:21
+If we did know the MDP. Remember, we could just use value iteration to compute the optimal policy.
+33:27
+So here's an idea. Why don't we just try to learn the MDP.
+33:33
+And by learn I mean estimate the transitions, estimate the rewards. And then I can just run value iteration and then I'm done.
+33:37
+Okay. So this is not a bad idea.
+33:45
+It's actually it can be a very good idea sometimes. Um here's what the picture of model based RL.
+33:50
+So I have some rollouts of I go out in the world and I experience, um, and I'm going to use that to first.
+33:57
+Estimate explorer I mean get the rollouts and then use that to um, uh, estimate an MDP.
+34:07
+Okay. And I need to use an exploration policy that is random so that I can see different things that happen.
+34:18
+And then given this MDP, I'm going to do planning, which just computes the optimal policy of the estimated MPP.
+34:26
+So this is not going to be when you say optimal. When people say optimal, you should always ask optimal with respect to what.
+34:33
+So the optimal policy with respect to the estimated MDP doesn't mean it's the optimal policy for for the actual underlying world.
+34:38
+Um, and then finally you just follow this policy and you hope that you've done well.
+34:48
+Okay. So first let us define an exploration policy that chooses a random action.
+34:59
+So this is going to be as much exploration. Maximal exploration.
+35:07
+Okay. So this is what this policy is going to look like.
+35:12
+Um, so I'm going to say if, um, I can take the tram, remember two tram goes to two times state.
+35:17
+So this is width imbalance. If you take the tram I'm just going to randomize between walking and taking the tram.
+35:27
+Um, and then if I can't take the tram, then I walk.
+35:34
+Okay. So this is as much exploration as you can kind of hope for.
+35:43
+And in general, an agent needs to balance taking actions that are known to be good versus taking new actions.
+35:48
+It's that kind of you go to a restaurant, you sometimes find something you like, and you kind of can keep on doing it and exploiting that,
+35:54
+but maybe sometimes you want to try something new because it might be even better.
+36:01
+Okay, so that's the exploration policy here. Um, now here's what the agent looks like in model based RL.
+36:08
+Um, so you have this agent and sitting inside this agent is an estimated MDP.
+36:18
+Um, and given that MDP estimated MDP, I can derive a via value iteration, a policy that I can then follow.
+36:25
+So notice that this estimate MVP is sitting inside the agent's head, right?
+36:33
+It's not. The environment is also MDP. But those two things are going to be in general going to be different.
+36:37
+Okay. So model based RL um there's going to be some code I'll step through.
+36:46
+Um but hopefully this will make sense. Um so a model pace rl I have an exploration policy.
+36:53
+I'm going to also have an exploitation policy, which is going to be the optimal policy with respect to estimated MDP, which right now,
+36:59
+I don't know, I have an estimated MDP and then I'm going to have an estimated MDP here, and that is going to look like I have a start state.
+37:07
+I have a rewards, I have transitions, and everything is kind of initialized to empty.
+37:18
+I also have a set of end states. I don't know when things are ending either, so I just don't know anything.
+37:24
+So I'm going to initialize all them everything to basically, um, you know, null.
+37:30
+Okay. So then um, whenever I, the environment says go take an action,
+37:36
+then what I'm going to do is if I am in exploration mode, then I run the exploration I call the exploration policy.
+37:45
+Okay. And remember that exploration policy is the walk tram policy.
+37:57
+So I'm just going to walk or tram Um, and then later, uh.
+38:02
+We'll see. Oops, sorry. Later we can see the exploitation policy.
+38:08
+Okay. What is incorporating feedback look like here.
+38:14
+So incorporating feedback says now I'm going to call my MDP has incorporate feedback function as well.
+38:18
+And I'm going to say go update the MDP with what I saw. Okay.
+38:27
+So what does that do. So suppose I am going to state one I walked, I got this reward.
+38:33
+I ended up in state two and I haven't reached the end yet.
+38:40
+So the MDPs I update the starting state. If I haven't seen anything before, then I assume the first state is a starting state.
+38:43
+And then I, um, I set the reward. I remember the reward here of this particular state action.
+38:51
+Next state is a particular reward assuming rewards are deterministic. And then I increment this as counter to say that I am now transitioning.
+38:58
+Of if I took action in the state, I end up in next state.
+39:10
+One time. Okay, so estimated MDP is just simply kind of counting and remembering what what happened in this structured way.
+39:16
+And then I am not at the end so I don't update the end states.
+39:26
+Okay. So after one piece of feedback, this is my very crude estimate of what the MDP is.
+39:31
+I know this is one. I know that if I walked from start 1 to 2, I get minus one.
+39:36
+And then I also know that I end up in two with probability one, but I don't know anything else.
+39:44
+Okay, so I'm starting to build a mental model of the world here. Okay.
+39:51
+So um, so first stage is you explore and then you generate some rollouts.
+39:56
+Remember, this function is just rolling out the MDP and the agent it's going to call get action,
+40:03
+incorporate feedback, add action, incorporate feedback a bunch of times. In this case, I get a, um, you know, a value of -9.4.
+40:08
+Um, and so, you know, that's that's sad.
+40:19
+Um, um, it's interesting that this is actually better.
+40:24
+The random policy is actually better than tram, if possible. Um, just as a note, um, and uh, the true MDP is remember this as we saw before,
+40:29
+and now the estimated MDP, the one learned by the agent is this, which is if you.
+40:43
+Okay, I have to sorry. This might be a little bit small, but you can it learn that.
+40:51
+Oh there are these ten states. Um, and, um, it learned some probabilities.
+40:57
+It learned how to walk because walking is deterministic. It just needs to walk once and it's done.
+41:03
+And here it's learned that it thinks that the probability of taking the tram with 0.2 probability it goes back and 0.8 it goes forward,
+41:09
+which is not quite correct. It's actually 0.0.4 and 0.6.
+41:20
+But you know and then here it's like 514 and 9/14, um, so and so on.
+41:26
+So you know, it's not uh, you know, correct.
+41:34
+But it's like kind of in the ballpark. And this is after, um, you know, 20 rollouts.
+41:37
+Okay. So, you know, it's somewhat in the ballpark, but it's not quite the same.
+41:46
+And of course, the more the agent explores, the closer the estimated MDP is going to get to the true MDP,
+41:52
+provided that the exploration policy tries all valid actions with positive probability.
+42:00
+If you exploration policy is only take the tram,
+42:05
+then that's clearly not going to work because you're never going to estimate learn anything about walking and vice versa.
+42:09
+So what if I use a policy tram if possible or otherwise walk.
+42:19
+Is that a good exploration policy? What's wrong with that?
+42:25
+Yeah. You never learn walking in the first few steps. Yeah.
+42:35
+So you never learn to walk in the first few steps because you always take the tram.
+42:39
+So you always want to randomize the exploration policy. Okay.
+42:43
+At this point we've wandered around the MDP. We've sort of built a map of how the world works.
+42:48
+And now we can do sit down, um, quietly and plan So here I'm going to run value iteration.
+42:54
+And here I'm just going to call a value iteration.
+43:03
+This is we already know this not invented but we presented this last time.
+43:09
+And it takes MDP and it produces a result. And the result is um some values for the sort of optimal values for each state.
+43:16
+And here optimal is with respect to the estimated MDP and also returns a policy.
+43:29
+Okay. So then I'm going to say that policy is going to be now the exploitation policy for that agent.
+43:36
+So let's compare the policy. So just for reference this is optimal actual optimal policy.
+43:46
+Um of the true MDP um which looks like this.
+43:53
+Remember, it takes the tram at five and otherwise walks.
+43:58
+And then if you look at the estimated optimal policy, there's the optimal policy of the estimated MDP.
+44:01
+It's actually the same which is good right?
+44:08
+So even though the estimated MDPs are differ in this case, maybe we got lucky.
+44:13
+We the two we actually found the optimal policy. In general you're probably not going to be quite so lucky.
+44:19
+But again, as the agent explores more, the estimated MDP converges to a true MDP and therefore the estimated policy converges to the optimal policy.
+44:25
+Okay. And then finally, once you have the estimated policy, then you just act using that policy.
+44:38
+And here using acting, using that policy gets you optimal value of -7.1.
+44:47
+And of course this is like a This is based on a sample.
+44:55
+Okay. So, um, so here notice that I've sort of broken down the rewards into explore and exploit.
+45:00
+So when I'm exploring my value is minus nine.
+45:09
+And when I'm exploiting it is minus seven. Okay.
+45:14
+So why is the, um, exploitation value higher?
+45:19
+Yeah. Because you're not just randomly picking actions that might be bad.
+45:26
+Yeah. I'm not randomly picking actions. I'm not exploring. I'm exploiting now.
+45:30
+But of course, remember that exploration was important. You have to explore so that you can exploit later.
+45:34
+If you don't explore well, then your exploitation is not going to be very good.
+45:39
+That's great for legs. To make an omelet, you have to break some eggs to make it.
+45:45
+Yes. Um, okay. So great. So some notes here.
+45:49
+Um, the utility of the exploration phase is definitely suboptimal.
+45:54
+But you are learning. Okay, so life lesson if you're you should always be learning or you should be gaining reward or something.
+45:59
+If you're doing either then that's that's really bad.
+46:10
+Um, so in practice I've you these exploration and exploitation don't have to be two separate stages.
+46:13
+I've just made them two separate stages just because it's easier to think about.
+46:22
+But usually what you would do is you start exploring and then you build an MDP.
+46:26
+And then as you go along, you can start sliding more towards exploitation.
+46:33
+So it can be a more continuous process. Okay.
+46:39
+Just to summarize a summarize um, model based RL, you have an agent and what the agent does in its head.
+46:43
+It has an estimated MDP that is kind of building up over time as it interacts with the world.
+46:50
+Once it's kind of gone good enough. You perform valuation, you get a policy, and then you can exploit using that policy.
+46:55
+Okay. So this is great. This is actually a very sane way to do reinforcement learning.
+47:04
+It's called model based reinforcement learning. Um you know what might be a problem with it.
+47:10
+Yeah. Your your MDP should be estimated MDP should be an accurate representation or pretty close to the actual MDP,
+47:19
+which is nice, but usually that's not the case. Yeah.
+47:28
+So you have to estimate the MDP right. And in this case MDP was pretty simple.
+47:32
+It's ten states. But in the real world MDPs are pretty hard to estimate.
+47:37
+If you think about your robot and you have to predict not only what to do, but you have to predict like what is going to happen next, right?
+47:41
+So, um, for that reason, um, model based RL wasn't as popular as what we'll talk about later,
+47:52
+which is model free RL, but it is actually making a comeback.
+48:00
+If you heard model based RL or you think about world models,
+48:04
+a lot of people are interested in building world models to power our reinforcement learning,
+48:07
+because now we actually have good generative models that you can actually, um, predict what the next state will look like given an action.
+48:12
+And the nice thing about model based RL is that if you have a good warm model, then you can leverage value iteration and it can be more robust.
+48:21
+But um, if you don't want to go through the hassle of estimating MDP, then you have to do something else.
+48:30
+Okay. So what is that something else. So the next three algorithms are going to be model three as opposed to model based.
+48:37
+And the first simplest one is called model three Monte Carlo. Uh, yeah.
+48:46
+So here is our familiar MDP.
+48:53
+So remember we first before we estimate the MDP and then use value iteration to compute the optimal policy of the estimated MVP.
+48:57
+And remember the value iteration, um, recurrences are you have the optimal policy.
+49:05
+What is the optimal policy. It's argmax over this QA right.
+49:14
+QA says what is the optimal value I can get from a particular, um, state action pair.
+49:19
+And I'm just going to choose the action that maximizes that.
+49:26
+And then Q is going to be this thing which has a summation over possible successors and so on and so forth.
+49:30
+And so the observation here is that, well, if you care about only the optimal policy, then the only object you really care about is Q opt.
+49:38
+And in model based RL, we compute a Q out from by first computing the reward and the transitions, and then solving this recurrence to get the Q.
+49:49
+Why don't we just try to get the Q directly. So okay so we're not going to get Q opt yet.
+49:59
+We're going to come to that later.
+50:06
+When we talk about Q-learning we're going to estimate Q act, which is going to be the Q values of the policy that the agent is acting with.
+50:07
+And this is going to be known as kind of on policy learning. And then we're going to make pi r closer to pi.
+50:17
+So than you'll get closer there.
+50:24
+Okay. So the key idea or intuition is that well how do you get q u you can just roll out the policy and see what you, what utilities you get okay.
+50:30
+So let's let's try to do that. So just a refresher of what utilities kind of look like.
+50:41
+So remember each rollout gives you rewards, a sequence of rewards,
+50:47
+and I'm going to define the utility at a particular time step to be the discounted sum of rewards from that point on.
+50:53
+So U0 is going to be R0 plus the discount of R1 plus discount squared of R2, and so on and so forth.
+51:01
+Our U1 is going to be starting at R1 and then doing the discount.
+51:08
+So and so forth. And in general Utt is going to be summation over all RJ where J is greater or equal to T with appropriate kind of discount.
+51:12
+Okay. So so here's an example.
+51:25
+If I get a rollout walk tram tram with these rewards and states, then the utilities of each of these time steps is going to be minus one.
+51:29
+Plus this discount times minus two plus discount squared times this minus two.
+51:42
+And then for you of the second time step, it's going to be minus two plus discount.
+51:49
+Of this minus two. And then at the end it's going to be just this minus two.
+51:55
+Plus there's no more. So that's a zero. Okay.
+51:59
+So here's a nice recurrence that which will leverage that relates the adjacent utilities okay.
+52:04
+So this is a kind of a bootstrapping idea here. And it's just good to know UT is RT plus uh gamma times UT plus one okay.
+52:14
+And if you kind of think about these equations um, you know UT is R0 plus, you know,
+52:26
+gamma and then you factor out the gamma from this and then you realize that R1 plus gamma times R2 is exactly U1.
+52:34
+Okay. And this kind of should remind you of all the recurrences that we have so far.
+52:45
+So what is the utility or value at a particular time?
+52:49
+Is that the immediate reward plus a discounted of the future utility or value.
+52:53
+Okay. And you can check that this indeed works for um this equation works for this example.
+53:01
+Okay. So now we have a notion of Utt which is the utility at a particular state.
+53:10
+And it's important to distinguish a reward is the instantaneous.
+53:17
+This is instant gratification. What you get right now. Utility is a longer term thing which is the sum of rewards over in everything in the future.
+53:22
+Okay. So um, model three Monte Carlo update is basically remember the agent gets incorporate feedback.
+53:36
+So it's going to um say for every rollout I'm going to have I'm at a particular State Street I take an action at.
+53:47
+And then I saw this utility happen for the rest of the trajectory.
+53:59
+And then I'm going to update. Okay.
+54:06
+Let's walk through what this update is.
+54:10
+So this is an estimate of the queue that I have so far.
+54:15
+And I'm going to say I'm going to take this estimate. And I'm going to subtract a learning rate.
+54:20
+ETA times the difference between my estimate and this uh target.
+54:27
+Let's just call it okay. So this should look like a gradient update because it is a gradient update of sorts.
+54:35
+Um, and basically this is saying, well, I think the my model of the world thinks that, um, that I have this utility.
+54:47
+So Q act is meant to be like the expectation of UBT, right.
+54:57
+And it's saying, I think it's this. But actually I got this evidence that said it was this.
+55:02
+So let's look at the difference and nudge, uh, act in that direction.
+55:08
+So it's more like Utt. Okay.
+55:12
+And here are the learning rate. Um, this is uh, you can set the learning rate to different things.
+55:19
+But one way you can think about it is just like one over the number of updates that you've made to a particular, um, this value.
+55:26
+Um, and if you do that, then a Q act is going to be actually exactly the number of the average of the utilities.
+55:35
+So there's a sort of a math mathematical trick you can do.
+55:45
+Yeah. If if it's just the average of the utility where we have that learning rate.
+55:49
+Why do we model it with an equation that's not just our utility.
+55:54
+This is because of the situations where you'd want to integrate. Yeah. So there's a question is if it's just a matter of averaging the utilities why.
+55:58
+Right into this I kind of other form. Um, and one reason is that you could use a different learning rate.
+56:07
+You might want to tune the learning rate to be something else.
+56:13
+And then later next lecture we're going to show how you can do function what is called function approximation.
+56:15
+So this is actually going to be a neural network. In which case thinking about it as a gradient is a very helpful.
+56:22
+Yeah. Okay. So this is model three Monte Carlo which is that you do a rollout.
+56:30
+And then for every step of that rollout, you look at what state and what action, and then you look at the future kind of returns, the future utility.
+56:39
+And then you perform this, this update, and then you do this over and over again.
+56:49
+Okay. So um, so there's a question now which policies should you use to roll out.
+56:57
+So before we had this kind of purely random exploration policy, um, and here we're going to do something a little bit more sophisticated.
+57:02
+We're going to do um epsilon greedy.
+57:13
+And epsilon greedy says with probability epsilon I'm going to choose a random action according to the exploration policy,
+57:15
+like the, the one we did before. And with one minus epsilon, I'm going to choose the best action according to the current estimated Q values.
+57:22
+Okay. So as I'm going along, I have an idea of the value of taking actions from different states and with one minus f some probability,
+57:32
+I'm just going to exploit. And with epsilon probability I explore.
+57:41
+Okay, so what the picture looks like here is now inside this agent inside its head it has um, this Q um hat act which it's trying to estimate.
+57:49
+And then, um, given this, if you just take the argmax over actions, then that defines an exploitation policy.
+58:03
+And then the, the actual policy that I'm going to follow is going to be epsilon exploration and one minus epsilon this this thing.
+58:11
+Okay. Any questions about multi-model Monte Carlo before I go into a bit of code.
+58:27
+Yeah. Can you explain the sequence of events in terms of, like acting in and out, eating food?
+58:38
+Yeah. So the question is the sequence of events in terms of acting, updating.
+58:44
+Q um, this might be maybe clear in the code, but maybe I'll just say it briefly is, um, the simulator, if you remember,
+58:48
+always says get an action and then send back reward observations, get an action and send back reward observations.
+58:58
+So when you send the action, um, what this is going to do is Pi act is going to flip a bias coin,
+59:06
+and it's either going to get pi hat or it's going to explore.
+59:14
+And then when I send back the reward observations, um, we'll see that it's going to basically kind of keep track of the rollout.
+59:19
+And once the rollout is done, it's going to update. Q okay, so let's let's actually a good segue into going into the code here.
+59:26
+Um, one other detail in the code is that, um, one thing you can do.
+59:37
+Uh, is for epsilon greedy.
+59:43
+You can start with some epsilon, which is relatively high, and then you can decay the epsilon exponentially or according to some rate.
+59:46
+So here I'm going to say every time I'm going after every rule I'm going to multiply the epsilon by 0.95 okay.
+59:53
+Yeah. So I mean this also makes sense in life as you get older and older you probably explore less and less, which is or maybe you shouldn't.
+1:00:04
+But anyway, um, so here's the agent.
+1:00:13
+Um, so it's going to keep track of these Q values for every state and action.
+1:00:18
+It's basically a double dictionary. And then um, I'm also going to keep track of the number of updates I've made for every state action pair.
+1:00:26
+Okay. And the reason I do that is that that allows me to kind of control the, the learning rate on an action state action basis.
+1:00:36
+All right. And here I'm just going to keep track of the start and the the rollout.
+1:00:47
+Just some bookkeeping. Okay. So let's try this agent out.
+1:00:53
+Um, if I call, get action. Um, if I haven't, if I don't even have any Q values at all.
+1:01:00
+Um, then if I don't haven't tried any actions here, then I have to explore.
+1:01:09
+So, Q state, if the size of this is zero, that means I don't have any actions.
+1:01:16
+I've never acted in this state before. So then you have to explore.
+1:01:20
+Um, and then um, otherwise you can do epsilon greedy which I'll, I think come back to you.
+1:01:25
+Um, so, so what happens when you get a little piece of feedback from the environment?
+1:01:31
+So let's see what happens. So um, you set the Star State.
+1:01:37
+If you haven't seen a Star State yet. And then what I'm going to do is just append the step to the rollout.
+1:01:43
+Okay. All I'm going to do is remember, because I can't actually update Q yet in the beginning,
+1:01:51
+because I remember I depend on UT and I can't compute UT until I've finished the rollout.
+1:01:57
+We'll come back to this later. So if I'm is and is false, I basically keep track of the rollout.
+1:02:03
+And then finally when I get to the end of the rollout.
+1:02:12
+So now is end is true. Then I'm going to do the updates.
+1:02:17
+Okay. So here's what I'm going to do here. And this is hopefully conceptually clear.
+1:02:22
+But the code does is a little bit more involved than I like.
+1:02:28
+So here I'm going to walk backwards from the end to the start.
+1:02:33
+So this is my rollout and I'm going to compute the utilities of u4, U3, u2, u1, um or a0 base.
+1:02:37
+Just shift that down. So I'm going to add a particular time step T I'm going to have a state which is uh,
+1:02:47
+you know, two in this case, um, which is uh, here I'm at state two.
+1:02:56
+Um, and I took this action tram and I got this reward minus two.
+1:03:02
+Okay. So that little piece of information I can use to first update the utility.
+1:03:09
+So remember the recurrence that we had for utilities UT equals the reward dt plus the discount gamma times UT plus one okay.
+1:03:16
+So I'm just implementing that recurrence here. And then I'm going to update cu se towards this UBT.
+1:03:26
+So first I increment the number of updates. So I keep track of how many times I've updated it.
+1:03:35
+That sets the the learning rate. And then I'm going to um implement basically what we did before I had a minus.
+1:03:41
+Now I have a plus where this is negated. But same idea.
+1:03:50
+So I'm going to move towards UHT and away from my current estimate at a rate which is the learning rate.
+1:03:53
+Okay. So now um, now I guess the learning rate is is is one here.
+1:04:03
+So basically and this is zero. So basically I've learned that in um, in state two, if I took the tram that will have utility minus two okay.
+1:04:09
+That's my estimate. Okay. So now I go to step one I'm working backwards I am in.
+1:04:21
+Um. Uh, well, let me just kind of quickly go over this.
+1:04:30
+So you do basically compute a utility, you move, uh, um, Q and you kind of do it again.
+1:04:35
+Now you're I'm walking, um, walking from, say, one has a utility of minus five, which is the sum of these rewards.
+1:04:42
+Um, and here I have updated my Q value.
+1:04:53
+So this is my kind of a current estimate of the Q values. Um, walking seems like as minus five.
+1:04:58
+Tram has minus three. Okay.
+1:05:04
+And why is it minus three? Well, it is the average of, um, minus two and minus four.
+1:05:12
+Okay. So the utilities actually let's look at here.
+1:05:22
+So this is minus five and these two have the same essay pairs, and I'm computing the average of the two.
+1:05:25
+Okay. And your questions so far.
+1:05:38
+All right. So and then reset the history so that I can accumulate the new rollout decay the epsilon.
+1:05:46
+And then and then when I, you know,
+1:05:54
+get an action I if I'm using epsilon greedy then with probability epsilon I explore and probability one minus epsilon I go and call pi.
+1:05:59
+And what's pi. Pi basically says um what are my possible actions here.
+1:06:14
+Um, what are the Q values. And I'm going to argmax over these Q values to get me the the best action.
+1:06:21
+Okay. All right.
+1:06:29
+So. So that is model free Monte Carlo.
+1:06:33
+Um, let's run it. And if I run it, I get a value of -8.63.
+1:06:38
+Um, and so this is not bad. I mean, it's this is not if you want to compare this with model base, we really should average these two because,
+1:06:46
+um, minus eight is the kind of the lifetime utility, whereas this is broken up into these two stages.
+1:06:58
+Okay. So summary of model three Monte Carlo. The key intuition is that I'm going to estimate the Q values directly instead of estimated MDP.
+1:07:08
+First I'm going to roll out. And then rolling out gives me utilities at every step.
+1:07:17
+and then I can use that to estimate the the Q values.
+1:07:24
+And then the thing I'm acting with is epsilon greedy with respect to the optimal policy of the q values.
+1:07:30
+And as the exploration decreases, then you can converge closer to the optimal policy.
+1:07:39
+Okay. So this is great. Um, one problem is in some situations in life, for example, in life you can only run one rollout.
+1:07:48
+You live only once. Okay. And according to this, if you're using model based Monte Carlo,
+1:08:00
+you have to basically wait until you die and then you say, hmm, okay, what should I have done?
+1:08:07
+So this is not a not a good thing.
+1:08:12
+Um, so in a, in like a kind of these like, RL environments, you can kind of reset the game and everything, but in life you can't do that.
+1:08:16
+So what can you do instead? So how can you update the Q values before the rollout is over?
+1:08:24
+So this is going to be the idea of salsa, which is basically the same type of algorithm that was based Monte Carlo,
+1:08:31
+except for I'm going to be able to update before I get to the end.
+1:08:38
+All right. So here's our tram problem.
+1:08:44
+The key quantity is as the same before as q act s a, which is the estimated q value of um taking of action A and state's where I'm following Pi act.
+1:08:46
+Okay. And so model three Monte Carlo says okay.
+1:09:02
+My model says this target. Remember is this um, kind of actual utility that I get.
+1:09:07
+And then I'm going to nudge the model towards the target via that kind of gradient looking like update.
+1:09:15
+So salsa says you update the Q values as you roll out.
+1:09:20
+But wait a minute. If you don't roll out completely, how do you get this utility?
+1:09:24
+You can't. So here's a key idea.
+1:09:29
+Bootstrapping. Okay, so can you combine that immediate reward with an estimate of the future.
+1:09:33
+You don't actually go wait until the end. You can maybe already have some idea of what you're going to do.
+1:09:42
+So here's the bootstrapping. The target is I'm going to replace this sort of empirical returns with the actual sorry with the estimate.
+1:09:46
+So I say okay I did really with my eyes I saw DT.
+1:09:57
+But I don't know what's going to happen next, but I'm going to use my model of what's going to happen next.
+1:10:03
+Um, to estimate that. And I'm going to update my nudge model towards this target.
+1:10:09
+Okay. So now this this model actually appears in both places now, but it's sort of offset by one kind of timestamp.
+1:10:18
+So here's the source update. So on each state street I take action at, I get some immediate reward.
+1:10:28
+I end up in the next state and I. And here I'm going to put in a at um, which is the action the agent is going to take next.
+1:10:38
+Because I only have Q values, I don't have actually V's.
+1:10:48
+Um, and hopefully now you know why it's called Sarsa the algorithm.
+1:10:52
+Um, I'm not making this up. Um, and so here's the here's the update.
+1:10:58
+You. It's the same form. So it's basically you drop in the target, um, and then you take the difference between the model,
+1:11:05
+and then there is a kind of step in that delta direction.
+1:11:13
+Okay, so here is a salsa. It actually is the same as as model based Monte Carlo, at least as this diagram is concerned.
+1:11:19
+It's also estimating Q act. And it's also doing epsilon greedy with respect to the optimal policy of this Q act.
+1:11:30
+Okay. So um here's the Salsa algorithm.
+1:11:40
+So also keeping track of Q and the number of updates as before.
+1:11:46
+Um, so let's try it out. So action. Um, this is actually all the same as before.
+1:11:51
+So um, incorporate feedback. Now I don't have to keep around these annoying rollouts, right.
+1:11:57
+I can just update immediately. So here what I'm going to do is I'm at a particular state action reward.
+1:12:04
+I go to the next state and I have to fill in this next action.
+1:12:12
+So I see hmm. What would I do next? According to my model.
+1:12:16
+And here very, very important is that this is.
+1:12:21
+Get action. And remember, get action is pi act. Okay.
+1:12:25
+And this is why sources called on policy. On policy means that I'm using this the Q of the the policy I'm following.
+1:12:29
+Okay. Then this will be in contrast to Q-learning which is using self pi.
+1:12:40
+Okay. So then I form the utility which is the target thing.
+1:12:45
+I'm updating reward plus discount times the Q of next state and next action.
+1:12:52
+So this is q of S t plus 1AT plus one.
+1:12:57
+And then I'm going to update. And update basically says I'm going to update the counter on the number of updates,
+1:13:02
+set the learning rate appropriately and then do this this update Which is the same as the model based model three Monte Carlo.
+1:13:11
+Rather where this utility now is derived from this formula as opposed to what it was before.
+1:13:20
+Okay. So um, that is I don't I'm not going to step through the rest of this, but that's basically kind of it.
+1:13:31
+And then, um, you can act using that policy now.
+1:13:40
+Okay. So let's try it out. So generate salsa. Um, and now I'm getting a value of -7.9.
+1:13:46
+Um, you know, it's I guess a little bit better, but I don't know if this is, uh.
+1:13:55
+Let's see. I mean, it might be noise, but, you know, you can maybe it's a little bit better.
+1:14:01
+Um, but it basically works as a point. Um, you, uh, actually, it should be a little bit better.
+1:14:07
+I was just thinking, why should it be better? Well, you are updating the the values as you go.
+1:14:16
+And because you have these kind of loops, maybe you can learn about like kind of these loops as you're kind of rolling out.
+1:14:22
+So but it shouldn't be like a huge difference in this particular MDP.
+1:14:28
+Okay. Summary. Sarsa estimates the Q values of the current policy, just like model three Monte Carlo, except where you do it as you roll out.
+1:14:33
+And the key enabler is that this idea of bootstrapping, where you can estimate the utility of the based on your current estimate of the future.
+1:14:42
+So it's kind of quite nice you're trying to estimate and you can really see why it's called bootstrapping right.
+1:14:51
+You're trying to estimate oh how good is this action in state.
+1:14:57
+But you're going to basically use that itself to compute a more accurate estimate of the target.
+1:15:02
+Okay. So um, here's one thing thing left to do, which is that we are only computing Q values of the current policy.
+1:15:11
+And this generally is, uh, okay, as long as the current policy gets closer to the optimal policy than you can converge.
+1:15:22
+But, um, it is also sort of like very tied to the on policy.
+1:15:30
+And you need to explore your exploration needs to go down. So there is a question, can you estimate the Q values of the optimal policy directly.
+1:15:35
+So this is actually kind of a less maybe obvious thing to do.
+1:15:44
+Right. Because if you think about Monte Carlo, um, model free Monte Carlo, it's like, okay, we'll have this,
+1:15:49
+um, I can have a policy I'm rolling out and I get the estimate of the value so I can update that.
+1:15:57
+But the optimal policy, I don't even have the optimal policy. So how do I how do I get that.
+1:16:04
+So here's the magic of Q-learning.
+1:16:12
+All right. So Q-learning says estimate the value of q values of the current policy.
+1:16:17
+Q-learning says I'm going to one up you and estimate the q values of the optimal policy.
+1:16:24
+So here is the Q-learning update. And someone tell me what's the difference between this and the update.
+1:16:30
+Yeah you're optimizing over the actions. Yeah you're optimizing over actions.
+1:16:43
+So there's basically literally this one part that's different.
+1:16:47
+Okay. And that makes all the difference.
+1:16:53
+And if you think about what we did with policy evaluation and value iteration, it was also basically the same recurrence.
+1:16:55
+Except for there was a max there. And the max is what gives you this kind of optimal flavor of all your quantities.
+1:17:02
+Okay. So it's actually quite, quite simple. Um, so.
+1:17:10
+So yeah. So basically you don't know the optimum policy, but you can take the best action from that state.
+1:17:16
+So this is kind of giving you a, a bit of a, you know, a surrogate for the optimal policy, at least based on what you know.
+1:17:23
+Right. So even if you're acting in kind of weird ways, you can act with the generate random actions.
+1:17:34
+You're still going to be able to estimate the the Q opt, which is maybe, uh, kind of surprising at first.
+1:17:39
+Okay. So here's a bootstrapping. Q-learning. Um, I have a model.
+1:17:47
+I'm I'm at State Street. I take action at and I want to estimate if I do the optimal thing from that where
+1:17:52
+I'm going to how well I'm going to do the target is the current reward that I get,
+1:18:00
+plus the discounted of basically the future optimal value, at least an estimate of the value, and I nudge the model towards the target.
+1:18:06
+And as with all these algorithms. Okay, so here is the diagram here inside this agent.
+1:18:16
+It thinks I'm trying to estimate the value of the optimal policy.
+1:18:24
+And if I take the argmax I get an estimate of the optimal policy.
+1:18:30
+And then I can still do epsilon greedy and act. Okay.
+1:18:34
+So Q-learning I'm going to go through this quickly because it's kind of the same thing.
+1:18:40
+Remember you should it should look exactly like Sarsa. Actually this way.
+1:18:45
+Why is this in. Sorry. Oh I see. Okay, so, um, this is actually going through salsa because I sort of cheated, and I, uh, learning, actually.
+1:18:49
+Let me just do this. Um, sorry. This is a bit hard to navigate.
+1:19:02
+I'm actually. Let me just show you the code here. Ah, okay.
+1:19:07
+Uh, yeah. Um, okay. If I.
+1:19:13
+Okay. Here. So here I'm cheating.
+1:19:17
+I'm saying, actually, this is basically salsa. The only difference is that this incorporated feedback.
+1:19:20
+I'm going to, um, do pi instead of get action.
+1:19:26
+It's literally like a I don't know, seven character change.
+1:19:32
+Right? Remember I said it was important that it would get action in Sasa because that's pi act.
+1:19:37
+And pi, remember is defined as the argmax over over a q okay.
+1:19:43
+So that's the only difference, which means I don't have to go through this.
+1:19:51
+Um, all right, let's try it out for real. Um, so, uh, so I get a value of -7.8.
+1:19:56
+Okay. The first one was the best. Oh, you mean this one?
+1:20:07
+Well, this is sort of unfair because it got to it.
+1:20:11
+Well, if you think about the lifetime, it should be the average of these two, right.
+1:20:16
+Because it, like, got to explore and bump into walls and make all sorts of mistakes.
+1:20:21
+And then it said, I actually forget that I'm just going to exploit now.
+1:20:26
+So that's not quite fair. So Q-learning works. Um, you know, uh, pretty good.
+1:20:30
+Um, I mean there are. So the way this is designed, it seems like Q-learning is always better in general.
+1:20:35
+It is it is a pretty good algorithm. But there are reasons to also use, uh, you know, Sarasa as well.
+1:20:44
+Okay. So summary, uh, Q-learning, you estimate Q values of the optimal policy and it's very much like Sarsa.
+1:20:51
+It uses bootstrapping and these gradient updates. And there's only like one kind of small change there.
+1:21:00
+Okay. Let me kind of summarize. Um, so today we talked about reinforcement learning.
+1:21:08
+So reinforcement learning is this setting where an agent interacts with an environment by sending actions and receiving, um, feedback.
+1:21:14
+And the agent is um called aka RL algorithm gets um, you call get action to get the action.
+1:21:27
+And you call incorporate feedback to send back these little bits of experience.
+1:21:37
+So then we looked at four algorithms.
+1:21:43
+The first is leveraging what we did last time, which is what if you had MDP you can just compute the optimal policy.
+1:21:46
+So let's spend some time exploring and estimating MDP.
+1:21:53
+And then we can estimate the optimal policy. And the next three are model three.
+1:21:57
+So starting with model three Monte Carlo, you estimate the cue values of the acting policy.
+1:22:03
+So this is on policy directly from the rollouts. The disadvantage is that you have to go until the end.
+1:22:10
+And then you can back up and you estimate the Utz source says I don't have to wait until the end.
+1:22:16
+I'm still going to estimate the Q values of Act, and I use bootstrapping. I use the model itself to give me an estimate of the the future utility.
+1:22:24
+And then finally the difference between Sarsa and Q-learning is on policy versus off policy.
+1:22:36
+Instead of estimating q act, I'm estimating q opt.
+1:22:41
+Okay. So that is the end of reinforcement learning part one.
+1:22:47
+Next time we're going to answer the question how do you deal with huge state spaces.
+1:22:53
+Right. Because here so far I've basically had lookup tables for q of S a and what is SA?
+1:22:59
+It's states. But if you think about playing a game or if you think about the physical world, the state is ginormous.
+1:23:07
+So I can't have a lookup for every image to an action.
+1:23:14
+So we're going to have to do something different. Okay, so until next time.

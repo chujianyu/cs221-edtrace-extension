@@ -1,0 +1,572 @@
+{
+ "2": {
+  "time": "8:19",
+  "confidence": "high",
+  "evidence": "last time we talked about Markov decision processes"
+ },
+ "3": {
+  "time": "8:36",
+  "confidence": "high",
+  "evidence": "in this unit we're going to talk about reinforcement learning"
+ },
+ "6": {
+  "time": "9:00",
+  "confidence": "high",
+  "evidence": "a Markov decision process or MDP consists of the following"
+ },
+ "12": {
+  "time": "9:35",
+  "confidence": "high",
+  "evidence": "And then finally there is a discount factor"
+ },
+ "13": {
+  "time": "10:02",
+  "confidence": "high",
+  "evidence": "remember our familiar example with a flaky tram"
+ },
+ "17": {
+  "time": "10:36",
+  "confidence": "high",
+  "evidence": "So here is a depiction of MDP"
+ },
+ "18": {
+  "time": "11:10",
+  "confidence": "high",
+  "evidence": "what is the solution look like to an MDP"
+ },
+ "19": {
+  "time": "11:19",
+  "confidence": "high",
+  "evidence": "You need to define a policy"
+ },
+ "22": {
+  "time": "11:43",
+  "confidence": "high",
+  "evidence": "combine them to get a rollout, and a rollout is"
+ },
+ "23": {
+  "time": "12:09",
+  "confidence": "high",
+  "evidence": "in order to generate a rollout you can just call this"
+ },
+ "25": {
+  "time": "12:34",
+  "confidence": "high",
+  "evidence": "even though the policy is deterministic, the MDP transition"
+ },
+ "26": {
+  "time": "12:42",
+  "confidence": "medium",
+  "evidence": "And each rollout has a utility."
+ },
+ "27": {
+  "time": "13:07",
+  "confidence": "high",
+  "evidence": "the value of the policy is just the expectation of utility"
+ },
+ "28": {
+  "time": "13:32",
+  "confidence": "medium",
+  "evidence": "last time we talked about also how do you compute these"
+ },
+ "31": {
+  "time": "14:05",
+  "confidence": "high",
+  "evidence": "remember in policy evaluation we define two types of values"
+ },
+ "35": {
+  "time": "14:49",
+  "confidence": "high",
+  "evidence": "we can define a recurrence that relates them"
+ },
+ "40": {
+  "time": "15:47",
+  "confidence": "medium",
+  "evidence": "visually you can think about this as incrementally computing the values"
+ },
+ "41": {
+  "time": "16:06",
+  "confidence": "high",
+  "evidence": "So value iteration is where you don't"
+ },
+ "48": {
+  "time": "17:41",
+  "confidence": "high",
+  "evidence": "once you've computed these Q values, you can take the argmax"
+ },
+ "52": {
+  "time": "18:02",
+  "confidence": "low",
+  "evidence": "along the way you also are computing the optimal policy"
+ },
+ "53": {
+  "time": "18:43",
+  "confidence": "medium",
+  "evidence": "now we're going to do something kind of wacky"
+ },
+ "57": {
+  "time": "19:03",
+  "confidence": "medium",
+  "evidence": "So that's the setting in reinforcement learning"
+ },
+ "63": {
+  "time": "20:11",
+  "confidence": "high",
+  "evidence": "the good agent should try to try various actions"
+ },
+ "65": {
+  "time": "21:19",
+  "confidence": "high",
+  "evidence": "So a bit of terminology on um, agent"
+ },
+ "67": {
+  "time": "21:35",
+  "confidence": "high",
+  "evidence": "people talk about agents, agents, agents everywhere"
+ },
+ "68": {
+  "time": "22:40",
+  "confidence": "high",
+  "evidence": "Reinforcement learning ... metaphors for life"
+ },
+ "71": {
+  "time": "23:34",
+  "confidence": "high",
+  "evidence": "in this lecture we're going to assume that the environment"
+ },
+ "74": {
+  "time": "24:06",
+  "confidence": "medium",
+  "evidence": "in real life, you only observe part of that state"
+ },
+ "75": {
+  "time": "25:38",
+  "confidence": "high",
+  "evidence": "So let's define an environment"
+ },
+ "79": {
+  "time": "25:45",
+  "confidence": "medium",
+  "evidence": "So now let's just define a simplest agent"
+ },
+ "83": {
+  "time": "26:14",
+  "confidence": "high",
+  "evidence": "an agent is a class. And I can call get action"
+ },
+ "87": {
+  "time": "26:34",
+  "confidence": "medium",
+  "evidence": "the second part is the agent gets reward and observations"
+ },
+ "91": {
+  "time": "27:11",
+  "confidence": "high",
+  "evidence": "now given an agent, um, I can rule out"
+ },
+ "136": {
+  "time": "29:29",
+  "confidence": "medium",
+  "evidence": "that's what it sees. It doesn't see this whole graph"
+ },
+ "137": {
+  "time": "29:51",
+  "confidence": "high",
+  "evidence": "So you can generate multiple rollouts"
+ },
+ "144": {
+  "time": "30:18",
+  "confidence": "high",
+  "evidence": "I'm going to maintain this kind of leaderboard"
+ },
+ "145": {
+  "time": "30:34",
+  "confidence": "high",
+  "evidence": "remember it doesn't do anything with a feedback"
+ },
+ "147": {
+  "time": "30:59",
+  "confidence": "high",
+  "evidence": "So again the difference between a policy and agent"
+ },
+ "151": {
+  "time": "31:27",
+  "confidence": "high",
+  "evidence": "now the question is how should we perform this update?"
+ },
+ "158": {
+  "time": "33:21",
+  "confidence": "high",
+  "evidence": "what makes RL hard is that we don't know the MDP"
+ },
+ "162": {
+  "time": "33:50",
+  "confidence": "medium",
+  "evidence": "here's what the picture of model based RL"
+ },
+ "167": {
+  "time": "34:59",
+  "confidence": "high",
+  "evidence": "first let us define an exploration policy that chooses"
+ },
+ "182": {
+  "time": "35:48",
+  "confidence": "high",
+  "evidence": "in general, an agent needs to balance"
+ },
+ "185": {
+  "time": "36:08",
+  "confidence": "high",
+  "evidence": "now here's what the agent looks like in model based RL"
+ },
+ "187": {
+  "time": "36:46",
+  "confidence": "high",
+  "evidence": "So model based RL um there's going to be some code"
+ },
+ "200": {
+  "time": "37:36",
+  "confidence": "high",
+  "evidence": "whenever I, the environment says go take an action"
+ },
+ "209": {
+  "time": "38:14",
+  "confidence": "high",
+  "evidence": "What is incorporating feedback look like here"
+ },
+ "220": {
+  "time": "39:56",
+  "confidence": "high",
+  "evidence": "first stage is you explore and then you generate"
+ },
+ "223": {
+  "time": "40:29",
+  "confidence": "medium",
+  "evidence": "the true MDP is remember this as we saw before"
+ },
+ "225": {
+  "time": "40:43",
+  "confidence": "high",
+  "evidence": "now the estimated MDP, the one learned by the agent"
+ },
+ "228": {
+  "time": "41:52",
+  "confidence": "high",
+  "evidence": "the more the agent explores, the closer the estimated MDP"
+ },
+ "230": {
+  "time": "42:48",
+  "confidence": "medium",
+  "evidence": "we've wandered around the MDP. We've sort of built a map"
+ },
+ "236": {
+  "time": "43:46",
+  "confidence": "high",
+  "evidence": "So let's compare the policy ... actual optimal policy"
+ },
+ "239": {
+  "time": "44:01",
+  "confidence": "high",
+  "evidence": "if you look at the estimated optimal policy"
+ },
+ "244": {
+  "time": "44:38",
+  "confidence": "high",
+  "evidence": "once you have the estimated policy, then you just act"
+ },
+ "248": {
+  "time": "45:49",
+  "confidence": "high",
+  "evidence": "So some notes here"
+ },
+ "250": {
+  "time": "46:13",
+  "confidence": "high",
+  "evidence": "exploration and exploitation don't have to be two separate stages"
+ },
+ "252": {
+  "time": "46:43",
+  "confidence": "high",
+  "evidence": "Just to summarize a summarize um, model based RL"
+ },
+ "254": {
+  "time": "48:30",
+  "confidence": "low",
+  "evidence": "if you don't want to go through the hassle of estimating MDP"
+ },
+ "261": {
+  "time": "48:57",
+  "confidence": "high",
+  "evidence": "remember we first before we estimate the MDP"
+ },
+ "268": {
+  "time": "49:38",
+  "confidence": "medium",
+  "evidence": "the only object you really care about is Q opt"
+ },
+ "269": {
+  "time": "49:59",
+  "confidence": "medium",
+  "evidence": "So okay so we're not going to get Q opt yet"
+ },
+ "271": {
+  "time": "50:30",
+  "confidence": "high",
+  "evidence": "the key idea or intuition ... just roll out the policy"
+ },
+ "274": {
+  "time": "50:47",
+  "confidence": "medium",
+  "evidence": "each rollout gives you rewards, a sequence of rewards"
+ },
+ "275": {
+  "time": "50:53",
+  "confidence": "high",
+  "evidence": "I'm going to define the utility at a particular time step"
+ },
+ "279": {
+  "time": "51:25",
+  "confidence": "high",
+  "evidence": "So so here's an example"
+ },
+ "288": {
+  "time": "52:04",
+  "confidence": "high",
+  "evidence": "here's a nice recurrence that ... relates the adjacent utilities"
+ },
+ "293": {
+  "time": "53:36",
+  "confidence": "high",
+  "evidence": "model three Monte Carlo update is basically"
+ },
+ "294": {
+  "time": "54:10",
+  "confidence": "medium",
+  "evidence": "Let's walk through what this update is"
+ },
+ "295": {
+  "time": "55:19",
+  "confidence": "high",
+  "evidence": "And here are the learning rate"
+ },
+ "296": {
+  "time": "56:57",
+  "confidence": "high",
+  "evidence": "which policies should you use to roll out"
+ },
+ "298": {
+  "time": "57:02",
+  "confidence": "medium",
+  "evidence": "here we're going to do something a little bit more sophisticated"
+ },
+ "301": {
+  "time": "57:49",
+  "confidence": "medium",
+  "evidence": "what the picture looks like here is now inside this agent"
+ },
+ "308": {
+  "time": "59:37",
+  "confidence": "low",
+  "evidence": "one other detail in the code ... decay the epsilon"
+ },
+ "310": {
+  "time": "1:00:18",
+  "confidence": "high",
+  "evidence": "going to keep track of these Q values for every state"
+ },
+ "317": {
+  "time": "1:01:00",
+  "confidence": "high",
+  "evidence": "if I call, get action"
+ },
+ "322": {
+  "time": "1:01:31",
+  "confidence": "high",
+  "evidence": "what happens when you get a little piece of feedback"
+ },
+ "340": {
+  "time": "1:02:22",
+  "confidence": "medium",
+  "evidence": "So here's what I'm going to do here"
+ },
+ "342": {
+  "time": "1:02:33",
+  "confidence": "high",
+  "evidence": "I'm going to walk backwards from the end to the start"
+ },
+ "346": {
+  "time": "1:03:09",
+  "confidence": "high",
+  "evidence": "use to first update the utility"
+ },
+ "347": {
+  "time": "1:03:35",
+  "confidence": "high",
+  "evidence": "So first I increment the number of updates"
+ },
+ "367": {
+  "time": "1:05:46",
+  "confidence": "high",
+  "evidence": "reset the history so that I can accumulate the new rollout"
+ },
+ "371": {
+  "time": "1:05:54",
+  "confidence": "medium",
+  "evidence": "And then and then when I ... get an action"
+ },
+ "377": {
+  "time": "1:06:14",
+  "confidence": "high",
+  "evidence": "Pi basically says um what are my possible actions here"
+ },
+ "387": {
+  "time": "1:06:38",
+  "confidence": "high",
+  "evidence": "let's run it. And if I run it"
+ },
+ "390": {
+  "time": "1:07:08",
+  "confidence": "high",
+  "evidence": "So summary of model three Monte Carlo"
+ },
+ "395": {
+  "time": "1:07:48",
+  "confidence": "high",
+  "evidence": "one problem is ... in life you can only run one rollout"
+ },
+ "403": {
+  "time": "1:08:46",
+  "confidence": "high",
+  "evidence": "The key quantity is as the same before as q act"
+ },
+ "404": {
+  "time": "1:09:02",
+  "confidence": "high",
+  "evidence": "And so model three Monte Carlo says okay"
+ },
+ "408": {
+  "time": "1:09:20",
+  "confidence": "high",
+  "evidence": "salsa says you update the Q values as you roll out"
+ },
+ "410": {
+  "time": "1:09:29",
+  "confidence": "medium",
+  "evidence": "You can't. So here's a key idea."
+ },
+ "412": {
+  "time": "1:09:46",
+  "confidence": "high",
+  "evidence": "So here's the bootstrapping. The target is"
+ },
+ "416": {
+  "time": "1:10:28",
+  "confidence": "high",
+  "evidence": "So here's the source update"
+ },
+ "418": {
+  "time": "1:11:19",
+  "confidence": "high",
+  "evidence": "here is a salsa ... as this diagram is concerned"
+ },
+ "420": {
+  "time": "1:11:40",
+  "confidence": "high",
+  "evidence": "So um here's the Salsa algorithm"
+ },
+ "436": {
+  "time": "1:11:57",
+  "confidence": "high",
+  "evidence": "So um, incorporate feedback. Now I don't have to keep"
+ },
+ "438": {
+  "time": "1:12:12",
+  "confidence": "high",
+  "evidence": "I have to fill in this next action"
+ },
+ "439": {
+  "time": "1:12:45",
+  "confidence": "high",
+  "evidence": "So then I form the utility which is the target"
+ },
+ "441": {
+  "time": "1:13:02",
+  "confidence": "high",
+  "evidence": "And update basically says I'm going to update the counter"
+ },
+ "480": {
+  "time": "1:13:46",
+  "confidence": "high",
+  "evidence": "So let's try it out. So generate salsa"
+ },
+ "483": {
+  "time": "1:14:33",
+  "confidence": "high",
+  "evidence": "Okay. Summary. Sarsa estimates the Q values"
+ },
+ "487": {
+  "time": "1:15:11",
+  "confidence": "high",
+  "evidence": "we are only computing Q values of the current policy"
+ },
+ "488": {
+  "time": "1:15:35",
+  "confidence": "high",
+  "evidence": "can you estimate the Q values of the optimal policy directly"
+ },
+ "495": {
+  "time": "1:16:17",
+  "confidence": "high",
+  "evidence": "Q-learning says estimate ... q values of the current policy"
+ },
+ "497": {
+  "time": "1:16:30",
+  "confidence": "high",
+  "evidence": "So here is the Q-learning update"
+ },
+ "499": {
+  "time": "1:17:16",
+  "confidence": "high",
+  "evidence": "basically you don't know the optimum policy"
+ },
+ "501": {
+  "time": "1:17:47",
+  "confidence": "high",
+  "evidence": "So here's a bootstrapping. Q-learning."
+ },
+ "505": {
+  "time": "1:18:16",
+  "confidence": "high",
+  "evidence": "so here is the diagram here inside this agent"
+ },
+ "516": {
+  "time": "1:18:49",
+  "confidence": "low",
+  "evidence": "Why is this in. Sorry ... this is actually going through salsa"
+ },
+ "525": {
+  "time": "1:19:20",
+  "confidence": "medium",
+  "evidence": "The only difference is that this incorporated feedback"
+ },
+ "582": {
+  "time": "1:19:56",
+  "confidence": "high",
+  "evidence": "let's try it out for real"
+ },
+ "585": {
+  "time": "1:20:51",
+  "confidence": "high",
+  "evidence": "So summary, uh, Q-learning"
+ },
+ "589": {
+  "time": "1:21:08",
+  "confidence": "high",
+  "evidence": "Let me kind of summarize"
+ },
+ "596": {
+  "time": "1:22:53",
+  "confidence": "high",
+  "evidence": "Next time ... how do you deal with huge state spaces"
+ }
+}
