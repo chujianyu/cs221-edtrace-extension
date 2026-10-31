@@ -1,0 +1,1390 @@
+Okay. All right.
+4:53
+Let's get started. So welcome back everyone. So today we're going to talk about deep learning.
+5:05
+Last time we talked about classification and regression the previous time but only linear classification and regression.
+5:14
+So this time we're going to talk about how we can develop more complex and expressive models.
+5:24
+Um and we'll see how we can do that. So just a bit of uh review.
+5:30
+So last time we talked about computation graphs, what we did was we used numpy to build up tensors.
+5:36
+And we developed our own bespoke computation graph library.
+5:46
+And I did that because I wanted to show you how simple and transparent the ideas were.
+5:51
+Um, but in practice, you would use something like PyTorch or Jax.
+5:57
+And this is because it's, uh, more efficient.
+6:02
+Um, and it also already implements a lot of operations. So why start from scratch?
+6:06
+So that's what we're going to do starting off from this point forward.
+6:12
+Um, but just to see how these two things connect. Um, remember our little library for defining computation graphs?
+6:17
+Um, we can create a node, an input node x.
+6:27
+Um, each node in a computation graph, remember, has a particular value.
+6:32
+In this case it's a three dimensional vector and a grad which is a gradient to be filled in when you do backprop.
+6:35
+So here's another node y. Um, and I can take the dot product where I create a derived node.
+6:43
+It depends on the previous two nodes x and y, and the value is 32, which is the dot product of these two vectors.
+6:52
+Okay. And you can depict a computation graph by drawing circles for the nodes and using arrows for the dependencies.
+7:01
+Okay, so when you build up this graph, the values get computed for each node going.
+7:10
+That's the forward pass. And in the backward pass we compute the gradients of each node with respect to the root of the node.
+7:16
+Okay. So if you call backprop, which we looked at a few lectures ago, we see that the grad of these two inputs get filled in okay.
+7:26
+And this makes sense because the grad of the dot product of x and y with respect to x is y.
+7:39
+So this value ends up here and this value ends up here.
+7:45
+Okay, so in PyTorch what this would look like is this.
+7:51
+So you define a torch tensor. Um 123456.
+7:55
+And then you take the dot product. And then if you want to do backprop you just call a dot backwards.
+8:02
+And you can check that x dot grad and y grad are the respective values.
+8:08
+Okay. So it's exactly the same thing, but just in PyTorch as opposed to our own library.
+8:14
+So a few notes here. One is that torch.
+8:21
+That tensor is not actually a tensor. It's an it's a node in the computation graph.
+8:25
+Um, which means it has pointers to its dependencies. So Z actually remembers that it came from x and y.
+8:32
+It's not just representing the value 32. And the way the reason that it looks like a tensor is because by design, um, you know,
+8:38
+the PyTorch folks decided that they would use this nice syntax in parallel to what you would use in numpy to construct a node.
+8:48
+So this looks like transparently as if they were values um, as but but they're actually nodes.
+8:55
+So numpy array and torch tensor use basically the same operations.
+9:02
+There are a few differences, but it's more cosmetic. But remember that the former are nodes and the latter are values.
+9:07
+And backport is basically the corresponding operation for backpropagation.
+9:15
+And then finally the one difference you'll see is that um requires grad is a property that you can set when you're defining a node,
+9:24
+um, to specify whether you want to compute gradients for that node or not.
+9:32
+And typically in a computation graph, some of the inputs are data and some of the inputs are parameters and usually specify requires grad on the
+9:36
+parameters because those are the ones that you're optimizing the data you don't optimize unless you're doing.
+9:45
+Adversarial examples or something. Okay.
+9:49
+So in practice you would do PyTorch.
+9:54
+I'm just showing you this because it sort of deconstructs and shows you that these are actually nodes.
+9:58
+And what is inside a computation graph. Okay.
+10:03
+Any questions about PyTorch or computation graphs.
+10:07
+Okay. So so really to make sure you guys understand the difference between known and values, let's do a simple example here.
+10:19
+So I'm going to say that there's two ways to use a node.
+10:27
+So you can use the node directly in subsequent computations.
+10:31
+And that means backprop will go through the node. Or you can use the nodes value.
+10:36
+You can pluck that value out of that node. And in which case backprop won't go through no node.
+10:40
+Okay. So here's an example of what this looks like. So I'll have the x input node.
+10:45
+I square it to get y1. And here I'm using x as a node I just pass x into y1 so y1.
+10:49
+Now remember is it came from x. Okay. Um but here's another thing I could do I'm going to construct y2.
+10:58
+Y2 is also x squared. But here I'm taking x dot value I'm not passing x in I'm just taking over x dot value which is the number one.
+11:06
+And I'm making a new input node x prime okay.
+11:17
+So here I have y2. But now it depends on x prime instead of x.
+11:24
+And then let's do some other stuff. I'm going to take y2 and you which is a new input node and make a Z2 okay.
+11:29
+So this is what the graph now looks like. It's actually disconnected.
+11:39
+So I take why I derive y1 um, and then I pluck x is value out and I derive x y y2 and then z2.
+11:43
+So now the question is what happens when I call backprop of z2.
+11:54
+So which gradients are going to be computed if I call backprop on z2.
+12:01
+Yeah. Well y to you. And eventually x5 is as you're going.
+12:10
+Yeah. So basically y2 you and x prime but not not x okay.
+12:16
+Because I have only passed x's value in I've sort of cut my relationship with X and I only took its value okay.
+12:23
+So if I compute the grad you'll see that the grad of x prime u and y2 are set, but x grad is not set.
+12:32
+Okay, so I think this notation makes it pretty clear that this is what's happening.
+12:46
+Um, so now what does that look like in in PyTorch. So and by PyTorch you reference nodes by default.
+12:55
+Um, if you want to reference my value, you actually have to call a special function called detach.
+13:07
+So here I have x and I square it to get y1.
+13:11
+And now u is another input node. And notice that in order to only take x as value I'd call it x dot.
+13:15
+Detach a square root plus u and that's z2. And if now if I do z2 dot backwards, you'll see that only u gets the gradient but not x okay.
+13:23
+So it's a little bit more subtle in PyTorch because the what looks like nodes and values kind of look the same.
+13:37
+Whereas in our language it's very clear that they're they're different.
+13:44
+Okay. Any questions about this example here.
+13:52
+Okay. Let's let's move on then. So. So sometimes you just want to compute values and you don't care about the gradient.
+14:03
+So a common use case is if you've already trained your model you're deploying it at test time.
+14:12
+It's called inference. You freeze the parameters and you just do kind of forward passes.
+14:18
+So in torch you would say torch no grad.
+14:24
+And inside this scope you could do various operations.
+14:28
+Um, and then you can kind of if you try to backprop through Z, You'll get an error that says you didn't have gradients here.
+14:34
+And this is generally done because if you don't need the gradients, you don't need to keep track of all the the dependencies and can be just faster.
+14:46
+And in particular, if you have a deep network as you go through a network,
+14:56
+you can sort of throw away your activations from previous layers and it's just more efficient.
+15:00
+Okay, so that's what you can do at inference time. All right.
+15:08
+So now let's go back to machine learning.
+15:12
+Now um we're going to start with uh linear models in PyTorch.
+15:16
+Uh, just to as a kind of brief review. So PyTorch has a built in models, loss functions and optimizers and a lot of other stuff.
+15:22
+Um, so let's just do what we did last time, but with with PyTorch.
+15:32
+So imagine I have a data point input three one the target y.
+15:36
+I'm going to assume that there are three labels zero, one, and two, and the target y is zero.
+15:42
+One zero means that um, the label is one.
+15:50
+Okay. So think about this as a distribution over labels. And the distribution has probability one on label one.
+15:56
+Okay. So a linear model can be represented as follows I have a two dimensional input.
+16:05
+I compute some linear layer and I produce a bunch of logits okay.
+16:10
+And so here in PyTorch linear non-linear I have the two which is the input dimension.
+16:17
+And I have three which is the output dimension.
+16:25
+And if you look inside what a model looks like, it has two by three matrix and a vector of biases, one for every output.
+16:27
+Okay. So then when I call the model on X, um, then I can take X, which remember was A31 and I get a bunch of logits out.
+16:38
+Okay. So, um, cross-entropy is defined for us.
+16:53
+Um, and just the only thing to remember with cross-entropy, I always kind of forget the, the order of the arguments.
+16:58
+The arguments are you pass in the logits and you pass in the target y kind of distribution.
+17:06
+And this computes the cross-entropy between the target y and the softmax of the logits.
+17:12
+So remember logits were just real values that come out of the the kind of network.
+17:21
+And you apply the softmax function to turn it into a distribution okay.
+17:26
+So you can define your loss function. And when you take a backward pass Then this computes the gradient.
+17:31
+Um, kind of in place on this this model.
+17:40
+Okay. So middleweight model bias. These are the tensors inside this, this uh neural net module.
+17:45
+And each of these tensors, remember, is actually a computation graph node.
+17:53
+And that node has a grad which can be computed by calling the root node dot backward.
+17:59
+Okay. So so that's only computing the gradients I haven't actually done any gradient descent or optimization.
+18:10
+So um, there's an optimizer class or actually multiple optimizer classes.
+18:17
+And the optimizer I'm going to use this uh SGD or stochastic gradient descent.
+18:24
+I pass in the parameters of, of the model um, and, um, with a learning rate.
+18:29
+0.1 and I called optimizer dot step.
+18:38
+And what this does is it updates the optimizer weights based on the corresponding gradients.
+18:43
+Okay. So I have this this. The way to think about it is I have a model.
+18:55
+It has multiple pieces. I have weight bias. And later we'll see even more complicated models.
+18:59
+But each piece is a tensor which represents the weights.
+19:04
+When I do backward I get like that tensor dot grad is set to something, and when I do optimizer step,
+19:10
+the weights are updated based on that gradient with respect to the learning rate.
+19:18
+Okay. So any questions so far about this.
+19:25
+Yeah. So there's a way for you to take into account the input data.
+19:32
+I fully agree. So the question is does a weight grad take into the input data?
+19:36
+The answer is yes. So the way it comes in as um this is the input.
+19:44
+It goes through the model um, and computes these logits.
+19:51
+And then the, the other part of the input or the data is this.
+19:57
+And it goes through this loss, this cross entropy and produces this loss function.
+20:02
+So loss is a node in the computation graph which depends on target y and uh the parameters of the model and x.
+20:07
+And then so when I call loss backward it basically you PyTorch keeps tracks of all the provenance.
+20:20
+So it says where did loss come from. It came from these parameters.
+20:25
+It came from this bias. And I can compute the gradient with respect to that bias and the weight and any other things.
+20:30
+Yeah. The gradient of the data.
+20:38
+For each data point there is a gradient that's computed.
+20:43
+In this example there's only one data point. So the gradient is with respect to the loss function which is on that one data point.
+20:49
+Later very quickly you'll see that in general, um, the loss function is computed with respect to at least a batch of examples.
+20:58
+And then the gradient is really computed with respect to that batch.
+21:06
+Okay. So let's try to train this classifier already.
+21:16
+Um so here we're going to have some data.
+21:20
+So here's the data points one two gets labeled with Zero two, zero as one and zero.
+21:25
+Zero is zero. And you can visualize.
+21:34
+This is the same example as we had before. You have three points.
+21:39
+Okay. Um, I'm going to define the model um, and the linear layer.
+21:45
+So I have two dimensional inputs x0 x1 and mapping to two classes.
+21:51
+Um, you know, positive or negative. Um or green.
+21:59
+Sorry. Blue and red. And I'm going to, um, you know, train this model now.
+22:05
+Okay. So I've defined a little function here, which we're going to use repeatedly here.
+22:12
+All it does is it takes a model which really is specifying the, the model, uh, hypothesis class,
+22:17
+um, in some sense and the training data and let's see what it what it does here.
+22:26
+Okay. So this train function takes my training data.
+22:33
+Number steps to take the learning rate.
+22:37
+And then the first thing I'm going to do is I'm going to form a, a matrix where each row is a training example.
+22:40
+Um rather than this structured data class here. And then the target Y is just going to be this coordinates bounding stack of of outputs.
+22:49
+Okay. So this is typically the x matrix and y matrix that you would see when you're doing, you know um you know, machine learning.
+23:02
+Um next let's define the cross-entropy loss.
+23:12
+Uh, define the optimizer here I can pass in sort of arbitrary optimizers.
+23:16
+The default is SGD. Um, and then I'm just going to step, um, the forward pass is I'm going to run the model on X and that produces um, logits.
+23:21
+Okay. So why is the logits three by two. So what is why is this dimension three dimensional.
+23:36
+So if you look at not the output. So if you look at x it's three by two okay.
+23:52
+And the dimension of x is the number of examples by the input dimension.
+23:59
+Um and here it's the number of examples by the number of labels.
+24:05
+Um okay. This is actually it should be number example by labels not feature there.
+24:12
+Um and then cross entropy I compute the cross entropy with respect to the logits and you know, target.
+24:19
+And that gives me the loss. Okay. So there's an implicit averaging of over the the rows of this this matrix.
+24:27
+So I have logits which is my prediction I have target y which is my ground truth.
+24:35
+And I'm basically defining a loss function with respect to those two.
+24:41
+And I get a number. Okay okay.
+24:46
+So now I do the backward pass. Um, one thing you should remember to do always is that you want to zero out the gradients.
+24:52
+Um, and you call optimizer dot zero grad optimizer.
+25:01
+Remember it holds on to the parameters. So it goes to all the parameters and then sets the gradients to zero.
+25:05
+Yeah. Um, and uh is softmax applied to the logic.
+25:10
+Right. So the question is in this step is the softmax applied to the logits.
+25:17
+So what cross-entropy uh, computes, if you remember.
+25:22
+Um, actually. Okay. Is the cross-entropy between target y and softmax of logits.
+25:28
+Right. So what it does underneath the hood is maybe not exactly that computation, but you don't have to kind of worry about that.
+25:37
+Um, okay. And maybe one kind of reason is softmax has an exponential, has the exponential.
+25:54
+And then in cross-entropy you're taking the log of that.
+26:02
+So um, at least for one of the terms, you know, you can save some work by not having to exponentiate log.
+26:06
+But conceptually you should think about it as you compute the softmax and then you do the cross entropy.
+26:14
+Okay. So there's zero out the gradients and then you call loss.
+26:22
+Step backwards.
+26:25
+If you don't zero out the gradients then loss that backwards will accumulate whatever gradients it computes into the each tensor dot grad,
+26:26
+which means that you're going to get the wrong answer if you don't zero out the gradients.
+26:37
+And the reason that this doesn't happen automatically is sometimes you kind of want to call backwards multiple times on different data points,
+26:41
+and it's called gradient accumulation. But let's not worry about that for now.
+26:48
+Okay, so now you have for every tensor in your parameters a gradient you call optimizer step.
+26:54
+And then that updates the, the parameters.
+27:01
+Um, and then let's make this smaller so you can see um and that's just kind of loops right.
+27:07
+Do you take a forward pass. Backward pass. Compute the gradients. Update the parameters.
+27:13
+Forward pass. Um compute the loss.
+27:17
+Compute the gradients, update and so on and so forth. Okay.
+27:22
+And over time you expect the loss. If you can kind of track it, it could be going down and the parameters to be moving around okay.
+27:26
+So I'm not going to wait 80 steps here. I'm going to jump out of that.
+27:36
+And if you plot the loss curve over a number of steps of training, the loss should it should go down.
+27:39
+And if at the end, if you visualize the decision boundary, which is basically for each input x0 and x1,
+27:46
+I'm calling the model and getting the logits and seeing what the output is.
+27:56
+I see that it correctly classifies these these points.
+28:02
+Okay, so this is basically what we did last time.
+28:08
+But now using PyTorch kind of machinery. So you can kind of get used to this.
+28:12
+Um so in summary we basically define a model that takes inputs in and turns it into logits, which is a vector one for every label.
+28:17
+Um, this currently is linear, but as we'll see quickly, we'll swap it out with other things.
+28:28
+We define a loss function, which takes the logits and targets and produces some number, a single number which we can minimize.
+28:36
+Here we use cross-entropy. If you're doing regression you might use the squared loss.
+28:47
+There's other loss functions you can use. And then finally the there's optimizer which we use SGD.
+28:52
+It basically updates the parameters using the gradients. Um we want this out of scope for this class.
+29:00
+But you can imagine using atom which is a typical optimizer you might use, or muon if you want to be even fancier.
+29:06
+And there's a whole slew of different optimizers with different properties.
+29:14
+But SGD will be good enough for for now. Okay, so any questions about PyTorch training on linear models.
+29:18
+This is zero if not zero or not.
+29:33
+If this bias is zero is the loss zero. So not generally.
+29:39
+So bias is just a set of numbers in your parameters and which goes into the prediction.
+29:44
+And if the predictions are close to the target then your loss will be low and hopefully zero.
+29:50
+But in general bias has nothing to do with your your loss.
+29:56
+Okay, so now let's finally get to what this lecture is about which is learn non-linear decision boundaries.
+30:01
+Okay. So so far all the models we defined are linear,
+30:09
+which means that their decision boundaries are also just straight cuts of the space Or in linear regression.
+30:13
+They are lines okay. But sometimes your data might look like this.
+30:21
+So in case of regression maybe it goes up and then it goes down.
+30:27
+Or in classification maybe your data looks like this where you have some, you know, positive points on the outside and negative points on the inside.
+30:32
+Okay. So what happens when you train a linear classifier on this data.
+30:42
+So let's try okay so here is my data set.
+30:49
+These are the eight examples represented above here.
+30:53
+Um and so I'm going to define a linear model I'm going to train it.
+30:58
+And then I get a loss. The loss does go down but it sort of converges to 0.7 which is kind of a high number Okay.
+31:04
+So why is that? So the problem is that with a linear classifier, you can't really separate the blue from the red points.
+31:17
+The training data is just not separable. So if you look at the classifier that it learns it really tries its best right.
+31:28
+It's trying to um, classify these points um, as, as red and this, it's trying to kind of split off these two.
+31:36
+But obviously these two reds are on the other side in it.
+31:44
+It's having a tough time. Okay. So what should we do about this.
+31:48
+So okay so let's do nonlinear. So how do we do nonlinear. So we need some predictors that create nonlinear decision boundaries.
+31:56
+So remember a hypothesis class. If our hypothesis class only contains linear predictors then we just can't fit certain types of data.
+32:07
+We need to think bigger and create non-linear decision boundaries.
+32:14
+There's actually a lot of options here. You can use decision trees, nearest neighbors, neural networks, and linear models.
+32:18
+Wait. Linear models? Hmm. That's kind of weird.
+32:26
+How can linear models get nonlinear decision boundaries? Um, okay.
+32:32
+So let's see. So let's start with a linear classifier and show that deep down inside is actually something linear just with non-linear features.
+32:37
+Okay. So suppose that we have this um quadratic classifier.
+32:50
+Definitely non-linear. It's not a straight cut through the space.
+32:56
+And this is defined by this equation which is if you remember your, your, your high school.
+33:00
+Uh, I guess this is geometry. Um, this is basically the formula for a circle.
+33:10
+So x0 minus one. So one one is the the center.
+33:16
+So you subtract the center. You take the distance and you're saying is the distance from the circle um at least square root two okay.
+33:21
+And that's basically positive. And if the distance from one one is not greater than square root of two then it's negative.
+33:31
+Okay. So here is what this classifier is is doing.
+33:40
+If I take one one which is this point then the logit should be minus two.
+33:44
+Since this term is zero minus two. And that's going to be a minus point.
+33:53
+And if I take three zero then that is going to be a positive logit.
+33:57
+That's this point. And that's going to be a predicted y of one okay.
+34:03
+So that's a decision boundary. It's a circle and quadratic and definitely nonlinear.
+34:11
+Okay, so I promised that this is actually a linear classifier.
+34:19
+So I'm going to show you how it's a linear classifier. So first let's define a non-linear feature map.
+34:23
+Okay. So what I'm going to do is define this a vector function value function which takes a number here actually sorry not a number of vectors x0 x1.
+34:30
+And it's going to return this vector x0 x1 and x0 squared plus x1 squared okay.
+34:41
+Encode. This is what it looks like feature map. Um okay.
+34:50
+So now I'm going to do a little bit of basic algebra. So this function we had up here um there actually should be signs around here.
+34:55
+Um is can be written if I just expand all the terms into minus two.
+35:05
+X0 minus x1 plus x0 squared plus x one squared.
+35:11
+Okay. So basically I have the cross terms and this minus two cancels these ones.
+35:19
+So now I'm using this definition of a feature map.
+35:28
+This is exactly a minus two times the first feature minus minus two times the second one.
+35:31
+And so on and so forth. And I can write this as inner product between my feature map and some vector of constants.
+35:38
+So what this allows me to do is think about this as a linear classifier, where the x's have been transformed into phi of x.
+35:52
+There's no machine learning here, it's just a fixed function. This is literally the function.
+36:03
+There's no learning here. It's just defined in code like this.
+36:08
+But then these are the weights which then I can go learn.
+36:13
+Okay. So so I've sort of broken up the problem into I define a bunch of non-linear features.
+36:18
+And then I do linear classification on top of those features.
+36:24
+Okay. So in code this looks like I take the predictors I take an input I send it through this feature map.
+36:29
+And that gives me yo this x. And then the third component is just the sum of the squares.
+36:37
+And then I can this is the sort of a linear function of phi and can produce the logits.
+36:44
+And and then this gives me the same prediction.
+36:53
+I'm just rewriting this predictor in a slightly different in this way that uses the feature map.
+36:57
+Okay. So. So this seems kind of a nice sleight of hand.
+37:07
+There's a really cool geometric way to think about this.
+37:13
+And the idea is that what I've done is I've started in 2D space, I've mapped these inputs into 3D space,
+37:16
+into 3D space, and a way that I can use a linear classifier to cut in that space.
+37:27
+And that leads to a non-linear classifier in the original space.
+37:35
+So there's this, um, video that, that I'll show here, um, which illustrates what this looks like.
+37:39
+Okay. So here are my points. Um, you know, inside and outside, they're not separable in this 2D space, but the,
+37:47
+the feature map basically, um, turns all of these points into this three dimensional in 3D space.
+37:57
+Remember, it's a quadratic in both directions. And then in this 3D space I can do a linear cut.
+38:06
+And that is how I get my circle. Okay I know everyone's like mine is completely blown here.
+38:13
+Okay. So. Okay.
+38:28
+So what we're doing is we're processing our data by mapping it to a, to a different space.
+38:32
+And then I can just apply my linear predictor. Okay.
+38:38
+Any questions about this feature map plus linear classifier so far.
+38:43
+Yeah. So so this is like just map to two dimensions three dimensions.
+38:50
+If you do like for like multi-dimensional equations for doing similar things here.
+38:55
+Yeah. Yeah. So the question is this is only three dimension. And you can definitely do it for lots of different dimensions.
+38:59
+So in general, this is, um. This is a two dimensional vector.
+39:05
+But if you have a d dimensional vector, if you can.
+39:11
+The the generalization would be you map it into d squared dimensions that gives you all the the cross terms.
+39:14
+Or you can do a d cube dimensions and so on.
+39:20
+I mean you can, you can actually um map it into infinite dimensions if you, if you, if you want, there's some tricks to, to doing that.
+39:23
+So with higher dimensions like anything can be linear like uh yeah.
+39:32
+Yeah. So so the question is with high enough dimensions anything is actually linear.
+39:37
+This is actually a lot of kind of beautiful math around why this is true.
+39:41
+And if you hear the term kernel methods, um, that's exactly what's going on.
+39:45
+You need infinite dimensions for that. But even with infinite dimensions you can actually compute these kind of quote unquote efficiently.
+39:51
+Okay. And you can ask me more about that later. Um, okay.
+40:00
+Um, so. So let's try this.
+40:05
+So I get my training data. Um, remember, this is was my original training data here.
+40:11
+Um, and I'm going to define this module.
+40:18
+What this is doing is that it's composing this quadratic feature map, which is basically mapping the inputs into, you know, uh, the quadratic terms.
+40:23
+Um, and then um, and then I have my normal kind of linear map there.
+40:34
+So if I train this model, hey, this works pretty well now.
+40:41
+So my original linear model didn't really work, but now I'm getting low loss.
+40:48
+And if I look at the resulting decision boundary, it is able to correctly classify the positives and separate the positives and negatives.
+40:53
+Okay, so now we have this nonlinear decision boundary that classifies the data correctly using the machinery of linear classifiers.
+41:03
+Okay. So so the main drawback is that for this example we kind of look at it as like yeah I can draw a circle and I can separate them.
+41:16
+But what if I have like an image or something. It's not clear what the fee should be.
+41:25
+Um, and you can blow up in an infinite dimensional space, but it can be really inefficient.
+41:32
+So ideally we will want to learn the fee as well.
+41:38
+Okay. So let's try to do that. And that's our entree into neural networks.
+41:44
+So so let's let's say inspired by our feature map um plus linear we're basically going to make a two layer network,
+41:49
+where the first layer is a feature map and the second layer is the linear predictor.
+42:02
+Okay, so here I'm drawing this as my input.
+42:06
+I compute some sort of using some sort of linear map into a hidden dimension.
+42:10
+And then I'm going to apply another linear map aka matrix multiply into a sequence of logits.
+42:16
+Okay. So let's get my training data. So let's just keep track of dimensions I have I'm in two dimensions.
+42:24
+Number of classes is two. Um and then I'm going to define this linear MLP.
+42:32
+So what is this linear MLP. Um this is my custom um model which derives from any custom model is derived from dot module.
+42:40
+Um and what I have inside is I define the layer.
+42:51
+So I have a first layer that is a linear layer that goes from input dimension into a hidden dimension, which is going to be five here.
+42:55
+And then I have a W2 layer that maps a hidden dimension into a number of classes, which is two.
+43:03
+Okay, so the weights I have w1 dot weight w1 dot bias, w2 dot weight and w2 dot bias.
+43:10
+Okay. So the w2. Remember w1 takes the two dimension into five dimensions and then w2 takes five dimensions back into two dimensions.
+43:17
+Okay. So let's train the model.
+43:26
+Um, okay. Let's let's just make sure we understand what, um.
+43:31
+So I define this model. If I pick up a training example.
+43:37
+And in PyTorch I just have to define the forward pass.
+43:41
+What does it mean to compute forward. I basically run it through W1 to get the hidden dimension.
+43:46
+And then I take the hidden dimension, multiply by w2 to get the logits, and then returned to logits.
+43:53
+Okay, so now I'm going to train the model. So notice I have this handy function.
+44:00
+The function is completely agnostic to what the model is, as long as it's a computation graph that I can do backprop through.
+44:05
+So that's really nice. I don't have to re-implement learning every single time I change the model.
+44:14
+So what happens now? Okay. Let's see.
+44:19
+So this is my linear MLP. Hmm. Didn't work so great huh.
+44:22
+Okay. So why do you suppose it didn't work? Any ideas?
+44:30
+Yeah, it's kind of the same as we have, like.
+44:38
+The 2D solution for the problem.
+44:45
+So 2D solution. So for 201. Yeah. So it didn't work.
+44:49
+If you look at what the classifier learned is. Wait a minute.
+44:53
+This looks linear. Yeah. It's like, even though you might, like, be able to use more dimensions, it's still fundamentally linear.
+44:58
+So it's gonna be stuck in that space. Yeah. So somehow we try to define this, um, high nonlinear thing, but we somehow didn't do it.
+45:07
+Okay. Linear transformation. There's no nonlinear. Okay.
+45:18
+Yeah. Yeah. So there's I had two linear transformations.
+45:22
+And um, that gives you a linear transformation. Okay.
+45:26
+So so that's why you should understand math because like like I don't want to you know, you might see this like okay I need to add more layers.
+45:30
+And that's definitely not going to help. Okay.
+45:36
+So okay so what happens is that in general linear MLPs define the same hypothesis class as predictors as linear models.
+45:39
+And so now for the first time we're seeing that the notion of parameters and the notion of predictors are different, right?
+45:50
+Because the linear model just has a weight vector. This linear MLP has two matrices.
+45:58
+And they're basically defined the exact same set of predictors.
+46:04
+And you can see this because matrix multiplication is associative.
+46:10
+So if you have let's say x and w1 and w2 and you compute the logits when you compute the logits,
+46:14
+all you're doing is multiplying x by w1 and then by w2.
+46:23
+But equivalently, because multiplication is, um associative.
+46:27
+This is also equivalent to x times w1 times w2.
+46:33
+So you can collapse w1 and w2 into a single matrix and then and then.
+46:38
+Aha. That's that looks like a linear model of I've never seen one.
+46:44
+And this applies to any number of layers. Okay, so that didn't work.
+46:51
+So how do we go about linear classifiers? I'm trying to build a neural net here.
+46:58
+So any ideas. Yeah.
+47:03
+So I need to stick some non-linearity. Okay. So let's let's do that.
+47:08
+Okay. So linear networks aren't more expensive. It's expressive. They're still actually useful for in theory to study training dynamics.
+47:13
+And they have other properties. But um but in order to actually make them useful we need to add a nonlinear activation function.
+47:21
+Okay. So an activation function there's um you go to activation function store and there's, there's a lot of choices that you can pick from.
+47:30
+Um, so here's a few of them. So activation function is anything that doesn't look like a line basically.
+47:41
+Um, so here's a sigmoid which we saw last time.
+47:49
+or a logistic function. Here's tan h. Here's ReLU.
+47:53
+Um, here's a yellow and here's swish. Okay.
+47:58
+And you can use many of these will work.
+48:03
+Um, the important thing is that they're all nonlinear.
+48:08
+Okay. If you have a line, if you put a linear activation function in, guess what will happen?
+48:14
+You'll just get a. Everything will collapse to a linear. Okay.
+48:22
+So you need some linearity. But there's a tension here.
+48:26
+So how do you pick. There's a okay here. So here's a principle. You want the function actually to be as linear as possible.
+48:30
+So why is that. Um because if you think even about the sigmoid or something that is like zero in a lot of places,
+48:40
+like let's say the zero one function, like threshold function. What are the gradients of that function look like?
+48:49
+They're very small or even zero in some cases. And then guess what?
+48:57
+If you do backprop through that, you're not going to have a good time.
+49:01
+You might get stuck.
+49:05
+So you want it to be a linear plausible, but you need something you can't have linear because that means your expressivity will be too low.
+49:06
+So that's why a lot of these functions are there. They're definitely nonlinear, but they don't have like zero gradients.
+49:17
+Um, generally, um, that said we're just going to go with ReLU.
+49:25
+So ReLU does have this weakness that this part is zero. It still works pretty well because this part is actually just linear and it's very simple.
+49:30
+So I'm just going to go with that. Um, so so what ReLU is, is it is basically you take a vector and you compute the maximum of that vector and zero.
+49:39
+Okay. So you basically zero anything that's a non positive.
+49:53
+Okay. So it's very simple. It's remember this is this red curve here.
+50:01
+Okay. Um so just be careful. ReLU does have zero gradients when x is less than or equal to zero.
+50:09
+Um and so that can result in these quote unquote dead neurons where once you're in that region you're kind of stuck.
+50:16
+Okay. So now we have this activation function.
+50:25
+We can define what is called a multi-layer perceptron. So this name comes from uh, way back when.
+50:30
+So perceptrons was this idea is basically a linear classifier in Rosenblatt like 1958 paper
+50:39
+and in the 1970s is when people decided they want to stack multiple perceptrons together,
+50:47
+and that became multilayer perceptrons or MLP. Okay.
+50:54
+And just a bit of terminology.
+50:59
+Um, when you have a multi-layer perceptron, it you apply a linear layer, you apply the nonlinear activation function and that produces activations.
+51:02
+Those are also called sometimes in literature. Hidden units are also called neurons.
+51:12
+These are all kind of synonymous, but these are basically intermediate computations of the neural network.
+51:16
+All right. So here's my data.
+51:24
+Um, as before I'm going to define this model, which now I take the input I apply a linear layer, I get some vector phi dimensional vector.
+51:27
+I'm going to now apply this important step a nonlinear activation function and
+51:37
+ReLU which is intuitively here it just zeros out any sort of negative components.
+51:43
+And that's my hidden state. And I apply another linear layer to get the logits.
+51:49
+Okay, so multi-layer perceptron I have the exact same, um, parameters as a linear MLP.
+51:55
+The only difference is when I do a forward step I apply the input and then I do a ReLU.
+52:06
+Remember ReLU zeros out in negative components and then I map this onto logits.
+52:14
+Okay. So now let's train. Okay so the MLP is the loss is going down.
+52:24
+It's better it doesn't get stuck. And if you look at the decision boundary yeah that works.
+52:32
+You know it does separate the two I mean the loss. So remember that just because you get the zero training error.
+52:39
+Doesn't mean that the loss is zero. And you can see that the loss is actually pretty, pretty high.
+52:47
+So if you look at the margins on these points, it's probably not that great.
+52:51
+Okay so not bad. But you know the loss is still not as good as this this loss.
+52:58
+Of course we sort of use a lot of prior knowledge here. So maybe it's not quite fair, but um, I think we can do a bit better.
+53:05
+So any questions about MLP. Activation function also need to be linear or so the activation function is definitely not linear.
+53:13
+So if it's if activation function is linear then the whole hypothesis class is a set of linear classifiers.
+53:33
+Okay. So how do we make this better.
+53:43
+So. So the problem is that a single MLP might not be expressive enough.
+53:48
+I mean, for this particular example I don't know if expressivity is the main problem,
+53:53
+but in general a single layer MLP doesn't really have much expressive power.
+53:58
+So the solution is to stack more layers.
+54:04
+This is kind of a meme that says basically, in deep learning, you have this mentality that you just go big and things happen.
+54:08
+So, um, back in the day, you did a lot of math anyway.
+54:17
+Good times. Um, okay.
+54:22
+So the intuition here and there's the reason why you do depth here is that each layer of the network is learning more abstract features of the input.
+54:25
+So you might imagine for images there are some pixels at the bottom.
+54:38
+Each individual pixel is not very meaningful.
+54:42
+But then when you do multiple layers of a neural computation, you can get and people have shown this empirically,
+54:44
+you kind of learn different features that are meaningful, like edges at the very bottom, object parts, maybe entire objects at the top.
+54:55
+Okay, this is a little bit of storytelling, but you um, but if you look at real networks,
+55:05
+they do exhibit kind of semantically interesting phenomenon if you look at intermediate layers.
+55:11
+Okay. So here's our training data again. Um, so what we're going to do is we're just going to add more layers.
+55:19
+So here I've collapsed the linear umbrella into a single layer.
+55:27
+Um, here because it doesn't make sense to apply a linear and not do a linear linear activation.
+55:32
+So here we have two. So we take the input we go.
+55:38
+Compute the first hidden dimensions and then we apply it again.
+55:43
+Compute another set of activations, and then finally compute the logits.
+55:47
+Okay. So this is going to be a deep neural neural network.
+55:54
+I've also taken the liberty of making the hidden dimension larger.
+55:57
+Um so I have three um weight matrices that we want w2 w3, um, and when I do the forward I'm applying the first layer.
+56:01
+I immediately do the ReLU, apply the second layer I do about you, and then I apply the third layer.
+56:14
+And that gives me my logits. Okay.
+56:19
+So so now let's train this model. Let's see what happens.
+56:24
+It's better okay. And if I look at the decision boundary yeah it looks kind of reasonable.
+56:30
+This looks pretty reasonable. So it's still not as good as this.
+56:37
+Linear on nonlinear features. Okay, so so here's one problem that I think has afflicted, uh, you know,
+56:44
+attempts to train deep networks for a long time, and it's called the vanishing or exploding gradient problem.
+56:57
+So it's worth spending a little bit of time on this. So for a long time people were doing deep have them deep doing deep learning.
+57:05
+But it kind of didn't work very well. And people couldn't really figure out how to train deep neural networks.
+57:13
+And this is due to this vanishing exploding gradient problem. And so I'll illustrate this with a very simple example.
+57:19
+Suppose you have your input x. It's just a scalar right now.
+57:24
+And then you say I'm going to make a you know a 20 dimensional depth 20 network.
+57:28
+So I have a weight vector. Well weight scalar. And I'm just going to go to town on this and I'm going to, um, you know, apply layer after layer.
+57:37
+So normally you would put non-linear activations. But I'm just going to keep it simple.
+57:48
+So okay. So um, this produces some value.
+57:52
+Um, and then I do a backward pass. And what happens is that the gradient uh becomes zero.
+57:58
+Actually the I mean this also becomes zero, but um, the grain becomes very, very kind of small.
+58:07
+So this is a kind of vanishing gradient problem. And of course if I have a gradient at zero then I can learn these, these models.
+58:14
+Um, you also have the opposite problem which is the exploding gradient problem.
+58:21
+Um, and okay so suppose weight starts at two.
+58:27
+So guess what happens if I, um, multiply by two a bunch of times.
+58:32
+Then I get some pretty large number and the gradient becomes huge.
+58:39
+Okay, so if you imagine like having a 20 layer network, which by modern standards is even that deep,
+58:45
+like your W is kind of either if it's smaller than one,
+58:51
+then it's your gradient might vanish, and if it's greater than one, then your gradient might explode.
+58:56
+And in higher dimensions this is just one dimension.
+59:02
+You can actually both, right? Some dimensions are exploding and other ones are vanishing and it's just a big, um, mess.
+59:06
+So, um, you want w intuitively close to one for stability.
+59:14
+Um, and in general for matrices, this looks something more like the singular values of w have to be close to one.
+59:21
+Um, so this is generally a hard property to solve.
+59:31
+So some people have tried to say, we're just going to optimize over weights that are kind of on the kind of the manifold where things don't blow up.
+59:34
+But that's, um, also has its, uh, challenges. So here is one way to solve this problem.
+59:43
+It's called using residual connections. Okay.
+59:55
+So, you know, this shows up in has been I guess discovered multiple times.
+59:59
+It's also called skip connections or highway networks and appears in, um, LSTMs.
+1:00:06
+And but you know, the canonical citation for residual networks is the 2015 paper which introduces ResNet and computer vision.
+1:00:12
+But this idea has gone, you know, much more broader than just the ResNet architecture.
+1:00:20
+And so the basic idea of a residual connection is it's sort of like a very, um, simple idea.
+1:00:26
+So each layer takes some input vector x and produces some output.
+1:00:34
+F of x. Okay. And then what I'm going to do instead with residual connections is I'm just going to add x back.
+1:00:40
+Okay. That's it. So so um you know if I have this w times x then each layer you know computes one plus w x.
+1:00:50
+So this solves the vanishing gradient problem because this kind of keeps w away from uh you know zero.
+1:01:07
+Yeah. I mean you can still have other problems like this can still explode, but there's other ways to deal with that.
+1:01:19
+Yeah. What if the weights both the negative ones and what does that happen?
+1:01:25
+Yeah. So what if the way were close to minus one? Um, You.
+1:01:29
+You can, let's say control. You usually initialize the weights so that they are far from around zero.
+1:01:34
+So then this is effectively in the beginning. You're you're okay at least.
+1:01:43
+And it will only learn that if it's a good thing anyway. Yeah.
+1:01:50
+Yeah. So generally if you're doing gradients I mean there are a lot of factors.
+1:01:55
+I'm oversimplifying things. If your gradients are working in your step sizes are good.
+1:02:00
+And often, you know, sometimes you have to clip gradients.
+1:02:05
+Then you're stay in regions where it's things are relatively stable.
+1:02:09
+Okay. So let's try this idea out. So the picture here is I have this input I compute this.
+1:02:17
+Um, so this is basically saying I compute this layer. And I'm also adding this kind of the this hidden unit into hidden two.
+1:02:28
+Okay. So in code this basically looks like this.
+1:02:39
+So the parameters of this model are exactly the same as before.
+1:02:43
+It's only the kind of the forward pass which is different.
+1:02:47
+So I applied ReLU I'm going to instead of having just applying the second layer I'm going to add x into the second layer.
+1:02:50
+And then I apply the transformation to the logits. Yeah.
+1:03:01
+Can you have skip connections on let's say isolated elements of each layer if the hidden layers are in fact same size,
+1:03:05
+because the weights given here, they have to be the same size so they can add.
+1:03:15
+So it's kind of restricted. Yeah. So the question is um, what if the output of w2 and x were different sizes.
+1:03:18
+How do you add them. Um so sometimes for example in the transformer.
+1:03:26
+You you take this. You go up in dimension and then you go down into the same dimension and you can add it.
+1:03:30
+So it's constructed to be the same. And in general, if you imagine like a scaling a network to increase the number of dimensions,
+1:03:37
+you kind of want the same number of, of dimensions, um, at least in kind of modern language models.
+1:03:47
+That's what you do. Um, okay.
+1:03:54
+So let's try this out. So with residual connections. Ah, this seems to work a lot better.
+1:03:57
+Now. You even actually get a little bit of a loss improvement over the the Linear Plus features method.
+1:04:03
+Okay. So and this decision boundary um looks looks like a potato but looks, looks, you know, a little better than some of the other ones.
+1:04:11
+I guess that's that part is subjective. But at least you look at the loss and say this training definitely looks better than anything else.
+1:04:22
+Okay. Any questions about residual connections?
+1:04:33
+All right. So let me go through a few other tricks in deep learning.
+1:04:47
+So this hopefully gives you a taste of a lot of the work in deep learning,
+1:04:53
+which is to find these things that are fairly simple but address some of the issues with being able to learn networks.
+1:04:59
+Okay. So for example, here's one idea called layer normalization. And we don't want the magnitude of activations to grow too big or too small.
+1:05:09
+And therefore we can we normalize things.
+1:05:19
+Um, so because if they grow too big or too small, then you can get vanishing or exploding gradients and then everything goes haywire.
+1:05:23
+So here's the basic idea. If imagine you have an input one, two, three.
+1:05:34
+Um, you basically compute the mean over the elements of the vector.
+1:05:40
+You compute the variance, and then you basically standardize um, by subtracting the mean and dividing by the standard deviation.
+1:05:46
+Okay. So that's the basic kind of layer norm.
+1:05:56
+And which means that if you, um, apply this to 100, 200, 300, you, you get, um, you know, the same thing.
+1:06:00
+Okay. So as you would expect, normalization kind of keeps things under control, right?
+1:06:11
+So if your your inputs are getting kind of wild, um, layer norm will bring them back into something that's like around zero.
+1:06:17
+And halves have some so they don't get too big or too small. Right. That's what Sandra is.
+1:06:25
+If they're too small, then this division will, um, kind of magnify them so that they're, like, within the right range.
+1:06:29
+So if you call a layer norm, um, the real layer norm, if you is, has a little bit more bells and whistles,
+1:06:38
+um, there's an epsilon term that prevents dividing by zero because dividing by zero is extra bad.
+1:06:47
+And the variance if the variance is zero, then you're not in a good state.
+1:06:54
+Um, and there's a gamma and a beta tensors which are the scale and the shift.
+1:07:00
+So the norm real nail layer norm looks something like this.
+1:07:06
+You compute the mean, you compute the variance and then you do divide.
+1:07:10
+So now variance gets an epsilon so that you prevent division by zero.
+1:07:15
+And then you have this extra expressivity where you can take y you can multiply it by gamma, which is the sum is initialized typically to 111.
+1:07:19
+And then you add beta which is initialized to zero. But during course of training these can kind of shift.
+1:07:32
+So there's a beta basically gives you some kind of bias parameters.
+1:07:38
+Okay. So each layer norm has two d parameters. And in PyTorch you know this is what you you compute.
+1:07:46
+And there's a layer norm function and you just call it.
+1:07:55
+Okay. So layer norm keeps the magnitude of the activations essentially far away from zero and infinity okay.
+1:08:03
+Data is shared across different layers.
+1:08:13
+So the question is is the right. So is the bias okay.
+1:08:20
+So there is a gamma and beta for each layer norm.
+1:08:24
+And in this example I mean this is shared in general.
+1:08:28
+They're not shared like in a transformer. They're not shared. So yeah good catch.
+1:08:33
+Yeah. Norm equate in some ways to normalizing across the features that we're going in the model.
+1:08:41
+Or is it just uh, yeah.
+1:08:47
+Is it because if I'm predicting like a house price based on square footage versus distance from downtown versus number of rooms?
+1:08:51
+Yeah, they are all in very different scales. Yeah. And if I not rise across them, then am I doing it the right way?
+1:09:00
+Yeah. So the question is the norm seems to be normalizing across features.
+1:09:07
+And if you have um, you know, let's say this is a house price and this is, uh, um, you know,
+1:09:12
+the price of cheese or something that clearly those are on very different scales.
+1:09:21
+Um, so yes, the answer is yes.
+1:09:27
+It is normalizing across different scales.
+1:09:30
+Um, one thing to note is that these are sort of the internal, um, dimensions of the, of the neural network so that, um, you know,
+1:09:35
+they don't really always have the kind of semantics of this is like a house price and magnitude is, um,
+1:09:46
+you know, not really kind of you don't want to represent like magnitude in, like, the absolute activation norm.
+1:09:54
+You can represent magnitude, maybe using multiple features. Um, but, you know, this is mainly in deep learning.
+1:10:01
+You. The main point is that you want to keep things like close to just the right distance away from zero and still have some spread.
+1:10:10
+Yeah. If gamma and beta are, um, both tensors, then, uh, does that.
+1:10:20
+Um, how is that different than, like, uh, just applying a linear layer.
+1:10:27
+And the second question I have besides that is also um, is how do does gamma beta not explode?
+1:10:33
+Yeah. So the question is, uh, if these are tensors, then, um, then is isn't this just like a linear layer and why don't they explode?
+1:10:41
+Um, the the one note is that this is not a linear layer because this is just a vector.
+1:10:53
+So it's a kind of an element of wise product.
+1:11:00
+And um, the second thing is that, um, why do they not explode?
+1:11:03
+Um, so one answer is that.
+1:11:11
+So as we'll see very soon, like initialization kind of matters.
+1:11:15
+So if you initialize to one and zero these are kind of like stable neutral um objectives and um sorry initializations.
+1:11:19
+And as you do the gradient, um, you know, the optimizer will move these, but in general they won't kind of move them too far.
+1:11:29
+Now. So why is like these four. Right. So these four generate. Yeah.
+1:11:42
+So y is going to be it's basically yeah like a Z score. So this is going to be fairly stable.
+1:11:48
+Yeah. Question. So each layer typically has a difference layer now.
+1:11:55
+Yeah okay. So um do you have a question I was going to ask.
+1:12:03
+Um what's the difference between layer normalization and batch normalization. Yeah.
+1:12:10
+So the difference between layer norm and batchnorm. So BatchNorm. You can think about it as normalization over.
+1:12:14
+Examples. For every feature, you normalize over the feature values of that of a batch of examples.
+1:12:22
+So BatchNorm actually was invented first. Um, and it sort of is the thing that makes more sense, because if you think about,
+1:12:30
+you know, people even in linear classifiers, they would normalize features, right?
+1:12:39
+Like for a house price, you probably want to normalize to a Z-score and a price of something cheese you would normalize to a z score.
+1:12:43
+Um, and BatchNorm sort of simulates that for hidden units.
+1:12:50
+But the reason that the disadvantage of BatchNorm is that now you're coupling all the examples within a batch together,
+1:12:54
+which means that you're at test time. You have to do something, whereas layer norm is just defined per example, which is a lot cleaner.
+1:13:01
+Now the other. Kind Affect the outcome of the state of the state on the ground, which that is.
+1:13:12
+So the question is how do these normalizer affect outliers like outlier examples?
+1:13:27
+Um, yeah. It's not clear how these directly affect outliers.
+1:13:33
+These are more of the kind of internals of training and making sure that your gradients are behaving properly.
+1:13:40
+Generally, when you have outliers, you end up with potentially large gradients that don't really,
+1:13:47
+you know, go away because your model ends up not being able to fit the the parameters.
+1:13:53
+Or. Is it just too big?
+1:14:01
+And. So, uh, let me try to understand the question.
+1:14:06
+So if you have outliers, does it go through the layers. How are we learned?
+1:14:12
+Like how are we learning about these outliers in our data and how does that relate to them?
+1:14:17
+Learning algorithms has no notion of outliers. It just tries to minimize the loss.
+1:14:30
+Right? If you want to deal with outliers, typically what you would do is you try to train and then you look for high loss points.
+1:14:35
+Like somehow these stubborn points where the loss isn't going down. And generally those are kind of weird points that are misclassified.
+1:14:41
+And typically you can just pick them up and look at them and throw them out if they're they don't make sense.
+1:14:51
+Yeah. Um, how do the like, normalization techniques like affect generalization to other distribution data?
+1:14:56
+How do these normalization techniques affect generalization to our distribution data.
+1:15:08
+I don't know if there's a direct connection. Um, these, again, are about the internals of just being able to train a model.
+1:15:14
+Um, I think generalization out of this.
+1:15:24
+I mean, it's a pretty open research question how these models can generalize, but yeah, happy to discuss offline.
+1:15:27
+All right. Let's go on. So the third um, kind of trick I'll talk about is initialization.
+1:15:36
+So we've seen that the magnitude of activations, if they grow too big or too small, then bad things happen.
+1:15:42
+Um, and this can actually happen really quickly unless you initialize the parameters carefully.
+1:15:50
+So here's an illustrative example. Suppose that we're in pretty high dimensions 16,000.
+1:15:58
+And we're outputting to a 32 dimensional uh, output space.
+1:16:04
+Um, and so if you do the I'm just going to generate random, you know, Gaussian.
+1:16:10
+So this seems like a normal thing and just generate some random Gaussians. Each each element is between.
+1:16:17
+Well it's not between anything. But it's like has variance one mean zero.
+1:16:22
+Um, so this seems like a pretty reasonable thing to do when you multiply them together.
+1:16:27
+Um, you'll see that, uh, these numbers are pretty big.
+1:16:32
+I mean, they're not like a million, but, you know, these are if you get numbers of this size,
+1:16:40
+you might be a little bit kind of, uh, you know, kind of worried.
+1:16:44
+Um, so in general, the scale of each of the dimension scales as a square root of the input dimension,
+1:16:48
+because each of these is a dot product between two input dimensional kind of random Gaussian vectors.
+1:16:55
+So that's like summing over, um, you know, 16,000 things, which scales as kind of the square root of that number,
+1:17:03
+and large values can cause cause problems, as we've seen before.
+1:17:12
+So what we want is initialization that is invariant to the input dimension,
+1:17:17
+so that we don't have to worry about this every time we change the input dimension.
+1:17:26
+And to do that you can simply rescale the initialization by one over the square root of the input dimension.
+1:17:29
+So um and that means um, so you're basically saying uh, the variance of this is um, you know, one divided by one over input dimension.
+1:17:38
+And then these numbers are much more friendly. Yeah.
+1:17:53
+Where does the scaling price for the dimension comes from?
+1:17:59
+So a question is where does the scaling an input dimension come from.
+1:18:03
+So this comes from the central limit theorem.
+1:18:08
+So if you think about a um, you know, a sum of n id numbers that are bounded, then the, the size of that is square root of n.
+1:18:11
+Okay. So this is basically an idea called as Xavier initialization.
+1:18:29
+Um, there's also in you know, if you want to be extra safe you can also truncate the normal.
+1:18:36
+So typically what initialization looks like is that you generate from this instead of random which could typically I mean technically go out into,
+1:18:42
+you know an infinity. You just truncate it to let's say minus three to plus three standard deviations.
+1:18:51
+And that's um, that's what you do.
+1:18:59
+Um, so then your, your maximum absolute deviation is just definitely contrary.
+1:19:04
+Okay. So you can see that all of these tricks, you know,
+1:19:14
+residual layer and initialization are all just kind of like technical devices to
+1:19:21
+keep your activations and gradients all kind of under control and well-behaved.
+1:19:26
+And that's basically the essence of kind of deep learning.
+1:19:31
+I think there are you you see a lot of other things that are common come up when people talk about different architectures.
+1:19:35
+Um, all of them are trying to address something kind of similar.
+1:19:41
+Okay. So really quickly, just talking about optimizers a bit.
+1:19:47
+Um, so, so far everything we've done is gradient descent.
+1:19:51
+And each gradient requires summing over all the training examples for large datasets.
+1:19:57
+This is very slow because if you have a million Examples, you know, take one step.
+1:20:02
+You know, you have to sum over a million examples.
+1:20:08
+So typically what you use is a stochastic optimizer which each step you train on only a random subset of training examples.
+1:20:10
+And this gives you an unbiased estimate of the gradient.
+1:20:21
+So it's called stochastic because you have basically this gradient that's a random variable whose expectation is the actual gradient okay.
+1:20:25
+So just to walk through an example suppose we have gradients for four data points 123315578.
+1:20:33
+And um the gradient is the average of these.
+1:20:42
+So it should be four over four. Um so typically you in stochastic gradient you have some sort of batch size which
+1:20:46
+is basically the number of ah gradients examples you would pick up in your batch.
+1:20:55
+Um, you could sample a random batch every single time, but sometimes you would sample a data point more than one, sometimes zero times.
+1:21:03
+So just to not, like, take chances. Um, often what you end up doing is you permute.
+1:21:13
+Okay, so actually let's just walk through it. So in batch size you could just take some random indices like one three.
+1:21:20
+And then you get the gradients of those of those data points.
+1:21:28
+And then you take the mean. And then that's what you would update.
+1:21:33
+And over in expectation this stochastic grad is equal to grad.
+1:21:36
+But if you typically you would permute the examples.
+1:21:42
+So random permutation zero three and minus one.
+1:21:47
+And then um that defines a bunch of batches where each example shows up in exactly one batch.
+1:21:50
+So the first batch has zero three, second batch has one two.
+1:21:59
+And then you. For each batch you would you take a batch.
+1:22:03
+You would compute a stochastic gradient. And if you take this batch you compute this stochastic gradient in expectation.
+1:22:09
+On average you get the true gradient. Okay.
+1:22:17
+So that's basically stochastic gradient. Notice that the optimizer we used was called SGD.
+1:22:22
+But SGD actually is uh we have been using it like gradient descent because we pass in the full gradient every time.
+1:22:29
+But in general you would pass in a stochastic gradient.
+1:22:38
+And then there's many other optimizers beyond SGD which are, you know, we won't have time to talk about.
+1:22:41
+Okay. So just to summarize, um, we talked about PyTorch, which is basically numpy plus auto diff plus a bunch of predefined modules.
+1:22:50
+Um we saw we started with a linear models and showed that they weren't sufficient to create non-linear decision boundaries.
+1:23:01
+Um, then we added non-linear layers. If you just do it without non-linear activation functions, then it collapses just the linear.
+1:23:12
+And then you can add non-linear activation functions.
+1:23:21
+And then that increases the expressivity. Um, and you can add more layers.
+1:23:25
+That gives you more expressivity. Um, and in general don't vanish and explode.
+1:23:30
+That's the thing. So and you choose activation functions to avoid dead neurons.
+1:23:37
+Okay. So you want things that are not like a step function.
+1:23:42
+Um, use residual connections so that the gradients can kind of flow through the site of residual connection.
+1:23:46
+Um, you use layer norm to make sure that your, uh, your values are kind of basically look like z scores,
+1:23:53
+and then using proper initialization so that you get off to a good start and you don't trip on your way out on this training run.
+1:24:02
+Um, and then one thing we didn't talk about is that you can use better optimizers like Adam, which will also,
+1:24:12
+um, keep track of the gradients, normalize them so that you don't actually go too fast or too slow.
+1:24:19
+Okay. Yeah. Question one bring it to another. We are doing batch training.
+1:24:27
+So like batch one gradient or something like batch two or something else.
+1:24:31
+Do we average them out. Do we do harmonic mean. How do we combine them together.
+1:24:36
+Yeah. So the question is how do you average the gradients when you're doing training.
+1:24:40
+So you take a batch, you compute a stochastic gradient.
+1:24:44
+And then you take a step and then you zero out the gradients.
+1:24:48
+And then you compute the gradients on the next batch. And then you take a step. So over time the gradients you just following the stochastic gradient.
+1:24:52
+and you just kind of trust the math that, uh, you know, eventually you'll converge to something good without keeping track of the history.
+1:24:59
+You don't keep track of the history. You're only at a particular point.
+1:25:09
+Yeah. Okay. That's the time we have.
+1:25:13
+All the time we have. So I will see you next week with that thing.
+1:25:17

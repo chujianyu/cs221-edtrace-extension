@@ -2,6 +2,21 @@
 
 This prototype maps every line of an EdTrace lecture to the point in the Panopto recording where the professor starts explaining it. It was tested on the CS221 Autumn 2026 `reinforcement_learning` lecture.
 
+## Which aligner runs
+
+`align.py` has one flag, `--desc-hide`, which is on by default:
+
+- **On (default): the recommended aligner.**
+  - Model: the same in-order model, decoded with forward-backward. A step starts at the first caption where the model is at least 50% sure the lecture has reached it.
+  - Descriptions: a one-line LLM description of each code or figure step, written without seeing the transcript, is added to the step's text (`data/<lecture>/descriptions.json`).
+  - Hidden lines: `# @hide` lines are left out of the matching.
+  - Accuracy: 78.7% of 623 labeled lines within 10s and 93.4% within 30s, across six lectures. See `experiments/EXPERIMENTS.md`.
+- **Off (`--no-desc-hide`, or `build_output(..., desc_hide=False)`): the previous aligner.**
+  - It is exactly the behaviour described below: 62.1% within 10s and 84.3% within 30s on the same lines.
+  - In `extension/tools/build_data.py`, `--no-desc-hide` likewise restores the extension's previous data, byte for byte.
+
+The steps below describe the previous aligner. The recommended one shares steps 1–3, with a 1-caption window instead of 3.
+
 ## How it works
 
 1. **Use the trace as the sequence.** `var/traces/<lecture>.json` lists the 597 steps in the order the professor clicks through them on screen. Each step records its line, its code, and any markdown it renders. Only cosmetic edits were made to this lecture's trace after the lecture date, so the step list is identical.
@@ -70,8 +85,10 @@ These are ordered by how many of the remaining errors they target.
 
 ```
 pip install -r requirements.txt
-python align.py      # writes data/reinforcement_learning/alignment.json
-python variants.py   # reproduces the results table
+python align.py                  # recommended aligner -> data/reinforcement_learning/alignment.json
+python align.py --no-desc-hide   # the previous aligner
+python variants.py               # reproduces the results table for the previous aligner
+python experiments/confirm_flag.py   # scores both aligners on every labeled lecture
 ```
 
 ## Tests
@@ -81,10 +98,13 @@ pip install -r requirements-dev.txt
 python -m pytest tests -v
 ```
 
-`tests/test_alignment.py` runs the whole pipeline on each committed lecture and checks three things:
+`tests/test_alignment.py` runs the default aligner on every lecture with a `data/<lecture>/labels.json` and checks three things:
 
-1. **Accuracy floors.** It fails if accuracy against the labels drops below the floors in `tests/thresholds.json`. When a change improves accuracy, raise the floors in the same commit.
+1. **Accuracy floors.**
+   - It fails if accuracy on clickable lines drops below the floors in `tests/thresholds.json`.
+   - A separate test checks that `--no-desc-hide` still meets the previous aligner's floors, so switching back stays safe.
+   - When a change improves accuracy, raise the floors in the same commit.
 2. **Output sanity.** Every visited line has an entry, times never go backwards, all times fall inside the video, and the JSON has the fields the extension reads.
-3. **Freshness.** It fails if the committed `alignment.json` is stale. Rerun `python align.py` and commit the result.
+3. **Freshness.** Where a lecture has a committed `alignment.json`, the test fails if that file is stale. Rerun `python align.py` and commit the result.
 
-GitHub Actions runs these tests on every push and pull request (`.github/workflows/alignment-tests.yml`). To cover a new lecture, add its data folder and labels, then list it in `LABELS` in the test file.
+GitHub Actions runs these tests on every push and pull request (`.github/workflows/alignment-tests.yml`). To cover a new lecture, add `labels.json` to its data folder and a floor for it in `tests/thresholds.json`.

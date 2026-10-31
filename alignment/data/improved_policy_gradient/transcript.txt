@@ -1,0 +1,1249 @@
+Okay, let's get started. So this is the last lecture on reinforcement learning.
+8:20
+Last time we talked about policy gradient and introduced the reinforcement algorithm, which allowed us to optimize the policy for the MDP directly.
+8:27
+And this time we're going to build on top of what we did last time and improve the algorithm.
+8:42
+So so let's review a bit. So remember so far in this class we've looked at three ways of getting a policy.
+8:49
+We started with model based approaches where the agent tries to estimate the MDP while interacting with the world.
+8:59
+And then using the MDP, it can compute the values of different states and actions, and then using that it can derive a policy.
+9:08
+So this is the first thing we did. And it's very natural given we had just learned about MDPs.
+9:16
+And how do we get a policy. We know how to get one given MDPs.
+9:21
+And if we don't know the MDP let's just try to estimate the MDP. The second class of methods we looked at were value based.
+9:26
+Here we said let's skip estimated MDP directly. We don't really care about modeling where we're going to end up.
+9:35
+We just need to know what is the value of different actions we take.
+9:44
+So we're going to directly estimate the Q values.
+9:48
+And then given the Q values, we can derive a policy by simply taking the action that maximizes this q value for a given state.
+9:51
+Okay. And then finally last time we started looking at policy based methods and it says, well,
+10:00
+I don't even need to know what the value or the utility of any of the actions are, as long as it can predict the right action.
+10:08
+I'm good. Okay. So this is perhaps the most minimal, um, approach to reinforcement learning.
+10:16
+Um, just find the policy that, uh, gets good reward in the environment.
+10:24
+So remember that each of these cases, the only difference is what's happening inside the agent's head, right.
+10:30
+The reinforcement learning setup is the same. The agent sends actions to environment.
+10:37
+The environment sends rewards and observations. Okay.
+10:42
+So let's talk about the policy based methods.
+10:49
+So you should think about a policy as a probabilistic classifier.
+10:52
+You're given a state or input s and you're trying the policy produces a distribution over actions.
+10:56
+Um last time we talked about, um, you know, multiple ways you could do this.
+11:04
+You, can you train a linear classifier, you can train an MLP, it could be a transformer.
+11:09
+Um, this time we're not really going to get into the function approximation part.
+11:15
+Um, and focus more on the RL part okay.
+11:20
+So as a warmup, remember that if some expert were nice enough to come to you and say, here's what you should do in state.
+11:25
+S0, you should do a0 in state S1, you should do a A1, and so on and so forth.
+11:34
+For example, this could be a tele up um operation of a robotics or some mathematician wrote down a proof of a problem for you.
+11:38
+Then in that case, your life is very simple. It's literally supervised learning, where the input is a state street and the output is the At.
+11:49
+And what you're trying to do is find the classifier that classifies across all the actions at a given available at a given state.
+11:58
+The one that the expert told you to choose. Okay, but the problem in reinforcement learning is that you don't have these expert demonstrations.
+12:06
+You're on your own. So that means the agent has to actively collect its own data.
+12:17
+It has to roll out according to some policy. And furthermore, it only gets rewards.
+12:23
+It doesn't. No one tells you what action to take. You only find out about, you know, what were the consequences of your actions.
+12:29
+And in particular, this reward could be delayed. You would do a bunch of stuff and then a year later, someone writes you a check or something.
+12:38
+So. So that's those two things are what makes reinforcement learning really hard.
+12:47
+So how do we make progress on this this problem? Well let's say we have a fixed policy okay.
+12:53
+Some notation. Remember using a fixed policy we can sample a rollout.
+13:01
+And rollout is a sort of a dialog between the MDP and the agent.
+13:06
+The MDP says I hereby declare your in state S0 policy says I am going to take a zero.
+13:11
+MDP transitions you to S1 and then policy gives you A1 and so on and so forth.
+13:21
+Okay, so that is a rollout. Each rollout tau has a utility which is the sum of the discounted sum of rewards.
+13:29
+So the first reward plus gamma times the second one, and so on and so forth.
+13:39
+Okay. And the probability of a particular rollout p sub theta of tau is equal to the product over all time steps.
+13:45
+And at each time step you have the policy sampling the action at a given street and the MDP sampling the state street plus one given stat.
+13:56
+Okay. So theta are the parameters of your policy, which could be the parameters of a neural network.
+14:12
+And the reason that p theta depends on theta is that I've sort of included the policy and the MDP into one p theta.
+14:18
+Okay. So that's for a given policy pi theta.
+14:32
+So given a policy I can roll out I can evaluate the probability of that rollout.
+14:36
+Okay. So now the objective again remember is uncontroversial.
+14:42
+We want to find the policy pi theta that maximizes expected utility.
+14:46
+So the expected utility with respect to a particular pi theta or theta is V theta.
+14:52
+And that is equal to the expectation expected utility c e u.
+15:01
+And here are the subscript. Remember just specifies the sampling distribution of this random variable tau okay.
+15:06
+So the tau is a random variable which is a rollout.
+15:15
+And that is drawn from p theta and u depends on tau.
+15:19
+And to write this out this is you consider all possible rollouts.
+15:26
+And then you have the probability of that rollout times the utility of that rollout.
+15:33
+That's the expected utility. Okay, so now you just have to optimize the expected utility.
+15:37
+And the only way we kind of know how to optimize continuous functions in this class is taking the gradient.
+15:49
+So let's do that. So notice that we have a little bit of a problem here because we can't actually compute v theta or um gradient of v theta.
+15:56
+Exactly. Because this sum over I mean this is a very nice equation.
+16:07
+It looks very simple, but this is a sum over all possible rollouts. So this could be exponentially large.
+16:11
+So we have to approximate this. So in order to provide a framework for approximation we last time talked about the policy gradient theorem which is
+16:19
+basically a algebraic derivation that shows that the gradient of v theta can be expressed as an expectation of something.
+16:30
+What the expectation is that the rollout drawn from theta.
+16:41
+Okay. So this is just mathematically equivalent. And this is a times the utility times the gradient of the log.
+16:48
+So anytime you see an expectation um and you know you can't you can't compute it.
+16:55
+You can say well why don't we try to sample from this. So this is what reinforce does.
+17:02
+Um, it is a way to estimate this, um, policy gradient.
+17:08
+So this is the policy gradient. Um, you sample a rollout tau given by, you know, running the policy on the MDP, given the current policy.
+17:15
+And then you form this, this quantity, which I'm just going to define it as this gradient of J.
+17:28
+and this is equal to the thing inside the expectation. So I basically stripped off the expectation and replaced it with a single sample.
+17:36
+Um, and then you update the policy using the gradient.
+17:45
+So this is a gradient ascent because we're maximizing reward instead of minimizing loss.
+17:51
+Same idea. You take theta and you move in the a learning rate step direction of this this gradient.
+17:56
+Okay. So that's the reinforce algorithm. And reinforce is nice because it provides an unbiased estimate of the policy gradient.
+18:05
+Just like stochastic gradient descent for supervised learning provide an unbiased estimate of the actual gradient in math.
+18:14
+Basically this says expectation of this quantity is equal to the policy gradient.
+18:23
+Okay. And this is just simply Um, by kind of definition, if you look at this equation and this equation, you get this one.
+18:31
+Okay.
+18:44
+There's a subtlety which I'll just point out, but don't worry about it too much, is that this only applies to the gradient, not the not the function.
+18:45
+So you kind of have to take the gradient first and then you you approximate it.
+18:55
+All right. So so the next step is fine. Um I need to compute this gradient in reinforce.
+19:05
+And the again um, the you know, by a stroke of luck the transitions don't depend on theta.
+19:13
+So that means you don't need to know the MDP and the gradient of this probability of this trajectory.
+19:24
+Log probability of this trajectory is equal to the utility.
+19:31
+Times sum over all time steps of the gradient of each policy.
+19:35
+Probability of action given state. Okay so there's no transitions area anywhere.
+19:43
+So the interpretation of reinforce is that you're doing imitation on the agent's own rollouts weighted by the utility.
+19:50
+So remember imitation learning someone gives you a demonstration and you update your parameters to favor the the actions in that demonstration.
+19:59
+In reinforce you only generate your own demonstrations which sometimes are good, sometimes are bad.
+20:11
+And intuitively, if the utility is high, then you're going to basically update the um, you're going to move the gradient in favor of those actions.
+20:17
+And if the utility is zero or negative, then you're not or you're going to move away from those actions.
+20:28
+Okay. So a quick example. So this flaky tram problem.
+20:38
+So if you have this trajectory which you're in state one you walked and then you're in state two you've walked state three.
+20:44
+Take the tram. You're in state six.
+20:53
+Then the estimate of the policy gradient with respect to this is a particular tau is going to be the utility which is minus one, minus one, minus two.
+20:55
+It's minus four times each of the time steps. The gradient of this plus this plus that.
+21:09
+Okay. All right.
+21:17
+Any questions about reinforce or policy gradient or MDPs.
+21:22
+What is the question? Sorry the negative for what is the negative for.
+21:34
+The negative for. Is the utility. So if you look at this equation it's the utility of a particular rollout.
+21:38
+And in this case the utility of this rollout is minus four which is the sum of the rewards.
+21:45
+This counting is one here. Okay.
+21:52
+Any other questions. All right.
+21:59
+So reinforce is the simplest policy gradient method.
+22:07
+And in this lecture I'm going to try to improve on reinforce.
+22:11
+Okay. So how can we improve on reinforce. Well what is the problem with reinforce first.
+22:19
+So Uh, let's dive a little bit deeper into, um, why reinforcement learning is hard.
+22:27
+So it's hard because, remember, the agent has to collect its own data and rewards can be delayed.
+22:35
+And this is a really important fact. So the immediate reward doesn't tell you how good the last action was.
+22:42
+Okay. If you look at a trajectory, it's like state action reward, state action reward.
+22:51
+It might be tempting to think that the reward is associated with your action.
+22:56
+And clearly the reward depends on your action. But your actions have long term consequences.
+23:00
+Good life lessons. Um, so, for example, let's say in robotics,
+23:07
+your task is to put the potato in the pot and your state is this camera image and maybe some positions of your joint.
+23:13
+Um, your actions are simply the small motions of the gripper.
+23:21
+You might move, rotate, open, close, maybe have six degrees of freedom or something.
+23:26
+And then your reward is simply if one if the task was successful and zero otherwise.
+23:33
+So suppose you roll out and then your potato falls on the floor.
+23:40
+Okay. So what happened? What went wrong?
+23:45
+Was it the general strategy? Um, was it the grasp, uh, or the release?
+23:49
+Um, you have no one tells you, right?
+23:57
+So then you have to figure this out. Here's another example.
+24:01
+So some math. So your states are the problem and the solution you generate.
+24:04
+So far action is just generating the next token. This is your policy is like kind of a natural language sorry language model policy.
+24:09
+And then you get a reward one if your final answer is correct zero otherwise.
+24:17
+So you start doing so. Here's a problem. Solution.
+24:21
+Pair up the numbers. There are 100 pairs, so then I get 10,100.
+24:26
+Okay. Which is wrong okay. Because the answer is actually half of that.
+24:33
+And it should be 50 pairs, not 100 pairs. But again no one tells you this, right?
+24:37
+You just get wrong. So here's a question which which tokens or actions are to blame for this.
+24:42
+So let's see how we reinforce deals with credit assignment.
+24:53
+So here remember is the reinforced gradient. You're at a given policy defined by theta.
+24:58
+And then you do a rollout. You generate state action pairs.
+25:05
+And then you have your utility at the end.
+25:10
+And then every single action is weighted by the the same thing Okay.
+25:14
+So you have ten actions. Each of those ten actions is going to be either up weighted, down, weighted.
+25:25
+They all move together. And you know there is sort of some rhyme and reason to this because actions kind of collectively give you the result.
+25:31
+And if you have, you know, maybe a group project, well, everyone kind of gets the same grade and that's, that's how it is sometimes.
+25:41
+So, you know,
+25:50
+this is mathematically sound because we derive the policy gradient and we show that this was an unbiased estimate of the policy gradient.
+25:52
+So it works so you can sleep well at night. And the the idea is that after many, many rollouts the good actions do come out ahead.
+26:00
+Okay. So but still we this is not a great solution for the credit assignment problem because
+26:13
+it's sort of indiscriminately penalizes or rewards all the actions just the same.
+26:23
+So give you an example of why this might be a problem. Consider this kind of toy game show example.
+26:28
+Okay, so you start in S and then the first thing you the agent does, it has to choose a door.
+26:34
+So it either goes left or it goes right. So if you go left then you deterministically get ten points.
+26:41
+If you go right you determines to get one point okay. And then you end up in a.
+26:49
+And then now you go left. If you go left you get two points.
+26:55
+And if you go right you get one point. Okay.
+27:00
+So there's no randomness in the environment. But you know, the agent doesn't know any of the transition and rewards.
+27:04
+It only sees left right. So you imagine two doors.
+27:10
+You you have to just choose one and then figure out what happens okay.
+27:14
+Is it an example. Clear. All right.
+27:22
+So suppose that you do a rollout and you get.
+27:27
+So you choose left and you end up in a and then you choose right in your opinion.
+27:31
+So that's the utility of 11. Okay.
+27:38
+So you left and then right. Okay.
+27:41
+So that's you know not bad. And then what happens if you maybe you do another rollout and you choose right.
+27:46
+And then you do left and then you get a utility of three.
+27:53
+And you look at this and you say, hmm. Let's say from state A, I went right and I got 11 and it went left and it got three.
+28:00
+Which one's better? So this seems like it's better.
+28:11
+So if you're doing the policy gradient updates you would Update this policy at state A.
+28:17
+To favor right more than left. Whereas in fact, um, if you look at this which is better left or right?
+28:24
+Left. Okay. Left is always left is always going to be better in this lecture.
+28:35
+So just if you get confused, just say left. Um, okay.
+28:39
+So clearly if you happen to get these two rollouts then you would favor right instead of left.
+28:44
+Now in expectation. If you sample a lot of rollouts, then you'll realize that, um, left is better than right, but sometimes you could get unlucky.
+28:50
+Okay, so let's introduce some notation and try to, um, you know, run reinforce.
+29:03
+So here what I'm going to do is say there are two parameters theta s and theta a.
+29:10
+These are real numbers. And remember, sigma is a logistic function which maps a real value onto the interval zero one.
+29:16
+Okay, so this basically gives you a probability of left from state A and a probability of left from sorry state's and a probability left from state A.
+29:26
+So that's the only specification of a policy. And you initialize at zero which gives you um half for everything.
+29:38
+It's a uniform distribution. So if you let's say train we're going to train ten times.
+29:45
+We're going to run RL basically run this um, reinforce um learning algorithm on this MDP.
+29:55
+Um, this is what we, we get. So eventually, you know, the expected utility does go up.
+30:03
+Um, but it sort of, you know, it should be what's the actual best utility you can get.
+30:12
+12. Right. So this didn't really quite get 12.
+30:21
+I mean it's not bad but it's not the optimum. And you see kind of what's going on here.
+30:26
+If you look at the probability of going left from a um, this is you know, it's,
+30:32
+it says I'm going to go to uh, a and then it's sort of like does something kind of non-monotonic.
+30:38
+And the problem is that I can get stuck, right, if it chooses.
+30:46
+Right. Um, so if step one chooses always choose left, then every rollout has utility 11 or 12.
+30:51
+So whatever step two chooses is going to get pushed up by 11.
+31:00
+Because even if step two chooses right, it's still going to get rewarded by 11.
+31:06
+If A provided a step one does that. So if right kind of gets ahead early, then it's just going to keep on getting sampled.
+31:13
+So you're kind of getting stuck in that loop. Okay, so how should we fix this.
+31:21
+Any ideas. Okay.
+31:30
+There's an intuitive answer. And then there's a mathematical answer.
+31:39
+So we're going to take a little bit of a detour and talk about variance reduction.
+31:42
+And then we'll come back to this example.
+31:46
+So you can understand many policy gradients algorithms and in general like many RL algorithms through the lens of variance reduction.
+31:49
+And this can be a very powerful way to develop new RL algorithms as well.
+32:01
+So suppose we are doing this very simple task that has nothing to do with reinforcement learning.
+32:07
+We're just trying to estimate the mean okay, so here we have um random variable I that's drawn from some distribution P.
+32:12
+And we want to compute the expectation of f of I okay.
+32:23
+So so let's say we have um I takes on four values 0123.
+32:29
+And here are the probabilities 0.1.4.2 or 0.3.
+32:37
+And the function is points and it's minus four, minus six, six and eight okay.
+32:42
+So the mean that that we want to estimate in general this is unknown is 0.8.
+32:52
+It's simply the dot product of these two vectors. Right.
+33:00
+This is just a dot product okay. So an estimator formally is any random variable that tries to get close to mu.
+33:09
+Essentially, and each estimator has a bias and a variance, and also how expensive it is.
+33:19
+So here's the simplest estimator of mu. Um, this is kind of what reinforce does.
+33:28
+It just says I sample a single I and I return f of I.
+33:34
+Okay. So this is my estimator I sample from the probability.
+33:40
+So this is I drawn from p index drawn from probs.
+33:46
+And then I'm going to evaluate return f of I. So again might get minus four I might get six six.
+33:50
+Um and then I'm going to basically do this for many many samples.
+33:59
+Each of these plots is a kind of running average over.
+34:06
+As I add more and more points. The x axis is the number of samples I get out to 200 samples.
+34:12
+Um, I see that the, um, the dashed line is the actual mean.
+34:17
+The actual mean is 0.8. Um, and I basically each one of these lines is a possible kind of rollout if you, if you will.
+34:24
+So if you have very few samples, then there's going to be a lot of variance.
+34:37
+As the number of samples increases, the variance reduces. And eventually the variance goes to zero at a rate of one over a number of samples.
+34:41
+Okay. So the question is are this you think about an estimator.
+34:53
+The quality of the estimator is how much the variance can kind of go down.
+34:58
+Right. Okay.
+35:02
+So here's something um That you can do.
+35:07
+Let's say the estimator now samples five points instead of one point.
+35:12
+So I sample five points. I get the values and I just take the average.
+35:17
+Okay. So now every time I call the estimator I get a different value.
+35:21
+Um, and if I do the same thing here, you'll see that the variance has gone down right.
+35:28
+So this this is a lot higher variance than this plot okay.
+35:37
+So in some sense this is a, you know, a lower variance estimator. Of course it's more expensive because I sampled five times.
+35:44
+But so there's no free lunch here. Yeah. How is different than estimator.
+35:51
+What. But then you do it a five times as many iterations. Yeah.
+35:57
+The question is how is this different from estimator one. Except for just doing it five times?
+36:00
+Um, it's basically the same estimator. I'm just a colony estimator.
+36:04
+You can think of it as a black box. It can do whatever it wants. It's just a random variable.
+36:08
+Yeah. So here's another estimator is I'm going to um, uh, add noise, mean zero noise.
+36:13
+So what I do is I sample one, um, and then I'm going to add mean noise with, you know, standard deviation ten.
+36:25
+Um, and so this is not a thing you would do normally in practice.
+36:38
+But um, my point is that you the variance is increased, but this is still an unbiased estimate and it will converge to the right answer.
+36:46
+I'm just giving you intuition for different types of estimators in their variance.
+36:57
+Okay. Finally this now this is something to pay attention to.
+37:02
+Um here's a trick for variance reduction.
+37:07
+Um, sometimes it's called a control variance. Uh, I guess later we'll see how this is kind of based.
+37:12
+Baselines and reinforcement learning. Um, suppose we have this magic function offset and it has mean zero.
+37:19
+So, um, you draw an I, you value an offset.
+37:30
+On average it's zero. Okay.
+37:35
+So a little bit of math shows you that if I have an estimator which is let's fy minus offset I in expectation,
+37:40
+this is equal to expectation of FY minus expectation of offset by linearity of expectation.
+37:52
+And then this is equal to expectation of f fy because by assumption this expectation is zero.
+38:00
+Okay. So phi minus offset I.
+38:09
+Is also unbiased. So you can think about this as a recipe for creating unbiased estimators.
+38:12
+So if you have already unbiased estimator phi and you find some other random variable that is um mean zero, then you can just add it.
+38:20
+Okay. So why bother with this. So here is something interesting.
+38:33
+So suppose I have these offsets minus six, minus six, six and six.
+38:40
+Okay so I'm going to sample I drawn from P and then I'm going to do phi minus this offset I.
+38:48
+Okay. And then um and then I look at the the variance.
+39:00
+So notice that the variance is super small now. The mean is still the same I haven't got it.
+39:08
+I don't have an incorrect answer but the variance is a lot more reduced.
+39:16
+Okay. It's magic. So okay you ask.
+39:24
+Okay. Intuitively. Um, actually, maybe I'll ask you this.
+39:29
+Why? Why is this the variance gone down so much? Negatively correlated.
+39:33
+Uh, there's something about correlation for sure. Yeah.
+39:43
+In this. So let's take a look at these offsets. Actually let's take a look at fi.
+39:47
+Right. Fi is, uh what is it?
+39:53
+Um, minus four, minus six, six and eight.
+39:57
+Right. So the first two entries are negative. The last two entries are positive.
+40:01
+Okay, so what I'm doing here is.
+40:07
+I'm sorry. I'm, uh. Let's see.
+40:12
+Where is it? I'm sort of trying to match this, uh, sign here.
+40:16
+I'm trying to say these are negative. These are positive, but I can't just put whatever I want here.
+40:21
+It still has to be mean zero, but I'm trying to kind of nudge this in the direction of what the.
+40:26
+Yeah. Yeah, they're positively correlated in this case because you're subtracting.
+40:34
+Yeah. Um, but I'm trying to kind of nudge these values towards the mean if that kind of makes sense.
+40:38
+Right. Because here, I mean, no one asked where I got these from.
+40:48
+Some someone from uh, on, I gave you these, um, because the mean we kind of know it's 0.8, so it's kind of close to zero.
+40:52
+So the source of the variance is that all these individual values are far away from zero.
+41:03
+So I'm adding these offsets to kind of bring them closer to zero or closer.
+41:07
+In general you want to bring them closer to the mean. All right.
+41:13
+So hold on to that trick. We'll come back to this in the case of reinforcement learning.
+41:27
+But first let's go back to um improving the reinforce algorithm.
+41:32
+Okay. So remember the policy gradient goal is to compute the policy gradient.
+41:39
+And remember the the which is the the gradient of the expected utility.
+41:47
+So reinforce is just one way to do it. You sample a rollout and then you compute.
+41:56
+Use the utility of the rollout to weight. Each time step.
+42:03
+And the problem as we discussed. Is that the utility of the entire rollout is applied to every action.
+42:09
+And so can we find something better. And remember this two step game show here.
+42:14
+Um, we have. If you have go left and then you go right.
+42:24
+You get a utility of 11. And if you evaluate the policy estimate of the policy gradient it'll say this
+42:31
+11 I'm going to bump up the left here and I'm going to bump up right here.
+42:38
+Okay. So it says great right. That's a great action because overall I got 11.
+42:47
+Um and intuitively you know this.
+42:55
+You should feel maybe this action shouldn't get credit for the ten that came before it, right?
+42:59
+It's really this left give you this ten and this right give you this one.
+43:07
+But then wait. I just said before that you can't just take the reward right after action and associated with that as the reward of that action.
+43:14
+But then taking the whole the utility is also not good.
+43:28
+So what should you do? Yeah.
+43:32
+Can you get the reward after each step? You can get the reward after each step.
+43:48
+But the reward if each step is not indicative of how good that action is, because there's stuff in the future that might happen.
+43:54
+Yeah. Sorry. You need the utility.
+44:05
+You need the utility. I'm guessing you're going to offset it back to utilities.
+44:10
+Yeah. The offsetting will come later, but let's let's make some progress here.
+44:16
+So the general observation here is that action that you take at time step T doesn't affect the rewards before timestep T.
+44:21
+Right. So if you think about credit assignment, an action right today, um, has no effect on the past, right?
+44:31
+You can't influence the past. So you shouldn't take credit for it.
+44:40
+So here's the key idea. We're going to use the future utility from step T, okay.
+44:46
+So remember the future utility. We saw this in model three Monte Carlo.
+44:52
+UBT is the reward at timestep t, plus the discount of the next reward, plus the discount squared of the next next reward, and so on and so forth.
+44:58
+And then what I'm going to do now is simply replace this utility of the entire rollout with Utt at timestep t, okay.
+45:09
+So if I compare this is Utah and this doesn't depend on T, it's just for all time steps.
+45:20
+And now I replace it with Utt which does depend on the time step.
+45:29
+Okay. So this is basically saying that this action is going to kind of be responsible for um,
+45:36
+all the utility at that time step, which includes all the rewards that I'm getting downstream.
+45:47
+Okay. So in the context of this example, remember the rewards.
+45:53
+Suppose the rewards are ten and one, um ten and one here.
+45:58
+Then the future utilities are you. Zero is ten plus one which is 11.
+46:04
+And U1 is just one. Okay, so if I use future utilities then the update is going to look at uh like 11 plus one.
+46:10
+Okay. So this feels more correct because now the the weight on right is only one instead of 11.
+46:26
+Okay. So. Any questions about that.
+46:42
+Okay. So now let's implement this by changing the reinforce algorithm.
+46:50
+So I'm going to define this future utility which is a which is an agent.
+46:55
+And if I the agent gets an action it calls incorporate feedback.
+47:00
+And um I'm going the piece of feedback is s left a.
+47:05
+So I'm going to go incorporate feedback. Um I'm going to append it to the rollout.
+47:11
+And then when I'm at the end of of the, the rollout, um, let's see, what am I going to do is I have my utilities,
+47:18
+which I'm going to compute from the back to the front, just like I did before.
+47:31
+So I'm in state A, I took the action right.
+47:37
+I got a reward. One. The utility at that time step is also one.
+47:41
+And then here is the same as a reinforcement reinforce algorithm I have my feature representation of the state.
+47:46
+I compute the cross-entropy loss against the sorry I.
+47:56
+Here I also compute the the logits from the model, which is a.
+48:03
+This basically specifies the distribution over the actions.
+48:07
+I compute the target, which is in this case going to be right.
+48:11
+And then I have the loss which is going to be utilities times the cross entropy okay.
+48:18
+And you should think about cross entropy is basically the the minus of the log probability.
+48:29
+Okay. So then I go to state's I took a left here I got a reward of ten.
+48:38
+The utilities here however is 11 because it's ten plus one and then I encode the stage I feed forward through the model to get logits.
+48:45
+I form the cross-entropy with a target, and then I, um, you know, add that to the loss.
+48:56
+Okay. And then I having the constructed loss function, I compute the gradients and then I update.
+49:04
+Okay. So everything here is exactly the same as what we did for reinforce.
+49:16
+The only difference is that is basically this one part which is instead of using the utility of the entire rollout,
+49:22
+I'm using utilities T, which I'm computing kind of on the fly here.
+49:32
+Okay. So let's see how this does.
+49:43
+So Here. We see that as you roll out this.
+49:48
+Using the future utility does actually get to 12 and it's a lot better.
+49:54
+And you look at this probability of left from a.
+49:59
+This also is very nice. Whereas before it was doing weird things.
+50:03
+So this is a very simple example that shows how in principle reinforce converges is does the right thing.
+50:10
+But in practice it's far inferior to something that is a better estimate of the policy gradient.
+50:20
+Okay. So let's examine the the rollouts, the gradients of a rollouts a little bit more carefully.
+50:36
+So here what I'm doing is I'm going to.
+50:44
+um, look at all the rollouts.
+50:49
+So there's only four rollouts in this very simple example.
+50:54
+Um, left left left, right right left and right left. Each of them has probability 0.25.
+50:58
+And each of them comes with a particular utility. Okay.
+51:05
+So I'm going to basically in close form uh kind of compute the the gradients as at zero.
+51:09
+So imagine I start out I'm just trying to understand what the algorithm is doing, compare and reinforce and utility.
+51:19
+So each of these rollouts has probably 0.25. So if you look at step two so reinforce gradient is between -5.5 and 6.
+51:27
+Okay. So this is this is the second thing is the gradient with respect to theta a.
+51:41
+um, so this is, you know, a lot more variance.
+51:48
+Um, whereas the using the feature utility, the, the gradients are much more kind of lower variance.
+51:53
+Okay. And if you look at the mean and variance of this, this estimator.
+52:09
+So this is the the mean. The means are the same.
+52:14
+Right. Because all these estimators are unbiased so far.
+52:18
+But the variance was very high before. And now it's lower at least for theta A.
+52:22
+The variance for the first step is the same because it's it's still there's nothing before it.
+52:28
+Yeah. Uh, going back to the gradients, can you explain how these are calculated?
+52:36
+Uh, the question is how are these gradients calculated?
+52:42
+So I don't have the derivation here, but the idea is that you go back to this equation and then you.
+52:45
+This is basically in this case it's a linear model.
+52:54
+So this is equal to the sigmoid of the parameters.
+52:58
+Um and then you just do the calculus and you compute it.
+53:03
+Yeah. And if you're curious this is actually computed from code.
+53:12
+So you can also look at the code to see how it's done. Okay.
+53:16
+So this is great. So use feature utility instead of the utility of the entire rollout.
+53:23
+Notice that this is not a panacea. So in particular when the reward is delayed then this actually doesn't do anything.
+53:30
+So for example in the math example the only reward you get is at the very end.
+53:40
+Did you get the answer correct? And in this case, sadly, the future utility is exactly the utility.
+53:44
+Okay, so it doesn't always work. It doesn't always help, but there's at least some examples where it does.
+53:53
+And the examples where it does is that there's sort of plentiful reward that's doled out along the way.
+54:02
+And that allows you to basically, for a given action, kind of ignore the variance of the past rewards and focus on the future.
+54:08
+Okay. So that's idea number one, future utility. The second idea is idea of baselines.
+54:21
+Okay. So here's another game show. So here um, there are I guess two doors or they lead to different rooms now.
+54:31
+Um, so you can go left. And if you go, uh, left.
+54:42
+Um. Well, I guess if you go left, then, um, you know, that's that's that you end up in a,
+54:51
+um, and in room A left will give you 11 points, and right will give you ten points.
+55:02
+Okay. And if you're in room B, left gives you two points and right gives you one point, everything is again determined is sick.
+55:12
+So the optimal thing to do is go left is always better.
+55:26
+Like I said, um, so you go left and then you go left again.
+55:29
+And that'll give you 11 points. And notice that even if you go right, it's still better to go left after that.
+55:34
+Okay. So he asked. Well, what can be so hard about this?
+55:43
+You're just learning to go left. All right, well, let's see what happens.
+55:49
+Um, suppose you do roll out. Because remember, your reinforcement learning.
+55:53
+You don't know what's going on. So you go left and then you go right, and you get a utility of ten.
+55:57
+And then you go right and you go left and you get a utility of two.
+56:05
+Right. So this gives you ten. This gives you two.
+56:10
+And then you're you look at this. And you. Which is better.
+56:14
+Right or left. Right.
+56:19
+Right is better according to these two. Right. If you didn't know any better, you would say.
+56:24
+Oh, right. Is. Yeah. It's great. It's ten. So this also doesn't seem seem good.
+56:28
+Hmm. Notice that future utility doesn't help here at all, right?
+56:37
+Because a reward only comes in the final step. So it's not an issue of a credit assignment to the appropriate time step.
+56:41
+It's something else. Okay.
+56:49
+So intuitively what's going on here is that in both rooms left is better by 1.11 over compared to ten to comparative one.
+56:55
+The only difference is that it's the rooms that are sort of lopsided.
+57:07
+A is just much better. It's much better to be in A than to B and B, right?
+57:12
+But if you look conditioned on being in a room left is better.
+57:17
+So it's somehow, you know, intuitively what's what's happening is that if you're just rolling out,
+57:23
+you're sort of comparing A and B, you shouldn't be comparing A and B. At least directly.
+57:29
+So let's try to fix this using this offset trick. So I want to subtract something with mean zero to reduce the variance without adding bias.
+57:37
+Remember that was a trick. So how do you find the offset with mean zero for policy gradient.
+57:47
+Okay so remember the policy gradient. Actually you don't have it handy.
+57:55
+But um uh so what does it mean.
+58:00
+Okay. So here is a general identity. Um, there's going to be some math and derivations.
+58:03
+I'll try to go through it carefully. That'll give us a very convenient recipe for constructing these offsets.
+58:09
+Okay. So this is the idea of baselines. So let BS be any function that only depends on the state.
+58:18
+And in particular it doesn't depend on action okay.
+58:25
+So it can be anything.
+58:30
+Um then I claim That the expectation over next actions drawn from pi of the gradient of log pi times BS equals zero for every state.
+58:33
+So this, you know, immediately might not be obvious.
+58:51
+And it's kind of a remarkable fact because this is for all BS and this is for all states.
+58:56
+And if I can do that, if I can convince you that this is true, then your offset is just basically what's inside the expectation, right?
+59:02
+So I can have this quantity, I can just like add it or subtract it, whatever and still have the same kind of policy gradient.
+59:11
+So there's a sort of an analogy analogy here with heuristics in Acer Star Search.
+59:23
+Right. Remember in a star, there was this idea that we can use a heuristic to improve the efficiency of an approach without changing the correctness.
+59:29
+And how well that works depends on your ability to construct heuristics.
+59:39
+So you can think about BBS is kind of a heuristic. It's trying to reduce the variance.
+59:45
+But this guarantees you that no matter what heuristic you you use here, you're still actually going to be unbiased.
+59:50
+All right. So I'm going to prove this identity. It's going to be um, you know six lines.
+1:00:01
+So let's see. Okay. So I claim that expectation with respect to A of BS is equal to BS.
+1:00:09
+Okay. Because um, this is this doesn't depend on a.
+1:00:21
+So this is just a constant and constant can come out.
+1:00:26
+Okay. So hopefully you're convinced of that. Take the gradient of both sides with respect to theta.
+1:00:30
+So this doesn't depend on theta. So it's zero. This is just the gradient.
+1:00:36
+I'm going to write this expectation out in terms of a summation over the the probability of each action times vs.
+1:00:43
+So this is just the definition of expectation. I'm going to move this gradient inside because it's it's linear.
+1:00:53
+And now remember this trick that we use in the policy gradient theorem.
+1:01:06
+But we're using it back. Actually it's the same trick.
+1:01:11
+The gradient of some distribution is that distribution times the gradient of the log of that.
+1:01:16
+And this just comes from the chain rule. And the fact that derivative of of of log of x is one over x.
+1:01:21
+Okay. So now I can package this up into an expectation again, and then that's it.
+1:01:31
+Okay, actually this is basically the policy gradient theorem, just in a different form.
+1:01:41
+Okay. Any questions about the identity or the proof.
+1:01:51
+So now I can define any b of S. And then I can just use this quantity as a as a kind of a offset mean zero offset.
+1:01:56
+Okay let's move on. So here is a key idea of baselines is that take your RBS whatever it might be.
+1:02:13
+And I'm just going to subtract it from the utility.
+1:02:23
+Okay. So before I just had, um, if I had the using the future utility.
+1:02:29
+It's the sum of these gradient of log policies times UBT.
+1:02:38
+And now I'm replacing UHT with UHT minus B of EST.
+1:02:43
+And intuitively you can think about UHT as a random variable right.
+1:02:50
+UHT is whatever utility you happen to get at time step T.
+1:02:53
+And this is highly variable. If I can sort of off set that in a way to reduce the variance, then I'm going to have a better kind of estimate.
+1:02:58
+So now what b b of s. What should be of s b every time b2 sorry average of the average of the utility.
+1:03:08
+So that is basically right.
+1:03:20
+There's a question of how you define the average. Um so I'll talk about this.
+1:03:23
+So there's a concept in reinforcement learning called an advantage. Okay.
+1:03:29
+And the advantage measures how much better is a particular action than the policy average action from a given state.
+1:03:34
+So an advantage. S a is defined as q of s a minus v of s.
+1:03:41
+This could be for the optimal policy, but it could be for a given policy. Um and remember that q of S a is the value having taken an action.
+1:03:48
+And v of S is the value of not having taken action, but of respect to a kind of policy.
+1:03:58
+Okay. So this allows you to kind of you can think intuitively.
+1:04:08
+Now the difference between these two should be small and kind of largely attributed to the action a.
+1:04:11
+So if you think about credit assignment, this is as close as you can get to credit assignment.
+1:04:21
+Because the only difference between these is really the action a and you're taking account everything kind of in the in the future.
+1:04:26
+Okay. So we can compute these quantities but you can s approximate them.
+1:04:37
+So you can take the Monte Carlo approximation.
+1:04:43
+So UBT is already a unbiased approximation of Q of say for the given policy.
+1:04:47
+And now you can say that b of s t if you you can also estimate this using the value of the current policy.
+1:04:56
+So here I'm not going to show you how to estimate V's.
+1:05:09
+Um that's going to be actually TD learning which we'll talk about next week.
+1:05:13
+Um, but hopefully I just want to make sure that the kind of intuition here is clear.
+1:05:17
+Okay. So just to kind of remind us, we started with this idea that different states kind of have are just, on average, better or worse, right?
+1:05:26
+It's much better to be an A than to be and be. And so and then we had this idea that you can add define any BS.
+1:05:38
+Um, and that will be that will work. This basically says that well let's fine.
+1:05:50
+We can define any BS. I think a good BS would be to define it as the value, because then you get something that looks like the advantage.
+1:05:57
+Yeah. Um, going back to the proof is the gradient taken with respect to high end VMs.
+1:06:07
+The question is, is the gradient taken with respect to pi or v of S.
+1:06:16
+The gradient with respect to theta and only pi depends on theta B it doesn't depend on theta.
+1:06:22
+So it's like a constant. It's a constant. Yeah. Okay.
+1:06:28
+So this is what is going to happen when you're doing baseline.
+1:06:37
+So the agent will now be optimizing this policy.
+1:06:41
+But it will also be it has to estimate the values somehow of the states.
+1:06:46
+And if it can estimate the values of the state it can. Now, um, I can help you learn the policy better.
+1:06:52
+Okay. So let's walk through this example here. So remember this.
+1:07:03
+There's two rooms here. Um the policy is going to be a distribution.
+1:07:09
+The probability of left given s a and b.
+1:07:15
+So there's three numbers I have to learn. Um So again there's four rollouts.
+1:07:19
+And I can compute um the value of the different states.
+1:07:28
+So the value of a is what is the probability of left.
+1:07:36
+If I go left I get 11. If I go right I get ten. So the value of room A is 10.5.
+1:07:40
+Room B has value 1.5. Um. And then the value of s is a six which is the average over those two.
+1:07:46
+Okay. So now I'm going to actually try three things.
+1:07:57
+One is I'm just going to use the future utility. The second thing I'm just going to use a constant baseline.
+1:08:01
+So here is just vs this is just going to be six is the value of just you know the game.
+1:08:09
+And then I'm going to use a state dependent baseline which is um UT minus the value of the current state, which is going to be either A or B.
+1:08:17
+Okay. So let's see what the gradients look like here.
+1:08:30
+So remember left is always good right. And these are the probability of left in state's A and B or at least the logits.
+1:08:37
+Um and so positive numbers if you see positive numbers that's good.
+1:08:48
+Pointing you in the right direction. Okay. As we look at this table. So there's four rollouts each with probability 0.25.
+1:08:53
+And if you look at um what um future utility does um, sometimes you, you push up a left and sometimes you push down left.
+1:09:01
+Okay. And just to interpret this. So if you go left left then I'm going to say aha I got what was it 11.
+1:09:21
+That's great. But if I go left right I'm going to say r right is good because I got ten.
+1:09:29
+So that's going to push down right. And so on and so forth.
+1:09:36
+So you know whatever action we get sampled gets pushed up in the future.
+1:09:42
+Utility. Now if you use a constant baseline then it sort of fixes the, the probability um, the direction of s right.
+1:09:47
+Because here all these are positive. It's basically saying um positive is left is good right.
+1:09:58
+Whereas here what's going on is before you if you sample it right you would reinforce right.
+1:10:05
+Okay. And the reason for that is if I went right I'm still getting positive reward.
+1:10:14
+So it's like oh, okay. That's right. Isn't too bad. But the baseline says, wait, wait a minute.
+1:10:21
+V of S is six if you're getting two. That's actually below average.
+1:10:29
+And I want to downgrade that. Okay.
+1:10:33
+So you have the information of how much X reward you're expecting.
+1:10:37
+Then you can sort of offset that and have a more refined estimate.
+1:10:42
+Is that a question. Oh okay. Okay.
+1:10:46
+And state dependent baseline is even better because all of these are positive now
+1:10:50
+because and that means everything is kind of pointing up to um to to left right.
+1:10:55
+Basically what's going to happen is that, um, remember the value of a is 10.5.
+1:11:05
+Value B is 1.5 in this in this case.
+1:11:12
+Um, so if you go to. right, you'll say.
+1:11:17
+Before you would say, oh, ten. That's great.
+1:11:22
+But but because you're offsetting by the value of a which is 10.5, you'll say, actually ten is under what I expect here.
+1:11:25
+So therefore I should actually downgrade this not upgraded. Okay.
+1:11:36
+And then mathematically you can compute the variance of these estimates.
+1:11:44
+The means are all the same because we haven't messed with the math and the variance.
+1:11:51
+If you use the state independent baseline then the variance goes down.
+1:11:56
+But it goes down even more for A and B if you use the state dependent baseline.
+1:12:01
+Okay. All right.
+1:12:10
+So that's baselines. That's the second idea.
+1:12:14
+Okay. I'll give you one more idea. And this is bootstrapping.
+1:12:20
+It's actually an idea you've seen before. Um, so so far we are.
+1:12:24
+Now we have, um, using future utility. We're using the space lining.
+1:12:30
+You know, we're all doing pretty well here. Um, now, here's one observation.
+1:12:35
+The future utility is a kind of Monte Carlo average of the rollout.
+1:12:44
+And one thing we noticed before is that in order to update, you have to wait until the end of the rollout to compute UBT and update the parameters.
+1:12:50
+So remember, in value based RL model three, Monte Carlo uses UBT.
+1:12:59
+Um but we introduce Sarsa which is uh uses the actual model itself to get weights.
+1:13:05
+Okay. So this is a key idea of bootstrapping. You use the model to as a substitute for UBT.
+1:13:16
+So in the context of policy gradient what we're going to do is we're just going to replace UBT with some estimate q hat of state.
+1:13:25
+And now the update looks like this. So this looks even closer to the vantage function from before.
+1:13:34
+So this is known as a class of methods called actor critic.
+1:13:42
+And the actor here is the policy that we care about to learn.
+1:13:46
+And the critic is an estimate of the values of the different states in actions.
+1:13:50
+And this tells us how we're doing. Okay, so here's a picture.
+1:13:57
+You're actor you're optimizing your policy actor.
+1:14:04
+And then you're using the critic to define the advantage.
+1:14:08
+Okay, so if you look at how far we've come before, we were just saying this term was U of Tau.
+1:14:16
+That's like very, um, indiscriminate.
+1:14:22
+Um, and then we replaced it with UT and then we replaced it with UT minus V, and now we're replacing it with q minus v.
+1:14:24
+So we're getting better estimates of trying to get better estimates of the value of this action,
+1:14:33
+which is the whole point of kind of credit assignment. Okay.
+1:14:42
+So here is another game. This is the third game.
+1:14:46
+So um, you're starting to say s you go left, you get one point.
+1:14:50
+If you go right you get zero points and then you just spin, uh, you know, I guess flip a coin,
+1:14:55
+whatever your favorite source of randomness is, and you either get 20 points or zero points, and that's kind of out of your control.
+1:15:03
+All right. So, um, let's actually kind of quickly go through this since I'm low on time.
+1:15:16
+Um. So I'm going to compute the, uh, the value here.
+1:15:24
+Actually, let me just kind of jump. Uh, okay. So, um, as before, I compute the value of a, and I compute the value of s.
+1:15:32
+Now notice in these examples I'm just computing the actual value.
+1:15:41
+In practice you would have to estimate them. So I'm just this is not an you know kind of a kosher algorithm, but it's simpler to do this.
+1:15:45
+Um okay. So the value of a is ten and the value of s is 10.5.
+1:15:54
+Okay. So if you use just baseline then what you would do is you subtract off a value of s which is 10.5.
+1:16:01
+Um, Which, you know, now the problem with U0 is that it sort of includes the luck of the spin, right?
+1:16:11
+U0 is what you happen to get on this on this trial.
+1:16:19
+So sometimes it would be 21 and sometimes it would be, you know one.
+1:16:24
+And that introduces a lot of variance.
+1:16:29
+But if you use the critic if you're actually able to estimate Q, then it basically averages out the spin, right?
+1:16:32
+So um, you see that the variance is.
+1:16:41
+Well, in this case I'm using the actual critic. So the variance is zero whereas before the variance is 25.
+1:16:45
+In general this you would replace it with estimate. And you hope that would be close to this quantity.
+1:16:53
+Okay. So the basic idea here is that instead of using Utt, which is the utility of my particular trajectory,
+1:16:59
+I'm only I'm using basically only the, the expectation.
+1:17:10
+So if I know that there's a spin and on average there's going to be ten.
+1:17:17
+I'm just going to put ten instead of having it. Sometimes be zero and sometimes E20.
+1:17:20
+Okay. Um, so just quickly I'm not going to.
+1:17:29
+This is not going to be you're not going to need to know this, but just for your own edification.
+1:17:33
+So PPO proximal policy optimization is a very popular algorithm that's used in reinforcement learning,
+1:17:39
+especially for language models, but also robotics. Um, this is basically what I talked about, which is the actor critic algorithm.
+1:17:46
+There is some other, um, reweighting and clipping that's used.
+1:17:55
+Um, but I'm not going to have time to go through that. Um, let's see, the final thing I'll mention is a set of critic free algorithms.
+1:18:01
+So bootstrapping was basically introduced to critic.
+1:18:13
+That allows us to reduce the variance and get us better estimates of the utility.
+1:18:17
+Critic free is in some sense making it kind of much simpler, because actual critic methods require estimating these value functions.
+1:18:22
+Right. And if you think about it in the context of language models, um, you know, these functions are actually themselves language models.
+1:18:32
+And you have to often keep two big language models in memory while you're doing reinforcement learning.
+1:18:41
+And that's no fun.
+1:18:47
+So so there's this key structure that you have in language models that you don't have generally in robotics is that you can reset the environment,
+1:18:48
+right. Think about a math problem. I have the prompt. I can basically roll out from that prompt and generate multiple solutions.
+1:18:58
+Whereas in robotics, especially if it's a kind of a single trajectory. You you can't reset.
+1:19:06
+And even if you try to reset, there's the logistics to how you how you do that.
+1:19:11
+And also you might not get exactly the same state. It might be off by a little bit.
+1:19:16
+So in the case we have the ability to reset then you can estimate these advantages from rollouts.
+1:19:21
+So now we're back to just having the agent and no critic.
+1:19:29
+And so this is there's two algorithms I'll just mention.
+1:19:33
+One is this leave one out. Reinforce the leave one out.
+1:19:37
+And it says given a prompt I'm going to just sample g responses from this.
+1:19:41
+And that'll give me G utilities. And then how do I construct a baseline.
+1:19:48
+Well the baseline is going to just be the average utility of the other G minus one responses.
+1:19:55
+Okay I can't use the one itself because then because the the baseline is not supposed to depend on action,
+1:20:03
+but it can depend on other actions that I didn't take.
+1:20:10
+And then I can basically take the utility of the response I minus sort of the average kind of response.
+1:20:14
+And then it can update. Okay.
+1:20:22
+So this has the intuition that, um, you know, if I, let's say output and action a rollout and I get some reward,
+1:20:28
+well, you know, in some sense for, um, you know, maybe this is an easy problem and I am getting more reward.
+1:20:39
+Um, basically. Okay, you can think about this.
+1:20:51
+Uh, this baseline is measuring how the difficulty of the problem.
+1:20:55
+Okay, so what I want to do here is to contrast, like how good is this response to the average response.
+1:21:00
+And if it's better than average response, I'm going to say it's good. If it's worse than average response, I'm going to say it's bad.
+1:21:06
+So it gives us this kind of contrast of flavor. Um, and then there's another very related algorithm called group relative policy optimization.
+1:21:12
+Um, gRPC. Um, and it's it's basically the same kind of idea.
+1:21:23
+Let me just jump to the equations here.
+1:21:29
+Um, this is actually not a valid, um, you know, an unbiased estimate, but it's it seems to be what people use in language models.
+1:21:33
+So here the main difference is I don't leave one out and also divide it by the standard deviation.
+1:21:42
+So that if some in some problems I'm getting like 100 points.
+1:21:47
+And sometimes I'm getting, you know, one point, then it sort of normalizes the two.
+1:21:52
+Okay. Um cool.
+1:21:58
+So to summary summarize the whole game is of policy.
+1:22:02
+Gradient methods is you want to find a good estimate of the policy gradient.
+1:22:07
+Okay. And we started last time with reinforce which is it works.
+1:22:13
+But we did three things to make this better.
+1:22:19
+And both of them can be either seen through the statistical lens of variance reduction or better credit assignment.
+1:22:22
+You can use the future utility instead of using the whole rollout.
+1:22:29
+Use baselines which says is this action good relative to other actions from the given state?
+1:22:33
+And you can use bootstrapping, which says, I'm going to think about not just my current rollout, but possible other rollouts I could have seen.
+1:22:40
+Okay. So that concludes this part on MDPs and reinforcement learning.
+1:22:50
+Next time we're going to talk about games in particular where there's actually adversaries in your environment okay.
+1:22:55
+See you next time.
+1:23:01
+

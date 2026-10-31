@@ -1,9 +1,14 @@
 {
-  "_comment": "Regression floors for the reinforcement_learning lecture, scored on all labels in gold.py. Set slightly below current results (10s: 74%, 30s: 87%, 60s: 97%, median 6s). When a change genuinely improves accuracy, raise these in the same commit so the bar only goes up.",
-  "reinforcement_learning": {
-    "min_within_10s": 0.70,
-    "min_within_30s": 0.85,
-    "min_within_60s": 0.95,
-    "max_median_err_s": 8
+  "_comment": "Regression floors. 'desc_hide' = the default aligner, scored on data/<lecture>/labels.json over clickable (non-@hide) lines; floors sit about 3 points below the results when they were set (2026-10-30). 'previous' = the --no-desc-hide aligner on the original reinforcement_learning labels in gold.py, unchanged. When a change genuinely improves accuracy, raise these in the same commit so the bar only goes up.",
+  "desc_hide": {
+    "reinforcement_learning": {"min_within_10s": 0.80, "min_within_30s": 0.93, "min_within_60s": 0.97, "max_median_err_s": 3},
+    "games": {"min_within_10s": 0.77, "min_within_30s": 0.90, "min_within_60s": 0.94, "max_median_err_s": 3},
+    "improved_policy_gradient": {"min_within_10s": 0.74, "min_within_30s": 0.90, "min_within_60s": 0.94, "max_median_err_s": 8},
+    "deep_learning": {"min_within_10s": 0.72, "min_within_30s": 0.86, "min_within_60s": 0.94, "max_median_err_s": 3},
+    "backpropagation": {"min_within_10s": 0.70, "min_within_30s": 0.92, "min_within_60s": 0.97, "max_median_err_s": 7},
+    "linear_regression": {"min_within_10s": 0.82, "min_within_30s": 0.95, "min_within_60s": 0.96, "max_median_err_s": 3}
+  },
+  "previous": {
+    "reinforcement_learning": {"min_within_10s": 0.70, "min_within_30s": 0.85, "min_within_60s": 0.95, "max_median_err_s": 8}
   }
 }

@@ -1,0 +1,1430 @@
+It's not showing up. Oh, is it this?
+0:02
+Yeah. Thank you for that.
+0:12
+Okay. All right. All right.
+0:17
+You came in or did you have that feeling? I will, is it this one?
+0:25
+All right. Um. I think they're coming down.
+0:37
+Is it not? It was working last time, so I don't quite understand.
+0:53
+And. What I'm supposed to plug in?
+0:59
+I was on this side, so. So which 1 a.m. I supposed to plug in?
+1:10
+So I plug this in, and I don't think it seems to work.
+1:16
+I have to look up the rest. Because I've done it.
+1:21
+Did you use, like, the matrix? Yeah. Yeah. I mean like. Oh, actually.
+1:30
+Wait. Wait a second. Maybe. Did that work?
+1:35
+Do you see anything? No, I don't think my computer's recognizing what's happening here.
+1:41
+So. Because earlier, the instructor in the morning had to go between both of them, so.
+1:48
+Oh. Uh. So how does I.
+1:56
+Oh, okay I see. I can maybe just plug this directly in.
+2:01
+Let's try this. Do you have HDMI?
+2:06
+Um. Do I? Yes. Say yes.
+2:11
+I have it on this side. Because if that one doesn't work, then maybe we can use this one.
+2:15
+Okay. Yeah, that should work. Okay.
+2:24
+Can you see it now? No. Oh. All right, there you go.
+2:31
+Okay. All right. Thank you, thank you. Thank you, thank you.
+2:35
+Okay. Just on time. Okay, let's get started.
+2:53
+So welcome back everyone. So in the last lecture I gave a general overview of AI.
+2:58
+And then we started talking about tensors and what we're going to do in the last lecture.
+3:04
+And this lecture is start building up the foundations and building blocks.
+3:10
+Um so we talked about tensors. These are the atoms, if you could call them of modern machine learning.
+3:14
+They're used to represent everything from data to parameters to activations.
+3:22
+And we also talked about IOPs, um, which is a library to make the computation more legible.
+3:27
+Um, so in ops, I know is an unfamiliar thing to many of you.
+3:35
+So I want to spend a little bit more time kind of reviewing and just getting more familiar with this concept.
+3:38
+And then in the rest of the lecture I'm going to talk about gradients, backpropagation and do linear regression.
+3:45
+So there's going to be a lot of content. But we're I think what's exciting is that we're going to build up from the ground up.
+3:50
+Okay. So let's just kind of review tensors. So a tensor has something called an order.
+3:58
+Sometimes it's also called a rank. But I find that confusing because it's different from a rank of a of a matrix.
+4:06
+So we'll just call it an order. So zero order tensors or order zero tensors are scalars.
+4:11
+Um just numbers. Um, order one.
+4:19
+Tensors are vectors. These are lists of numbers. Um, order two, tensors are matrices, and order three tensors are called order three tensors.
+4:23
+Um, so they're kind of visualized like this,
+4:34
+where every element of that tensor is something like if you index by the zero, two two and you get the value out okay.
+4:38
+So order is the number of axes of a tensor. And so for order two tensors aka matrices.
+4:47
+There are two axes because there are two. Axis zero is our correspond to rows, and axis one corresponds to columns.
+4:56
+Okay, so this is just a bit of terminology for concepts that you hopefully should be familiar with.
+5:06
+Okay. So when we talk about in ops we're going to name the tensors of each axis of each tensor.
+5:12
+And just like in programing we use variable names rather than variable zero.
+5:19
+Variable one. Variable two. The same thing goes for tensors.
+5:25
+When you deal with only matrices, it's not a big deal because you can have rows and columns.
+5:29
+But even though in that case, um, sometimes they get really confused when it should be a transpose or not,
+5:34
+it should be on the left, should be on the right.
+5:40
+And I find it just alleviates that whole problem, because you can just think semantically about what you're actually trying to do.
+5:41
+Okay. So as an example suppose you have a matrix?
+5:49
+Matrices, remember, represent all sorts of things. So I'm going to give this matrix some life.
+5:53
+I'm going to say that it's a data matrix, which means that the rows of this matrix are data points.
+5:58
+So in this example I have two data points two rows.
+6:04
+And each data point has three dimensions or features.
+6:08
+So I could call axis zero. Example.
+6:12
+Um I can call axis one feature. I can call also foo and bar.
+6:17
+Sometimes I'll later call it n and d sometimes in deep learning.
+6:23
+Last time I saw a you know, batch and hidden.
+6:28
+So the name you know, just like in programing doesn't matter for the semantics of what you're trying to do.
+6:33
+It's just sort of whatever you find most intuitive. Okay.
+6:38
+So in in ops we're going to name the axes of tensors.
+6:43
+And now I'm going to talk about Einstein and Einstein.
+6:47
+You should think about it as a Swiss Army knife.
+6:52
+Um, we're going to see lots of examples where the single function sort of subsumes all the different types of transposes,
+6:54
+dot products, matrix products, um, that you can imagine.
+7:02
+Okay, so let's start really simple. Suppose I just have a three dimensional vector.
+7:07
+So order one tensor. Um, here's a simplest possible.
+7:14
+And some I could come up with. Um, and this says I'm going to take this vector and have eye to eye.
+7:19
+So what does that mean. So the way to read this is that there's input in this um axes.
+7:29
+And then there's output axes. Okay. So what this says is that for each output axis I I'm going to set y I equal to x I.
+7:37
+Okay. So this is literally the identity function. So that's how you would express identity.
+7:48
+Okay. So yes question.
+7:55
+Probably a couple of lines down the road. But basically we were talking about yesterday about the hidden dimensions that you found out.
+8:00
+Can you have multiple of those or you only have one. Um, can you have multiple hidden dimensions?
+8:05
+Oh, we'll go to a lot. There's going to be a lot of examples, but if it's not enough, you can ask me after.
+8:12
+Okay. So here is another, um. Nice operation.
+8:19
+So here I goes to nothing. Um, and basically this means that in the output tensor there are no axes.
+8:24
+So that means the output is an order zero tensor with aka a scalar.
+8:33
+And now the thing that has happens is that output only has one bucket.
+8:39
+I can only put one thing there. And so that means I'm going to have to sum over possible, uh, you know, possible indices of the input tensor.
+8:44
+I. Okay. So what this does is I'm going to sum over I of x I and the sum I'm going to write into y.
+8:56
+Okay. So that's how you express sum. So here's another example.
+9:06
+Um element wise product. Okay. So I comma I goes to I.
+9:14
+Okay. So again here's the output. Um uh index or axis.
+9:19
+So that means for each I I'm going to have.
+9:24
+Now the difference here is I have two arguments. Now they happen to be the same vector but it doesn't matter.
+9:27
+So that means I have x comma x. And then I pair this with the set of indices I comma I.
+9:33
+So this says y I equals x I times x I.
+9:40
+Thank you. Okay. And that's. Element wise product.
+9:47
+Okay. Here's another example. Here's dot product. Okay.
+9:54
+So the way you do dot product is I comma I goes to nothing because dot product returns a scalar.
+9:58
+So remember scalars are over zero tensors. There's no axis over here.
+10:04
+And on the left I have um I comma I which means that I need to index over both the first tensor x and the second tensor x.
+10:09
+And implicitly what this is item is doing is that you multiply the arguments together and you sum over the non output indices axes.
+10:21
+Okay. So this is saying sum over I of x I times x I.
+10:35
+Yeah. What if we wrote I comma J goes to nothing. So the question is what happens if you write I comma J goes to nothing.
+10:44
+Um, in that case I don't have that particular example,
+10:55
+but that would mean I get to sum over I and I'm going to sum over J, and I'm going to have x I times x j.
+10:59
+So it's going to give you not a dot product but all pairs okay.
+11:07
+Yeah yeah. Okay so here's another example.
+11:12
+This is outer product. So here there's two output axes I and J here.
+11:19
+And so that means for each ij I'm going to have x I times x j okay.
+11:27
+Let's do another example. Here's a triple element product.
+11:39
+I mean you can have as many as you want. So for each I I'm going to have x I times x I times x I.
+11:43
+Okay here's a triple outer product just for fun.
+11:51
+So for each I j k I have x I times x j times x k.
+11:55
+And that gives you this order three tensor. All right so let's try some things on matrices.
+12:01
+So here's a nice matrix two by three matrix. What happens if you want to sum all the entries of this matrix.
+12:10
+So that produces a scalar. So there's nothing on the output.
+12:16
+There's no output axes. And the matrix has two axes I and j for row and column.
+12:20
+Um and um this is this means I'm going to sum over all I all j of m I j.
+12:27
+Okay. Let's do row sums. So here's my matrix I want a for every row I.
+12:40
+I'm going to sum over all possible values of j of m I j.
+12:49
+Okay. And column sums um for every j which corresponds to a column, I'm going to sum over all possible values of I um of m I j.
+12:59
+Okay. Um, maybe I'll pause here a little. I know there's a variety of examples.
+13:16
+Um, people have any questions? Maybe we can try to understand this.
+13:21
+Yeah. Why are you referring to scalars on some of them and some of them not?
+13:28
+The question is, why am I returning scalars some of the time and sometimes not.
+13:33
+Um, well, each of these is a different operation and some operations, um, like sums return scalars and other ones are like transpose.
+13:38
+Um, you know, don't. So it depends on what you want to do. Yeah.
+13:52
+Can you go over the difference between the dot product and the outer product?
+13:58
+And what is the difference. Yeah. Okay. So the question is about difference between dot product and outer product and where the summations, uh, occur.
+14:01
+So um so okay so dot product is I comma I goes to nothing and outer product is I comma j goes to I j.
+14:11
+Um, so the um, maybe just to contextualize the question, I think often you think about dot product and outer product is very similar.
+14:23
+You're just kind of switching the order of the of the operands.
+14:34
+Right. If you think about used to think about matrices. Um, some gives you a kind of a different lens into how you think about it,
+14:38
+where the two really kind of can't be confused because these look very different.
+14:46
+So in dot product, what you're you're only summing, you only have one sum over I.
+14:52
+Right. And you're nothing on the output side. So this is clear.
+14:59
+That gives you a scalar. And you're basically summing the dimensions of your input tensor kind of in in coordination.
+15:02
+Whereas the outer product you're outputting, you know, a matrix, you take a vector and you produce a matrix.
+15:11
+And that matrix, the entries of the matrices are basically all combinations of products of that vector.
+15:20
+Space. Okay.
+15:30
+Another question. So the number of variables to the right of the arrow tells you the length of the result.
+15:35
+Yeah. So the number of variables. To the right of the arrow is exactly the order of the tensor.
+15:42
+So this is the order two tensor aka matrix. This is the order zero tensor aka scalar okay.
+15:49
+And each of the things on the left side tell you the the orders of the input tensors.
+15:57
+So there's an order one tensor. Order one tensor.
+16:04
+Yeah. Okay. Um let me move on.
+16:09
+So let's do uh let's see. I have a few more. Uh, transpose is is, um, actually very, very intuitive.
+16:14
+It basically says for each IJ, um, you know, y j I equals m I j.
+16:24
+Okay. Um, and matrix of vector product.
+16:34
+Okay so I have a matrix M I'm going to multiply it by a vector x.
+16:40
+So this is a common pattern you see.
+16:46
+So here m is indexed by I j x is indexed by a j and the y is in x by I.
+16:50
+So y equals and then remember the rule for what you sum over.
+16:57
+You sum over all the axes that are mentioned that are not on the right hand side.
+17:02
+So non output axes. Um and in that case it's j here.
+17:06
+So you sum over j and then you multiply the arguments together indexed by the appropriate arguments.
+17:13
+So m I j times x j. Okay.
+17:19
+So matrix matrix product there's I guess two versions of this.
+17:25
+Um so for every ij um I'm going to sum over k because k doesn't appear on the right hand side.
+17:30
+And this is going to be m I k times MJC. Um, you can also write it to more traditionally as m times m transpose.
+17:41
+Um, but this intuitively is basically saying that I'm going to construct a matrix whose, um, elements are the dot products of rows of, of m.
+17:51
+So for every row I and every row J, I basically sum over columns k.
+18:04
+And then this is the basically in the other direction where for every ij I which are columns.
+18:16
+Now of of m I'm going to sum over rows k.
+18:25
+Okay. so it's probably worth going back and kind of reviewing and just making sure you understand this.
+18:34
+I think it can be a, you know, a little fun exercise.
+18:42
+If you look at basically a string like this, try to guess what the operation is.
+18:45
+And sometimes it's like, oh, that's actually a very familiar operation,
+18:50
+because then it allows you to map your intuitive notion of what operations you generally do to this notation.
+18:54
+So the general setup, just to write it out kind of in its full glory is you have a list of input tensors x1 through x k.
+19:05
+Correspondingly, for each input tensor you have a set of axes which and the number of axes, remember is the order of that tensor.
+19:16
+So i1 through ik and you're going to output a tensor y with a set of.
+19:24
+List of named output axes. Let's call it o, Oh.
+19:31
+Should be a subset of of this generally.
+19:34
+Um, but in general there are also axes that are mentioned in the input but are not in the output.
+19:40
+So what this is doing is for every um, setting of 0Y0 equals.
+19:46
+And now you sum over all the axes that are appear in the input but not the output.
+19:54
+And then you multiply all your tensors together indexing by the appropriate input axes.
+20:00
+So this is a I mean it's actually a very compact formula that basically
+20:07
+captures all the kind of linear algebraic operations that you might care about.
+20:13
+So in some sense this is just addition and multiplication right.
+20:18
+With some bookkeeping. And I find this is kind of a nice way to think about what you're doing in linear algebra.
+20:22
+Because a lot of times in linear algebra you have, you get kind of I always get confused with.
+20:31
+You have a bunch of matrices and there's like some transposes and I lose track of what the dimensions are.
+20:36
+But. With some you can just kind of write down what the dimensions are and intuitively think about what you're trying to compute.
+20:42
+And this is of course, thanks to Albert Einstein, who, um, kind of developed this in the context of physics.
+20:50
+Okay. Any questions about AIOps before we move on?
+21:01
+Again, this is something that I think does take a bit of time to.
+21:09
+To practice on the homework you'll get to practice a little bit, but hopefully it will become kind of natural.
+21:12
+All right. So now let's talk about gradients. Um, and what we're going to do just to set a roadmap is that these tensors.
+21:18
+Um, are going to be used to, you know, compute things and ultimately define objective functions.
+21:29
+And these objective functions are going to be things that we want to optimize.
+21:38
+And gradients of the objective functions will be the primary means that where we can use to optimize the function.
+21:43
+And then I'm going to talk about computation graphs, which are the heart of what backpropagation is.
+21:52
+That will allow us to compute these gradients efficiently. So by the end of this this unit you should be able to define, you know,
+22:01
+objective functions and compute their gradients in a very kind of programmatic way.
+22:11
+Okay. Um, all right. So motivation.
+22:19
+So let's start with um example from linear regression.
+22:24
+Um I'm not going to. Later I'll talk actually about how you do linear regression and some ideas here,
+22:29
+but let's just focus on the tensor mechanics and don't worry about like what we're actually trying to do.
+22:36
+But it's hard not to. I think it's helpful to have a little bit of intuition.
+22:41
+So let's paint these tensors with a little bit of color.
+22:45
+So. So suppose we have n examples each of which is a d dimensional vector.
+22:50
+So here I have a m by d matrix. So I have n equals two examples.
+22:56
+Each example is dimension three okay.
+23:02
+And in linear regression you also have a size and vector of targets.
+23:06
+So these are kind of like the correct. These are the inputs and these are the desired outputs.
+23:12
+Targeted outputs. Um and then we have a weight vector which is dimension d okay.
+23:18
+So x is n by d, y is n, and w is d dimensional.
+23:27
+Okay. So let's start building some things up.
+23:37
+So these are all tensors. So we can build new tensors by performing operations.
+23:40
+So let's do a sum here. Um this is one of the examples.
+23:46
+So this is simply a matrix of vector product. And just for completeness you can also write this very succinctly as x at w.
+23:51
+But I'm going to write it this way just to get started getting used to it in some.
+24:01
+And this is a bit more also self documenting because you look at this and you know what the the axes of x are supposed to represent.
+24:06
+Okay. So this basically says for every example um I'm going to multiply the the row by the weight vector.
+24:15
+So it's a dot product. And that's why D doesn't show up on the right side.
+24:28
+Okay. So I get a set of predictions a one for every example.
+24:34
+Um, and you can verify that 120.101 is one and so on.
+24:39
+Um, okay. So now um, those are the predictions under the current model.
+24:47
+Um, I'm going to define a list of residuals, which is predictions minus y.
+24:53
+So residuals intuitively are representing how far we overshot the target.
+24:59
+Okay. So um we overshot by one here one -0.
+25:04
+We undershot by two here one minus three is minus two.
+25:09
+Okay. And then um I'm going to just do element wise squaring of each of the residuals.
+25:15
+So one squared is one minus two squared is four. And I'm going to add these.
+25:23
+The elements of these losses and I get five. Okay.
+25:28
+So I'm going to maybe explain a bit more why we do this particular thing.
+25:33
+But just for now all we've done is taken a bunch of input tensors.
+25:39
+We computed some things and we got a loss function okay.
+25:43
+So if we had different W's we would get different loss functions okay.
+25:48
+So now what I'm going to do is I'm going to wrap this in a in a function.
+25:52
+Um so in Python um, this would look like this.
+25:57
+Uh, in math it would look like this. So basically this function takes a particular weight vector.
+26:02
+So this is a vector and it gives me a loss.
+26:12
+So if I put in 101 it gives me a loss of five. If I put in one zero minus one it gives me a loss of 17.
+26:17
+Okay. And this is basically taking this and literally running this this function.
+26:24
+Yeah. Question two in the bath expression. So the question is what is this subscript two here.
+26:32
+Um so this is uh means that it's the two norm, which means that you,
+26:38
+you square it and then you take the and sum all the components and take the square root as opposed to one or more infinite norm.
+26:43
+Yeah. Okay. So the ultimate goal is we want to find a w that minimizes the objective, which is the loss.
+26:51
+Um, so you know this seems a little bit kind of daunting.
+27:03
+So let's let's start small. So for now let's just say I'm at a particular w.
+27:07
+How can we tweak it to improve the objective. I'm going to take baby steps here.
+27:13
+Okay. And that's where our gradients come in. So remember your multivariable calculus course.
+27:19
+So the gradient of a function tells you the direction that increases the function the most.
+27:26
+So here's a picture you kind of should have in your head.
+27:30
+So for a two dimensional function, the function that takes two arguments, um, you're at a point.
+27:33
+And the gradient. These give you level curves where the function is constant.
+27:39
+And this is the gradient is in that direction.
+27:44
+And the magnitude is basically how much your function is increasing if you go in that direction.
+27:49
+And intuitively we'll see later that you kind of run a run in the opposite direction if you're doing gradient descent as opposed to a gradient ascent.
+27:55
+Okay. So that's the picture. Um, gradients actually are, you know, as you might imagine, quite ubiquitous.
+28:04
+Um, they're we're going to mostly use them for optimizing the parameters of a model.
+28:10
+Um, but there are other cases where they can be used to, for example,
+28:15
+this paper's used it to generate adversarial examples for attacking machine learning models.
+28:20
+Or you can also use gradients to do the optimize the relative weighting of different data sets.
+28:27
+So optimization of course is a very broad field, um, beyond just optimizing parameters of a neural network.
+28:37
+Okay. So let's compute some gradients starting with a very simple example here.
+28:46
+Um, suppose you just have a square function okay.
+28:52
+So f of x equals x squared. Um let's plot what this this looks like.
+28:56
+Um so this is just the squared function. Okay. Nothing too fancy here.
+29:04
+So now let's suppose we're sitting at x equals one. So what is f of x.
+29:09
+Uh that is Um one squared.
+29:15
+So that's y equals one. And suppose I move x by ten to the minus four.
+29:21
+So just a little bit of perturbation to the right.
+29:28
+Um then if I can compute the function value at that new point I notice that that's one plus one plus ten to the minus four.
+29:32
+That gives me 1.0002. Okay.
+29:43
+And if you. Um, so for every dx you get a D.
+29:48
+And um the so the change is um, is actually this is a bit confusing.
+29:55
+This should be dy dx. But this is the dy dx is basically how much the output changes per input change.
+30:06
+Okay. so the change in output divided by the change in input is basically the, the derivative um,
+30:18
+and the derivative in this case can be just computed analytically because the derivative of x squared is two x.
+30:27
+Okay. So um this should be kind of review of of calculus.
+30:36
+But just in case you forgot. Um, so graphically, um, this, this derivative, just the slope of this tangent line here.
+30:41
+Okay. So it's important to remember that the derivative is is a function that depends on where you are.
+30:53
+Over here the derivative is very different. Here the derivative of zero and so on.
+31:01
+Okay. So here's another example.
+31:06
+Um so if you're in two dimensions so you can have a function that takes x1 and x2
+31:10
+um and what this function does is it's going to add the two numbers and square it.
+31:16
+In this case it will give you nine here. Um, a partial derivative is how much the function value changes when only one of the inputs changes.
+31:22
+So for example, um, I'm going to, um, you know, only consider changes in x1.
+31:32
+Um, and you can compute this analytically by if you take the partial with respect to x1, it's going to be um, two times what's inside here.
+31:42
+Times um, the derivative of this with respect to x1, which is one.
+31:54
+So that's why it's written here. And this is symmetric. So the same thing is for df dx two okay.
+32:00
+So um you can compute these numerically as well.
+32:09
+And that gives you uh six. And remember again the partial derivative is also a function that needs to be evaluated at your particular x,
+32:13
+and it gives you basically the slope of that of that function with respect to your, um, your input.
+32:22
+Okay. So what this is saying is that if you're sitting at one comma, two,
+32:35
+moving in the direction of your partial derivatives will increase f the most and moving in the opposite direction will decrease it the most.
+32:40
+Okay. So let's let's now do the vector case.
+32:49
+Um, again I'll use the same example here. Here I'm just taking a vector x.
+32:53
+I'm summing all the entries and I'm squaring it. Um, so if I take x equals one two and then punch it through, that gives me nine.
+32:59
+Um, and we have now one partial derivative for each dimension.
+33:08
+Okay, so df dx zero is how much does f change if we change x0 and same for x1.
+33:14
+So the gradient is simply the vector of the partial derivatives.
+33:23
+Um and again notice that these functions depend on what where you're evaluating um here the gradient can be computed analytically as well.
+33:29
+So you have um remember the function was sum over the elements of x squared.
+33:41
+So if you compute the gradient that's two times that.
+33:50
+Some times um the the partial derivative of each of the um the, the x's.
+33:54
+And since it's all x1 plus all the way to x, the dimension of the uh, of, of the input vector, then it's You just have a bunch of ones here.
+34:04
+Okay. Um, just just because here we had one.
+34:17
+And you can imagine if for each dimension you have one, then I'm just, uh, adding this, representing it as a vector of once.
+34:21
+Okay. So you can compute that as well. So these functions also work for any number of dimensions.
+34:31
+I have four dimensions I can push it through. And I can also compute the the gradient of this function at um this particular point x.
+34:37
+Okay. So in summary these functions we define some functions that take an input tensor and output a scalar.
+34:51
+And a partial derivative measures how much that function value will change when one element of the tensor changes.
+35:04
+and the gradient is simply the full tensor of the partial derivatives, which has the same shape as the input.
+35:13
+So this is a kind of an important point.
+35:19
+So if you have a function that takes a matrix, then the gradient should be where the set of partial derivatives should be the size of that matrix.
+35:22
+Um, because you need to understand how each element of that matrix contributes to the function changing.
+35:33
+Okay. Any questions about gradients. All right.
+35:44
+Okay. So now let's do something a bit different.
+35:54
+Okay. So for any function I'm sure if I wrote it down you can compute the grad gradient manually, which is kind of what we did here right.
+35:58
+So we define for every f we define. We went and we wrote down what the gradient was, and this wasn't too bad.
+36:08
+But if you think about a big function like your the passing of vector through a giant transformer,
+36:18
+this is going to get really tedious and error prone.
+36:26
+Um, and you know, back in the day, um, people actually doing machine learning would write, you know, compute the gradients by hand and code it.
+36:30
+And it was a big, big pain. Um, so the simple observation is that if you look at a transformer, it's really complicated.
+36:38
+It has lots of things going on.
+36:49
+But even the most simple, complex functions are composed of basic operations like addition, multiplication, x plug, and so on and so forth.
+36:51
+Right. Just like everything in the world is composed of atoms, you know,
+36:59
+most of the functions that we care about in machine learning are composed of these kind of simple operations.
+37:03
+So there's this idea which is actually fairly old called auto diff, specifically reverse mode auto differentiation.
+37:09
+Um, and the key idea is that for any such compositional function,
+37:17
+you can actually just build an explicit computation graph that represents this function.
+37:22
+And then you can define an algorithm that's called backpropagation that just computes the partial derivatives recursively by traversing the graph.
+37:28
+So it's this kind of nice graph algorithms meets uh, calculus kind of thing going on here.
+37:38
+Um, and you know, today you don't have to think about this, because if you use PyTorch or Jax,
+37:47
+all of these libraries basically do this auto diff for you.
+37:55
+Um, but in the interest of understanding what's going on under the hood, we'll actually implement a kind of a mini PyTorch today.
+38:00
+and it won't actually take that long, so hopefully it'll give you an appreciation for how simple some of these ideas are.
+38:08
+Okay, so let's define a computation graph.
+38:15
+Okay. So here we have our function from before.
+38:23
+So it takes two inputs x1 and x2. It sums them and it squares it.
+38:27
+Okay. So now I'm going to define a data structure that represents this function.
+38:32
+So I'm going to say x1 is an input.
+38:37
+I'm going to name it x1. And it's going to have initial value of two.
+38:43
+Okay. So what is input. Input is a type of node.
+38:47
+So the nodes in the computation graph are going to represent either inputs or um intermediate computations.
+38:51
+And what do I do here. Um so input I'm going to have a name and a particular value.
+38:59
+Um it's, you know, superclass subclass from node.
+39:06
+Um, so let's go into see what node is. So node is just represents, um, you know, uh, a particular computation or input.
+39:11
+Um, so in general it has a name. It has a set of dependencies, which is the empty one here as a value, as a gradient.
+39:21
+Um, and then there's a forward function which computes the value of that node here for the input.
+39:30
+Um, there's, there's nothing to do. Um, because I, I'm going to set the value in this way.
+39:39
+Okay. So, um, at the end of the day, basically X1 is the structure that has value two and gradient is is none for now.
+39:46
+Okay. So um, x2 is also the structure that has value three and gradient naught.
+40:01
+And then now I'm going to do something a bit more interesting. I'm going to add x1 to x2 to get Z.
+40:10
+So here add is going to be also a node.
+40:19
+Um and it's going to have this node is I'm going to have dependencies x1 and x2.
+40:24
+Um and and to compute the, the actual um value I'm going to um, so this is the add node, it's called z.
+40:34
+And to get compute the value in its forward function I'm going to get the the values of the dependencies which are two and three.
+40:49
+And I'm going to add it and I'm going to get five.
+40:59
+Okay, so this class basically I have a bunch of classes which define different types of operations.
+41:06
+And each operation is basically going to tell me how to go from the values of its dependencies to uh,
+41:11
+self dot value and add is just simply going to add the values of its dependencies,
+41:19
+subtract, it's going to subtract the values of dependencies and so on.
+41:25
+Okay. So now add is this node um which has value five and has two dependencies which are the two nodes that we defined earlier.
+41:30
+Okay. And a squared is a function I'm not going to walk into step into it.
+41:43
+But it basically sets the value to be the input squared.
+41:49
+So um wise value is 25 which is five squared which is z squared.
+41:54
+Okay. So it's a computation graph. So we can visualize it as.
+42:03
+We have two inputs x1, x2 um z is the addition of of sum of x1 and x2 and y is z squared.
+42:07
+I'm also going to encode to represent this as this sort of structure.
+42:19
+Hopefully this is legible. It just says that, um, you know I have y and its dependencies are z.
+42:24
+And Z also has dependencies x1 and x2. Okay okay.
+42:34
+So I'll pause there. Any questions about what a computation graph is.
+42:40
+Okay. Yeah. Why don't you ask.
+42:56
+interesting. Yeah.
+43:01
+Okay. So the question is why do I represent these as classes as opposed to saying z equals x one plus x2.
+43:07
+Um, so if x1 and x2 are just numbers and you add them, then you sort of lost track.
+43:15
+Then Z is just five, but you don't remember where it came from.
+43:23
+So then when you start to think about doing backpropagation, you don't know where.
+43:28
+Um, so one observation is that in PyTorch, if you use PyTorch, you can actually just write x1 plus x x2.
+43:37
+And because in the background plus is actually constructing these, you know, tensors.
+43:46
+So a PyTorch tensor actually is a is a node which has dependencies.
+43:53
+So it kind of has memory. It just is, uh, makes it nicer to be able to write.
+43:57
+X1 and x2. Um, here, I'm doing this on purpose.
+44:03
+I could have made some fancy thing where you can write x1, x2, but I just wanted to really,
+44:06
+um, open up the hood and basically tell you, make it clear what the actual structure here is.
+44:13
+Okay. So, um, so the basic idea here is that as you build up this,
+44:22
+this value y you are effectively doing in backpropagation called the forward pass, where you compute the value of each node.
+44:28
+But importantly, you're keeping the provenance of how that value was computed.
+44:38
+Because here not only do I know that y is equal to 25, I remember that it came from Z,
+44:43
+and z came from x1 and x2, and that's going to be important later.
+44:50
+Okay, so summary so far, um, each input node is, is a leaf, uh, here.
+44:57
+And it represents some fixed uh value.
+45:05
+And each non input node represents a primitive computation that's done on the dependencies like plus or squared or cosine.
+45:09
+Um and then forward is this function that is defined for every node.
+45:19
+It's called in the constructor of the node. So we don't really kind of see it as we're just marching along here and defining nodes.
+45:24
+Um, and the result of this computation is the value at the root node.
+45:32
+Okay. So now we get to the kind of important part which is how do you compute partial derivatives.
+45:37
+And the for example I want to compute d y d x1.
+45:45
+So d y d x1. So if x1 changed by a little bit how much would y change?
+45:52
+Okay, um, that's the question.
+45:59
+And to do that again. Remember the chain rule from multivariate calculus or even just single variable calculus that works too.
+46:03
+Um, so if you have, let's say, um, a squared and then you squared it again.
+46:12
+Um, so that's a composition of two operations, a square operation.
+46:20
+And you're interested in what is a partial of C with respect to a partial C partial A.
+46:25
+So that is basically how much the C change when a change is this is equal to um partial c partial b times partial b partial a.
+46:33
+Okay. And you can check for this example that the the derivative of square is two times the value.
+46:47
+And if you have a partial C partial b, that's two b because B is the input into this.
+46:54
+And then derivative of this is to a and you multiply these together you get four
+47:02
+eighth cubed which is as you would expect because c equals eight to the four okay.
+47:08
+But the point is that whenever you have this is also this is a computation graph.
+47:15
+Whenever you have, um, you know, compositions in a computation graph, the the chain rule tells you how to compute the gradients okay.
+47:20
+So so let us now compute DD1.
+47:31
+So this is going to be this node d d x1 okay.
+47:39
+So what I'm going to do is I'm going to initialize all the gradients of all the
+47:44
+nodes to zero except for the gradient of why is um is one and for every node.
+47:52
+Remember there was a grad and what is grad going to represent?
+48:03
+Grad is going to represent the, um, the, the partial derivative of the output with respect to that node.
+48:08
+Okay. So y grad is um, how much does the output change when I change y.
+48:17
+And the reason it's one is that it's the output. If I change the output directly by epsilon, then the output changes by epsilon.
+48:23
+That's tautological and x uh two.
+48:30
+Let's see I'm going to compute x1 dot grad. So x1 dot grad is d d x1.
+48:35
+So how much does the output change when I change x1. Okay.
+48:42
+So I'm initializing it to zero and I'm going to compute it. Oops.
+48:47
+What happened? Okay, so what I'm going to do is I'm going to now start at the root of the node.
+48:54
+And I'm going to kind of work backwards and to fill in the the gradient values of each node.
+49:02
+So first I'm going to do y y dot backward.
+49:11
+So I'm calling it on the root node y. And what this is going to do is okay I'm going to look at the dependencies here.
+49:16
+So y remember is a squared node. So the rule for computing a backwards for a squared node is two times the value of a node times the gradient.
+49:28
+Um and so basically in this case I look at x, um, you know, dot value, I guess, you know, x is z here.
+49:45
+So z dot value is five. Multiplying it by self.
+49:58
+That grad which is one times two gives me a grad of x dot grad is ten.
+50:04
+So then I'm going to write that in here.
+50:10
+So now I've successfully computed um d y z aka z grad.
+50:15
+Okay. So now I'm going to call z dot backwards. Now I'm here and I'm going to now compute the um grad of the its dependencies.
+50:24
+And the rule for uh, add node is if I know how much, um, changing this node is going to affect the output, then, um, It's for the dependencies.
+50:34
+It's going to be the same. I'm going to add the gradient to that, because any change to X1 is going to directly affect Z,
+50:51
+which is going to have a factor of ten in leverage on the output.
+51:02
+Okay. So then after z dot backwards, I have um, filled in the gradients of all the nodes.
+51:12
+Okay. So that's the first complete example of running backprop forward to compute the values from the leaves to the root,
+51:21
+and then backwards for each node from the root to the leaves and calling, um, you know, the computing the gradient.
+51:30
+Okay. Any questions about this?
+51:45
+Yeah. Um, so to do back up this, each step of the function has to be, um, kind of a, a process that, you know, at a gradient of.
+51:50
+Yeah. So the question is, does when you do backprop, um, do you have to know is every node something you know, how to compute the gradient of.
+52:01
+And the answer is yes.
+52:10
+The point is that you can write down maybe even with your two hands, uh, like count the number of operations that are really ever going to be used.
+52:12
+And you can define a local rule that says, how do I compute forward?
+52:22
+And then how do I compute backwards. And that is enough.
+52:27
+And then when you run the back up prop algorithm you just call those um primitives.
+52:32
+So if you look at what let's see if this is available.
+52:40
+Actually it's probably not worth trying to dig that up.
+52:45
+If you read the code, you'll see a bunch of different things defined for add and subtract and squared.
+52:48
+Yeah. Okay. So in general, calling backward on a node will update the partial derivatives of the dependencies of that node.
+52:54
+Yeah. Question. Why did you initialize all the wide range to one.
+53:07
+Like what if what if we initialize to another value. So the question is why does y grad equal one here.
+53:12
+Um so well here why is the output and why that grad means d y d y which is one.
+53:21
+So that's kind of the base case. All right.
+53:32
+So. And whenever you call backwards, you assume that its node as grad has been computed and all the values have been computed from the forward pass.
+53:42
+Okay, so let's do the kind of the general backprop algorithm.
+53:59
+Is that a question? Yeah. Wait, isn't y the or sorry is y like the the output or is it the labels?
+54:03
+Uh, since we write the labels, then why do we need the gradients of those.
+54:11
+Yeah. So okay, so the question is is why the output or the labels?
+54:16
+I guess here in the scope of when I'm talking about backprop on this example, um, y is just the output.
+54:21
+So I've just defined this. There's not a linear regression or anything. It's just like literally the function um x plus x1 x2 squared.
+54:29
+Um and so here this is why later we'll see an example where this is like the loss.
+54:39
+Yeah. Okay.
+54:46
+So let's define backpropagation in full generality.
+54:50
+Um, so what we're going to do is we're going to traverse the graph and from the inputs to the root um, and call forwards.
+54:54
+Actually this is already done. If we construct a graph and then we traverse the graph from the root to the inputs and call it backwards.
+55:02
+Um, let's redo the same function just to kind of see how the algorithm works.
+55:12
+So I have um, my x1 plus x2 squared function here.
+55:18
+And I'm going to define this um function called backprop.
+55:28
+And I pass it in just the output node.
+55:33
+So what does this do. So I'm going to do a topological sort of all the nodes and put it in order, because I have to, um, remember, I can.
+55:38
+I can't compute like this gradient. First I have to go from the root to the leaves.
+55:50
+So the ordering is going to make sure that I do things in the right order. So I'm going to do x1, x2, z and y.
+55:56
+Okay. So forward pass I don't have to actually do anything. And in this in the backward pass I'm going to initialize all of the gradients to zero.
+56:03
+And then except for the root gradient which is one.
+56:15
+So this is what it looks like 1000. This is the same as before.
+56:19
+And then in the backward pass I just go through the nodes in reverse order, which gets me from root to leaves.
+56:24
+And I compute the gradient I call the node backwards.
+56:31
+And then at the end I get my gradients here.
+56:37
+Okay. So let's. Let's actually do a more complicated example.
+56:44
+Um, so here's the example from linear regression I have x which is now of I'm going to do use a matrices and vectors now and I have y.
+56:49
+Um and I have w. So now I'm going to multiply x by w and I'm going to compute the residuals.
+57:01
+Sorry. This gets a little bit uh big residuals which is a function of the predictions.
+57:15
+Um and and then I'm going to square it to get the losses.
+57:24
+And then I'm going to sum all the, the elements.
+57:33
+And the way I'm going to sum is I'm just going to take a dot product with the one's a vector and that's going to give me okay, I need to zoom out now.
+57:39
+Um, that's going to give me this computational graph.
+57:48
+Uh, I mean let's look at this first. So x times y gives x times w gives me predictions.
+57:53
+Subtracting y gives me residuals. You square it and then you sum up all the elements.
+58:00
+That gives you a loss okay. And alternatively you can look at this thing.
+58:06
+Remember every node here has a value that's computed in the forward pass.
+58:11
+And then also a gradient okay. So now when I call um ah sorry.
+58:16
+Okay. Um this is misbehaving okay. So now let's do a backprop on this.
+58:29
+So I'm going to sort all the nodes. So now I'm going from roots to the leaves and I'm in the backward pass.
+58:35
+I'm going to go backwards and I'm going to initialize all the gradients, um, to.
+58:43
+So let's see, the gradient is one here. And everything else you should see the gradients are zero.
+58:52
+Um, and then when you, you do the backward pass, basically you go through each node and you call backward on it.
+59:00
+And remember backward takes the gradient at that node and then sort of propagates it and sets the gradient of its dependencies.
+59:09
+So you do that loop over all the nodes. And then at the end of the day you have filled up your structure where every node has its gradients set.
+59:20
+And note that the gradient, uh, The dimensions are the same as the value dimensions as we've discussed before.
+59:34
+Okay, so hopefully this gives you a sense of how this works.
+59:44
+I mean, I encourage you to go back and maybe step through the code to make sure you understand the the details.
+59:48
+But in broad strokes, um, this is the, the computation.
+59:52
+So that's basically how PyTorch works in a nutshell. Um, you basically define the, the rules for how little primitive operations are, are built.
+59:58
+And then you just run the backprop algorithm and which is, you know, if you look at it, it's actually very, um, quite simple.
+1:00:08
+Okay. This one. Okay.
+1:00:22
+Maybe this is not a helpful search in this lecture, but anyway, um.
+1:00:26
+So if you look at this, this is really just a few lines of lines of code.
+1:00:33
+Of course, PyTorch is a lot more complicated. It makes things actually efficient and it optimizes all of these things.
+1:00:42
+But you know, this is actually your kind of a legitimate kind of working version, although it would be very slow.
+1:00:47
+Okay. So summary computation graphs allow you to represent complex functions in terms of primitive operations.
+1:00:56
+And the point is that you can remember not just the value of these computations, but how they were derived.
+1:01:06
+Um, and you know, this is all just kind of codifying the, the chain rule.
+1:01:14
+Um, the backpropagation is a just algorithm to organize how you compute the gradients using the chain rule by, um, basically doing the bookkeeping.
+1:01:21
+Um, and I think one thing that maybe is underappreciated is that I'm sure all of you learn calculus.
+1:01:33
+You know how to do a bunch of, uh, hard derivative problems.
+1:01:40
+I find that thinking in terms of back propagation and writing out the graph actually helps you kind of understand what is is happening.
+1:01:46
+Um, because it's just a chain rule. And sometimes visualizing it can can be helpful.
+1:01:56
+Okay. So in this unit we've reviewed inputs and some we constructed some computation graphs um computed some gradients using the backprop algorithm.
+1:02:02
+Okay. Um pause there for any questions about backprop or gradients or higher ups.
+1:02:16
+That represent the function using a combination of simple objects if it's so behaved.
+1:02:30
+So the question is what happens if you can't represent the function in terms of like this composition?
+1:02:37
+Um, of course there are functions that you can't kind of represent. Um, I think then this won't work.
+1:02:43
+Basically, there's a short answer. Um, I think the interesting part is that, you know, so much of not just machine learning,
+1:02:51
+but kind of science and engineering ultimately boils down to, you know, some of these component functions.
+1:02:59
+Yeah. Can you slowly go over like how the ones in the loss or the total loss come back?
+1:03:07
+Please continue. Um, can I go over the the ones and the loss?
+1:03:13
+Um, maybe in the interest of time, I'll move on for now, but I'm happy if you come over.
+1:03:20
+I'll explain after a lecture. Yeah. Okay.
+1:03:25
+So Let's, um.
+1:03:30
+Let's move on. Um. So now we have the basic tools for constructing loss functions.
+1:03:35
+We know how to optimize them, or actually we don't know how to optimize them.
+1:03:44
+We can know how to compute gradients of them. So now I'm going to walk through more fully how we do linear regression.
+1:03:48
+Um, and in some sense I'm going to talk not just about linear regression,
+1:03:56
+but more of a framework for thinking about essentially most of, you know, machine learning.
+1:04:01
+So in machine learning you're often trying to solve some sort of prediction task.
+1:04:08
+Um, and for now I'm going to assume we're doing supervised learning.
+1:04:15
+So you get training data with inputs and outputs.
+1:04:19
+Um, so for example, you might want to predict how well you do on an exam given the number of hours you study.
+1:04:22
+So a number of input would be number of hours you study. Output would be your score on the exam.
+1:04:28
+Um, and so a predictor is a function that takes an input and produces an output.
+1:04:34
+Okay. So here's an example of a predictor um two x plus one.
+1:04:42
+Take the input multiply by two, add one and return it.
+1:04:47
+So now you're given an input. You call the predictor um and that gives you an output okay.
+1:04:51
+You give it another input it gives you another output okay.
+1:05:02
+So um you can generate a plot.
+1:05:07
+You can visualize a predictor by passing in a bunch of different inputs and then reading out the outputs.
+1:05:10
+So in this case um, it's a line okay.
+1:05:18
+So this is a very simple example of a predictor. And the question in machine learning is how do you get a predictor.
+1:05:22
+So the I sort of separate the prediction task, which has nothing to do with machine learning.
+1:05:33
+It's just like, what are you trying to do? What's the input?
+1:05:39
+What's the output?
+1:05:43
+And the machine learning problem says the way we're going to come up with a predictor is we're going to start with a bunch of training examples,
+1:05:44
+which demonstrates the task. So the training data is a set of examples.
+1:05:52
+Each example is an input output pair. So for example you might have a you know input is one.
+1:05:56
+Output is four, input is two, output is six and so on.
+1:06:04
+And so this is what a training data set might look like as three examples where you have input and output okay.
+1:06:08
+And the learning algorithm then takes the training data and somehow produces a predictor.
+1:06:16
+So now how do we come up with a good learning algorithm.
+1:06:23
+We're going to kind of decompose this question into three questions.
+1:06:28
+First, with what predictors we're even going to consider.
+1:06:33
+This is the hypothesis class. How do you determine whether a predictor is good if you saw one.
+1:06:37
+And then how do you actually produce an algorithm that computes the best predictor or at least a good predictor.
+1:06:44
+Okay. So these are the three questions we're going to go through.
+1:06:52
+So there's a notion of a hypothesis class. And this is the about which predictors are even possible.
+1:06:57
+Um so before we looked at only one predictor.
+1:07:05
+But you know this is not maybe interesting. We want to define a set of possible predictors.
+1:07:09
+We don't want to hardcode a predictor so that the learning algorithm can choose the best one.
+1:07:14
+And to define a set of predictors we define a notion of parameters.
+1:07:20
+So for linear Func predictors. Parameters have a weight vector and a bias.
+1:07:25
+So I defined the structure parameters 1D which has two numbers a weight and a bias.
+1:07:32
+I guess in general it's a weight vector. In this example it's a scalar. And I'm going to define this parameterized function.
+1:07:39
+So this is a predictor where it depends on a set of parameters and an input.
+1:07:47
+And if I call this function with a particular set of parameters and input then I multiply the weight which is the slope times the input plus the bias.
+1:07:53
+In this case, the intercept and I get a value.
+1:08:11
+Okay, so here's another predictor as weight two and bias 0.2.
+1:08:16
+Um I can put in the input and I get some sort of output.
+1:08:22
+Okay. So these are just kind of the mechanics. And the hypothesis class is the set of all predictors you can get by varying parameters.
+1:08:28
+So normally in machine learning you think about well okay I have a parameters of the model of the parameters of a neural
+1:08:38
+net I'm trying to optimize I'm trying to get you to think more kind of abstractly about what are the parameters doing.
+1:08:43
+The parameters are basically ultimately just defining this predictor, this function that you're trying to, um, do.
+1:08:49
+Um, okay. So in deep learning, the hypothesis class is generally referred to as a model architecture.
+1:09:00
+And the predictor is is a model. So in general the parameters are a collection of tensors which we've said a few times already.
+1:09:07
+And you can look at for example the deep model has a lot of 670 parameters.
+1:09:20
+So. So these models can be quite big. But end of day everything is a tensor.
+1:09:27
+Okay. So now we've answered the question of what are the set of um predictors we're going to consider.
+1:09:33
+Now the loss function is how do we tell whether a predictor is good or bad.
+1:09:41
+So let's consider this predictor. Um is it good or bad.
+1:09:48
+Well this is this is what it looks like. Okay.
+1:09:53
+Um, so in order to know whether it's good or bad, I have to look at the training data.
+1:09:58
+Um, so remember, the training data has points 142647.
+1:10:04
+And intuitively I want to measure does the parameters fit the training data or not.
+1:10:11
+Well or not. And we can define a loss function.
+1:10:18
+Who measures how unhappy we are with a parameters on a given example.
+1:10:22
+Okay. So I'm going to define this loss function. It's going to take my parameters and a particular training example.
+1:10:29
+I'm just going to grab the first one. And um and this is it should be familiar I'm doing it for linear regression.
+1:10:36
+Um so I have this these parameters.
+1:10:44
+Um, remember f parameters is a parameterized predictor. I'm going to pass this into with the example dot input.
+1:10:49
+Um, and that is going to give me um the prediction three here.
+1:10:58
+And then once I have three I subtract the output which is the ground truth.
+1:11:05
+Uh, you know, target and I get a residual of minus one.
+1:11:11
+I square the residual and that's my loss. So this is the squared loss for linear regression.
+1:11:15
+Okay. So that is one example. And in general I have a set of training examples.
+1:11:25
+I'm going to compute the average loss um which is going to be I pass in all of my training data now.
+1:11:31
+And for each example in the training data set I'm going to compute the loss with respect to the parameters.
+1:11:41
+And that's going to give me a losses of one one for I average them and I return that.
+1:11:49
+So that's the average loss. Okay. So pictorially what's going on here is that for any given predictor which in this case is a line.
+1:11:55
+But it doesn't have to be a line.
+1:12:05
+Um, I'm going to look at my training points and I'm going to look at the residual squared and average of these is going to be um,
+1:12:07
+the loss that I incur. So if I have a different predictor, I'm going to get a different loss.
+1:12:17
+So let's look at here's another predictor of which is um, and if I compute the loss I'm going to get 5.6 okay.
+1:12:23
+So it's if you compare the first loss as two um this one is 5.6.
+1:12:32
+So this one's worse. Okay.
+1:12:38
+So at this point if you hand me a predictor I can give you a number, which is a loss that tells you how good this predictor is.
+1:12:44
+Okay. Maybe I'll pause there and any questions about that. Okay.
+1:12:54
+So the third step now is to figure out how do I find a predictor with low loss.
+1:13:07
+And this is going to be a question of optimization. So remember that for every set of parameters params I can compute the the loss.
+1:13:17
+Um so for example like this. Okay.
+1:13:29
+So this one has lost 23. Um so how do you find the parameters that yield the lowest training loss.
+1:13:34
+This is an optimization problem.
+1:13:42
+And um, you know, in general solving optimization problems is is really hard because you have an infinite space of possible parameters to choose from.
+1:13:44
+How do you find a good parameter? And this is where, uh, gradients are helpful because they give you some local signal on where to go.
+1:13:55
+So what we're going to do is we're going to, um, you know, start at a point and then just follow the gradient.
+1:14:07
+So in this, let's just, uh, compute the gradient of the training loss.
+1:14:18
+Um, the gradient of the training loss is going to be you compute the per example gradients.
+1:14:24
+Um, which looks like that. And then you, uh, you average them and that's your, your gradient.
+1:14:34
+So, um, here's where you would actually call backpropagation to compute the gradient for this simple example.
+1:14:42
+I didn't bother with that. I just wrote it by hand. Okay.
+1:14:52
+So now here's basically the gradient descent algorithm.
+1:14:56
+Um, you have some learning rate which specifies how fast you want to move.
+1:15:01
+Um, and then you start with some initial parameters actually backing up.
+1:15:06
+So if um, so we had params before and now if we computed this gradient.
+1:15:15
+Um, and we're going to say move in the opposite of the direction of gradient.
+1:15:28
+So I'm going to take the weights, I'm going to subtract because I want to go in the opposite direction learning rate times gradient and then bias.
+1:15:34
+I'm going to subtract the learning rate times the second component of the gradient okay.
+1:15:42
+Um so what happens when I do that.
+1:15:49
+The the new training loss is now 16.
+1:15:53
+So remember what happened was I started with one zero.
+1:15:57
+The training loss was 23. I computed the gradient with respect to the training examples.
+1:16:02
+And then I took a step in the opposite direction of a gradient with some learning rate.
+1:16:08
+And now I'm at my new set of parameters, which has a lower loss.
+1:16:14
+Okay, so that's basically the, um, you know, the basic unit here.
+1:16:22
+And now if you do this repeatedly, that's basically the gradient descent algorithm.
+1:16:28
+Okay. So let's uh, walk through this. So I have my training data and my parameters set my learning rate.
+1:16:33
+And I'm just going to take ten steps for now.
+1:16:43
+In general you might take more steps um, or take as many steps as until the loss starts to, um, stop going down or converging.
+1:16:46
+So I'm going to compute the training loss, compute the gradient, and I'm going to update the the parameters.
+1:16:57
+And then I'm going to I'm going to keep track of losses.
+1:17:06
+So step one and I'm going to compute the gradient update the parameters and the step two I'm just going to go through this.
+1:17:10
+Um six. And you can see that the loss is hopefully going down.
+1:17:19
+And the gradients are also kind of shrinking. Um, until you you are done.
+1:17:27
+And so if you plot the the loss over number of steps, generally you want something that looks like this.
+1:17:35
+It starts high and then it goes down.
+1:17:43
+Okay. Any questions about gradient descent. Yeah.
+1:17:50
+Usually how do you decide like a good learning rate and also like a number of steps.
+1:17:56
+Because I just remember when we learned about ML and like 109, I was like they said like if you had a rate that's not good enough.
+1:18:00
+Like you won't get to where you want to go. Like, how does how is this decided Yeah.
+1:18:09
+So the question is how do you set the learning rate? Um, I'm going to talk more about it in next week's lecture.
+1:18:13
+Um, it's going to be part of the decisions on how do you set the learning rate.
+1:18:21
+How do you set, um, you know, other regularization parameters.
+1:18:26
+How do you settle? There's a lot of things you need to kind of tune.
+1:18:31
+Um, but for learning rate specifically, um, there's a question about how fast do you want to drive in a certain sense?
+1:18:34
+Um, so if you go have a aggressive learning rate, you might make a lot of progress, but, um, it might become unstable.
+1:18:43
+And if you set it to a larger learning rate, you can actually go off to infinity.
+1:18:52
+If you take a two smaller learning rate, then you're just you're not going to be unstable,
+1:18:57
+but it might just take you a long time to get to where you're going. And so, um, there's also another thing where if you.
+1:19:03
+You generally want to lower your learning rate after a while.
+1:19:12
+Because if you're just doing broad strokes, you can use a large learning rate.
+1:19:17
+You're not even close to where you want to go. And then when you pull into your driveway, of course you're driving a lot slower than on the freeway.
+1:19:21
+Okay. So learning rate controls how fast you go.
+1:19:35
+Um, gradient descent. There's actually a lot more to say about that than what we're going to cover in this class.
+1:19:40
+Um, there's some nice, um, mathematical results. For example, if your function is known as a convex function, then with appropriate learning rate,
+1:19:46
+then you're actually guaranteed to converge to the minimizer of the function.
+1:19:56
+Um, generally for deep learning nothing's convex. So there are no guarantees.
+1:20:01
+But empirically people do this anyway. And it and it seems to work well.
+1:20:07
+Um, and one other thing is that we talked about gradient descent.
+1:20:12
+You can also, um. Gradient descent requires going over all your examples to compute a single gradient.
+1:20:19
+So if you have a million examples every step you have to go through a million.
+1:20:28
+So what you typically do in stochastic gradient descent is you you sample a batch of examples.
+1:20:32
+So maybe you sample let's say 100 examples. And then you compute only the average gradient with respect to that.
+1:20:40
+And you take a step. And there are also some places you can show that this also works quite well.
+1:20:47
+And it's much faster. There's a lot of things to say about optimization.
+1:20:55
+You can ask me later if you're curious. Okay, so just wrap up.
+1:20:59
+Um, so This is about linear regression, but I think I hope you can take a kind of a broader picture here,
+1:21:05
+which is that in a lot of cases you're trying to predict an output from an input.
+1:21:14
+So in regression you're trying to predict a number.
+1:21:19
+Next week we're going to talk about classification. We're trying to predict your label.
+1:21:24
+You might even predict you know whole image if you're doing image generation for example.
+1:21:29
+Um the training data is in machine learning.
+1:21:35
+You're basically saying, how do I get to a predictor?
+1:21:38
+I'm going to define a training set, which is examples of the behavior that I desire my predictor to have.
+1:21:40
+And then the learning algorithm turns that data into an actual predictor.
+1:21:47
+How do you determine the learning algorithm? You specify a hypothesis class which is a set of predictors.
+1:21:52
+You define a loss function that specifies how good or bad a predictor is,
+1:21:57
+and then you define some sort of optimization algorithm that finds parameters.
+1:22:03
+Uh, that has low loss. Um, we saw the gradient descent is a fairly popular and or gradient descent and it's all its cousins are.
+1:22:08
+Basically, I think the main way that we do machine learning these days.
+1:22:21
+Okay, with that I will stop and I will see you next week. Hi.
+1:22:28
+I have a question for you. Sure. Like parameters there or are there textbook definitions to them in the.
+1:22:39
+So there are these are standards. So in general if you have a linear model you have your input.
+1:22:48
+You multiply by a weight and you add a bias term. Sure. So just remember like in high school I don't know like fit lines.
+1:22:56
+You think about the slope in in yourself. Yeah. Yeah. But but I think just in general, this could be like anything.
+1:23:03
+It doesn't have to be weight and bias. This is just in the context of linear regression.
+1:23:12
+And then my other question was on the on problem one f on the homework.
+1:23:17
+I uh, I straight up like I my masking algorithm,
+1:23:22
+which is pretty much just like the matrix was pretty much just a composite of a bunch of Google searches I did.
+1:23:27
+Is that okay? I literally I don't know how to do that.
+1:23:33
+You're saying if you just do, how do you allow to use Google? Yeah.
+1:23:38
+Uh, I think I gave credit where it's due.
+1:23:42
+I seems fine. I mean, I don't remember exactly what the AI policy says, but I think, you know, as long as you're not using the Google AI.
+1:23:46
+Okay, fine. Yeah, yeah. I mean, like, I just like, I don't like it was a weird like, you know, colon Non non common theme that was discussed later.
+1:23:54
+Oh you did that thing. Yeah yeah yeah yeah.
+1:24:07
+And then. And then I copied it. That makes sense. Yeah.
+1:24:13
+That's actually a very good. Yeah. But should I be like did I infringe it.
+1:24:16
+No I think it's I think it's fine. Yeah. Okay. But if you're when in doubt, I think you can ask, uh, the Tas at first.
+1:24:22
+Yeah. I was I'm curious.
+1:24:32
+Like, what are your thoughts on how accurate optimization is in terms of, like, representing true intelligence?
+1:24:35
+Like and like I was like, I know there's, like,
+1:24:42
+also symbolic approaches that are like getting integrated into it and where you think like the place of, of those two approaches are.
+1:24:46
+Um, I mean, optimization is a main workhorse that has gotten us to where we are.
+1:24:56
+So I would say it's definitely very important. Um, I think that it's.
+1:25:01
+Not clear that it's like the only path. Um.
+1:25:08
+For example.
+1:25:12

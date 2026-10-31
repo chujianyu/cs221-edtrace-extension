@@ -2,15 +2,19 @@
 Align EdTrace lecture steps to a timestamped Panopto transcript.
 
 Idea: the professor steps through the trace in order, so step index and video time both
-increase together. Instead of matching each step independently (retrieval), we find the
-single best monotone path through a (transcript segment x trace step) similarity matrix
-with dynamic programming (a Viterbi / DTW-style alignment).
+increase together, and an in-order alignment beats matching each step on its own.
+
+Two aligners, chosen with one flag:
+  --desc-hide (default)  left-to-right HMM with forward-backward decoding, LLM step descriptions,
+                         and `# @hide` steps skipped (needs descriptions.json next to the trace)
+  --no-desc-hide         the previous aligner: one best monotone path (Viterbi / DTW-style)
 
 Usage:
-    python align.py --trace trace.json --transcript transcript.txt --out alignment.json
+    python align.py --trace trace.json --transcript transcript.txt --out alignment.json [--no-desc-hide]
 """
 import argparse
 import json
+import os
 import re
 
 import numpy as np
@@ -196,6 +200,98 @@ def step_times_from_path(path, segments, num_steps) -> np.ndarray:
     return times
 
 
+# ---------------------------------------------------------------- recommended aligner ("desc+hide")
+#
+# A left-to-right HMM over the trace's first-visit steps, decoded with forward-backward.
+#   emissions   TF-IDF cosine between each single caption and each step's text, z-scored, then
+#               normalised per step so wordy steps don't win everywhere, then z-scored again
+#   transitions stay, advance to the next step, or skip steps at SKIP_COST each
+#   decoding    a step starts at the first caption where P(lecture has reached it) >= 1/2
+#   desc_hide   adds an LLM-written, transcript-blind description to each code/figure step's text,
+#               and leaves `# @hide` steps out of the matching (each takes the previous step's time).
+#               desc_hide=False gives the previous no-LLM HMM (experiments "option B").
+# Scores and experiments: experiments/EXPERIMENTS.md (experiments 14 and 18).
+
+HMM_SKIP_COST = 0.5
+
+
+def load_descriptions(path: str) -> dict[str, str]:
+    """{step index (str): one spoken-style sentence}, written without seeing the transcript."""
+    return json.load(open(path))
+
+
+def _z(S):
+    return (S - S.mean()) / (S.std() + 1e-9)
+
+
+def hmm_emissions(segments, steps, cols, descriptions=None) -> np.ndarray:
+    """Caption x step emission scores for the steps in `cols` (indices into `steps`)."""
+    windows = [normalize_speech(s["text"]) for s in segments]
+    docs = [s["doc"] + (" " + descriptions[str(s["index"])].lower()
+                        if descriptions and str(s["index"]) in descriptions else "") for s in steps]
+    vec = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True, stop_words="english").fit(windows + docs)
+    S = (vec.transform(windows) @ vec.transform([docs[c] for c in cols]).T).toarray()
+    S = _z(S)
+    return _z((S - S.mean(0)) / (S.std(0) + 1e-9))
+
+
+def hmm_posterior(S: np.ndarray, skip_cost: float = HMM_SKIP_COST) -> np.ndarray:
+    """P[i, j] = probability that step j is on screen at caption i, summed over all monotone paths."""
+    from scipy.special import logsumexp  # scipy is installed with scikit-learn
+    n, m = S.shape
+    c = np.full(m, skip_cost)
+    la = np.zeros((n, m))
+    la[0] = S[0] - np.concatenate([[0.0], np.cumsum(c)[:-1]])
+    for i in range(1, n):
+        a = la[i - 1]
+        g = np.full(m, -np.inf)
+        for j in range(1, m):
+            g[j] = np.logaddexp(a[j - 1], g[j - 1] - c[j - 1])
+        la[i] = S[i] + np.logaddexp(a, g)
+    lb = np.zeros((n, m))
+    for i in range(n - 2, -1, -1):
+        nb = S[i + 1] + lb[i + 1]
+        h = np.full(m, -np.inf)
+        for j in range(m - 2, -1, -1):
+            h[j] = np.logaddexp(nb[j + 1], h[j + 1] - c[j + 1])
+        lb[i] = np.logaddexp(nb, h)
+    lg = la + lb
+    lg -= logsumexp(lg, axis=1, keepdims=True)
+    return np.exp(lg)
+
+
+def starts_from_posterior(P: np.ndarray, starts: np.ndarray, theta: float = 0.5) -> np.ndarray:
+    reached = np.cumsum(P[:, ::-1], axis=1)[:, ::-1]
+    t = np.full(P.shape[1], starts[-1], dtype=float)
+    for j in range(P.shape[1]):
+        hit = np.nonzero(reached[:, j] >= theta)[0]
+        if len(hit):
+            t[j] = starts[hit[0]]
+    return np.maximum.accumulate(t)
+
+
+def align_steps_hmm(segments, steps, descriptions=None, skip_hidden=False) -> np.ndarray:
+    """One start time per trace step. descriptions + skip_hidden = the recommended "desc+hide"."""
+    keep = first_occurrence_steps(steps)
+    hidden = np.array(["@hide" in steps[k]["code"] for k in keep]) if skip_hidden else np.zeros(len(keep), bool)
+    cols = np.arange(len(keep))[~hidden]
+    S = hmm_emissions(segments, steps, [keep[c] for c in cols], descriptions)
+    starts = np.array([s["start"] for s in segments], dtype=float)
+    t = starts_from_posterior(hmm_posterior(S), starts)
+    col_t = np.full(len(keep), np.nan)
+    col_t[cols] = t
+    for j in range(len(col_t)):  # hidden steps take the time of the previous visible step
+        if np.isnan(col_t[j]):
+            col_t[j] = col_t[j - 1] if j > 0 and not np.isnan(col_t[j - 1]) else t[0]
+    pos = {k: i for i, k in enumerate(keep)}
+    first = {}
+    times = np.zeros(len(steps))
+    for s in steps:  # a repeated visit to a line inherits the time of the first visit
+        first.setdefault((s["path"], s["line"]), s["index"])
+        times[s["index"]] = col_t[pos[first[(s["path"], s["line"])]]]
+    return times
+
+
 def step_times_retrieval(S, segments) -> np.ndarray:
     """Baseline: each step independently takes its best-matching segment."""
     return np.array([segments[i]["start"] for i in S.argmax(axis=0)], dtype=float)
@@ -247,12 +343,32 @@ def align_steps(segments, steps, jump_cost=0.0, skip_cost=0.0, before=1, after=1
     return times
 
 
+DEFAULT_DESC_HIDE = True  # the recommended aligner; set False (or pass --no-desc-hide) to go back
+
+
+def default_descriptions_path(trace_path: str) -> str:
+    return os.path.join(os.path.dirname(trace_path), "descriptions.json")
+
+
 def build_output(trace_path: str, transcript_path: str, jump_cost: float = 0.0, skip_cost: float = 0.0,
-                 lead_in: int = 0) -> dict:
-    """What `alignment.json` contains: a time per trace step, and a time per clicked source line."""
+                 lead_in: int = 0, desc_hide: bool = DEFAULT_DESC_HIDE, descriptions_path: str | None = None) -> dict:
+    """What `alignment.json` contains: a time per trace step, and a time per clicked source line.
+
+    desc_hide=True (default): the recommended HMM aligner with LLM step descriptions and @hide steps skipped.
+    It needs a descriptions file (default: descriptions.json next to the trace); jump_cost/skip_cost are ignored.
+    desc_hide=False: exactly the previous behaviour of this function (monotone Viterbi, `align_steps`).
+    """
     segments = load_transcript(transcript_path)
     steps = load_steps(trace_path)
-    times = np.maximum(align_steps(segments, steps, jump_cost, skip_cost) - lead_in, 0)
+    if desc_hide:
+        path = descriptions_path or default_descriptions_path(trace_path)
+        if not os.path.exists(path):
+            raise FileNotFoundError(f"desc_hide needs step descriptions at {path} "
+                                    "(or pass --no-desc-hide / desc_hide=False for the previous aligner)")
+        times = align_steps_hmm(segments, steps, load_descriptions(path), skip_hidden=True)
+    else:
+        times = align_steps(segments, steps, jump_cost, skip_cost)
+    times = np.maximum(times - lead_in, 0)
     return {"steps": [{"step": i, "seconds": int(t), "time": fmt_time(t)} for i, t in enumerate(times)],
             "lines": line_index(steps, times)}
 
@@ -262,15 +378,21 @@ def main():
     ap.add_argument("--trace", default="data/reinforcement_learning/trace.json")
     ap.add_argument("--transcript", default="data/reinforcement_learning/transcript.txt")
     ap.add_argument("--out", default="data/reinforcement_learning/alignment.json")
-    ap.add_argument("--jump-cost", type=float, default=0.0)
-    ap.add_argument("--skip-cost", type=float, default=0.0)
+    ap.add_argument("--desc-hide", action=argparse.BooleanOptionalAction, default=DEFAULT_DESC_HIDE,
+                    help="recommended aligner: LLM step descriptions + skip @hide steps (default on); "
+                         "--no-desc-hide goes back to the previous Viterbi aligner")
+    ap.add_argument("--descriptions", default=None, help="step descriptions JSON (default: next to the trace)")
+    ap.add_argument("--jump-cost", type=float, default=0.0, help="previous aligner only")
+    ap.add_argument("--skip-cost", type=float, default=0.0, help="previous aligner only")
     ap.add_argument("--lead-in", type=int, default=0, help="seconds to back off from the predicted start")
     args = ap.parse_args()
 
-    output = build_output(args.trace, args.transcript, args.jump_cost, args.skip_cost, args.lead_in)
+    output = build_output(args.trace, args.transcript, args.jump_cost, args.skip_cost, args.lead_in,
+                          desc_hide=args.desc_hide, descriptions_path=args.descriptions)
     with open(args.out, "w") as f:
         json.dump(output, f, indent=1)
-    print(f'{len(output["steps"])} trace steps, {len(output["lines"])} lines -> {args.out}')
+    print(f'{len(output["steps"])} trace steps, {len(output["lines"])} lines -> {args.out}'
+          f' ({"desc+hide" if args.desc_hide else "previous Viterbi"} aligner)')
 
 
 if __name__ == "__main__":

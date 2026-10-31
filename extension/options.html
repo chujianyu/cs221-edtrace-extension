@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CS221 Lecture Linker – Settings</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; color: #1d2433; max-width: 640px; margin: 32px auto; padding: 0 16px; }
+    h1 { font-size: 20px; }
+    label { display: block; font-weight: 600; margin-top: 18px; }
+    .hint { color: #6b7487; font-size: 12.5px; font-weight: 400; }
+    input { width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid #cfd6e2; border-radius: 6px; font: inherit; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+    td { padding: 4px 0; vertical-align: middle; }
+    td:first-child { width: 42%; font-family: ui-monospace, monospace; font-size: 13px; }
+    button { margin-top: 22px; padding: 8px 16px; border: 0; border-radius: 6px; background: #e8930c; color: #fff; font-weight: 700; cursor: pointer; }
+    #saved { margin-left: 10px; color: #2f8f4e; }
+    details { margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <h1>CS221 Lecture Linker – Settings</h1>
+
+  <label>Claude API key <span class="hint">(stored only in this browser; needed for explanations, not for timestamps)</span>
+    <input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-...">
+  </label>
+
+  <label>Panopto session ID per lecture
+    <span class="hint">The <code>id=</code> value from the recording's Panopto URL.</span>
+  </label>
+  <table id="sessions"></table>
+
+  <details>
+    <summary>Advanced</summary>
+    <label>Model <input id="model"></label>
+    <label>Panopto host <input id="panoptoHost"></label>
+    <label>API base URL <input id="apiBase"></label>
+  </details>
+
+  <button id="save">Save</button><span id="saved"></span>
+  <script src="defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

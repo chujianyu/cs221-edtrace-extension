@@ -1,0 +1,672 @@
+{
+ "0": {
+  "time": "2:53",
+  "confidence": "medium",
+  "evidence": "Okay. Just on time. Okay, let's get started."
+ },
+ "2": {
+  "time": "3:04",
+  "confidence": "medium",
+  "evidence": "And then we started talking about tensors and what we're going to do in the last lecture."
+ },
+ "4": {
+  "time": "3:27",
+  "confidence": "high",
+  "evidence": "And we also talked about IOPs, um, which is a library to make the computation more legible."
+ },
+ "6": {
+  "time": "3:58",
+  "confidence": "medium",
+  "evidence": "Okay. So let's just kind of review tensors. So a tensor has something called an order."
+ },
+ "8": {
+  "time": "4:11",
+  "confidence": "high",
+  "evidence": "So we'll just call it an order. So zero order tensors or order zero tensors are scalars."
+ },
+ "10": {
+  "time": "4:19",
+  "confidence": "high",
+  "evidence": "Um just numbers. Um, order one."
+ },
+ "12": {
+  "time": "4:23",
+  "confidence": "high",
+  "evidence": "Tensors are vectors. These are lists of numbers. Um, order two, tensors are matrices, and order three tensors are called"
+ },
+ "14": {
+  "time": "4:23",
+  "confidence": "high",
+  "evidence": "Tensors are vectors. These are lists of numbers. Um, order two, tensors are matrices, and order three tensors are called"
+ },
+ "16": {
+  "time": "4:47",
+  "confidence": "high",
+  "evidence": "So order is the number of axes of a tensor. And so for order two tensors aka matrices."
+ },
+ "18": {
+  "time": "4:56",
+  "confidence": "medium",
+  "evidence": "There are two axes because there are two. Axis zero is our correspond to rows, and axis one corresponds to columns."
+ },
+ "20": {
+  "time": "4:56",
+  "confidence": "high",
+  "evidence": "There are two axes because there are two. Axis zero is our correspond to rows, and axis one corresponds to columns."
+ },
+ "22": {
+  "time": "5:19",
+  "confidence": "high",
+  "evidence": "And just like in programing we use variable names rather than variable zero."
+ },
+ "24": {
+  "time": "6:04",
+  "confidence": "medium",
+  "evidence": "So in this example I have two data points two rows."
+ },
+ "26": {
+  "time": "6:17",
+  "confidence": "high",
+  "evidence": "Um I can call axis one feature. I can call also foo and bar."
+ },
+ "28": {
+  "time": "7:07",
+  "confidence": "medium",
+  "evidence": "Okay, so let's start really simple. Suppose I just have a three dimensional vector."
+ },
+ "30": {
+  "time": "7:07",
+  "confidence": "medium",
+  "evidence": "Okay, so let's start really simple. Suppose I just have a three dimensional vector."
+ },
+ "32": {
+  "time": "8:19",
+  "confidence": "high",
+  "evidence": "Okay. So here is another, um. Nice operation."
+ },
+ "34": {
+  "time": "9:54",
+  "confidence": "high",
+  "evidence": "Okay. Here's another example. Here's dot product. Okay."
+ },
+ "36": {
+  "time": "11:39",
+  "confidence": "high",
+  "evidence": "Let's do another example. Here's a triple element product."
+ },
+ "38": {
+  "time": "12:01",
+  "confidence": "high",
+  "evidence": "And that gives you this order three tensor. All right so let's try some things on matrices."
+ },
+ "40": {
+  "time": "12:10",
+  "confidence": "high",
+  "evidence": "So here's a nice matrix two by three matrix. What happens if you want to sum all the entries of this matrix."
+ },
+ "42": {
+  "time": "12:59",
+  "confidence": "high",
+  "evidence": "Okay. And column sums um for every j which corresponds to a column, I'm going to sum over all possible values of I um of"
+ },
+ "44": {
+  "time": "16:34",
+  "confidence": "high",
+  "evidence": "Okay. Um, and matrix of vector product."
+ },
+ "46": {
+  "time": "18:16",
+  "confidence": "high",
+  "evidence": "And then this is the basically in the other direction where for every ij I which are columns."
+ },
+ "48": {
+  "time": "19:05",
+  "confidence": "high",
+  "evidence": "So the general setup, just to write it out kind of in its full glory is you have a list of input tensors x1 through x k."
+ },
+ "50": {
+  "time": "19:46",
+  "confidence": "high",
+  "evidence": "So what this is doing is for every um, setting of 0Y0 equals."
+ },
+ "53": {
+  "time": "21:18",
+  "confidence": "high",
+  "evidence": "All right. So now let's talk about gradients. Um, and what we're going to do just to set a roadmap is that these tensors"
+ },
+ "55": {
+  "time": "21:43",
+  "confidence": "high",
+  "evidence": "And gradients of the objective functions will be the primary means that where we can use to optimize the function."
+ },
+ "57": {
+  "time": "22:19",
+  "confidence": "high",
+  "evidence": "Okay. Um, all right. So motivation."
+ },
+ "59": {
+  "time": "22:24",
+  "confidence": "high",
+  "evidence": "So let's start with um example from linear regression."
+ },
+ "61": {
+  "time": "22:50",
+  "confidence": "high",
+  "evidence": "So. So suppose we have n examples each of which is a d dimensional vector."
+ },
+ "63": {
+  "time": "23:06",
+  "confidence": "high",
+  "evidence": "And in linear regression you also have a size and vector of targets."
+ },
+ "65": {
+  "time": "23:40",
+  "confidence": "high",
+  "evidence": "So these are all tensors. So we can build new tensors by performing operations."
+ },
+ "67": {
+  "time": "24:53",
+  "confidence": "high",
+  "evidence": "Um, I'm going to define a list of residuals, which is predictions minus y."
+ },
+ "69": {
+  "time": "25:23",
+  "confidence": "medium",
+  "evidence": "So one squared is one minus two squared is four. And I'm going to add these."
+ },
+ "71": {
+  "time": "25:52",
+  "confidence": "high",
+  "evidence": "So now what I'm going to do is I'm going to wrap this in a in a function."
+ },
+ "73": {
+  "time": "25:57",
+  "confidence": "high",
+  "evidence": "Um so in Python um, this would look like this."
+ },
+ "75": {
+  "time": "26:12",
+  "confidence": "low",
+  "evidence": "So this is a vector and it gives me a loss."
+ },
+ "77": {
+  "time": "26:17",
+  "confidence": "high",
+  "evidence": "So if I put in 101 it gives me a loss of five. If I put in one zero minus one it gives me a loss of 17."
+ },
+ "79": {
+  "time": "27:07",
+  "confidence": "high",
+  "evidence": "So let's let's start small. So for now let's just say I'm at a particular w."
+ },
+ "82": {
+  "time": "27:19",
+  "confidence": "high",
+  "evidence": "Okay. And that's where our gradients come in. So remember your multivariable calculus course."
+ },
+ "84": {
+  "time": "27:26",
+  "confidence": "high",
+  "evidence": "So the gradient of a function tells you the direction that increases the function the most."
+ },
+ "86": {
+  "time": "28:04",
+  "confidence": "medium",
+  "evidence": "Okay. So that's the picture. Um, gradients actually are, you know, as you might imagine, quite ubiquitous."
+ },
+ "88": {
+  "time": "28:15",
+  "confidence": "medium",
+  "evidence": "Um, but there are other cases where they can be used to, for example,"
+ },
+ "90": {
+  "time": "28:46",
+  "confidence": "high",
+  "evidence": "Okay. So let's compute some gradients starting with a very simple example here."
+ },
+ "92": {
+  "time": "28:52",
+  "confidence": "high",
+  "evidence": "Um, suppose you just have a square function okay."
+ },
+ "94": {
+  "time": "28:56",
+  "confidence": "high",
+  "evidence": "So f of x equals x squared. Um let's plot what this this looks like."
+ },
+ "96": {
+  "time": "29:04",
+  "confidence": "high",
+  "evidence": "Um so this is just the squared function. Okay. Nothing too fancy here."
+ },
+ "98": {
+  "time": "29:09",
+  "confidence": "high",
+  "evidence": "So now let's suppose we're sitting at x equals one. So what is f of x."
+ },
+ "101": {
+  "time": "29:15",
+  "confidence": "medium",
+  "evidence": "Uh that is Um one squared."
+ },
+ "104": {
+  "time": "29:32",
+  "confidence": "high",
+  "evidence": "Um then if I can compute the function value at that new point I notice that that's one plus one plus ten to the minus fo"
+ },
+ "109": {
+  "time": "29:55",
+  "confidence": "medium",
+  "evidence": "And um the so the change is um, is actually this is a bit confusing."
+ },
+ "111": {
+  "time": "30:27",
+  "confidence": "high",
+  "evidence": "and the derivative in this case can be just computed analytically because the derivative of x squared is two x."
+ },
+ "113": {
+  "time": "30:41",
+  "confidence": "high",
+  "evidence": "But just in case you forgot. Um, so graphically, um, this, this derivative, just the slope of this tangent line here."
+ },
+ "115": {
+  "time": "30:41",
+  "confidence": "low",
+  "evidence": "But just in case you forgot. Um, so graphically, um, this, this derivative, just the slope of this tangent line here."
+ },
+ "118": {
+  "time": "31:06",
+  "confidence": "high",
+  "evidence": "Okay. So here's another example."
+ },
+ "120": {
+  "time": "31:10",
+  "confidence": "high",
+  "evidence": "Um so if you're in two dimensions so you can have a function that takes x1 and x2"
+ },
+ "122": {
+  "time": "31:22",
+  "confidence": "high",
+  "evidence": "In this case it will give you nine here. Um, a partial derivative is how much the function value changes when only one o"
+ },
+ "126": {
+  "time": "31:22",
+  "confidence": "high",
+  "evidence": "In this case it will give you nine here. Um, a partial derivative is how much the function value changes when only one o"
+ },
+ "128": {
+  "time": "31:42",
+  "confidence": "high",
+  "evidence": "Um, and you can compute this analytically by if you take the partial with respect to x1, it's going to be um, two times "
+ },
+ "130": {
+  "time": "32:09",
+  "confidence": "medium",
+  "evidence": "So um you can compute these numerically as well."
+ },
+ "134": {
+  "time": "32:13",
+  "confidence": "low",
+  "evidence": "And that gives you uh six. And remember again the partial derivative is also a function that needs to be evaluated at yo"
+ },
+ "138": {
+  "time": "32:35",
+  "confidence": "high",
+  "evidence": "Okay. So what this is saying is that if you're sitting at one comma, two,"
+ },
+ "141": {
+  "time": "32:49",
+  "confidence": "high",
+  "evidence": "Okay. So let's let's now do the vector case."
+ },
+ "143": {
+  "time": "32:49",
+  "confidence": "medium",
+  "evidence": "Okay. So let's let's now do the vector case."
+ },
+ "145": {
+  "time": "32:59",
+  "confidence": "medium",
+  "evidence": "I'm summing all the entries and I'm squaring it. Um, so if I take x equals one two and then punch it through, that gives"
+ },
+ "147": {
+  "time": "33:08",
+  "confidence": "high",
+  "evidence": "Um, and we have now one partial derivative for each dimension."
+ },
+ "149": {
+  "time": "33:14",
+  "confidence": "medium",
+  "evidence": "Okay, so df dx zero is how much does f change if we change x0 and same for x1."
+ },
+ "151": {
+  "time": "33:23",
+  "confidence": "medium",
+  "evidence": "So the gradient is simply the vector of the partial derivatives."
+ },
+ "153": {
+  "time": "33:29",
+  "confidence": "medium",
+  "evidence": "Um and again notice that these functions depend on what where you're evaluating um here the gradient can be computed ana"
+ },
+ "155": {
+  "time": "34:31",
+  "confidence": "low",
+  "evidence": "Okay. So you can compute that as well. So these functions also work for any number of dimensions."
+ },
+ "157": {
+  "time": "34:31",
+  "confidence": "high",
+  "evidence": "Okay. So you can compute that as well. So these functions also work for any number of dimensions."
+ },
+ "159": {
+  "time": "34:37",
+  "confidence": "high",
+  "evidence": "I have four dimensions I can push it through. And I can also compute the the gradient of this function at um this partic"
+ },
+ "162": {
+  "time": "34:51",
+  "confidence": "high",
+  "evidence": "Okay. So in summary these functions we define some functions that take an input tensor and output a scalar."
+ },
+ "164": {
+  "time": "35:04",
+  "confidence": "high",
+  "evidence": "And a partial derivative measures how much that function value will change when one element of the tensor changes."
+ },
+ "167": {
+  "time": "35:54",
+  "confidence": "medium",
+  "evidence": "Okay. So now let's do something a bit different."
+ },
+ "169": {
+  "time": "35:58",
+  "confidence": "high",
+  "evidence": "Okay. So for any function I'm sure if I wrote it down you can compute the grad gradient manually, which is kind of what "
+ },
+ "171": {
+  "time": "36:38",
+  "confidence": "medium",
+  "evidence": "And it was a big, big pain. Um, so the simple observation is that if you look at a transformer, it's really complicated."
+ },
+ "173": {
+  "time": "37:09",
+  "confidence": "high",
+  "evidence": "So there's this idea which is actually fairly old called auto diff, specifically reverse mode auto differentiation."
+ },
+ "175": {
+  "time": "37:28",
+  "confidence": "high",
+  "evidence": "And then you can define an algorithm that's called backpropagation that just computes the partial derivatives recursivel"
+ },
+ "177": {
+  "time": "38:00",
+  "confidence": "high",
+  "evidence": "Um, but in the interest of understanding what's going on under the hood, we'll actually implement a kind of a mini PyTor"
+ },
+ "179": {
+  "time": "38:15",
+  "confidence": "high",
+  "evidence": "Okay, so let's define a computation graph."
+ },
+ "181": {
+  "time": "38:23",
+  "confidence": "high",
+  "evidence": "Okay. So here we have our function from before."
+ },
+ "183": {
+  "time": "38:47",
+  "confidence": "medium",
+  "evidence": "Okay. So what is input. Input is a type of node."
+ },
+ "185": {
+  "time": "39:11",
+  "confidence": "high",
+  "evidence": "Um, so let's go into see what node is. So node is just represents, um, you know, uh, a particular computation or input."
+ },
+ "187": {
+  "time": "39:21",
+  "confidence": "medium",
+  "evidence": "Um, so in general it has a name. It has a set of dependencies, which is the empty one here as a value, as a gradient."
+ },
+ "189": {
+  "time": "39:21",
+  "confidence": "medium",
+  "evidence": "Um, so in general it has a name. It has a set of dependencies, which is the empty one here as a value, as a gradient."
+ },
+ "191": {
+  "time": "39:30",
+  "confidence": "high",
+  "evidence": "Um, and then there's a forward function which computes the value of that node here for the input."
+ },
+ "195": {
+  "time": "39:39",
+  "confidence": "high",
+  "evidence": "Um, there's, there's nothing to do. Um, because I, I'm going to set the value in this way."
+ },
+ "198": {
+  "time": "40:10",
+  "confidence": "high",
+  "evidence": "And then now I'm going to do something a bit more interesting. I'm going to add x1 to x2 to get Z."
+ },
+ "206": {
+  "time": "40:49",
+  "confidence": "high",
+  "evidence": "And to get compute the value in its forward function I'm going to get the the values of the dependencies which are two a"
+ },
+ "210": {
+  "time": "41:43",
+  "confidence": "high",
+  "evidence": "Okay. And a squared is a function I'm not going to walk into step into it."
+ },
+ "212": {
+  "time": "44:22",
+  "confidence": "medium",
+  "evidence": "Okay. So, um, so the basic idea here is that as you build up this,"
+ },
+ "214": {
+  "time": "44:57",
+  "confidence": "high",
+  "evidence": "Okay, so summary so far, um, each input node is, is a leaf, uh, here."
+ },
+ "216": {
+  "time": "45:09",
+  "confidence": "high",
+  "evidence": "And each non input node represents a primitive computation that's done on the dependencies like plus or squared or cosin"
+ },
+ "218": {
+  "time": "45:32",
+  "confidence": "high",
+  "evidence": "Um, and the result of this computation is the value at the root node."
+ },
+ "220": {
+  "time": "46:03",
+  "confidence": "high",
+  "evidence": "And to do that again. Remember the chain rule from multivariate calculus or even just single variable calculus that work"
+ },
+ "222": {
+  "time": null,
+  "confidence": "low",
+  "evidence": "not discussed in transcript"
+ },
+ "224": {
+  "time": "47:44",
+  "confidence": "high",
+  "evidence": "So what I'm going to do is I'm going to initialize all the gradients of all the"
+ },
+ "226": {
+  "time": "48:35",
+  "confidence": "medium",
+  "evidence": "Let's see I'm going to compute x1 dot grad. So x1 dot grad is d d x1."
+ },
+ "228": {
+  "time": "49:11",
+  "confidence": "high",
+  "evidence": "So first I'm going to do y y dot backward."
+ },
+ "230": {
+  "time": "49:16",
+  "confidence": "medium",
+  "evidence": "So I'm calling it on the root node y. And what this is going to do is okay I'm going to look at the dependencies here."
+ },
+ "233": {
+  "time": "50:24",
+  "confidence": "high",
+  "evidence": "Okay. So now I'm going to call z dot backwards. Now I'm here and I'm going to now compute the um grad of the its depende"
+ },
+ "235": {
+  "time": "50:24",
+  "confidence": "medium",
+  "evidence": "Okay. So now I'm going to call z dot backwards. Now I'm here and I'm going to now compute the um grad of the its depende"
+ },
+ "237": {
+  "time": "50:51",
+  "confidence": "low",
+  "evidence": "It's going to be the same. I'm going to add the gradient to that, because any change to X1 is going to directly affect Z"
+ },
+ "240": {
+  "time": "52:54",
+  "confidence": "high",
+  "evidence": "Yeah. Okay. So in general, calling backward on a node will update the partial derivatives of the dependencies of that no"
+ },
+ "243": {
+  "time": "53:59",
+  "confidence": "medium",
+  "evidence": "Okay, so let's do the kind of the general backprop algorithm."
+ },
+ "245": {
+  "time": "54:50",
+  "confidence": "medium",
+  "evidence": "So let's define backpropagation in full generality."
+ },
+ "247": {
+  "time": "55:02",
+  "confidence": "high",
+  "evidence": "Actually this is already done. If we construct a graph and then we traverse the graph from the root to the inputs and ca"
+ },
+ "249": {
+  "time": "55:18",
+  "confidence": "medium",
+  "evidence": "So I have um, my x1 plus x2 squared function here."
+ },
+ "251": {
+  "time": "55:18",
+  "confidence": "low",
+  "evidence": "So I have um, my x1 plus x2 squared function here."
+ },
+ "253": {
+  "time": "55:18",
+  "confidence": "low",
+  "evidence": "So I have um, my x1 plus x2 squared function here."
+ },
+ "255": {
+  "time": null,
+  "confidence": "low",
+  "evidence": "not discussed in transcript"
+ },
+ "257": {
+  "time": null,
+  "confidence": "low",
+  "evidence": "not discussed in transcript"
+ },
+ "260": {
+  "time": null,
+  "confidence": "low",
+  "evidence": "not discussed in transcript"
+ },
+ "262": {
+  "time": null,
+  "confidence": "low",
+  "evidence": "not discussed in transcript"
+ },
+ "273": {
+  "time": null,
+  "confidence": "low",
+  "evidence": "not discussed in transcript"
+ },
+ "292": {
+  "time": null,
+  "confidence": "low",
+  "evidence": "not discussed in transcript"
+ },
+ "295": {
+  "time": "55:28",
+  "confidence": "medium",
+  "evidence": "And I'm going to define this um function called backprop."
+ },
+ "297": {
+  "time": "55:56",
+  "confidence": "high",
+  "evidence": "So the ordering is going to make sure that I do things in the right order. So I'm going to do x1, x2, z and y."
+ },
+ "299": {
+  "time": "56:03",
+  "confidence": "high",
+  "evidence": "Okay. So forward pass I don't have to actually do anything. And in this in the backward pass I'm going to initialize all"
+ },
+ "308": {
+  "time": "56:24",
+  "confidence": "high",
+  "evidence": "And then in the backward pass I just go through the nodes in reverse order, which gets me from root to leaves."
+ },
+ "321": {
+  "time": "56:31",
+  "confidence": "low",
+  "evidence": "And I compute the gradient I call the node backwards."
+ },
+ "326": {
+  "time": "56:44",
+  "confidence": "medium",
+  "evidence": "Okay. So let's. Let's actually do a more complicated example."
+ },
+ "328": {
+  "time": "56:49",
+  "confidence": "medium",
+  "evidence": "Um, so here's the example from linear regression I have x which is now of I'm going to do use a matrices and vectors now"
+ },
+ "330": {
+  "time": "57:01",
+  "confidence": "high",
+  "evidence": "Um and I have w. So now I'm going to multiply x by w and I'm going to compute the residuals."
+ },
+ "332": {
+  "time": "57:24",
+  "confidence": "high",
+  "evidence": "Um and and then I'm going to square it to get the losses."
+ },
+ "334": {
+  "time": "57:33",
+  "confidence": "medium",
+  "evidence": "And then I'm going to sum all the, the elements."
+ },
+ "412": {
+  "time": "58:16",
+  "confidence": "medium",
+  "evidence": "And then also a gradient okay. So now when I call um ah sorry."
+ },
+ "467": {
+  "time": "1:00:56",
+  "confidence": "high",
+  "evidence": "Okay. So summary computation graphs allow you to represent complex functions in terms of primitive operations."
+ },
+ "469": {
+  "time": "1:01:14",
+  "confidence": "medium",
+  "evidence": "Um, and you know, this is all just kind of codifying the, the chain rule."
+ },
+ "471": {
+  "time": "1:01:33",
+  "confidence": "high",
+  "evidence": "Um, and I think one thing that maybe is underappreciated is that I'm sure all of you learn calculus."
+ },
+ "474": {
+  "time": "1:02:02",
+  "confidence": "high",
+  "evidence": "Okay. So in this unit we've reviewed inputs and some we constructed some computation graphs um computed some gradients u"
+ },
+ "476": {
+  "time": "1:02:02",
+  "confidence": "medium",
+  "evidence": "Okay. So in this unit we've reviewed inputs and some we constructed some computation graphs um computed some gradients u"
+ }
+}

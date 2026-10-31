@@ -1,0 +1,377 @@
+{
+ "0": {
+  "time": "1:03:35",
+  "confidence": "medium",
+  "evidence": "Let's move on. Um. So now we have the basic tools for constructing loss functions."
+ },
+ "2": {
+  "time": "1:03:35",
+  "confidence": "medium",
+  "evidence": "So now we have the basic tools for constructing loss functions."
+ },
+ "4": {
+  "time": "1:04:08",
+  "confidence": "high",
+  "evidence": "So in machine learning you're often trying to solve some sort of prediction task."
+ },
+ "6": {
+  "time": "1:04:22",
+  "confidence": "high",
+  "evidence": "you might want to predict how well you do on an exam given the number of hours you study."
+ },
+ "8": {
+  "time": "1:04:28",
+  "confidence": "high",
+  "evidence": "Output would be your score on the exam."
+ },
+ "10": {
+  "time": "1:04:42",
+  "confidence": "high",
+  "evidence": "So here's an example of a predictor um two x plus one."
+ },
+ "12": {
+  "time": "1:04:51",
+  "confidence": "high",
+  "evidence": "So now you're given an input. You call the predictor"
+ },
+ "14": {
+  "time": "1:04:51",
+  "confidence": "medium",
+  "evidence": "You call the predictor um and that gives you an output okay."
+ },
+ "17": {
+  "time": "1:04:51",
+  "confidence": "low",
+  "evidence": "that gives you an output okay."
+ },
+ "20": {
+  "time": "1:05:02",
+  "confidence": "high",
+  "evidence": "You give it another input it gives you another output okay."
+ },
+ "26": {
+  "time": "1:05:07",
+  "confidence": "high",
+  "evidence": "So um you can generate a plot."
+ },
+ "28": {
+  "time": "1:05:22",
+  "confidence": "high",
+  "evidence": "And the question in machine learning is how do you get a predictor."
+ },
+ "31": {
+  "time": "1:05:33",
+  "confidence": "medium",
+  "evidence": "So the I sort of separate the prediction task, which has nothing to do with machine learning."
+ },
+ "33": {
+  "time": "1:05:52",
+  "confidence": "high",
+  "evidence": "So the training data is a set of examples."
+ },
+ "35": {
+  "time": "1:05:56",
+  "confidence": "medium",
+  "evidence": "Each example is an input output pair. So for example you might have a you know input is one."
+ },
+ "37": {
+  "time": "1:05:56",
+  "confidence": "medium",
+  "evidence": "input is one."
+ },
+ "39": {
+  "time": "1:06:04",
+  "confidence": "low",
+  "evidence": "Output is four, input is two, output is six and so on."
+ },
+ "42": {
+  "time": "1:06:16",
+  "confidence": "high",
+  "evidence": "And the learning algorithm then takes the training data and somehow produces a predictor."
+ },
+ "44": {
+  "time": "1:06:33",
+  "confidence": "high",
+  "evidence": "First, with what predictors we're even going to consider."
+ },
+ "46": {
+  "time": "1:06:44",
+  "confidence": "high",
+  "evidence": "how do you actually produce an algorithm that computes the best predictor"
+ },
+ "49": {
+  "time": "1:06:57",
+  "confidence": "high",
+  "evidence": "So there's a notion of a hypothesis class."
+ },
+ "51": {
+  "time": "1:07:05",
+  "confidence": "high",
+  "evidence": "Um so before we looked at only one predictor."
+ },
+ "53": {
+  "time": "1:07:09",
+  "confidence": "high",
+  "evidence": "We want to define a set of possible predictors."
+ },
+ "55": {
+  "time": "1:07:20",
+  "confidence": "high",
+  "evidence": "And to define a set of predictors we define a notion of parameters."
+ },
+ "57": {
+  "time": "1:07:32",
+  "confidence": "high",
+  "evidence": "So I defined the structure parameters 1D which has two numbers a weight and a bias."
+ },
+ "59": {
+  "time": "1:07:39",
+  "confidence": "high",
+  "evidence": "And I'm going to define this parameterized function."
+ },
+ "61": {
+  "time": "1:07:53",
+  "confidence": "medium",
+  "evidence": "And if I call this function with a particular set of parameters and input"
+ },
+ "64": {
+  "time": "1:07:53",
+  "confidence": "medium",
+  "evidence": "then I multiply the weight which is the slope times the input plus the bias."
+ },
+ "67": {
+  "time": "1:08:16",
+  "confidence": "high",
+  "evidence": "Okay, so here's another predictor as weight two and bias 0.2."
+ },
+ "69": {
+  "time": "1:08:22",
+  "confidence": "medium",
+  "evidence": "Um I can put in the input and I get some sort of output."
+ },
+ "75": {
+  "time": "1:08:28",
+  "confidence": "high",
+  "evidence": "And the hypothesis class is the set of all predictors you can get by varying parameters."
+ },
+ "77": {
+  "time": "1:09:00",
+  "confidence": "high",
+  "evidence": "So in deep learning, the hypothesis class is generally referred to as a model architecture."
+ },
+ "79": {
+  "time": "1:09:07",
+  "confidence": "high",
+  "evidence": "So in general the parameters are a collection of tensors"
+ },
+ "81": {
+  "time": "1:09:20",
+  "confidence": "medium",
+  "evidence": "And you can look at for example the deep model has a lot of 670 parameters."
+ },
+ "84": {
+  "time": "1:09:41",
+  "confidence": "medium",
+  "evidence": "Now the loss function is how do we tell whether a predictor is good or bad."
+ },
+ "86": {
+  "time": "1:09:48",
+  "confidence": "high",
+  "evidence": "So let's consider this predictor."
+ },
+ "88": {
+  "time": "1:09:53",
+  "confidence": "high",
+  "evidence": "Well this is this is what it looks like. Okay."
+ },
+ "90": {
+  "time": "1:09:58",
+  "confidence": "high",
+  "evidence": "I have to look at the training data."
+ },
+ "92": {
+  "time": "1:10:11",
+  "confidence": "high",
+  "evidence": "intuitively I want to measure does the parameters fit the training data or not."
+ },
+ "94": {
+  "time": "1:10:29",
+  "confidence": "high",
+  "evidence": "I'm going to define this loss function. It's going to take my parameters and a particular training example."
+ },
+ "96": {
+  "time": "1:10:49",
+  "confidence": "medium",
+  "evidence": "remember f parameters is a parameterized predictor. I'm going to pass this into with the example dot input."
+ },
+ "98": {
+  "time": "1:10:58",
+  "confidence": "medium",
+  "evidence": "that is going to give me um the prediction three here."
+ },
+ "101": {
+  "time": "1:11:15",
+  "confidence": "high",
+  "evidence": "I square the residual and that's my loss."
+ },
+ "104": {
+  "time": "1:11:25",
+  "confidence": "high",
+  "evidence": "And in general I have a set of training examples."
+ },
+ "106": {
+  "time": "1:11:31",
+  "confidence": "medium",
+  "evidence": "I'm going to compute the average loss um which is going to be I pass in all of my training data now."
+ },
+ "108": {
+  "time": "1:11:49",
+  "confidence": "medium",
+  "evidence": "I average them and I return that."
+ },
+ "111": {
+  "time": "1:11:55",
+  "confidence": "high",
+  "evidence": "So pictorially what's going on here is that for any given predictor which in this case is a line."
+ },
+ "113": {
+  "time": "1:12:23",
+  "confidence": "high",
+  "evidence": "So let's look at here's another predictor"
+ },
+ "115": {
+  "time": "1:12:32",
+  "confidence": "medium",
+  "evidence": "So it's if you compare the first loss as two um this one is 5.6."
+ },
+ "118": {
+  "time": "1:13:07",
+  "confidence": "high",
+  "evidence": "So the third step now is to figure out how do I find a predictor with low loss."
+ },
+ "120": {
+  "time": "1:13:29",
+  "confidence": "medium",
+  "evidence": "Um so for example like this. Okay."
+ },
+ "122": {
+  "time": "1:13:34",
+  "confidence": "high",
+  "evidence": "So this one has lost 23."
+ },
+ "129": {
+  "time": "1:13:42",
+  "confidence": "high",
+  "evidence": "This is an optimization problem."
+ },
+ "131": {
+  "time": "1:13:55",
+  "confidence": "medium",
+  "evidence": "this is where, uh, gradients are helpful because they give you some local signal on where to go."
+ },
+ "133": {
+  "time": "1:14:18",
+  "confidence": "high",
+  "evidence": "let's just, uh, compute the gradient of the training loss."
+ },
+ "135": {
+  "time": "1:14:24",
+  "confidence": "medium",
+  "evidence": "the gradient of the training loss is going to be you compute the per example gradients."
+ },
+ "137": {
+  "time": "1:14:34",
+  "confidence": "medium",
+  "evidence": "And then you, uh, you average them and that's your, your gradient."
+ },
+ "140": {
+  "time": "1:14:56",
+  "confidence": "low",
+  "evidence": "So now here's basically the gradient descent algorithm."
+ },
+ "142": {
+  "time": "1:15:06",
+  "confidence": "low",
+  "evidence": "and then you start with some initial parameters actually backing up."
+ },
+ "144": {
+  "time": "1:15:42",
+  "confidence": "medium",
+  "evidence": "I'm going to subtract the learning rate times the second component of the gradient okay."
+ },
+ "147": {
+  "time": "1:15:53",
+  "confidence": "high",
+  "evidence": "The the new training loss is now 16."
+ },
+ "149": {
+  "time": "1:16:28",
+  "confidence": "high",
+  "evidence": "And now if you do this repeatedly, that's basically the gradient descent algorithm."
+ },
+ "151": {
+  "time": "1:16:33",
+  "confidence": "high",
+  "evidence": "Okay. So let's uh, walk through this."
+ },
+ "153": {
+  "time": "1:16:33",
+  "confidence": "medium",
+  "evidence": "So I have my training data and my parameters set my learning rate."
+ },
+ "155": {
+  "time": "1:16:43",
+  "confidence": "low",
+  "evidence": "And I'm just going to take ten steps for now."
+ },
+ "157": {
+  "time": "1:16:57",
+  "confidence": "medium",
+  "evidence": "So I'm going to compute the training loss, compute the gradient"
+ },
+ "159": {
+  "time": "1:16:57",
+  "confidence": "medium",
+  "evidence": "and I'm going to update the the parameters."
+ },
+ "161": {
+  "time": "1:16:57",
+  "confidence": "low",
+  "evidence": "and I'm going to update the the parameters."
+ },
+ "237": {
+  "time": "1:17:35",
+  "confidence": "high",
+  "evidence": "And so if you plot the the loss over number of steps"
+ },
+ "240": {
+  "time": "1:18:34",
+  "confidence": "medium",
+  "evidence": "there's a question about how fast do you want to drive in a certain sense?"
+ },
+ "242": {
+  "time": "1:20:12",
+  "confidence": "medium",
+  "evidence": "Um, and one other thing is that we talked about gradient descent."
+ },
+ "245": {
+  "time": "1:20:59",
+  "confidence": "high",
+  "evidence": "Okay, so just wrap up."
+ },
+ "247": {
+  "time": "1:21:35",
+  "confidence": "high",
+  "evidence": "Um the training data is in machine learning."
+ },
+ "249": {
+  "time": "1:21:52",
+  "confidence": "high",
+  "evidence": "You specify a hypothesis class which is a set of predictors."
+ },
+ "251": {
+  "time": "1:22:03",
+  "confidence": "high",
+  "evidence": "and then you define some sort of optimization algorithm that finds parameters."
+ }
+}

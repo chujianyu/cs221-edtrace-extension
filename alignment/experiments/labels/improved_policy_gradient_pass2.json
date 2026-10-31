@@ -1,0 +1,552 @@
+{
+ "1": {
+  "time": "8:20",
+  "confidence": "medium",
+  "evidence": "this is the last lecture on reinforcement learning"
+ },
+ "6": {
+  "time": "8:49",
+  "confidence": "high",
+  "evidence": "we've looked at three ways of getting a policy"
+ },
+ "9": {
+  "time": "9:26",
+  "confidence": "high",
+  "evidence": "The second class of methods we looked at were value based"
+ },
+ "13": {
+  "time": "10:52",
+  "confidence": "high",
+  "evidence": "think about a policy as a probabilistic classifier"
+ },
+ "16": {
+  "time": "12:06",
+  "confidence": "high",
+  "evidence": "you don't have these expert demonstrations"
+ },
+ "20": {
+  "time": "13:01",
+  "confidence": "high",
+  "evidence": "using a fixed policy we can sample a rollout"
+ },
+ "24": {
+  "time": "14:52",
+  "confidence": "high",
+  "evidence": "expected utility with respect to a particular pi theta is V theta"
+ },
+ "27": {
+  "time": "16:19",
+  "confidence": "high",
+  "evidence": "last time talked about the policy gradient theorem"
+ },
+ "31": {
+  "time": "17:45",
+  "confidence": "high",
+  "evidence": "then you update the policy using the gradient"
+ },
+ "35": {
+  "time": "19:13",
+  "confidence": "high",
+  "evidence": "by a stroke of luck the transitions don't depend on theta"
+ },
+ "38": {
+  "time": "20:38",
+  "confidence": "high",
+  "evidence": "So a quick example. So this flaky tram problem"
+ },
+ "42": {
+  "time": "20:44",
+  "confidence": "medium",
+  "evidence": "state two you've walked state three"
+ },
+ "47": {
+  "time": "20:44",
+  "confidence": "medium",
+  "evidence": "So if you have this trajectory which you're in state one"
+ },
+ "52": {
+  "time": "22:27",
+  "confidence": "medium",
+  "evidence": "let's dive a little bit deeper into why RL is hard"
+ },
+ "57": {
+  "time": "22:42",
+  "confidence": "high",
+  "evidence": "immediate reward doesn't tell you how good the last action was"
+ },
+ "60": {
+  "time": "23:13",
+  "confidence": "high",
+  "evidence": "your task is to put the potato in the pot"
+ },
+ "64": {
+  "time": "23:40",
+  "confidence": "high",
+  "evidence": "suppose you roll out and then your potato falls"
+ },
+ "68": {
+  "time": "24:17",
+  "confidence": "high",
+  "evidence": "reward one if your final answer is correct zero otherwise"
+ },
+ "71": {
+  "time": "24:33",
+  "confidence": "high",
+  "evidence": "Which is wrong okay. Because the answer is actually half"
+ },
+ "75": {
+  "time": "24:58",
+  "confidence": "high",
+  "evidence": "So here remember is the reinforced gradient"
+ },
+ "78": {
+  "time": "26:00",
+  "confidence": "high",
+  "evidence": "after many, many rollouts the good actions do come out ahead"
+ },
+ "82": {
+  "time": "26:34",
+  "confidence": "medium",
+  "evidence": "you start in S ... it has to choose a door"
+ },
+ "86": {
+  "time": "27:27",
+  "confidence": "medium",
+  "evidence": "So suppose that you do a rollout and you get"
+ },
+ "89": {
+  "time": "28:00",
+  "confidence": "high",
+  "evidence": "from state A, I went right and I got 11"
+ },
+ "93": {
+  "time": "29:16",
+  "confidence": "high",
+  "evidence": "sigma is a logistic function"
+ },
+ "97": {
+  "time": "29:55",
+  "confidence": "low",
+  "evidence": "We're going to run RL basically run this reinforce"
+ },
+ "100": {
+  "time": "30:03",
+  "confidence": "high",
+  "evidence": "eventually, you know, the expected utility does go up"
+ },
+ "104": {
+  "time": "30:51",
+  "confidence": "high",
+  "evidence": "step one always choose left, every rollout has utility 11 or 12"
+ },
+ "107": {
+  "time": "31:21",
+  "confidence": "high",
+  "evidence": "Okay, so how should we fix this"
+ },
+ "113": {
+  "time": "32:12",
+  "confidence": "high",
+  "evidence": "trying to estimate the mean ... I drawn from distribution P"
+ },
+ "117": {
+  "time": "32:52",
+  "confidence": "high",
+  "evidence": "the mean that we want to estimate ... is 0.8"
+ },
+ "120": {
+  "time": "33:19",
+  "confidence": "high",
+  "evidence": "each estimator has a bias and a variance"
+ },
+ "125": {
+  "time": "33:40",
+  "confidence": "medium",
+  "evidence": "So this is my estimator I sample from the probability"
+ },
+ "131": {
+  "time": "33:50",
+  "confidence": "medium",
+  "evidence": "So again might get minus four I might get six"
+ },
+ "134": {
+  "time": "34:06",
+  "confidence": "high",
+  "evidence": "Each of these plots is a kind of running average"
+ },
+ "138": {
+  "time": "35:12",
+  "confidence": "high",
+  "evidence": "the estimator now samples five points instead of one"
+ },
+ "143": {
+  "time": "35:17",
+  "confidence": "medium",
+  "evidence": "I sample five points. I get the values"
+ },
+ "148": {
+  "time": "35:21",
+  "confidence": "medium",
+  "evidence": "every time I call the estimator I get a different value"
+ },
+ "152": {
+  "time": "36:13",
+  "confidence": "high",
+  "evidence": "here's another estimator is I'm going to add noise"
+ },
+ "157": {
+  "time": "36:25",
+  "confidence": "high",
+  "evidence": "add mean noise with standard deviation ten"
+ },
+ "162": {
+  "time": "36:38",
+  "confidence": "low",
+  "evidence": "this is not a thing you would do normally"
+ },
+ "166": {
+  "time": "37:19",
+  "confidence": "high",
+  "evidence": "suppose we have this magic function offset and it has mean zero"
+ },
+ "171": {
+  "time": "38:40",
+  "confidence": "high",
+  "evidence": "suppose I have these offsets minus six, minus six, six and six"
+ },
+ "176": {
+  "time": "38:48",
+  "confidence": "low",
+  "evidence": "sample I drawn from P ... phi minus this offset I"
+ },
+ "179": {
+  "time": "39:00",
+  "confidence": "medium",
+  "evidence": "And then I look at the the variance"
+ },
+ "185": {
+  "time": "41:56",
+  "confidence": "high",
+  "evidence": "So reinforce is just one way to do it"
+ },
+ "189": {
+  "time": "42:14",
+  "confidence": "high",
+  "evidence": "And so can we find something better"
+ },
+ "192": {
+  "time": "42:14",
+  "confidence": "medium",
+  "evidence": "remember this two step game show here"
+ },
+ "196": {
+  "time": "44:21",
+  "confidence": "high",
+  "evidence": "action at time step T doesn't affect the rewards before"
+ },
+ "200": {
+  "time": "45:53",
+  "confidence": "high",
+  "evidence": "in the context of this example, remember the rewards"
+ },
+ "203": {
+  "time": "46:10",
+  "confidence": "high",
+  "evidence": "if I use future utilities then the update ... 11 plus one"
+ },
+ "207": {
+  "time": "47:00",
+  "confidence": "medium",
+  "evidence": "the agent gets an action it calls incorporate feedback"
+ },
+ "211": {
+  "time": "47:11",
+  "confidence": "high",
+  "evidence": "I'm going to append it to the rollout"
+ },
+ "220": {
+  "time": "47:18",
+  "confidence": "high",
+  "evidence": "I have my utilities, which I'm going to compute"
+ },
+ "224": {
+  "time": "47:41",
+  "confidence": "high",
+  "evidence": "I got a reward. One."
+ },
+ "227": {
+  "time": "48:03",
+  "confidence": "high",
+  "evidence": "I also compute the the logits from the model"
+ },
+ "242": {
+  "time": "49:04",
+  "confidence": "high",
+  "evidence": "I compute the gradients and then I update"
+ },
+ "246": {
+  "time": "49:16",
+  "confidence": "low",
+  "evidence": "everything here is exactly the same as what we did for reinforce"
+ },
+ "250": {
+  "time": "49:43",
+  "confidence": "low",
+  "evidence": "Okay. So let's see how this does."
+ },
+ "254": {
+  "time": "50:03",
+  "confidence": "medium",
+  "evidence": "This also is very nice. Whereas before it was doing weird things"
+ },
+ "257": {
+  "time": "50:44",
+  "confidence": "medium",
+  "evidence": "here what I'm doing is ... look at all the rollouts"
+ },
+ "263": {
+  "time": "51:27",
+  "confidence": "high",
+  "evidence": "reinforce gradient is between -5.5 and 6"
+ },
+ "268": {
+  "time": "52:09",
+  "confidence": "low",
+  "evidence": "if you look at the mean and variance of this estimator"
+ },
+ "271": {
+  "time": "52:09",
+  "confidence": "low",
+  "evidence": "if you look at the mean and variance of this estimator"
+ },
+ "276": {
+  "time": "52:14",
+  "confidence": "medium",
+  "evidence": "So this is the the mean. The means are the same"
+ },
+ "280": {
+  "time": "53:44",
+  "confidence": "high",
+  "evidence": "the future utility is exactly the utility"
+ },
+ "285": {
+  "time": "54:31",
+  "confidence": "medium",
+  "evidence": "So here's another game show"
+ },
+ "289": {
+  "time": "55:12",
+  "confidence": "high",
+  "evidence": "if you're in room B, left gives you two points"
+ },
+ "292": {
+  "time": "56:10",
+  "confidence": "medium",
+  "evidence": "So this gives you ten. This gives you two."
+ },
+ "296": {
+  "time": "57:37",
+  "confidence": "high",
+  "evidence": "let's try to fix this using this offset trick"
+ },
+ "300": {
+  "time": "58:33",
+  "confidence": "high",
+  "evidence": "expectation over next actions ... times BS equals zero"
+ },
+ "303": {
+  "time": "1:00:09",
+  "confidence": "high",
+  "evidence": "expectation with respect to A of BS is equal to BS"
+ },
+ "307": {
+  "time": "1:01:06",
+  "confidence": "medium",
+  "evidence": "remember this trick that we use in the policy gradient theorem"
+ },
+ "311": {
+  "time": "1:02:29",
+  "confidence": "medium",
+  "evidence": "before I just had ... using the future utility"
+ },
+ "314": {
+  "time": "1:04:37",
+  "confidence": "medium",
+  "evidence": "we can compute these quantities but you can approximate them"
+ },
+ "318": {
+  "time": "1:07:03",
+  "confidence": "high",
+  "evidence": "So let's walk through this example here"
+ },
+ "322": {
+  "time": "1:07:09",
+  "confidence": "medium",
+  "evidence": "There's two rooms here"
+ },
+ "328": {
+  "time": "1:07:15",
+  "confidence": "low",
+  "evidence": "The probability of left given s a and b"
+ },
+ "333": {
+  "time": "1:07:46",
+  "confidence": "high",
+  "evidence": "Room B has value 1.5"
+ },
+ "336": {
+  "time": "1:08:01",
+  "confidence": "high",
+  "evidence": "One is I'm just going to use the future utility"
+ },
+ "343": {
+  "time": "1:08:30",
+  "confidence": "medium",
+  "evidence": "So let's see what the gradients look like here"
+ },
+ "348": {
+  "time": "1:08:48",
+  "confidence": "medium",
+  "evidence": "if you see positive numbers that's good"
+ },
+ "351": {
+  "time": "1:10:50",
+  "confidence": "high",
+  "evidence": "state dependent baseline is even better because all ... positive"
+ },
+ "355": {
+  "time": "1:11:44",
+  "confidence": "low",
+  "evidence": "mathematically you can compute the variance of these estimates"
+ },
+ "358": {
+  "time": "1:12:01",
+  "confidence": "high",
+  "evidence": "goes down even more for A and B ... state dependent"
+ },
+ "365": {
+  "time": "1:12:44",
+  "confidence": "medium",
+  "evidence": "future utility is a kind of Monte Carlo average of rollout"
+ },
+ "369": {
+  "time": "1:13:05",
+  "confidence": "high",
+  "evidence": "we introduce Sarsa which uses the actual model"
+ },
+ "372": {
+  "time": "1:13:34",
+  "confidence": "high",
+  "evidence": "And now the update looks like this"
+ },
+ "376": {
+  "time": "1:13:57",
+  "confidence": "high",
+  "evidence": "Okay, so here's a picture"
+ },
+ "381": {
+  "time": "1:14:50",
+  "confidence": "medium",
+  "evidence": "you're starting to say s you go left, you get one point"
+ },
+ "388": {
+  "time": "1:15:16",
+  "confidence": "low",
+  "evidence": "let's actually kind of quickly go through this"
+ },
+ "393": {
+  "time": "1:15:24",
+  "confidence": "low",
+  "evidence": "So I'm going to compute the the value here"
+ },
+ "396": {
+  "time": "1:15:24",
+  "confidence": "low",
+  "evidence": "So I'm going to compute the the value here"
+ },
+ "402": {
+  "time": "1:15:32",
+  "confidence": "medium",
+  "evidence": "I compute the value of a, and the value of s"
+ },
+ "408": {
+  "time": "1:16:41",
+  "confidence": "medium",
+  "evidence": "So um, you see that the variance is"
+ },
+ "412": {
+  "time": "1:17:39",
+  "confidence": "high",
+  "evidence": "So PPO proximal policy optimization is a very popular algorithm"
+ },
+ "416": {
+  "time": "1:17:55",
+  "confidence": "high",
+  "evidence": "There is some other, um, reweighting and clipping"
+ },
+ "422": {
+  "time": "1:18:32",
+  "confidence": "medium",
+  "evidence": "in the context of language models"
+ },
+ "425": {
+  "time": null,
+  "confidence": "low",
+  "evidence": "transition not discussed; jumps to reset structure"
+ },
+ "429": {
+  "time": "1:19:29",
+  "confidence": "high",
+  "evidence": "now we're back to just having the agent and no critic"
+ },
+ "432": {
+  "time": "1:19:55",
+  "confidence": "high",
+  "evidence": "baseline ... average utility of the other G minus one"
+ },
+ "436": {
+  "time": "1:20:28",
+  "confidence": "low",
+  "evidence": "let's say output an action a rollout and I get some reward"
+ },
+ "440": {
+  "time": "1:21:06",
+  "confidence": "low",
+  "evidence": "better than average response, I'm going to say it's good"
+ },
+ "443": {
+  "time": "1:21:23",
+  "confidence": "low",
+  "evidence": "gRPC. it's basically the same kind of idea"
+ },
+ "447": {
+  "time": "1:21:42",
+  "confidence": "low",
+  "evidence": "also divide it by the standard deviation"
+ },
+ "451": {
+  "time": "1:21:33",
+  "confidence": "low",
+  "evidence": "this is actually not a valid unbiased estimate"
+ },
+ "454": {
+  "time": null,
+  "confidence": "low",
+  "evidence": "too-easy prompt example never discussed"
+ },
+ "458": {
+  "time": null,
+  "confidence": "low",
+  "evidence": "zero-advantage note never discussed"
+ },
+ "462": {
+  "time": "1:22:22",
+  "confidence": "high",
+  "evidence": "statistical lens of variance reduction or better credit assignment"
+ },
+ "466": {
+  "time": "1:22:55",
+  "confidence": "high",
+  "evidence": "Next time ... adversaries in your environment"
+ }
+}
