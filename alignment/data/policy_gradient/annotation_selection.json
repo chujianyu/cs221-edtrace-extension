@@ -1,0 +1,220 @@
+{
+  "lecture": "policy_gradient",
+  "count": 30,
+  "trace_sha256": "6eb95f68646b5f21dbee28bfcaa12a3bf146b2109f2bf3676e64797299dcf66e",
+  "notes_commit": "671532680c861e3bca6b3d61dd462b2e246735bd",
+  "candidate_count": 154,
+  "selection_method": "Evenly spaced in first-visit execution order, endpoints included; exclude hidden lines, imports, definitions, comments, and blank lines. No transcript, descriptions, labels, or predictions used for selection.",
+  "samples": [
+    {
+      "step": 1,
+      "line": 12,
+      "code": "text(\"# Policy gradient\")",
+      "kind": "prose",
+      "rendered_text": "# Policy gradient"
+    },
+    {
+      "step": 7,
+      "line": 36,
+      "code": "image(\"images/rl-model-based.svg\", width=600)",
+      "kind": "figure",
+      "rendered_text": ""
+    },
+    {
+      "step": 12,
+      "line": 43,
+      "code": "text(r\"Think of the policy as a classifier (input $s$ $\\to$ output $a$).\")",
+      "kind": "prose",
+      "rendered_text": "Think of the policy as a classifier (input $s$ $\\to$ output $a$)."
+    },
+    {
+      "step": 19,
+      "line": 51,
+      "code": "text(\"Example: flaky tram MDP\")",
+      "kind": "prose",
+      "rendered_text": "Example: flaky tram MDP"
+    },
+    {
+      "step": 25,
+      "line": 58,
+      "code": "Step(action=\"walk\", prob=1, reward=-1, state=3),",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 32,
+      "line": 64,
+      "code": "Example(input=2, output=\"walk\"),",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 37,
+      "line": 70,
+      "code": "text(\"Examples:\")",
+      "kind": "prose",
+      "rendered_text": "Examples:"
+    },
+    {
+      "step": 42,
+      "line": 75,
+      "code": "text(r\"  * Solution: *Pair up the numbers: $1 + 100 = 2 + 99 = \\cdots = 50 + 51 = 101$. There are $50$ pairs, so the sum is $50 \\cdot 101 = 5050$.*\")",
+      "kind": "prose",
+      "rendered_text": "* Solution: *Pair up the numbers: $1 + 100 = 2 + 99 = \\cdots = 50 + 51 = 101$. There are $50$ pairs, so the sum is $50 \\cdot 101 = 5050$.*"
+    },
+    {
+      "step": 50,
+      "line": 90,
+      "code": "text(r\"$\\tau = (s_0, a_0, r_0, s_1, a_1, r_1, s_2, a_2, r_2, s_3)$\")",
+      "kind": "prose",
+      "rendered_text": "$\\tau = (s_0, a_0, r_0, s_1, a_1, r_1, s_2, a_2, r_2, s_3)$"
+    },
+    {
+      "step": 56,
+      "line": 95,
+      "code": "], discount=1)",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 62,
+      "line": 101,
+      "code": "text(r\"- $s_0 = s_\\text{start}$: start state\")",
+      "kind": "prose",
+      "rendered_text": "- $s_0 = s_\\text{start}$: start state"
+    },
+    {
+      "step": 68,
+      "line": 109,
+      "code": "text(r\"$\\displaystyle \\nabla_\\theta V(\\theta) = \\nabla_\\theta \\mathbb E_{\\tau \\sim p_\\theta}[u(\\tau)]$\")",
+      "kind": "prose",
+      "rendered_text": "$\\displaystyle \\nabla_\\theta V(\\theta) = \\nabla_\\theta \\mathbb E_{\\tau \\sim p_\\theta}[u(\\tau)]$"
+    },
+    {
+      "step": 73,
+      "line": 114,
+      "code": "text(\"This is the **policy gradient theorem (identity)**.\")",
+      "kind": "prose",
+      "rendered_text": "This is the **policy gradient theorem (identity)**."
+    },
+    {
+      "step": 78,
+      "line": 121,
+      "code": "text(r\"- $\\displaystyle \\log p_\\theta(\\tau) = \\sum_t \\log \\pi_\\theta(a_t \\mid s_t) + \\sum_t \\log T(s_t, a_t, s_{t+1})$\")",
+      "kind": "prose",
+      "rendered_text": "- $\\displaystyle \\log p_\\theta(\\tau) = \\sum_t \\log \\pi_\\theta(a_t \\mid s_t) + \\sum_t \\log T(s_t, a_t, s_{t+1})$"
+    },
+    {
+      "step": 83,
+      "line": 128,
+      "code": "text(\"- Imitation learning on the agent's own rollouts, weighted by their utility.\")",
+      "kind": "prose",
+      "rendered_text": "- Imitation learning on the agent's own rollouts, weighted by their utility."
+    },
+    {
+      "step": 89,
+      "line": 135,
+      "code": "text(r\"$\\displaystyle \\nabla_\\theta J(\\theta, \\tau) = -4 \\big(\\nabla_\\theta \\log \\pi_\\theta(\\text{walk} \\mid 1) + \\nabla_\\theta \\log \\pi_\\theta(\\text{walk} \\mid 2) + \\nabla_\\theta \\log \\pi_\\theta(\\text{tram} \\mid 3)\\big)$\")",
+      "kind": "prose",
+      "rendered_text": "$\\displaystyle \\nabla_\\theta J(\\theta, \\tau) = -4 \\big(\\nabla_\\theta \\log \\pi_\\theta(\\text{walk} \\mid 1) + \\nabla_\\theta \\log \\pi_\\theta(\\text{walk} \\mid 2) + \\nabla_\\theta \\log \\pi_\\theta(\\text{tram} \\mid 3)\\big)$"
+    },
+    {
+      "step": 95,
+      "line": 19,
+      "code": "policy_gradient_implementation()",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 102,
+      "line": 175,
+      "code": "self.num_locs = num_locs",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 107,
+      "line": 180,
+      "code": "self.model = nn.Linear(self.num_locs, len(actions))",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 114,
+      "line": 150,
+      "code": "text(r\"...because the stochastic policy $\\pi_\\theta(a \\mid s)$ gives us exploration.\")",
+      "kind": "prose",
+      "rendered_text": "...because the stochastic policy $\\pi_\\theta(a \\mid s)$ gives us exploration."
+    },
+    {
+      "step": 120,
+      "line": 210,
+      "code": "logits = self.mask_invalid_actions(state, logits)  # @inspect logits @stepover",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 126,
+      "line": 154,
+      "code": "agent.incorporate_feedback(state=1, action=\"walk\", reward=-1, next_state=2, is_end=False)",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 134,
+      "line": 155,
+      "code": "agent.get_action(state=2)",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 178,
+      "line": 160,
+      "code": "agent.incorporate_feedback(state=3, action=\"tram\", reward=-2, next_state=6, is_end=True)",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 188,
+      "line": 237,
+      "code": "phi = self.phi(state)  # @inspect phi @stepover",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 218,
+      "line": 244,
+      "code": "self.optimizer.zero_grad()",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 225,
+      "line": 162,
+      "code": "text(\"Now let's run this agent for multiple rollouts:\")",
+      "kind": "prose",
+      "rendered_text": "Now let's run this agent for multiple rollouts:"
+    },
+    {
+      "step": 230,
+      "line": 168,
+      "code": "text(\"Summary:\")",
+      "kind": "prose",
+      "rendered_text": "Summary:"
+    },
+    {
+      "step": 236,
+      "line": 23,
+      "code": "text(\"- Value-based: estimate Q-values\")",
+      "kind": "prose",
+      "rendered_text": "- Value-based: estimate Q-values"
+    },
+    {
+      "step": 242,
+      "line": 31,
+      "code": "text(\"Next time: enhancements to reduce the variance of policy gradient\")",
+      "kind": "prose",
+      "rendered_text": "Next time: enhancements to reduce the variance of policy gradient"
+    }
+  ]
+}

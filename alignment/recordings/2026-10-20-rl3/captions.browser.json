@@ -1,0 +1,2646 @@
+[
+  {
+    "id": "UserCreatedTranscript-35501",
+    "text": "Just showing up. Okay, good. Okay, let's get started.\n5:55"
+  },
+  {
+    "id": "UserCreatedTranscript-36005",
+    "text": "So this is going to be the third lecture out of four on reinforcement learning.\n6:00"
+  },
+  {
+    "id": "UserCreatedTranscript-36557",
+    "text": "So remember the first lecture we introduced is Markov Decision Processes.\n6:06"
+  },
+  {
+    "id": "UserCreatedTranscript-37016999999999996",
+    "text": "Um last lecture we introduced the reinforcement learning setting where you don't know the Markov decision process.\n6:10"
+  },
+  {
+    "id": "UserCreatedTranscript-37657",
+    "text": "And we covered a bunch of different algorithms um including value based learning.\n6:17"
+  },
+  {
+    "id": "UserCreatedTranscript-38353",
+    "text": "Um and today we're going to talk about function approximation and policy gradient.\n6:24"
+  },
+  {
+    "id": "UserCreatedTranscript-38977",
+    "text": "So remember last time we talked about reinforcement learning.\n6:30"
+  },
+  {
+    "id": "UserCreatedTranscript-39369",
+    "text": "And it is what we call tabular reinforcement learning where states are relatively simple.\n6:34"
+  },
+  {
+    "id": "UserCreatedTranscript-39925",
+    "text": "They're so simple that you can enumerate them for example locations one through through n.\n6:39"
+  },
+  {
+    "id": "UserCreatedTranscript-40557",
+    "text": "Um now we're going to talk about reinforcement learning with function approximation.\n6:46"
+  },
+  {
+    "id": "UserCreatedTranscript-40996999999999997",
+    "text": "And this is for settings where states are so huge. For example, a state contains an image or a sentence and you can't possibly enumerate all of them.\n6:50"
+  },
+  {
+    "id": "UserCreatedTranscript-42028999999999996",
+    "text": "Okay, so we're going to have to see how we can approximate q values of the setting.\n7:00"
+  },
+  {
+    "id": "UserCreatedTranscript-42740999999999997",
+    "text": "So first let's review the reinforcement learning setting. So remember reinforcement learning is a metaphor for life.\n7:07"
+  },
+  {
+    "id": "UserCreatedTranscript-43416999999999996",
+    "text": "You have an agent. You can imagine that being yourself you take actions in the environment.\n7:14"
+  },
+  {
+    "id": "UserCreatedTranscript-44057",
+    "text": "And the environment send you back rewards and observations. And this loop kind of iterates and iterates.\n7:21"
+  },
+  {
+    "id": "UserCreatedTranscript-44689",
+    "text": "And the agent's goal is to get as much reward as possible over the course of its lifetime.\n7:27"
+  },
+  {
+    "id": "UserCreatedTranscript-45365",
+    "text": "So typically the environment will be defined by a Markov decision process or an MDP which is unknown to the agent.\n7:34"
+  },
+  {
+    "id": "UserCreatedTranscript-46081",
+    "text": "So for example, we've been using this flaky tram example,\n7:41"
+  },
+  {
+    "id": "UserCreatedTranscript-46440999999999997",
+    "text": "which you should be very familiar by now where you have set of locations and from each state you can take actions either walk or tram.\n7:44"
+  },
+  {
+    "id": "UserCreatedTranscript-47373999999999995",
+    "text": "If you take a tram, there's some probability in this case 0.1 that it fails and you go back to the same state with 0.9 probability,\n7:54"
+  },
+  {
+    "id": "UserCreatedTranscript-48058",
+    "text": "it goes to double that state. Okay. So these are the dynamics of MP agent doesn't know.\n8:01"
+  },
+  {
+    "id": "UserCreatedTranscript-4865",
+    "text": "So the agent is going to have to explore and exploit.\n8:07"
+  },
+  {
+    "id": "UserCreatedTranscript-49341999999999996",
+    "text": "So an agent also known as an RL algorithm.\n8:13"
+  },
+  {
+    "id": "UserCreatedTranscript-49794",
+    "text": "Um we looked at the Q-learning algorithm last time.\n8:18"
+  },
+  {
+    "id": "UserCreatedTranscript-50438",
+    "text": "But we're going to explore different learning algorithms this time.\n8:24"
+  },
+  {
+    "id": "UserCreatedTranscript-50826",
+    "text": "But each learning algorithm basically, uh, experiences a rollout.\n8:28"
+  },
+  {
+    "id": "UserCreatedTranscript-5129",
+    "text": "And a rollout is basically what the agent sees.\n8:33"
+  },
+  {
+    "id": "UserCreatedTranscript-5165",
+    "text": "So agent might take an action, uh, get an action.\n8:37"
+  },
+  {
+    "id": "UserCreatedTranscript-5211",
+    "text": "Take an action in state. 1st May take the tram and then the environment sends it back feedback, which is you were in state one, you walked.\n8:41"
+  },
+  {
+    "id": "UserCreatedTranscript-5301",
+    "text": "Oh, sorry. This is a walk. This should be tram. And you got a reward at minus one, and you got to the next state.\n8:50"
+  },
+  {
+    "id": "UserCreatedTranscript-5386999999999999",
+    "text": "And then you took another action, and then you got some experience.\n8:59"
+  },
+  {
+    "id": "UserCreatedTranscript-54374",
+    "text": "Um, this is actually kind of backwards, but I think you get the idea.\n9:04"
+  },
+  {
+    "id": "UserCreatedTranscript-5481",
+    "text": "Every action you take, you get a little piece of experience. And at the end, your utility is the discounted sum of all the rewards.\n9:08"
+  },
+  {
+    "id": "UserCreatedTranscript-55614",
+    "text": "You get the initial reward,\n9:16"
+  },
+  {
+    "id": "UserCreatedTranscript-55766",
+    "text": "and then you have a gamma discount number between 0 and 1 of the next reward plus gamma squared times the further reward, and so on and so forth.\n9:18"
+  },
+  {
+    "id": "UserCreatedTranscript-56806",
+    "text": "Okay. So then when you generate rollouts, um, you can average over the utilities of all the rollouts you roll out.\n9:28"
+  },
+  {
+    "id": "UserCreatedTranscript-5765799999999999",
+    "text": "And that is an estimate of the utility.\n9:37"
+  },
+  {
+    "id": "UserCreatedTranscript-58042",
+    "text": "So the value of a policy remember is defined as the expected utility which you can approximate using Monte Carlo rollouts.\n9:40"
+  },
+  {
+    "id": "UserCreatedTranscript-58742",
+    "text": "So this function we saw before was simply just doing this in a more um.\n9:47"
+  },
+  {
+    "id": "UserCreatedTranscript-59466",
+    "text": "This action incorporate feedback in a more systematic way.\n9:55"
+  },
+  {
+    "id": "UserCreatedTranscript-5984599999999999",
+    "text": "And in this case you get a rollout of -4.67. Okay.\n9:58"
+  },
+  {
+    "id": "UserCreatedTranscript-60466",
+    "text": "So the agent's goal is to take actions that maximize value and it needs to balance exploration and exploitation.\n10:05"
+  },
+  {
+    "id": "UserCreatedTranscript-61426",
+    "text": "So there is a if you look at all the set of RL algorithms, there is sort of the um top of the evolutionary tree, which is do you model or model.\n10:14"
+  },
+  {
+    "id": "UserCreatedTranscript-62662",
+    "text": "And in this case a model means that you're estimating MDP.\n10:27"
+  },
+  {
+    "id": "UserCreatedTranscript-63078",
+    "text": "So remember the first time we talked about reinforcement learning.\n10:31"
+  },
+  {
+    "id": "UserCreatedTranscript-63466",
+    "text": "Um, just having revisited and introduced MDPs, the natural instinct is, well,\n10:35"
+  },
+  {
+    "id": "UserCreatedTranscript-6404599999999999",
+    "text": "the agent doesn't know what MDP is, so it should just estimate the MDP inside its head.\n10:40"
+  },
+  {
+    "id": "UserCreatedTranscript-64542",
+    "text": "and then when its asked to get an action, it computes the optimal policy with respect to MDP and then sends the action to an environment.\n10:45"
+  },
+  {
+    "id": "UserCreatedTranscript-65462",
+    "text": "And over time it can build a better model of its MDP and therefore a better policy.\n10:55"
+  },
+  {
+    "id": "UserCreatedTranscript-6613399999999999",
+    "text": "The other branch is model free or you can say value based learning.\n11:01"
+  },
+  {
+    "id": "UserCreatedTranscript-66914",
+    "text": "Where you don't estimate the MDP, you notice that all you need to act in the world is just simply the Q value, right?\n11:09"
+  },
+  {
+    "id": "UserCreatedTranscript-6788199999999999",
+    "text": "So often in in some cases, you kind of know what to do in a given situation.\n11:19"
+  },
+  {
+    "id": "UserCreatedTranscript-6865799999999999",
+    "text": "Maybe here you need to turn left, even though you or you take your hand off a hot stove, you maybe you don't know exactly.\n11:27"
+  },
+  {
+    "id": "UserCreatedTranscript-6965799999999999",
+    "text": "You don't think about what's going to happen next. It's just that kind of, you know, this action is going to give you good rewards.\n11:37"
+  },
+  {
+    "id": "UserCreatedTranscript-70218",
+    "text": "So you remember to do that. Um, so there's two flavors of Q values.\n11:42"
+  },
+  {
+    "id": "UserCreatedTranscript-70966",
+    "text": "There is a Q act, which is the value of taking an action A in state's and then following the current policy, which is get action.\n11:50"
+  },
+  {
+    "id": "UserCreatedTranscript-72286",
+    "text": "And um, the algorithms such as uh, model free Monte Carlo and salsa are estimates of Q act where inside the agent is estimating q hat q act.\n12:03"
+  },
+  {
+    "id": "UserCreatedTranscript-73738",
+    "text": "And then from that it's a very easy derivation to compute the optimal policy.\n12:17"
+  },
+  {
+    "id": "UserCreatedTranscript-74142",
+    "text": "You just argmax over a and then you need some exploration.\n12:21"
+  },
+  {
+    "id": "UserCreatedTranscript-74562",
+    "text": "So you do epsilon greedy which means that with probability epsilon you sample random action and one minus epsilon probability.\n12:26"
+  },
+  {
+    "id": "UserCreatedTranscript-7513399999999999",
+    "text": "You take pi hat and then other type of value is uh estimating the value of the optimal policy q update.\n12:31"
+  },
+  {
+    "id": "UserCreatedTranscript-76118",
+    "text": "And in that case, Um, it's basically your estimating Q opt, um, and you derive the optimal policy using, um, shopped.\n12:41"
+  },
+  {
+    "id": "UserCreatedTranscript-77227",
+    "text": "So in all the model free model methods that we discussed, model free Monte Carlo, Sarsa and Q-learning.\n12:52"
+  },
+  {
+    "id": "UserCreatedTranscript-7808299999999999",
+    "text": "Um, the updates look very similar. So you have a, your model that provides an estimate of the Q value.\n13:01"
+  },
+  {
+    "id": "UserCreatedTranscript-78867",
+    "text": "It could be Q act or it could be shopped. And then there is a target which is based on the little piece of experience you got in the world.\n13:09"
+  },
+  {
+    "id": "UserCreatedTranscript-7979499999999999",
+    "text": "And then you update your estimate of the Q value towards the target.\n13:18"
+  },
+  {
+    "id": "UserCreatedTranscript-8048299999999999",
+    "text": "So remember, this sort of gradient like rule basically nudges the Q um, value away from the direction that your you're moving away from.\n13:25"
+  },
+  {
+    "id": "UserCreatedTranscript-81855",
+    "text": "So in other words, it moves towards the target.\n13:39"
+  },
+  {
+    "id": "UserCreatedTranscript-82355",
+    "text": "Okay, so the agent, remember, acts according to a policy Pi act which could be epsilon greedy to generate the rollouts.\n13:44"
+  },
+  {
+    "id": "UserCreatedTranscript-83387",
+    "text": "And it estimates the Q values of some policy. If the q values are of q act, that is called a on policy algorithm,\n13:54"
+  },
+  {
+    "id": "UserCreatedTranscript-8427099999999999",
+    "text": "and if the q values of A are of a different policy, aka the optimal policy, then we call it the off policy algorithm.\n14:03"
+  },
+  {
+    "id": "UserCreatedTranscript-85063",
+    "text": "And the really interesting about Q-learning is that it's off policy, which was at that time considered kind of a breakthrough,\n14:11"
+  },
+  {
+    "id": "UserCreatedTranscript-8591899999999999",
+    "text": "where you could follow any sort of random policy and still estimate the, the optimal values, the values of optimal policy.\n14:19"
+  },
+  {
+    "id": "UserCreatedTranscript-86831",
+    "text": "Okay. Um, so now what do you use as, as targets?\n14:28"
+  },
+  {
+    "id": "UserCreatedTranscript-87499",
+    "text": "Um, you can use full rollouts where you get the actual utility.\n14:35"
+  },
+  {
+    "id": "UserCreatedTranscript-8808299999999999",
+    "text": "Or you can use bootstrapping where you take the immediate reward, and then you form an estimate of the future utility.\n14:41"
+  },
+  {
+    "id": "UserCreatedTranscript-8890699999999999",
+    "text": "And methods like a Sassa allow you to do bootstrapping.\n14:49"
+  },
+  {
+    "id": "UserCreatedTranscript-89531",
+    "text": "And Q-learning also does bootstrapping, which allows you to update your your model, um, without waiting until the end of the episode.\n14:55"
+  },
+  {
+    "id": "UserCreatedTranscript-90511",
+    "text": "Okay, so with that taxonomy you can view all the model free algorithms in this framework.\n15:05"
+  },
+  {
+    "id": "UserCreatedTranscript-91367",
+    "text": "So model free Monte Carlo your it's on policy. You're estimating Q act and you're doing it from full rollouts.\n15:14"
+  },
+  {
+    "id": "UserCreatedTranscript-92287",
+    "text": "Sarsa. You're also estimating correct. Um,\n15:23"
+  },
+  {
+    "id": "UserCreatedTranscript-9262299999999999",
+    "text": "but you're using bootstrapping where the target is the immediate reward plus a discounted\n15:26"
+  },
+  {
+    "id": "UserCreatedTranscript-93215",
+    "text": "Q act of the future where a T plus one is drawn from your current acting policy.\n15:32"
+  },
+  {
+    "id": "UserCreatedTranscript-94155",
+    "text": "And then finally Q-learning is your estimating Q opt.\n15:42"
+  },
+  {
+    "id": "UserCreatedTranscript-94591",
+    "text": "Therefore making an off policy. And you're also using bootstrapping where the target is r t the immediate reward plus a discounted\n15:46"
+  },
+  {
+    "id": "UserCreatedTranscript-95467",
+    "text": "value of the feature where the difference between Sarsa and Q-learning is simply this max.\n15:55"
+  },
+  {
+    "id": "UserCreatedTranscript-9629499999999999",
+    "text": "Okay, let me pause there. That was hopefully review of the last lecture, but I'll pause for any questions just to if people have them.\n16:03"
+  },
+  {
+    "id": "UserCreatedTranscript-97855",
+    "text": "In model three what's the end of the ruler?\n16:19"
+  },
+  {
+    "id": "UserCreatedTranscript-98263",
+    "text": "And we're going backwards. So the question is is model three Monte Carlo the one where you start at the end of the rollout and you work backwards?\n16:23"
+  },
+  {
+    "id": "UserCreatedTranscript-9912299999999999",
+    "text": "Yes. That's the one where you roll out the entire episode and then you work backwards because you're computing UT for every time step.\n16:31"
+  },
+  {
+    "id": "UserCreatedTranscript-10017099999999999",
+    "text": "T and UT has this recurrence where UT equals dt plus gamma r UT plus one.\n16:42"
+  },
+  {
+    "id": "UserCreatedTranscript-100755",
+    "text": "So it's natural to work backwards to compute those UTS.\n16:48"
+  },
+  {
+    "id": "UserCreatedTranscript-101199",
+    "text": "And at every time step you are performing the update.\n16:52"
+  },
+  {
+    "id": "UserCreatedTranscript-101643",
+    "text": "Yeah. Any other questions. So let's move on then.\n16:56"
+  },
+  {
+    "id": "UserCreatedTranscript-10323899999999999",
+    "text": "So so far all of these algorithms you estimate a Q value for every state action pair assay.\n17:12"
+  },
+  {
+    "id": "UserCreatedTranscript-10403899999999999",
+    "text": "So this is known as a tabular setting because in some sense this is just a lookup\n17:20"
+  },
+  {
+    "id": "UserCreatedTranscript-104495",
+    "text": "table where each entry of the lookup table is associated with a state action pair.\n17:25"
+  },
+  {
+    "id": "UserCreatedTranscript-105007",
+    "text": "So this is the Q values that was learned in our example on the tram and basically says for every state State one and every action.\n17:30"
+  },
+  {
+    "id": "UserCreatedTranscript-105832",
+    "text": "Tram. We have a value associated with that.\n17:38"
+  },
+  {
+    "id": "UserCreatedTranscript-10626",
+    "text": "And each entry has to be learned separately. Okay.\n17:43"
+  },
+  {
+    "id": "UserCreatedTranscript-106732",
+    "text": "So remember there are cases in the real world where the state is an image.\n17:47"
+  },
+  {
+    "id": "UserCreatedTranscript-107312",
+    "text": "For example, you're learning a robot policy and your state is the camera view.\n17:53"
+  },
+  {
+    "id": "UserCreatedTranscript-10772",
+    "text": "Or sometimes you have two cameras or you have other sensors. And so you can't for every image have the optimal action just doesn't make sense.\n17:57"
+  },
+  {
+    "id": "UserCreatedTranscript-10872",
+    "text": "Or the state is a sentence.\n18:07"
+  },
+  {
+    "id": "UserCreatedTranscript-108996",
+    "text": "If you're solving math problems and you can't have the optimal action which is predicted next token for every sequence of words.\n18:10"
+  },
+  {
+    "id": "UserCreatedTranscript-1102",
+    "text": "So how do you handle these huge state spaces? All possible images or sentences?\n18:22"
+  },
+  {
+    "id": "UserCreatedTranscript-110812",
+    "text": "Any ideas? Yeah.\n18:28"
+  },
+  {
+    "id": "UserCreatedTranscript-11131599999999999",
+    "text": "Neural networks. neural networks. Okay. That's a that's a good.\n18:33"
+  },
+  {
+    "id": "UserCreatedTranscript-111836",
+    "text": "How how should we use neural networks. Yeah. Just generally represented as a function of the current state.\n18:38"
+  },
+  {
+    "id": "UserCreatedTranscript-112548",
+    "text": "And um, essentially tried to contact the what would be the Q table within this function.\n18:45"
+  },
+  {
+    "id": "UserCreatedTranscript-113428",
+    "text": "Yeah. Yeah. So if you basically look at this function, it's just a function of s and a right.\n18:54"
+  },
+  {
+    "id": "UserCreatedTranscript-113972",
+    "text": "And it suggestively written so that um, this function inside could be a neural network.\n19:00"
+  },
+  {
+    "id": "UserCreatedTranscript-11458",
+    "text": "Um, it doesn't have to be this table. We just use the table because that was this sort of, uh, second lecture on reinforcement learning.\n19:06"
+  },
+  {
+    "id": "UserCreatedTranscript-115312",
+    "text": "Okay. So that's what we're going to do. And this is a technique called function approximation.\n19:13"
+  },
+  {
+    "id": "UserCreatedTranscript-11588",
+    "text": "Um, so in a tabular setting we're just going to have a lookup table for QA.\n19:19"
+  },
+  {
+    "id": "UserCreatedTranscript-1164",
+    "text": "And in the function approximation setting q s a is going to be a function given by parameters theta Okay,\n19:24"
+  },
+  {
+    "id": "UserCreatedTranscript-117456",
+    "text": "so now this should remind you a lot of what we did in supervised learning.\n19:35"
+  },
+  {
+    "id": "UserCreatedTranscript-118052",
+    "text": "And just like in supervised learning for linear regression and classification, we have to answer some design decisions.\n19:41"
+  },
+  {
+    "id": "UserCreatedTranscript-118772",
+    "text": "What are the possible functions. What is hypothesis class? Um, how do we determine whether a q theta is good or not?\n19:48"
+  },
+  {
+    "id": "UserCreatedTranscript-119684",
+    "text": "That's a loss function. And then how do you reduce the loss or um, find the or what is optimization algorithm.\n19:57"
+  },
+  {
+    "id": "UserCreatedTranscript-12076399999999999",
+    "text": "Okay. So we're going to go through each of these questions and answer them.\n20:08"
+  },
+  {
+    "id": "UserCreatedTranscript-12113999999999999",
+    "text": "Um, so so what we're going to do is we're going to take, um, the state and action,\n20:11"
+  },
+  {
+    "id": "UserCreatedTranscript-122076",
+    "text": "and we're going to define a feature vector, um, for the same action.\n20:21"
+  },
+  {
+    "id": "UserCreatedTranscript-122648",
+    "text": "And it's going to live in d dimensions given a feature vector.\n20:26"
+  },
+  {
+    "id": "UserCreatedTranscript-12318",
+    "text": "Now we're sort of in the, um, sort of language of, of, um, you know, machine learning.\n20:32"
+  },
+  {
+    "id": "UserCreatedTranscript-123804",
+    "text": "It's a tensor, remember? Vectors are tensors.\n20:38"
+  },
+  {
+    "id": "UserCreatedTranscript-12403999999999999",
+    "text": "Then we could either use a simple linear function where this vector is dot product with a parameter vector, and then you get just this number.\n20:40"
+  },
+  {
+    "id": "UserCreatedTranscript-124984",
+    "text": "Um, this is what we did for linear regression. Or you can use a multi-layer perceptron MLP neural network.\n20:50"
+  },
+  {
+    "id": "UserCreatedTranscript-12581599999999999",
+    "text": "You can use a transformer, um, any number of things. Um, and if you want something more expressive okay.\n20:58"
+  },
+  {
+    "id": "UserCreatedTranscript-126632",
+    "text": "So we're going to stick with linear functions for now just because it will be easier to kind of inspect things.\n21:06"
+  },
+  {
+    "id": "UserCreatedTranscript-12738799999999999",
+    "text": "Um, but just keep in mind that everything I'm talking about, you can very easily create a multi-layer perceptron if you want.\n21:14"
+  },
+  {
+    "id": "UserCreatedTranscript-128428",
+    "text": "Okay. So let's define the same environment as before.\n21:24"
+  },
+  {
+    "id": "UserCreatedTranscript-128776",
+    "text": "So we have this flaky tram problem six nodes. Now we're going to define a Q-learning agent.\n21:28"
+  },
+  {
+    "id": "UserCreatedTranscript-12946399999999999",
+    "text": "And that is where the Q function is not a table but actually a function.\n21:35"
+  },
+  {
+    "id": "UserCreatedTranscript-13019199999999998",
+    "text": "Okay. So we're going to use a linear model where q is expressed as equal to theta times phi s a.\n21:42"
+  },
+  {
+    "id": "UserCreatedTranscript-131208",
+    "text": "I'm going to start by using a particular choice of features called indicator features.\n21:52"
+  },
+  {
+    "id": "UserCreatedTranscript-131928",
+    "text": "Indicator features is a long list of features where every component of this feature\n21:59"
+  },
+  {
+    "id": "UserCreatedTranscript-132572",
+    "text": "vector is an indicator of a particular combination of state and action pairs.\n22:06"
+  },
+  {
+    "id": "UserCreatedTranscript-133184",
+    "text": "So, for example, the first um entry corresponds to whether state equals um.\n22:12"
+  },
+  {
+    "id": "UserCreatedTranscript-134012",
+    "text": "I guess this should be one action equals walk, the second one is state equals one action equals tram,\n22:20"
+  },
+  {
+    "id": "UserCreatedTranscript-134656",
+    "text": "second one is a state equals to action equals work and so on and so forth.\n22:27"
+  },
+  {
+    "id": "UserCreatedTranscript-135233",
+    "text": "So you should have a number of locations times two, um, dimensions for your model.\n22:32"
+  },
+  {
+    "id": "UserCreatedTranscript-136253",
+    "text": "Okay. And the reason I'm doing this is because if we do it this way, actually q theta will be identical to the tabular setting.\n22:43"
+  },
+  {
+    "id": "UserCreatedTranscript-13731299999999999",
+    "text": "Um, so I want to introduce the machinery. So we kind of understand what the computations are.\n22:53"
+  },
+  {
+    "id": "UserCreatedTranscript-137709",
+    "text": "And then we'll we're going to generalize to some other feature vectors.\n22:57"
+  },
+  {
+    "id": "UserCreatedTranscript-138373",
+    "text": "Okay. Is this is this clear the Q-learning agent and what the the hypothesis classes.\n23:04"
+  },
+  {
+    "id": "UserCreatedTranscript-139037",
+    "text": "Yeah. So in this case the theta the parameters would just be like the other side of the table.\n23:10"
+  },
+  {
+    "id": "UserCreatedTranscript-139577",
+    "text": "The utility the expected utility. Yeah. So in this case basically each of these is kind of like the key.\n23:16"
+  },
+  {
+    "id": "UserCreatedTranscript-14031699999999998",
+    "text": "And theta is going of time is going to be the vector of the actual q values or estimated q values.\n23:23"
+  },
+  {
+    "id": "UserCreatedTranscript-14149299999999998",
+    "text": "Okay, so that's good intuition to have. So let's walk through some code on what this looks like.\n23:35"
+  },
+  {
+    "id": "UserCreatedTranscript-14216499999999999",
+    "text": "Okay. So I have this uh, Q-learning class.\n23:42"
+  },
+  {
+    "id": "UserCreatedTranscript-142621",
+    "text": "Now um I'm just going to pass it in some, some values.\n23:46"
+  },
+  {
+    "id": "UserCreatedTranscript-143181",
+    "text": "Um, so we have the number of locations, the actions, um, the valid actions are given by us, you know, a state, um,\n23:52"
+  },
+  {
+    "id": "UserCreatedTranscript-144429",
+    "text": "number of features, which is remember, the number of locations times the number of actions, which in this case is 12.\n24:04"
+  },
+  {
+    "id": "UserCreatedTranscript-145257",
+    "text": "Um, and then you have the exploration policy we're doing epsilon greedy with epsilon.\n24:13"
+  },
+  {
+    "id": "UserCreatedTranscript-145901",
+    "text": "After you rule out we're going to decay the epsilon.\n24:19"
+  },
+  {
+    "id": "UserCreatedTranscript-146153",
+    "text": "So we're going to explore less and less the discount factor which is used to calculate the reward.\n24:22"
+  },
+  {
+    "id": "UserCreatedTranscript-146809",
+    "text": "The learning rate to update the parameters. And then here's the model.\n24:28"
+  },
+  {
+    "id": "UserCreatedTranscript-147185",
+    "text": "So this is a PyTorch linear model which we saw before in machine learning.\n24:32"
+  },
+  {
+    "id": "UserCreatedTranscript-147701",
+    "text": "This is just a kind of a linear maps number of features to one.\n24:37"
+  },
+  {
+    "id": "UserCreatedTranscript-148053",
+    "text": "And we're not going to have a bias term. Um and then the optimizer we're just going to use SGD.\n24:41"
+  },
+  {
+    "id": "UserCreatedTranscript-148873",
+    "text": "Okay. So if you look at what agent does right now agent defines a fee.\n24:49"
+  },
+  {
+    "id": "UserCreatedTranscript-149537",
+    "text": "It takes a state and an action.\n24:55"
+  },
+  {
+    "id": "UserCreatedTranscript-149761",
+    "text": "So if I take state equals one and action equals walk, then what I'm going to do is I'm going to map each state action pair into,\n24:58"
+  },
+  {
+    "id": "UserCreatedTranscript-150785",
+    "text": "um, basically the integer zero through number of states times number of actions minus one.\n25:08"
+  },
+  {
+    "id": "UserCreatedTranscript-151401",
+    "text": "Um, so this is just kind of indexing mumbo jumbo, uh,\n25:14"
+  },
+  {
+    "id": "UserCreatedTranscript-151797",
+    "text": "where you have a number of states minus one because state was one based and now\n25:18"
+  },
+  {
+    "id": "UserCreatedTranscript-152325",
+    "text": "we're zero based times number of actions plus which action I'm talking about.\n25:23"
+  },
+  {
+    "id": "UserCreatedTranscript-15296499999999999",
+    "text": "And then this gets converted into a vector. So a one hop basically takes a index and the number of dimension a dimensionality of that vector.\n25:30"
+  },
+  {
+    "id": "UserCreatedTranscript-153797",
+    "text": "And then returns a vector which is the indicator of that size. So this basically says a state represents state equals one and action equals walk.\n25:38"
+  },
+  {
+    "id": "UserCreatedTranscript-155057",
+    "text": "Um, and you know, this state would map to this indicator and so on and so forth until the very end.\n25:51"
+  },
+  {
+    "id": "UserCreatedTranscript-155985",
+    "text": "Okay. So each state action pair is a different vector.\n26:00"
+  },
+  {
+    "id": "UserCreatedTranscript-15646499999999999",
+    "text": "In this case every vector is simply AA1 hot or an indicator vector.\n26:05"
+  },
+  {
+    "id": "UserCreatedTranscript-15699299999999998",
+    "text": "In general these vectors can be anything. Okay.\n26:10"
+  },
+  {
+    "id": "UserCreatedTranscript-157457",
+    "text": "So again this is equivalent to the tabular case.\n26:15"
+  },
+  {
+    "id": "UserCreatedTranscript-15776899999999998",
+    "text": "But we're basically using different notation and terminology that will allow us to pivot into something different.\n26:18"
+  },
+  {
+    "id": "UserCreatedTranscript-158801",
+    "text": "All right. So now with this feature vector we can dot product with the parameter vector.\n26:28"
+  },
+  {
+    "id": "UserCreatedTranscript-159497",
+    "text": "And that gives us the agent's q value.\n26:35"
+  },
+  {
+    "id": "UserCreatedTranscript-160033",
+    "text": "So before q was simply a variable a dictionary.\n26:40"
+  },
+  {
+    "id": "UserCreatedTranscript-160477",
+    "text": "And now it's a function where in order to evaluate the q value of a state action pair, you first compute the feature vector of that state action pair.\n26:45"
+  },
+  {
+    "id": "UserCreatedTranscript-161585",
+    "text": "You pass it through the model. This is a linear model. So this is just going to be phi times theta.\n26:56"
+  },
+  {
+    "id": "UserCreatedTranscript-162177",
+    "text": "That gives you a value. And that's it. Okay.\n27:02"
+  },
+  {
+    "id": "UserCreatedTranscript-16264099999999999",
+    "text": "And you see that this is also a completely agnostic to the model.\n27:06"
+  },
+  {
+    "id": "UserCreatedTranscript-163081",
+    "text": "If you have models at MLP then this is this code is the same.\n27:11"
+  },
+  {
+    "id": "UserCreatedTranscript-163761",
+    "text": "Okay. So that is the the q value.\n27:18"
+  },
+  {
+    "id": "UserCreatedTranscript-164057",
+    "text": "And now the policy associated with that q-value is simply given, as before, by the argmax over all the actions of Q of S and that action.\n27:21"
+  },
+  {
+    "id": "UserCreatedTranscript-165502",
+    "text": "So Agent Pi computes the the q-value for every action.\n27:35"
+  },
+  {
+    "id": "UserCreatedTranscript-16611799999999998",
+    "text": "So for wok and tram, in this case I compute its q value.\n27:41"
+  },
+  {
+    "id": "UserCreatedTranscript-16648999999999999",
+    "text": "I choose the action with the highest q value. So looking at q values walk and tram, where the key is the the value here.\n27:45"
+  },
+  {
+    "id": "UserCreatedTranscript-16753799999999999",
+    "text": "And in this case walk has a higher value. So I return walk.\n27:55"
+  },
+  {
+    "id": "UserCreatedTranscript-168222",
+    "text": "Okay. So those are the pieces. Now um that's a hypothesis class I define a feature vector for every state action.\n28:02"
+  },
+  {
+    "id": "UserCreatedTranscript-169354",
+    "text": "Q values are given by this linear uh product.\n28:14"
+  },
+  {
+    "id": "UserCreatedTranscript-16981399999999999",
+    "text": "And then the policy is given by the argmax. Okay.\n28:18"
+  },
+  {
+    "id": "UserCreatedTranscript-170178",
+    "text": "So now I'm going to talk about the loss function here.\n28:22"
+  },
+  {
+    "id": "UserCreatedTranscript-170854",
+    "text": "And here what should the loss function be.\n28:29"
+  },
+  {
+    "id": "UserCreatedTranscript-171326",
+    "text": "Well I'm trying to predict q s a which is a continuous value in general.\n28:33"
+  },
+  {
+    "id": "UserCreatedTranscript-17204199999999998",
+    "text": "And so the natural thing to think about is regression.\n28:40"
+  },
+  {
+    "id": "UserCreatedTranscript-172478",
+    "text": "So we're going in in regression we use the square loss which is typical.\n28:45"
+  },
+  {
+    "id": "UserCreatedTranscript-173034",
+    "text": "So here what we're going to do is on every state I took an action I got a little reward and I ended up in that state.\n28:50"
+  },
+  {
+    "id": "UserCreatedTranscript-17413799999999999",
+    "text": "Um, now on this little piece of experience, I'm going to define a target just as we defined in Q-learning.\n29:01"
+  },
+  {
+    "id": "UserCreatedTranscript-174958",
+    "text": "So this is to be familiar in Q-learning, um,\n29:10"
+  },
+  {
+    "id": "UserCreatedTranscript-17531399999999999",
+    "text": "where the target is this bootstrapped estimate of the initial reward and then the discounted optimal future reward according to the estimate.\n29:13"
+  },
+  {
+    "id": "UserCreatedTranscript-17626599999999999",
+    "text": "Um, and then the loss is equal to basically the squared error of my prediction and the target.\n29:23"
+  },
+  {
+    "id": "UserCreatedTranscript-17803799999999999",
+    "text": "Okay. So that's the loss function. I will say this a few times, but there is a subtlety here.\n29:40"
+  },
+  {
+    "id": "UserCreatedTranscript-178962",
+    "text": "Where here a target actually secretly depends on theta.\n29:50"
+  },
+  {
+    "id": "UserCreatedTranscript-179378",
+    "text": "So later if we do a gradient through this um this will typically depend on theta.\n29:54"
+  },
+  {
+    "id": "UserCreatedTranscript-180078",
+    "text": "But what we're going to do is treat this as a constant for the purposes of optimization.\n30:01"
+  },
+  {
+    "id": "UserCreatedTranscript-18064599999999998",
+    "text": "Okay. So remember in when we're doing PyTorch this corresponds to detaching this from the computation graph.\n30:06"
+  },
+  {
+    "id": "UserCreatedTranscript-181234",
+    "text": "You're just using target by value not by um by node.\n30:12"
+  },
+  {
+    "id": "UserCreatedTranscript-18181399999999999",
+    "text": "Okay. So here's an optimization algorithm is just stochastic gradient descent.\n30:18"
+  },
+  {
+    "id": "UserCreatedTranscript-18236999999999998",
+    "text": "I take this whenever I have an objective function I know what to do.\n30:24"
+  },
+  {
+    "id": "UserCreatedTranscript-18283799999999999",
+    "text": "I compute the gradient um, and the gradient of this is simply two times this quantity times the gradient of this thing inside.\n30:28"
+  },
+  {
+    "id": "UserCreatedTranscript-183962",
+    "text": "And for linear models, the gradient of q theta is simply the the feature map.\n30:40"
+  },
+  {
+    "id": "UserCreatedTranscript-18501399999999999",
+    "text": "Okay. Um, and then I update my parameters in with a learning rate size.\n30:50"
+  },
+  {
+    "id": "UserCreatedTranscript-185926",
+    "text": "Uh eta of this is this gradient.\n30:59"
+  },
+  {
+    "id": "UserCreatedTranscript-186734",
+    "text": "So with indicator features, only the entry for a particular essay changes because everything is kind of like not interacting with each other.\n31:07"
+  },
+  {
+    "id": "UserCreatedTranscript-18779399999999998",
+    "text": "And this is exactly the tabular Q-learning update as well.\n31:18"
+  },
+  {
+    "id": "UserCreatedTranscript-18874599999999998",
+    "text": "Okay. Any questions about the math so far. Okay.\n31:27"
+  },
+  {
+    "id": "UserCreatedTranscript-190798",
+    "text": "So let's try to see what the code looks like now. So remember an agent goes through the the rollouts it.\n31:48"
+  },
+  {
+    "id": "UserCreatedTranscript-191634",
+    "text": "I asked the agent for an action if I'm doing epsilon greedy.\n31:56"
+  },
+  {
+    "id": "UserCreatedTranscript-191978",
+    "text": "Sometimes I do exploration, sometimes I do exploitation.\n32:00"
+  },
+  {
+    "id": "UserCreatedTranscript-192402",
+    "text": "And then when I incorporate feedback on the immediate experience in reinforcement, um, in sorry.\n32:04"
+  },
+  {
+    "id": "UserCreatedTranscript-19333799999999999",
+    "text": "In this case. Um, actually I'm going to do bootstrapping here so I can update immediately.\n32:13"
+  },
+  {
+    "id": "UserCreatedTranscript-19404299999999998",
+    "text": "I, um, get the next action, uh, given the next state.\n32:20"
+  },
+  {
+    "id": "UserCreatedTranscript-194759",
+    "text": "So this is like the A prime and this is the S prime from before I compute the target.\n32:28"
+  },
+  {
+    "id": "UserCreatedTranscript-195451",
+    "text": "Remember, the target is immediate reward plus the discounted of the future Q right.\n32:35"
+  },
+  {
+    "id": "UserCreatedTranscript-19633899999999999",
+    "text": "And here notice importantly I detach here because I want to treat this as a constant.\n32:43"
+  },
+  {
+    "id": "UserCreatedTranscript-196855",
+    "text": "I want to just get the value.\n32:49"
+  },
+  {
+    "id": "UserCreatedTranscript-197003",
+    "text": "And because q target is a tensor that uh, in tensors in PyTorch, remember it contains the provenance of where it came from.\n32:50"
+  },
+  {
+    "id": "UserCreatedTranscript-197879",
+    "text": "So I don't want to differentiate through that. So I needed to detach. And then I compute my model's prediction uh Q of a state and action.\n32:59"
+  },
+  {
+    "id": "UserCreatedTranscript-19896299999999999",
+    "text": "And then I compute the loss which is the value minus target squared and then I update.\n33:10"
+  },
+  {
+    "id": "UserCreatedTranscript-199675",
+    "text": "I zero out the gradient call, loss the backwards compute the gradient and I call it optimizer step.\n33:17"
+  },
+  {
+    "id": "UserCreatedTranscript-200255",
+    "text": "And this updates all the weights okay.\n33:23"
+  },
+  {
+    "id": "UserCreatedTranscript-200631",
+    "text": "So if you're used to kind of PyTorch this part should be kind of very familiar.\n33:26"
+  },
+  {
+    "id": "UserCreatedTranscript-201231",
+    "text": "Um, and I'm just like injecting this in the context of reinforcement learning.\n33:32"
+  },
+  {
+    "id": "UserCreatedTranscript-201723",
+    "text": "Yeah. Why do we treat the target as a constant instead of a variable.\n33:37"
+  },
+  {
+    "id": "UserCreatedTranscript-202399",
+    "text": "So the question is why do we treat the target as a constant instead of a variable?\n33:44"
+  },
+  {
+    "id": "UserCreatedTranscript-20316299999999999",
+    "text": "Um, I think that let's see.\n33:52"
+  },
+  {
+    "id": "UserCreatedTranscript-203779",
+    "text": "Um. It's partly due to kind of, uh, you know, simplicity.\n33:58"
+  },
+  {
+    "id": "UserCreatedTranscript-204523",
+    "text": "Um, the target in general could be, let's say, for example, the utility that is until the very end, in which case it is a constant.\n34:05"
+  },
+  {
+    "id": "UserCreatedTranscript-205491",
+    "text": "Um, and um, and this is a.\n34:15"
+  },
+  {
+    "id": "UserCreatedTranscript-206127",
+    "text": "Um, and and from that perspective, this looks more kind of like linear regression, where you have a model and you're predicting a target.\n34:21"
+  },
+  {
+    "id": "UserCreatedTranscript-206987",
+    "text": "And in linear regression the target is generally a constant.\n34:30"
+  },
+  {
+    "id": "UserCreatedTranscript-20735099999999998",
+    "text": "Uh, it's a good question if you I mean, technically there's not nothing stopping you from detaching.\n34:34"
+  },
+  {
+    "id": "UserCreatedTranscript-207887",
+    "text": "I'm trying to think about what would happen in that case. Um, maybe learning.\n34:39"
+  },
+  {
+    "id": "UserCreatedTranscript-208279",
+    "text": "I'm not sure if it'll be stable or not. There's just stay longer or you think you can just follow if it's stable.\n34:43"
+  },
+  {
+    "id": "UserCreatedTranscript-209275",
+    "text": "Uh, so the question is, could it just take longer to, you know, to converge?\n34:53"
+  },
+  {
+    "id": "UserCreatedTranscript-209763",
+    "text": "Um, it it could it could take longer.\n34:58"
+  },
+  {
+    "id": "UserCreatedTranscript-210175",
+    "text": "It's not. It's just kind of harder to maybe reason about, um, it might it might work.\n35:02"
+  },
+  {
+    "id": "UserCreatedTranscript-21085499999999997",
+    "text": "It's. I mean, it's more complicated because then you have, you know, your computation graph is larger as well.\n35:09"
+  },
+  {
+    "id": "UserCreatedTranscript-21165099999999998",
+    "text": "But but I don't think that's a primary reason. I mean, it's a good question.\n35:17"
+  },
+  {
+    "id": "UserCreatedTranscript-212171",
+    "text": "Yeah. Okay. So you get the next action.\n35:22"
+  },
+  {
+    "id": "UserCreatedTranscript-212683",
+    "text": "In this case we exploit it. So we're getting the the policy some action and we incorporate feedback again.\n35:27"
+  },
+  {
+    "id": "UserCreatedTranscript-21360699999999997",
+    "text": "You compute the target. You compute the value. You compute the loss which is the difference squared.\n35:36"
+  },
+  {
+    "id": "UserCreatedTranscript-21425499999999997",
+    "text": "And then you update and so on and so forth.\n35:43"
+  },
+  {
+    "id": "UserCreatedTranscript-21460699999999997",
+    "text": "So you get the action. You incorporate feedback. Okay.\n35:46"
+  },
+  {
+    "id": "UserCreatedTranscript-215027",
+    "text": "So that's basically Q-learning. Um and we can run this agent for multiple rollouts.\n35:50"
+  },
+  {
+    "id": "UserCreatedTranscript-215947",
+    "text": "And it gets a value um -4.9. It's, which is uh similar to what we had before, I think it was .67 or something.\n35:59"
+  },
+  {
+    "id": "UserCreatedTranscript-217063",
+    "text": "So it's it's close. Um, now, um, you can extract the agents policy.\n36:11"
+  },
+  {
+    "id": "UserCreatedTranscript-217843",
+    "text": "So remember, this policy before was just a lookup table.\n36:18"
+  },
+  {
+    "id": "UserCreatedTranscript-218243",
+    "text": "So we can just print out pi. Now a pi is a function.\n36:22"
+  },
+  {
+    "id": "UserCreatedTranscript-218711",
+    "text": "So we have to call pi for every state. And we can read it out.\n36:27"
+  },
+  {
+    "id": "UserCreatedTranscript-219119",
+    "text": "And the policy says walk walk and then tram to six.\n36:31"
+  },
+  {
+    "id": "UserCreatedTranscript-219571",
+    "text": "Okay. Which is kind of a sensible what you would expect. You can also read out the corresponding values.\n36:36"
+  },
+  {
+    "id": "UserCreatedTranscript-220123",
+    "text": "Again V is no longer just a lookup table, but you have to and Q is also not a lookup table.\n36:41"
+  },
+  {
+    "id": "UserCreatedTranscript-220739",
+    "text": "It's a function. So you have to call for all the states. And this gives you the values.\n36:47"
+  },
+  {
+    "id": "UserCreatedTranscript-22130299999999997",
+    "text": "So now you can compare these values with the true values by solving the MDP.\n36:53"
+  },
+  {
+    "id": "UserCreatedTranscript-221831",
+    "text": "So solving the MVP using value iteration gives you um ah okay.\n36:58"
+  },
+  {
+    "id": "UserCreatedTranscript-22282799999999997",
+    "text": "Give you these values and let me make this smaller.\n37:08"
+  },
+  {
+    "id": "UserCreatedTranscript-223268",
+    "text": "So the values that you get with this, this Q-learning are in the ballpark.\n37:13"
+  },
+  {
+    "id": "UserCreatedTranscript-22402",
+    "text": "Um, and of course these are very easy when it's deterministic. But this is I think fairly close.\n37:20"
+  },
+  {
+    "id": "UserCreatedTranscript-224764",
+    "text": "I mean it's a very small MDP so it should work. Okay.\n37:28"
+  },
+  {
+    "id": "UserCreatedTranscript-22547999999999997",
+    "text": "Any questions about uh function approximation as applied to Q-learning.\n37:35"
+  },
+  {
+    "id": "UserCreatedTranscript-22663599999999997",
+    "text": "So if you kind of understand supervised linear regression and you understand Q-learning from before,\n37:46"
+  },
+  {
+    "id": "UserCreatedTranscript-227296",
+    "text": "then this is really just a composition of the two. And everything should kind of make sense.\n37:53"
+  },
+  {
+    "id": "UserCreatedTranscript-228168",
+    "text": "All right. So now let's uh do extend this a little bit.\n38:02"
+  },
+  {
+    "id": "UserCreatedTranscript-228908",
+    "text": "Um, we've so far used just one hotter indicator features, which is equivalent to the tabular setting, which.\n38:09"
+  },
+  {
+    "id": "UserCreatedTranscript-229524",
+    "text": "So that's not very interesting. Now let's see where function approximation actually helps is when you have a large number of states.\n38:15"
+  },
+  {
+    "id": "UserCreatedTranscript-230264",
+    "text": "So suppose you have 256 locations. And um just a piece of intuition is that by taking the tram you're sort of like doubling, right.\n38:23"
+  },
+  {
+    "id": "UserCreatedTranscript-23128399999999997",
+    "text": "So your, your value of optimal policy should be like on the order of like log of the number of locations.\n38:33"
+  },
+  {
+    "id": "UserCreatedTranscript-232192",
+    "text": "Um, if you have run tabular Q-learning,\n38:42"
+  },
+  {
+    "id": "UserCreatedTranscript-23268399999999997",
+    "text": "either if you use a kind of lookup table or you use a function approximation with indicator features that are equivalent,\n38:47"
+  },
+  {
+    "id": "UserCreatedTranscript-23337599999999998",
+    "text": "um, then you're going to get something like, you know, -62 value, which is which is pretty bad.\n38:54"
+  },
+  {
+    "id": "UserCreatedTranscript-234348",
+    "text": "I think when the optimal is I think more like maybe -20 or something.\n39:03"
+  },
+  {
+    "id": "UserCreatedTranscript-23492",
+    "text": "Um, and if you look at the Q values, you kind of see what's going on, right?\n39:09"
+  },
+  {
+    "id": "UserCreatedTranscript-235396",
+    "text": "If you only do 50 rollouts, you're going to see that, um, in the beginning you try walking and tracking a lot,\n39:14"
+  },
+  {
+    "id": "UserCreatedTranscript-23612",
+    "text": "and then at some point you never even visit 16 or 17 and 20.\n39:21"
+  },
+  {
+    "id": "UserCreatedTranscript-23662799999999997",
+    "text": "You only took the tram. And your data is kind of very sparse.\n39:26"
+  },
+  {
+    "id": "UserCreatedTranscript-237112",
+    "text": "Right. So you've kind of, uh, haven't explored a big part of a state space.\n39:31"
+  },
+  {
+    "id": "UserCreatedTranscript-237788",
+    "text": "And in fact, you visited 184 out of 256 states.\n39:38"
+  },
+  {
+    "id": "UserCreatedTranscript-238548",
+    "text": "Many states haven't been visited. And furthermore, because you have indicated features, visiting state 37 tells you nothing about 38, right?\n39:45"
+  },
+  {
+    "id": "UserCreatedTranscript-239456",
+    "text": "Because all the state values are independent. And in fact, taking a tram in, say, 37 adds also nothing to do with taking walking, say 37.\n39:55"
+  },
+  {
+    "id": "UserCreatedTranscript-24078399999999997",
+    "text": "So. And then if you don't visit a state, the agent will not know what to do at all.\n40:08"
+  },
+  {
+    "id": "UserCreatedTranscript-241344",
+    "text": "And you have to do random things. So this is where you really need to kind of think about how do you represent the state in a better way.\n40:13"
+  },
+  {
+    "id": "UserCreatedTranscript-242504",
+    "text": "So idea is what kind of matters about a state.\n40:25"
+  },
+  {
+    "id": "UserCreatedTranscript-24302799999999997",
+    "text": "And sometimes this this kind of requires domain knowledge.\n40:30"
+  },
+  {
+    "id": "UserCreatedTranscript-243512",
+    "text": "So intuition for the problem is you know, roughly how far you are maybe matters.\n40:35"
+  },
+  {
+    "id": "UserCreatedTranscript-24417599999999998",
+    "text": "Like if you're around 37 and 38, you might want to take the tram because you're very far away.\n40:42"
+  },
+  {
+    "id": "UserCreatedTranscript-244844",
+    "text": "So this is sort of arbitrary, but just a kind of illustrative example.\n40:48"
+  },
+  {
+    "id": "UserCreatedTranscript-245492",
+    "text": "We're going to define d of S to be basically a log over n over s.\n40:55"
+  },
+  {
+    "id": "UserCreatedTranscript-24597599999999998",
+    "text": "It's essentially the number of doublings slash tram rides.\n41:00"
+  },
+  {
+    "id": "UserCreatedTranscript-246324",
+    "text": "You need to get to the end. This is very rough. As we'll see later, it's not now perfect, but, um, this is what it is.\n41:03"
+  },
+  {
+    "id": "UserCreatedTranscript-247172",
+    "text": "And then I'm just going to define four features here.\n41:12"
+  },
+  {
+    "id": "UserCreatedTranscript-247568",
+    "text": "I think this is not rendered properly, but I have um, walk tram and then this,\n41:16"
+  },
+  {
+    "id": "UserCreatedTranscript-248272",
+    "text": "this should be, uh, indicator of walk times DS and indicator of tram times DS.\n41:23"
+  },
+  {
+    "id": "UserCreatedTranscript-248924",
+    "text": "Okay. So I only have four features where I'm just basically keeping track of in my walking.\n41:29"
+  },
+  {
+    "id": "UserCreatedTranscript-249516",
+    "text": "How how good is it to walk versus tram and relate it to how far I am away?\n41:35"
+  },
+  {
+    "id": "UserCreatedTranscript-250272",
+    "text": "Okay, so now I have this, uh, Dublins linear Q-learning, um,\n41:43"
+  },
+  {
+    "id": "UserCreatedTranscript-25086",
+    "text": "which is it's going to be the same thing except for my Phi function is going to be different.\n41:49"
+  },
+  {
+    "id": "UserCreatedTranscript-25158399999999997",
+    "text": "So what does the phi function look like? I compute that my doublings for a particular state.\n41:56"
+  },
+  {
+    "id": "UserCreatedTranscript-252173",
+    "text": "And then I compute the one hot which is over only the actions,\n42:02"
+  },
+  {
+    "id": "UserCreatedTranscript-252837",
+    "text": "and then I concatenate the one hot where over actions alone top and with the one hot over actions times doublings.\n42:08"
+  },
+  {
+    "id": "UserCreatedTranscript-253997",
+    "text": "So in this case I have zero one because I'm action is tram.\n42:20"
+  },
+  {
+    "id": "UserCreatedTranscript-254381",
+    "text": "And then um, and then this, this is uh zero one times six, which is the number of doublings I think.\n42:24"
+  },
+  {
+    "id": "UserCreatedTranscript-255445",
+    "text": "Let me just make I think this is a stale which is going to compile this.\n42:34"
+  },
+  {
+    "id": "UserCreatedTranscript-256045",
+    "text": "Um, okay. So, so that's of phi of say four, five is uh, you know, similar six is similar, seven is similar, and and so on.\n42:40"
+  },
+  {
+    "id": "UserCreatedTranscript-257793",
+    "text": "And this is, this looks kind of different. So you can kind of see that before these were completely different states.\n42:58"
+  },
+  {
+    "id": "UserCreatedTranscript-25860499999999997",
+    "text": "These are different entries. These are different features.\n43:06"
+  },
+  {
+    "id": "UserCreatedTranscript-258845",
+    "text": "But now there's kind of some similarity between all of them which is going to hopefully help you.\n43:08"
+  },
+  {
+    "id": "UserCreatedTranscript-259693",
+    "text": "Okay. Okay. So this this got fixed.\n43:17"
+  },
+  {
+    "id": "UserCreatedTranscript-260165",
+    "text": "Um, okay. So there's only four parameters. And what the agent learns in one state.\n43:22"
+  },
+  {
+    "id": "UserCreatedTranscript-260737",
+    "text": "We're now transferred to all states, which gives you generalization. Okay.\n43:27"
+  },
+  {
+    "id": "UserCreatedTranscript-261325",
+    "text": "So now if I run generate rollouts with 50 trials, I get, you know, -51 instead of -62.\n43:33"
+  },
+  {
+    "id": "UserCreatedTranscript-262185",
+    "text": "So this is better. You know, it's not a miles better.\n43:42"
+  },
+  {
+    "id": "UserCreatedTranscript-26265299999999997",
+    "text": "Um, probably because n is still fairly small.\n43:47"
+  },
+  {
+    "id": "UserCreatedTranscript-26311299999999997",
+    "text": "It's 256. And also every policy does have to explore.\n43:51"
+  },
+  {
+    "id": "UserCreatedTranscript-263541",
+    "text": "So you you pay some hit for exploration. But let's see what I learned.\n43:55"
+  },
+  {
+    "id": "UserCreatedTranscript-264017",
+    "text": "So if I look at the policy for all the states, it I mean, in some sense this is not that terribly interesting,\n44:00"
+  },
+  {
+    "id": "UserCreatedTranscript-264633",
+    "text": "but it basically learned that I need to tram all the way up and then walk.\n44:06"
+  },
+  {
+    "id": "UserCreatedTranscript-26521299999999997",
+    "text": "Okay. Which is not optimal either, but at least it's doing better than before.\n44:12"
+  },
+  {
+    "id": "UserCreatedTranscript-265941",
+    "text": "So here's a question.\n44:19"
+  },
+  {
+    "id": "UserCreatedTranscript-266177",
+    "text": "Um, as the number of trials increases, which is better, the indicator features or the doubling features if I have a million trials.\n44:22"
+  },
+  {
+    "id": "UserCreatedTranscript-267377",
+    "text": "How many of you think it's going to be indicator features? How many of you think it's doubling okay.\n44:34"
+  },
+  {
+    "id": "UserCreatedTranscript-268217",
+    "text": "So let's let's think about this. So the answer is the indicator features eventually will be better.\n44:42"
+  },
+  {
+    "id": "UserCreatedTranscript-268973",
+    "text": "And the reason for this is that um, let's say I have 500 Locations.\n44:50"
+  },
+  {
+    "id": "UserCreatedTranscript-269785",
+    "text": "The the optimal policy, assuming the tram doesn't break down, is to take a walk at some point, right?\n44:58"
+  },
+  {
+    "id": "UserCreatedTranscript-270785",
+    "text": "So if you look at the optimal policy going to um, 500, it's um, you know,\n45:08"
+  },
+  {
+    "id": "UserCreatedTranscript-271485",
+    "text": "you're walking and then tram and then sometimes you're walking and then sometimes you're taking the tram.\n45:15"
+  },
+  {
+    "id": "UserCreatedTranscript-27201299999999997",
+    "text": "So it's not the case that you, um, you know, for example, the, the optimal thing to do at 30 is to walk.\n45:20"
+  },
+  {
+    "id": "UserCreatedTranscript-272729",
+    "text": "The optimal thing to do at 31 is to take the tram. So the doubling feature isn't really perfect.\n45:27"
+  },
+  {
+    "id": "UserCreatedTranscript-273285",
+    "text": "It kind of is a very coarse approximation. It's like if you don't want to think about it, if you're far away, just, you know, take the tram.\n45:33"
+  },
+  {
+    "id": "UserCreatedTranscript-274137",
+    "text": "Right. But if you really want to get to the optimal solution, you're going to have to have this kind of high frequency,\n45:41"
+  },
+  {
+    "id": "UserCreatedTranscript-27490099999999998",
+    "text": "uh, information about like what you do at every single state. So if you have low number of samples, um, then then you don't have the patience.\n45:49"
+  },
+  {
+    "id": "UserCreatedTranscript-276237",
+    "text": "You don't have time to figure out, like the nuances of what to do at every stage.\n46:02"
+  },
+  {
+    "id": "UserCreatedTranscript-276617",
+    "text": "You just want to get the broad strokes. So doubling features will be better.\n46:06"
+  },
+  {
+    "id": "UserCreatedTranscript-276925",
+    "text": "But if you have lots of examples, then you can kind of sit and you have time and compute to sift through all that data.\n46:09"
+  },
+  {
+    "id": "UserCreatedTranscript-277597",
+    "text": "Then you're better off using much more finer grained information.\n46:16"
+  },
+  {
+    "id": "UserCreatedTranscript-278033",
+    "text": "And indicator features are the finer grained information you you have.\n46:20"
+  },
+  {
+    "id": "UserCreatedTranscript-27855699999999997",
+    "text": "Okay. So what features are you use? Um, will depend on what regime you are.\n46:26"
+  },
+  {
+    "id": "UserCreatedTranscript-279241",
+    "text": "And if your state spaces are very large relative to your sample size and you'll want to use, um, you know,\n46:32"
+  },
+  {
+    "id": "UserCreatedTranscript-280069",
+    "text": "coarser grained features, and if your state size is small, then you can use a finer grained features.\n46:41"
+  },
+  {
+    "id": "UserCreatedTranscript-281137",
+    "text": "Okay. So summary so far So we talked about function approximation.\n46:51"
+  },
+  {
+    "id": "UserCreatedTranscript-281725",
+    "text": "The key idea is that this q value um is parameterized by some, you know, machine learning weights which are going to be set.\n46:57"
+  },
+  {
+    "id": "UserCreatedTranscript-28286099999999997",
+    "text": "And we did this for Q-learning. But you can also do the same thing for salsa.\n47:09"
+  },
+  {
+    "id": "UserCreatedTranscript-283385",
+    "text": "Um any anything that and also model free Monte Carlo.\n47:14"
+  },
+  {
+    "id": "UserCreatedTranscript-283769",
+    "text": "Anything that requires a Q value, you can just sort of plug in your favorite machine learning model.\n47:18"
+  },
+  {
+    "id": "UserCreatedTranscript-28470899999999997",
+    "text": "So in in all cases, you somehow have to map your states in action into a feature vector.\n47:27"
+  },
+  {
+    "id": "UserCreatedTranscript-28540099999999998",
+    "text": "And then you can either use a linear function or MLP to map the feature vector into Q.\n47:34"
+  },
+  {
+    "id": "UserCreatedTranscript-28620899999999997",
+    "text": "Um, and then you can define your uh, loss function.\n47:42"
+  },
+  {
+    "id": "UserCreatedTranscript-286885",
+    "text": "Um, in the case of Q-learning, it's a square loss between the model prediction and the target, which is a bootstrapped estimate of the future utility.\n47:49"
+  },
+  {
+    "id": "UserCreatedTranscript-28808199999999997",
+    "text": "And then Q-learning is basically performing an update,\n48:01"
+  },
+  {
+    "id": "UserCreatedTranscript-288606",
+    "text": "which is the gradient of the loss with respect to the parameters of the prediction, not the target.\n48:06"
+  },
+  {
+    "id": "UserCreatedTranscript-289418",
+    "text": "And you take a step. Okay, so any questions about function approximation or Q-learning before we move on.\n48:14"
+  },
+  {
+    "id": "UserCreatedTranscript-292202",
+    "text": "Okay. So now we're going to turn over to a different way of doing reinforcement learning called Policy gradient.\n48:42"
+  },
+  {
+    "id": "UserCreatedTranscript-29328199999999997",
+    "text": "Okay. So so far what we've done is we learned the call key values and we derive the policy.\n48:53"
+  },
+  {
+    "id": "UserCreatedTranscript-293966",
+    "text": "And now we're just going to derive the policy directly. Okay.\n49:00"
+  },
+  {
+    "id": "UserCreatedTranscript-29443399999999997",
+    "text": "So here's the context and motivation. So when we started we said we're going to estimate the MDP.\n49:04"
+  },
+  {
+    "id": "UserCreatedTranscript-29517799999999997",
+    "text": "And we're going to estimate the Q values from that.\n49:12"
+  },
+  {
+    "id": "UserCreatedTranscript-295622",
+    "text": "And then we're going to use the Q values to get the policy. And then we said well you don't need to estimate the MDP.\n49:16"
+  },
+  {
+    "id": "UserCreatedTranscript-29639",
+    "text": "Let's just go estimate the Q values directly. And so you can go and estimate the q values.\n49:24"
+  },
+  {
+    "id": "UserCreatedTranscript-29703799999999997",
+    "text": "And then you can estimate the policy and policy based methods.\n49:30"
+  },
+  {
+    "id": "UserCreatedTranscript-297574",
+    "text": "Say we don't even need the Q values at all.\n49:36"
+  },
+  {
+    "id": "UserCreatedTranscript-29791",
+    "text": "Let's just go directly estimate the policy. Okay.\n49:39"
+  },
+  {
+    "id": "UserCreatedTranscript-29855",
+    "text": "So how do we do that. So the way to think about policy methods is as a classifier.\n49:46"
+  },
+  {
+    "id": "UserCreatedTranscript-29953799999999997",
+    "text": "So it's a classifier that given any state, you can produce an output action.\n49:55"
+  },
+  {
+    "id": "UserCreatedTranscript-300398",
+    "text": "Okay. So there's a kind of a nice analog.\n50:04"
+  },
+  {
+    "id": "UserCreatedTranscript-300618",
+    "text": "If you think about Q-learning as being analogous to linear regression, because Q values are, you know, rewards which are numbers.\n50:06"
+  },
+  {
+    "id": "UserCreatedTranscript-30151",
+    "text": "Um, policy based methods are like classification, where you're going to try to choose one of the actions given your state.\n50:15"
+  },
+  {
+    "id": "UserCreatedTranscript-30262599999999998",
+    "text": "Now, we saw the hard way that learning a classifier is hard.\n50:26"
+  },
+  {
+    "id": "UserCreatedTranscript-30328999999999996",
+    "text": "You can't optimize it directly. The zero one loss has zero gradients everywhere.\n50:33"
+  },
+  {
+    "id": "UserCreatedTranscript-30375",
+    "text": "So we went there.\n50:38"
+  },
+  {
+    "id": "UserCreatedTranscript-303974",
+    "text": "Um, so we needed to think about a classifier as a probabilistic classifier where you place a distribution over actions given your state.\n50:40"
+  },
+  {
+    "id": "UserCreatedTranscript-305406",
+    "text": "Okay. So that's the object we're going to try to optimize.\n50:54"
+  },
+  {
+    "id": "UserCreatedTranscript-30628199999999997",
+    "text": "Okay. So so let's warm up with something a lot easier.\n51:03"
+  },
+  {
+    "id": "UserCreatedTranscript-30711",
+    "text": "And this is called imitation learning. So suppose some someone really nice gave you a bunch of demonstration of what a good policy should be doing.\n51:11"
+  },
+  {
+    "id": "UserCreatedTranscript-30852599999999998",
+    "text": "Then I argue it's pretty easy to do this.\n51:25"
+  },
+  {
+    "id": "UserCreatedTranscript-30883399999999997",
+    "text": "So for example, in the flaky tram, uh, case, um, if someone just said, well, you know, in this case you should just walk, walk and then take the tram.\n51:28"
+  },
+  {
+    "id": "UserCreatedTranscript-310174",
+    "text": "Um, and then and then that gives you.\n51:42"
+  },
+  {
+    "id": "UserCreatedTranscript-310794",
+    "text": "Sorry. So suppose someone just gave you this demonstration.\n51:48"
+  },
+  {
+    "id": "UserCreatedTranscript-311194",
+    "text": "Okay. Walk. Walk. Take the tram. Okay. Then I argue that this is basically going to be standard supervised learning.\n51:52"
+  },
+  {
+    "id": "UserCreatedTranscript-312158",
+    "text": "And what I'm going to do is I'm going to form a bunch of examples of state and action pairs where the action is whatever followed,\n52:02"
+  },
+  {
+    "id": "UserCreatedTranscript-31327",
+    "text": "whatever the expert did in that state. So from one I walked, from two I walked, and three I took the tram.\n52:13"
+  },
+  {
+    "id": "UserCreatedTranscript-314006",
+    "text": "And given these three examples, I can train them classifiers to maximize the log likelihood.\n52:20"
+  },
+  {
+    "id": "UserCreatedTranscript-314794",
+    "text": "So this is what we did in classification. The notation was a bit different, but hopefully that doesn't bother you too much.\n52:28"
+  },
+  {
+    "id": "UserCreatedTranscript-315462",
+    "text": "It's just saying I have a probabilistic classifier that places a distribution over actions given state,\n52:35"
+  },
+  {
+    "id": "UserCreatedTranscript-31615",
+    "text": "and I'm going to set the parameters now so that the probability of the actions that I observe here are as high as possible,\n52:42"
+  },
+  {
+    "id": "UserCreatedTranscript-317175",
+    "text": "given the states that I observe. Okay.\n52:52"
+  },
+  {
+    "id": "UserCreatedTranscript-31761099999999997",
+    "text": "So this is just called imitation learning because you're literally imitating an expert.\n52:56"
+  },
+  {
+    "id": "UserCreatedTranscript-31870699999999997",
+    "text": "Okay. So there's some real life examples. So this is not reinforcement learning.\n53:07"
+  },
+  {
+    "id": "UserCreatedTranscript-319139",
+    "text": "But it's often kind of associated with reinforcement learning because it still is in the context of these sequential decision making problems.\n53:11"
+  },
+  {
+    "id": "UserCreatedTranscript-319999",
+    "text": "So for example in robotics it's typical to do tele operation where a human demonstrates a robot.\n53:20"
+  },
+  {
+    "id": "UserCreatedTranscript-320627",
+    "text": "Here's how you do some dishes or math.\n53:26"
+  },
+  {
+    "id": "UserCreatedTranscript-32120299999999997",
+    "text": "There are human written solutions to problems, and these are demonstrations of how to do solve problems.\n53:32"
+  },
+  {
+    "id": "UserCreatedTranscript-322099",
+    "text": "Okay. So whenever someone just hands you some demonstrations.\n53:41"
+  },
+  {
+    "id": "UserCreatedTranscript-322575",
+    "text": "You can just go back to week two and do classification and that's it.\n53:46"
+  },
+  {
+    "id": "UserCreatedTranscript-323475",
+    "text": "Okay. Any questions about imitation learning? Yeah.\n53:55"
+  },
+  {
+    "id": "UserCreatedTranscript-32405899999999997",
+    "text": "First day of data one more time. And how it has to do with like the example we see in the results we get.\n54:01"
+  },
+  {
+    "id": "UserCreatedTranscript-324871",
+    "text": "So the question is can I explain J of theta one more time.\n54:09"
+  },
+  {
+    "id": "UserCreatedTranscript-32525499999999997",
+    "text": "So j of theta is um the log likelihood of the data, which is the sum over all the time steps of log,\n54:13"
+  },
+  {
+    "id": "UserCreatedTranscript-326371",
+    "text": "whatever the probability of the action at that the policy assigns given s t right.\n54:24"
+  },
+  {
+    "id": "UserCreatedTranscript-327171",
+    "text": "This is equivalently basically maximizing the probability,\n54:32"
+  },
+  {
+    "id": "UserCreatedTranscript-327579",
+    "text": "the joint probability of the action sequence given the the state sequence um In a classification we minimize loss.\n54:36"
+  },
+  {
+    "id": "UserCreatedTranscript-328747",
+    "text": "So if you define the loss as minus this then you're basically have you're in the sort of loss minimization framework.\n54:47"
+  },
+  {
+    "id": "UserCreatedTranscript-329591",
+    "text": "And then you can do gradient descent on this objective. Yeah.\n54:56"
+  },
+  {
+    "id": "UserCreatedTranscript-330367",
+    "text": "So. So uh because a lot I mean so basically uh, so, so how to understand how to, why we want to like,\n55:04"
+  },
+  {
+    "id": "UserCreatedTranscript-331239",
+    "text": "multiply, uh, or the, uh, like the, like the probability of all the things.\n55:12"
+  },
+  {
+    "id": "UserCreatedTranscript-332147",
+    "text": "So basically like because it's log likelihood. Right. So you basically was doing the uh, is that probability of, uh, yeah.\n55:21"
+  },
+  {
+    "id": "UserCreatedTranscript-333139",
+    "text": "All the time together. Right. So the question is like, why do you multiply these probabilities together?\n55:31"
+  },
+  {
+    "id": "UserCreatedTranscript-333827",
+    "text": "Right. Um, So I mean, I'll try to give you two answers here.\n55:38"
+  },
+  {
+    "id": "UserCreatedTranscript-33446299999999997",
+    "text": "One is forget the probabilistic interpretation.\n55:45"
+  },
+  {
+    "id": "UserCreatedTranscript-334891",
+    "text": "You can just think about these as a bunch of examples. Each example you can define a loss function which is minus log of pi theta at a given state.\n55:49"
+  },
+  {
+    "id": "UserCreatedTranscript-335995",
+    "text": "And then the objective is that we have now a batch of examples.\n56:00"
+  },
+  {
+    "id": "UserCreatedTranscript-336395",
+    "text": "Let's just think about the sum or the average loss.\n56:04"
+  },
+  {
+    "id": "UserCreatedTranscript-33701499999999996",
+    "text": "Okay. Okay. Not necessarily like this time. Not so.\n56:10"
+  },
+  {
+    "id": "UserCreatedTranscript-33745099999999998",
+    "text": "So that is an answer. If you don't want to think about probabilities too hard it's just a loss function.\n56:15"
+  },
+  {
+    "id": "UserCreatedTranscript-33790299999999997",
+    "text": "And you're optimizing the average loss which hopefully is intuitive.\n56:19"
+  },
+  {
+    "id": "UserCreatedTranscript-33841099999999997",
+    "text": "Um now the probabilistic interpretation is that, um, if you think about this, this will become maybe clearer a little bit later.\n56:24"
+  },
+  {
+    "id": "UserCreatedTranscript-339495",
+    "text": "But if you think about what is happening here, the model is given a state.\n56:35"
+  },
+  {
+    "id": "UserCreatedTranscript-340487",
+    "text": "Uh. Let's see, it's taken. It's generating an action with this probability, and then it's going to the next state.\n56:45"
+  },
+  {
+    "id": "UserCreatedTranscript-341295",
+    "text": "And it's generally a, um, uh, output sorry action with this probability and so on and so forth.\n56:53"
+  },
+  {
+    "id": "UserCreatedTranscript-342119",
+    "text": "Right. And so the probability that it generated this entire action sequence is the product of these.\n57:01"
+  },
+  {
+    "id": "UserCreatedTranscript-34281099999999997",
+    "text": "So it's kind of like the chain rule in probability. Yeah.\n57:08"
+  },
+  {
+    "id": "UserCreatedTranscript-343627",
+    "text": "Okay. So um now I'm going to talk about policy gradient.\n57:16"
+  },
+  {
+    "id": "UserCreatedTranscript-34456699999999996",
+    "text": "So in reinforcement learning unlike in imitation learning we don't have demonstrations.\n57:26"
+  },
+  {
+    "id": "UserCreatedTranscript-345019",
+    "text": "There's no one sitting there giving you uh telling you what to do.\n57:30"
+  },
+  {
+    "id": "UserCreatedTranscript-345475",
+    "text": "You're just on your own and you're only getting rewards after you have done a thing.\n57:35"
+  },
+  {
+    "id": "UserCreatedTranscript-34623999999999996",
+    "text": "So what should you do in this case? Okay, maybe I'll ask the crowd, what should you do in this case if you don't have demonstrations intuitively.\n57:42"
+  },
+  {
+    "id": "UserCreatedTranscript-34733599999999997",
+    "text": "Like what? What can you do? And I tell you, I want to optimize my policy.\n57:53"
+  },
+  {
+    "id": "UserCreatedTranscript-347912",
+    "text": "Yeah, we can estimate after. We can essentially just try doing things and then seeing what the reward is and then try to maximize the reward.\n57:59"
+  },
+  {
+    "id": "UserCreatedTranscript-34903599999999997",
+    "text": "Uh, almost like it's a loss function except backwards.\n58:10"
+  },
+  {
+    "id": "UserCreatedTranscript-34948799999999997",
+    "text": "Yeah. Okay, so the first part of your answer is you just tried doing things, and clearly that's the only thing you can do.\n58:15"
+  },
+  {
+    "id": "UserCreatedTranscript-35008399999999997",
+    "text": "So just do things and then you get a rollout, you get some utility, and then you need to use that utility somehow to um determine how you update.\n58:21"
+  },
+  {
+    "id": "UserCreatedTranscript-35132",
+    "text": "Right. So, um, just to kind of anchor on some intuition, which hopefully will become clear later.\n58:33"
+  },
+  {
+    "id": "UserCreatedTranscript-352096",
+    "text": "You can think about it as suppose your reward was just always, uh, um, your utility is either 0 or 1.\n58:41"
+  },
+  {
+    "id": "UserCreatedTranscript-35282",
+    "text": "Right. So you roll out and then all the zero ones you just throw out, and if you get a one,\n58:48"
+  },
+  {
+    "id": "UserCreatedTranscript-35343999999999996",
+    "text": "then you treat that as an expert because then you kind of got the answer right.\n58:54"
+  },
+  {
+    "id": "UserCreatedTranscript-35393199999999997",
+    "text": "And then you're sort of back into imitation learning. So even if you don't have an expert, you kind of explore.\n58:59"
+  },
+  {
+    "id": "UserCreatedTranscript-354464",
+    "text": "And then your reward tells you which trajectories are good and which ones are not good.\n59:05"
+  },
+  {
+    "id": "UserCreatedTranscript-354956",
+    "text": "Okay. So let me let me try to work out some math to, um, give you a more general version of that.\n59:10"
+  },
+  {
+    "id": "UserCreatedTranscript-355668",
+    "text": "But that's the kind of the basic intuition. Okay.\n59:17"
+  },
+  {
+    "id": "UserCreatedTranscript-356152",
+    "text": "So suppose you get a roll out, okay. Because that's the only thing you can do.\n59:22"
+  },
+  {
+    "id": "UserCreatedTranscript-35668399999999997",
+    "text": "Um, so remember each each rollout is a state.\n59:27"
+  },
+  {
+    "id": "UserCreatedTranscript-357724",
+    "text": "Take an action. You get a reward. Go into another state action reward and state action reward and so on, so forth.\n59:37"
+  },
+  {
+    "id": "UserCreatedTranscript-358316",
+    "text": "And this has a utility which is discounted some of the rewards. So now what is the probability of a rollout.\n59:43"
+  },
+  {
+    "id": "UserCreatedTranscript-359256",
+    "text": "Okay. So I'm going to derive this intuition through probabilistic terms. So now put your probability through the probability hat okay.\n59:53"
+  },
+  {
+    "id": "UserCreatedTranscript-35999199999999996",
+    "text": "So the chain rule says the probability of some big thing is the product of the basically each little thing, each part of it.\n1:00:00"
+  },
+  {
+    "id": "UserCreatedTranscript-36128399999999997",
+    "text": "Given the things that you've generated so far. Okay.\n1:00:13"
+  },
+  {
+    "id": "UserCreatedTranscript-36163999999999996",
+    "text": "So what is the first thing that happened. The first thing is that you're at a starting state.\n1:00:16"
+  },
+  {
+    "id": "UserCreatedTranscript-362212",
+    "text": "You chose A0 with some probability, um, under under the theta because you're rolling out with theta.\n1:00:22"
+  },
+  {
+    "id": "UserCreatedTranscript-363256",
+    "text": "This is the probability that you chose A0. And then what happened?\n1:00:33"
+  },
+  {
+    "id": "UserCreatedTranscript-36377999999999997",
+    "text": "Then you have a transition probability of s1 given s0 and a0.\n1:00:38"
+  },
+  {
+    "id": "UserCreatedTranscript-364508",
+    "text": "So it's written in this form. But you can also think about this as s1 given s0 a0.\n1:00:45"
+  },
+  {
+    "id": "UserCreatedTranscript-365204",
+    "text": "Um okay. And then so there shouldn't be these commas here I don't know why the rendering is is broken.\n1:00:52"
+  },
+  {
+    "id": "UserCreatedTranscript-36587599999999998",
+    "text": "Um, so then you're in S1.\n1:00:59"
+  },
+  {
+    "id": "UserCreatedTranscript-366268",
+    "text": "Now the then you have the probability of A1 given S1.\n1:01:03"
+  },
+  {
+    "id": "UserCreatedTranscript-36682799999999997",
+    "text": "What's the probability of taking the action x action.\n1:01:08"
+  },
+  {
+    "id": "UserCreatedTranscript-367148",
+    "text": "And then having taken that action, then the environment gives you the probability of s2 given s1 and a1.\n1:01:11"
+  },
+  {
+    "id": "UserCreatedTranscript-36823599999999997",
+    "text": "And then you take the the next probability of the next action a2 given s2.\n1:01:22"
+  },
+  {
+    "id": "UserCreatedTranscript-368764",
+    "text": "And then you have the final s3 given s2 and a2 okay?\n1:01:28"
+  },
+  {
+    "id": "UserCreatedTranscript-369708",
+    "text": "And the reason that this chain rule works and you don't have the full history is because of the Markov property of Markov decision processes,\n1:01:37"
+  },
+  {
+    "id": "UserCreatedTranscript-37063599999999997",
+    "text": "where if you're in state, let's say S1, and you take action A1, then the probability of S2 only depends on these two.\n1:01:46"
+  },
+  {
+    "id": "UserCreatedTranscript-37159199999999996",
+    "text": "It doesn't depend on where you've been in the past and then the way that the policy defined.\n1:01:56"
+  },
+  {
+    "id": "UserCreatedTranscript-372156",
+    "text": "Just by definition, the probability of generating a particular action only depends on the state you're in.\n1:02:02"
+  },
+  {
+    "id": "UserCreatedTranscript-37292",
+    "text": "Okay. So that's why this is the probability of the rollout okay.\n1:02:09"
+  },
+  {
+    "id": "UserCreatedTranscript-37338399999999997",
+    "text": "So just in terms of let's see I don't have this here okay.\n1:02:14"
+  },
+  {
+    "id": "UserCreatedTranscript-373772",
+    "text": "So it's like the probability of an you know an action given the state times the transition probability\n1:02:18"
+  },
+  {
+    "id": "UserCreatedTranscript-374656",
+    "text": "of state given the action in the state times the the probability of an action under the policy.\n1:02:27"
+  },
+  {
+    "id": "UserCreatedTranscript-375337",
+    "text": "Times the probability. The transition probability of state given action, and so on and so forth.\n1:02:33"
+  },
+  {
+    "id": "UserCreatedTranscript-375977",
+    "text": "Okay. So any questions about the probability of a of of a rollout.\n1:02:40"
+  },
+  {
+    "id": "UserCreatedTranscript-376681",
+    "text": "Okay. So just so the components the you have the start state, you have the policy which depends on theta.\n1:02:47"
+  },
+  {
+    "id": "UserCreatedTranscript-377349",
+    "text": "And then you have the transition probabilities which don't depend on theta.\n1:02:53"
+  },
+  {
+    "id": "UserCreatedTranscript-378525",
+    "text": "Okay. So the goal you can say is to maximize the expected value utility of a rollout.\n1:03:05"
+  },
+  {
+    "id": "UserCreatedTranscript-379577",
+    "text": "Okay so let me break this down.\n1:03:16"
+  },
+  {
+    "id": "UserCreatedTranscript-379749",
+    "text": "So v theta is in some sense if I have parameters theta and I go out into this world and I act using those parameters theta,\n1:03:17"
+  },
+  {
+    "id": "UserCreatedTranscript-380749",
+    "text": "what is the what is the value of that policy. Okay.\n1:03:27"
+  },
+  {
+    "id": "UserCreatedTranscript-38121299999999997",
+    "text": "So remember theta directly defines a policy now. Okay.\n1:03:32"
+  },
+  {
+    "id": "UserCreatedTranscript-381697",
+    "text": "So then and remember the value of a a pi theta is just the expected utility.\n1:03:37"
+  },
+  {
+    "id": "UserCreatedTranscript-38275299999999997",
+    "text": "So what this notation says is I have an expectation where with respect to sampling this um, this trajectory tau um from p theta.\n1:03:48"
+  },
+  {
+    "id": "UserCreatedTranscript-38426899999999996",
+    "text": "And then I'm going to look at the utility of that trajectory.\n1:04:03"
+  },
+  {
+    "id": "UserCreatedTranscript-384733",
+    "text": "So writing this out some it's basically consider all trajectories that could happen.\n1:04:07"
+  },
+  {
+    "id": "UserCreatedTranscript-385473",
+    "text": "What is the probability that I get that trajectory times the utility of that trajectory.\n1:04:15"
+  },
+  {
+    "id": "UserCreatedTranscript-386497",
+    "text": "Okay. So this is as first principles as it gets Right I have theta.\n1:04:25"
+  },
+  {
+    "id": "UserCreatedTranscript-387021",
+    "text": "Theta defines a policy pi.\n1:04:30"
+  },
+  {
+    "id": "UserCreatedTranscript-387373",
+    "text": "So actually sorry this p okay. Actually that's fine.\n1:04:34"
+  },
+  {
+    "id": "UserCreatedTranscript-387697",
+    "text": "P p theta depends on pi theta. So um, so I have this policy and I'm trying to literally maximize the expected utility of that policy.\n1:04:37"
+  },
+  {
+    "id": "UserCreatedTranscript-389029",
+    "text": "Okay. So you can't argue with this basically. Okay.\n1:04:50"
+  },
+  {
+    "id": "UserCreatedTranscript-389929",
+    "text": "So now there is some math here which I'll kind of walk through.\n1:04:59"
+  },
+  {
+    "id": "UserCreatedTranscript-390421",
+    "text": "But it's basically just taking gradients. Okay. So let's take the gradient of this v theta with respect to theta.\n1:05:04"
+  },
+  {
+    "id": "UserCreatedTranscript-39151299999999997",
+    "text": "Okay. So let's see what we have. Okay.\n1:05:15"
+  },
+  {
+    "id": "UserCreatedTranscript-39191299999999997",
+    "text": "So here I'm just expanding v theta.\n1:05:19"
+  },
+  {
+    "id": "UserCreatedTranscript-392337",
+    "text": "So I haven't done anything. Don't worry. Um I'm also just now writing this expectation in terms of a sum, as I've done here before.\n1:05:23"
+  },
+  {
+    "id": "UserCreatedTranscript-393541",
+    "text": "Okay. Now I'm going to push this, uh, gradient operation inside the sum because this is just a linear operation.\n1:05:35"
+  },
+  {
+    "id": "UserCreatedTranscript-394549",
+    "text": "Okay. So now I have a summation of trajectories gradient of the probability times utt youth tau.\n1:05:45"
+  },
+  {
+    "id": "UserCreatedTranscript-39526899999999996",
+    "text": "Okay. So this is the only interesting step here.\n1:05:53"
+  },
+  {
+    "id": "UserCreatedTranscript-395681",
+    "text": "And I'm going to write gradient of the probability as the probability times the gradient of the log.\n1:05:57"
+  },
+  {
+    "id": "UserCreatedTranscript-39670899999999997",
+    "text": "And you're like why are you doing that. It will become clear.\n1:06:07"
+  },
+  {
+    "id": "UserCreatedTranscript-397197",
+    "text": "So two questions is like why are you doing that and why is that even true.\n1:06:12"
+  },
+  {
+    "id": "UserCreatedTranscript-397621",
+    "text": "So the true part is, is easier because if you remember your calculus, um, what is the derivative of the a log.\n1:06:16"
+  },
+  {
+    "id": "UserCreatedTranscript-39886099999999997",
+    "text": "One over that thing. Times the gradient.\n1:06:29"
+  },
+  {
+    "id": "UserCreatedTranscript-399089",
+    "text": "So the chain rule says if you have a gradient of the log of this, then that is one over this which is p tau times the gradient of that thing.\n1:06:31"
+  },
+  {
+    "id": "UserCreatedTranscript-40060099999999998",
+    "text": "Okay. And then so now you multiply both sides by p theta tau.\n1:06:46"
+  },
+  {
+    "id": "UserCreatedTranscript-401289",
+    "text": "And you see on the right hand side you have the expression that I was had before.\n1:06:53"
+  },
+  {
+    "id": "UserCreatedTranscript-401885",
+    "text": "And on the left hand side I have this thing.\n1:06:59"
+  },
+  {
+    "id": "UserCreatedTranscript-40261699999999996",
+    "text": "Okay. So hopefully you believe me.\n1:07:06"
+  },
+  {
+    "id": "UserCreatedTranscript-402949",
+    "text": "That's true. And now you're wondering like why did you do that?\n1:07:09"
+  },
+  {
+    "id": "UserCreatedTranscript-403329",
+    "text": "That just made it more complicated. I thought you're trying to simplify this.\n1:07:13"
+  },
+  {
+    "id": "UserCreatedTranscript-403685",
+    "text": "So the nice thing about this is that now I'm going to whenever you see a summation over tau of Probability of a tau.\n1:07:17"
+  },
+  {
+    "id": "UserCreatedTranscript-404606",
+    "text": "I can rewrite that as an expectation over this, this quantity.\n1:07:26"
+  },
+  {
+    "id": "UserCreatedTranscript-405618",
+    "text": "Um, and this is actually called the policy gradient theorem.\n1:07:36"
+  },
+  {
+    "id": "UserCreatedTranscript-40603799999999997",
+    "text": "Um, I mean, it's a theorem or identity.\n1:07:40"
+  },
+  {
+    "id": "UserCreatedTranscript-40643799999999997",
+    "text": "I guess if you want to be a little bit more modest, since it's not much of a much of a theorem,\n1:07:44"
+  },
+  {
+    "id": "UserCreatedTranscript-40688999999999996",
+    "text": "but it is also kind of a cornerstone of policy gradient. Okay.\n1:07:49"
+  },
+  {
+    "id": "UserCreatedTranscript-40751",
+    "text": "So the point is that okay, so maybe I'll stop there.\n1:07:55"
+  },
+  {
+    "id": "UserCreatedTranscript-407902",
+    "text": "Any question about this this little derivation here. Yeah. Can you explain the uh t tilde p theta t tilde.\n1:07:59"
+  },
+  {
+    "id": "UserCreatedTranscript-408866",
+    "text": "Oh you mean this notation. Yeah. So this notation let's just look up here.\n1:08:09"
+  },
+  {
+    "id": "UserCreatedTranscript-409302",
+    "text": "What this means is um, this is a random variable tau that's drawn from this distribution p theta.\n1:08:13"
+  },
+  {
+    "id": "UserCreatedTranscript-410234",
+    "text": "And then um, and then something. So generally in probability you have expectation of some random variable.\n1:08:22"
+  },
+  {
+    "id": "UserCreatedTranscript-41099",
+    "text": "And this notation basically says what is the distribution of that random variable okay.\n1:08:30"
+  },
+  {
+    "id": "UserCreatedTranscript-411622",
+    "text": "And by definition of expectation basically um this is can be written as a sum.\n1:08:36"
+  },
+  {
+    "id": "UserCreatedTranscript-41230599999999995",
+    "text": "You know continuous basis is integral. But this is just a sum over the probability of various values that that random variable could take on.\n1:08:43"
+  },
+  {
+    "id": "UserCreatedTranscript-413446",
+    "text": "Um, of the thing that's inside. So having gotten this into this form, then there's sort of this observation, um, that shows up a lot of places in,\n1:08:54"
+  },
+  {
+    "id": "UserCreatedTranscript-416078",
+    "text": "in machine learning where if you whenever you see an expectation, you should think, aha, I can just replace it with a sample, okay.\n1:09:21"
+  },
+  {
+    "id": "UserCreatedTranscript-417194",
+    "text": "And you get an unbiased estimate. This is exactly what happens in stochastic gradient descent.\n1:09:32"
+  },
+  {
+    "id": "UserCreatedTranscript-41779",
+    "text": "Instead of having an average over your entire data set, you basically sample a batch or even one example and compute the gradient.\n1:09:38"
+  },
+  {
+    "id": "UserCreatedTranscript-41859",
+    "text": "And on average that random variable has expectation equal to the whole thing.\n1:09:46"
+  },
+  {
+    "id": "UserCreatedTranscript-4195099999999999",
+    "text": "So now this allows you to.\n1:09:55"
+  },
+  {
+    "id": "UserCreatedTranscript-420086",
+    "text": "Define this objective function j which now depends on this theta and the particular trajectory.\n1:10:01"
+  },
+  {
+    "id": "UserCreatedTranscript-4212139999999999",
+    "text": "Um and I write it as log p theta tau Utah.\n1:10:12"
+  },
+  {
+    "id": "UserCreatedTranscript-4221139999999999",
+    "text": "Okay. Um, and then I can update theta by taking a step in the direction of this, uh,\n1:10:21"
+  },
+  {
+    "id": "UserCreatedTranscript-422954",
+    "text": "of this gradient and that doing that will be an unbiased estimate of the gradient of this original function.\n1:10:30"
+  },
+  {
+    "id": "UserCreatedTranscript-4243099999999999",
+    "text": "So this is a cool thing, right?\n1:10:43"
+  },
+  {
+    "id": "UserCreatedTranscript-424494",
+    "text": "Because once I get it, you know, this this at this point, you know, I started out as this is like a sum, but it's and I have this gradient here.\n1:10:45"
+  },
+  {
+    "id": "UserCreatedTranscript-425566",
+    "text": "It's not clear what I do, but once you get the sum, I basically have this expectation on the outside.\n1:10:56"
+  },
+  {
+    "id": "UserCreatedTranscript-426234",
+    "text": "I can replace this with just a single rollout.\n1:11:02"
+  },
+  {
+    "id": "UserCreatedTranscript-426626",
+    "text": "And then so I sample a rollout and then I compute this gradient and I step in that direction.\n1:11:06"
+  },
+  {
+    "id": "UserCreatedTranscript-427478",
+    "text": "And this J is basically uh kind of Re redefining it in this in this way.\n1:11:15"
+  },
+  {
+    "id": "UserCreatedTranscript-4287099999999999",
+    "text": "Okay. So now I can break down, you know, the gradient.\n1:11:27"
+  },
+  {
+    "id": "UserCreatedTranscript-429258",
+    "text": "So remember I have a this log a p theta tau term.\n1:11:33"
+  },
+  {
+    "id": "UserCreatedTranscript-430146",
+    "text": "Um if I remember p theta is equal to the probability of all the, the policy probabilities times the transitions.\n1:11:41"
+  },
+  {
+    "id": "UserCreatedTranscript-431174",
+    "text": "Um, this is equal.\n1:11:52"
+  },
+  {
+    "id": "UserCreatedTranscript-43163",
+    "text": "I have a log. So the log hits the the product and everything becomes a sum.\n1:11:56"
+  },
+  {
+    "id": "UserCreatedTranscript-432082",
+    "text": "So I have a sum over all the time steps of the probability of the policy.\n1:12:01"
+  },
+  {
+    "id": "UserCreatedTranscript-43280599999999995",
+    "text": "You know, choosing the action at given EST.\n1:12:08"
+  },
+  {
+    "id": "UserCreatedTranscript-433254",
+    "text": "And then I have over all time steps the probability of the environment Transitioning into.\n1:12:13"
+  },
+  {
+    "id": "UserCreatedTranscript-433807",
+    "text": "S t plus one given. Snart. Okay, so now when I take the.\n1:12:18"
+  },
+  {
+    "id": "UserCreatedTranscript-4348349999999999",
+    "text": "The important thing is that the transitions don't depend on data, okay?\n1:12:28"
+  },
+  {
+    "id": "UserCreatedTranscript-435459",
+    "text": "So the gradients are zero. And therefore the gradient of this j function is simply equal to Utah times this of the gradient of this this term.\n1:12:35"
+  },
+  {
+    "id": "UserCreatedTranscript-4376349999999999",
+    "text": "So it is important that this the the transitions go away here.\n1:12:56"
+  },
+  {
+    "id": "UserCreatedTranscript-438323",
+    "text": "Because remember I don't know the transitions I can sample like that's really\n1:13:03"
+  },
+  {
+    "id": "UserCreatedTranscript-438883",
+    "text": "interesting I don't know the transitions if you ask me what's the problem. I end up and say I have no idea.\n1:13:09"
+  },
+  {
+    "id": "UserCreatedTranscript-439367",
+    "text": "But by running in the world.\n1:13:14"
+  },
+  {
+    "id": "UserCreatedTranscript-4397389999999999",
+    "text": "The world gives me samples according to these transitions. Okay, so it's very convenient that this disappears.\n1:13:17"
+  },
+  {
+    "id": "UserCreatedTranscript-4406349999999999",
+    "text": "Otherwise I wouldn't be able to compute this. There was a question there.\n1:13:26"
+  },
+  {
+    "id": "UserCreatedTranscript-441095",
+    "text": "Can you explain how the utility of how can you take it out of the derivative?\n1:13:31"
+  },
+  {
+    "id": "UserCreatedTranscript-44172699999999995",
+    "text": "The utility of Tor can be taken out of the derivative.\n1:13:37"
+  },
+  {
+    "id": "UserCreatedTranscript-442175",
+    "text": "Oh I see, so this is a this is a constant.\n1:13:42"
+  },
+  {
+    "id": "UserCreatedTranscript-4427389999999999",
+    "text": "So remember the gradient is with respect to theta. So U of tau doesn't depend on theta.\n1:13:47"
+  },
+  {
+    "id": "UserCreatedTranscript-443575",
+    "text": "So it's just a constant that comes out. Okay.\n1:13:56"
+  },
+  {
+    "id": "UserCreatedTranscript-4444389999999999",
+    "text": "So this is basically the reinforcement learning algorithm from the early 90s.\n1:14:04"
+  },
+  {
+    "id": "UserCreatedTranscript-445175",
+    "text": "Um and you know let's go back to this intuition that we have from before.\n1:14:12"
+  },
+  {
+    "id": "UserCreatedTranscript-44573099999999995",
+    "text": "So imitation learning, remember, is I give you a set of rollouts and then you just maximize the probability of those rollouts.\n1:14:17"
+  },
+  {
+    "id": "UserCreatedTranscript-446879",
+    "text": "And now reinforce is basically imitation learning on the agent's own rollouts.\n1:14:29"
+  },
+  {
+    "id": "UserCreatedTranscript-447555",
+    "text": "But we're waiting by the utility. Okay.\n1:14:36"
+  },
+  {
+    "id": "UserCreatedTranscript-447991",
+    "text": "So going back to the example, suppose that the utility of a trajectory is either 0 or 1.\n1:14:40"
+  },
+  {
+    "id": "UserCreatedTranscript-4485429999999999",
+    "text": "Did you get the answer to the math problem correct or not correct. Then this is just imitation learning on the agent's own successful rollouts.\n1:14:45"
+  },
+  {
+    "id": "UserCreatedTranscript-450607",
+    "text": "Yeah. So given a rule how do you compute the gradient of pi?\n1:15:06"
+  },
+  {
+    "id": "UserCreatedTranscript-451483",
+    "text": "So the question is, given a rollout, how do you compute a log pi theta?\n1:15:15"
+  },
+  {
+    "id": "UserCreatedTranscript-452087",
+    "text": "And all of a sudden. Um, so this is exactly the same computation that we did in a classification and also in imitation learning.\n1:15:21"
+  },
+  {
+    "id": "UserCreatedTranscript-453071",
+    "text": "I'm going to show code how to do this very soon.\n1:15:31"
+  },
+  {
+    "id": "UserCreatedTranscript-453399",
+    "text": "Um, but you basically define a, you know, this function, use a cross-entropy, and then you can let PyTorch kind of backprop through that.\n1:15:34"
+  },
+  {
+    "id": "UserCreatedTranscript-454767",
+    "text": "Okay. So just to kind of walk through kind of a very quick example here.\n1:15:48"
+  },
+  {
+    "id": "UserCreatedTranscript-45553099999999995",
+    "text": "So suppose you got this rollout. So walk walk.\n1:15:55"
+  },
+  {
+    "id": "UserCreatedTranscript-456051",
+    "text": "Then take your tram. Um, the utility of this assuming discount equals one is minus one, minus one minus two.\n1:16:01"
+  },
+  {
+    "id": "UserCreatedTranscript-456875",
+    "text": "So that's minus four. And then so your objective function that you would try,\n1:16:09"
+  },
+  {
+    "id": "UserCreatedTranscript-457319",
+    "text": "you'll be trying to maximize is minus four times the gradient of walk given one plus walk given two plus tram given three.\n1:16:13"
+  },
+  {
+    "id": "UserCreatedTranscript-459211",
+    "text": "So one kind of side note here is that the term credit assignment will happen in reinforcement.\n1:16:32"
+  },
+  {
+    "id": "UserCreatedTranscript-4598469999999999",
+    "text": "Come up in reinforcement learning a lot. And there's a question of you know which of these was in some sense in this case I got minus four at the end.\n1:16:38"
+  },
+  {
+    "id": "UserCreatedTranscript-460999",
+    "text": "And that is my reward. And basically every single action, um, gets that get hit with that reward.\n1:16:50"
+  },
+  {
+    "id": "UserCreatedTranscript-4618389999999999",
+    "text": "They're kind of working as a team. There are other algorithms that allow you to do more fine grained, ah, you know, credit assignment.\n1:16:58"
+  },
+  {
+    "id": "UserCreatedTranscript-462851",
+    "text": "Okay. So the summary is, um, I'm going to optimize the policy directly to maximize expected utility.\n1:17:09"
+  },
+  {
+    "id": "UserCreatedTranscript-46364",
+    "text": "You cannot argue with that principle.\n1:17:16"
+  },
+  {
+    "id": "UserCreatedTranscript-463944",
+    "text": "At least the policy gradient theorem is a sort of mathematical derivation trick that allows you to get an unbiased estimate of this expected utility,\n1:17:19"
+  },
+  {
+    "id": "UserCreatedTranscript-4651639999999999",
+    "text": "but which allows you to just roll out from your policy and then compute a gradient with respect to that.\n1:17:32"
+  },
+  {
+    "id": "UserCreatedTranscript-465932",
+    "text": "Um, and the algorithm is you sample a roll out, this is on policy, and then you update,\n1:17:39"
+  },
+  {
+    "id": "UserCreatedTranscript-466924",
+    "text": "um, using each state action pair and that rollout weighted by mu tau.\n1:17:49"
+  },
+  {
+    "id": "UserCreatedTranscript-46804",
+    "text": "Okay. So let's go through the implementation to see what that looks like.\n1:18:00"
+  },
+  {
+    "id": "UserCreatedTranscript-468612",
+    "text": "So reinforce um Let's see.\n1:18:06"
+  },
+  {
+    "id": "UserCreatedTranscript-46894",
+    "text": "There's nothing kind of interesting happening here. The only thing is that I'm defining my model to be this linear map between a number of locations.\n1:18:09"
+  },
+  {
+    "id": "UserCreatedTranscript-469904",
+    "text": "I'm assuming the features are just locations to, um, the actions.\n1:18:19"
+  },
+  {
+    "id": "UserCreatedTranscript-470424",
+    "text": "So I'm going to do a multi-class classification over to the actions here. Um, and then in this case, uh, we don't need an explicit exploration policy.\n1:18:24"
+  },
+  {
+    "id": "UserCreatedTranscript-471708",
+    "text": "And the reason is that the stochastic I already have a stochastic policy.\n1:18:37"
+  },
+  {
+    "id": "UserCreatedTranscript-472128",
+    "text": "And this essentially gives me, uh, intrinsic, uh, exploration.\n1:18:41"
+  },
+  {
+    "id": "UserCreatedTranscript-472696",
+    "text": "I'm already getting a distribution over actions. Okay.\n1:18:47"
+  },
+  {
+    "id": "UserCreatedTranscript-47304",
+    "text": "So let's get a rollout. So get action from state one.\n1:18:50"
+  },
+  {
+    "id": "UserCreatedTranscript-473544",
+    "text": "And what I do is I compute the feature representation of state one, which is just indicate over the location.\n1:18:55"
+  },
+  {
+    "id": "UserCreatedTranscript-474384",
+    "text": "I have my model, I get the logits over which are scores for each action.\n1:19:04"
+  },
+  {
+    "id": "UserCreatedTranscript-475044",
+    "text": "Um, and I mass to make sure that there is no invalid actions.\n1:19:10"
+  },
+  {
+    "id": "UserCreatedTranscript-4755",
+    "text": "And then I compute the softmax over these logits to give me a distribution over the actions, and then I can sample from that distribution.\n1:19:15"
+  },
+  {
+    "id": "UserCreatedTranscript-476696",
+    "text": "In this case I get uh, action zero and then action zero is walk.\n1:19:27"
+  },
+  {
+    "id": "UserCreatedTranscript-477208",
+    "text": "So I just returned that okay.\n1:19:32"
+  },
+  {
+    "id": "UserCreatedTranscript-4775679999999999",
+    "text": "So that is how I get the action given, um, my current model.\n1:19:36"
+  },
+  {
+    "id": "UserCreatedTranscript-478388",
+    "text": "So now what happens when I incorporate feedback?\n1:19:44"
+  },
+  {
+    "id": "UserCreatedTranscript-4787",
+    "text": "Um, so this is going to look like kind of model three Monte Carlo where I need to I'm going to accumulate this utility.\n1:19:47"
+  },
+  {
+    "id": "UserCreatedTranscript-479676",
+    "text": "I'm also going to, um, use this, uh, look at this rollout.\n1:19:57"
+  },
+  {
+    "id": "UserCreatedTranscript-480428",
+    "text": "Um, append the my steps just roll out, but then I'm going to have to wait until the end of the episode because I can't.\n1:20:04"
+  },
+  {
+    "id": "UserCreatedTranscript-48154",
+    "text": "I'm not using bootstrapping here. Um, so I go to the end, and now at the end I can compute the loss and update.\n1:20:15"
+  },
+  {
+    "id": "UserCreatedTranscript-482528",
+    "text": "Okay, so let's final stretch here. So um, for every time step I have, I have a state I took an action in that state.\n1:20:25"
+  },
+  {
+    "id": "UserCreatedTranscript-483692",
+    "text": "So now I'm going to encode my state into a vector phi.\n1:20:37"
+  },
+  {
+    "id": "UserCreatedTranscript-484328",
+    "text": "Um, I compute my logits. Um, and now given these logits, I am going to have a target which is the one hot on the the action.\n1:20:43"
+  },
+  {
+    "id": "UserCreatedTranscript-485712",
+    "text": "So remember, I, I mean, I have a I'm looking at a particular trajectory that I just rolled out and I have a state and action pair,\n1:20:57"
+  },
+  {
+    "id": "UserCreatedTranscript-4865679999999999",
+    "text": "so the target is going to be whatever action I took.\n1:21:06"
+  },
+  {
+    "id": "UserCreatedTranscript-487032",
+    "text": "Okay. And now I have whenever I have logits and I have a target, I can compute the cross-entropy between those logits and the target.\n1:21:10"
+  },
+  {
+    "id": "UserCreatedTranscript-48785599999999995",
+    "text": "And remember I have to wait it by the utility. And that gives me the loss.\n1:21:19"
+  },
+  {
+    "id": "UserCreatedTranscript-4885599999999999",
+    "text": "Right. So I in general, I don't know if this action is a good action or not.\n1:21:26"
+  },
+  {
+    "id": "UserCreatedTranscript-48894",
+    "text": "It is the action I chose and this is the action I'm going to do something about.\n1:21:29"
+  },
+  {
+    "id": "UserCreatedTranscript-489444",
+    "text": "And then the utility is basically the thing that is slapped on to say, is this a, is this a good action or not a good action?\n1:21:34"
+  },
+  {
+    "id": "UserCreatedTranscript-4905639999999999",
+    "text": "Okay. So um, I go through this for all the time steps.\n1:21:46"
+  },
+  {
+    "id": "UserCreatedTranscript-4912719999999999",
+    "text": "Um, and then at the end I update the parameters zero out the gradients, compute the gradients, and update the weights of the optimizer.\n1:21:53"
+  },
+  {
+    "id": "UserCreatedTranscript-492701",
+    "text": "Okay. And then, just like a model free Monte Carlo, I reset the the rollout so I can go on to the next step.\n1:22:07"
+  },
+  {
+    "id": "UserCreatedTranscript-493613",
+    "text": "Okay, maybe I'll pause there. Any questions about the implementation?\n1:22:16"
+  },
+  {
+    "id": "UserCreatedTranscript-495409",
+    "text": "What part is a classic early imitation learning part.\n1:22:34"
+  },
+  {
+    "id": "UserCreatedTranscript-496165",
+    "text": "So I can explain which part is the classification of the imitation learning.\n1:22:42"
+  },
+  {
+    "id": "UserCreatedTranscript-496733",
+    "text": "So if I had to do the imitation learning, um, the only thing that would differ is that I wouldn't have the self utility here, right?\n1:22:47"
+  },
+  {
+    "id": "UserCreatedTranscript-497705",
+    "text": "Everything else would be the same because this code basically says I have a rollout and I want to update my policy with respect to this rollout.\n1:22:57"
+  },
+  {
+    "id": "UserCreatedTranscript-498821",
+    "text": "I would set the utility to one. I guess that's and that would be imitation learning.\n1:23:08"
+  },
+  {
+    "id": "UserCreatedTranscript-499625",
+    "text": "Okay. So let's run this agent for multiple rollouts. In this case I get a value of -5.74.\n1:23:16"
+  },
+  {
+    "id": "UserCreatedTranscript-500437",
+    "text": "I extract the policy.\n1:23:24"
+  },
+  {
+    "id": "UserCreatedTranscript-500717",
+    "text": "The policy, remember is a probabilistic policy which also gives you some kind of insights because before the optimal policy for one is to,\n1:23:27"
+  },
+  {
+    "id": "UserCreatedTranscript-501869",
+    "text": "um, I guess I'll walk in this case.\n1:23:39"
+  },
+  {
+    "id": "UserCreatedTranscript-502349",
+    "text": "Okay. Maybe this is not optimal, but it has some distribution of a walking and taking the tram.\n1:23:43"
+  },
+  {
+    "id": "UserCreatedTranscript-5028929999999999",
+    "text": "Um, and you see that from, uh, state three.\n1:23:49"
+  },
+  {
+    "id": "UserCreatedTranscript-503317",
+    "text": "The the best thing is to take a tram by kind of a larger margin than it is from one.\n1:23:53"
+  },
+  {
+    "id": "UserCreatedTranscript-504125",
+    "text": "Okay, so that seems pretty reasonable. Um, so summary of this implementation is get action.\n1:24:01"
+  },
+  {
+    "id": "UserCreatedTranscript-504757",
+    "text": "You just sample from the policy Pi and then incorporate feedback.\n1:24:08"
+  },
+  {
+    "id": "UserCreatedTranscript-5051929999999999",
+    "text": "You accumulate the rollout.\n1:24:12"
+  },
+  {
+    "id": "UserCreatedTranscript-505345",
+    "text": "And then at the end of the uh, rollout, you update the parameters on each, um, state action pair weighted by the utility of that entire rollout.\n1:24:13"
+  },
+  {
+    "id": "UserCreatedTranscript-506869",
+    "text": "Okay. So summary here. Now we've seen three classes of, um, RL algorithms model based estimate the MDP value based estimate the Q values,\n1:24:29"
+  },
+  {
+    "id": "UserCreatedTranscript-508257",
+    "text": "and then policy based where you just directly optimize the policy.\n1:24:43"
+  },
+  {
+    "id": "UserCreatedTranscript-508729",
+    "text": "In all three algorithms, there's kind of a very of kind of common undercurrent,\n1:24:47"
+  },
+  {
+    "id": "UserCreatedTranscript-509425",
+    "text": "which is in all cases you have to do rollouts under the agent's acting policy.\n1:24:54"
+  },
+  {
+    "id": "UserCreatedTranscript-509961",
+    "text": "This could be epsilon greedy. This could just be a stochastic policy that the model is updating in the case of policy gradient.\n1:25:00"
+  },
+  {
+    "id": "UserCreatedTranscript-510629",
+    "text": "You define some sort of loss function of the parameters.\n1:25:06"
+  },
+  {
+    "id": "UserCreatedTranscript-511053",
+    "text": "It could be regression for q values. That could be classification for policy.\n1:25:11"
+  },
+  {
+    "id": "UserCreatedTranscript-511565",
+    "text": "Um, and then you update the parameters of the model by taking a gradient step.\n1:25:16"
+  },
+  {
+    "id": "UserCreatedTranscript-512333",
+    "text": "Okay. So next time is our final lecture on reinforcement learning.\n1:25:23"
+  },
+  {
+    "id": "UserCreatedTranscript-5127849999999999",
+    "text": "Um we're going to talk about some upgrades to policy gradient.\n1:25:28"
+  },
+  {
+    "id": "UserCreatedTranscript-513265",
+    "text": "Um, we're going to talk maybe a bit more about credit assignment, um, and how we can minimize the variance of policy gradient because this algorithm,\n1:25:33"
+  },
+  {
+    "id": "UserCreatedTranscript-514305",
+    "text": "I kind of said, oh, you can't argue with this algorithm in terms of the objective function.\n1:25:43"
+  },
+  {
+    "id": "UserCreatedTranscript-5148929999999999",
+    "text": "It is the right objective function. But we'll see that the variance of this, uh, kind of taking a sample can be quite high.\n1:25:49"
+  },
+  {
+    "id": "UserCreatedTranscript-515741",
+    "text": "And there's ways you can, uh, reduce the the gradient variance.\n1:25:57"
+  },
+  {
+    "id": "UserCreatedTranscript-516345",
+    "text": "Okay, until next time.\n1:26:03"
+  }
+]

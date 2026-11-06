@@ -19,3 +19,4 @@ jobs:
           cache-dependency-path: alignment/requirements*.txt
       - run: pip install -r requirements.txt -r requirements-dev.txt
       - run: python -m pytest tests -v
+      - run: python -m unittest discover -s tools -p 'test_*.py' -v

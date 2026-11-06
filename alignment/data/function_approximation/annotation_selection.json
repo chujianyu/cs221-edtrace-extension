@@ -1,0 +1,220 @@
+{
+  "lecture": "function_approximation",
+  "count": 30,
+  "trace_sha256": "773dd91346a8a05214ef01d75777d8963fdd94d7377ef37bdd165a50c6eace81",
+  "notes_commit": "671532680c861e3bca6b3d61dd462b2e246735bd",
+  "candidate_count": 217,
+  "selection_method": "Evenly spaced in first-visit execution order, endpoints included; exclude hidden lines, imports, definitions, comments, and blank lines. No transcript, descriptions, labels, or predictions used for selection.",
+  "samples": [
+    {
+      "step": 1,
+      "line": 15,
+      "code": "text(\"# Function approximation\")",
+      "kind": "prose",
+      "rendered_text": "# Function approximation"
+    },
+    {
+      "step": 8,
+      "line": 23,
+      "code": "review_rl()",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 16,
+      "line": 40,
+      "code": "text(\"**Agent**: RL algorithm\")",
+      "kind": "prose",
+      "rendered_text": "**Agent**: RL algorithm"
+    },
+    {
+      "step": 24,
+      "line": 49,
+      "code": "action = agent.get_action(state=3)  # @inspect action",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 31,
+      "line": 58,
+      "code": "text(\"- Need balance exploration and exploitation\")",
+      "kind": "prose",
+      "rendered_text": "- Need balance exploration and exploitation"
+    },
+    {
+      "step": 39,
+      "line": 68,
+      "code": "text(r\"- $\\hat Q_\\text{opt}(s, a)$: value of taking action $a$ in state $s$, and then following the optimal policy\")",
+      "kind": "prose",
+      "rendered_text": "- $\\hat Q_\\text{opt}(s, a)$: value of taking action $a$ in state $s$, and then following the optimal policy"
+    },
+    {
+      "step": 46,
+      "line": 77,
+      "code": "text(\"...and estimates the Q-values of some policy:\")",
+      "kind": "prose",
+      "rendered_text": "...and estimates the Q-values of some policy:"
+    },
+    {
+      "step": 54,
+      "line": 87,
+      "code": "text(r\"- SARSA: estimate $\\hat Q_\\text{act}(s, a)$ as you roll out (on-policy, bootstrapping); $\\text{target} = r_t + \\gamma \\hat Q_\\text{act}(s_{t+1}, a_{t+1})$\")",
+      "kind": "prose",
+      "rendered_text": "- SARSA: estimate $\\hat Q_\\text{act}(s, a)$ as you roll out (on-policy, bootstrapping); $\\text{target} = r_t + \\gamma \\hat Q_\\text{act}(s_{t+1}, a_{t+1})$"
+    },
+    {
+      "step": 61,
+      "line": 96,
+      "code": "image(\"https://rail.eecs.berkeley.edu/datasets/bridge_release/raw/bridge_data_v1/berkeley/toykitchen2/put_potato_in_pot_cardboard_fence/2022-01-28_11-25-48/raw/traj_group0/traj13/images0/im_0.jpg\", width=200)",
+      "kind": "figure",
+      "rendered_text": ""
+    },
+    {
+      "step": 71,
+      "line": 108,
+      "code": "text(r\"1. What are the possible functions $Q_\\theta(s, a)$? (hypothesis class)\")",
+      "kind": "prose",
+      "rendered_text": "1. What are the possible functions $Q_\\theta(s, a)$? (hypothesis class)"
+    },
+    {
+      "step": 78,
+      "line": 117,
+      "code": "text(\"Let's define the same environment as before:\")",
+      "kind": "prose",
+      "rendered_text": "Let's define the same environment as before:"
+    },
+    {
+      "step": 85,
+      "line": 126,
+      "code": "exploration_policy = partial(walk_tram_policy, mdp.num_locs)",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 95,
+      "line": 260,
+      "code": "self.num_features = self.get_num_features()  # @inspect self.num_features",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 104,
+      "line": 267,
+      "code": "self.model = nn.Linear(self.num_features, 1, bias=False)  # Q_\u03b8(s, a) = \u03b8 \u00b7 \u03c6(s, a)",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 115,
+      "line": 135,
+      "code": "phi = agent.phi(state=2, action=\"walk\")  # @inspect phi @stepover",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 123,
+      "line": 286,
+      "code": "value = self.model(phi)  # @inspect value",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 134,
+      "line": 147,
+      "code": "text(r\"On each $(s, a, r, s')$, define the target (treated as a constant, not differentiated):\")",
+      "kind": "prose",
+      "rendered_text": "On each $(s, a, r, s')$, define the target (treated as a constant, not differentiated):"
+    },
+    {
+      "step": 141,
+      "line": 155,
+      "code": "text(r\"With indicator features $\\phi(s, a)$, only the entry of $\\theta$ for $(s, a)$ changes...exactly the tabular Q-learning update.\")",
+      "kind": "prose",
+      "rendered_text": "With indicator features $\\phi(s, a)$, only the entry of $\\theta$ for $(s, a)$ changes...exactly the tabular Q-learning update."
+    },
+    {
+      "step": 152,
+      "line": 319,
+      "code": "target = reward + self.discount * self.Q(next_state, next_action).detach()  # @inspect target @stepover",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 160,
+      "line": 160,
+      "code": "agent.get_action(state=2)",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 194,
+      "line": 165,
+      "code": "text(\"Now let's run this agent for multiple rollouts:\")",
+      "kind": "prose",
+      "rendered_text": "Now let's run this agent for multiple rollouts:"
+    },
+    {
+      "step": 202,
+      "line": 175,
+      "code": "text(\"Let's compare with the true values by solving the MDP:\")",
+      "kind": "prose",
+      "rendered_text": "Let's compare with the true values by solving the MDP:"
+    },
+    {
+      "step": 211,
+      "line": 184,
+      "code": "text(r\"Intuition: value of optimal policy should be $-O(\\log_2 \\text{num_locs})$\")",
+      "kind": "prose",
+      "rendered_text": "Intuition: value of optimal policy should be $-O(\\log_2 \\text{num_locs})$"
+    },
+    {
+      "step": 219,
+      "line": 194,
+      "code": "states = [state for state in range(1, mdp.num_locs + 1) if not mdp.is_end(state)]  # No actions in end states",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 228,
+      "line": 203,
+      "code": "text(\"This requires some domain knowledge.\")",
+      "kind": "prose",
+      "rendered_text": "This requires some domain knowledge."
+    },
+    {
+      "step": 252,
+      "line": 211,
+      "code": "phi = agent.phi(state=4, action=\"tram\")  # @inspect phi",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 261,
+      "line": 214,
+      "code": "phi = agent.phi(state=7, action=\"tram\")  # @inspect phi @stepover",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 269,
+      "line": 223,
+      "code": "text(r\"The learned policy: take the tram whenever possible (from $300$, the tram would go past the end, so walk).\")",
+      "kind": "prose",
+      "rendered_text": "The learned policy: take the tram whenever possible (from $300$, the tram would go past the end, so walk)."
+    },
+    {
+      "step": 276,
+      "line": 232,
+      "code": "text(r\"- Doubling features aren't fine-grained enough.\")",
+      "kind": "prose",
+      "rendered_text": "- Doubling features aren't fine-grained enough."
+    },
+    {
+      "step": 285,
+      "line": 28,
+      "code": "text(\"Next time: learn the policy directly (policy gradient)\")",
+      "kind": "prose",
+      "rendered_text": "Next time: learn the policy directly (policy gradient)"
+    }
+  ]
+}
