@@ -24,12 +24,9 @@ import align  # noqa: E402
 
 
 def lectures():
-    """Lecture folders, excluding combined traces and explicitly unfinished datasets."""
+    """Folders in alignment/data/ that hold one lecture's notes (a combined experiment trace is skipped)."""
     names = []
     for d in sorted(os.listdir(os.path.join(ALIGN, "data"))):
-        metadata_path = os.path.join(ALIGN, "data", d, "metadata.json")
-        if os.path.exists(metadata_path) and json.load(open(metadata_path)).get("alignment_ready") is False:
-            continue
         path = os.path.join(ALIGN, "data", d, "trace.json")
         if os.path.exists(path) and f"{d}.py" in json.load(open(path))["files"]:
             names.append(d)

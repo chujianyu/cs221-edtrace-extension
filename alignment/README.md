@@ -83,12 +83,6 @@ These are ordered by how many of the remaining errors they target.
 
 ## Setup
 
-For automatic historical-note downloads, run `python3 alignment/tools/prepare_lecture.py --help`
-from the repository root. It selects a candidate trace by lecture date/start time or an
-explicit commit, preserves existing datasets, and records provenance. See
-[`tools/README.md`](tools/README.md#stage-1-fetch-historical-notes) for a complete example.
-Transcript retrieval and normalization are subsequent preparation stages.
-
 ```
 pip install -r requirements.txt
 python align.py                  # recommended aligner -> data/reinforcement_learning/alignment.json
@@ -98,16 +92,6 @@ python experiments/confirm_flag.py   # scores both aligners on every labeled lec
 ```
 
 ## Tests
-
-### Human answer-key annotation
-
-Run `python3 alignment/tools/annotate.py` from the repository root and open
-`http://127.0.0.1:8765` to annotate frozen lecture samples with predictions hidden.
-Progress is saved to each lecture's `annotations_human.json`; JSON downloads keep
-full annotations separate from Clear timestamp labels. See
-[`tools/README.md`](tools/README.md) for the workflow, export rules, and tool tests.
-
-### Alignment regression tests
 
 ```
 pip install -r requirements-dev.txt
