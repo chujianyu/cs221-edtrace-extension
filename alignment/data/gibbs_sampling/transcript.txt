@@ -1,0 +1,1404 @@
+Okay. All right. All right.
+3:32
+Let's get started. So welcome back. This is the second out of three lectures on Bayesian networks.
+3:36
+Um, remember last time we introduced the idea of Bayesian networks, which is a pretty radical departure from what we've been doing in that class.
+3:45
+It's a different way of thinking about modeling, and we talked about an efficient algorithm or actually not so efficient algorithm,
+3:53
+an algorithm that allows you to compute conditional probabilities efficiently or not efficiently.
+4:05
+Now, yeah, but we also talked about probabilistic programs and rejection sampling.
+4:13
+So this time we're going to talk about how we can make things more efficient.
+4:20
+Okay. That's where the efficiency comes. And we're also going to talk about conditional independence, which is um,
+4:26
+hopefully a really nice way to think about the graph structure of these Bayesian networks.
+4:32
+Okay. So first review. So remember that we started by talking about a joint distribution over a set of random variables.
+4:38
+And you should think about the joint distribution as a database that specifies how the world works and each possible outcome.
+4:48
+Assignment to a random variables is a particular state of the world that we can be in,
+4:59
+and we don't know necessarily which state of the world we're in, but we know the distribution over states.
+5:05
+Okay. So we look at this example of burglary earthquake and alarm last time.
+5:11
+So in this example there's three random variables b, e and a.
+5:18
+And the way you define a Bayesian networks is through a four step procedure.
+5:22
+Yeah. Is that a question. Okay. Um, where you first define the set of random variables that you want to model.
+5:28
+And then you define a directed acyclic graph over the variables by connecting them up.
+5:38
+And this is connected based on your intuitive notion of what the causes and effects are.
+5:44
+And then the third step is that you endow each of the variables with a local conditional distribution.
+5:53
+So variable x I gets p of xi conditioned on the parents of XI.
+6:01
+So in our example here, every node gets a local conditional distribution.
+6:07
+You have p of b, p of e and p of a given b and e okay.
+6:14
+So and from these tables you can read out things like the probability of burglary is 0.05.
+6:20
+The probability of earthquake is 0.05, the probability of there being alarm and there being burglary and no earthquake is one.
+6:26
+And whenever you see ones and zeros that means things are.
+6:35
+This variable is generated deterministically given bn e.
+6:39
+Okay. So the fourth bit is that you multiply all of the local conditional distributions together to get a joint distribution.
+6:47
+So in general, the probability of X1 through xn the joint is defined to be equal to the product over each variable.
+6:55
+The local conditional probability of that variable conditional on its parents.
+7:06
+So for our example, probability of B and A is equal to probability of B times probability of E times probability of A given b and e okay.
+7:11
+So you can visualize via the table here where each of these probabilities is computed by selecting the appropriate entry in these probability tables.
+7:23
+So for example what is the probability of 000. You select 0000 and zero and then 001.
+7:37
+You select 001 and then zero and zero and so on and so forth.
+7:44
+And for each of these cells is the product over the appropriate entries from these probability tables.
+7:48
+Okay. So that's the definition of the the Bayesian network.
+8:00
+Now once you have a Bayesian network defined you can do probabilistic inference which is the task of answering questions on the joint distribution.
+8:06
+So if you think about the joint distribution as a database then probabilistic inference questions are like SQL queries.
+8:18
+And the general form of a probabilistic inference query is the probability
+8:26
+of a query given some evidence where you've marginalized out some variables.
+8:32
+So in this particular example we have three variables.
+8:36
+This is the joint probability table. And we're interested in probability of burglary given that the alarm went off okay.
+8:40
+And here e does not appear on the right hand side. So um, it's been marginalize out.
+8:49
+Okay. So in order to compute this probabilistic inference query, we saw that we can do this exactly by doing, um, you know,
+8:59
+two steps last time I introduced this three steps, but I've,
+9:09
+I've merged two of the steps because I think that makes things a little bit easier to think about.
+9:12
+Um, so first you have to figure out which variables and values are being mentioned in this, uh, this question.
+9:17
+Okay. And so in particular here I'm just going to compute the probability of b comma A equals one okay.
+9:27
+Notice that these are not the same. This is a condition. This is not conditioned.
+9:38
+This is and and the second part is to just normalize the distribution.
+9:41
+What is the probability of B conditional on A equals one? Okay.
+9:48
+So in the first part you're going to just include a equals one here and get rid of e.
+9:53
+And in the second part you're going to convert this into a conditional distribution.
+10:01
+Okay. So let's walk through the steps for this example. So each step is going to break down into two parts.
+10:10
+So first um you introduce the the incorporate the evidence.
+10:17
+So the evidence here is that a equals one.
+10:26
+So you define this tensor here which basically specify is zero whenever is a equals zero and one when a equals one.
+10:28
+So this is just sort of like um a notational trick.
+10:39
+Um effectively when you multiply by this indicator tensor,
+10:44
+what you're doing is basically selecting out the rows in your joint distribution where A is equal to one.
+10:49
+So you'll see that I'm selecting this, um entry, this entry this entry and this entry.
+10:57
+And so the resulting is just a filter down version where I'm only looking at the, the the assignments where a equals a equals one okay.
+11:04
+Notice that this is not these numbers. When you add them up do not sum to one because it is not.
+11:16
+I'm only looking at the slice where equals one. Not all possible configurations.
+11:23
+Okay. So that's one a. So one B is you get rid of the variables that you're not interested in.
+11:31
+So we have probability of b, e and a.
+11:38
+But if you look at the the question here. I'm only interested in be given a equals one.
+11:42
+It doesn't mention E, so in order to get rid of E I'm going to marginalize it out.
+11:46
+And if you remember your your in some notation you have a tensor which with axes a, b and e.
+11:53
+And I'm just going to erase e and get b. Okay.
+12:01
+So what this corresponds to is you take this tensor that you've gone here and you, you merge the all rows that only differ by e.
+12:06
+So I have zero one that just goes over here as b equals zero.
+12:21
+And then these two I'm going to add up because they only differ by e.
+12:26
+And they are bucket it into b equals one here.
+12:33
+Okay. so now I have this object which has all of the relevant variables I care about B and A.
+12:42
+Okay. So step two is you normalize the distribution.
+12:53
+Um, computing the first you want to compute the probability of a equals one.
+12:57
+And here you sum over the possible values of b okay.
+13:04
+So remember I want to condition on a equals one.
+13:11
+So I have to first figure out well what is the probability of a equals one.
+13:15
+And that corresponds to just adding the elements in that um that tensor.
+13:19
+And um and then I divide. So this is just the definition of conditional probability.
+13:25
+I divide um by probability of a equals one.
+13:34
+And by construction I get a probability distribution over B.
+13:39
+Condition equals one. Yeah.
+13:44
+How would this differ if we wanted to find probability b equals b and b equals b given a one.
+13:49
+So the question is how would this differ. If you're interested in probability of b and e given a equals one.
+13:56
+So that's a good question. So if you look back here um this part is the same because we're just introducing a equals one.
+14:03
+The only part that would differ is that you wouldn't marginalize out E here.
+14:13
+You would just keep this table okay.
+14:18
+Which means that when you get to step two, your, um, summing over these, in fact, the probability, I mean,
+14:22
+this part will be exactly the same because probability of A equals one is probability of A equals one.
+14:30
+And then you would divide each of these entries by that probability equals one.
+14:36
+So then you would have a joint distribution over probability of b and e given a equals one.
+14:41
+Any other questions. All right.
+14:50
+So now you know how to define Bayesian networks.
+14:58
+Um you can do exact probabilistic inference by answering all these questions based on this two step procedure here.
+15:02
+Um, and now the problem is that this joint distribution is exponentially larger than the number of variables, right?
+15:12
+If you have n variables, each variable takes on two values. That's two to the end number of rows in your table.
+15:19
+So no grid. So what we will need to do is to look at approximate, um methods for estimating the probabilistic inference Queries.
+15:25
+So as a kind of stepping stone, we introduced this idea of a probabilistic program, which is a program.
+15:40
+I've done everything in Python here, but you can imagine any language doesn't matter.
+15:50
+And the program, when you run it, it returns a sample from the joint distribution.
+15:54
+And therefore the program itself is a definition of the joint distribution.
+16:00
+So if you're not used to think about it, it might seem really weird that a program is defining a probability distribution
+16:07
+because you're used to think about what a probability distribution is. I write down the probabilities and a table or a formula for it.
+16:13
+But this is, I think, a very refreshing and helpful way.
+16:20
+And it's actually a much more general way of thinking about probabilities.
+16:23
+Um, okay. So this is the way it works.
+16:29
+For our alarm example, you have this function alarm that's going to return a sample from the joint distribution.
+16:31
+So the way it works is that you, um, you call Bernoulli 0.05.
+16:39
+Remember, Bernoulli is just a function that uses the pseudo random number generator, and it produces a one with probability 0.05.
+16:45
+Okay. So it happened to produce a zero here. Um e is also one with probably 0.05.
+16:55
+So it's a Bernoulli um draw from a Bernoulli distribution.
+17:02
+And then I set a equals b or e. So this is just straight line code right?
+17:07
+I execute this and this is capturing the the probability table that I saw you saw earlier.
+17:12
+And then here is just a packaging all the random variables into a dictionary okay.
+17:19
+So I sample 000. Um and every time I call it I could get a different result.
+17:25
+But in this case I got lucky and there were no burglaries and no earthquakes.
+17:33
+Okay, so I think probabilistic programs are a really nice modeling language for if you think about,
+17:40
+um, you know, being able to express very complicated, um, Bayesian networks.
+17:48
+You know, probabilistic programs is, is kind of a nice way, in the same way that programs are useful for expressing very complicated ideas.
+17:53
+The nice thing about probabilistic programs is that it immediately gives rise to
+18:03
+a very simple algorithm called rejection sampling for approximating the query,
+18:07
+the answer to any probabilistic inference question.
+18:14
+So the basic idea of rejection sampling is I'm just going to draw a ton of samples and keep the ones that match the evidence,
+18:18
+and then see the distribution over the queries over my samples.
+18:25
+Okay. So um, the query and evidence are captured by these functions,
+18:30
+which actually gives you actually a lot more flexibility because you can condition on any function of the sample, not just an individual variable.
+18:37
+But right now we're just going to be interested in the simple case.
+18:44
+So the query is I'm interested in um variable B evidence is I'm taking the joint as a distribution joint assignment.
+18:50
+And I'm looking at the variable value variable A to see if it's one.
+19:00
+So I remember I'm conditioning on the evidence a equals one.
+19:05
+So this is going to return true only for the the assignments that satisfy this evidence.
+19:08
+And then I call rejection sampling. And I get some result here okay.
+19:16
+So this is not exactly the same result as I had before. Um the correct answer was what was that .5128 and I got 0.5490.
+19:22
+But you know, it's close. Okay, so one problem with rejection sampling is it is slow if the evidence is rare.
+19:36
+So in this case probability of a equals one is approximately 0.1.
+19:49
+Which means that only 1 in 10 of the samples are useful for estimating this probability.
+19:56
+Okay. The other ones just get rejected because you know they don't match my evidence.
+20:05
+Okay. So quick question we're going to address is how can we perform probabilistic inference faster.
+20:12
+Okay. Before I go on any questions about rejection sampling. This all should be kind of review from last lecture.
+20:21
+But I'm happy to take questions to clarify. Which action sample is different from the first approach.
+20:29
+So we try to calculate. So the question is rejection sampling is different from this exact inference procedure.
+20:46
+Right. So which one is better. Um so the trade off is the rejection sampling.
+20:54
+Um allows you to quickly get a approximate answer.
+21:01
+So you have a budget 3000 samples. You can get some answer.
+21:06
+Right. Whereas exact, uh, you're sort of committed to computing the exact answer, and there's no sort of stopping.
+21:10
+There's no budget. You just have to pay, however big your tensors are to compute the answer.
+21:20
+So if you really want the exact answer, you can do this.
+21:27
+This is, I would say, more of a tool, I think, for understanding what the ideal like what you're computing.
+21:32
+Um, and in any sort of practical setting with a complicated Bayesian network,
+21:41
+you will probably use some sort of algorithm B via rejection sampling, Gibbs sampling.
+21:48
+There's other variational inference methods that you can bring to bear on this problem.
+21:55
+All right. So let's try to make this faster.
+22:04
+And I will say that this is not a panacea either.
+22:08
+But it's a different idea that has some advantages which I'll talk about.
+22:12
+So the here's a problem with rejection sampling each sample.
+22:17
+So the nice thing about rejection sampling is each sample is independent right.
+22:23
+Every time I roll a dice from from scratch.
+22:28
+And so this sample is independent of this sample. And the only problem is that well, the flip side is that every time I start from scratch, right.
+22:32
+So I forget what I did before, I don't learn anything and I just start from scratch.
+22:42
+And also not only do I start from scratch, I completely ignore the evidence.
+22:47
+Right? And in the and this leads to is what leads to a lot of rejections.
+22:54
+Right. So I'm just imagining there's, you know, on a sunny day there's a burglary earthquake.
+23:00
+Nope. And then there's no alarm. Right. And I'm going to sample that over and over again.
+23:05
+000. But if I know that my query is there's alarm, I'm telling you there's alarm.
+23:10
+Tell me what the probability of burglary an earthquake is.
+23:18
+Intuitively, that should influence how I sample and where I choose to allocate resources.
+23:21
+And rejection sampling doesn't do that. So what I'm doing to introduce is the idea of Gibbs sampling.
+23:26
+Um, Gibbs sampling is an idea from statistical physics. A lot of these MCMC sampling algorithms came from physics, actually.
+23:36
+And statistics. Um, and the idea here is that you start from the previous sample, which satisfies the evidence,
+23:45
+and then you try to explore in that area, you try to explore other samples that are also consistent with that evidence.
+23:56
+Okay. So you start with an arbitrary assignment that satisfies the evidence,
+24:05
+and you repeatedly resample one variable at a time condition on all the other variables.
+24:10
+I'll explain this in a lot more detail soon. The advantage here is that every sample satisfies the evidence, so nothing is rejected.
+24:15
+Everything is like a valid sample. The downside is that now the samples are not independent anymore and as a result you need many more of them.
+24:24
+So in rejection sampling, if you got, let's say 100 samples that survived, then I think you have a reasonable estimate of your probabilities, right.
+24:36
+Whereas if you get 100 samples from Gibbs sampling that survives, well, everything survives.
+24:51
+These samples are very highly correlated because each successive sample only differs by one variable.
+24:56
+Um, you might need a lot of them. And in some cases you don't actually know how many you need.
+25:04
+Okay. So what is Gibbs sampling? Let's talk through a simple example.
+25:11
+Um, so as a child, you probably play the game of telephone, or one person says something and then they whisper to another person,
+25:18
+and then that person whispers something to another person.
+25:26
+And then at the end, the person reveals what the message they received was, and everyone laughs and has a good time.
+25:29
+Okay, so here is the the simple version of of telephone here.
+25:38
+Um, so A chooses a random bit and it's going to be zero with probably half one with probably one half.
+25:44
+And then B is going to receive this bit from A except for with probability 0.2.
+25:54
+The bit has been flipped. So what it looks like is um, the probability of a b being equal to A is 0.8 and the probability of flipping is 0.2.
+26:01
+And then C receives the bit from B which according to the same distribution it's flipped with probability is 0.2.
+26:16
+Okay, so I can put the local conditional probabilities on the Bayesian network.
+26:26
+And it looks like this. So now the probabilistic inference question I want to ask is suppose Z receives one.
+26:31
+What was AI's original bid. Well I don't know.
+26:46
+It's a stochastic process. So there's some probability that it was zero and some probability that was one.
+26:50
+Um, what is that probability? So anyone want to guess?
+26:55
+You guys were so good last time. And guessing the right answer doesn't have to be exact, just roughly.
+27:00
+So condition on A sorry C equals one.
+27:09
+What is the probability of A equals one. So I want to write a number .6.6.
+27:15
+Okay. Good guess. So. We'll see how good that is.
+27:24
+Um, so the intuition here is that, well, c equals one suggests that A is also one, but somewhat weakly because you have two steps of corruption.
+27:29
+So it could have been a zero but we don't know.
+27:41
+All right so let's compute it. So the answer is you know 0.68.
+27:46
+So not bad. That's pretty good. Good guess. Um and so now let's try to run rejection sampling.
+27:52
+Okay. So I define this function telephone which is going to be a return one, uh, trajectory from my gameplay.
+28:04
+So a is going to be sample with a random bit flip.
+28:12
+And then I'm going to sample B. And this is saying if a equals one, then probability of b equals one is 0.8, otherwise is 0.2.
+28:17
+And then C does the same thing except for with b okay.
+28:28
+And I return a sample. So um the query I'm interested in is I'm interested in a condition on c equals one.
+28:32
+And then if I run this for 100 samples I get, um, you know, 0.65 as the probability of A equals one given c equals one.
+28:42
+So again not exact, but um, you know, you could argue close enough okay.
+28:52
+And hopefully at this point you can appreciate how simple rejection sampling is.
+29:01
+It's very intuitive to just write down the the forward generating process and then define this simple function.
+29:06
+And then you're basically done. All right so Let's talk about what Gibbs sampling looks like here.
+29:13
+So here's the full general algorithm. Um, we're going to start with an initialization, which is a full assignment that satisfies the evidence.
+29:23
+And then for each non evidence variable in this case it's a and b I'm going to compute
+29:33
+the conditional distribution of that variable x I given all the other variables.
+29:40
+And then I'm going to sample z from this conditional distribution.
+29:47
+Okay. So let's let's go into some details on what this looks like.
+29:53
+So so I initialize with an arbitrary assignment.
+29:59
+Um so I know that c equals one. So I'm going to always just set c equals one here.
+30:04
+And then for a and b I'm just going to put in random values I don't know what they are.
+30:10
+So I'm just going to initialize with whatever Okay, so one of the steps.
+30:15
+Uh, okay. So let's talk about the conditional distribution.
+30:22
+Suppose your resampling be given a equals a and c equals c.
+30:27
+So I take this full sample and I'm going to change the value of b.
+30:33
+So what how should I sample. What is the distribution sample from.
+30:38
+Um so let's this distribution is the probability of b given a equals a and c equals c right.
+30:44
+So I always have a joint assignment. And I'm going to take one variable pluck it out and say what should this variable be.
+30:54
+What do I guess this variable to be given. I freeze all the other variables.
+31:03
+Okay. So this conditional distribution is equal to the joint of all the variables can
+31:11
+be divided by the marginal distribution over the stuff I'm conditioning on.
+31:19
+So everything except for B and the normalizer.
+31:25
+This probability of evidence is sums over values of b.
+31:30
+Okay. So this is the important bit which is that since I'm freezing all the other variables,
+31:39
+I only have to consider possible alternatives to the current value.
+31:46
+B I don't have to consider exponentially number of different assignments.
+31:52
+I'm only changing one variable at a time, okay?
+31:59
+And we never have to instantiate the whole joint distribution.
+32:03
+Okay, maybe I'll pause there in case there's questions about what a conditional distribution is.
+32:11
+So remember Gibbs sampling is I'm going to go over each variable ABC, ABC.
+32:18
+And then for each variable for example B I'm going to compute the distribution over that variable B given everything else.
+32:25
+Yeah. Um for the probability of a wave will be simple C isn't that part of the distribution.
+32:34
+Yeah. So the question is this probability of a equals a b equals a b c equals c is the joint distribution.
+32:42
+So it's a joint probability. So just to be precise.
+32:49
+So when I talk about the joint distribution it's the whole table over all possible assignments to A, B and C.
+32:56
+Um that is exponentially large. This is a single number right.
+33:04
+And this number is is basically I plug in, it's getting one row of that table of where I plug in A, B and C,
+33:10
+and I multiply the local conditional distributions, which I'll talk about in a bit, and I get a number out.
+33:20
+So that is cheap to compute. So probability.
+33:26
+Single number distribution. Lots of numbers. Okay.
+33:30
+So let us talk about what this joint probability is.
+33:39
+The joint probability is a product of the local conditional probabilities as we've expressed before.
+33:44
+Okay. And so in code what this looks like is I'm going to do the following.
+33:53
+I'll come back to the code. So let's suppose I am sampling b given a and c.
+34:01
+So I'm going to sort of implement this set of equations. But more concretely in terms of numbers.
+34:08
+Okay. So first I'm going to consider um b equals zero.
+34:15
+So in this mindset I'm saying okay a equals one c equals one I don't know what b is.
+34:22
+Okay. So I'm going to consider different values of b. So let's try b equals zero.
+34:28
+And I'm going to call this joint prob function. This takes an assignment x and then a particular variable and a value.
+34:34
+So here I'm saying I have this assignment before.
+34:44
+And now I'm going to substitute um zero in for b.
+34:48
+So b is equal to zero. And you can think at this point why am I doing it like this.
+34:52
+It will become clearer later. For now you can think about this as I just take b equals zero and I put it in.
+34:58
+So I'm looking at a x where var has been replaced with value Okay.
+35:04
+So that is exactly what y is Y is you take x and then you replace the variable with value.
+35:12
+Okay. So if I had this is b equals one b equals zero.
+35:22
+But if I had b equals 1AY would be 111. Okay.
+35:27
+So now I want to compute what is a probability of y.
+35:34
+Um so this notation is a little bit, you know, a um convoluted just but um, it's uh it's conceptually simple.
+35:37
+So here is the probability of a, this is just p of a.
+35:48
+Okay. And just to decipher this a little bit.
+35:54
+So p underscore AP is the tensor that corresponds to a probability of a.
+35:58
+And then what I'm doing is y A sub A basically retrieves the value of of a, um,
+36:06
+which is uh, which is one here and gives me the probability of a equals one.
+36:16
+And then I have a b given a, which is um, I'm going to is also a, a tensor where I put in the probability, um, the value of a and the value of b.
+36:22
+So you can think about this as probability of a equals uh one.
+36:38
+And um, you know b equals zero.
+36:44
+And then similarly for um c given b.
+36:50
+Okay. So basically this is a number that is a probability of a times probability of b given a times probability of c given b Okay.
+36:57
+So that returns a number 0.02. Okay.
+37:10
+Um, and it's, it kind of makes sense.
+37:19
+You have, uh, you know, 0.5 probability, 0.5 times, um, 0.2 times 0.2.
+37:24
+So that gives you 0.02. All right.
+37:35
+So then I do the same thing for considering b equals one.
+37:39
+And that gives me 0.32. Okay.
+37:45
+So I'm kind of effectively scoring the probability of b equals zero and b equals one.
+37:51
+So. And then again these are not it's not distribution over b yet.
+37:57
+That's what I'm trying to get to. So now compute the probability of evidence.
+38:01
+Uh, probability of A equals one, C equals one. That is just the sum of these two which is 0.34.
+38:06
+And then I'm going to divide. So 0.02 divided by 0.34 is 0.0588.
+38:15
+And so on and so forth. And the probability of B equals one, given everything else is 0.32 divided by 0.34, which is 0.94.
+38:24
+Okay. So now I have my distribution over b equals 0 or 1.
+38:37
+Given the setting of A equals one and c equals one.
+38:44
+And it is intuitive that with overwhelming probability B wants to be one.
+38:49
+Right. Because A equals one and c equals one. It's more much more likely that b equals one than b equals zero.
+38:55
+Because if b equals zero that means the corruption would have happened twice, which is happens with probability 0.2 squared.
+39:01
+Whereas this is more like 0.8 squared.
+39:09
+Okay. So given this probability now I um sample given um zero with this probability and one with this probability.
+39:15
+And in this case I chose b equals one. There is also a still a 5.8% probability that I would have chosen zero.
+39:26
+So sampling doesn't always choose the most likely outcome.
+39:38
+It chooses outcome with probability proportional to the probability.
+39:43
+Okay. So b gets pulled towards one because of a equals one and c equals one.
+39:50
+All right. So maybe I'll pause there. Any questions about this one step here where I'm sampling Be given a equals one and c equals one.
+39:56
+So I score the possible probabilities of.
+40:09
+Of possible values of b. And then I form a distribution and I sample from that distribution.
+40:13
+So let's move on. So now the rest is just applying this in a loop okay.
+40:31
+So that's going to be the Gibbs sampling algorithm which I'm going to define now.
+40:37
+So this algorithm takes in a initialization.
+40:43
+So this is an assignment to all the random variables. These are the variables which are.
+40:50
+Going to be let me back up here. So these are the variables that are going to be um, that I'm going to sample.
+40:58
+So C is not listed because C is evidence. So I'm not sampling. CC is just clamped to one.
+41:07
+Um then I have the query which I'm interested in.
+41:13
+So this is sharing the same code concepts as rejection sampling.
+41:16
+Query is basically a function that returns um, given a full assignment.
+41:22
+In this case it's going to be um a and then I have a joint probability, which is a function that just returns the probability given assignment.
+41:29
+And then the number of iterations that I do. Okay.
+41:41
+So what is this going to look like. So um I'm going to make a copy of this because I'm going to start mutating this in place.
+41:46
+And it's always good hygiene not to mutate the arguments that you've been passed unless you're very careful.
+41:54
+Um, and now I'm going to just like rejection sampling, I'm going to count the number of times a query has value has appeared.
+42:03
+I'm going to loop through a number of iteration. Each iteration I'm going to go through all the variables.
+42:11
+And then I'm going to do what I did before, which is um,
+42:17
+I'm going to compute the unnormalized probability of each value of the variable assuming all the other variables are fixed.
+42:23
+So here I'm saying x is my current, um, assignment.
+42:33
+And I'm going to consider all the possible values here.
+42:39
+And I'm going to try on each value again try to assign var variable to each value.
+42:44
+And then I'm going to call this for each of those values.
+42:52
+And I'm going to get the probability of of the full assignment with var equals zero and var equals one.
+42:55
+Okay. And then I'm going to just normalize this to get a distribution.
+43:06
+And then finally I sample from that distribution. And I get a a value which I am going to assign to the the appropriate variable.
+43:16
+So in this case the variable is a and I started with 111.
+43:29
+And here I have 0.8 probability of sampling a one again.
+43:34
+And indeed I sampled a one. So it's 111. So sometimes the sample is exactly the same.
+43:39
+But that's just how it is.
+43:45
+And then I just record the query. So query of x gives me one in this case.
+43:49
+And then I'm going to just count that I saw one once. Again.
+43:55
+What are we trying to figure out in this story? Is it like probability of a big difference?
+44:02
+So the question is what are we trying to figure out? So let me back up here.
+44:09
+Um, so remember the overarching goal is to compute probability of a given c equals one.
+44:14
+That's our overarching goal right. And we did you can do rejection sampling.
+44:26
+You can do Gibbs sampling. So if you do Gibbs sampling, what you're trying to do is you're trying to run an algorithm where you start with,
+44:30
+um, with the full assignment, the evidence is clamped.
+44:39
+And then each step of Gibbs sampling, you have to compute the probability of a variable given everything else and sample from that variable.
+44:43
+Okay. And there is a guarantee, which I'm not going to prove here.
+44:54
+But if you do this a lot in average, you will actually come up with an estimate of this quantity.
+45:00
+So we'll see. Hopefully that materialize. Okay.
+45:09
+So Gibbs sampling I resample and then I try b I compute the probability of b equals 0 or 1 conditioned on everything else.
+45:14
+And I normalize get a distribution I sample.
+45:27
+Nothing has changed. So I now have two ones. And I go back to second iteration a um and I nothing has changed.
+45:32
+Um now sample B um, I'm not actually sure if I'm going to stumble upon the other branch here.
+45:44
+It will happen eventually. Um, Okay.
+45:51
+Maybe not today. Okay.
+45:56
+So, uh, actually, no, it happened once. I think I missed that, so one out of.
+46:02
+Five times. It seems like I got a zero. Okay, so now this is a exceedingly poor approximation because I only ran it for five iterations.
+46:11
+If you run kept sampling for more iterations, then you get something that looks like this.
+46:23
+So this is for 100 iterations. The estimate is 0.23.
+46:30
+That it's equals zero. And with probability 0.77 equals one.
+46:37
+And this is still I mean it's not exceedingly accurate.
+46:43
+I think the real answer was 0.68. So I think I should have probably run this for longer.
+46:51
+I think if you run this for more iterations, this should be more accurate.
+46:59
+Okay. Um.
+47:07
+So okay, so the running time here is the number of iterations that you do times the number of variables.
+47:14
+Because you go through each variable each iteration.
+47:24
+And then for every variable you have to consider the domain size, which is the number of values that a variable can take on.
+47:26
+And then for each one of those you have to compute the joint probability which involves going through all the variables.
+47:34
+Okay. So this last factor of n is from computing the joint probability.
+47:42
+Okay. So the summary here is update one variable at a time from its conditional distribution, given all the other variables.
+47:49
+Compute the conditional distribution from the joint probability.
+47:56
+And the key thing is that you only have to sum over the domain of the variable being resampled.
+48:01
+So if I'm sampling, what is the probability of b? Given everything else I only have to look at possible values of b, in which case it could be 0 or 1.
+48:07
+Okay. So any questions of about Gibbs sampling.
+48:18
+All right. So one thing you might wonder about is, you know, this doesn't scale nicely with n.
+48:32
+It's not exponential, but it's not, um, if I'm looking only looking at B, you know, I somehow still have to go through all the other variables.
+48:40
+Can I be more efficient here. So can I avoid touching all the variables that were not resampling?
+48:50
+So the answer is yes in general. And this involves introducing another concept called the Markov blanket.
+48:58
+So momentarily I'm going to consider a longer telephone chain.
+49:05
+So imagine there's five people playing telephone here.
+49:10
+And so the joint distribution is the probability of a times probability of b given
+49:14
+a c given b d given c and e given d and now we resample c um and only c changes.
+49:19
+So most of these other factors don't depend on c.
+49:29
+So let's see what happens here. So um probability of C given everything else is the joint distribution times.
+49:34
+Um that's sort of divided by the marginal distribution of everything except for sea, right?
+49:46
+So I write down the same thing, except for I sum over c prime and I have c prime here and c prime here.
+49:53
+So one thing you'll notice here is that if you look at p of a and p of a right, it shows up in the numerator and the denominator.
+50:02
+So they cancel. P of a doesn't depend on c prime.
+50:12
+So I can move it out and they cancel. Same with a b given a same with e given d right.
+50:16
+So actually I can just write this as only the the the local conditional probabilities that depend on c.
+50:23
+So now this saves you a little bit. But you can imagine if you have 100 variables and you're sampling C and similarly depends on two of the variables.
+50:34
+Then this could be a massive savings because you don't have to touch all the other variables.
+50:44
+Okay. So the in general we only need the local conditional distributions that mention the variable being sampled.
+50:52
+Okay. So that means that variable is own local conditional distribution.
+51:02
+In this case a c given b and the local conditional distributions of its children.
+51:07
+Um in this case it's d given c d is a child of C.
+51:17
+And so the set of variables that are, um, that contribute to these two distributions, it's called the Markov blanket.
+51:23
+And the Markov blanket includes the of a variable includes its parents, its children and the other parents of its children.
+51:38
+Okay. So in this case, the Markov blanket of C is B and D because I include a parent and include a child okay.
+51:50
+And this corresponds exactly to um this I have b and have d here.
+52:03
+Okay.
+52:13
+So in fact what this is saying is that I in order to evaluate this conditional distribution, I only need to know the the values of the Markov blanket.
+52:15
+I don't need to know anything else. I don't need to know what A is to evaluate this.
+52:30
+I don't need to know what E is to evaluate this.
+52:34
+Yeah. What is C prime. The question is what is C prime.
+52:41
+So C prime you can think about as a temporary variable. That is think about it as an alternative value of c.
+52:46
+So in this case it will be either 0 or 1. And I sum over c prime.
+52:54
+So I plug in either zero for both or I plug in one for both.
+52:59
+Okay. So here's another example. Remember the medical diagnosis uh Markov um Bayesian network.
+53:06
+What is the Markov network here of a. So if I look at this I have to include, uh, you know the.
+53:14
+The the children. So I first I include the parent. There's no parents, I include the children.
+53:31
+And I also have to include the parents of the children.
+53:39
+Okay, so this is the part that can trip people up, because it's not just the parents and the children.
+53:43
+It's also your I guess your the other parents of your children, like the people you're married to or something like that.
+53:48
+Um, okay, so the Markov blanket is a c h and I here.
+53:59
+And mathematically if you, you're kind of get confused like oh children and parent whatever.
+54:06
+Just look at the joint distribution, all the local conditional distributions that mention a.
+54:11
+That's the answer right. And here I have a distribution of p of h given c and a.
+54:18
+So that's why these form a kind of a unit.
+54:25
+Okay. So now the using this fact What?
+54:34
+Instead of just computing the joint probability,
+54:44
+I can just now only multiply the factors or the local probabilities that involve the variable being resampled.
+54:46
+Okay. So I'm going to call that the Markov blanket probability. It has the same type signature.
+54:57
+And I can run Gibbs sampling with this. Um this only looking at the Markov blanket.
+55:02
+So what this does is I have now I'm going back to the three node network.
+55:09
+Um, so actually let me, let me quickly go over this.
+55:15
+Um, so as before, why is the x square.
+55:21
+VAR is set to value. And if the variable is a then you just have to look at uh a and be given a.
+55:26
+And if the variable is b then I have to look at these two right.
+55:36
+In particular for a I don't have to look at C given B, because that's not a, C is not in the Markov blanket of A,
+55:41
+but in B, I have to look at both A and C, because both C and A are in the Markov blanket of B.
+55:50
+Okay, so I run Gibbs sampling. I get the exact same answer.
+56:00
+So this is just an optimization. I should you know, I should expect to get the same answer because the two are mathematically equivalent.
+56:04
+Okay. So the running time now is now I just replaced this n with the size of the Markov blanket.
+56:14
+And for a chain the Markov size of Markov blanket is two.
+56:21
+So if I imagine have a long chain then I get a order n kind of savings here.
+56:24
+So summary Markov blanket of a variable is its parent its children, and the other parents of its children.
+56:34
+And resampling a variable just requires the local conditional distributions of that variable and its children, and nothing else.
+56:44
+And this is very efficient if the Markov blankets are small.
+56:54
+And in general, I think when you introduce, um, you know, write down a Bayesian network, you want to be a bit parsimonious.
+57:00
+You don't want to have everything depend on everything. Um, because then you, um, you know, everything is complicated.
+57:08
+Um, and whenever possible, you can have a variable that's generated only depend on a subset of the variables.
+57:16
+And that will give you, um, a computational and a statistical kind of savings.
+57:24
+All right. Um, let's go on to.
+57:35
+We'll just do a kind of quick example going back to the alarm network.
+57:40
+So remember there's probably a burglary, earthquake and alarm. Let's see what happens when we run Gibbs sampling on this.
+57:45
+So, um, so initialize with a setting of all the the variables A is clamped to one, and um, b and e have the the Markov blanket is all the variables.
+57:52
+So for three variable network everything is connected.
+58:10
+So I'm just going to use the joint probability I'm interested in B.
+58:13
+And I um run Gibbs sampling.
+58:17
+Um if I do 100 iterations then I get this probability of probability of burglary as 0.35.
+58:22
+Um, if I do 1000, then I'm up to 0.47 and the correct answer is 0.51.
+58:32
+So the results aren't too accurate because, you know, 100 samples is, uh, you know, we've got 100 samples.
+58:39
+So it might look like I got a lot of samples, but as I mentioned before, the samples are correlated, right.
+58:49
+Which means that it takes longer to get accurate samples.
+58:57
+No. So if here's a visualization that shows you kind of what's going on.
+59:02
+So over the course of a thousand iterations of Gibbs sampling, what I'm plotting is the value of B and the value of E.
+59:06
+So in the beginning e is one, B is zero, and then it's switched to b is one and e is zero and so on.
+59:16
+But you know, if you look at this, there are periods where I am staying at the same kind of sample.
+59:25
+Nothing is changing for like 50 steps. Right.
+59:32
+So clearly this is correlated. If it were uncorrelated this would look like kind of random noise.
+59:37
+But there's kind of these periods where things are kind of sticky. So this is a kind of the the reason why Gibbs sampling is slow.
+59:41
+Because sometimes you kind of get stuck and then it takes a while for it you to get out.
+59:53
+So in technical speech, this is because Gibbs sampling isn't mixing.
+1:00:01
+So I'll explain this.
+1:00:07
+So from let's say you said you were at um b equals zero and equals one.
+1:00:11
+So that means, okay, the alarm went off and you hypothesize that there's an earthquake okay.
+1:00:18
+So in order to get to the state where B equals one I have to sample b equals one given earthquake which has probability of 0.05, which is quite low.
+1:00:25
+Right. So here the what's going on is that you're already in a mindset like oh earthquake is already happening.
+1:00:40
+And that explains alarm. So remember we did this due to explaining away the probability of a burglary is actually low okay.
+1:00:47
+It's not zero but it's pretty low. Which means that 1 in 20 chance you're going to actually go and get B equals one.
+1:00:58
+And now that allows you to. But then e probability of e equals one given b equals one is is small which means that e is going to go to zero.
+1:01:08
+And now you're going to be at b equals one equals zero for a long time.
+1:01:20
+And then you'll flip back and forth okay.
+1:01:25
+And you know zero equals zero is impossible. So you have to go through this, um, you know, both being one, which is rare.
+1:01:30
+So the sampler, as you're running, this sort of gets stuck in one mode for a very long time.
+1:01:39
+Okay. So even though you're taking 1000 samples, um, the effective sample size is more like 1000 divided by, like, let's say, 20 years or so.
+1:01:50
+Okay. So.
+1:02:06
+So then there's a question. When does Gibbs sampling work?
+1:02:11
+So maybe I oversaw this hypothesis up a little bit when I said that Gibbs sampling was going to be faster.
+1:02:17
+And it turns out that sometimes it's faster and sometimes it's not as fast.
+1:02:23
+And it's actually interesting to think about the comparison between rejection
+1:02:28
+sampling when Gibbs sampling is faster and when rejection sampling is faster.
+1:02:32
+So remember when rejection sampling was slow? So the answer is when the evidence has low probability.
+1:02:37
+So I'm going to give you some examples like really extreme examples to illustrate this point right.
+1:02:44
+So imagine I have two variables. And this is random with you know 0.50.5.
+1:02:50
+And B is um, you know, going to be basically the same thing as, oh, sorry, B is going to be zero with very, very high probability.
+1:02:57
+So almost independent of uh, of a okay.
+1:03:16
+So now if I say what is the probability of a given b equals one okay.
+1:03:22
+So b equals one. That means there's these rows here.
+1:03:28
+And what is the probability that I'm going to generate B equals one.
+1:03:32
+It's very very low. Okay.
+1:03:35
+So that means if I do rejection sampling I'm even with 1000 samples I end up in this case not hitting any examples where b equals one.
+1:03:39
+So notice that what is actually the probability of a given b equals one.
+1:03:53
+So in this case it's roughly two thirds right.
+1:04:01
+So imagine um I'm only filtering to these two and I normalize.
+1:04:05
+So that's like two out of three and one out of three right.
+1:04:11
+So it is kind of sensible from a distance like zooming out use you look at this and say well you know this is just like very low probability.
+1:04:16
+But if you actually focus on the part of the probability space where b equals one?
+1:04:24
+You can see a kind of much more resolution.
+1:04:30
+And estimating that fine grained probability is really hard when you're just kind of throwing darts in the dark.
+1:04:33
+Okay. So what does Gibbs sampling do? Gibbs sampling just solves this.
+1:04:42
+No problem. Okay, so Gibbs sampling, um, clamps B equals one.
+1:04:47
+So remember, Gibbs sampling always just takes into account the evidence.
+1:04:52
+So it's only going to explore that part of the space of assignments where the evidence is met.
+1:04:56
+And therefore it's just going to look at B equals one.
+1:05:03
+And then it's going to focus on that in sample A.
+1:05:08
+And you actually get the basically the the random I mean for this example you don't even need to do Gibbs sampling.
+1:05:11
+You can just compute the answer directly. But this is just illustrative of the fact that you get to, um, you know, clamp a b equals one down.
+1:05:18
+Okay. And this is basically spot on. Okay.
+1:05:30
+So when is Gibbs sampling slow? We sort of already hinted at this.
+1:05:38
+And the answer is when unobserved variables that we're sampling are highly correlated.
+1:05:42
+So remember the the variables that we have evidence for those are clamped down.
+1:05:49
+So we don't really care about those correlations. We only care about these two.
+1:05:55
+So imagine you have the setting where A is again a coin flip.
+1:06:00
+And then B is just simply equal to A okay.
+1:06:05
+And there's no evidence. So I'm just sampling. And I'm interested in what is the probability of a no evidence.
+1:06:11
+So here rejection sampling is is perfect Because every sample, there's no rejection, there's no evidence.
+1:06:19
+So every sample is just a sample from A. And I can estimate the probability of A quite well.
+1:06:29
+What about Gibbs sampling. Gibbs sampling now gets stuck kind of big time because I imagine starting out with A equals zero B equals zero.
+1:06:38
+And what happens when you run Gibbs sampling on equals zero and p equals zero.
+1:06:50
+So if say I set a equals zero and b equals zero. And I try to go sample a, what is the probability of A equals one given b equals zero zero.
+1:07:00
+So I have to basically stay at zero.
+1:07:13
+And then what about if I go to B. What is the probability of b equals one.
+1:07:17
+Given a equals zero zero.
+1:07:21
+Okay, so then I basically am stuck in that region and I don't ever explore the other mode, which is that both of them could be one.
+1:07:25
+And that is if I were able to explore that. That's the only way I can estimate the 50 over 50 probability, but now I can't.
+1:07:35
+Okay, so these two are kind of complementary.
+1:07:46
+Rare evidence is hard for rejection sampling and highly correlated unobserved variables are hard for Gibbs sampling.
+1:07:49
+Um, sometimes in practice you have both rare evidence and you have high correlations.
+1:07:57
+And, you know, it's hard for for both. Yeah.
+1:08:04
+Can you specify a way for the unobserved variables in the second example?
+1:08:09
+Yeah. So can I specify which are the unobserved variables in the second example.
+1:08:14
+So both A and B are unobserved variables. So by unobserved variables I mean, the variables.
+1:08:18
+Anything that's not evidence. Yeah. Yeah.
+1:08:25
+And really, most of the times, variables are correlated.
+1:08:34
+So what is the applicability of Gibbs sampling and the scenarios over here.
+1:08:39
+So the question is in real life a lot of variables are correlated.
+1:08:44
+So what's the applicability of Gibbs sampling. So Gibbs sampling is the most basic algorithm.
+1:08:49
+And there are there's a I think I'll mention this because sampling is an example of
+1:08:55
+a broader class of algorithms called MCMC or Markov chain Monte Carlo algorithms.
+1:09:02
+Um, there are other algorithms like Metropolis-Hastings, which uses a kind of a smarter proposal.
+1:09:09
+Um, Gibbs sampling, you can do what is called block Gibbs sampling, where you sample groups of variables at once,
+1:09:14
+which you identify to be potentially highly correlated, which means that you can kind of move both.
+1:09:20
+Like in this case, if you were able to move, um, oops, both A and B out.
+1:09:27
+Like if you were to do a sample both of them at once, you'd be totally fine. Um, and there's many other tricks that you can play.
+1:09:36
+Um, but, you know, some of these sampling problems are generally intractable, and there's no efficient algorithm that's known to solve them.
+1:09:46
+But in practice, you know, sometimes even simple Gibbs can work reasonably well.
+1:09:56
+Um, there is also, you know, I'll mention I use the word mixing.
+1:10:02
+Mixing is actually a kind of a theoretical, you know, uh, there's a formal definition of mixing times, which, if you're interested in,
+1:10:07
+it's actually quite a nice theory for, uh, you know, to think about Markov chains and how fast it converges to their stationary distribution.
+1:10:16
+Um, but overall, I think Gibbs sampling is still widely used in practice because it's simple and it's general.
+1:10:25
+Um, even though sometimes this can be a little bit slow to mix.
+1:10:34
+Okay, so now I'm going to move to a different topic, although Markov blankets are going to come back again.
+1:10:41
+Um, so so far, um, the probabilistic inference algorithms, especially rejection sampling, are agnostic to the structure of the Bayesian network.
+1:10:51
+Um, and this is fine. You can turn the crank. You can answer probabilistic queries.
+1:11:03
+But one of I think the the nice things about Bayesian networks is that their graphs and
+1:11:08
+graphs give you this sort of interpretable property of which can help you understand,
+1:11:14
+um, you know, your underlying data better. So, um, I'm going to talk about the relationship between graph properties and probabilistic properties.
+1:11:21
+Okay. In particular independence. So remember your probability.
+1:11:34
+So this should be a bit of review. So two random variables a and b are said to be independent.
+1:11:40
+Written this with a perp is if for all possible values that they could take on the
+1:11:46
+joint probability is equal to the product of the marginal probabilities okay.
+1:11:53
+In a particular, you can write the joint as basically a product of some function that depends on only one variable.
+1:12:00
+Times some function depends on the other variable. They don't interact except for through the product.
+1:12:08
+Okay. So um. Example one.
+1:12:14
+There's no edges, you just have two. A Bayesian network with two variables that are independent.
+1:12:19
+So then the joint distribution is according to the definition of a Bayesian network is just p of a times p of.
+1:12:27
+And the two here are independent okay.
+1:12:34
+Because you have no factor that includes depends on both A and B.
+1:12:39
+So here's a second example.
+1:12:48
+If you have A and B and they're connected via chain um so probability of a probability of B given A then these are not independent um in general.
+1:12:50
+Um so because they you can see that they are connected okay.
+1:13:05
+So you can sort of think about maybe independence is kind of lack of connectivity.
+1:13:11
+Um, that's basically right. I think there's going to be some subtleties here, but that's a good rough cut of intuition.
+1:13:18
+Okay. So exhibit three. So we've seen this, uh, v diagram through the burglary earthquake alarm example.
+1:13:26
+So here the joint probability is probability of eight.
+1:13:36
+Probability of v c given a and b. And then let's see.
+1:13:40
+Answer the question are a and B independent. How many of say a and B are independent.
+1:13:46
+How many of say they're not independent. Okay.
+1:13:52
+There's this edge here. So it looks like there's not independent. But if you, you know, don't trust me.
+1:13:56
+Trust the math. Um, you can look at the probability of a equals a, b equals e.
+1:14:03
+This is equal to the joint probability over everything where you've somehow see.
+1:14:09
+So now you look at this thing and you say, this don't depend on see, I can pull them out.
+1:14:17
+And I get this expression where I have p of a p of b, p of and a summation over c.
+1:14:23
+And what is this value? One.
+1:14:30
+Right. Because I'm summing a probability distribution over all its possible values C and that's one.
+1:14:36
+So I get p of a times p of hey. So that's the same as what I had here.
+1:14:42
+So A and B are actually independent. So they're independent even though they're connected in this way.
+1:14:49
+So it's as if I could erase this um and end up with A and B.
+1:15:01
+Okay. So hold on to that intuition. And so what about the common cause?
+1:15:09
+So if you invert that you have a equals a, b equals b.
+1:15:14
+And now I have some summation over c. But now everything depends on c.
+1:15:21
+So nothing factors out. And so a and B are not independent in this example.
+1:15:27
+Okay. Okay. So now I'm going to talk about conditional independence.
+1:15:34
+So again from probability two variables A and b are conditionally independent.
+1:15:41
+Given C written a perp b bar c if and only if for all possible values,
+1:15:45
+I have a probability of a and b, given c is equal to probability of a given c and b given c okay.
+1:15:53
+So it's the same definition where except for all, every thing has a condition on C after it.
+1:16:02
+All right. So now let's revisit example four.
+1:16:12
+So I'm going to shade the variables that I'm conditioning on.
+1:16:17
+So here I notice that probability of a equals a b equals b.
+1:16:22
+Given c equals c is equal to the joint probability divided by PFC.
+1:16:29
+And now FKs cancel and I end up with um p of a given c b of b given c.
+1:16:38
+And by this kind of definition these are independent.
+1:16:46
+So I say that a and B here are conditionally independent given c.
+1:16:52
+So it's like intuitively C has blocked a and b.
+1:16:58
+Right. You know sometimes like you have you uh someone you know, but you only hang out with them through a mutual friend.
+1:17:05
+So like that mutual friend makes you guys kind of independent. So, um.
+1:17:13
+Okay. So example three. Again. So how about, um, a common effect here.
+1:17:19
+So. So writing a equals a b equals b given c.
+1:17:24
+So I have the joint probability on top probability of a probability of b.
+1:17:31
+Probability of c. Given a and b and a divided by the probability of the evidence c.
+1:17:37
+And in general this doesn't factorize, so a and B are not conditionally independent given c.
+1:17:44
+Okay. So it looks like C is blocking but it's not.
+1:17:54
+It's you have to remember that the directionality of the arrows kind of matter here.
+1:17:58
+And this shouldn't be surprising because we already saw this example.
+1:18:04
+Right. With burglary, earthquake and alarm.
+1:18:08
+If you even though burglary and earthquake are independent.
+1:18:12
+Um, you know, a c explains a way.
+1:18:16
+Um, sorry. If you condition on C, then one of the, um, causes explains the way the other one.
+1:18:21
+So in this alarm example, we have that bn e are independent marginally and but B and E are not independent given a and okay.
+1:18:28
+And we started explaining away where um conditioning on E changes the probability of b.
+1:18:42
+Okay. So those are some examples. Hopefully they build some intuition.
+1:18:55
+Um now there's a general procedure for any Dag to tell you to answer a question
+1:19:01
+are any two variables A and B conditionally independent given a set of variables?
+1:19:09
+C okay, so I'm going to give you this general algorithm. So first you shade the variable c.
+1:19:14
+So you always shade the evidence. So keep track of it. You repeatedly remove the leaves that are not shaded and are also not A and B okay.
+1:19:23
+So the intuition here is that if you remember A and B were independent here and C was not observed.
+1:19:33
+So it's like C didn't exist. Okay.
+1:19:42
+So you can kind of remove that. And then you connect the parents of each variable.
+1:19:45
+So do you know in the literature it's called marrying the, the the parents.
+1:19:53
+And then then you drop the directions of the edges and then finally you can say A and B are independent of given.
+1:20:00
+See, if there is no path from A to B that avoids the shader nodes.
+1:20:13
+Okay. So there's intuition that if a variable is in the way, it renders kind of a and B independent okay.
+1:20:19
+But in order to invoke this logic, you kind of have to make sure you're interpreting the Bayesian network properly.
+1:20:33
+Okay. So let's go through some examples. So on the alarm example which we already did are B and e independent given a.
+1:20:42
+So you shade the observed variables you remove any leaves that are not observed.
+1:20:51
+There's none. And then you connect the parents.
+1:20:58
+Um, and then you say is there a path from B to E?
+1:21:03
+And yes, there is a path and therefore they're not independent.
+1:21:07
+Okay. Another example. So are B and E independent.
+1:21:14
+So you shade the variables that we that are evidence there's none.
+1:21:19
+And then we remove the leaves that are not shaded. That removes a um kind of connect the parents.
+1:21:25
+There's nothing to connect. And then you look for a path between B and E.
+1:21:33
+There's no path. So they're independent. So notice that it's important that a b removed because otherwise B and E would be kind of connected.
+1:21:38
+Okay. So some more examples go to to medical diagnosis.
+1:21:51
+So this is a little bit more interesting. So Kenna how many of you think C and A are independent.
+1:21:54
+Okay So let's check. So shade in the variables that we condition on there.
+1:22:03
+None. Remove the leaves that are not shaded. So I've removed h and I um I marry the parents.
+1:22:09
+They're none. And then there's no path between C and A.
+1:22:17
+So they're independent okay. That's true. What about condition on H.
+1:22:21
+So let's do this. Shade the variables I condition on H.
+1:22:27
+Remove the the leaves that are not shaded and remove I, uh, connect the parents.
+1:22:33
+And is there a path from HCC. Yes there is.
+1:22:40
+So they are not independent okay.
+1:22:44
+So what about can I? So how many of you think C and I are independent okay.
+1:22:49
+So let's let's go through this. So C and I Um, she the variables.
+1:22:57
+We the evidence. There's no evidence. Remove the leaves.
+1:23:03
+Uh, connect the parents. There's none. And there here, there's no path from C to I.
+1:23:08
+Okay, well, what about C and I given h.
+1:23:16
+So given h so condition on the evidence, uh, remove the leaves.
+1:23:22
+In this case I can't remove anything. And then now marry the parents and now try to find a path.
+1:23:28
+Uh, you find a path here. So the two are C and I are not, um, independent.
+1:23:37
+Okay, what about C and I given a C, and I given a.
+1:23:47
+What do you think? How many of you think this is independent? Not independent.
+1:23:52
+Okay. Let's see. So, seh the variables here, um, remove the leaves, um, and marry the parents.
+1:23:58
+And they are independent because C and I are not connected.
+1:24:12
+Yeah. What do you see? Is it a direct connection between fingers, or could it be any like the path?
+1:24:18
+It can be through multiple nodes. Yeah. Not just an edge.
+1:24:25
+Okay. What about C conditional? Are these independent given a weight?
+1:24:31
+Sorry, I already did that o a and h. So how many of you think these are independent condition?
+1:24:39
+Is that a question or a vote? Okay. So okay.
+1:24:49
+Seh the variables. No leaves to remove. Uh, marry the parents And then yes, it is independent because remember,
+1:24:54
+the path has to avoid the shade of nodes, but there's no path from C to I that avoids the shaded nodes.
+1:25:05
+So therefore these are independent condition on a and h.
+1:25:12
+Okay. So there is a interesting connection to Gibbs sampling here a variable is
+1:25:18
+conditionally independent of all other variables given its Markov blanket okay.
+1:25:25
+So Markov blanket of c is h and a.
+1:25:32
+So the Markov blanket of c is h and a here and indeed c and everything else is independent conditional on H and A.
+1:25:38
+And this is why resampling a variable only needs its Markov blanket.
+1:25:53
+Now kind of express in more proper probabilistic terms because it is independent of everything outside its immediate blanket.
+1:25:57
+Yeah. Question. Can you explain a bit of intuition why Si and I are independent given h c and I r.
+1:26:11
+So this example here, right. Um, given the bottom of the left.
+1:26:19
+So bottom left. Okay. So okay.
+1:26:25
+So why are these independent. Uh, sorry.
+1:26:31
+Why are okay. Let's see if they're independent. So shade the variables, remove the leaves, connect.
+1:26:35
+And these are there is, um, so independent.
+1:26:43
+If there is no path, uh, that avoids the shaded variables.
+1:26:50
+Actually, you know what? This. I feel like this should be independent.
+1:26:58
+Sorry. Not independent. Wait, so the result is false?
+1:27:03
+That's correct. Right. This is not dependent.
+1:27:09
+Yeah. Okay.
+1:27:16
+So just just to be clear, there is a path, which means that these are not independent.
+1:27:23
+Yeah. And then what is the other example is also the last example.
+1:27:30
+Okay. So the last example, the difference is that there is a path here but it goes through a shaded node.
+1:27:38
+So that is not allowed. So it's like these are blockers like they're shaded so you can't go through them.
+1:27:47
+So therefore their independent condition on the shaded notes.
+1:27:56
+Okay. Um, just to wrap up, so, uh, we talked about exact probabilistic inference.
+1:28:03
+This was a review where we, um, you know, select the rows based on evidence.
+1:28:11
+Then we marginalize out all the, the variables that don't matter, and then we normalize.
+1:28:19
+And now we talked about two approximate inference um methods rejection sampling and Gibbs sampling.
+1:28:24
+They have complementary strengths and weaknesses.
+1:28:33
+We introduced the idea of a Markov blanket, which is what a variable's conditional distribution depends on.
+1:28:37
+This was used in Gibbs sampling to improve the efficiency. And finally, uh, this we introduced conditional independence.
+1:28:42
+Um, and show that you can.
+1:28:52
