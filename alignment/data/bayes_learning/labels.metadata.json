@@ -1,0 +1,56 @@
+{
+  "lecture": "bayes_learning",
+  "annotator": "",
+  "annotator_note": "The user completed this annotation pass; the name field was left blank.",
+  "label_source": "one human video annotation pass using a prediction-hidden tool",
+  "independent_second_review": false,
+  "sample_count": 30,
+  "labeled_count": 29,
+  "ambiguous_count": 0,
+  "not_discussed_count": 1,
+  "label_keys": "zero-based trace step indices (not source line numbers)",
+  "label_values": "M:SS or H:MM:SS, relative to the original recording start",
+  "recording_url": "https://stanford-pilot.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=fc3edd1d-33ed-458e-a700-b4c20169e991",
+  "notes_commit": "98f6b78e5ecefe28be6a602eda25097398567c9c",
+  "trace_sha256": "9ac859f0548ea796285ae1a218029b1baef014de7fd095afe6c761920c789e91",
+  "selection_sha256": "03f50876cea337cc528f549cf3c850a6c6b3dacafc6c9c4dcc961222d3cd161d",
+  "selection_file": "annotation_selection.json",
+  "annotation_file": "annotations_human.json",
+  "selection_method": "Evenly spaced in first-visit execution order, endpoints included; exclude hidden lines, imports, definitions, comments, and blank lines. No transcript, descriptions, labels, or predictions used for selection.",
+  "export_date": "2026-11-15",
+  "confirmed_decisions": [
+    {
+      "step": 273,
+      "line": 237,
+      "status": "clear",
+      "time": "30:55",
+      "reason": "User explicitly confirmed retaining Clear at 30:55 despite the note about skipping this part."
+    }
+  ],
+  "excluded_entries": [
+    {
+      "step": 1089,
+      "line": 26,
+      "status": "not_discussed",
+      "reason": "the video ends, and is skipped",
+      "entered_time": "1:28:55",
+      "note": "Retained in the full annotations; excluded from scored explanation-start labels."
+    }
+  ],
+  "note": "User timestamps and notes preserved without snapping to captions. The exporting assistant has not independently verified them against the video.",
+  "baseline_evaluation": {
+    "aligner": "default desc+hide, unchanged at commit e63580eaf01117056edc456d317a40147a3188ec",
+    "metrics": {
+      "n": 29,
+      "within_5s": 0.5517241379310345,
+      "within_10s": 0.6896551724137931,
+      "within_15s": 0.6896551724137931,
+      "within_30s": 0.7586206896551724,
+      "within_60s": 0.896551724137931,
+      "median_err_s": 4.0,
+      "mean_err_s": 23.75862068965517
+    },
+    "threshold_file": "../../tests/thresholds.json",
+    "threshold_policy": "Floors permit one fewer hit among 29 clear labels at each checked tolerance; median error ceiling is 5 seconds. No aligner tuning was performed using these labels."
+  }
+}
