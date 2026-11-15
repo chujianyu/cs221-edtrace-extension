@@ -1,0 +1,131 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {createBundle,parseCaption}=require('../panopto_export.js');
+const uploader=require('../github_upload.js');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const session='f84d385a-47f1-4a23-8b87-b4c20169e8ef';
+const capture=()=>createBundle([parseCaption('a','Speech with π\n5:55')],`https://stanford-pilot.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=${session}`,'Lecture',{passes:2,stable:true,server_total_verified:false});
+const settings={repository:'owner/project',branch:'codex/panopto-transcripts'};
+
+function fakeGitHub() {
+  const calls=[];
+  let head=null, committedFiles=new Map(),pendingFiles=[],counter=0;
+  const respond=(status,data)=>({ok:status>=200&&status<300,status,json:async()=>data});
+  const fetcher=async(url,options)=>{
+    assert.ok(url.startsWith('https://api.github.com/repos/owner/project'));
+    assert.equal(options.headers.Authorization,'Bearer test-token');
+    assert.equal(options.redirect,'error');
+    const path=url.slice('https://api.github.com/repos/owner/project'.length);
+    const body=options.body?JSON.parse(options.body):null;
+    calls.push({path,method:options.method,body});
+    if(!path)return respond(200,{default_branch:'main',private:true});
+    if(path==='/git/ref/heads/codex/panopto-transcripts')return head?respond(200,{object:{sha:head}}):respond(404,{});
+    if(path==='/git/ref/heads/main')return respond(200,{object:{sha:'main-head'}});
+    if(path.startsWith('/git/commits/'))return respond(200,{tree:{sha:'base-tree'}});
+    if(path.startsWith('/contents/')) {
+      const file=decodeURIComponent(path.slice('/contents/'.length).split('?')[0]);
+      return committedFiles.has(file)?respond(200,{type:'file',sha:committedFiles.get(file)}):respond(404,{});
+    }
+    if(path==='/git/trees'){pendingFiles=body.tree;return respond(201,{sha:'new-tree'});}
+    if(path==='/git/commits')return respond(201,{sha:`new-commit-${++counter}`});
+    if(path==='/git/refs'||path==='/git/refs/heads/codex/panopto-transcripts') {
+      assert.notEqual(body.force,true);
+      head=body.sha;
+      for(const file of pendingFiles)committedFiles.set(file.path,await uploader.blobHash(file.content));
+      return respond(200,{object:{sha:head}});
+    }
+    throw Error('Unexpected API request '+path);
+  };
+  return {calls,fetcher,committedFiles};
+}
+
+test('publishes exactly transcript and provenance in a dedicated branch',async()=>{
+  const fake=fakeGitHub();
+  const result=await uploader.upload(capture(),settings,'test-token',fake.fetcher);
+  assert.match(result.url,/owner\/project\/blob\/new-commit-1\/alignment\/recordings\//);
+  const tree=fake.calls.find(c=>c.path==='/git/trees').body;
+  assert.equal(tree.base_tree,'base-tree');
+  assert.equal(tree.tree.length,2);
+  assert.ok(tree.tree.some(f=>f.path.endsWith('/transcript.txt')));
+  assert.ok(tree.tree.some(f=>f.path.endsWith('/transcript.panopto.metadata.json')));
+  assert.equal(fake.calls.find(c=>c.path==='/git/refs').body.ref,'refs/heads/codex/panopto-transcripts');
+});
+
+test('repeating the same capture reuses the commit',async()=>{
+  const fake=fakeGitHub(), bundle=capture();
+  await uploader.upload(bundle,settings,'test-token',fake.fetcher);
+  const result=await uploader.upload(bundle,settings,'test-token',fake.fetcher);
+  assert.equal(result.reused,true);
+  assert.equal(fake.calls.filter(c=>c.path==='/git/commits').length,1);
+});
+
+test('different existing files are not overwritten',async()=>{
+  const fake=fakeGitHub(), bundle=capture();
+  await uploader.upload(bundle,settings,'test-token',fake.fetcher);
+  fake.committedFiles.set([...fake.committedFiles.keys()][0],'conflicting-sha');
+  await assert.rejects(uploader.upload(bundle,settings,'test-token',fake.fetcher),/different transcript/);
+  assert.equal(fake.calls.filter(c=>c.path==='/git/commits').length,1);
+});
+
+test('capture validation rejects mismatched text, incomplete scans and non-Panopto URLs',async()=>{
+  const a=capture();a.transcript='tampered';await assert.rejects(uploader.payload(a),/does not match/);
+  const b=capture();b.completeness.stable=false;await assert.rejects(uploader.payload(b),/incomplete/);
+  const c=capture();c.recording_url=`https://example.org/?id=${session}`;await assert.rejects(uploader.payload(c),/recording identity/);
+  assert.throws(()=>uploader.config({...settings,branch:'main'}),/dedicated/);
+  assert.throws(()=>uploader.config({...settings,branch:'codex/../main'}),/dedicated/);
+});
+
+test('authentication failures are actionable and never echo the token',async()=>{
+  await assert.rejects(uploader.check(settings,'secret-token',async()=>({ok:false,status:401})),error=>/expired or is invalid/.test(error.message)&&!error.message.includes('secret-token'));
+  await assert.rejects(uploader.check(settings,'test-token',async()=>({ok:false,status:403})),/Contents access/);
+});
+
+test('existing branch updates are ordinary non-force updates',async()=>{
+  const fake=fakeGitHub();
+  await uploader.upload(capture(),settings,'test-token',fake.fetcher);
+  const another=capture();another.captured_at_utc='a different export';
+  await uploader.upload(another,settings,'test-token',fake.fetcher);
+  assert.equal(fake.calls.find(c=>c.method==='PATCH').body.force,false);
+});
+
+test('concurrent branch creation retries against the latest head',async()=>{
+  const fake=fakeGitHub();let rejected=false;
+  const fetcher=async(url,options)=>{
+    if(!rejected&&url.endsWith('/git/refs')) {
+      rejected=true;
+      await fake.fetcher(url,options); // another uploader wins the same capture
+      return {ok:false,status:422};
+    }
+    return fake.fetcher(url,options);
+  };
+  const result=await uploader.upload(capture(),settings,'test-token',fetcher);
+  assert.equal(result.reused,true);
+});
+
+test('background keeps tokens out of replies and rejects untrusted configuration',async()=>{
+  let listener, removed=false, trusted=false;
+  const chrome={
+    storage:{local:{async get(){return {githubUpload:settings};},async set(){}},
+      session:{async get(){return {githubToken:'private-session-token'};},async set(){},
+        async setAccessLevel(value){trusted=value.accessLevel==='TRUSTED_CONTEXTS';},async remove(){removed=true;}}},
+    permissions:{async contains(){return true;}},
+    action:{onClicked:{addListener(){}}},
+    runtime:{getURL:p=>'chrome-extension://test/'+p,onMessage:{addListener(fn){listener=fn;}}}
+  };
+  vm.runInNewContext(fs.readFileSync(require.resolve('../background.js'),'utf8'),{chrome,URL,importScripts(){},
+    GitHubTranscriptUpload:{async check(value){return {...value,visibility:'private'};}}});
+  const send=(message,sender)=>new Promise(resolve=>listener(message,sender,resolve));
+  const status=await send({type:'github_status'},{url:'https://example.org'});
+  assert.equal(status.configured,true);
+  assert.ok(!JSON.stringify(status).includes('private-session-token'));
+  const rejected=await send({type:'github_forget'},{url:'https://example.org'});
+  assert.match(rejected.error,/extension settings/);
+  assert.equal(removed,false);
+  const checked=await send({type:'github_configure',config:settings},{url:'chrome-extension://test/options.html'});
+  assert.equal(checked.ok,true);
+  assert.equal(trusted,true);
+  assert.ok(!JSON.stringify(checked).includes('private-session-token'));
+  const rejectedUpload=await send({type:'github_upload',bundle:capture(),repository:settings.repository,branch:settings.branch},{url:'https://example.org',tab:{id:1}});
+  assert.match(rejectedUpload.error,/matching Panopto/);
+});
