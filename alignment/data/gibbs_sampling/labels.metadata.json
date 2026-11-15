@@ -1,0 +1,56 @@
+{
+  "lecture": "gibbs_sampling",
+  "annotator": "",
+  "annotator_note": "The user completed this annotation pass; the name field was left blank.",
+  "label_source": "one human video annotation pass using a prediction-hidden tool",
+  "independent_second_review": false,
+  "sample_count": 30,
+  "labeled_count": 29,
+  "ambiguous_count": 0,
+  "not_discussed_count": 1,
+  "label_keys": "zero-based trace step indices (not source line numbers)",
+  "label_values": "M:SS or H:MM:SS, relative to the original recording start",
+  "recording_url": "https://stanford-pilot.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=8abf0968-dedd-4834-b2e6-b4c20169e979",
+  "notes_commit": "e1430afed63a8dd04a1570a4391dc1795dc24cec",
+  "trace_sha256": "e6b1ed3dfe4391365de3bc663d03a4e6c440275cb8f32a322765fd62047d7048",
+  "selection_sha256": "9cdf03aa6fe4e0baa76429779cb0407e7111b510c8634d4195d34663092ff9ae",
+  "selection_file": "annotation_selection.json",
+  "annotation_file": "annotations_human.json",
+  "selection_method": "Evenly spaced in first-visit execution order, endpoints included; exclude hidden lines, imports, definitions, comments, and blank lines. No transcript, descriptions, labels, or predictions used for selection.",
+  "export_date": "2026-11-14",
+  "confirmed_corrections": [
+    {
+      "step": 231,
+      "line": 226,
+      "original": "29:35",
+      "corrected": "49:35",
+      "reason": "User explicitly confirmed correction in chat before export."
+    }
+  ],
+  "excluded_entries": [
+    {
+      "step": 490,
+      "line": 27,
+      "status": "not_discussed",
+      "reason": "the video ends",
+      "entered_time": "1:28:55",
+      "note": "Retained as the user-entered video-end marker in the full annotations; not an explanation start or a scored label."
+    }
+  ],
+  "note": "All other user timestamps preserved without snapping to captions. The exporting assistant has not independently verified them against the video.",
+  "baseline_evaluation": {
+    "aligner": "default desc+hide, unchanged at commit 3c1f6dbdb4817bd2376c0f2f91fa1244c68b8932",
+    "metrics": {
+      "n": 29,
+      "within_5s": 0.41379310344827586,
+      "within_10s": 0.7241379310344828,
+      "within_15s": 0.8275862068965517,
+      "within_30s": 0.8620689655172413,
+      "within_60s": 0.896551724137931,
+      "median_err_s": 8.0,
+      "mean_err_s": 17.96551724137931
+    },
+    "threshold_file": "../../tests/thresholds.json",
+    "threshold_policy": "Floors permit one fewer hit among 29 clear labels at each checked tolerance; median error ceiling is 9 seconds. No aligner tuning was performed using these labels."
+  }
+}
