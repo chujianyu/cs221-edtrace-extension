@@ -109,6 +109,14 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(scan_downloads(downloads, self.out, seen), [])
         self.assertFalse(self.out.exists())
 
+    def test_watcher_ignores_other_recordings_when_lecture_is_selected(self):
+        downloads = self.root / 'downloads'
+        downloads.mkdir()
+        (downloads / f'panopto-{SESSION}.captions.json').write_bytes(self.path.read_bytes())
+        self.assertEqual(scan_downloads(downloads, self.out, {}, expected_session='0' * 36), [])
+        self.assertFalse(self.out.exists())
+        self.assertEqual(scan_downloads(downloads, self.out, {}, expected_session=SESSION)[0]['status'], 'imported')
+
 
 if __name__ == '__main__':
     unittest.main()

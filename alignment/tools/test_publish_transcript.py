@@ -44,7 +44,7 @@ class PublicationTests(unittest.TestCase):
         (self.repo / 'README.md').write_text('Unrelated user change\n')
         (self.repo / 'private-local.txt').write_text('Must not upload')
         before_status = self.git(['status', '--porcelain'], self.repo)
-        result = publish(self.capture, repository=self.repo)
+        result = publish(self.capture, lecture='function_approximation', repository=self.repo)
         self.assertTrue(result['changed'])
         self.assertEqual(self.git(['rev-parse', 'HEAD'], self.repo), before_head)
         self.assertEqual(self.git(['status', '--porcelain'], self.repo), before_status)
@@ -52,32 +52,34 @@ class PublicationTests(unittest.TestCase):
         tree = self.git(['ls-tree', '-r', '--name-only', result['commit']], self.bare).splitlines()
         self.assertEqual(len(tree), 3)  # README plus exactly two published files
         self.assertNotIn('private-local.txt', tree)
+        self.assertIn('alignment/data/function_approximation/transcript.txt', tree)
         self.assertFalse(any(name.endswith('panopto_capture.json') for name in tree))
         self.assertEqual(self.git(['show', result['commit'] + ':README.md'], self.bare), 'Original main branch')
 
     def test_retry_does_not_duplicate_commits(self):
-        first = publish(self.capture, repository=self.repo)
-        second = publish(self.capture, repository=self.repo)
+        first = publish(self.capture, lecture='function_approximation', repository=self.repo)
+        second = publish(self.capture, lecture='function_approximation', repository=self.repo)
         self.assertEqual(first['commit'], second['commit'])
         self.assertFalse(second['changed'])
 
     def test_edited_transcript_is_rejected(self):
         (self.capture / 'transcript.txt').write_text('Edited after import')
         with self.assertRaisesRegex(ValueError, 'changed after import'):
-            publish(self.capture, repository=self.repo)
+            publish(self.capture, lecture='function_approximation', repository=self.repo)
 
     def test_main_branch_cannot_be_used_for_automatic_upload(self):
         with self.assertRaisesRegex(ValueError, 'dedicated codex/'):
-            publish(self.capture, repository=self.repo, branch='main')
+            publish(self.capture, lecture='function_approximation', repository=self.repo, branch='main')
 
     def test_remote_conflict_is_not_overwritten(self):
-        first = publish(self.capture, repository=self.repo)
+        first = publish(self.capture, lecture='function_approximation', repository=self.repo)
         changed = b'Changed caption\n5:55\n'
         (self.capture / 'transcript.txt').write_bytes(changed)
         self.metadata['transcript_sha256'] = hashlib.sha256(changed).hexdigest()
         (self.capture / 'transcript.panopto.metadata.json').write_text(json.dumps(self.metadata))
-        with self.assertRaisesRegex(ValueError, 'different content'):
-            publish(self.capture, repository=self.repo)
+        result = publish(self.capture, lecture='function_approximation', repository=self.repo)
+        self.assertTrue(result['skipped'])
+        self.assertIn('already exists', result['message'])
         self.assertEqual(self.git(['rev-parse', 'refs/heads/codex/panopto-transcripts'], self.bare), first['commit'])
 
     def test_failed_upload_stays_queued_and_retries(self):
@@ -90,6 +92,20 @@ class PublicationTests(unittest.TestCase):
         result = retry_uploads(pending, lambda _: {'url': 'saved', 'commit': 'sha'}, now=12)
         self.assertEqual(result[0]['status'], 'uploaded')
         self.assertEqual(pending, {})
+
+
+    def test_folder_on_main_skips_without_creating_upload_branch(self):
+        lecture = self.repo / 'alignment/data/function_approximation'
+        lecture.mkdir(parents=True)
+        (lecture / 'trace.json').write_text('{}')
+        self.git(['add', '.'], self.repo)
+        self.git(['commit', '--quiet', '-m', 'Existing lecture'], self.repo)
+        self.git(['push', '--quiet', 'origin', 'main'], self.repo)
+        result = publish(self.capture, lecture='function_approximation', repository=self.repo)
+        self.assertTrue(result['skipped'])
+        self.assertFalse(result['changed'])
+        self.assertIn('already exists', result['message'])
+        self.assertEqual(self.git(['branch', '--list', 'codex/panopto-transcripts'], self.bare), '')
 
 
 if __name__ == '__main__':

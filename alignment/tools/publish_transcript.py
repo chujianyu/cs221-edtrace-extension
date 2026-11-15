@@ -27,7 +27,9 @@ def git(args, cwd, *, check=True):
     return result
 
 
-def upload_payload(folder):
+def upload_payload(folder, lecture):
+    if not isinstance(lecture, str) or not re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*", lecture):
+        raise ValueError("Specify --lecture with a name such as function_approximation.")
     folder = Path(folder)
     metadata = json.loads((folder / 'transcript.panopto.metadata.json').read_text())
     session, digest = metadata.get('session_id', ''), metadata.get('capture_sha256', '')
@@ -36,13 +38,13 @@ def upload_payload(folder):
     transcript = (folder / 'transcript.txt').read_bytes()
     if hashlib.sha256(transcript).hexdigest() != metadata.get('transcript_sha256'):
         raise ValueError('Transcript changed after import; refusing to publish it.')
-    relative = Path('alignment/recordings') / session / digest[:12]
+    relative = Path('alignment/data') / lecture
     return {relative / 'transcript.txt': transcript,
             relative / 'transcript.panopto.metadata.json': (folder / 'transcript.panopto.metadata.json').read_bytes()}
 
 
-def publish(folder, repository=REPOSITORY, remote='origin', branch=DEFAULT_BRANCH):
-    payload = upload_payload(folder)
+def publish(folder, repository=REPOSITORY, remote='origin', branch=DEFAULT_BRANCH, lecture=None):
+    payload = upload_payload(folder, lecture)
     repository = Path(repository)
     if not re.fullmatch(r'[a-zA-Z0-9_.-]+', remote):
         raise ValueError('Specify a configured Git remote name, such as origin.')
@@ -68,6 +70,19 @@ def publish(folder, repository=REPOSITORY, remote='origin', branch=DEFAULT_BRANC
         git([*clone, '--', url, str(checkout)], repository)
         if not exists:
             git(['checkout', '--quiet', '-b', branch], checkout)
+        lecture_path = Path('alignment/data') / lecture
+        # Also check current default branch when the upload branch is older.
+        git(['fetch', '--quiet', 'origin', 'HEAD'], checkout)
+        default_commit = git(['rev-parse', 'FETCH_HEAD'], checkout).stdout.strip()
+        for revision in dict.fromkeys([default_commit, 'HEAD']):
+            present = git(['ls-tree', revision, '--', lecture_path.as_posix()], checkout).stdout.strip()
+            if present:
+                commit = git(['rev-parse', revision], checkout).stdout.strip()
+                match = re.fullmatch(r'git@github\.com:([^/]+/[^/]+?)(?:\.git)?', url)
+                slug = match.group(1) if match else parsed.path.strip('/').removesuffix('.git') if parsed.hostname == 'github.com' else None
+                return {'commit': commit, 'branch': branch, 'changed': False, 'skipped': True,
+                        'message': f'Skipped: {lecture_path} already exists. No files were uploaded.',
+                        'url': f'https://github.com/{slug}/tree/{commit}/{lecture_path}' if slug else str(lecture_path)}
         changed = []
         for relative, content in payload.items():
             target = checkout / relative
@@ -86,7 +101,7 @@ def publish(folder, repository=REPOSITORY, remote='origin', branch=DEFAULT_BRANC
             name = git(['config', 'user.name'], repository, check=False).stdout.strip() or 'Panopto transcript importer'
             email = git(['config', 'user.email'], repository, check=False).stdout.strip() or 'panopto-import@localhost'
             git(['-c', f'user.name={name}', '-c', f'user.email={email}', 'commit', '--quiet', '-m',
-                 f'Import Panopto transcript {Path(next(iter(payload))).parent.parent.name}'], checkout)
+                 f'Import Panopto transcript for {lecture}'], checkout)
             # Ordinary push: never force, merge, or change the main checkout.
             git(['push', '--quiet', 'origin', f'HEAD:{ref}'], checkout)
         commit = git(['rev-parse', 'HEAD'], checkout).stdout.strip()

@@ -148,6 +148,14 @@
             if (closed) return;
             if (connection.configured) {
               add("p", `Destination: ${connection.config.repository} (${connection.config.visibility}) → ${connection.config.branch}`);
+              const label = add("label", "Lecture folder name (for example function_approximation)");
+              const lecture = doc.createElement("input");
+              lecture.type = "text"; lecture.placeholder = "function_approximation";
+              lecture.setAttribute("aria-label", "Lecture folder name");
+              lecture.style.cssText = "display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:8px";
+              label.append(lecture);
+              const destination = add("p", "Saved under alignment/data/<lecture>/; an existing folder will be skipped.");
+              lecture.oninput = () => { destination.textContent = `Destination folder: alignment/data/${lecture.value.trim() || "<lecture>"}/`; };
               const upload = add("button", "Upload transcript to GitHub");
               upload.style.cssText = "display:block;margin:10px 0;padding:9px 12px;background:#24563d;color:white;border:0;border-radius:6px;cursor:pointer";
               upload.onclick = async () => {
@@ -155,10 +163,10 @@
                 status.textContent = "Uploading transcript to GitHub… Keep this tab open.";
                 try {
                   const result = await chrome.runtime.sendMessage({ type: "github_upload", bundle,
-                    repository: connection.config.repository, branch: connection.config.branch });
+                    lecture: lecture.value.trim(), repository: connection.config.repository, branch: connection.config.branch });
                   if (result.error) throw new Error(result.error);
-                  status.textContent = result.reused ? "This transcript is already on GitHub." : "Transcript uploaded to GitHub.";
-                  const link = add("a", "Open transcript on GitHub ↗");
+                  status.textContent = result.skipped ? result.message : "Transcript uploaded to GitHub.";
+                  const link = add("a", result.skipped ? "Open existing lecture folder ↗" : "Open transcript on GitHub ↗");
                   link.href = result.url; link.target = "_blank"; link.rel = "noopener";
                 } catch (error) {
                   status.textContent = `Upload failed: ${error.message} You can retry or download the capture.`;

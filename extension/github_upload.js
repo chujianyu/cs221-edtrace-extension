@@ -28,7 +28,13 @@
     return hash(bytes, "SHA-1");
   }
 
-  async function payload(bundle) {
+  function lectureName(value) {
+    if (typeof value !== "string" || !/^[a-z0-9]+(?:_[a-z0-9]+)*$/.test(value)) throw new Error("Enter a lecture name such as function_approximation (lowercase words separated by underscores).");
+    return value;
+  }
+
+  async function payload(bundle, lecture) {
+    lecture = lectureName(lecture);
     if (bundle?.schema !== "cs221.panopto-captions.v1" || bundle.method !== "logged_in_viewer_dom" ||
         !/^[0-9a-f-]{36}$/i.test(bundle.session_id || "") || !Array.isArray(bundle.captions) ||
         !bundle.captions.length || bundle.caption_count !== bundle.captions.length ||
@@ -60,7 +66,7 @@
       start_inclusive_seconds: 0, end_exclusive_seconds: null,
       timestamp_basis: "original recording time; no offset subtracted", timestamp_precision: "displayed whole seconds",
       completeness: bundle.completeness, transcript_sha256: await hash(transcript) };
-    const prefix = `alignment/recordings/${bundle.session_id}/${digest.slice(0, 12)}`;
+    const prefix = `alignment/data/${lecture}`;
     return [{ path: `${prefix}/transcript.txt`, content: transcript },
       { path: `${prefix}/transcript.panopto.metadata.json`, content: JSON.stringify(metadata, null, 2) + "\n" }];
   }
@@ -91,25 +97,25 @@
   }
 
   async function upload(bundle, value, token, fetcher) {
-    const settings = config(value), files = await payload(bundle), api = client(token, fetcher);
+    const settings = config(value), files = await payload(bundle, value.lecture), api = client(token, fetcher);
     const base = `/repos/${settings.repository}`;
     const repo = await api(base);
     const branchPath = settings.branch.split("/").map(encodeURIComponent).join("/");
     for (let attempt = 0; attempt < 3; attempt++) {
       const branch = await api(`${base}/git/ref/heads/${branchPath}`, "GET", null, true);
-      const parent = branch || await api(`${base}/git/ref/heads/${repo.default_branch.split('/').map(encodeURIComponent).join('/')}`);
-      const head = parent.object.sha;
-      const commit = await api(`${base}/git/commits/${head}`);
-      const changes = [];
-      for (const file of files) {
-        const encodedPath = file.path.split("/").map(encodeURIComponent).join("/");
-        const existing = await api(`${base}/contents/${encodedPath}?ref=${encodeURIComponent(head)}`, "GET", null, true);
-        if (existing) {
-          if (existing.type !== "file" || existing.sha !== await blobHash(file.content)) throw new Error("A different transcript already exists at this destination. Existing files were preserved.");
-        } else changes.push({ ...file, mode: "100644", type: "blob" });
+      const defaultHead = await api(`${base}/git/ref/heads/${repo.default_branch.split('/').map(encodeURIComponent).join('/')}`);
+      const head = (branch || defaultHead).object.sha;
+      const folder = `alignment/data/${lectureName(value.lecture)}`;
+      // Check both branches: an older upload branch may lack lectures now on main.
+      for (const ref of new Set([defaultHead.object.sha, head])) {
+        const existing = await api(`${base}/contents/${folder}?ref=${encodeURIComponent(ref)}`, "GET", null, true);
+        if (existing !== null) return { skipped: true, branch: settings.branch,
+          message: `Skipped: ${folder} already exists. No files were uploaded.`,
+          url: `https://github.com/${settings.repository}/tree/${ref}/${folder}` };
       }
+      const commit = await api(`${base}/git/commits/${head}`);
+      const changes = files.map(file => ({ ...file, mode: "100644", type: "blob" }));
       const link = sha => `https://github.com/${settings.repository}/blob/${sha}/${files[0].path}`;
-      if (!changes.length) return { url: link(head), branch: settings.branch, reused: true };
       const tree = await api(`${base}/git/trees`, "POST", { base_tree: commit.tree.sha, tree: changes });
       const created = await api(`${base}/git/commits`, "POST", { message: `Import Panopto transcript ${bundle.session_id}`, tree: tree.sha, parents: [head] });
       try {
@@ -122,7 +128,7 @@
     }
   }
 
-  const exports = { config, hash, blobHash, payload, check, upload };
+  const exports = { lectureName, config, hash, blobHash, payload, check, upload };
   if (typeof module !== "undefined" && module.exports) module.exports = exports;
   else globalThis.GitHubTranscriptUpload = exports;
 })();

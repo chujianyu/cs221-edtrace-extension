@@ -118,7 +118,7 @@ def import_capture(path, output, start=None, end=None, expected_session=None):
     return len(selected)
 
 
-def scan_downloads(downloads, recordings_root, seen):
+def scan_downloads(downloads, recordings_root, seen, expected_session=None):
     """Import completed extension downloads once per file content; never read cookies."""
     events = []
     for path in sorted(Path(downloads).glob('panopto-*.json')):
@@ -138,6 +138,8 @@ def scan_downloads(downloads, recordings_root, seen):
             seen[str(path)] = digest
             capture = json.loads(content)
             validate(capture)
+            if expected_session and capture["session_id"].lower() != expected_session.lower():
+                continue
             # Separate revisions keep later caption edits from replacing earlier inputs.
             output = Path(recordings_root) / capture['session_id'] / digest[:12]
             count = import_capture(path, output, expected_session=capture['session_id'])
@@ -156,13 +158,18 @@ def main():
     parser.add_argument("--start", help="Topic start, inclusive, in original video time")
     parser.add_argument("--end", help="Topic end, exclusive, in original video time")
     parser.add_argument("--session-id", help="Reject a capture from any other recording")
+    parser.add_argument("--lecture", help="Destination lecture folder name under alignment/data (required with --push)")
     parser.add_argument("--push", action='store_true', help="Upload completed imports to a dedicated Git branch")
     parser.add_argument("--remote", default='origin', help="Configured Git remote for --push (default: origin)")
     parser.add_argument("--github-branch", default=DEFAULT_BRANCH, help="Dedicated codex/ upload branch")
     args = parser.parse_args()
+    if args.push and (not args.lecture or not re.fullmatch(r"[a-z0-9]+(?:_[a-z0-9]+)*", args.lecture)):
+        parser.error("--push requires --lecture, for example --lecture function_approximation")
     if args.watch:
-        if args.capture or args.out or args.start or args.end or args.session_id:
-            parser.error('--watch cannot be combined with a capture, --out, time range, or --session-id')
+        if args.push and not args.session_id:
+            parser.error("--watch --push requires --session-id UUID to associate captures with --lecture")
+        if args.capture or args.out or args.start or args.end:
+            parser.error('--watch cannot be combined with a capture, --out, or time range')
         if not args.watch.is_dir():
             parser.error('--watch must name an existing downloads directory')
         print(f'Watching {args.watch} for panopto-*.captions.json; Ctrl-C stops the watcher.', flush=True)
@@ -171,7 +178,7 @@ def main():
             print(f'Automatic transcript uploads enabled: {args.remote} → {args.github_branch}', flush=True)
         try:
             while True:
-                for event in scan_downloads(args.watch, args.recordings_root, seen):
+                for event in scan_downloads(args.watch, args.recordings_root, seen, args.session_id):
                     if event['status'] == 'imported':
                         print(f"Prepared {event['caption_count']} captions: {event['out']}/transcript.txt", flush=True)
                         if args.push:
@@ -179,9 +186,9 @@ def main():
                     else:
                         print(f"Could not import {event['file']}: {event['message']}", flush=True)
                 if args.push:
-                    for event in retry_uploads(pending, lambda folder: publish(folder, remote=args.remote, branch=args.github_branch), time.monotonic()):
+                    for event in retry_uploads(pending, lambda folder: publish(folder, remote=args.remote, branch=args.github_branch, lecture=args.lecture), time.monotonic()):
                         if event['status'] == 'uploaded':
-                            print(f"Transcript uploaded: {event['url']}", flush=True)
+                            print(event["message"] if event.get("skipped") else f"Transcript uploaded: {event['url']}", flush=True)
                         else:
                             print(f"Upload pending; local transcript preserved. Retrying in {event['retry_seconds']}s: {event['message']}", flush=True)
                 time.sleep(2)
@@ -197,10 +204,10 @@ def main():
     print("Full capture and provenance saved alongside the transcript. This does not generate human labels.")
     if args.push:
         try:
-            result = publish(args.out, remote=args.remote, branch=args.github_branch)
+            result = publish(args.out, remote=args.remote, branch=args.github_branch, lecture=args.lecture)
         except (ValueError, OSError) as error:
             parser.exit(1, f'Local import succeeded, but upload failed: {error}\nRerun the same command to retry.\n')
-        print(f"Transcript uploaded: {result['url']}")
+        print(result["message"] if result.get("skipped") else f"Transcript uploaded: {result['url']}")
 
 
 if __name__ == "__main__":

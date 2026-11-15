@@ -24,7 +24,7 @@ async function githubMessage(msg, sender) {
     }
     if (!githubUpload || !githubToken) throw new Error("Connect GitHub in extension settings first.");
     if (msg.repository !== githubUpload.repository || msg.branch !== githubUpload.branch) throw new Error("GitHub destination changed. Reopen the exporter before uploading.");
-    return await GitHubTranscriptUpload.upload(msg.bundle, githubUpload, githubToken);
+    return await GitHubTranscriptUpload.upload(msg.bundle, { ...githubUpload, lecture: msg.lecture }, githubToken);
   }
   throw new Error("Unknown GitHub action.");
 }

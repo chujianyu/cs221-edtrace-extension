@@ -40,12 +40,22 @@ provenance to your configured GitHub repository. This flow does not call Claude.
    Chrome's requested access to `api.github.com`.
 4. Open a Panopto recording in logged-in Chrome, click this extension's icon, and
    wait for **Ready**. The panel displays the repository, its visibility, and branch.
-   Click **Upload transcript to GitHub**. It returns a link to the uploaded file.
+   Enter the lecture folder name, such as `function_approximation`, then click
+   **Upload transcript to GitHub**. Names use lowercase letters, digits, and underscores.
+   It returns a link to the uploaded file, or a skip notice and link to the existing folder.
 
 No watcher, Python process, download, or Git command is required for this route.
-Only the transcript and provenance are committed to the dedicated branch. Main is
-not merged or updated. Existing identical captures are reused; conflicts are
-rejected and branch races are retried without force updates. If an upload fails,
+Files are saved as `alignment/data/<lecture>/transcript.txt` and
+`transcript.panopto.metadata.json` on the dedicated branch. Before writing, the
+uploader checks that lecture path on both the upload branch and the current default
+branch. If the path already exists (even with only notes or labels), it skips the
+entire upload and displays **Skipped: alignment/data/<lecture> already exists. No
+files were uploaded.** Existing files are never filled in or replaced. Main is not
+merged or updated, and branch races are retried without force updates.
+
+This creates the transcript portion of the existing lecture layout. `trace.json`
+and `descriptions.json` still need to be prepared from the lecture notes; the
+exporter does not fabricate them. If an upload fails,
 the panel keeps its download buttons and lets you retry.
 
 The GitHub token is held in extension **session storage**, restricted to trusted
@@ -57,9 +67,9 @@ SSH Git authentication cannot be reused by a browser extension; this scoped toke
 is the extension-only authentication method.
 
 This route has automated tests using a simulated GitHub API, covering two-file
-commits, duplicate detection, conflicts, authentication errors, branch races,
+commits, existing-folder skips, authentication errors, branch races,
 non-force updates, and token isolation. To smoke-test a live upload, connect your token in the reloaded extension, upload
-a capture, follow the returned link, and repeat the upload to check duplicate reuse.
+a capture, follow the returned link, and repeat the upload to check the existing-folder skip notice.
 
 ### Optional terminal watcher setup
 
@@ -83,7 +93,7 @@ a capture, follow the returned link, and repeat the upload to check duplicate re
 Start the watcher with `--push`:
 
 ```sh
-python3 alignment/tools/import_panopto.py --watch "$HOME/Downloads" --push
+python3 alignment/tools/import_panopto.py --watch "$HOME/Downloads" --push --lecture function_approximation --session-id RECORDING-UUID
 ```
 
 Each validated import is committed and pushed to **`codex/panopto-transcripts`**
@@ -93,7 +103,11 @@ the remote's default branch when needed. It does not create a pull request or
 merge into `main`.
 
 Only `transcript.txt` and `transcript.panopto.metadata.json` are uploaded under
-`alignment/recordings/<session-id>/<capture-hash>/`. Raw capture files and all
+`alignment/data/<lecture>/`. `--lecture` is required with `--push`; use the lecture
+name from its notes URL. The local capture archive remains under `alignment/recordings/`.
+For `--watch --push`, `--session-id` is also required: replace `RECORDING-UUID`
+with the recording URL’s `id`. Downloads from other recordings are ignored.
+A watcher invocation targets one lecture; stop it before collecting a different lecture. Raw capture files and all
 unrelated local changes are excluded. Commit creation happens in a temporary
 clone, leaving your checkout, index, and current branch untouched. When a Git
 author is configured it is used; otherwise commits identify the Panopto transcript
@@ -102,8 +116,8 @@ dedicated `codex/` branch with `--github-branch codex/NAME`.
 
 Upload failures keep the local transcript and stay queued for retry, with a delay
 that increases to at most five minutes. Keep the watcher running. Restarting it
-rediscovers completed capture downloads; identical remote files are reused without
-duplicate commits. Different remote content is never overwritten, and pushes
+rediscovers completed capture downloads; an existing lecture folder on the upload or default branch is skipped with a
+clear notice and no new commit. Existing content is never overwritten, and pushes
 never use force. Transcripts inherit the destination repository's visibility and
 access permissions. Invalid or synthetic HTTP fixture captures are rejected before
 upload. Previously downloaded valid captures in the watched directory are also
@@ -113,7 +127,7 @@ To upload one completed capture without watching:
 
 ```sh
 python3 alignment/tools/import_panopto.py /path/to/panopto-SESSION.captions.json \
-  --out /path/to/prepared-recording --push
+  --out /path/to/prepared-recording --push --lecture function_approximation
 ```
 
 The terminal prints the GitHub file URL after a successful upload. If a one-shot
