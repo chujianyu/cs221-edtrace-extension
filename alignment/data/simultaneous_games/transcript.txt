@@ -1,0 +1,1378 @@
+All right. Let's get started. So this is the second and final lecture on games.
+3:05
+So last time we started talking about games in particular two player zero sum games.
+3:11
+We talked about the minimax principle and at the very end introduced the idea of the evaluation function,
+3:18
+which allows you to compute minimax more efficiently. And today we're going to talk about how you can learn the evaluation function.
+3:24
+Going back to reinforcement learning. And I know the reinforcement learning was introduced in the context of MDPs.
+3:32
+But actually it is also very applicable to learning policies for games.
+3:39
+And then during the second half of the class I'm going to talk about going beyond zero sum games.
+3:44
+And we'll have we'll play some games in class. All right.
+3:51
+So just as a recollection of what games are.
+3:54
+So this is a classic two player zero sum game.
+3:59
+You have a set of states. Every state has a set of actions.
+4:03
+Games are deterministic. For now where given a state and an action, it takes you deterministically to a successor state.
+4:07
+Each state has a player which is either the agent or opponent.
+4:16
+In the case of two players, there are some games who is going to choose what action to take is and determines whether the state is at the end,
+4:21
+whether the game is over or not, and the utility of an end state is whether basically the agent won or not.
+4:31
+So typically plus one utility means that the agent one minus one utility means the opponent wins.
+4:40
+But in general you can have any number there. Okay.
+4:46
+So given a game we talked about the minimax value, and the minimax value is the value of the game, in particular,
+4:50
+the expected utility of playing the game potentially multiple times when an optimal agent plays an optimal opponent.
+5:00
+So remember last time we talked about game evaluation.
+5:09
+And then we talked about, uh, expected Max, where you're playing an agent is maximizing against a fixed opponent.
+5:13
+And then we talked about minimax where the agent is optimizing simultaneously with an opponent who is trying to minimize.
+5:20
+So the picture you should have in your head is that the minimax value of a particular state?
+5:29
+If it is an agent state, then we're taking the max denoted by this up uh, upward triangle over all the actions of the values of the successor states.
+5:35
+In this case, it's max of -51 and minus five.
+5:46
+That gives you one. If you're at an opponent state, then we take a min over the successor values, which is minus five and 15.
+5:50
+That gives you minus five. And if you're at an end state, then it is simply the utility of s.
+6:01
+Okay. So we introduced this recurrence. You can compute it.
+6:10
+And then using all the values you can read off the optimal policy by just simply choosing the action that takes you to the arg min or the argmax.
+6:13
+So in this case you would choose b because b gives you the value of one, which is the value here.
+6:24
+Okay, so we also looked at two ways to speed up minimax alpha beta pruning which was an exact method.
+6:34
+It literally computes the minimax value and then Uh, evaluation functions, which are an approximate.
+6:44
+It basically says, um, truncate the recurrence at a particular depth.
+6:54
+And then when you're here, even though you're not at the end of the game,
+6:59
+just call this cheap function evals to compute some sort of approximation of the value of the game.
+7:03
+And so in chess we saw an example where the evaluation function might be a combination of how many pieces you have,
+7:12
+how much you can move, whether your king is safe, whether you have control of the center of the board, and so on and so forth.
+7:19
+Okay. And this is a manually designed heuristic.
+7:27
+Now the question is can you learn the evaluation function. Okay.
+7:32
+So before we proceed any questions about minimax or games. Okay.
+7:36
+Let's go on then. So I'm going to introduce a method called TD learning.
+7:54
+Um called sandwich stands for temporal difference learning.
+8:00
+Um we're going to actually go back to MDPs.
+8:05
+Um, because it will be, I think, easier to to talk about.
+8:09
+Um, so remember the flaky tram MDP. So you have a states one through N or six here.
+8:15
+Uh, for every state you can take a either walk or tram, and that either takes you to the next state.
+8:23
+In the case of walk or non-deterministic, either keeps you in the same state or advances by two times the state.
+8:30
+Okay. And as we've talked about before, there are two types of values to keep in mind.
+8:38
+One is just a value. of a state is the expected utility of starting in that state and following a particular policy.
+8:46
+Pi. And then there are Q values which are which label the action nodes.
+8:55
+These are expected utility of take having taken a particular action a in state's.
+9:04
+So this this node is a label for s is a particular essay.
+9:12
+And then following a particular policy Pi okay.
+9:18
+And remember we in the first MDP lecture this is ages ago we computed a recurrence that related VPI to to CuPy which we're going to see again soon.
+9:23
+Okay. And then we talked about reinforcement learning. Um remember the Sarsa algorithm.
+9:37
+So just a quick review. The source algorithm is an on policy algorithm, which means that it estimates the Q values.
+9:44
+So remember what q values are. Expected utility of state action pairs of the current policy Pi act which is the policy you're taking.
+9:52
+Generally this is going to be um epsilon greedy with respect to the policy, some optimal policy plus epsilon on some random exploration policy.
+10:04
+And then um, it is also used as bootstrapping which means that it's going to update Q act based on immediate reward plus the estimated future utility.
+10:17
+Okay. So the subset algorithm, if you remember, um,
+10:31
+the mnemonic is hopefully helpful on each SARS a tuple where a t plus one is the action that the agent takes next.
+10:35
+So following, uh, Pi Pi act, um, we're going to perform this update, right?
+10:45
+So it takes your estimate of how good this state action pair is, you know, in the direction of target with a step size that is determined by ETA.
+10:53
+And if you look at the target, it's the media reward HT plus a discount of my estimate of the future, um, reward or future utility.
+11:06
+Right. So this is the bootstrapping part where it's it's not Utt, but it's RT plus, uh, something that depends on the current model.
+11:17
+Okay.
+11:30
+So we if you kind of implement it, which we did last time remembering the reinforcement learning setting, an agent basically gets called get action.
+11:31
+And then some stuff happens in the world and it gets called with the consequences of action.
+11:44
+Um, s a r s um a which it has to compute.
+11:51
+Um, and then you get another action and corporate feedback. You get an action.
+11:59
+Corporate feedback. Okay.
+12:03
+So this is the source algorithm at the end of the day or not even at the end of the day, at any point in time you have an estimate a Q act S a.
+12:07
+So now let's talk about, um, some, uh, what you can do with this.
+12:18
+So if you have Q values, you can easily read out a policy.
+12:28
+Right. So you take the Q say you plug in different values of A your action and then
+12:35
+just choose the action that gives you the highest QA and that's your policy.
+12:41
+Okay. So now the question is for all of you guys is what if I only gave you v pi of s?
+12:49
+Could you compute a policy. So there's no argument a so I can't stick into a here.
+13:00
+Is there anything I can do. Yeah. Can you like argmax over the next state and see what action might get into the next state.
+13:13
+Yeah. So the, the thought is can you just consider the next state you would end up in and then,
+13:21
+um, see if the value of this state resulting from that action.
+13:28
+Yeah. So the short answer is that's that's correct.
+13:34
+So let's see how to do this. So. um, remember a policy evaluation from MDPs.
+13:38
+So this is a recurrence that relates to v and q. So v p is simply equal to q pi of s and pi of s.
+13:47
+So following the action given by pi that takes you to an action node and then q pi of A is summing over
+13:57
+possible transitions out into successor states of some reward that you get on taking this immediate action,
+14:05
+plus the discount of the future.
+14:14
+So what you can do is you use this, the second kind of equation, and you say, look, if I only have v pi, actually I can compute cupy s a as well.
+14:17
+Okay. So the answer seems like it's uh.
+14:36
+Yeah. So basically before we just had pi of s equals argmax of cupy of sa and just substitute this whole thing into this.
+14:40
+Okay. So basically, intuitively, I think this is what you,
+14:51
+you said is that I'm looking at an action and then I'm going to kind of simulate what happens if I take this action.
+14:54
+I consider all possible transitions. And then the V gives me the sort of a cached value of the the successor state.
+15:01
+And then I get some, you know, reward. So the only thing to note here is that this um, requires knowing the MDP, right?
+15:09
+So this equation depends on T and depends on reward.
+15:25
+So yes you could compute the optimal policy.
+15:31
+But the problem is that remember why are we doing reinforcement learning in the first place?
+15:35
+Is that you didn't know T and reward.
+15:42
+In general, we know the reward, right? So this is a good clarification.
+15:48
+So you observe the specific reward that you got for your given state in action.
+15:57
+But you do not know the rewards of any other state in action that you didn't see.
+16:04
+So when I say no reward, uppercase reward and t, I know I say I'm.
+16:11
+I mean, I know the actual function that I can query and get error.
+16:17
+So this is sort of a omniscience that I don't have in reinforcement learning.
+16:21
+Okay. So this is why when we talked about MDPs, we introduced Q-learning not TD learning because the whole idea was that you didn't know the MDP.
+16:27
+Okay, so why am I going through this? So it turns out that for games you actually do know T and reward.
+16:39
+In particular the transitions are deterministic.
+16:49
+So t s a s prime is simply one.
+16:54
+If s prime equals a sack of s a and zero otherwise.
+16:58
+And then the rewards are also known. Um there are zero for all but the the transition into the final and end state.
+17:02
+Okay. And this is because whenever you play a game, you usually know the rules of the game.
+17:17
+Otherwise it would be kind of annoying. So for games, if I just gave you this v p function, you can actually just compute the optimal policy.
+17:24
+So this is intuitive. You basically consider all the possible actions you can take.
+17:39
+And then you evaluate the value of the successor state that you would end up with if you took that action.
+17:46
+And you can do this because you know the rules of the game. Okay.
+17:55
+And in general, if you know the MDP you can also just get away with v pi.
+18:01
+All right. So wait a minute. You you ask.
+18:09
+So if we know the MDP well why are we using reinforcement learning at all.
+18:13
+Right. Why not just do value iteration. Didn't we already cover that?
+18:18
+And the reason here is that it's too expensive.
+18:23
+Right. Value iteration remember, was you had to keep a value for every state.
+18:27
+And That's too expensive. This number of states is exponential.
+18:33
+Um, so here what we're doing is we're going to reinforcement learning as a tool, not because the MDP is unknown,
+18:38
+which was original motivation I posed, um, but because the number of states is exponential.
+18:49
+So you can think about the two as kind of similar.
+19:01
+Um, you know, the number of states is being exponential means if effectively you don't really you can't see everything,
+19:05
+so it might as well be unknown. So spiritually, it's kind of like the MDP is unknown.
+19:15
+Um, even though, like technically, you know, all the rules of chess or go doesn't mean,
+19:20
+you know, there's kind of the consequence of each, each action.
+19:25
+Okay. Any questions about this? So the upshot of this is that for games I can just go and estimate q sorry v pi and be done.
+19:33
+I could also use Sarsa as well, but but VPI is going to be easier because, you know, it's just a function of state rather than state and action.
+19:49
+All right. So that leads to the TD learning algorithm.
+20:06
+And here's an analogy you should have in your head TD learning is to values the V's as Sarsa is to the Q's.
+20:10
+So it's basically if I stopped here and said go derive TD learning, you should actually be able to do it if you think about it hard enough.
+20:20
+Um, but I will do it for you. So salsa.
+20:32
+Remember? Cue values tell you good how good each action is.
+20:37
+And in TD learning the values tell you how good states are.
+20:42
+And this is enough because you know where actions take you. So you don't have to wonder how good is this action.
+20:46
+Well, you can just assess the state that you end up in.
+20:53
+So now everything's going to be hopefully sort of familiar. We're going to use function approximation in general V theta s which is going to
+20:58
+be some let's say a neural network um that takes state and returns some value.
+21:08
+So this is also known as a value network in reinforce deep reinforcement learning.
+21:15
+Last time we did q theta s.a. But you can do v theta s.
+21:21
+It's even simpler. So now, on each piece of experience.
+21:27
+So you were in state, you took an action, you got some reward and you end up in a new state.
+21:35
+Um, my prediction of the value of this state is v theta state.
+21:39
+But this little piece of experience tells me something new.
+21:48
+It tells me that I got this reward, and I'm going to use bootstrapping and say I get.
+21:53
+I'm also going to get a discount of the value of this state, whatever that might be.
+22:01
+Okay. And if I'm at the end, then it's just r rt.
+22:09
+So now I have this target I have a prediction. The natural thing is to form the squared difference between these two called a loss function.
+22:15
+Um here I'm introducing this notation SG to mean stop gradient, which means that target is treated as a constant.
+22:24
+I'm not differentiating through to v theta.
+22:33
+So we talked about this before. In PyTorch you just detach the target and then you take a gradient step on the loss function.
+22:37
+Okay. So to kind of iron this out a little bit more.
+22:51
+So you take the parameters of your value network.
+22:58
+And then you move it in the direction of the target.
+23:02
+And in general you also have this the gradient of the actual value function.
+23:06
+So this is basically what you would see in regression. Okay.
+23:14
+And it's just flesh it out even more if you have indicator features, which means that you have a parameter per each state.
+23:20
+So this is tabular TD learning. Then the update looks like this.
+23:28
+This is just one. Okay.
+23:34
+So um so let's implement this for the kind of lookup table version.
+23:45
+So flaky Dram. Suppose that the agent walks walks and then takes a tram.
+23:55
+So um what happens on Get Action.
+24:00
+This is actually similar to what we did with SARS.
+24:04
+So when you have git action you run epsilon greedy.
+24:08
+Sometimes you with probably epsilon you use exploration policy with probability one minus epsilon.
+24:12
+You invoke the best policy according to your values.
+24:19
+And then here in pi Before we have Q values.
+24:23
+Now we only have V, right? But remember the recurrence that allows you to compute q from v.
+24:28
+So we're going to do that here. So we're going to consider all possible um actions and successors.
+24:34
+And the q value of the action is u sum over probability of that transition times the reward plus the discount of the, the um the future value.
+24:42
+Um, and then you compute all the Q values for each action.
+24:56
+And then you take the action with a maximum q value.
+25:01
+Okay. So this is how you would compute the policy if you only had V's.
+25:07
+You just have to temporarily compute these Q's by essentially doing a kind of
+25:15
+a little one step simulation of what would happen if you took each action,
+25:22
+and then you take the action with the highest Q value.
+25:27
+Okay. All right.
+25:37
+So in incorporate feedback, you look at the prediction um, of according to your v value.
+25:41
+And then you look at your target which is immediate reward plus discounted of your bootstrapped estimate of the the value of the next state.
+25:50
+And then you update. So in the direction of um, target away from predicted at some learning rate.
+26:00
+Yeah. So it looks like we're using the reward to calculate the um, the, the, the value of the state is this reward,
+26:13
+the evaluation heuristic that we said we had at the start like how are we getting
+26:21
+that reward and what's the relationship to the evaluation jurisdiction process?
+26:25
+Yeah. Okay. So the question is what is this relationship between this reward and the evaluation heuristic.
+26:30
+So I haven't talked about the evaluation heuristic here explicitly.
+26:36
+So this reward is as you're playing the game while reward you would get um this is uh and in the
+26:41
+case of games remember the reward is basically zero up until you either win or lose the game.
+26:48
+So this is like kind of the actual real signals that you get from the the real world and the valuation heuristic.
+26:57
+Uh, just a spoiler is this is actually going to be my eval function, because the evaluation heuristic is trying to assess how good the state is.
+27:06
+And that's exactly what TD learning is trying to do.
+27:17
+Okay. How would this work then for chess where you don't know if you win or lose until the end?
+27:22
+Like, what reward could we possibly be using? Right?
+27:27
+Okay, so the question is for chess and most games you don't get any reward until you get to the very end.
+27:30
+So this is going to be zero. But this is going to be something right.
+27:39
+So what. And this count is generally one. So basically what is is happening is that you're going to play out a game and then
+27:46
+you're going to at the very end you're going to say you're going to get some reward.
+27:57
+It's going to be plus 1 or -1. And then you're going to update that v value of the n state to be.
+28:03
+Oh okay, I guess I lost the game here. And then basically what this does is that um well I guess if you were working backwards then you
+28:09
+would basically propagate that minus one to all the states that you kind of visited along the way.
+28:20
+Right. In practice, you're going forward so you wouldn't actually update it until maybe the next time.
+28:29
+But if you the idea is that the first time you play the game, the only the end state gets a value,
+28:34
+and then the next time maybe the state before it gets some some value and so on and so forth.
+28:41
+And of course, if you use your neural network, the values of all the states are constantly changing because all the,
+28:50
+um, the parameters just govern every single state.
+28:56
+Yeah. So the value states are changing from the n.
+29:01
+That means the target is also changing continuously. Right.
+29:06
+Um, the yeah, the values are changing.
+29:10
+The target is just computed for this particular piece of feedback in the next iteration, so we keep on doing well.
+29:12
+Next. The next iteration you're going to see completely different states and rollouts.
+29:22
+So you're going to compute the target for whatever you saw. Yeah.
+29:25
+The only thing kind of linking all of these experiences together is the V function.
+29:31
+And in the tabular case v will is sort of a memory of I visited a state and is it good or bad.
+29:39
+Right. And basically this bootstrapping update says well how good I am right now is um, is basically related to how good the state I end up in as.
+29:49
+So intuitively you can for games, you can think about as like kind of propagating the either good or bad,
+30:06
+sort of backwards from the end states into the the initial stage.
+30:12
+If you think about this, this is also kind of what's happening when you do like kind of the mini Max or any sort of recurrence,
+30:19
+you're sort of sort out the leaves and you're sort of propagating back to the root.
+30:25
+Um, in search,
+30:30
+you're doing sort of exhaustively for every state this is you're doing it sort of like for only the kind of the rollouts that you experienced.
+30:33
+Yeah. Good questions. Any other clarifications?
+30:44
+Okay. Okay.
+30:52
+So so to summarize, TD learning, um estimates the value of states from experiences.
+30:57
+It is on policy. So it's estimating the value of that policy that you're you're acting under and it uses bootstrapping,
+31:10
+which means that it's looking at the media reward plus a one step kind of look ahead
+31:19
+on the future utility based on also your estimate and updating the the value there.
+31:25
+And importantly, you need to know the MDP to act and by MDP in the context of games.
+31:32
+It means that you know the rules of the game. Okay so so for games let's specialize a little bit more.
+31:41
+TD learning works for MDPs. So in games um, the transitions are just deterministic uh given by the successor function.
+31:56
+There's no utility until the end of the game. And there's two players the agent and the opponent.
+32:07
+So typically when you apply reinforcement learning for games,
+32:14
+you do something called self play where both the agent and the opponent are going to use the same value function, right?
+32:17
+Because the utility of the agent is simply minus the utility of the opponent.
+32:25
+So the only difference is that the agent is going to maximize the V and the opponent is going to minimize.
+32:31
+So given a value function that you've learned, the agent policy is going to look at all actions.
+32:40
+Look at the value of the successor states and choose the action that gives you the highest value.
+32:50
+And the opponent is going to do the opposite.
+32:57
+It's going to look at all the actions, the values of the successor states, and then take the action that gives you the minimum.
+32:59
+So in this way, if you have V, then that gives you the agent and the opponent.
+33:07
+and then when you play the game, you just roll out with the agent and the opponent.
+33:14
+So this is sort of like a online minimax where um, instead of for every state in minimax,
+33:20
+you're doing the max and then the min and the max kind of exhaustively.
+33:28
+You're basically saying the policy is going to do max, and then the opponent is going to upon policy is going to do min,
+33:33
+and you're going to just play the game, and then that's going to give you a rollout.
+33:42
+And then you could update V theta. Okay.
+33:47
+All right. So let's walk through some examples of this. So backgammon is of historical significance which I'll talk about later.
+33:55
+Um so here's it's a very classic game. I don't know if how many of you played back on me before.
+34:05
+Um, probably some small fraction, but it's a board.
+34:11
+There's two players, in this case red and white. Red. White has some pieces, red has some pieces.
+34:15
+And each player is trying to move all of their pieces off the board.
+34:21
+So white is basically trying to take all the white pieces and go around counterclockwise and move the white pieces off the board.
+34:24
+Red is trying to go the other way and move all the pieces off the board, and the dice determines how many places the player can play.
+34:34
+So you roll to die. And if you roll a three and a five, the white suppose it's White's turn.
+34:43
+Then it can move. Take a piece, move one of the dice numbers, and then move the other dice numbers.
+34:49
+Or it can move, um, you know, two different pieces according to the three and a five.
+34:59
+And then there's some other rules that say if you land on a.
+35:07
+These are called points. These triangles with one opponent piece.
+35:13
+Then that piece is moved to the bar, which means that the opponent has to start over with our piece.
+35:18
+And if the opponent has two pieces, then you cannot.
+35:24
+The opponent cannot land there.
+35:29
+So in general, you single pieces are kind of considered dangerous because someone can land on them and they have to start that piece over.
+35:30
+But if you have, you can have safety in numbers. Okay, so the game has randomness here.
+35:38
+So if you draw out the the schema for the game, it looks something like this.
+35:48
+So you first roll a dice. And remember the randomness is going to be represented by these kind of chance nodes.
+35:54
+It's a fixed policy that gives you, you know, one through six.
+36:01
+Um I guess there's two dice. So I guess it's, you know, two days worth of randomness, and then it's an agent's turn.
+36:06
+Agent moves, and then you roll the dice for the opponent, and then it's opponent's turn and so on and so forth.
+36:14
+Okay. So, um, in this case we're going to learn Pi agent and pi op.
+36:21
+And of course you don't learn the dice, the dice, the dice.
+36:28
+Um, and it's fixed. So, um, notice that here this is not a strict Pi agent.
+36:32
+Uh, pi op situation, there's randomness.
+36:43
+But hopefully, as we've talked about last time, all of this is just kind of recurrences with different number of players.
+36:46
+And some of the policies are fixed.
+36:53
+So if I hand you any sort of game with a sort of a different, um, you know, combination of players and randomness, hopefully it wouldn't surprise you.
+36:55
+All the algorithms are basically the same. Okay, so here is one example of a value function that you can construct.
+37:04
+So um I'm going to define a feature vector for a state.
+37:15
+So here's a simplified board just to give you an example.
+37:20
+So features are going to capture properties like very low level properties of the board.
+37:25
+So for example the number of O's in column zero.
+37:31
+So is that equal to one. And that's a true.
+37:35
+So that's a one number of OHS on the bar. So that is one fraction of OHS removed I have half of them removed.
+37:39
+Um number of exes in column one. Um is I equal one.
+37:46
+That's a one. If number of column x is in column three, is that equal to three?
+37:51
+That's also a one. Um, there are also features, for example a number of exes in column two.
+37:56
+Column three equals zero. That would be a zero because that's False.
+38:02
+And is it all turn? That is also true. Okay, so I have a bunch of these features stacked into this vector phi of S.
+38:07
+I can define a linear value function or an MLP and then I can apply TD learning.
+38:16
+Okay. So that's the way you would apply reinforcement learning to a game.
+38:24
+You would first look at the state of the game. You would define some sort of feature vector.
+38:29
+Usually it's you know if you're especially if you're using neural networks, you don't have to work too hard.
+38:35
+You just define some basic properties.
+38:41
+And then you do rollouts and you learn the parameters of the value network, which in turn gives you both your policy and also the opponent's policy.
+38:44
+Okay. So this also, I mean gives you just to emphasize the power of the value function.
+38:58
+Right. Because the agent and the opponent are two two policies.
+39:04
+But it's really one thing that you have to learn, because if you can know how good states are,
+39:11
+then that gives you both optimal play for the agent and the opponent.
+39:16
+Okay. So just a bit of historical context.
+39:25
+So the idea of applying reinforcement learning to games has been actually quite developed since the 50s.
+39:30
+So in 1959 Arthur Samuel developed a first checkers program to actually use self play to play.
+39:37
+So this is quite remarkable because, you know, there were barely computers in 1959.
+39:46
+Um, here, of course, you they had to use very, uh, smartly chosen features.
+39:52
+There are a lot of hand engineering and using a linear evaluation function because, you know, compute was not an abundant kind of resource.
+39:58
+Um, they use alpha beta pruning and then search heuristics, and it actually reached a level of human play that probably could beat me.
+40:07
+I'm not very good at checkers. And they ran it on nine kilobytes of, of memory.
+40:16
+So imagine that. So backgammon is actually a very interesting historical example in 1992 um to Sorrow's TD Gammon um program also use self play.
+40:23
+It learned the weights by playing itself repeatedly a million times more compute in 92 than 59.
+40:39
+Um, here you used very simple features a neural network and no intermediate rewards,
+40:45
+meaning that you only give it signal to learn based on whether you won or not.
+40:52
+And it reached a human level. Uh, Expert level of play and actually provide new insights into to openings.
+40:59
+So even in 1992, we had human level game playing agents based on TD, TD learning.
+41:10
+And today you can just probably easily implement this and be your friends at TD Gannon.
+41:18
+I mean TD a backgammon rather. Um, and then of course a famous example, which I think is more in recent memory.
+41:24
+AlphaGo. Uh, AlphaGo was 2016. Alpha goes zero.
+41:34
+2017 is perhaps more, um, interesting because it was learned completely by self play over almost 5 million games.
+41:40
+Um, again, the feature is very simple. Um, use a deep neural network.
+41:49
+Um, no intermediate rewards. And uh, Monte-Carlo tree search,
+41:54
+which is something that we won't have a chance to to talk about and beat basically all the best humans and provided new insights.
+41:58
+Okay, so um, with that, I'm going to conclude the the TD learning section.
+42:15
+Um, any questions before I move on? Yeah. Uh, it plays by itself, right.
+42:21
+And if you're using the same policy, can the reinforcement learning be stuck in the loop where the game no one wins ever?
+42:28
+Like, for, uh, like complicated games, like math, because it could go back to the previous state also.
+42:34
+So so the question is like, uh, if the game, the, um, you're just playing itself, like, how does it actually get better?
+42:42
+Could it just get stuck? Like, imagine two kids just playing chess. It's harder to imagine that there's suddenly become grandmasters, maybe into a.
+42:54
+Well, maybe if they play 5 million games, they would. But, um, so I think that you could view it two ways.
+43:02
+One is that, um, mathematically, you roll out the game, there is signal, right?
+43:10
+You get data on if this sequence of events happen, someone lost the game or someone won the game.
+43:16
+And you do learn information that improves your estimates of the V function.
+43:23
+And if you can get a really good V function, then you do get really good.
+43:29
+Um, it is perhaps not obvious even today.
+43:34
+I think that why this works so remarkably well, because, um,
+43:39
+just the same way that why does optimizing neural nets use huge neural nets using stochastic gradient descent,
+43:43
+where you could get stuck in local optima? Why does it work? Um, that is an empirical observation.
+43:49
+And I guess the universe being kind of more friendly than we might expect.
+43:53
+Okay. So next I'm going to talk about simultaneous games.
+44:02
+I'm going to move away from this turn based world and also go beyond zero sum.
+44:07
+Okay. All right. So so the classic non turn based game which I think there was a question about this on Tuesday is rock paper scissors.
+44:14
+Okay. Because if you play rock paper scissors the whole point is that both of you are playing at your action at the same time.
+44:29
+Otherwise it really doesn't work. Um, and so here's a question.
+44:36
+Can you still play optimally? Rock, paper, scissors if you reveal your strategy?
+44:43
+Okay. So obviously if I say, hey, I'm going to play rock, then, you know that's not going to work so well.
+44:51
+But you know, but maybe there's another strategy that's not rock.
+44:59
+So how many of you think you can still play optimally if you reveal your strategy?
+45:03
+How many of you think. No. Okay. So it's split.
+45:08
+All right. So we'll find out. Um, so here for tourniquets games, we have this nice minimax, uh, you know,
+45:12
+principle where you have these max nodes that maximize the value and the min nodes that minimize the value and the alternate between max and min.
+45:21
+Um, in simultaneous games, you can't do this right, because the two players are moving at the same time.
+45:31
+You can't draw this both triangles on top of each other. It doesn't.
+45:38
+It doesn't work. So the game tree idea breaks down.
+45:42
+All right. So what do we do. So let's just define some things to get started.
+45:46
+So first we're going to consider zero sum games. But there are going to be simultaneous.
+45:52
+So here is an example game. Um, how many of you have heard of Two Finger morra?
+45:59
+Probably no one. Oh. You have. Okay. All right.
+46:05
+Um, the. So. Okay. You have two players, A and B, and they're going to simultaneously choose either to show one finger or two fingers.
+46:09
+If they both show one, then B gives a $2.
+46:21
+And if they both show two, B gives a $4.
+46:26
+And otherwise, if it's a two and a one or a one and a two, then A gives B $3.
+46:32
+Okay. So you think about this a bit and you say, well what's the strategy here.
+46:40
+Well A clearly wants the same number of fingers as B and especially wants it to be two fingers instead of one finger.
+46:47
+But if A says I'm just going to play two fingers, then B is clearly not going to do that and B is going to play one finger.
+46:56
+And then so you get into this kind of cyclical reasoning.
+47:02
+So how do you how do you do this. Well although you think about the strategy I'm going to ask you guys to, to play it.
+47:09
+So at some point. So um, but some notation first.
+47:16
+So a single move simultaneous game involves two players.
+47:21
+Let's call them A and B, Alice and Bob if you will.
+47:26
+And there's a payoff matrix which specifies the utility for every pair of actions that each player could play.
+47:28
+So v a, b is a number which specifies the payoff given that player A plays little A and player B plays little B,
+47:39
+this is zero sum, which means that A's utility is v a, b and B's utility is minus that.
+47:50
+And notice that there are no states. There's just each person takes one action and then we're done.
+47:56
+Okay. So here's what the payoff matrix for two finger morra looks like.
+48:03
+And everything is going to always be with respect to the player a so A's utility.
+48:07
+So if both play two fingers, that's a two. Both play two.
+48:14
+Sorry. Both play one finger. That's a two. Both play two fingers. That's a four.
+48:19
+Otherwise it's a minus three. Okay.
+48:23
+Um, and in code I'm. For the purposes of this lecture, I'm just going to have a next dictionary that gives me the, the utility of A and B.
+48:30
+Okay. So a bit of terminology here. Before we called a solution to a game of policy.
+48:40
+Now in the context of game theory we're going to call it a strategy.
+48:46
+Um so a pure strategy is a deterministic policy that is just an action.
+48:51
+It's like play rock. That's a pure strategy. A mixed strategy, otherwise known as a stochastic policy, is a probability distribution over actions.
+48:55
+I'm going to denote this as pi of a. Okay.
+49:05
+So here are some example strategies. So always one.
+49:10
+That means I'm going to write this in a few different ways. So the probability of one is one and the probability of two is zero.
+49:15
+So if I don't specify something I'm just going to assume it's zero.
+49:25
+And I'm also going to write this as a vector where the first element is pi of one and the second element is pi of two.
+49:28
+Okay. So always two would be I'm going to place probability one on action two two fingers.
+49:38
+And then that's going to be noted at zero one And then uniform is going to be 5.5 on 1.5 on two, and it's going to be 0.5.5.
+49:45
+Okay. So these are example strategies I could use. And then given a game I can talk about game evaluation.
+49:58
+So the value of a game where player A plays strategy pi a and player B plays strategy pi B is going to be the sum over all possible pairs of actions.
+50:08
+The probability that those actions are chosen times the value given those actions.
+50:21
+Okay. And we're assuming that A and B are independent people so they're playing independently.
+50:29
+Okay. So if let's say pi A plays your uniform and pi B also plays the uniform, then here's my payoff matrix.
+50:37
+I'm going to write Pi biz strategy above as over the columns and pi a strategy over the rows here and then the the value of this game.
+50:47
+If you like matrices, it's basically pi a transpose v pi b.
+51:01
+But if you don't like matrices, we can step through the code.
+51:06
+And it's basically while you consider all possible actions A and the probabilities, all actions B and their probabilities.
+51:10
+And then you just add this sum up the probability times the probability times the value.
+51:19
+Okay okay. So the value of this game is zero because it is basically uniform average over all four possible outcomes.
+51:30
+And you can check that the average of these is zero. Okay.
+51:39
+So suppose you um, have a policy?
+51:45
+Sorry. Strategy. Pi. A is always choose one and pi be is uniform.
+51:51
+So then here what we're doing is just taking the average over these top rows.
+51:58
+Because zero there's no probability that you're going to end up here. And that's going to be the average of two.
+52:03
+And minus three is -0.5. Um if A always chooses two then what's the what's the value.
+52:08
+0.5 right. Because that's the average of minus three and four.
+52:25
+And then what about if A chooses uniformly and then B always chooses one.
+52:30
+Negative 0.5. Okay. So I think you get the idea. All right.
+52:40
+Any questions about the setup notation. What a game is.
+52:46
+What a payoff matrix is. What strategies are.
+52:51
+Okay. So now how do you come up with optimal strategy.
+53:06
+So maybe we can try this out. So maybe find a partner near you and play a few rounds and think about what your strategy should be.
+53:11
+Okay I'll give you maybe two minutes to do this. Because this auditorium is the most amenable for this, but.
+53:24
+I'll give you the payoff matrix just so you have a reference. So.
+53:43
+Anyways, so I'm going to be right.
+53:56
+You are. You.
+54:00
+Are you? Well, you don't know if I will.
+54:17
+Because I don't know if you do. Yeah. Yeah.
+54:23
+But. Right. But the thing is that I might get right.
+54:27
+So you got that. All right. But I didn't know that.
+54:31
+Okay, maybe another 30s. And then we'll regroup. So, you know, I don't know.
+54:38
+I suppose I tell you, I don't believe what I tell you.
+54:46
+Here's the problem more than you do. Okay. What do you call that?
+54:54
+Okay, let's let's wrap it up. If we look at 50%, then for me, it's like, I just want to do one thing because I want to work on it.
+54:58
+Okay. Let's let's come together. Did you guys actually play or did you just talk to try to determine.
+55:12
+Okay. All right. Okay. So, um, here's the problem, right?
+55:19
+This is not I would. Okay. Actually, how many of you have any learnings from this process?
+55:27
+Anyone? You have a good idea of optimal strategy? Yeah. I mean, optimal.
+55:34
+My optimal strategy depends on what I think the other players optimal strategy is.
+55:38
+Yeah. So your strategy in general depends on the outdoor strategy.
+55:43
+But I want the minimax. Suppose your opponent is really good. The plain the optimal.
+55:47
+What would you do. I think it also depends on what they tried last time.
+55:52
+So I will try I see so um it also depends on what they tried last time.
+55:58
+So that's a good point. In this game you have to assume that there's just one shot.
+56:03
+There's no memory. I mean, it's hard to do in real life, but you just kind of raise your memory.
+56:07
+But there's only mathematically works if there's no no memory here.
+56:12
+Yeah. I'm not sure if I did the math right, but I think you get I think you get a Nash equilibrium if you have a two thirds probability of one.
+56:16
+Hmm. Okay. Nash equilibrium. We'll get we'll get to that.
+56:24
+Okay. Let's let's see. Two thirds and one.
+56:28
+Okay. Well we'll see. All right. So the thing is that we have this function here.
+56:31
+And player A wants to maximize a play, or B wants to minimize it, and they want to do it simultaneously.
+56:38
+So you kind of get into this kind of traffic jam. Like, you know who?
+56:45
+It's a sort of a grid, a deadlock. So you just have to let let's just you have to let someone go first.
+56:49
+Let's say for now, right? Like, remember, when you're young, you're fighting with your sibling.
+56:57
+You know, eventually someone has to let go. Otherwise you're just going to be there all day long.
+57:02
+Okay. So let's first consider pure strategies.
+57:06
+And let's say a goes first okay. This is not two finger morra.
+57:11
+It's a much more boring game. But, um, let's let's see what we end up okay.
+57:15
+So player A chooses 1 or 2, player B chooses 1 or 2.
+57:20
+And then I'm going to write the values here. So if player A goes first um then let's see then player B knows what player one did.
+57:24
+So if in this case well player B is always going to choose the opposite number.
+57:35
+So player A ends up with minus three no matter what.
+57:41
+Okay. All right. What if player B goes first.
+57:46
+So then player B or so player A knows what player B does.
+57:51
+And then in this case um player A can match the number of player B and get either 2 or 4 with one finger or two fingers.
+57:56
+And then player B remember is going first.
+58:09
+But he's he's like, okay, I know what player A is going to do.
+58:12
+So clearly I'm going to play one finger right.
+58:16
+Because I'm player A is going to maximize. Okay.
+58:19
+So notice the values here are different.
+58:26
+And in particular um player B going first produces a larger value than player A going first.
+58:31
+Okay, so there is this, uh, proposition here that says going second is no worse.
+58:39
+It's and can be better in this case. So mathematically, this is what's written here,
+58:49
+is that Max a min b is equivalent to kind of A going first and B being able to kind of depend on a and min b max a is a going second.
+58:54
+And then so in this case in general this going second is going to be an upper bound on going first.
+59:13
+And in this case it is true that minus three is less or equal to two.
+59:21
+Okay. So in for pure strategy um, you know going first and going second really kind of matters.
+59:27
+So now let's consider mixed strategies. So let's say a goes first.
+59:36
+Okay. This part is going to be a little bit kind of involve. So kind of bear bear with me here.
+59:41
+So suppose that A plays this mixed strategy.
+59:46
+So you're just going to randomly choose between 1 and 2. Okay.
+59:50
+So what is the optimal strategy for player B.
+59:54
+Okay. So here is the payoff matrix. So A is going to randomly choose between these two rows.
+59:59
+And B is going to play some distribution that we're trying to optimize for.
+1:00:07
+Okay. So this is just like writing out the math for what the value of the game is.
+1:00:14
+Um so let's just plug in pi a equals 50 over 50, which means I'm just going to average these two rows.
+1:00:19
+So average of two and minus three is -0.5. Average of minus three and four is Point five.
+1:00:27
+Here's the math for that. Okay, so given this, what should player be do?
+1:00:35
+What is the optimal pi b? So remember player B wants to minimize.
+1:00:41
+Always one right. So anything else is going to mix in part of this value.
+1:00:51
+So. Player B should always put all the probability mass on one okay.
+1:00:57
+In particular. Pi b one equals one.
+1:01:02
+So notice that this is a pure strategy. And this results in the value of -0.5.
+1:01:07
+So here's a general. Another second general proposition is that in general the second player can always play a pure strategy.
+1:01:14
+And that's optimal. Okay. So let a pi a be any mixed strategy.
+1:01:22
+It could be 0.5.5. It could be deterministic. It could be 0.7, um, 0.3.
+1:01:30
+Then this minimum is attained by a pure strategy, and you kind of just can kind of see that this is just a weighted combination, weighted average.
+1:01:37
+Um, so it's you're going to end up with two values and whichever value is smaller, PB should put mass on.
+1:01:50
+Now there's also a special case. If they're the same then it sort of doesn't matter.
+1:02:01
+You can put any distribution um or and it's fine.
+1:02:06
+You get the same value. But the point is that in particular you can also choose one or the other.
+1:02:09
+Okay. So now let's generalize this a bit more.
+1:02:18
+So suppose instead of 50 over 50 pi applies probability p on choosing one and probability one minus p on choosing two, and then B is going to chew.
+1:02:20
+Pick an action. Okay. And here I've written down, um, the possible actions of player B because of that proposition.
+1:02:33
+It can be a pure strategy. So without losing any generality, I can just assume I'm either choosing one or either choosing two.
+1:02:42
+Okay. So I'm going to use this variable p to denote pi a of one okay.
+1:02:53
+So I'm going to do the same calculation now with just a variable instead of 0.5.
+1:03:00
+Yeah. So we got the out of the leaf nodes.
+1:03:05
+Yeah. Where are the leaf notes. I'm going to explain that. Yeah I'm going to derive that now.
+1:03:10
+Okay. So um, remember before I just took a uniform average over the two rows to capture the fact that pi A had played a mixed strategy?
+1:03:16
+Now I'm going to take a weighted average where P weights the first row and one minus p weights the second row.
+1:03:26
+And then I can compute these values where I have p times two plus one minus p times minus three.
+1:03:33
+And if you do the math that gives you £0.05 minus three.
+1:03:45
+And for the value if player B place two, this is going to be p times minus three plus one, minus p times four.
+1:03:49
+And that's going to give you four -£0.07. Okay.
+1:04:08
+So this is the value of if p a place p one minus p.
+1:04:14
+And now I have to figure out what pipe it should be.
+1:04:25
+So let's actually visualize. Uh, so pi okay.
+1:04:31
+Given this, player B is going to choose whichever one is smaller, right.
+1:04:35
+And so the the value of this game is going to be the minimum.
+1:04:44
+Phi p minus three and -£0.07 plus four.
+1:04:49
+So I'm just computing the value of the game. So this is what a graph of this what this looks like.
+1:04:58
+So the value of the game for player A if player A places the mixed strategy.
+1:05:07
+P minus p is given by this this graph okay.
+1:05:14
+Where um this is £0.05 minus three is this.
+1:05:19
+And that corresponds to B plane one and minus seven.
+1:05:24
+P plus four is this line which corresponds to be plain two.
+1:05:30
+And then the lower envelope is the min over these two functions.
+1:05:35
+So over here um b plays one is smaller.
+1:05:41
+So the value of b plane one is smaller than b plane two.
+1:05:47
+So I'm choosing um this £0.05 minus three.
+1:05:52
+And over here seven -£0.07 plus four is smaller.
+1:05:56
+And we're going to choose action two here. Okay.
+1:06:02
+All right. So then the next step is to say what does player A do.
+1:06:09
+Player A is going to choose P to maximize the minimum.
+1:06:17
+Okay. So formally this is written as max over p of remember, this is the value of the game given player A chooses p one minus p.
+1:06:24
+And what is this? This is basically player A would say I want to choose this point, right?
+1:06:39
+Because that Max is my my value.
+1:06:45
+If I choose this point, then player B is going to choose one and I'm going to end up here if I choose over here, player B is going to choose two.
+1:06:48
+If I choose this point, then no matter what player B does, I'm going to get this particular value.
+1:06:58
+So the minimum is maximized when the two lines cross. And you can just solve this simple equation.
+1:07:05
+You set £0.05 minus three equals minus P7P plus four.
+1:07:12
+And then you get that the optimum is seven out of 12 which gives you a value of minus one over 12.
+1:07:18
+Okay. So this says that if player A goes first.
+1:07:31
+The optimal mixed strategy is to put problem with probability 7/12.
+1:07:38
+Choose one finger and probability 5/12 choose two fingers.
+1:07:44
+Okay. So how many of you use that strategy okay.
+1:07:51
+Well next time next time. All right. Any questions about this so far.
+1:07:56
+Yeah. Sorry this is really counterintuitive. Does it player A wants when they win to win with two fingers up.
+1:08:01
+So doesn't player A want to win with two fingers. Um yes in ideal world.
+1:08:09
+But player B is not going to allow that always.
+1:08:15
+So this sort of reflects a little bit of the intuition that, like they do want two fingers.
+1:08:22
+That's why it's over half right. But if you if you go too far, remember if P is too large then player B is just going to choose.
+1:08:29
+Um sorry. Sorry to choose two fingers.
+1:08:42
+Actually, never mind what I said. Um, P being greater than half means more probability on choosing, uh, finger one finger.
+1:08:47
+So I agree. It's not intuitive to me either, but, you know, the math works out.
+1:08:55
+Yeah. Are we looking at a strategy or plan B strategy for those seven?
+1:09:02
+This is Player A's strategy and this is like the optimal player.
+1:09:08
+Yeah. So if you remember this diagram player A chooses p one minus p.
+1:09:12
+That's its strategy. And then player B is going to have to respond.
+1:09:18
+Okay, but we're not done yet. This is just if player A goes first.
+1:09:27
+Okay. What happens if player B goes first. So this is going to be the same sort of calculation.
+1:09:32
+So we'll just do this again. Player B is trying to minimize it plays probability p one minus p.
+1:09:38
+And then player A without loss of generality can play a pure strategy.
+1:09:45
+And then if you look at the payoff matrix now I'm waiting the columns by p and one minus p.
+1:09:51
+And then if I compute the the value if a plays one and the value of a plain two, I get this function.
+1:09:59
+And remember player A, um plays a picks the action.
+1:10:14
+Sorry. This should be. I think. Player. Uh oh.
+1:10:20
+Yeah. So player A is going to pitch the action that maximizes value. So this is the value.
+1:10:25
+If player B chooses p one minus p of of the game.
+1:10:30
+And now the curve is inverted because now player B is going first.
+1:10:35
+So player B is going to choose a p. And player A is going to choose either one or sorry 1 or 2.
+1:10:41
+Okay. And to maximize. So that's why it's this of a of upper envelope.
+1:10:52
+And then player B is going to choose the p that minimizes the maximum.
+1:10:58
+Okay. So that is going to be this point. And again you can compute this.
+1:11:06
+The two lines cross. And that's also it ends up being 7/12.
+1:11:11
+And it gives you a value of Minus one. 12. Close.
+1:11:16
+Yeah. Okay. So what do we learn from this?
+1:11:23
+So if A goes first, the value of the game is minus one 12th.
+1:11:27
+If B goes first. The value of the game is also minus one 12th.
+1:11:33
+So this is it turns out that this is not a coincidence.
+1:11:41
+Um, but but before we talk about this, any questions?
+1:11:46
+I mean, I went through this fast, but it's really the same kind of calculation, so.
+1:11:51
+Yeah. Can you go over, like, the max min max ordering and how that correlates with those first and second?
+1:11:57
+Yeah. So the question is regarding max and min corresponding who goes first.
+1:12:04
+Uh, let me see if I can. Go up here.
+1:12:09
+Okay. So when I have Max a min be, whatever player I put first is the player that goes first.
+1:12:17
+So if I have min be max a, that's a player be going first.
+1:12:28
+How does that explain that? More like how do we know that player B is because this is the first time.
+1:12:33
+Yeah, it's just the first one. So you have a min a max over B max C.
+1:12:41
+So it's basically the order in which you go is like you're evaluating the max p of something before you can do anything before you do.
+1:12:50
+Yeah. Okay. So so maybe the question is. If you evaluate it, you kind of do this inner thing first and then you do the other thing.
+1:13:03
+So in what sense is player be going first. Maybe the way to think about this is look at the tree.
+1:13:14
+So if you look at the tree, the first move is the person who goes first.
+1:13:20
+Right.
+1:13:27
+But when you compute the values of the tree, you start at the leaves and you compute this value which corresponds to kind of this inner maximization.
+1:13:27
+And then you compute the root which corresponds to this outer.
+1:13:38
+Minimization. Yeah. Okay.
+1:13:45
+So there is a very, very famous theorem called the minimax theorem by John von Neumann from the 20s.
+1:13:52
+And this says for any simultaneous two player zero sum game with a finite number of actions, here we have two actions, but it applies to any number.
+1:13:59
+It could be 100 max over pi a min over pi b is equal to min pi by max pi a.
+1:14:07
+So in particular you can switch the order of the min and the max, where importantly, pi and pi b have to be over mixed strategies.
+1:14:19
+This does not hold if pi and pi B are only taken over pure strategies.
+1:14:28
+There's a proof which I want to go through. It's basically this is a linear programing.
+1:14:35
+Use linear programing duality and you can compute the optimal mix strategies via linear programing.
+1:14:39
+Here it was simple enough that we kind of did it by hand, but you can do it more generally.
+1:14:45
+So the upshot of this is that revealing your optimal mix strategy doesn't hurt you.
+1:14:51
+To answer the original question, if you're playing rock, paper, scissors, you can actually just reveal your strategy and that will be the optimal.
+1:14:56
+That is fine. That doesn't hurt you too. Rock paper, scissors.
+1:15:06
+Is everything equally right? Yeah. So for rock, paper, scissors, with your mixed strategy should be one third, one third, one third.
+1:15:10
+I'm just gonna play randomly thinking of that paper review playing field for about two hours.
+1:15:17
+That would work, right? If you review you play a pure strategy, then that won't work.
+1:15:22
+Yeah. This is like I'm going to play rock. Let's go. Um, okay.
+1:15:27
+So for two finger Maura, what we learned is that the optimal mix strategy for player A is 7/12 5/12.
+1:15:32
+And player B is also 712 5/12. And then if you evaluate the game this is minus one over 12.
+1:15:39
+Um, and if you in particular if both players play their optimal mix strategies,
+1:15:48
+if your opponent tries to be smart and change their strategy, you can only do better.
+1:15:56
+In this case, if you have an alternative strategy, I would say okay, 8/12 instead of five 7/12.
+1:16:03
+Um, you notice that this doesn't go down, and if you change your strategy, you can only do worse.
+1:16:10
+There is a sort of this kind of interesting special case that in this case, um, you know, not you didn't do better or worse.
+1:16:19
+You actually stay the same. But this is generally not true.
+1:16:27
+Usually, uh, sometimes you would go actually worse.
+1:16:30
+Okay. So what is what is going on here is just this kind of summarize this whole section.
+1:16:36
+I know this was kind of a long section is the challenge with simultaneous games is you can't use a game tree which is built for turn based games.
+1:16:41
+So then what we said is let's just make a turn based game. But if you do pure strategies, going second is no worse.
+1:16:49
+But it can be, uh, can be better. So that doesn't give you any information about the simultaneous game.
+1:16:56
+And if you have a turn based game, but you use mixed strategies, going first or going second gives you the same value of the game.
+1:17:04
+Um, according to the minimax theorem. So that means that is a solution for the simultaneous game.
+1:17:13
+Okay. Because if it doesn't matter if you go first or second, your strategy is still the same.
+1:17:22
+Then you say that is my strategy. Okay.
+1:17:27
+Any questions about minimax? Okay.
+1:17:34
+I'm going to move on. This is this is, uh, takes a bit of processing.
+1:17:50
+So you might have to go back and review it, but it is really beautiful how it all kind of works out.
+1:17:54
+All right. So let's talk about non zero sum games.
+1:18:00
+So here is the situation.
+1:18:05
+So so far the utility of A plus utility B is zero.
+1:18:09
+But now we're going to consider what happens if people have different utilities.
+1:18:13
+And so you have competitive games which you know if you win I lose and vice versa.
+1:18:18
+You have cooperative games. Um, all players have the same utility.
+1:18:24
+In this case it's just pure maximization. And we can use search to find the optimal strategy in real life.
+1:18:30
+It's somewhere in between. Okay. So there's a very famous kind of game called prisoner's dilemma.
+1:18:37
+Um, so there are two individuals A and B, and uh, the prosecutor suspects they've done something bad and will each ask them,
+1:18:47
+each individually, if they will testify against the other person, meaning that, you know, say that the other person was guilty.
+1:18:58
+If they both testify, then? Well, of course, they're both guilty, and they're usually sentenced to jail for five years.
+1:19:06
+If they both refuse. Um, then maybe they only get both.
+1:19:13
+Get one year, so that's not too bad. Um, and then if one of them testifies, then he goes free and the other one gets a ten year sentence.
+1:19:18
+Okay. So intuitively, both players will want to refuse to testify and you only get one year.
+1:19:31
+But what happens is that if one they both.
+1:19:40
+If I refuse, you could say, well, I'm going to testify against and then I get screwed over.
+1:19:44
+So this is the kind of the the dynamics here. So how do we capture this?
+1:19:50
+Well, we have a payoff matrix now it's going to be one per player where the subscript denotes the value of the of the player.
+1:19:55
+And and so we can visualize the payoff matrix like this.
+1:20:04
+Now, instead of having one number, there's two numbers. If both testify, then both of them get minus five.
+1:20:08
+Assuming years in jail is negative utility, and then if A testifies and B refuses, then A gets off free and then B gets stuck in jail for ten years.
+1:20:14
+And if they both refuse, then both only get one year.
+1:20:29
+Okay, so you can apply von Neumann's minimax theorem because this is not a zero sum game, but you can get still something.
+1:20:36
+So you can get something called a Nash equilibrium. So what a natural equilibrium is is a pair of strategies pi a star and pi b star um,
+1:20:46
+such that no player has an incentive to change the strategy, meaning that the value of uh,
+1:20:57
+According to a, the value that I'm getting at this sort of pair of strategies is at least the value of any other strategy that I would have chosen.
+1:21:05
+So if I'm at this strategy, I have no incentive to just choose another strategy because that's only going to make my value worse.
+1:21:15
+Similarly for B, the value is going to be of at least, um, whatever I can do, uh, by choosing any other strategy.
+1:21:22
+PB. Okay, so this is a kind of a notion of stability.
+1:21:36
+It's, um, you know, it considers one player changing their strategy at a time and saying that this is stable,
+1:21:43
+like people are not going to change their strategies at this point if people are acting rationally.
+1:21:52
+So that is just a definition. Nash equilibrium of a definition.
+1:21:57
+Of course, it wouldn't be an interesting definition if these objects didn't exist.
+1:22:04
+So the the whole point of why Nash equilibrium is so famous is that Nash in 1950 proved that for any game with a finite number of players and actions,
+1:22:08
+there exists at least one Nash equilibrium, possibly with mixed strategies.
+1:22:18
+Okay, so, um, I'm not obviously not going to prove this here, but um, some examples to give some intuition.
+1:22:25
+So two finger morra was this game. It's definitely finite number of players finite actions.
+1:22:33
+And I've just written in terms of payoff for minimax games. Um, obviously the the, the the utility of one player is minus the other.
+1:22:41
+And here's a Nash equilibrium. Both players play 7/12 5/12.
+1:22:50
+And these are kind of the minimax strategies. So generally minimax strategies are Nash equilibrium.
+1:22:55
+But Nash equilibrium is a more general notion. So collaborative two finger morra, which means that, um, you know, uh, everyone is on a side.
+1:23:01
+So in this case, there are actually multiple Nash equilibrium.
+1:23:14
+I could both play one, and then if both play one, then without coordination, I can't switch off, because if I switch off, I'm going to do worse.
+1:23:17
+Both can play two or both can play. Also this, um, this weird, uh, minimax strategy.
+1:23:29
+And then prisoner's dilemma is interesting is that the only Nash equilibrium is both players testify.
+1:23:37
+And this is interesting because this shows you that this notion of equilibrium is not the same as kind of optimality,
+1:23:45
+because this would clearly be a better solution.
+1:23:54
+But it is not a Equilibrium because one of the players can defect and you end up with something kind of worse.
+1:23:59
+And if you of course, if you go here, this is not stable either, because, um,
+1:24:06
+then the player A would choose to testify instead, or a player B would choose to testify.
+1:24:10
+Okay. So just to kind of wrap it up.
+1:24:19
+So simultaneous zero sum games, we had minimax theorem.
+1:24:25
+And there could be multiple minimax strategies.
+1:24:30
+But there's only one game value in two finger modes minus one over 12 simultaneous non-zero sum games.
+1:24:34
+We have Nash existence theorem. And usually there are multiple Nash equilibrium and multiple game values.
+1:24:44
+For example. Here these give you very different game values, but both all three are stable.
+1:24:52
+Okay, so Nash equilibria are stable. A no player wants to change their strategy, but there's not a notion of optimality in an objective.
+1:25:02
+And it's clear because everyone has a utility.
+1:25:13
+And, um, so it doesn't make sense to talk about the optimal utility of because there's multiple utility functions.
+1:25:16
+Um, Nash equilibrium exists. And like I said before, optimality and stability are different notions.
+1:25:26
+Okay, so to summarize here, simultaneous games two players move at the same time with pure strategies.
+1:25:37
+Going second is no worse. Um, for mixed strategies we have the minimax theorem, which tells you that order actually doesn't matter.
+1:25:45
+And, For non-zero sum games, we have the notion of Nash equilibria, but this becomes a lot dice here because they're not necessarily unique.
+1:25:56
+There's no optimality. It's a much weaker notion. But it has also kind of real life.
+1:26:08
+And there's a whole huge literature on game theory and economics which we're barely scratching the surface of.
+1:26:13
+Hopefully this will pique your interest and you can go learn more about it.
+1:26:20
+Okay. That's all.
+1:26:24

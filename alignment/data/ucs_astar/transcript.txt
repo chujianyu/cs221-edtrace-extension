@@ -1,0 +1,1472 @@
+I just figured that was. Awesome.
+2:29
+We got started. I am Marina. For those of you I haven't met.
+2:51
+I'm coming in for Percy today. Um, because he's traveling.
+2:56
+Um, so. Yeah, I'll do my best.
+3:00
+Um, please feel free to ask me any questions or interrupt me during the lecture if anything's confusing.
+3:04
+Okay. Awesome. Okay, so for today, um, this will be our second lecture on search.
+3:12
+Um, so we'll talk about uniform cost search and a star search. Um, so last unit, um, we kind of defined, um, like, why we need.
+3:18
+We kind of thought about, like, why we need search. Um, not just learning.
+3:28
+Um, and we kind of talked about four algorithms for search.
+3:32
+So there were two exact algorithms. Um, exhaustive search and dynamic programing, which can kind of be thought of as like exhaustive search plus,
+3:36
+um, sort of like memoization, where you're keeping track of sort of like intermediate computations.
+3:46
+Um, so these are the two exact algorithms that we covered. Um, and then we also talked about, um, two approximate algorithms.
+3:51
+Um, so best event where you just basically sample, um,
+4:00
+a bunch of different paths and take the best one and beam search where you kind of keep track of like a beam of potential candidates.
+4:05
+And at each iteration, you're kind of pruning.
+4:12
+Um, and like, updating this, um, and all of this, um, basically with the goal of finding the minimum cost path from a start state to your end state.
+4:15
+Um, and the assumption that we kind of like, operated under for last lecture is that none of the graphs that we were searching over had any cycles.
+4:29
+Um, so just kind of like a refresher,
+4:38
+we went through this like tram example where there's a bunch of locations you can walk or take the tram to get to another location,
+4:43
+and you want to reach your destination.
+4:49
+Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles.
+4:52
+Um, so. Yes.
+5:02
+So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles.
+5:06
+We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before.
+5:17
+And we'll go over Astar. Okay. Awesome.
+5:24
+Um, sort of as like a review, um, of what we talked about last time.
+5:28
+Just wanted to go over sort of like the formal definition of search of like of a search problem.
+5:33
+So for a search problem, we have a starting state.
+5:38
+And we also for each state have a set of actions. So this is a set of actions that we can take from state's um.
+5:43
+And each action will lead us to a successor state.
+5:50
+Um, and we also associate with each action going to a particular, uh, successor state.
+5:54
+We also have a cost associated with this. Um, and then we care about basically finding an end state.
+6:02
+So we want to find a solution.
+6:09
+Um, basically the search problem, uh, the objective is that we want to find a solution or a sequence of actions that minimizes the total cost.
+6:11
+Going from your start state to your end state or to a end state.
+6:19
+Okay. And then going back to sort of this travel search problem.
+6:25
+Um, just as a review, um, our problem start state, um, is like the first state here.
+6:31
+Um, and the successors from here are we can take an action of walk to get to two.
+6:39
+Um, and this action will take you to state two associated with a cost of one,
+6:46
+and we can also take the tram, which will in this case get used still to stay two, but this will cost two.
+6:52
+And we can traverse the graph this way and our end state of the goal.
+6:59
+We want to get to the state here. And last time we showed that you can kind of solve this with dynamic programing and kind
+7:05
+of like traverse this like basically graph and like compute like the effect of like cost,
+7:18
+the future cost each state essentially like how from this state what is the minimum cost and method we should do,
+7:26
+we should take to get to our end state. Um, okay.
+7:33
+And then today we'll talk about UX.
+7:40
+Um, so I guess starting with some motivation, um, Well, first try to define like two, sort of like mathematical concepts in search.
+7:43
+We've already seen the future cost. So this is the cost of the minimum cost solution.
+7:55
+Um from your from a particular state to the end.
+8:00
+And then kind of analogously we can define the past cost.
+8:04
+So this is the cost of the minimum cost solution from the start state to some state's.
+8:09
+So these kind of combine to form like your full solution.
+8:16
+Um but these are like the two like partial solutions from like a defined like state's.
+8:21
+So in this like figure let's say your state's then the past cost is like the best way you can get from the starting state to your current state.
+8:27
+And the future cost is how do you go from the minimum cost to go from this state to the end?
+8:38
+Um, cool. Um, okay.
+8:46
+Uh, and dynamic programing that we saw last lecture. The goal of this was actually to compute the future cost for each state.
+8:51
+And one thing to note in dynamic programing is that the future cost of a state actually depends on the future cost of all the successor states.
+8:59
+Right. So we want to kind of take like the minimum over like all the actions that
+9:09
+take you to the next state and then the future cost of those successor states.
+9:13
+So what this kind of leads us to or like how the algorithm actually runs,
+9:18
+is that each successor state must be computed like the future cost of that must be computed before your the future cost of your current state.
+9:23
+Um, so kind of what this means is that, um, like you, when you run backpropagation, sorry.
+9:33
+When you run dynamic programing, it's sort of almost like backpropagation here,
+9:42
+where you kind of start from the end, it's easiest to compute the future cost towards the end.
+9:45
+Um, and you have to compute those. Basically the future cost of those states towards the end of your graph first,
+9:51
+and then that information sort of propagates back up until you, you're able to solve for the future cost of your starting state.
+9:58
+Um, in which case, uh, like basically you finished running the search algorithm.
+10:07
+And, um, so the assumption here is that there are no cycles in your graph.
+10:13
+And, um, I guess as a question, why would this fail if there are cycles?
+10:20
+Um, because essentially it would just keep going in circles without realizing that it's not making progress.
+10:31
+Yes, exactly. Um, more. Yeah. Concretely, um, like essentially, like if you had a cycle, your future cost of your state.
+10:38
+Let's say S prime and S had a cycle, then the future cost of s prime will depend on the future cost of s.
+10:48
+And this kind of will keep going. And sort of this cost is just undefined.
+10:53
+Okay. Okay. So basically to walk through like an example of what I like to think about, like what can we do if we do have cycles in our graph.
+11:01
+Um, so this is like just a really simple like diamond shaped graph that will go through.
+11:14
+And this graph has like basically undirected edges. So you can go from A to B and as well as B to a.
+11:21
+Um so in general it's like kind of unclear like sort of what order we want to process these states in when we're conducting our search algorithm.
+11:28
+Like should we do like a, B, C, d, or we can also do like ACD. Um, there is like sort of like, uh, no, like natural topological ordering.
+11:36
+Um, because there are like cycles in this graph.
+11:46
+Um, so what can we do? Um, well, I guess the answer is, well, um, run uniform cost search.
+11:50
+Um, I guess a show of hands of, like, how many people have seen Dijkstra's before?
+12:01
+Okay, awesome. So those will be maybe a review for a part of the class.
+12:06
+Um, but yeah.
+12:11
+So the only, um, so Dijkstra's algorithm or uniform cost search are, um, like equivalent.
+12:15
+Um, and the key idea here is that we have to operate under the assumption that all costs are negative.
+12:20
+So like all costs associated with these like edges are negative or non-negative.
+12:28
+Um, and um, so this is an assumption we need to operate under.
+12:33
+Um but we are able to handle if there are cycles.
+12:39
+So to highlight two differences between UX and dynamic programing is that instead of computing like future costs,
+12:43
+um, we're actually computing the past cost for each state.
+12:56
+So again, the past cost is like what is the minimum cost path so far that like the minimum cost path to reach each state,
+12:59
+and we're keeping track of that rather than, um, given a state, what is the minimum cost path from that state to the end, which is the future cost?
+13:07
+And the intuition here is that we need like instead of, um, we don't have like a natural topological ordering with cycles.
+13:18
+So we have to process states in order or like one way to do this is to process states in order of increasing past cost.
+13:24
+Um, we'll kind of go over like the high level, like strategy or like intuition, um, for UX first.
+13:33
+Okay. Um, so kind of like, if we want to compute the past cost for each state, we, um, essentially bucket,
+13:44
+um, like our states that we've seen and or not seen into, like three separate buckets.
+13:53
+So the first is a set of explored states, which are states that we've already found the minimum cost path to.
+14:00
+So we've already computed the past cost, um, to everything we've already explored.
+14:07
+And then the idea is like, we can expand from this set of explored states and expand into, like this frontier, um, using in our search algorithm.
+14:12
+So these will be like states that we've seen are connected to the states that we've already finished exploring,
+14:20
+but we're still trying to figure out the best way, the minimum cost path to get to the the states in our frontier.
+14:27
+Um, and then we'll have like, a set of unexplored states.
+14:34
+Um, so states that we haven't seen yet and kind of the intuition here is that we can keep expanding and keep expanding our frontier,
+14:37
+adding states that we've explored from our frontier into the explored set.
+14:45
+And we can keep expanding this until we reach an end state, in which case we're done.
+14:51
+Okay, awesome. Um, so I'll kind of go over.
+15:05
+I think it's easier to understand with like a more concrete example. Um, so we'll go back to this sort of diamond search problem.
+15:12
+Um, I guess looking at the graph, it's like pretty obvious that you want to go from A to B to C to D.
+15:20
+Um, so these are like cost one edges and the other two are cost 100.
+15:27
+So how would you see us work. We'll start from a and the goal is to get to D.
+15:31
+Um. Well, okay.
+15:38
+Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?
+15:43
+So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state.
+15:52
+So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue.
+15:59
+Um, so this priority for each state in this priority queue in our frontier will represent like so far,
+16:09
+what is the minimum cost path we found to get to this state?
+16:16
+And then, um, not only do we need to keep track of that, we also want to keep track of how we got there.
+16:20
+Right? Like so for each state, not only do we want to know like what is so far like the minimum cost path,
+16:28
+the minimum cost to get to that state, but also like where we came from.
+16:35
+And this will like basically at the end we'll show that like if you keep track of this, you'll get the whole path from start to end,
+16:40
+rather than just like getting the total cost at the end of your algorithm, which might not be as informative because you want the actual path.
+16:47
+Okay, um, and then so far we've explored zero states.
+16:56
+So we'll initialize num explored to be zero. Um, and we'll start from our starting state and add this to our frontier.
+17:02
+So a with a zero.
+17:09
+So because it didn't, didn't cost anything to get to a from our starting state because it is our starting state.
+17:13
+So we're here. Okay.
+17:20
+So um, in UX we'll sort of like iteratively, um, sort of move states from our frontier and to our explored set.
+17:24
+So how we do that is we basically remove the minimum from our queue.
+17:34
+Our frontier. So this will be a. So we're going to explore this state a um well like if this doesn't exist.
+17:40
+Like there's also cases where you might not be able to find a solution. But we should for this one.
+17:49
+Um, so we're starting from a um,
+17:54
+and we can increment like saying that we're explored a because we've removed this from our frontier and we check that it's an N state and this is not.
+17:56
+So what do we do? Um, okay.
+18:05
+So from a the idea is that we'll basically look at all the places we can go from each state and update,
+18:10
+like keep track of like the minimum cost path to get to all of these other states.
+18:18
+Um, so for example, for a we can get to a B so we can go from A to B.
+18:22
+Um, so our successors are like B and C, but we'll like do this for both.
+18:30
+So starting with B, um, the cost to get to B is equal to the past cost.
+18:34
+So the cost to get to A that we have stored so far, plus the cost to go from A to B.
+18:40
+So we'll add B to our frontier. So we've discovered this. And B is added to our frontier with a cost of one.
+18:46
+Um and kind of you can think about like unexplored nodes as sort of like a cost of infinity if we haven't seen them before.
+18:55
+So we'll update this if we've essentially found a better path to get to a particular state.
+19:02
+Um, and then we also need to update our back pointer.
+19:07
+And now we say our back pointer for B, uh, says that we should go from A to B and this has a cost of one.
+19:09
+Okay. And we do the same process. Um oh sorry.
+19:21
+So we go from A to B um now and we've discovered this and updated so B's on our frontier with a cost of one now And then,
+19:25
+um, we can also go from A to C, so we do the same process.
+19:35
+Right. So we'll add C to our frontier because we see this.
+19:40
+So C is our frontier. And the minimum cost path so far that we've discovered um is 100.
+19:44
+So it costs going from A to C cost like 100. So we'll also update this um and add C to our frontier.
+19:51
+Um, keep track of the back pointer saying that essentially we can go from A to C, but this has a cost of 100.
+19:58
+And now that we've iterated through all the successors out of a, we can go to the next state.
+20:05
+So we're returning back to the top. Um, we'll essentially visit.
+20:11
+So A is already visited and we'll pick um the next.
+20:17
+So as like where our queue, we'll pick the next, um, state from our frontier with the lowest priority so far.
+20:22
+So, uh, B has a priority of one, and C has a priority of 100 right now.
+20:29
+So we take B we pop this from our queue. Um, and we do the same process from B.
+20:34
+Um, cool. So we increment explored because we've now explored.
+20:41
+B or we will explore B in this loop. This is not an end state.
+20:47
+So we have to continue. Um and now what can we do from B.
+20:51
+Um so from B we can um the successors are A, C and D,
+20:57
+so you wouldn't go back to A because like this is already explored and your path will only increase in cost if you go back to a.
+21:04
+So we don't update anything. Um, then the next thing we'll look at is B2C.
+21:13
+Um, so we found, um, going from B2C, we've actually found a better way to get there, right?
+21:21
+So it costs one one to get from A to B, and now we find that we can get from B to C, essentially computing this task.
+21:28
+Cost plus the cost from B to C is two.
+21:37
+So we can update our frontier. So C was updated from 100 to 2 because we found this new path.
+21:42
+And then we can update our back pointer saying that instead of going from A to C with cost 100,
+21:48
+we can go from A or sorry, we can go from B to C with cost one.
+21:54
+So our back pointer for C will point to B instead now and then.
+21:58
+Similarly B is also connected to D. So this will be the last successor that we go through for this loop.
+22:03
+And we see that we can update this D we have a path that goes from A to B and then from B to D.
+22:12
+So this is a cost of like one plus 100 because we've discovered this path.
+22:19
+And we'll add D to our frontier now and also update the back pointers again.
+22:24
+Okay, cool. So yeah, this is showing that we've discovered, um, like all the states in our graph,
+22:30
+but we're uh, for C and D, we haven't fully explored them yet, so they're still in our frontier.
+22:37
+Okay. Um, and then next we'll go to C, because C again is, um, the minimum priority in our queue right now.
+22:43
+Um, so we'll go from C. And then this is not an end state again.
+22:52
+Um, and where can we go from C. Right. So C connects to A and B.
+22:58
+But because those have been explored already we don't need to update anything like there we there is no path that would go back to A or B.
+23:01
+Um and. Um okay okay.
+23:09
+And then now we'll look at the path that goes from C to D.
+23:14
+Right. So um C to D costs like one.
+23:18
+Right. Previously the cost, the best cost to get to D was 101 because we had to go from A to B to D, but now we found this better path.
+23:23
+Um, like going like this. So that means we can update our frontier such that d we've found a path that costs three to get to D,
+23:32
+and then update our back pointer saying that we should go from C to D. Um.
+23:42
+Cool. And that finishes like the loop for C. And then lastly we have our end state D.
+23:48
+So we can pop this from our frontier. Um, and um, because we came from like we did, we found like this path.
+23:56
+Um, when we branched out of C, now we have a path to the end state.
+24:04
+And we'll kind of show that, like, once you hit an end state like this, um, you're done.
+24:09
+So we'll show that, like, kind of why this is correct and why this is the minimum path to the or minimum cost path to the end state later.
+24:15
+Um, but once you do find your end state, you can exit this loop.
+24:23
+And the idea is like as we mentioned, you can walk through sort of the back pointers to go from like your uh, like starting from D.
+24:28
+Your back pointer is pointing to C. Um, so the step should be like start.
+24:38
+You kind of like build this like backwards. Um, and then once you're at C, your back pointer says you should have came from B.
+24:43
+So we'll add B to your steps. Um, and this is sort of how you can just like go back and trace back the optimal path from once you reach an end state.
+24:50
+And this algorithm will give you like the minimum cost path from A to D.
+25:00
+And we'll also tell you like, um, how many states that you explored to find the solution.
+25:05
+Okay. Um, does anyone have any questions so far? Okay.
+25:15
+Awesome. Um. Cool.
+25:27
+Okay. So, yeah, we found, um, like, this minimum cost path, um, successfully using UCS.
+25:31
+Um, and I guess we can go over, like, another problem.
+25:38
+Um, so for this problem, it'll also show up later when we talk about Astar.
+25:42
+But this will be just like a simple grid search problem. Um, where, let's say, like, you have a start.
+25:49
+Um, you have a start state here, and you want to get to the end state.
+25:55
+So it's, um, but you have like, like these, like, walls, um, on your graph or on your grid.
+26:01
+So you actually can't go from, like, this state to this state. You have to go around.
+26:09
+Um, so what would this look like? Um, so you can sort of follow the same procedure.
+26:13
+And I, for the interest of time, might go over this, kind of quickly, but, um.
+26:21
+Yeah. So your state, you can define this as like zero zero in your grid.
+26:26
+Um, and where can you go? You can only go to the right. So, um, like each action is kind of like constrained in this one.
+26:30
+And your end state, the goal is to get to the end here. And if you run UCS on this example, um, oh, okay.
+26:38
+Um, you can run UCS on this example in the same way. So you kind of like start from your start state.
+26:51
+Um, and then you can basically go to your next one and then update like sort of like the path,
+26:57
+the minimum um, cost path so far that you've found to get to that state.
+27:06
+And then you kind of keep going, um, and you update that one, and then you kind of keep traversing all of your states and finding them,
+27:10
+adding them to your frontier, updating their costs and things like that. Um, I'm probably going to jump out of this example.
+27:17
+Um, okay. But the idea is that if you run this, like, you're able to find this path that goes from the starting state to your end state.
+27:24
+Okay. Um, yes. And you'll see that UX has explored, like, 17 states to get there.
+27:37
+So that's, I think, all of them. Um, cool.
+27:43
+And then a much larger example, sort of like of a grid search problem.
+27:48
+Um, to visualize sort of how UX is running. Um, you can this is like basically starting from your start state at the bottom here.
+27:55
+The yellow is sort of your frontier that you're keeping. Um, and your goal state is like at the upper right hand corner over here.
+28:05
+And you can kind of see UX like running, but it's like maybe a bit suboptimal.
+28:14
+It's kind of uniformly expanding, um, like out from its start state without really any knowledge of your goal state.
+28:19
+Right. So, um, this is kind of an example we'll revisit for, uh, when we talk about Astar.
+28:27
+Um, I'll just let it get to the end. Okay.
+28:35
+I'll fit a lie a little bit. Okay. Okay.
+28:40
+But eventually we get there and we pretty much explored, like, the whole search space here.
+28:45
+Um. All right.
+28:50
+Nice. Okay. Um, cool.
+28:55
+So this is kind of an example of, like, how UX would work in practice.
+28:58
+Um, and, um, so the next thing we want to show is basically like, we want to prove that UX is guaranteed to actually find the minimum cost solution.
+29:03
+So the best path from your start to your end state.
+29:17
+Okay. Um, so recall that UX, um, we will update our priorities, which is um, again,
+29:23
+like the priority is like sort of the minimum cost path to each state we've found so far.
+29:31
+Um, and what does this have to do with past costs or finding the minimum cost?
+29:35
+So again, we have these like so like three, um, like buckets of states.
+29:42
+We have this explored set, um, where we have already basically guaranteed that we found.
+29:47
+Um, so basically we found in our exports that we found the minimum cost path to that.
+29:53
+So we've already had the past cost and this frontier that of like states that we've seen, but we haven't necessarily found the minimum cost path to.
+29:58
+Okay. So how do we prove this? Um, first we'll operate again under the assumption that all costs are non-negative.
+30:10
+So this has to be true for UX. Uh, to be correct.
+30:19
+Um. Oh, sorry. Do you have a question?
+30:24
+So you see, this feels similar to like an exhaustive search where we are visiting each and every group, and we are traveling in each and every time.
+30:26
+Um, I am wondering, why is it then called uniform cost?
+30:36
+Because the cost would go exponentially. Exponentially, with the number of nodes and edges being added to the end.
+30:41
+Oh yeah. The question was why is it called like uniform cost?
+30:46
+If like sort of we're like doing almost like exhaustive search over like the states.
+30:50
+I think um, the uniform comes from like if you looked at our example,
+30:55
+we're kind of like uniformly searching and expanding our frontier from our starting
+31:00
+state without really maybe any sort of targeted direction or things like that.
+31:05
+I think that's what they. By uniform. Um, yeah.
+31:09
+Um. Yeah.
+31:14
+Does that answer the question? Are we trying to find the minimum cost?
+31:19
+So maybe minimum cost search could have it more meaningful.
+31:24
+But then there are millions of people out of all of them uniformly considering each direction without biasing it towards the goal.
+31:28
+And they also this is like high code. So it's it's quite efficient for a random graph, but it looks really stupid when the graph is the grid.
+31:37
+Right. Yeah, exactly. Okay.
+31:45
+Awesome. Um, okay. Um, going back to the proof.
+31:54
+Um, so, right for this theorem to hold true for UX to be correct, we do require that all the costs are non-negative.
+31:59
+So we'll operate under that assumption. Um,
+32:07
+and kind of the sort of thing we want to show is that remember in uniform cost search where
+32:11
+like popping like a state from our queue and moving that from the frontier to our explore set,
+32:17
+the thing we want to show is that when we do that,
+32:23
+when we move that state's from our frontier to the export set, then priority of S is equal to the past cost of S,
+32:26
+which means that the priority, um, again, is the minimum cost to that state we found so far is actually the past cost.
+32:34
+So that is actually the minimum cost path.
+32:42
+Um, and what that means is then as we keep adding things to our explored set, we've in our explored set, we've found like the best path to each one.
+32:45
+And as we expand and eventually put our end state in our explored set, we will, um,
+32:54
+like we will have found like the optimal path or the minimum cost path from the start state to the end.
+33:02
+Okay, cool. So walking through this proof, um.
+33:08
+So well basically prove this by induction. And in this in sort of like induction proofs, we'll have a base case.
+33:15
+Right. So a base case is just saying like um.
+33:24
+This theorem holds true for like our starting state.
+33:28
+So the priority of our starting state, uh, is equal to the past cost of this, which is equal to zero.
+33:33
+This is sort of just like by definition, this is true.
+33:39
+Um, and then in the inductive case, we want to show that, um, assuming that we have an explored, uh,
+33:42
+like set of states, um, that we can basically like in induction, we assume that this theorem holds true.
+33:50
+Um, so priority of s prime is equal to the past cost of s prime for all states in this current export set.
+33:58
+And the thing we want to show is that the next s that we're, um,
+34:04
+basically popping from our queue that we're removing from the frontier to add to our explored set.
+34:09
+This is actually like this theorem also. This theorem holds true for this s.
+34:16
+And what this sort of means is that like imagine um, yeah.
+34:23
+Like s is the one where moving from the frontier to the explored set.
+34:28
+And currently we found a path, this blue path to s um, so this is sort of like the minimum cost path so far that we know of to s.
+34:31
+And then what we want to show is that any alternate red path.
+34:40
+Um, sort of any alternate path to s um, is like more costly than this blue path.
+34:45
+So what that means is that, like, we have this blue path and it is the minimum cost path to S, so how do we show this?
+34:53
+Um, so this red path, um, so intuitively y there's like a point T and u is that so?
+35:01
+We are starting from an export set and crossing into the frontier.
+35:12
+So there must be an edge or like a point at which we go from inside the explored set.
+35:17
+And we'll call this state T to outside and into the frontier.
+35:22
+And we'll call this point call the state U. And you can actually be equal to S for this argument.
+35:27
+Okay. Cool. Um, so, um, how do we bound this, um, the cost of this read path?
+35:36
+Um, we can see is has to be greater than or equal to the minimum cost path to get to T plus the cost it takes to get from T to you.
+35:46
+Um, and this is true because, uh, like, we already know that T is in our exports set.
+35:56
+So this is like the like or the past cost is like the minimum path to get to T plus like T to you and then you to S is always non-negative.
+36:03
+So this inequality is true. And then t is as we defined before T is in our explored set.
+36:12
+And um per r inductive hypothesis, we know that the priority of T is equal to the past cost of t.
+36:21
+So we can substitute this. Um, and then we know.
+36:32
+And then the reason why we know that this must be greater than or equal to the priority of you.
+36:39
+This is because, um, in our algorithm, we have already explored t, right.
+36:45
+So when we explore T, we find that you can go from t to you.
+36:50
+And in that update we'll update you or basically propose that we have a path that
+36:54
+gets to you that's equal to the priority of T plus the cost to go from T to you.
+36:59
+So this is like our update. Um, and this means that we've basically offered, like, this path, this potential, and we found this potential path to you.
+37:05
+Um, and offered this, um, in our algorithm.
+37:15
+But you, of course, it's still in our frontier. Um.
+37:19
+So, um. Yes. And then the last step is that, um.
+37:25
+The reason why we know that the priority of s, which is equal to the cost of this blue line, um, like,
+37:33
+as we defined the reason why the priority of S is, uh, must be less than or less than or equal to the part of you is that we're popping.
+37:40
+So both you and S are in our frontier, but we're popping from our queue or popping s first.
+37:50
+So, um, like, if u was the priority of U was less than, then we would be popping you.
+37:55
+Um, so S has to be the minimum priority in our frontier so far.
+38:01
+Um, and this shows kind of like the cost of the blue line.
+38:06
+Um, which is like, yeah, the priority of s, um, going back to the priority of S is equal to the past cost of S,
+38:09
+because this is we've kind of considered all alternative paths to get to S, and we've already found the minimum.
+38:19
+Okay. Um, we all pause there. Does anyone have any questions?
+38:28
+Okay. Awesome.
+38:38
+Um, cool. So just a summary of uniform cost search.
+38:43
+Um, sort of like the goal is to compute the past costs from each state.
+38:47
+And we do this in non-decreasing order. Um, and we use a Q to efficiently find the state with the lowest priority.
+38:53
+Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution.
+39:01
+Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles.
+39:07
+Okay. Okay. Awesome. Um, and then, um, we'll talk about Astar.
+39:17
+So, um, just to get some intuition of Astar.
+39:25
+So this is essentially UCS.
+39:30
+Um, but we're trying to incorporate like as we discussed, like already there might be like we're kind of uniformly expanding from our initial state.
+39:33
+Like, we don't really have any information incorporated.
+39:42
+Um, sort of no information about like, our goal state, um, has been incorporated into our search process.
+39:45
+So we're actually, like, wasting a lot of time, maybe going, like, to the left here.
+39:54
+Um, these are just, like, clearly suboptimal. If we didn't know, like, kind of what direction we wanted to go in, but for UCS,
+39:59
+we don't really have a way to like incorporate any of this, like sort of knowledge or like prior into the search process, but for a star.
+40:06
+Um. Okay.
+40:17
+But for a star, as an example, um, you'll see that this is actually much more targeted towards our goal state.
+40:21
+Um, so we're trying to like already make like immediate progress towards there.
+40:28
+We're kind of blocked by this wall and we kind of almost like backtrack a bit, but, um, yeah, as you like keep running.
+40:33
+You can see kind of like all of our attempts are sort of towards this, like, um, like end state that we want to find.
+40:41
+And we're not really wasting time by exploring state by exploring paths like that are completely in the opposite direction.
+40:48
+Oh, yes. How do you how do you prove that a star always finds an actual optimum path does depend on how strongly you make your mistake.
+40:56
+Yes. Um. So strong. That actually is not really the best path anymore.
+41:05
+Um, yeah. Great question. Yeah, yeah. Great question.
+41:10
+Um, yes. So we'll define a heuristic. Um, essentially, um.
+41:14
+Oh, I guess I'll repeat the question. The question was, um, paraphrase like how do we kind of define this heuristic?
+41:19
+Are there issues if you'd like to find a are there any heuristics that kind of fail to find the minimum path?
+41:25
+Um, yes. Um, so the answer is yes. You have to be really pretty careful about like defining this heuristic.
+41:32
+So this heuristic will talk about like certain properties that will if this heuristic adheres to certain properties,
+41:38
+then, um, a star will actually guarantee, um, that you will find that minimum cost path.
+41:44
+Um, and then we'll talk about like some nice ways that you could define this heuristic.
+41:50
+Um, cool. Okay.
+41:55
+Um, so yeah, as a reminder, UCS kind of like we're ordering states by increasing pass costs.
+41:59
+So like kind of the closest ones will like in this example will like search kind of like expand from that and build our frontier from those first.
+42:05
+But we have no knowledge or information about the end state for our search.
+42:13
+But we would also, um, but for a lot of problems,
+42:16
+we do have some knowledge or like some prior of like what direction we kind of want the search to proceed in.
+42:20
+Um, so the ideal, um, sort of way to do this is ideally we know, like at each state what the future cost also is.
+42:25
+So then um, but if we actually knew this, we would be done.
+42:35
+Like, we would already know, like what the minimum cost path is from the start to the end.
+42:38
+So the idea is that we define a heuristic that approximates like from each state, um,
+42:43
+what's an accurate estimate of like how um, far are we from like, yeah, like how far are we from the end?
+42:49
+Um, so we want to try to accurately estimate like the future cost from that state.
+42:58
+Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s,
+43:05
+we'll explore, um, uh, like in order of past cost plus sort of this heuristic.
+43:13
+Okay. So the Astar algorithm is actually just UCS.
+43:22
+You can think about this as just UCS with modified costs. And how do we modify these costs.
+43:26
+So the modified cost is equal to the original cost plus.
+43:32
+Um, let's say you're going from like some state's to a successor state.
+43:38
+Plus the difference between the heuristics of the two, uh, the heuristic evaluated at that successor state minus the heuristic at your current state.
+43:43
+So, um, we'll go through some examples of this feels like a bit more concrete.
+43:51
+Um, but intuitively we kind of want to have this heuristic tell us, like, um,
+43:56
+how far if we take this action to this next state, how far away from our goal are we going?
+44:01
+Um, let's I guess, like if you go back to, like, sort of this great example, um, like,
+44:08
+imagine we like, went to the left here, like way away from our, um, sort of goal state then, um,
+44:14
+ideally our heuristic if it's accurate estimate, we'll say that this is like, uh, increasing like,
+44:22
+so like the um, heuristic will kind of increase for the successor state if you took that action.
+44:30
+And this cost will be higher than the original cost of that action, and vice versa.
+44:37
+You can have let's say you made positive progress towards like your end state.
+44:43
+Then you would want this term to be negative. So you're modifying that cost to be cheaper.
+44:47
+And this is like a natural way that we can bias like our search by modifying our costs.
+44:52
+Um, so we sort of push the search algorithm towards the end state.
+44:57
+Okay, awesome. Um, so starting with a simple example of a line search problem.
+45:07
+So this problem is we're just starting from, like, um, like it's just like a number line.
+45:14
+Um, and we want to go from 0 to 2 currently.
+45:20
+Um, the cost, let's say, is just one to go from 0 to 1 or 0 to -1.
+45:25
+Um, and we have no knowledge of the end state when we run UX.
+45:30
+So how does UX work? Um, we start from zero and then we'll explore like left to negative one.
+45:35
+Um, and then we'll explore right to one. And then we can we'll explore negative one again.
+45:42
+Um, and then one again and then negative two and then two.
+45:47
+So this is really wasteful because we kind of know that we want to get to two like imagine in this problem.
+45:51
+We want to. We know that we want to get to two. So we shouldn't really bother exploring negative numbers.
+45:57
+And the idea is that our heuristic would kind of like, um,
+46:02
+allow us to kind of like encode this sort of like knowledge or like goal into our search process.
+46:06
+Okay. Yes. Is it enough?
+46:15
+I'm not sure if my like, consultation stuff is working or working with you, but is it enough if the research underestimates the cost?
+46:20
+Following. Um, yeah. Great question. Um, we'll talk about that a little bit.
+46:29
+So it's actually, uh, so the question was, is it enough if your heuristic just underestimates, um, yeah.
+46:34
+Underestimates the future cost. Right. Um, yes.
+46:41
+So this is uh, yeah, we'll talk about this later, but we'll actually show that this is not sufficient to guarantee.
+46:43
+Um, however, like for any arbitrary graph, but this is actually a sufficient property for like tree search.
+46:53
+Yeah. Yeah. Exactly. Okay. Um, okay.
+46:59
+Awesome. So, um, let's just start running a star on this example.
+47:04
+Um, so first, to run a star, we need to define a heuristic, right?
+47:09
+So we know we want to get to two. So we can just define a really simple heuristic for this example.
+47:14
+That's just like how far are we from two. So this will be two minus s.
+47:19
+So um if we're at the end like our heuristic um is like zero.
+47:23
+Um, if we're at the start, the heuristic. Let's cut out.
+47:29
+Oh, no. Okay, great. Um, yeah.
+47:37
+So as we go like to negative numbers, um, the heuristic so like the estimated like future cost from being at that state is very high.
+47:40
+Um, so you'll see that this sort of like, biases us to go towards the right.
+47:49
+Cool. So what a star does is we need to define a modified search problem so everything is the same.
+47:55
+The start state actions, the successor states. The whole graph is the same except for the modified costs on the edges.
+48:02
+So the costs are modified exactly by like the original cost.
+48:08
+Plus like the difference in the um, heuristic between like, uh, like the successor state and your current state.
+48:12
+So that's the only thing that's modified in your, um, that you need to modify in your search problem.
+48:19
+Okay. So yeah, so intuitively we want to like have this sort of modified like edge cost like penalize if you're going away from your end state,
+48:27
+like if your heuristic is good and like yeah, basically adding a penalty if you're going away from the end state.
+48:35
+So like your heuristic is uh, like penalizing if you're going to the negative numbers in this case.
+48:41
+Okay. Um. cool.
+48:49
+And then, um, essentially, we can run like this, uh, function that modifies our search problem.
+48:53
+Um, and essentially what we do is we'll just step through all the, like, states and all the successors of this state and just update the cost.
+49:00
+So to be this function or sorry, successor cost like plus a difference in the heuristics.
+49:10
+Um, and then we can do this. Um, yeah.
+49:17
+For each one. And then um, yeah.
+49:21
+Again we'll see that this heuristic makes us favor going to the right.
+49:24
+Um, cool. And then if you run a star with this heuristic.
+49:29
+Um, actually, just to be more concrete, maybe, um, this is sort of like, uh,
+49:33
+like if you have like zero, 1 or 2, um, negative one, negative two, um, Before.
+49:44
+Like, the cost of each move is one.
+49:50
+Um, and if you do like the difference in the heuristics, you'll see that like going to the right, well modified cost, um, going to the, uh.
+49:53
+Right. Sorry. We'll cost zero. Um, so if you go this way, the cost is actually zero.
+50:05
+And it'll show that, like if you go from if you go towards the negative numbers, um, the this will be like a cost of like negative two.
+50:10
+Oh, um, if you just substitute that.
+50:19
+So that's kind of like what our graph would look like. And the idea is we can just run, uh,
+50:22
+like a star search is just taking this modified search problem that we've already modified, um, and running UCS on this.
+50:29
+So if you run UCS on this, um, I think I'll just.
+50:37
+Yeah, basically, we can run UCS on this graph and you can kind of see that because like the costs are like, oh, sorry.
+50:42
+Not negative. Um, the costs are two. Um, then, like, we'll never go to the left because that is, like, costly.
+50:48
+We'll always go to the right. Um, so I'll, I kind of skip over, like, like running the actual function here for this.
+50:56
+Um, cool. And then, um, imagine, like.
+51:04
+Yeah, after you do UCS, you'll find like the path that goes from zero to 1 to 2.
+51:08
+And the only thing you really need to consider here is like,
+51:14
+just like a little bit of bookkeeping because we've like ran um, UCS on like this modified problem.
+51:16
+We're using all the modified costs on the edges.
+51:23
+So our actual like calculation for like the cost of each path is different because we're using these modified costs.
+51:26
+Um, so you kind of just need to like reverse this um, equation.
+51:34
+So like, you already know, like the heuristic value.
+51:38
+So you can just kind of walk through in your solution and recompute the original cost from the modified cost.
+51:40
+Um, yeah. Basically just flipping this. Um, yeah.
+51:48
+And then that's like all the A star, uh, algorithm does.
+51:53
+Okay. I'll just walk through this. Okay. Yes. Great.
+52:00
+So we found that you can get, um, to two just by, um, going from.
+52:04
+Yeah, just by exploring three states. So after running this. So if you remember previously, we explored negative one and negative two and UCS.
+52:12
+But in this case we can just go towards our goal. Okay.
+52:19
+Oh yes. Sorry. Keep asking stuff like this.
+52:24
+But if you have a general graph don't don't even need like a triangle inequality type thing.
+52:28
+I don't really know how to say it, but I guess if there is like it could be the minimal expected feature distance.
+52:35
+It can't get smaller if you had a starting point and then see what happens from there?
+52:41
+Is that enough, or do you need more? Yeah, this is a great question.
+52:47
+Um, so the question is like, do you need some sort of like triangle inequality for your heuristic?
+52:51
+Like you're here needs to satisfy some sort of triangle inequality? Um, we'll show that this is like, pretty much like what?
+52:56
+Yeah. Like we'll show, um, like some notion of, like, your heuristic being consistent, and we'll use, like, exactly this quality,
+53:02
+um, to like this sort of triangle inequality to show that, like when a heuristic will actually be correct.
+53:09
+Yeah. Um, yes. But just, like, make sure I have my intuition right here.
+53:18
+Is that right? Like, for example, there's an edge from -1 to 2 that cost like 0.1.
+53:24
+Um, is it right that a star will just miss that solution?
+53:30
+Because it would try to go to the right and it would like just find that solution before it ever checks if there's a path from -1 to 2.
+53:33
+Um, so if -1 to 2 was like really cheap.
+53:41
+Yes, it was really cheap. Um, yes. Um.
+53:46
+Yeah. So we'll talk about like. Uh, yeah, exactly.
+53:52
+Um, yeah. I think we'll talk about like, kind of what your heuristic needs to satisfy.
+53:57
+Um, and kind of like the way, like, if your heuristic is consistent, we'll introduce what consistency means.
+54:03
+But this case will, like, kind of not exist because this would.
+54:08
+Essentially what happens at some point your your cost of traveling that far will be outweighed by the cost of just exploring the next node.
+54:15
+Um, and then it will suddenly discover that new path, because once you actually get to the next one,
+54:23
+just to find an end, you have to pop that new frontier. And once you do that, the heuristic zero, you reach the end.
+54:29
+So there isn't enough heuristic that's left to make you think that you're wrong, basically.
+54:35
+But you need you need Unique condition, but I can, I can if I can say it, I can write it down.
+54:40
+Yeah. I think like your question is like if your heuristic is wrong enough, wouldn't you just miss a better solution because you overall.
+54:48
+Yeah. Um, so yeah. Yes. Basically. But we'll see that.
+54:55
+Like if your heuristic is wrong enough, essentially you'll um,
+55:00
+be able to kind of tell because like there are certain basically you need to define your heuristic in such a way that it's not wrong for this to work.
+55:07
+Um, and yeah, we'll basically talk about an example, um, like of when it would fail.
+55:15
+Okay, cool. Um, so when.
+55:21
+Yeah, exactly. So like when would a heuristic not work?
+55:25
+Um, like a case where, like, this would not work is if we really like, we're like, I don't want to go to state C.
+55:28
+And we gave this a modified edge, like a modified like a heuristic of being in like Stacy is like super, super high.
+55:35
+So, like, the cost is like a thousand. Um, this would mean that, um, your modified edge cost to go from D to C is super negative, right?
+55:43
+Like -999. And again we're running UCS.
+55:53
+So um, this means that we actually can't run UCS on this because we can't support negative uh, like edge weights.
+55:57
+So how can we tell if like, a heuristic is good or not.
+56:07
+And we'll show. Um, so sort of like this, um, concept of consistency.
+56:12
+Um, and we'll actually show that this will guarantee the correctness of your algorithm.
+56:19
+Uh, yes. Yes, exactly.
+56:23
+Um, cool. So what does consistency say? Um, consistency says that there's two properties that need to be true.
+56:28
+First is that the heuristic evaluated at your end state is zero.
+56:37
+This is usually just like trivially true.
+56:41
+Like your future cost, if you're already at your end state should be zero and that your modified costs everywhere, um, also have to be non-negative.
+56:43
+Um, so, uh, so this is the definition of how we're modifying our costs.
+56:55
+And we can look at this as if it's like a triangle inequality.
+57:00
+So intuitively what this is saying is um, let's say h of S is basically our heuristic estimated um future cost going from S to the n must be um,
+57:03
+less than or equal to the cost of going to like a different state.
+57:15
+And then the heuristic, um, evaluated from that different state to the end.
+57:19
+So kind of like, uh, what this means is that, like our heuristic must satisfy sort of this triangle inequality,
+57:24
+and this will ensure that the modified edge costs are non-negative.
+57:33
+That means that we can use UCS to find the minimum cost solution of this modified search problem.
+57:38
+So I guess you can kind of intuitively think about this as like your heuristic should kind of be like a sort of valid distance in a way.
+57:46
+I think a better way to put it is if you're heuristic, uh, you cannot overestimate, um, then it's going to be valid.
+57:54
+Um, yeah. That's the different conditions, right? Yeah, I think you probably need that too.
+58:02
+But that's not what this says. It says that you can't apply UCS to this problem.
+58:06
+I think the thing with the resume tells you that the problem with it is if they could have equivalent the problem without it.
+58:11
+Those are two separate questions. No, your stick over um, is over Greece.
+58:17
+Um, later. Which is, uh, that's violates the triangle inequality, but it could decrease later,
+58:24
+even if it always underestimates, because maybe underestimates in one thing a lot more than something else.
+58:29
+So you need both of them, I think. Yeah. Um, yeah.
+58:33
+So. Yeah. Yeah. For the overestimating point, um, this is, uh, consistency will imply, um, that, like,
+58:37
+you're not overestimating anything, but it is basically like, uh, I guess we won't really cover this, but, um, like.
+58:46
+Yeah, if you're overestimating me, this is enough. If you have, like, a tree, but exactly like what you said.
+58:54
+Like, you could be, like, overestimating, like a, um, like a different path, like a lot more or something like that.
+58:58
+Um, yeah. So you actually need consistency if you want this to apply for any sort of general graph.
+59:04
+But for like trees where, like your path, like you couldn't really have a path like that,
+59:11
+um, then like, uh, then if just being like, um, sort of like, yeah,
+59:16
+conservative or like, I guess the term that we'll cover later, um,
+59:24
+is like admissibility, which is like when we're never overestimating the future cost.
+59:28
+Um, yeah. Yeah. think I could prevent it from exploring another path.
+59:33
+Yeah. Yeah. Yeah. Do you want to underestimate because I know.
+59:39
+Yeah. But yeah, it just does that. So it's not enough. Yeah.
+59:44
+This is enough to underestimate. But underestimating isn't enough. Yeah.
+59:48
+I think it's appropriate, though, to say you can't overestimate. If you can overestimate.
+59:54
+This could still happen because again, let's say it it underestimates everything.
+59:59
+But it underestimates this side of things. Only a little bit of it underestimates this vital triangle a lot.
+1:00:03
+Right then it is still violent. Triangle inequality underestimates everything.
+1:00:08
+Yeah. So when we talk about the trees sorry, you mentioned the tree classification would be that's that's the file that I don't want you to say.
+1:00:14
+Oh sorry. Yes. Um, the tree case. Um, so we're talking about with, um, like, not overestimating anything like,
+1:00:23
+that's actually sufficient to run this algorithm on a tree, but it's not sufficient to run it on like a graph, I guess.
+1:00:32
+Like any. Yeah. Yeah. Like, um. Yeah.
+1:00:38
+Like if you had, like. Yeah, if it was like.
+1:00:41
+Yeah. A tree structure versus like a graph where, like, everything could be connected. Yeah.
+1:00:45
+Um, I'm going to probably just like, try to go through this a bit faster.
+1:00:50
+Um, all right. But yeah. Okay.
+1:00:54
+Um, so we kind of wanted to prove like, uh, given like this, like, consistency definition.
+1:00:59
+Um, we want to prove that, um, a star is correct.
+1:01:05
+So what do we need to show? Um, if we wanted to prove that a star is correct by correct means that, like, we are finding the minimum cost solution.
+1:01:08
+Um, so consider like any path from, like, the start state to the end state so we can go from zero, 1 or 2.
+1:01:17
+Um, just like stepping through this really quickly. Um, basically like you can kind of compute the modified edge costs.
+1:01:25
+Um, basically the cost from 0 to 1 modified is like the cost. The original cost plus h of one minus h of zero.
+1:01:31
+And then if you go from 1 to 2, it's like the cost plus h of two minus h of one.
+1:01:38
+And then if you keep going you kind of see that this is like a telescoping sum where like like as you can see,
+1:01:42
+like h of one cancels out with like this H of one. And if you keep going like h of two will cancel out.
+1:01:48
+And what you're left with at the end is like just the sum of your original costs.
+1:01:54
+Plus, um, h, uh, evaluated at your end state, which is zero minus h of your your heuristic at your start state.
+1:01:59
+Um, so what this means is that from every, uh, path, from your start to the end state, you're kind of shifting both, um, in your modified graph,
+1:02:09
+both are like, so all of them are shifted, like the cost of that is shifted down by like, the heuristic evaluated at your start state.
+1:02:19
+So this means that like if you're running, Um, like UCS on this modified edge, like modified graph.
+1:02:28
+You're still finding, like, every path from your start to your end are like decreased by the same amount.
+1:02:37
+So the minimum path that you're finding is like equivalent.
+1:02:43
+Um, whether or not you're using the modified or the original one. Yeah.
+1:02:49
+But so in this proof, no.
+1:02:54
+Where do you actually use the assumption that H is consistent? Because you always get the big thing by definition no matter what.
+1:02:57
+So even if H is not consistent, minimizing using your original cost is always equivalent to minimizing modified edges.
+1:03:03
+Um, yes, that's inconsistent only because you still get non-negative edges.
+1:03:12
+So you can use GCS. Um, things are always the same, right?
+1:03:16
+I don't see because H is consistent in telescopes anymore. Yeah.
+1:03:21
+So I guess, um, first is that like you can use UCS and um,
+1:03:25
+the second definition that we use is that the heuristic evaluated at your end state is zero as just part of the definition of consistency.
+1:03:30
+So this proves that the problem's, I was saying for any juristic and because you can use.
+1:03:38
+Yes. Therefore it is okay. Yes, exactly. Um, okay.
+1:03:44
+Cool. Um, so yes, I guess I'll try to go a little bit faster.
+1:03:50
+Um, through some of this proof, I might just kind of skip this, like actual proof,
+1:03:56
+but, um, basically we wanted to just, like, talk about, like, efficiency, right?
+1:04:00
+Like how we don't want to just, like, explore, like, uniformly and like, um, we want to, like, more targeted search.
+1:04:04
+And what a star says is that, like, we'll actually explore all states satisfying this equation.
+1:04:11
+So the path cost of s, uh, will explore a state's if it's less than or equal to the past cost, um, of your end state minus this heuristic.
+1:04:18
+So the idea is that like if you're heuristic is like. Like large, then you can kind of prove or like you're exploring less states.
+1:04:27
+Um, and if you're heuristics, maybe it's like not very good. You can't like prune like as many out of this and you have to explore more.
+1:04:36
+So in the two extreme cases, I think I'll skip over this proof.
+1:04:44
+Um, basically, in the two extreme cases, if you're heuristic, if you don't have a heuristic, H of S is zero, then we have UCS.
+1:04:49
+But if your heuristic is perfect at estimating the future cost, then you're just directly traversing the minimum cost path.
+1:04:57
+Um, and the idea is that you're somewhere usually in between. So you're getting some efficiency gain hopefully by, um, defining a good heuristic.
+1:05:04
+Okay. Um, I'll skip this, um, to talk about sort of like, uh, yeah.
+1:05:13
+Just talk about, like, how can you define, like a good heuristic?
+1:05:20
+So so far, um. We've defined that we want our heuristic to be consistent for a star to be correct.
+1:05:24
+And how do we choose this heuristic? Um, and the idea is, um, we'll introduce like sort of this like concept of relaxation.
+1:05:35
+Um, and sort of what this means is, um,
+1:05:47
+like a principled way to kind of like get a good heuristic is like thinking about ways to make the problem easier.
+1:05:51
+Um, so what we do here is, uh, and we'll walk through, like,
+1:05:58
+maybe like three examples of this to kind of understand what, like, like a relaxed problem really means.
+1:06:04
+Um, but the idea is we'll define a relaxed problem of our original problem that's sort of like easier to solve.
+1:06:10
+Um, and we make it easier by, let's say, like getting rid of some constraints that we care about.
+1:06:16
+So like this is like a much easier problem. Um, and we compute the future cost of this relaxed problem.
+1:06:22
+So the future cost can be like we can use whatever algorithm we want to compute the future cost of this relaxed problem.
+1:06:29
+And the idea is that this is much easier to compute than like the future cost in our original problem.
+1:06:37
+Yes. Is it if you have a relaxed problem? The original relaxed problem is also useful and it's consistent in everything.
+1:06:44
+Will your heuristic automatically be consistent? Um, so the question is, um, if you define, um,
+1:06:52
+like I guess if your heuristic is like the future cost of your relaxed problem, then is it automatically consistent?
+1:07:02
+Yeah. Yes. And we have a proof in this. Oh, I get it.
+1:07:10
+Yeah. Um, we'll show that that is like defining the heuristic.
+1:07:15
+This way we'll lead to a consistent. Um, yeah, it will be consistent.
+1:07:19
+And then a star will be correct. Okay, cool.
+1:07:23
+So walking through kind of like what I mean by like relaxation and getting rid of constraints.
+1:07:30
+So remember the grid problem, um, where we have these walls.
+1:07:36
+Like what if like in a relaxed problem, we just remove all of the walls, then we have a closed form solution.
+1:07:43
+We know, like we want to get to s the start state to the end state.
+1:07:49
+Um, and we can just directly compute like how many steps we need to get there.
+1:07:53
+And sort of this is like approximation of a in our easier problem, like an approximation of the cost that it will take us to get to the end.
+1:07:58
+Okay. Awesome. So you can define this sort of by like the Manhattan distance.
+1:08:08
+Um, and. I don't know why this is not showing up.
+1:08:12
+Okay.
+1:08:17
+Um, and we can see that the cost at zero zero at zero zero is eight because you need to move like eight steps to get to eat again without any walls.
+1:08:18
+Um, and if you are at, let's say two four, the cost is two.
+1:08:28
+But this is actually like, um, like it looks like it's like really close.
+1:08:34
+But this is actually kind of like off because there's like this wall here.
+1:08:38
+So you actually need to go around so your heuristic won't be perfect.
+1:08:41
+Um, but the intuition is this heuristic will allow you to favor exploring paths that are closer to your end state.
+1:08:45
+Cool. Okay. Um, yeah.
+1:08:54
+So just to walk through what UCS looks like. Um, for this example, like we'll explore all the states and these are like the costs associated, um,
+1:08:58
+to get to each state, the minimum costs, and we'll find the end state and we'll explore all the nodes.
+1:09:07
+And then if we run a star, what happens is that we've modified the edge.
+1:09:12
+Uh, costs are. Yeah. Modified the edge costs such that going like Towards our goal.
+1:09:17
+Like so going to the left or to the right or going down actually cause zero.
+1:09:22
+So going from here to here it costs zero. And we can keep doing this once we get to.
+1:09:28
+So these are still zero. Once we get to this node we actually kind of prefer going to the right.
+1:09:36
+So this will be zero. But we actually like find that like you can't go that way.
+1:09:42
+So you actually have to go in the other direction. So this sort of leads you astray a little bit.
+1:09:47
+Um, but you can um, yeah. Going in like kind of the opposite direction.
+1:09:51
+You can kind of see that the modified costs are higher.
+1:09:55
+So there are plus two instead of plus one, but eventually you also are able to run this algorithm and get to the end.
+1:09:58
+Um, but yeah. So in this case, because it's like basically just one path to get there, we don't really get any benefit from a star,
+1:10:05
+but going through, um, some other problems where we can hopefully see some benefits.
+1:10:13
+We can go back to like this travel problem where we have basically like ten locations.
+1:10:21
+And also we have this in our state. We also keep track of the number of tickets.
+1:10:29
+So our whole graph gets a bit complicated because this is equal or like kind of like
+1:10:34
+scales based on the number of locations times the number of tickets that you have.
+1:10:42
+Um, and a way to relax. This is consider if we just got rid of like the tickets as a state.
+1:10:46
+Um, exactly. Everything is free. Um, so.
+1:10:53
+Well, our graph will just look like this now. So we have gotten rid of, like, in the previous one.
+1:10:57
+It'll be like this. This row is like three tickets. Two tickets, one ticket, zero ticket.
+1:11:01
+Now we can take the tram as many times as we want. Um, and then we can solve this easier problem a lot faster because there's only ten states.
+1:11:06
+Um, and the way that we already know how to do this.
+1:11:16
+Right. So we kind of want to compute the future cost of this relaxed problem as our heuristic.
+1:11:19
+And we can solve this using dynamic programing by just like going through all the state's computing.
+1:11:23
+Um, and like, yeah, computing this with dynamic programing because that computes our future costs.
+1:11:29
+And the idea is our heuristic at each state will,
+1:11:36
+let's say our heuristic at location four and tickets three will be the future cost of this relaxed problem that we've already solved.
+1:11:41
+And the cost here if it computes, um.
+1:11:51
+Is three okay. And what that means is and if we go back to our original thing, we'll have like you can imagine,
+1:11:59
+you're at state four with three tickets, two tickets or one ticket.
+1:12:08
+The heuristic will evaluate to the same value for all of them,
+1:12:11
+because we can kind of just like we got rid of the tickets When solving this original problem or when solving the relaxed problem okay.
+1:12:14
+And then comparing UCS and a star.
+1:12:24
+If you run. UX on this, we'll explore 23 states.
+1:12:29
+And then if we run a star with this heuristic that we already got from solving the dynamic programing problem,
+1:12:36
+we'll actually be able to only like we actually only need to explore eight states.
+1:12:44
+But this is a sort of like we also need to include sort of the cost of solving the relaxed problem,
+1:12:49
+which we needed to explore ten states in the relaxed problem. So a star in total would explore 18 states so slightly less than UX.
+1:12:56
+Okay. And as a side note, um, if we um, so this is like kind of like defining a relaxed problem solving it with dynamic programing.
+1:13:07
+Because we want to compute the future cost of this relaxed problem. But what can we do if we have cycles.
+1:13:19
+Just like as kind of a side note, what you can do is sort of like you can reverse your problem.
+1:13:25
+Like imagine like all of your uh, like your graph and you basically reverse like for every like A to B,
+1:13:31
+you go from B to A and sort of like you'll see that like the task costs in this
+1:13:39
+reverse relaxed problem is equal to the future cost in your original problem.
+1:13:45
+So you can just like literally invert your graph. Um, and then um, we know we have an algorithm already that computes past costs already.
+1:13:49
+So this is UCS. So you can run UCS instead of like dynamic programing if you have cycles.
+1:13:59
+Okay. So as a summary here, um, we kind of thought about like ways to get rid of constraints um, or like decrease the number of states.
+1:14:08
+So this turns into a much easier problem. Um, and that they're like ideally much faster to solve than the original problem.
+1:14:16
+And we can use this as the heuristic to guide a star search. Okay.
+1:14:23
+Awesome. Um, and then last motivating example, um, is sort of like,
+1:14:30
+imagine you want to solve like this eight puzzle where you want to turn like any sort of like start state into like this ordered like 12345678,
+1:14:36
+um, state. But the original problem, you kind of have to move them like one at a time,
+1:14:44
+but in a relaxed problem you can consider like, oh, what if like all the tiles can just overlap?
+1:14:49
+Um, then this kind of breaks down your problem into eight independent subproblems with like a closed form solution.
+1:14:54
+So this is kind of like estimating again, how far is this from this goal state.
+1:15:00
+But without the constraint that your tiles can't overlap. So you can directly compute sort of like eight needs to go like three.
+1:15:05
+So three away. So this is plus three and everything else you can see like one needs to go one away.
+1:15:11
+Two needs to go two away and add this up and get like kind of an estimate.
+1:15:17
+Estimate um future cost from this state. Okay.
+1:15:21
+Awesome. Um, cool. And then, um, yeah.
+1:15:30
+So we've seen some examples of like how you would like, relax. Um, like basically convert like a problem into, like an easier relaxed form.
+1:15:34
+Um, and I guess, like the unifying sort of principle and like, we'll show that like relaxation allows you to define like a consistent heuristic.
+1:15:42
+Um, is that like, we're kind of removing these constraints, right?
+1:15:51
+Like we're always reducing costs of specific actions. Like you can think of, like going through the wall, um, is like we're able to do that now.
+1:15:55
+Um, so before the action, like would be infinity because you're not allowed to do that, but we're essentially reducing the cost in our problem.
+1:16:03
+And so formerly a relaxation of a search problem is a problem where everything is the same.
+1:16:12
+Like your start state, your actions, your graph, like everything on your end state are the same, but you've reduced the costs.
+1:16:21
+So your cost of your relaxed problem is always for every edge is less than or equal to the original cost.
+1:16:29
+And then see if I have a little bit of time to go through this.
+1:16:35
+Um, the we have a theorem like the theorem to show is that this heuristic, which is equal to the future cost of we're computing.
+1:16:39
+The future cost of this relaxed problem is a consistent heuristic.
+1:16:48
+So this is like a really nice way to think about like you don't have to worry about like, oh am I is like the heuristic.
+1:16:52
+I'm like randomly defining like consistent or not.
+1:16:57
+This is just like a systematic way you can think about defining, um, a heuristic that will work for a star.
+1:17:01
+Cool. Um, so the proof is just like, pretty short.
+1:17:07
+Um, so, uh, the sea.
+1:17:12
+Okay. Um, so HMS is equal, like to the future cost of, um, you have a relaxed problem.
+1:17:16
+So we know that like, per that, like triangle inequality again.
+1:17:23
+Um, this is less than or equal to the cost.
+1:17:27
+Um, if to go to like any other like state plus um, like, uh, the heuristic evaluated there to like, um, yeah.
+1:17:30
+Like basically the future cost from that point, like to the end.
+1:17:42
+So this is like, again, like, um, like H.
+1:17:46
+Yeah. Like H is like the minimum future cost in sort of this relaxed problem.
+1:17:50
+So we know that this inequality holds true. Inequality holds true.
+1:17:55
+And then by like the definition of relaxation, um, we know that like uh, we're only reducing costs.
+1:17:59
+So this relaxed cost from S to A must be less than or equal to the cost of the like the original cost plus this um and then by
+1:18:08
+definition like you'll see that like h of S is less than or equal to like um like this cost plus the evaluate a successor state.
+1:18:19
+And if you remember like the definition of consistency this is exactly the equation for our modified edge costs.
+1:18:27
+So you can like kind of if you imagine moving like h of S and subtracting it here, this is the modified edge cost.
+1:18:33
+And that is greater than zero. So that means that uh our heuristic is consistent.
+1:18:40
+And and by that it's like again, like the modified edge costs of this problem are, uh, non-negative.
+1:18:47
+Okay. Um. Okay.
+1:18:55
+Yeah. I guess, like just a reminder that, like, um, we kind of thought about, like, ways to reduce costs, Like in a structured way.
+1:19:00
+In our relaxed problems by like. Some ways to do this are like reducing the number of states, getting like a closed form solution.
+1:19:10
+So like, um, like that grid problem where we're able to estimate distance using just like a formula.
+1:19:19
+Um, and also thinking about how you can break like a harder problem into independent subproblems, as in like the eight puzzle example.
+1:19:25
+Okay. Awesome. Um, maybe I'll just go through this really quick.
+1:19:35
+Maybe not the proof, but the idea is like we can come up with like a bunch of different, like, relaxations.
+1:19:41
+There are different ways we can, like, um, like, remove constraints from our problem.
+1:19:46
+Um, and like the idea is that you can actually, like, combine these together.
+1:19:51
+So if you have two consistent heuristics, then your you can define a heuristic that is just the max of the two of them.
+1:19:56
+And we can show that this is consistent.
+1:20:04
+Just by like, following through with, like the inequalities, um, and showing.
+1:20:08
+Yeah. I'll skip over this, but yeah, if you can show that you can basically combine heuristics together and that heuristic is still consistent.
+1:20:14
+Okay. Awesome. Um, well, I guess in summary, um, we talked about UCS and Astar in this lecture.
+1:20:23
+These are like two exact algorithms that we can solve, or we can use, um, to find the minimum cost, even if our graph has cycles.
+1:20:33
+But we do require that, um, every edge has a non-negative cost.
+1:20:43
+Um, and yeah, UX, we talked about how we are ordering states and kind of, uh,
+1:20:48
+exploring them in order of increasing past cost and in like the general sense,
+1:20:55
+you can't really do better than UX if you don't have any sort of like heuristic or prior.
+1:21:00
+and then a star. We kind of talked about how we're able to incorporate, um, sort of like knowledge of like art and state,
+1:21:05
+like what direction we want to go in sort of this domain knowledge via some heuristic to speed up the search algorithm.
+1:21:12
+Um, we talked about heuristics, um, like, uh, like consistency for heuristics.
+1:21:18
+Um, and as well as talking about like some ways to define relaxed problems, which are sort of like guaranteed to give you a, um, consistent heuristic.
+1:21:25
+Um, cool. And then for next lecture, um, I think Percy will talk about we'll start like a unit on MDPs and talk about,
+1:21:38
+um, what happens when actions have like non-deterministic outcomes.
+1:21:46
+Okay. So thank you.
+1:21:52
