@@ -1,0 +1,1378 @@
+The mic is on now. So here's a search problem. We have a start state.
+5:50
+We have a set of actions from each state. You take an action.
+5:55
+It takes you deterministically to a successor state that has a cost cost as a.
+5:59
+And then there's a test to determine whether a state is at the end or not.
+6:04
+Okay.
+6:10
+So an example we look at last time was the kind of the magic tram problem where you start in state one, state one has two actions associated with it.
+6:11
+Walk or tram, each with a cost, each taking you to a particular state.
+6:24
+And then there's a test is end.
+6:30
+And you can visualize search problems as a graph where you have nodes that represent states, and edges represent actions along with the cost.
+6:34
+Okay. So this is all review.
+6:44
+Now there's this week we're going to talk about Markov decision processes, and much of the same idea of search problems will persist here.
+6:47
+So this will build on top of search problems. And indeed search problems are a special case of Markov decision processes.
+6:58
+And the key difference is actions are now going to have stochastic outcomes rather than deterministic outcomes.
+7:05
+So just as an example, if you were going to let's say the grocery store, your actions might be to walk, bike or drive.
+7:13
+But there is a lot of things that are outside your control the traffic, time, finding parking and so on and so forth.
+7:21
+So in these type of settings, how do you act?
+7:30
+So let me introduce what an MDP is um through some examples.
+7:34
+So MDPs were developed fairly early on in the 1950s in operations research.
+7:42
+Um people were interested in finding the optimal actions or in a, you know, logistics or factories.
+7:48
+And of course, there's uncertainty in supply and demand and so on and so forth.
+7:56
+So the name Markov comes from Markov chains, which is somewhat of a special case of MDPs where there's no actions.
+8:01
+Um, and they're the paths in future independent given the state.
+8:10
+So that's where what Markov refers to decision means that there are actions in contrast to Markov chains.
+8:16
+And the process is anything that kind of happens sequentially over time with the time series.
+8:22
+Okay. So let's play a game. Um, so here's the game.
+8:29
+Um, okay. Actually, can I get a volunteer who wants to play this game with me?
+8:37
+Okay. We have a brave soul up there. Okay. Um, so here's how it's going to work.
+8:44
+So pay close attention. So each round of the game you're going to either tell me you're going to quit the game, go sit down or you're going to stay.
+8:50
+Okay. If you quit, you get $10. I'm not actually going to give you $10, but.
+9:00
+And then we end the game. If you stay, you get $4.
+9:06
+But then we're going to roll a six sided die. And if dice shows 1 or 2, then we end the game.
+9:10
+And otherwise three 4 or 5 six.
+9:16
+We continue to the next round. Um, okay.
+9:20
+So actually, I don't have this. Um, okay.
+9:24
+Maybe I can just, uh. Let's see. Do you want to play this game?
+9:31
+Okay. I didn't have a random number generator ahead of time, so maybe I'll just do this.
+9:35
+Um, random random choice.
+9:40
+One. Two. Three. Whoops. Two. Three. Four. This is probably not the easiest way to do it, but.
+9:46
+Okay, so so ready. First. First of all, you tell me if you want to quit or stay.
+9:51
+I want to stay. Okay. All right, so roll the dice one.
+9:57
+Okay. You get you get $4. Okay.
+10:03
+Uh. You can. Yeah. Well, you know, sometimes you lose, sometimes you win.
+10:08
+Okay. So, um, we're going to figure out what the right strategy here is.
+10:14
+How many of you would stay? Okay. How many of you would quit?
+10:21
+Okay. So some of you quit. Okay. So it's not clear what the right thing to do is.
+10:26
+But we're going to figure this out. All right.
+10:31
+So let's cast this as an MDP. So MDP has a start state in this game.
+10:35
+I'm just going to say that there's only two states. One. The Star State is you're in the game.
+10:41
+And then for each state there is a successors.
+10:47
+So if you're in the game here, you're here are the things that can happen.
+10:53
+You can quit and then you get a reward of ten and you end up in state end.
+10:57
+And that happens with probability one deterministically. Now the interesting thing is if you decide to stay there's actually two successors.
+11:02
+One successor goes to end and the other goes to n.
+11:12
+Both give you a reward of four. Um, and it happens with probability one out of three,
+11:17
+which is if you roll one or a two and in happens with probability two out of three which is three, four, five, six.
+11:23
+Okay. So this fully characterizes the game. And then there is add which is well is state equals.
+11:31
+And all right. So that is the MDP.
+11:38
+And you can visualize it as a graph, just like we did with state or search problems.
+11:43
+The interesting thing is that though now there's going to be two types of nodes in this graph.
+11:50
+There are state nodes which are the same thing as the search problem. They represent states as the name suggests.
+11:55
+And then there's action nodes.
+12:00
+These represent sort of a staging area where from a state you've taken an action, but you still have to figure out where you ended up.
+12:02
+So this is what it looks like. So we have a nice state with an end state.
+12:10
+Those are the states. And then from in there are two actions quit or stay.
+12:15
+And notice that these go to the nodes action nodes.
+12:24
+And this is because from state you could either go to n or end right.
+12:29
+So it's sort of forks. And on these edges we're going to have the probability colon the reward.
+12:35
+So with probability one third you pick up a reward of four.
+12:44
+You go to n and with probability two thirds you pick up a reward four and you go to.
+12:49
+You stay in n. Okay. Any questions about this graph.
+12:54
+All right. So in general a Markov decision process has the following components.
+13:05
+There's a start state. Same as a search problem. You have a set of actions from each state that is also the same as the search problem.
+13:12
+You have a transition probability t SAS prime is a probability of ending up in state's prime after taking action a in from state's.
+13:20
+Okay, so this is different.
+13:35
+Before we had just suck of s a and that gave you a particular s prime deterministically, but now there are multiple s primes.
+13:36
+So I'm going to have to define a probability of going to each s prime.
+13:44
+And just to keep in mind, the probabilities sum to one.
+13:49
+But note that this is for each s and a, I have a summation over all s primes of this quantity equals one.
+13:53
+Okay, it's not summing over all s a or something else.
+14:03
+Okay, so you can think about it as a conditional distribution over s prime given s and a if you want okay.
+14:08
+So those are the transition probabilities.
+14:15
+There is a reward function which is the reward you get if you take action A in state's and you end up in state's prime.
+14:18
+So before we have the cost function um, and now it's a reward function.
+14:28
+Um, I mean, I guess it depends if you're a pessimist or optimist, but it's kind of the same.
+14:34
+You can negate it Is and is the same as before, whether a state is at an end state, in which case the game ends.
+14:38
+And then there is a number called a discount factor between 0 and 1 typically represented as gamma.
+14:45
+And we're going to talk about this a bit later. Okay.
+14:51
+So just like a search problem you define MDP by writing down and specifying all these different pieces.
+14:54
+And that very formally defines a MDP.
+15:02
+And just like we did here, we define this this class a dice game MDP.
+15:07
+And we defined all its members and that defines MDP. Okay.
+15:12
+Questions about the MDP. Okay.
+15:17
+Let's do another example here. This is the flaky train tram problem.
+15:27
+So as before we have a locations one through n walking takes one minute from I plus one.
+15:32
+Taking a tram from I to two I takes two minutes,
+15:39
+but the tram can break down with probability p and and you're still trying to get from one to n in the least time in expectation.
+15:42
+Now the time it takes is stochastic okay.
+15:55
+So question what happens if the tram breaks down.
+16:00
+Do you have to walk the rest of the way. Oh yeah. Yeah. So what happens if the tram breaks down.
+16:04
+Nothing. That thing okay I guess the emoji is a little bit maybe aggressive here.
+16:08
+But you just stay in the same state. It just breaks down and then you got it.
+16:12
+Yeah. Yeah. Exactly. Okay. Good question. We're going to formalize this.
+16:17
+Um, so here's a flaky tram MDP.
+16:21
+Um the starting state is one successors of a state.
+16:26
+Let's see what that looks like. So, um, this remind should remind you of the search problem from before.
+16:31
+So if you're. You can walk as long as you're staying in balance.
+16:39
+And walking is an action. It has probability of one of taking you to state plus one.
+16:45
+And then the cost is one minute. And because I want to generally think about maximizing reward I'm going to say the reward is the minus cost.
+16:51
+So that's minus one minimizing cost. Maximizing reward.
+17:00
+It's equivalent. Okay. So now for a tram only if it doesn't go past the end.
+17:05
+So what we do here is that there's two things that can happen.
+17:11
+Um, you can either do this successfully where with um probability one minus failure probability, which in case in this case is 0.4.
+17:16
+So with 0.6 you're going to go to state two.
+17:29
+And it's going to cost you minus or it's going to be a reward of minus two cost two minutes.
+17:33
+Another thing that could happen is that you you fail so you stay in the same state.
+17:41
+So with probability 0.4, the failure probability. Um, I'm going to have a reward of minus two.
+17:46
+I still it takes two minutes for a failed tram as well. And I'm going to end up in the same state.
+17:53
+Okay. So that specifies the the actions the transition probabilities and the rewards all in one go.
+18:00
+Question. What if you have a set of states and we have a deterministic way to.
+18:12
+Each action takes you from one state to another deterministically, but the reward is minimal.
+18:19
+Let's do it. Yeah. So the question is what happens if you have actions that take you from one state to another state?
+18:25
+Um, deterministically, but the reward is, uh, randomized.
+18:34
+So, um, let me go back here. So here we are implicitly assuming that this is a is a deterministic function.
+18:39
+But this could also be a random variable if you like.
+18:49
+Um, it turns out that all the algorithms I, I believe, should basically allow you to put a random reward and it should work.
+18:52
+Um, and in practice, what is happening is that is just solving the MDP with the expected reward.
+19:02
+Sorry if this is in the more reinforcement learning setting, that's what will happen if,
+19:12
+um, here, I assume in the MDP case that you know everything about how the world works.
+19:17
+So if you have a random reward, then what you would do is replace this with the expected expectation.
+19:25
+Okay. So is end is the same as before.
+19:35
+Did I reach the number of locations? All right. So this is also represented as a graph here.
+19:39
+So I start with state one. There's two actions walk.
+19:44
+Um or take the tram. And if I walk then I deterministically go to the next state.
+19:49
+If I take the tram then again two things can happen.
+19:56
+I could fail with probability 0.4 and I end up in the same state, or with probability one -0.4.
+20:01
+And up in the next is two I. Okay.
+20:08
+And then in both cases the reward is minus two. So you can kind of see this.
+20:13
+This is a kind of a shape of a graph. It's similar to before. But now there's this sort of branching.
+20:19
+There's like extra loop here. Before it was just like I deterministically go to two I.
+20:25
+Okay. Any questions? All right.
+20:36
+So just to kind of refresh ourselves, what's the difference between search and problems in MDPs.
+20:41
+Both have start states and is end functions. Both have successors that returns a list of possible actions and their consequences.
+20:47
+There is a superficial difference, which is that in search problems it's customary to talk about cost,
+20:54
+and MDPs use rewards, but it's just a kind of a sign flip, just a matter of convention.
+20:59
+The deeper difference is that in a search problem, each action has one next state and MDPs.
+21:05
+Each action has a distribution over the next state determined by the transition probabilities.
+21:11
+Okay, so that's what MDP is. And now I'm going to talk about what a solution to MDP is or what it means to solve a MDP.
+21:19
+So again here is the tram problem for reference.
+21:30
+So what is a solution to MBP even look like.
+21:35
+So for a search problem, a solution which is a sequence of actions you execute on the sequence of actions you end up in the end state.
+21:39
+And that's that's fine. This won't work for MDPs because you take an action and it might have uncertain outcomes.
+21:46
+So you can't pre define a sequence of actions. And subsequent actions will depend on previous actions.
+21:55
+So what you need for an MDP is to have a solution that is called a policy.
+22:02
+And we kind of saw that policy already in the context of search when we're doing kind of rollouts and MBAs.
+22:08
+Best event search, if you remember. And the policy is basically a function that maps each state to an action pi of S.
+22:15
+So a policy says no matter what state you're in, the policy tells you kind of what to do.
+22:24
+Okay. So here's an example policy.
+22:33
+Always walk policy is um, if you pass in state three it just always returns walk.
+22:38
+Okay. So that's a it's a deterministic policy. Um, actually all policies we're going to consider in this lecture are going to be deterministic.
+22:45
+Um, here is a policy that takes the tram if possible.
+22:54
+So I have this function tram if possible. Partial is this kind of tool in Python that allows you to pass this this.
+22:58
+This function takes two arguments. And this basically returns a function where one of the arguments is MDP okay.
+23:07
+So if I call um it allows you to kind of break up the function calling.
+23:15
+So I call policy on MDP and state three and let's see what this does.
+23:20
+So this calls tram if possible policy if if I'm in bounds, which means I'm allowed to take the tram, then I take the tram.
+23:26
+Otherwise I can only walk. Okay, so is this is tram.
+23:34
+If possible policy. Clear what it what it's doing. Okay, so now you know what the policy is.
+23:44
+It maps a state to a possible action. How do you evaluate a policy?
+23:55
+So we saw this from best of n search. Um, we have a rollout in reinforcement lingo.
+24:01
+Sometimes it's called an episode or a trajectory. And it basically a rollout of a policy in an MDP produces a sequence of states actions and rewards.
+24:08
+So you'll see this in reinforcement learning a lot where you have this initial state S0 you take an action a0,
+24:20
+you get reward r0 and then you end up in state S1. You take an action A1, you get reward R1, you end up in state S2, and so on and so forth.
+24:29
+And usually there's some sort of state where you, you end.
+24:39
+So let's generate a rollout for the policy that always works.
+24:44
+So there's this function called generate rollout. Um this is similar to the generate rollout function that we saw before.
+24:49
+You start at the start state.
+24:58
+And while you're not at the end, you choose you call the policy on the state to give you an action, which in this case it's going to be walk.
+24:59
+And then the MDP says, I'm going to, um, choose a successor, coordinate action.
+25:08
+So remember, successor returns all the possible things from that state.
+25:15
+I'm going to filter down to the ones that match the action that the policy chose.
+25:20
+And that's going to give the one successor here where the action is walk.
+25:26
+Um, in general, I look at the probabilities of each subsequent state.
+25:31
+Um, in this case there's only one. So it's a little bit trivial.
+25:39
+Um, and then I randomly choose according to these probabilities of, you know, the successors.
+25:43
+And then I basically make that step and I advance to the next state.
+25:51
+Okay. So in this case there's only one. So that's not terribly interesting.
+26:00
+But now I'm in state two and I kind of continue um, and so on and so forth.
+26:04
+Yeah. Why randomly two why not do the one with the maximum probability?
+26:09
+Uh, so the question is why randomly choose instead of choosing the one with a maximum probability?
+26:14
+This is a good question. And, um, so here there are you can think about there's two players and we'll make this more.
+26:20
+Actually, the notion of players will come back again. There is the policy.
+26:30
+This is the agent acting right. This is deterministic. And we'll show that this in general you want to choose the best action.
+26:34
+But the MDP remember is just random right.
+26:41
+So rolling dice is a random process or the faulty tram is you don't you can't tell the dice.
+26:44
+Go give me the best number. Yeah. Okay.
+26:49
+So that gives you a roll out. In this case it's all walk walk walk walk walk walk all the way to ten.
+26:56
+And you can visualize this as follows.
+27:01
+Um, you, uh, basically it's a path in the MDP graph.
+27:05
+In this case, it's all walk. Okay.
+27:12
+So each rollout generates a utility which is the discounted sum of reward.
+27:16
+So now this is where discounting is going to come into place.
+27:22
+So the idea of discounting is that if I ask you, would you rather have $10 today or $10 in a year.
+27:26
+What would you say. Probably today.
+27:34
+Right. And there's a sort of implicit idea that the future is maybe worth less than kind of right now, at least for certain things.
+27:37
+So the discount is going to be represented by a factor.
+27:46
+Discount factor, um, gamma between 0 and 1, which basically answers the question how important is the future?
+27:49
+And suppose that when you do a rollout, remember a rollout is a sequence of state action reward triples.
+27:58
+Um, if I just look at the rewards of that rollout r0, r1, r2.
+28:07
+The utility is defined with respect to an MDP of the R0.
+28:12
+So you get immediately your first reward. And then there's a discount factor that is multiplying the second reward.
+28:20
+And then the discount factor squared up to the third reward, and so on and so forth.
+28:27
+So in general it's going to be gamma to the t times dt.
+28:32
+Okay. So so just to build some intuition, suppose that gamma equals one, that this is a case where there's no discounting.
+28:38
+The future is just as important as the present. Um, if you compute the utility here you get that.
+28:45
+Um, basically this is an encode. You get the rewards, uh, which are going to be minus one, minus one, minus one.
+28:53
+So remember this is in the tram problem. Minus one corresponds to one minute.
+29:02
+Um and basically this discount is one.
+29:07
+So this doesn't do anything. And then you just sum all of these minus ones together and you get a minus nine utility Okay.
+29:11
+So now if gamma equals zero that's full discounting.
+29:21
+That means all these other terms are just drop away. And the only thing you're left with is the first reward.
+29:25
+So what this looks like is that the rewards you're just going to zero everything out and you're just going to have the, the the first reward okay.
+29:31
+And then somewhere in between which is usually the case um is 0.5.
+29:42
+Next step matters half as much as the present step.
+29:49
+So when you compute a utility the rewards are going to be basically halved as you go down the line.
+29:52
+And you still add them all up and you get some some number okay.
+29:59
+So in general, the utilities, you can think about it as closer to one, probably like 0.9 or 0.95 or something.
+30:05
+Yeah. The rewards are negative that things are doesn't have all the time.
+30:14
+I can actually make it work. Yeah.
+30:20
+So the observation is that if the rewards are negative, then actually multiplying a gamma lessens the cost of it.
+30:25
+Um, I think that, uh, so in some sense, if you, let's say you had debt, then maybe in the future you would have less that.
+30:35
+So maybe the economics isn't quite um, is.
+30:45
+Yeah, usually maybe that doesn't quite happen. But this is just mathematically how it's defined.
+30:49
+It's more intuitive to think about it as a positive reward that you kind of discount.
+30:54
+Yeah. In this particular situation it would a discount of one make more sense just because you're trying to get somewhere in the total amount of time?
+31:00
+It doesn't make sense here to you to discount. So the question is for the case.
+31:10
+Does it make sense to discount. I think you would just use a discount of one in this case.
+31:15
+Okay, so let's roll out the policy that always takes the tram okay.
+31:22
+So let's generate a policy. Here's one rollout. This rollout takes the tram.
+31:27
+It goes to two takes the tram goes to four. It takes the tram.
+31:33
+Oops I got stuck. And then it takes the tram again. Goes to eight.
+31:37
+And then I walk in and I walk. Okay, so that's one rollout.
+31:42
+Here's another rollout. What happened here? I took the tram, I failed, I took the tram again.
+31:46
+Um, I take the tram and I succeed and I walk and I'll walk.
+31:52
+Okay, here's another instance. Failed twice and then took the tram walk and walk.
+31:58
+Okay. So each of these rollouts notice generates some, you know, utility.
+32:05
+Um, and you know, notice that the utilities are different.
+32:12
+So the same policy, the same deterministic policy.
+32:17
+When you put it on MDP you get different rollouts. Okay.
+32:22
+So now going back to our question is how do you evaluate a policy.
+32:27
+How do you know how good it is.
+32:30
+Here we define the value of a policy denoted v sub pi um of s to be the expected utility of starting in S and following policy pi.
+32:33
+So someone drops you into state's and gives you a policy to say go follow this policy.
+32:48
+And then conceptually you roll out an infinite number of times and take the average of the utilities.
+32:55
+And that's the value of that policy at state's. Okay.
+33:01
+So any questions about the definition of a value of a policy.
+33:10
+All right. So now how do you compute this or even approximately compute this.
+33:22
+So the first thing we're going to look at is this idea of Monte Carlo estimation.
+33:28
+Um and here's our tram problem again.
+33:34
+Um, you'll recall that the value of this policy is expected utility of starting in state's and following policy pi.
+33:38
+So how do you compute, let's say just for the starting state. So the key idea behind Monte Carlo is as follows.
+33:45
+So here's a kind of abstracted example.
+33:52
+Monte Carlo is a general technique in probability and stats for estimating expectation by averaging random samples.
+33:55
+So imagine you just have a random variable that's either 0 or 1.
+34:03
+It's a probability is a one with probability 0.80 with probably 0.2.
+34:06
+Let's say you have a function f of x equals one.
+34:14
+If x equals one, one is f x equals zero. And let's say you want to compute the expected value.
+34:18
+Okay. So one way you can do this is by saying I'm going to just sample 50 times.
+34:25
+And I'm going to compute. So this is what it looks like. Um so here I'm going to sample with these with this probability um n times I'm going to uh,
+34:31
+you know basically with probability 0.8, I'm going to choose five with probably 0.2, I'm going to choose one.
+34:45
+And that's going to give me a bunch of samples. I can basically sum the samples and divide by n.
+34:51
+That gives me an estimate of 3.88. And in this simple example I can also just compute the exact number.
+34:57
+And it's 4.2. So you know clearly some error.
+35:05
+But it's like in the ballpark. Okay.
+35:09
+So this is a simple example of Monte Carlo estimation. Um, and now we're going to apply this to MDPs.
+35:12
+So how do you apply this to policy evaluation.
+35:23
+We're going to roll out the policy end times. Each time we're going to get a utility and we're just going to average the utilities.
+35:27
+So this average utility is going to now be an approximation of the expected utility aka the value of that policy.
+35:35
+Okay. Um, for, you know, walking, um, you actually only need one rollout because it's deterministic.
+35:45
+So every time you roll it out, it's going to get the same answer. Um, but we're we're just going to guess go through this.
+35:52
+So here I'm going to generate the rollout with a policy, going to look at the utility.
+36:00
+And I'm going to do it now rollouts times I'm going to get the utility.
+36:05
+and I'm going to take the mean and return it. Okay.
+36:09
+And if I'm doing the tram, um, I need multiple rollouts.
+36:14
+So let's do 20 rollouts here. Um, I'm going to roll out.
+36:20
+Um, and each time I'm going to get some sort of utility, it's going to be random.
+36:26
+And I'm going to average all of them, and I'm going to get -11.7. Yeah.
+36:31
+What is how quickly does this convert.
+36:40
+Oh no. My play is just Cl2. Yeah. Okay.
+36:46
+So yeah. So the question is how quickly does this converge?
+36:50
+This is by the central limit theorem. Uh, the error is approximately one over square root of n.
+36:54
+Okay. So given what we've done here let's see.
+37:04
+I always walk. I estimated the value to be zero point minus nine tram.
+37:08
+I estimated value to be -11.7. So if you trust this then is it better to walk or to take the tram?
+37:15
+Should be to walk right. Because here are the tram is very flaky.
+37:25
+If you change the tram parameters, if you drop this down, it'll probably be better to take the tram.
+37:30
+Okay, so let's try the dice game. Now to finally answer the original question of should you stay or should you quit?
+37:39
+Um, okay. So quit is is deterministic.
+37:48
+So that's going to give me a utility of ten. You get $10 and then you're out.
+37:53
+Um, and then uh, staying um, we're going to just play the game like 20 times.
+37:58
+and this is what happens. You get four as our unlucky fellow here got.
+38:07
+But sometimes you get 16, sometimes you get 20, sometimes you get 60. Wow.
+38:13
+Okay. Um, and then you average all of these and then you get an average utility of 12.8.
+38:18
+Okay. So is it better to stay or to quit. Stay in expectation.
+38:25
+Yeah. If you play this a lot of times then it's definitely better to stay okay.
+38:31
+So it's better to say so this is great.
+38:38
+Now you know what MDPs are. You know what policies are. I give you a very simple way to evaluate the value of a policy.
+38:43
+Um, and you can try a bunch of policies. You choose the best one and that's it.
+38:52
+But now, um, we can do a little bit better than this.
+38:59
+Um, this is a bit slow, right? You have to play the game multiple times and, you know, it's sort of approximate.
+39:04
+It's the error goes down as one over square root of n. It could take. You could be here for a while.
+39:12
+Rolling dice. Um so how do you do this more efficiently.
+39:16
+So that's what we're going to do next. So I'm going to talk about something called policy evaluation.
+39:21
+So now the material is going to get a little bit more um, you know involved.
+39:28
+So so far we can perform multiple rollouts and average them and estimate the value of a policy.
+39:33
+Um, how do you do this more efficiently? Well, let's think about, um, our toolbox.
+39:40
+Um, remember, in search problems, we could use dynamic programing to compute things pretty efficiently.
+39:49
+So why don't we try that? Can we write a recurrence?
+39:56
+If we can write a recurrence, maybe we can use dynamic programing. So let's try to write a recurrence here.
+40:00
+Okay. Let's consider a dice game. You know two states two action nodes.
+40:05
+And suppose we have the policy that always stays. So it's going to do this.
+40:10
+And um so now some notation.
+40:15
+This is going to be a bit of math here. So we already define VPI.
+40:20
+So remember VPI is the expected utility or the value of starting in state's and following policy pi okay.
+40:24
+This is a central object when you're doing policy evaluation that's what you want.
+40:34
+I'm also going to define a q value. Q pi say this is going to be the expected utility of taking action A in S first and then following policy Pi okay.
+40:39
+So the way to think about this is V Pi's sit on these um, these state nodes and and they basically say what is the value of.
+40:53
+You drop into that state now and then follows the policy. Whereas Spie say sit on the action nodes.
+41:06
+So this basically says I drop you onto an action node.
+41:14
+So you've already kind of committed to taking a first action. But then I'm going to just continue on and follow the policy from there on okay.
+41:19
+So basically both are just values of nodes in the graph.
+41:29
+There's a way to think about it. Okay.
+41:34
+So now I'm going to define a recurrence that relates them. So VPI of S the value of a state is well what do you do from a state.
+41:38
+You take an action. What action do you take. You have this policy Pi right.
+41:50
+That tells you what action to take. You say Paul Pi of S?
+41:58
+That's the action. And then now it's someone else's problem.
+42:02
+Q pi of s a, which is the value of that action.
+42:06
+Note that you go to. Right. So in this case so v of n v pi of n is going to be equal of the always say policy equals q of this state.
+42:10
+Because this is a the policy says go from here to here.
+42:24
+And now the value here is exactly the value here. So there can be a mix of policy of like uh,
+42:28
+or we are saying static that we are at this action we have taken and then this onwards will take the new policy.
+42:38
+It's not like we take policy one for going. Yeah.
+42:44
+So there is one policy that we're evaluating at Pi right now, at least for now.
+42:48
+Um, and the only thing we're doing here is we are basically following a particular action.
+42:53
+In this case, it's always action determined by a policy.
+43:03
+Later you're going to see why this recurrence is the way it is, because it generalizes to when there's no policy.
+43:06
+Okay. So VPI of S equals q pi of s pi s okay.
+43:13
+Pictorially this is basically going from here to here.
+43:20
+All right. So now what is QP FSA. So the value of an action node.
+43:26
+What happens when you've taken an action. Well what's the first thing that happens.
+43:32
+Yeah. Do you go to a next state. But what next state.
+43:41
+Well there's a bunch of next states. So let's consider all of them. So consider all possible next states s prime.
+43:44
+And for every s prime there is a probability of going into that next state Tessa's prime.
+43:52
+And then when you're in that state, what happens?
+44:00
+What you get some reward. And then you also now have the discounted value of the successor state.
+44:04
+Okay. So this is a key equation. So maybe I'll pause there.
+44:17
+Pictorially you can think about this as the system of equations is I'm at a state.
+44:21
+I take a pi of s, I go into this action node.
+44:28
+And then from this action node I consider all possible um, successor states s prime.
+44:32
+Each successor state has a probability. And um, and also it has a particular value associated with it.
+44:40
+It has to be discounted because now I'm I'm in the future now and it has some reward.
+44:50
+In the context of this example here. So the value of this q pi s a of this is equal to, you know,
+44:59
+considering the two transitions and two thirds times four plus the value here plus one third times four plus the value here.
+45:11
+Okay. So in math here v pi of n is just zero.
+45:24
+V pi of n is a q of n state because pi is always to stay.
+45:31
+And then the more interesting one is q pi of n stay,
+45:37
+which is the q value here is equal to one third for plus and plus two thirds for plus going back to v pi.
+45:41
+Okay, maybe I'll pause here. Any questions about this system of equations?
+45:57
+Yeah, come into that. Uh, so the discount is here.
+46:08
+Um, here I'm assuming the discount is one. So there's.
+46:16
+That's why it's not present. Did you have a question?
+46:20
+No. Yeah. How do you relate to the value of the discount?
+46:27
+Like for a general example, how do you tune a discount for a general problem?
+46:32
+Um, the discount is mostly given by your your problem statement.
+46:38
+So in a way that, you know, where do the rewards come from, where the transition comes from.
+46:44
+It's basically how you define what you, you care about.
+46:49
+um, that's the first answer in practice.
+46:54
+Um, what happens is if in this is more in the context of reinforcement learning, you want an agent that goes out and gets rewards, right?
+46:58
+And you want the to encourage the agent to do get rewards sooner than later.
+47:06
+So the agent doesn't just like dilly dally and do nothing. So then you put a discount, um, of, I don't know, 0.9 or 0.95.
+47:12
+Um, and to encourage getting rewards earlier, um, if you discount is too small,
+47:22
+then, um, the agent's not going to care about what's going to happen in the future.
+47:29
+So there's not a recipe. It's basically a modeling problem.
+47:35
+Okay. Let us go on. Okay. So we have a bunch of recurrences.
+47:43
+This is great. So let's solve them using dynamic programing. But there's a problem.
+47:48
+So it has cycles. So you can see the cycle here.
+47:55
+Um v pi s depends on q and then q depends on v pi.
+48:00
+But if the different state and if you look here. Um v pi in depends on this quantity which also references v pi in.
+48:07
+So if you just naively define this dynamic program and try to compute it, you're just going to infinite loop.
+48:15
+So that's no good. So what should we do.
+48:22
+We actually saw an example in the search lecture. If you remember on what do we do when we have cycles.
+48:29
+We can do this with visited nodes. And you can keep lists of visited nodes.
+48:39
+But did you what did you say. Yeah. You can use time steps.
+48:45
+Okay. So this is what we're going to do. Um, So the idea is this bootstrapping idea, which you're going to see.
+48:49
+This is a term from reinforcement learning. You're going to see a lot.
+48:55
+And so what I'm going to do is I'm going to define um v p t of s to be the value of
+48:58
+following policy pi from state's for most t time steps and then just terminating.
+49:08
+I'm done. Okay. Even if you're not at the end state you just terminate after t steps.
+49:16
+Okay. So v pi zero is the value of terminate immediately.
+49:23
+Okay. So that's kind of your base case.
+49:27
+And then you have v pi one which is the value of following policy for at most one time step and then terminating.
+49:29
+And v pi two is the value policy for following two steps and then terminating and so on and so forth.
+49:37
+Okay. So I'm just going to define these quantities. And now I'm going to define recurrence with these time stamped values.
+49:43
+So for example v pi zero.
+49:51
+This is just going to be get initial values. Everything is initialized to zero.
+49:57
+Okay I'm going to start drawing the values over the the nodes here.
+50:01
+Um and this makes sense. Terminating right away gives no reward.
+50:06
+So this is zero for all states. So now let's consider the recursive case.
+50:10
+Um, so this is exactly the same uh, recurrence as as before here.
+50:18
+Um, the only difference is that, um, you know, I have these t here, and this is t minus one, and that is what allows me to break the cycles.
+50:26
+Right. Because time step T, or it only depends on things that are in the past.
+50:39
+Okay. And also I've sort of elided the Spie just to make this a function of V directly.
+50:47
+But I can you can imagine putting the pi q if you want.
+50:55
+Yeah. So if you remember up here um v v pi s is spie s pi of s.
+51:00
+And then q is defined immediately in terms of v. So I can just substitute this into that equation.
+51:12
+And then I have a equation just in terms of v. So sometimes you'll just see this.
+51:19
+Sometimes you'll see it broken down. Um I think both are both are valid.
+51:23
+Okay. So I have this function policy evaluation step that's going to take v0 which remember is the values of all the states at a particular time step.
+51:29
+And then it's going to compute v one.
+51:40
+So in general it's I'm going to feed it v t minus one. and it's going to give me VTI.
+51:43
+Okay. So how does this function work. So let's try to step through the code here.
+51:49
+Um I'm going to go through all the states. And if it's an n state then um then the value is always zero.
+51:55
+If it's not an n state, if it's n then I'm going to compute the value of the state.
+52:06
+And we're going to pass in a bunch of necessary information. So let's see how I compute the value of a particular state.
+52:15
+So the way I'm going to compute a value of a of a state.
+52:23
+So I'm in n and the values that I'm using is is zero zero.
+52:27
+Um I'm going to consider the policy I'm in in.
+52:34
+And the action is to stay because I'm always considering staying here.
+52:38
+Um, I'm going to Given that action, what are the possible successors?
+52:42
+So here it's remember I can either go to end or go to in with the respective probabilities.
+52:50
+And now I'm going to have call this other function compute q value which um is going to consider.
+52:59
+Let's see I have these successors. And basically what it's going to do is compute the weighted combination of these terms okay.
+53:12
+So what this does is I'm going to consider, um what can happen.
+53:22
+I'm in I'm in. Uh, I'm taking action state with probability 0.13 I'm going to get reward for I'm going to go to end.
+53:27
+So the utility of that is reward which is four Plus discount, which is one times values.
+53:37
+Which is this thing over here? Everything is zero here of the end state, which is zero.
+53:48
+So the utility here is for, for for the possibility of going to the end and weighted utilities.
+53:55
+Remember this has to be multiplied by the probability of that transition.
+54:06
+So it's I'm adding 1.3. And now the other successor is with two thirds probability I have a reward for
+54:11
+um and that uh plus the discount which is one and the values which is zero.
+54:23
+So that's also four. Um, and then I'm going to get weighted utilities of that.
+54:30
+And now I just sum those up and I get a value of four.
+54:37
+And then I kind of returned that. Okay. So this this function is computing the Q value.
+54:42
+So just so um, and that gives me um.
+54:52
+Okay. So that gives me basically this. So that function was computing.
+55:04
+Let's see this this Q value here. Okay.
+55:12
+So now I have this this function that took v0 and computed v1.
+55:19
+And it basically did it by going through all the states and uh, basically computing that recurrence that I showed you.
+55:25
+And this I can draw this, these values on top of the this MDP graph.
+55:34
+Okay. So that's one iteration.
+55:43
+So now I've computed v1 which remember was the value of states where you follow the policy for at most one step and then you end.
+55:45
+So this makes sense if you're in in and I say well you can stay.
+55:57
+But I'm going to only allow you to play at once. Then of course you, you, you would only get four.
+56:03
+Okay. So then you can kind of keep on iterating. You use v pi one to build up v pi two to v pi three and you keep on iterating.
+56:10
+And that's basically the idea here. Yeah.
+56:19
+So the keep on iterating is annoying because you get an infinite sequence that might converge or whatever in this particular case.
+56:22
+Right. There's a trick that you can just you can just do algebra over two thirds the same thing to the side.
+56:29
+Yeah. If in general, could you extend that, even if you might have cycles that are like more than to 1.
+56:34
+Yeah. Just one. Yeah. If you had a if you knew every cycle.
+56:40
+Like at the most Ed could you go at most n steps in and every time you get a system of an equation,
+56:43
+if you solve that and then you can get the exact answer without infinitely iterating.
+56:50
+Yeah. So a lot to unpack here. So the observation here is that as I've described it, you kind of iterate for a long time, possibly infinite.
+56:55
+You never get exactly the value by this procedure, as I'll show you later.
+57:05
+It's like exponentially decreasing. So like for all intents and purposes, you get to machine precision and like, you know, before you know it.
+57:10
+Um, but if you're that's not satisfying to you.
+57:18
+Um, there is a observation here that for this example, if you just look at this, you say, oh, I can I can just do algebra.
+57:21
+VN I've solved algebraic equation where there's x on one side and x on the other side.
+57:29
+And I'm not bothered by it. So you can do that. Um, this also works in general for not just like this kind of essentially one dimensional problem.
+57:34
+In general, you have to do a matrix inverse, but that's can be done in essentially closed form.
+57:44
+But although if you think about how you can do matrix inverses, probably by iterating as well underneath a hood.
+57:51
+So at the end of the day, its iteration is um, kind of a reasonable thing to do.
+57:59
+Yeah. It values the leading pi. And ah, we just like updating that every step.
+58:06
+Uh, the question is are the values v pi and you're updated at every step.
+58:13
+So here I guess the cleanest way to think is functionally.
+58:19
+So V0 denotes the values after zero steps.
+58:23
+Um v1 is the values after one step. Um.
+58:28
+Oh yeah. Yeah. So this is a v1. I didn't write the pi but it's v pi Yeah.
+58:32
+Okay. So, um, going back to this idea of convergence, when do you stop?
+58:41
+So if you have an iterative algorithm in general, when do you stop?
+58:47
+When we look at SGD. We kind of didn't answer this question.
+58:51
+We just said, well, you know, 20 iterations until your your budget is on.
+58:54
+Um, but a more principal thing to do is that as you're iterating, you can look at the maximum change between iterations.
+58:59
+So imagine you have v a t minus one and then you have v t.
+59:05
+And that gives you these values. You can compute the distance between these.
+59:10
+And the distance we're going to use here is we're just going to look at um you know the distances across each for each state.
+59:16
+And then we're going to take the maximum. Okay.
+59:26
+And the intuition is that we want when do we stop iterating is when all the states are within some sort of epsilon of um, of the the true answer.
+59:29
+Yeah, this is probably annoyingly pedantic, but like, can it ever happen that you have a bunch of states where you get some distance on the tolerance?
+59:46
+Because for these specific states they can't change too much.
+59:56
+But if you ran it one more time, it wouldn't happen to this situation where nice geometric one.
+59:59
+But if you ran it one more time, the next slightly different states would explode.
+1:00:03
+Do you always know that if you hit that distance, it will always stay that way?
+1:00:07
+Yeah. So a question is like, well, if the distance goes down, could it somehow explode?
+1:00:11
+And the answer is basically not. And these problems are very nicely.
+1:00:15
+It's I mean you can formally define as a contraction. So you can prove that it converges, you get the rates and everything.
+1:00:19
+It's like probably the nicest setting. Yeah. Are you waiting for your insurance values.
+1:00:25
+Because like that was not the Yeah.
+1:00:30
+So the question is are there? Does the initialization affect your convergence.
+1:00:35
+And. The short answer is no because this is again like a very nice problem unlike neural net optimization.
+1:00:40
+And it will converge. There are some sort of degenerate cases where um, let's say I have um a state and I go to um, it basically self loop, right.
+1:00:49
+And I don't end, for example, if I don't terminate then the value is not really well defined.
+1:01:02
+So there are some problems you can write down that don't have values.
+1:01:08
+But for values that where with probability one you terminate, then this is going to be fine.
+1:01:12
+Okay. So now the idea of convergence is that we're just going to see when the tolerance is within,
+1:01:20
+when the distance is within some tolerance for all states. And then we say, okay that's good enough.
+1:01:28
+And you can set this to be whatever you want.
+1:01:32
+Um, this is going to be used for both policy iteration of policy evaluation and value iteration, which we'll see.
+1:01:35
+Okay. So the resulting algorithm now we have all the ingredients for defining policy evaluation.
+1:01:42
+Let's try it on the dice game. Um so so I initialize my values to be zero.
+1:01:49
+And then I'm going to iterate some max iteration times.
+1:01:57
+I'm going to remember this function which took v t minus one and produces zt after one step.
+1:02:03
+Remember if you play the game for one step and quit and then you get $4.
+1:02:12
+So now I'm updating to $4, and now I can iterate or check the distance to see if I'm converge.
+1:02:15
+And I'm definitely not converged yet. So um, if it's not less than the tolerance.
+1:02:22
+So I update. I sort of have this, you know, trick, I guess you could say where I values always represents new values, represents plus one.
+1:02:27
+But then at the end I'm just going to advance values to plus one.
+1:02:38
+Okay. So then in the iteration next step now in is 6.67.
+1:02:45
+Because if I allow you to play the game for two iterations, you can get more in expectation and then you're still not converge next time.
+1:02:52
+It's like 8.4. Um, and then 9.6 um, ten.
+1:03:01
+Let's see. Let me see if I can do this. Then this kind of goes up.
+1:03:09
+Um, and, you know, I'm going to just skip out of this because and then you'll see that in the end I get, um, approximately 12.
+1:03:14
+So the real answer is 12. but I got 11.99. Okay, so if you remember when we did the Monte Carlo rollout, it was approx.
+1:03:28
+I don't remember the exact number, but it was around 11 point. It was close to 12 but not sorry.
+1:03:39
+I think we got 12.8. 12.8 okay. Okay.
+1:03:46
+12.8. But nowhere near close to 11.99.
+1:03:50
+So if you want to get really close to the value, um,
+1:03:55
+this policy evaluation is going to be much faster than doing a bunch of rollouts because it's going to be exponentially fast.
+1:03:59
+And if you plot the distances. So remember, for each iteration you can look at the distance between, um a and minus one.
+1:04:06
+And if you plot that you're going to see that, um, you know, the distance goes down really exponentially to zero.
+1:04:16
+Okay. Let's any questions about policy evaluation?
+1:04:26
+Yeah. Is there any kind of intermediate complication of like the new VMT?
+1:04:36
+Like if you update the new state one and then when you calculate the income for state two,
+1:04:42
+do you use the updated value of state one or do you use the old.
+1:04:48
+Um, I believe the question is let me just try to answer.
+1:04:53
+So when you're computing VTE, you always use the values from v t minus one.
+1:04:59
+You don't use the values from v directly. Yeah that's the cleanest way to do it.
+1:05:04
+You can do some sort of asynchronous, uh, I don't know, some something more fancy where you're kind of reusing the states,
+1:05:10
+but, um, you know, I think it's cleaner just to use the previous state.
+1:05:17
+Yeah. Okay, so now let's try the flaky tram problem.
+1:05:23
+I'm going to consider tram if possible policy. Okay.
+1:05:30
+So let's do policy iteration. So in the beginning everything is 0000 for all the states.
+1:05:35
+And I'm going to um, you know, after one step you'll notice that the values this is,
+1:05:45
+I guess v1, um, you see that these states have, um, you know, reward minus two.
+1:05:55
+And this is because the policy from these states is going to take the tram,
+1:06:07
+and then these states have, uh, you know, value minus one, because from these states you walk.
+1:06:12
+Right. And again, this represents like taking the tram and then stopping.
+1:06:20
+Right. Because I'm not done yet. This is just v1. So as I iterate, um.
+1:06:25
+So let's just do a few iterations here. Um, the values start changing.
+1:06:35
+And now this represents, um, I don't know, after like 3 or 4 iterations.
+1:06:41
+Um, the value of state one is -7.7. Um, and you'll see that these actually have already kind of converged because here there's no, uh, randomness.
+1:06:49
+It's deterministic. So you're just walking to the the end.
+1:07:02
+Okay. So, um, you keep on going and then eventually you converge to these values.
+1:07:10
+Um, and here the, the reward is, uh, 12.
+1:07:19
+Okay, so it takes 12 minutes. If you were to always take the tram when you could.
+1:07:27
+All right. So, um, so now the question is, is this the best thing you could do?
+1:07:33
+Just out of curiosity? Hmm?
+1:07:39
+I don't know. Okay, we'll come back to that. So this is what the this sense looks like.
+1:07:46
+Um, notice that there are sort of these two phases here. The first phase is the sort of flat region.
+1:07:53
+And the reason you see this is that in the beginning, a lot of the values are zero.
+1:08:01
+Um, but they don't really get updated because, um, you know, you're not able to kind of, uh, you can't even kind of reach all the, uh, the states.
+1:08:09
+So nothing is kind of happening there. And then the second phase is now kind of everything.
+1:08:20
+You're able to kind of see everything and then the the distance decreases exponentially.
+1:08:28
+Okay. So summary so far policy evaluation is this algorithm for computing the value of a given policy.
+1:08:38
+It is based on these recurrences that are defined based on two key quantities.
+1:08:47
+The value of state nodes. Expected value of following policy pi from state's and the q value which sit on the action nodes.
+1:08:53
+The expected utility of taking action a first in, say s and then following policy Pi.
+1:09:02
+And then this idea of bootstrapping, which allows you to um, basically iterate and compute the the recurrence over and over again.
+1:09:10
+Okay, so now you have a really nice way to compute the value of a policy.
+1:09:22
+So I give you a policy. You can run policy evaluation and you can compute VPI.
+1:09:29
+And now but what you really want is to find the optimal policy.
+1:09:36
+Um, you could just try out a bunch of policies, evaluate them and choose the best one.
+1:09:42
+But there's an exponential of number of policies to consider.
+1:09:46
+Is there a faster way to do this?
+1:09:51
+Now, this might seem a little bit daunting because man, we just spent the last 20 minutes evaluating a particular policy in search problems.
+1:09:54
+It was kind of trivial because you just sum all the, the, the cost of all the actions.
+1:10:02
+And now we had to do all these recurrence and iterate and also so on.
+1:10:08
+So is it isn't going to be a lot harder to compute the optimal policy.
+1:10:12
+But it turns out that it's actually where most of the way there, believe it or not.
+1:10:19
+Okay. Um, and there's a sort of a not even one line change.
+1:10:23
+Like one, let's say five character change from policy evaluation to value iteration.
+1:10:27
+Okay. Um, so a few definitions.
+1:10:34
+Value iteration is going to compute v opt, which is going to be the value of the optimal policy pi opt.
+1:10:40
+Okay. That's just by definition. It doesn't say how I got pi opt how I got v opt.
+1:10:48
+Um, um, but in the process it's going to construct the optimal policy.
+1:10:53
+So it looks like it's really hard because you know, in general evaluating a function is much easier than minimizing that function.
+1:10:59
+You know, doing a forward pass and a neural network is much easier than training the neural network.
+1:11:09
+But the two are actually quite similar. So it's a bit of history.
+1:11:16
+So this is basically worked out Richard Bellman did in the 50s.
+1:11:21
+Um, you know, around these ideas about dynamic programing and MDPs.
+1:11:27
+And he introduced um, the value iteration.
+1:11:32
+Um, and this is this these equations I'm going to show you are called the bellman updates.
+1:11:36
+So just to contrast so the policy evaluation recurrence looked like this.
+1:11:43
+So v pi of S the value of a policy at S is you consider all possible successor
+1:11:49
+states and then you have the reward and plus the discounted future value.
+1:11:59
+And now we hold the value iteration recurrence.
+1:12:07
+There is okay more than five characters. But you know what I mean. Um I just insert a max there.
+1:12:12
+Okay. Here. The action I take is I'm just going to follow pi s because I'm evaluating the policy.
+1:12:19
+Pi here. I don't have a policy pi.
+1:12:28
+So what I'm going to do is I'm going to choose the action that gives me the highest reward in this, in this or utility in this setting.
+1:12:31
+So here's a little picture. So from the opt.
+1:12:43
+So for from state's if I want to compute this value I, I consider the maximum over different successor.
+1:12:50
+Um you know action nodes. And from here I have kind of the same thing as before where I'm summing over possible, um, transitions.
+1:13:00
+Okay. So that that is the bellman updates. That's just the equation for V update.
+1:13:13
+Okay, so the key difference is that instead of maximizing of sorry we maximize over actions instead of taking the policies prescribed action.
+1:13:23
+All right. So let's maybe I'll pause here for any questions about this equation here.
+1:13:36
+No problem. Won't we always walk them like if they're maximizing the like uh, the t of s s of a of previous, uh,
+1:13:47
+like uh state because probability is one if the reward is higher for long and not consider taking the tram.
+1:13:58
+Uh, so for the tram problem, the question is are which which is optimal depending on the reward can be.
+1:14:08
+They always choose an action to select the state, which is like having higher reward initially in the next state.
+1:14:16
+Um, I guess you're trying to reason about the solution here.
+1:14:24
+Um, I guess maybe one thing I'll just higher level comment is that, you know, the purpose of this is to develop general machinery,
+1:14:29
+to be able to solve the problem and not have to think about like, is it better to take the tram or walk?
+1:14:36
+Um, later we'll see what the correct answer is.
+1:14:41
+And then we can talk about maybe the, the intuitions.
+1:14:45
+Um, but, you know, foremost, this class is about developing these general algorithms that just kind of work for a wide range of different problems.
+1:14:49
+Yeah. How do we know if a global maximum even exists?
+1:14:59
+Because this seems like a combinatorial problem where all different states can explode in a complex situation.
+1:15:03
+So if we have we will continue to maybe track the stimulus something and see if we can do a little more.
+1:15:10
+Yeah, but what is the guarantee that does converge? So the question is when does if you iterate this well how do you guarantee it converges?
+1:15:16
+Um, this is similar to a question asks before you can show this outside of the scope of this class.
+1:15:24
+But you can show this as kind of a contraction operation,
+1:15:31
+and you can mathematically prove that the distance between successive V's is going to reliably get smaller, and conversely, zero.
+1:15:35
+I think we might have something for it. Maybe. Yeah.
+1:15:44
+Okay, so let's talk about the dice game example here.
+1:15:49
+Again here is the MDP graph. I'm going to start with these values v0 as always initialized as zero zero.
+1:15:53
+But now I'm not going to have a policy. I'm going to try to figure out the optimal thing to do.
+1:16:00
+So um I'm going to define this value iteration step.
+1:16:05
+So this is analogous to a policy evaluation step which takes v0 and gives me v1 and also pij.
+1:16:11
+Um, so how does this work?
+1:16:20
+Um, here I'm going to um, for every state, if it's an end state, then the value is just always zero and there's no action to take in the end state.
+1:16:24
+If I'm not in the end state, if I'm in state,
+1:16:39
+then I have this function value iteration that is going to compute the value as long as well as the optimal action.
+1:16:43
+Um, and and that actually gives me a quit because in one step, if I only play this game for one step, the best thing to do is quit.
+1:16:54
+Okay. Um, and the the value is ten.
+1:17:08
+Okay. So after v1, the value of this state is is ten.
+1:17:15
+And the optimal action from n is to quit.
+1:17:23
+Okay. But now if we run value iteration, things kind of get interesting.
+1:17:29
+Um so I'm going to the first iteration is I'm just going to have ten.
+1:17:36
+Um, and then the second time I go through, you'll notice something happened is that I can the switches to stay.
+1:17:44
+And this is because if I stay.
+1:17:57
+If I stay, um, if I stay, then with some probability, go to N, but with some two thirds probably pick up a, you know, four.
+1:18:01
+So that's um, I get basically an expectation, I get some reward and I go here and remember I'm only allowed to play twice.
+1:18:12
+So then at this point I have to quit. So this 610 .66667, um, corresponds to staying and then possibly ending or staying and then quitting.
+1:18:21
+Okay. And then if I kind of iterate on this, um, then this will continue to go up because I'm allowed to play the game, you know, more times.
+1:18:37
+Okay. So I'll just keep on going up. And then at the end of the day I get a, you know, my reward, which is 12 as what we've discovered so far.
+1:18:51
+And the Value is sorry.
+1:19:05
+The action is to stay. So we've got the same thing as before.
+1:19:09
+But we didn't never tell the the algorithm to stay.
+1:19:12
+It just kind of optimized it. In addition to computing the values okay.
+1:19:16
+And then the evaluation, the distances go down as as before.
+1:19:23
+Let's look at the flaky tram problem. Okay. So now we're going to figure out what is the optimal solution.
+1:19:30
+Um when the failure probability is 0.4. So let's run value iteration.
+1:19:37
+Initialize all the values to to zero. Um, and then I iterate.
+1:19:44
+Um, so initially, um, you know, I, you know, why isn't this the best thing to do is walk, right?
+1:19:53
+Because remember, after one iteration, I stop the game.
+1:20:06
+Right. So it doesn't matter if I reach the end, I just stop and I look at this and I say, hmm, well, I could take a tram that cost me two and.
+1:20:10
+But walking cost me one, so it's better to walk. Okay.
+1:20:18
+So that's why everything is walk. And then I proceed.
+1:20:23
+Now I'm going to kind of walk twice.
+1:20:29
+Um, I guess everything is still walk. I can kind of keep on going and then, um, let's see what happens.
+1:20:34
+Uh, at some point, I learned that the, the best thing to do from five is to take the tram.
+1:20:43
+Okay. And then I keep on going, and eventually I learn this policy here, which gives me minus seven in reward.
+1:20:53
+So if you remember the always take the tram if you can.
+1:21:05
+That um, value was I think -12 or something.
+1:21:11
+And so and that was a fixed policy. And we were scratching our heads wondering, is this the best thing to do?
+1:21:15
+And here I've shown that you can optimize the policy.
+1:21:21
+This is guaranteed to be the optimum policy. And it gets a higher expected reward of 0.7.
+1:21:25
+And if you look at the policy, it's basically saying from one walk from two, walk three, walk four, walk five, take the tram.
+1:21:32
+Also notice that this is maybe a little bit different than what we saw in the search problem,
+1:21:43
+where I think the optimal thing was to take a tram from 2 to 4.
+1:21:49
+But here why is why do you think the optimal thing is to walk failure?
+1:21:55
+Yeah, the failure probability is 0.4, which is pretty high. Um, and so but if five, it's better to take the tram and take your chances because,
+1:22:03
+um, you know, the math kind of just this works out because you can always try again.
+1:22:16
+Okay. So. Oh, this is really cool.
+1:22:22
+Like, you kind of define these parameters and then the algorithm kind of automatically, um, intelligently figures out the optimal solution.
+1:22:24
+Okay. So summary here value iteration computes the value of the optimal policy.
+1:22:37
+Only thing difference is takes the max over actions, whereas the policy evaluation takes the policy's action directly.
+1:22:42
+And again it's using bootstrapping. It computes uses values to compute new values using that recurrence.
+1:22:48
+Okay. So the summary summarize. Today we introduced a Markov decision processes these generalized search problems
+1:22:56
+by saying that actions now result in the distribution of the next state,
+1:23:04
+as opposed to a single next state. We talked about what it means to solve a MDP, which is to come up with a policy,
+1:23:08
+and a policy maps each action to an action, each each state to an action.
+1:23:15
+Given the MDP and a policy, you can run the policy in empty gives you a rollout and that gives you utility.
+1:23:22
+The value of policy is the expected utility of that policy.
+1:23:29
+And then policy evaluation computes that value of a given policy using basically dynamic programing and bootstrapping by following
+1:23:34
+the recurrences and value iteration again is a small change that allows you to compute the value of the optimal policy.
+1:23:44
+Okay. So that is n for it for MDPs. On Thursday we're going to talk about reinforcement learning.
+1:23:53
+And the main question there is suppose I don't know the transitions and I don't know the rewards.
+1:24:02
+Then how can I find the optimal policy? Okay, see you next time.
+1:24:07
+This.
+1:26:56
