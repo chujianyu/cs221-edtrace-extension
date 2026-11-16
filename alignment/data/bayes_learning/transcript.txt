@@ -1,0 +1,1476 @@
+Okay. Okay, let's get started.
+3:50
+So this is lecture three out of three on Bayesian networks. Um, so in the last two lectures we've talked about Bayesian networks.
+4:24
+We talked about probabilistic inference. We did a little bit of conditional independence.
+4:33
+Um, this was all assuming that the Bayesian network was given to you.
+4:37
+And today we're going to talk about learning. If the Bayesian network is not given to you, how do you get the Bayesian network?
+4:41
+So let's start with a bit of review.
+4:49
+So the mindset you should have is think about a joint distribution over a set of random variables as a database that specify how the world works.
+4:53
+There's four parts to defining a joint distribution via Bayesian networks.
+5:04
+First, you define a set of random variables. Um, I'll just use the running example of the burglary earthquake alarm.
+5:09
+So I have b e and a second.
+5:16
+You define a graph over these variables which specifies the causal structure of how the variables are related.
+5:20
+So burglary and earthquake are independent and they cause the alarm to go off.
+5:30
+Third, for every variable you define a local conditional distribution.
+5:35
+So for b you have p of b for A you have sorry for E you have p of E, and then for A you have p of a given b and e.
+5:40
+So remember it's per node, not per edge. And when you look at a node, it's always conditioned on the joint, um, configuration of its parents.
+5:50
+And finally, fourth, you multiply all of these local conditional distributions together and you get the joint distribution.
+6:03
+So in this case it will be p of b times p of e times p of a given b and e.
+6:12
+And here remember it's important to distinguish um the the local conditional distributions
+6:17
+which are lower case p and the upper case which specifies the joint distribution.
+6:26
+And this is basically for all possible values of all the random variables.
+6:32
+So we saw this last time. If you want to fill in um probability of b e and a that's probability of sorry b e and a equals 100.
+6:38
+That's probability of B equals one times probability of E equals zero times the probability of A equals zero given b equals one and e equals zero.
+6:51
+And that gives you zero here. And so on and so forth.
+7:02
+Okay. So once you've defined a joint distribution you do probabilistic inference.
+7:08
+So just like if you once you have a database you can do SQL queries on that database.
+7:12
+And so for example you're interested in products the probability of their being burglary given that the alarm is going off.
+7:18
+We looked at a few different ways to do this. The first is exact probabilistic inference.
+7:24
+You select out the rows where a equals one.
+7:31
+You marginalize out E, which doesn't appear in your question, and you divide by the evidence p of a given p of A equals one.
+7:35
+Okay, so that's a gold standard.
+7:44
+This is slow because these joint distributions can be exponentially large and you don't want to have to deal with that.
+7:47
+So we look at two approximate methods for probabilistic inference rejection sampling where you
+7:53
+sample joint assignments of B and A throughout the ones that where A equals doesn't equal one.
+8:01
+And then you count the histogram over possible values of B.
+8:10
+And we did this initially via a probabilistic program which makes things very nice and easy.
+8:14
+And then last time we looked at Gibbs sampling where we alternate between sampling each unobserved variable conditional on everything else okay.
+8:23
+So B given e and a and then e given b and a, and then you go b, e and a and so on and so forth.
+8:35
+And um and this is another algorithm.
+8:41
+Remember that Gibbs sampling works. Um, is is struggles when you have variables that are highly correlated like B and E.
+8:45
+Whereas rejection sampling struggles when the evidence is is rare.
+8:55
+Okay. And then finally we looked at conditional independence.
+9:01
+Um, this is relating the graph properties of the Bayesian network to, um, probabilistic properties in particular independence.
+9:05
+So the key question is given if I give you a Bayesian network and I give you two variables A and B and a third variable c,
+9:15
+it could be a set of variables to C. And I'm asking you r a and B conditionally independent given c.
+9:27
+And the answer is yes. If you um can not get from b a to B okay.
+9:33
+So here I showed a bunch of examples last time. Here is a more succinct way to think about it.
+9:42
+So so think about edges in Bayesian in networks as relationship.
+9:49
+Right? So if there's an edge that between two variables then they're dependent on each other.
+9:55
+That's the whole point of what an edge symbolizes.
+10:00
+So if you want to check whether A and B are conditionally independent given C, think about you're trying starting at A and trying to get to B.
+10:03
+If you can get to B. That means you're dependent. There's a dependent path okay.
+10:11
+But there's some rules to tell you how to traverse edges.
+10:16
+And this is complicated because Bayesian networks, the edges are not exactly kind of what you you might think they are.
+10:19
+Okay. So the rule is that look at a path.
+10:27
+If it has one of these patterns then that path is is blocked.
+10:31
+Okay. So for example if X is a parent of C which is a parent of Y and also see is a node that we're conditioned on.
+10:38
+So in that case this path is blocked. There might be other paths, but this path is blocked.
+10:50
+And you have to find another path to declare the dependance.
+10:55
+So sort of you can think about by default the two are independent, but you have to find a path.
+10:59
+And the existence of a path that is not blocked means that the two are dependent.
+11:04
+Okay. So there's also another configuration.
+11:11
+So if C is a parent of both x and y then and C is conditioned on uh then this is also x and y are blocked.
+11:13
+And so if this exists then x and y are conditionally independent given c.
+11:26
+And then finally the sort of the tricky case is if x and y are both parents of Z, then this is um This is also, you know, blocked.
+11:33
+If if you don't condition this so this is not see right.
+11:48
+And remember our from last time you get to sort of remove unobserved leave for free.
+11:54
+So if you see this configuration and you don't see doesn't exist in any of the sort of a,
+12:01
+you know, descendants of Z, then it's like this didn't exist.
+12:09
+And if this didn't exist, that means X and Y, there's no path from X to y.
+12:13
+So that's blocked, which means that x and y are independent.
+12:16
+Okay. So just to to kind of remember that the direction of the edges kind of have opposite effects here.
+12:24
+So if C is a common cause of a and b then a and B are are independent.
+12:33
+Given C which is this, this rule, but not independent.
+12:40
+Marginally. Right. So you can think about C as coupling A and B, whereas if A and B are parents of C it's the opposite.
+12:47
+A and B are marginally independent but not independent given c.
+12:55
+Okay. So that is the reviews of Bayesian networks.
+13:04
+Um, any questions about the definition of Bayesian networks? What probabilistic inference means?
+13:10
+Um conditional independence. We're not going to touch more on conditional independence. But if you have questions I'm happy to answer them.
+13:15
+All right. Okay. Let's move on now. Um, so the key question is, what if someone handed you this?
+13:29
+So it is a Bayesian network, but I don't know any of the numbers here.
+13:42
+Okay. So if you're given this then you have to somehow get the parameters.
+13:48
+And this is a subject of learning. Learning is always a given.
+13:57
+You know, some data output, some parameters.
+14:01
+And in the case of Bayesian networks. Each data point is a full assignment, let's say for now of all the random variables.
+14:04
+So here's a data point, here's the data point, here's the data point. And this is basically samples from the world.
+14:14
+This is how the world was in this state today.
+14:21
+Tomorrow there's another data point that says the world is the state and so on.
+14:25
+And what you're trying to do is you're trying to fill in these numbers with something based on this data.
+14:28
+Okay. So here I'll make a kind of a general point when we started with machine learning,
+14:37
+we also looked at this idea of taking data and turning it into parameters for supervised learning.
+14:41
+This was examples of input output pairs, and then the parameters were the parameters of a linear regressor,
+14:48
+or the weights of a neural network, or so on.
+14:55
+And then we also looked at um reinforcement learning.
+15:00
+So here the examples were basically traces or trajectories that an agent might have collected.
+15:04
+And the parameters might be the parameters of the q function or the or MDP for model based RL and so on and so forth.
+15:13
+And now we see another instantiation of learning, um, where it's a sort of a different modeling paradigm, but the same idea is basically the same.
+15:22
+Okay. So how do we do this? What I'm going to do is walk through a bunch of examples and we'll just follow our nodes.
+15:34
+We'll do this fairly intuitively, and then I'll talk about the general principle.
+15:43
+Okay. So here is the world's simplest Bayesian network.
+15:48
+It has one variable. Let's call this variable R which represents the rating that a movie got.
+15:52
+Okay. So it's a very beautiful Bayesian network. No edges.
+15:58
+And the joint distribution is simply the local conditional distribution of R.
+16:03
+And now I'm going to pay more attention to what the parameters are.
+16:08
+So the parameters here are denoted theta as as usual are basically five numbers.
+16:14
+Probability of r equals one equals two equals three equals four equals five.
+16:20
+Okay. Um if you're smart you can say, well actually you only need four numbers because they all sum to one.
+16:26
+So if I specify the fourth and the fifth one is determined. But I'm not going to be clever today.
+16:32
+Okay. So let's see what does training data look like.
+16:40
+So training data um looks like a set of joint assignments.
+16:43
+There's only one variable. So each assignment just says the value of r. So r is one in the first data point.
+16:48
+The second data point R is three and then 444455. So we have ten data points.
+16:54
+Um and I'm going to visualize the data on top of the Bayesian networks.
+17:00
+So my first data point R is one second data point Rs three and so on and so forth.
+17:05
+Okay so this is my Bayesian network sorry my training data.
+17:10
+And then so now I can ask you a question. How should I estimate these probabilities.
+17:17
+Anyone have any ideas. Yeah.
+17:23
+Sampling uh same same more about that.
+17:28
+The whole point is that we don't know the probabilities. Are we just try a bunch of times until we have a rough idea.
+17:34
+Um, so you don't know what the probabilities are?
+17:40
+Um, so if you don't know, the properties are, you can't, uh, what do you what distribution do you sample from?
+17:43
+I guess there's one question. So any other any other thoughts?
+17:50
+Yeah. Frequency of occurrence of each of these. Uh, so we consider the sample space and we see how frequent each of these is happening.
+17:56
+And we know the numerator and denominator is number of. Yeah.
+18:05
+So the suggestion is when you look at the frequency of how often things occur.
+18:09
+So you know if I think about one occurs once um three occurs twice once and four occurs five times.
+18:13
+Um, and maybe the probability should have something to do with the frequency.
+18:22
+Okay. So, so this is basically the intuition which we're going to follow for now I'll justify it later.
+18:27
+Is the fraction of occurrences of are in a training data. So we go with this.
+18:33
+What we're going to do is first count out the number of occurrences of each training okay.
+18:38
+So for every data point in the training set I'm going to increment a counter.
+18:43
+So I saw r equals one. So I say okay one I saw that once.
+18:51
+Um okay. And I'm going to keep track of this also on top of the the Bayesian network here.
+18:56
+So I saw r equals three. So now I say aha three I get a count of one.
+19:02
+Um r equals four. Four has one count now and so on and so forth.
+19:09
+So now four has should have five counts and then five should have two, three three counts.
+19:14
+Yes. Okay. So now I have um counts for each possible value of r.
+19:21
+Okay. So how do I turn this into a probability distribution?
+19:31
+Normalize it. Okay, good. So normalize. Um, if I normalize it, I sum up these counts.
+19:38
+There's ten. So I divide each of these numbers by ten. And I get 0.10.10.50.3.
+19:46
+Okay. So seems pretty sensible. Um, we're going to, you know, see if this is, um, why this is sensible and why it's not sensible later.
+19:54
+But let's go with this for now. Okay. So the algorithm simply count and normalize.
+20:04
+Okay. Of course this was a very easy Bayesian network. I'm warming up.
+20:11
+So what happens if you have two variables now.
+20:15
+So here suppose that you still have a rating of a movie R, but you also have a genre of a movie which affects the rating.
+20:17
+Okay. So the joint distribution is p of g times p of R given g.
+20:25
+And the parameters here are PG and PR. So notice that I have use subscripts for the individual piece.
+20:31
+And this is before I was just writing P.
+20:38
+Uh you know and this is because later we're going to see that it sort of matters what the identity of each of these distributions is.
+20:43
+Okay. So if I get some data, each data point is a joint assignment of all the variables.
+20:52
+So I saw a drama and I it was rated for I saw another drama.
+20:58
+It was four saw drama. It was five comedy one comma five okay.
+21:04
+So now let's count to normalize. Hmm. Okay.
+21:09
+So it's a little bit more complicated now because now I have to estimate two of these distributions.
+21:13
+So. So what should I do. Well, let's, uh let's see.
+21:20
+So I'm going to treat each of these local conditional distributions sort of separately.
+21:34
+I'm going to count separately for each of these. Okay.
+21:40
+So um I have counts for G and counts for basically r given G like the co-occurrence of g and ah okay.
+21:43
+So my first data point is G is drama RS4. And what I'm going to do is increment um counts of drama.
+21:53
+This is exactly the same as we had before. And now we have this other distribution that I'm trying to estimate.
+22:03
+So I'm going to count, um, the time of co-occurrence of um ner.
+22:09
+So in this case I saw drama for and that has a count of one. Okay.
+22:15
+So now I can visualize this as follows I have data point drama for and I say drama has one count.
+22:21
+Drama four has one count. Okay, so a second data point.
+22:29
+It's also I think it's also a drama for. So now that gets incremented.
+22:34
+Both have two counts now. Um drama has five.
+22:39
+So I get another drama. Um, now I have three dramas and now have drama.
+22:42
+Five has count of one. Okay, so hopefully you get the idea.
+22:48
+Um, now have comedy one. Um, comedy one and comedy one.
+22:53
+Sorry. Comedy has one count and comedy one also has one count.
+23:00
+And then finally have a comedy five. So comedy gets another count and a comedy five has one count.
+23:04
+Okay. So notice that these are counts that are not probabilities, but they kind of have the same shape.
+23:11
+And it's important because they have the same shape. Because now I get to just um, normalize as I did before.
+23:18
+And I'm going to normalize this guy and I'm going to normalize this guy.
+23:25
+Okay. So, um, so PG is just the normalized version of the counts.
+23:30
+And now here I have to be a bit careful.
+23:36
+I don't just go and some of these counts and divide. So why not.
+23:40
+Because when we do the conditional probability like we sum based on what is uh, like uh, given in the normalization.
+23:46
+Yeah. So these are conditional probabilities right. I'm trying to estimate R given g.
+23:57
+So that means for every value of g I'm going to normalize over R you only normalize over the stuff that's to the left of the the bar okay.
+24:02
+So I have to normalize for comedy I have to normalize for drama.
+24:12
+So basically what I do I had A1121 here.
+24:16
+And for the comedy block I normalize to get one half and half And for the drama block, I normalize to get two thirds and one third.
+24:20
+Okay. And then this part is normalized.
+24:32
+This is just the same as before. Okay.
+24:37
+Now you know how to do two variables. Any questions about this.
+24:40
+All right. So.
+24:49
+So one kind of peculiar thing here is that to estimate a local conditional distribution, you're basically ignoring all the other variables.
+24:53
+If I gave let's say I had a 1000 variable network.
+25:03
+And I have this one node here and it has two parents on it.
+25:07
+If I want to estimate that local conditional distribution, I can basically ignore all the other variables and only focus on that little size.
+25:10
+And this is what makes a learning in Bayesian networks.
+25:18
+If you have full observability very easy because everything sort of is is modular.
+25:22
+Okay. And within that module you just count and normalize. All right.
+25:29
+Shall we try three variables now. Okay. So here is a what is called a V structure.
+25:34
+So I have now a genre of the movie. Did the movie win an award.
+25:41
+A and that both of those affect the rating.
+25:45
+Okay. So the joint distribution is probability of genre. Probability of award.
+25:50
+Probability of rating. Given the two. And the parameters are again the three local conditional distributions.
+25:53
+Um, suppose I gather some data. Data looks like this.
+26:01
+I have five data points. Remember, each data point is a joint assignment of all the variables.
+26:05
+So here, um, I have a drama that I want to award, and I gave it a rating of five.
+26:10
+Okay. So same old recipe I'm going to count the local assignments.
+26:18
+So now I have G and A and uh r given G and A so the number of counts.
+26:23
+Um, I'm sort of maintaining it as one for every variable. Right so far.
+26:31
+And then I go through the training data and I increment counters.
+26:35
+Okay. So I saw this drama. It didn't win an award and I gave it AA3.
+26:41
+Okay. So that means I remember I saw a drama. Um, I got a movie that didn't win an award.
+26:47
+And then I saw here, I recorded that I got a, um, a drama, no award, and I got a three.
+26:53
+And that happened once. Okay, so now the drama that got one in word got five.
+27:03
+Um, I now have two dramas. I have an award winning movie, and I record this here, okay.
+27:10
+And so on and so forth. You go through all your data points and eventually you get, uh, basically a bunch of counts.
+27:18
+Now, given these counts, you okay? I guess I'm not quite done.
+27:27
+Um, normalize these counts. So, again, for every local conditional distribution, um, you look at the, you know,
+27:32
+the, the parents, um, and you, you normalize over the values of that node, okay?
+27:41
+So if you do that, then you end up with, um, this again.
+27:55
+Um, these are fairly straightforward here. It's, uh, for every G and A I have a distribution of R.
+28:02
+Okay. Um, so this only, I guess non-degenerate one is I have two dramas that didn't win awards, and I have a 5050 Over the ratings of one and three.
+28:11
+Okay. So one interesting observation is that there's nothing special about these structures here.
+28:27
+Remember, these structures were these, um, things like we had explaining away.
+28:32
+We had like, conditional independence. There's a lot of this complexity.
+28:37
+Um, but when you're thinking about learning, uh, you don't need to worry about that.
+28:42
+It's just look at the counts and normalize.
+28:47
+And the only thing you have to remember is that you always condition on the parents together.
+28:51
+Okay, I know I've said this, like, at least ten times this class, but it is really something important to remember.
+28:57
+Okay. So here let's try this another three variable network.
+29:04
+So now I have a genre. And I have two users that are rating the movie.
+29:12
+And the ratings are going to be represented as R1 and R2. So now it's a sort of inverted V structure.
+29:18
+And so the joint distribution of p of g times p of r1 given g times p of R2 given G and the
+29:25
+parameters are the probability of the three variables conditioned on their parents training data.
+29:31
+Let's say it looks like this. So there was a comedy user.
+29:39
+One thought it was horrible and got a rating of one user two thought of marginally better and rated it two.
+29:45
+Okay, so count and normalize. So I have all these counts.
+29:54
+I go through the training data here. I got a drama.
+29:59
+It was rated four and five by the two respective users. And I basically count right.
+30:04
+So notice that each local counter is kind of looking at only a piece of the assignment, right?
+30:11
+So, drama, this this counter only has to care about its parents, right?
+30:20
+So this is a drama. Um, it got rated five. And that, you know, happened once.
+30:26
+I don't really care at this point. What's happening over here? Okay.
+30:32
+Um, okay, so let me just quickly go through this.
+30:39
+I think by now, hopefully this is clear, but ask questions. If it's if it's not.
+30:45
+So I get my accounts, um, and then normalize.
+30:49
+Um, I'm going to again normalize each of these separately.
+30:55
+And again for every value assigned to all the parents, I normalize over my the variables values.
+31:01
+Okay, so hopefully now you know how to do.
+31:17
+If I handed you an arbitrary Bayesian network, um, and some data, you should be able to count and normalize.
+31:21
+Okay. Yeah. In the case where the child is two parents.
+31:30
+Uh, so it means a lot of people do indexing. Uh, yeah.
+31:35
+The question is, when we had, um, this case where.
+31:39
+Let's see, um, here where a variable has two parents.
+31:46
+The question is, do you have to use a tuple to index the parents?
+31:53
+And this is because I think that's a question.
+31:58
+Right. And here let me see if I didn't print, uh, the actual uh, structure, how I guess in the code you can kind of step through it.
+32:02
+Um, actually, do I have it here actually. Okay, So here is the tuple right.
+32:12
+So here I am basically saying for the rating.
+32:16
+So four is the rating here.
+32:21
+And the tuple here is xg and za which gives me comedy one because I only always care about the joint assignment of the parents.
+32:23
+Okay. All right. So now let's do something a little bit fancier here.
+32:38
+I'm going to have the same Bayesian network.
+32:46
+Sort of I'm going to talk about something called variant parameter sharing.
+32:51
+So suppose I had 100 users.
+32:55
+Okay. So then you would draw a Bayesian network with a genre and AR1 through R 100.
+33:00
+And you know this has some problems because now the number of parameters you have to count, it becomes very large.
+33:07
+And also, um, you know, the users.
+33:15
+Everyone might not be completely your own kind of snowflake.
+33:19
+So the idea of parameter sharing is that you can have 100 variables, but you don't need to have 100 parameters or 100 or 100 parameters.
+33:25
+And so this is the couples the size of the Bayesian network from the number of parameters.
+33:35
+Okay. So this is a very important concept. So let's go through the same variable here.
+33:40
+Um g genre of the movie are one rating of user 1R2 rating of user two.
+33:47
+So I have these three variables here. But now I'm going to write down the joint distribution.
+33:54
+And um you know what is what is the difference between what I wrote down, what I'm writing down here and what you saw last time.
+34:01
+So I still have P of g times P of r1 given g and p of r2 given G.
+34:10
+Yeah. The local conditional distributions are the same for r1, r2.
+34:16
+Yeah. So the local conditional distributions are the the same for r1 and R2.
+34:22
+And that is noted by PR and PR right before.
+34:26
+If this is very subtle I had sorry screw it up too high.
+34:32
+I had PR1 and p r2 and now I have just PR.
+34:39
+Okay, so now the parameters have shrunk. Now I have only PG and PR, and you can imagine scaling this to a number of any number of users.
+34:44
+Okay. So we have the same this is the same setting.
+34:54
+But we have a single PR that's used for both R1 and R2.
+34:57
+Okay. So what do you do in this setting. Um, it turns out to be what you, you think you would do.
+35:03
+So here's my training data. Okay.
+35:10
+And, um, the same training is I had before and I'm going to count.
+35:15
+But here what I'm going to do now is I only have counts of GR once.
+35:22
+I only because I only count have a counts for each local conditional distribution.
+35:28
+And now I look at this, I have um, this assignment drama.
+35:35
+Uh, 4 or 5. I'm going to increment the same counter for R1 and R2.
+35:40
+Okay. So I can visualize this as follows. So now I have one local conditional distribution that is sort of powering both R1 and R2.
+35:49
+And if I saw drama for five I would say yep I saw one drama.
+35:59
+And then here I'm going to say given this trauma, I got a rating of four and also got a drama, a rating of.
+36:05
+I got a rating of five.
+36:14
+Okay, so parameter sharing means that I have the same set of parameters that drive two or more local conditional distributions.
+36:17
+And that also means when I go and do learning, I sort of count aggregate the counts, um, into the same, um, local conditional table.
+36:26
+Okay.
+36:43
+So I go through all my other data, um, drama for, for and I should have a count of four because now every, um, example is contributing two counts.
+36:43
+So just as a sanity check, um, and then and so on and so forth.
+36:59
+Okay. Okay. So now I have this this count, a set of counts.
+37:04
+And then when I normalize, this is the same as before.
+37:11
+I have. So the normalization is exactly the same.
+37:19
+So for every local conditional probability distribution, for every assignment to the parents,
+37:23
+I normalize over the distribution over the value of that node.
+37:30
+Okay. So my intuition is that every node is powered by some local conditional distribution with these like dotted edges here.
+37:36
+Um so in probabilistic inference. So why have we not had to worry about this.
+37:49
+So when we were talking about probabilistic inference, we're doing all these things with probabilities.
+37:54
+But we're not modifying them. We're just reading them. Right.
+38:00
+So we don't care whether p of r1 given gmp of R2 given G are the same underlying distribution or not.
+38:04
+They're just like numbers and I'm multiplying. But when you're learning the parameters, we are writing to the local conditional distribution.
+38:11
+So it matters whether they are the same or not.
+38:21
+Right. And it's kind of like in programing you have a function and you're getting passed like x and y.
+38:25
+If you're just reading for it, it doesn't really matter if they're the same memory location or not,
+38:31
+but if you're writing to it, it definitely matters if they're the same memory location.
+38:35
+Otherwise you're going to get different results. Okay.
+38:39
+When do you do parameter sharing? I kind of mentioned this before.
+38:46
+If you have, um, you know, very few examples, then you don't want to have lots of parameters.
+38:49
+Um, on the other hand, having more parameters can provide more flexibility.
+38:58
+I'm not saying that this model is necessarily better than the previous one because maybe user one,
+39:03
+a user two are very different then you don't want to share. So this is a kind of a modeling decision you have to make.
+39:09
+And there's obviously intermediate things between these these two okay.
+39:14
+So any questions about parameter sharing. Choose related or similar variables for parameter sharing.
+39:20
+Um can it be also done where we model them independently and then see the graphs, the resolution graph or something similar.
+39:37
+And then we just use them as a parameter here.
+39:47
+Um, so, so I think the general gist of the question is can you how do you know when to share parameters or not?
+39:52
+Could you start with maybe them modeling them independently And, um.
+40:00
+And maybe change it over time. So in general, I think, um, you want to use the simplest model that kind of works, right?
+40:05
+So for a long time there was this model called Naive Bayes for text classification,
+40:15
+where you have the label and then you generate each word in the document independently.
+40:20
+And that is a very hence the term naive Bayes.
+40:24
+And this actually works reasonably well for text classification, even though it would be a horrible generative model of, of text.
+40:28
+Um, and depending on our task, um, you know, modeling the dependencies doesn't necessarily help you because,
+40:34
+uh, you might be modeling a part of the distribution that you don't really care about.
+40:44
+Um, you can also sort of try both modeling independently and modeling jointly and see which one works.
+40:49
+Often if you have independent model, you can sort of look at, um, log likelihoods and see that this model is really not fitting the data.
+40:57
+Very well. And then you can adjust. Okay.
+41:06
+So this is parameter sharing. Now let's talk about the hidden Markov model,
+41:11
+which is um a I guess the most complicated model we'll see today that leverages parameter sharing sort of natively.
+41:16
+Um, so remember in a hidden Markov model, what hidden Markov model has a lot of applications.
+41:26
+One particular thing just grounded out is object tracking, where, um,
+41:33
+H.T. is the position of a of the object at a particular time, and it is the sensor reading at time t.
+41:37
+And so here's a hidden Markov model.
+41:46
+So the idea is that, um, the you have an object that starts at H1 with some probability and then it emits a particular observation.
+41:49
+Um, which is think about as noisy version of H1 and then you transition into H2.
+42:02
+Um, this is kind of object moving over time. And then you emit a E2.
+42:12
+Given the the true position. H2 you transition into h3 given h2 and then you emit e3 given h3 here.
+42:17
+Okay. So the probability of generating of of for assignment of all six variables is the product of these local conditional distributions.
+42:28
+Okay. And last time we presented each hidden Markov model it was via a probabilistic program where you actually just generate a set H and E okay.
+42:37
+So the parameters here are um the probability of the starting position p trans
+42:49
+which is the probability of a transition from some location to another location,
+42:59
+and the probability of emission of a sensor reading given a location.
+43:06
+Okay, so notice that there's a lot of parameter sharing here.
+43:13
+Um, in particular, every transition of every node except for the first one is using the same transition.
+43:17
+And you assume that the object kind of moves the same way.
+43:25
+And then the sensor reading at each of these positions is also sharing the same permit.
+43:30
+Okay. So let's suppose we have some training data.
+43:38
+I only have two sequences here. So here in the first training um instance there's some object at zero and 1 to 1 and came back to zero.
+43:41
+And it emitted these I guess here there's no noise. And in this case there's a lot of noise.
+43:52
+Okay. So let's estimate the probabilities of this hidden Markov model.
+43:59
+Um, so I have counts for the three um parameter types.
+44:06
+Probability of stock. Probability of transition. Probability of emit. Okay.
+44:11
+So there's a more lines here. But it's um it's conceptually the same.
+44:15
+So I'm going to actually let me just show this.
+44:22
+I think it'll be easier to step through. Um okay. So so here I look I'm looking at the first sequence.
+44:26
+I see H one is zero here.
+44:36
+So I'm going to increment. Sorry H one is zero here.
+44:40
+So I incremented this counter. So I saw zero once. And then for this transition.
+44:44
+So this transition table powers these two nodes. So for this node I saw a zero to a one that happened once.
+44:50
+For this note, I saw a one to a zero. That happened once and then for the emissions.
+44:57
+I look at this and I say, hmm, well, I got a zero to a zero that happened, and also a zero to a zero.
+45:04
+So that happened twice. And it got a one to a one. So that happened once.
+45:12
+Okay. So again the same idea, but hopefully uh, I guess more complicated example in questions about this.
+45:19
+If I move on what is it.
+45:31
+Can I explain what is h. Oh h hat sorry h h prime.
+45:37
+Um, so it's the way to think about this.
+45:45
+Is that this? Sorry, this is the previous location. This is the next location.
+45:51
+So you can think about this as h I minus one and h I. If you like um the this is.
+45:55
+Yeah. Okay.
+46:02
+So let's go through the second example, uh, training point and all these, um, counts get incremented again.
+46:08
+Okay. And then I go and normalize. So now if I normalize the starting distribution based on the counts for every previous hidden state,
+46:18
+I normalized over the count, the distribution over the next hidden state.
+46:29
+And then for the emissions for every hidden state, I normalize over the distribution, over the emissions.
+46:34
+Okay. So then I get this distribution okay.
+46:42
+So I always start in zero it seems. And then given I was in zero, sometimes I moved to zero and sometimes I move to one.
+46:47
+And then if I am one, it seems like I always come back to zero.
+46:55
+Okay, so I've walked through, I guess, six examples of Bayesian networks.
+47:07
+Now let me give you the general template. Yeah.
+47:16
+In the hidden Markov model example, when the object was moving, we only knew what the sensors gave us, but we did not quite know how to initiate.
+47:19
+Yeah. So that's a good point.
+47:28
+So the question or the comment is that when we present a hidden Markov models, we only knew where the, um, the sensor readings were.
+47:29
+We didn't observe H's, so that is correct.
+47:40
+And in that case we knew the distributions. We knew these probabilities.
+47:44
+And we were trying to guess, um, these. Okay.
+47:50
+So you can think about that as sort of the stage two. Um, part of what we're doing here.
+47:55
+So we're learning. So during learning time, for now, I'm assuming you observe all everything you actually somehow,
+48:01
+you know, the hidden state, and you also get the sensor. And I'm going to build a model over how this hidden states and sensors are related.
+48:11
+And now I take this model and I go into a setting where I don't have the hidden states,
+48:19
+and I can infer them using probabilistic inference given my model.
+48:24
+Yeah. Good question. All right. So now let me give you the general version.
+48:32
+Um, and there's a bit of bookkeeping here.
+48:38
+Hopefully all the intuitions, the idea of parameter sharing, the idea of count and normalize, these things are exactly the same.
+48:42
+But this will just be sort of, Yeah. More general.
+48:48
+Okay. So in general, you have n variables. Um, this is largely kind of notational.
+48:52
+Um, so I'm going to let D be the set of the local conditional distribution.
+48:59
+So for example the hmm I have start trans and image.
+49:05
+So the thing about these is just labels. Okay.
+49:09
+So this is not the number of variables. Notably it's the number of sort of parameter groups if you will.
+49:12
+Okay. So the parameters is simply a probability distribution.
+49:21
+The local conditional distribution for each of these uh types of local conditional distributions.
+49:25
+So for example for the hmm I have p p trans and pyramid. Again this is just kind of notation.
+49:32
+All right. So now the joint distribution each she is generated from p of d I where d um every variable.
+49:39
+She has a die, and that die specifies basically which distribution am I powered by?
+49:53
+Okay, so for example, um, d of h2 is trans.
+50:02
+D of e2 is emit. Okay.
+50:07
+So parameter sharing is basically when two separate variables have the same value of die.
+50:16
+Okay. So now I have my training data. So I'm just using the Hmm as an example here I'm going to introduce this um network
+50:23
+structure which is basically a structure that defines um the the Bayesian network.
+50:31
+Um, so here I say um, h1 for every variable I have di which is the parameter name parameter group, if you will, and then the list of parents.
+50:39
+Okay, so H1 doesn't have any parents. Um H2 is powered by transition.
+50:54
+It's a transition type and it's parents as H1. Um H3 is also a generated by a transition.
+51:00
+Its parent is H2, E1 is emission emit and it's generated by h1, e2 by h2 and e3 by h3.
+51:09
+Okay. So this fully specifies the not only the Bayesian network but also the basically the parameter sharing patterns.
+51:20
+Okay. So now I have this lovely function called fully observable learning.
+51:31
+It takes a network structure in general, and it takes the training data which is just a list of full assignments.
+51:35
+Um, and now I can just do learning Okay, so what does this function do?
+51:44
+Um, I'm going to initialize the counts. Um, you know, ignore the pseudo counts, but I'll come back to that later.
+51:50
+And now, um, I go over every example in my training set.
+51:58
+I go over every, um, you know, variable and also which and its associated value of this training example.
+52:06
+So I have now my H1 is zero. I'm going to look up the network structure to tell me the parameter name.
+52:17
+Where am I generating from. Okay that's start. And the list appearance.
+52:26
+In this case there's none. And then now I'm going to get the parents of value.
+52:30
+Um, this is not interesting. There's no parents, so there's nothing there. And I'm going to increment a counter.
+52:37
+So this counter is now sort of three levels deep.
+52:44
+It's for every parameter name. So start emit trance I'm going to have a for every tuple of the parents value.
+52:50
+I'm going to have a count for each value of that variable.
+52:59
+Okay. Maybe I'll pause there for for any questions. So I know there's a lot of like layers here, but it's it's very kind of compact.
+53:08
+It's it's in some sense this is the whole algorithm. It's just a few lines here.
+53:22
+It's just like you have to remember what index is. What. Yeah. Can you explain how this relates to the local conditional distributions.
+53:27
+So the question is how does it relate to local conditional distribution. So this gathers account for every parameter type of this.
+53:34
+So if you normalize over all possible values. Then you get a local conditional distribution and we'll see that next.
+53:41
+All right. So um, so so far in this loop I have H1 is zero.
+53:54
+Okay. So that means I went through and I said okay.
+54:01
+Um H one is powered by start and I'm going to increment this counter.
+54:05
+So now I go and look at um the second variable which is e1.
+54:11
+It has also zero. It's an emit. It was generated by the p emit.
+54:17
+Its parents are h1. This is all given by a network structure.
+54:23
+Its parents value is zero which is which is true.
+54:28
+Uh, sorry. H1 has value zero. And then I'm going to increment the the counter.
+54:34
+So okay so here I'm emitting, uh incrementing counts emit.
+54:42
+So this is a different local conditional distribution. Um, the parents were zero and the I generated zero.
+54:46
+And this happened kind of once. Okay.
+54:54
+So visually what this is saying is that for I1 I'm going to look at this.
+54:58
+And I say zero zero. I'm going to increment that. Okay.
+55:05
+So now I can look at each two. I'm going to look at this is a transition type.
+55:12
+The parents are h1. H1 generates H2. Um and it has also value uh zero.
+55:19
+And then I'm going to increment this because I basically I went from 0 to 1.
+55:29
+So I have parents or zero I generated one here Of course one is that one.
+55:36
+And that happened once in the diagram, is basically noting that I went from 0 to 1 here.
+55:42
+And that's why this entry is there. Okay.
+55:49
+And then you kind of do this for all the other variables.
+55:56
+I'm not going to step through every single detail here.
+56:01
+I'm just going to jump over here. So once you get these counts um then you normalize.
+56:05
+So what normalization looks like is um, for every local conditional distribution,
+56:13
+for every parameter name, for every assignment to all the parents values.
+56:20
+So every tuple of parents values, I'm going to normalize the counts for that parameter and that set of parent values.
+56:25
+Um and and call that theta. Okay.
+56:38
+So, um, so I do that for start.
+56:43
+Um, I do that for, um. Emit condition on h equals zero.
+56:48
+Um, I do that for emits condition on h equals one.
+56:56
+Um, do that for transition where parents is zero.
+57:01
+Um, and then transition where parents is one. Okay.
+57:07
+And then I'm done. Yeah. I have the same shape as else.
+57:16
+Does theta have the same shape as counts? Yes. Yeah.
+57:23
+It's exactly the same type. Okay.
+57:27
+All right. So. And that's one function.
+57:36
+It's only basically like ten lines of code. And it does, you know, learning and arbitrary Bayesian networks.
+57:40
+So I think this class has a lot of these like really very simple algorithms.
+57:48
+Like stochastic gradient descent is like five lines. And it can, you know, basically work for any sort of problem.
+57:53
+All right. Let me move on now. Um, let me talk about the underlying principle.
+58:05
+So so far we sort of said okay, counter normalize. But why is counter normalize a good idea.
+58:10
+And the principle here is maximum likelihood.
+58:16
+So what is maximum likelihood. This is a principle in in statistics.
+58:21
+It basically says find the parameters that maximize the likelihood of the data.
+58:27
+So what is the likelihood of the data. So first of all what is the data.
+58:31
+Data is the set of data points X, and so the likelihood is the product over all your training.
+58:35
+Examples of the probability of that training example um given your parameters.
+58:44
+So remember for a Bayesian network this is the joint distribution.
+58:50
+Given a parameter setting the Bayesian network defines a joint probability over your data point.
+58:55
+And if you multiply all of those, you get the likelihood of your data.
+59:03
+Okay. So I have different values of theta. This is going to give me different numbers.
+59:08
+I'm going to write this as just max of a function as the same as um, actually sorry this is false.
+59:12
+The argmax is the same.
+59:22
+So if you're maximizing a function, it's equivalent to maximizing the log of that function because log is kind of monotone and increasing.
+59:24
+So this just makes it kind of easier to think about.
+59:34
+We also saw this for classification when we looked at maximum likelihood.
+59:38
+So the claim is that solution is count and normalized. And this is a closed form right.
+59:43
+So normally if you have a objective function then natural thing you reach into your toolkit is okay I'm going to do gradient descent.
+59:50
+But in certain special cases you can actually do much better.
+59:58
+You can just solve the problem. Okay. So why is this?
+1:00:03
+Um, I'm not going to prove the whole thing, but I just want to give you some examples.
+1:00:10
+So go back to the simplest case of a one variable Bayesian network.
+1:00:16
+It has one parameter. Suppose I get my data as 155 okay.
+1:00:21
+So maximum likelihood it says find the parameters that maximize the A probability of one times the probability of five times the probability of five.
+1:00:27
+And of course, there's a constraint that the probabilities have to sum to one.
+1:00:38
+Okay. So this is my optimization problem.
+1:00:44
+And there is um, you know, the way you solve this if you take optimization is you introduce the Lagrange multiplier for this sum to one constraint.
+1:00:47
+You set the gradient objective to zero. You solve and then you get uh, you know, probability of one is one third and probably a five is two thirds.
+1:00:57
+Okay. So I'm not going to go through the math. This is a fairly kind of standard thing you can look up or ask me later okay.
+1:01:08
+But I just wanted to connect. You connect explicitly that this is a optimization problem.
+1:01:15
+And this is the solution is just counting and normalizing. All right.
+1:01:21
+So what about for two variables. So this is our Second most simple graph Bayesian network.
+1:01:28
+So I've probability of g times probability are given g. I have, let's say three data points a drama four, drama five and comedy five.
+1:01:37
+And now my maximum likelihood objective says I want to maximize this quantity, which is the product of, um, the all the local conditionals.
+1:01:46
+So drama forgiven drama drama five drama comedy five given comedy.
+1:01:57
+And now I'm going to rearrange this into groups that are actually sort of related to each other.
+1:02:05
+So all the G ones go here. And now I have all the PR given drama here, and P of R given comedy here.
+1:02:13
+And now the key thing is that this splits up into separate optimization problems.
+1:02:22
+Right. Because this is. It's sort of independent, like this.
+1:02:30
+This has nothing to do with this. Okay, so every optimization can be solved in this act way is a one variable case which is counter normalized.
+1:02:34
+And this is why when I said earlier, even if you have a thousand variable Bayesian network,
+1:02:47
+if you're estimating a local conditional distribution, you can kind of ignore everything else because everything else is kind of independent.
+1:02:53
+And intuitively, it's like when you're learning, you're conditioning all the data.
+1:03:02
+And when you condition all the data, everything sort of breaks grace apart.
+1:03:06
+Okay. So that's maximum likelihood.
+1:03:16
+It's the reason that counter normalize works. The principle I think in machine learning you'll see it over and over again in different settings.
+1:03:20
+The solution might be different, but it's one thing that I think has really survived the test of time.
+1:03:28
+If you train a large language model, it's simply at least pre-training is just maximum likelihood over all your training examples.
+1:03:36
+Okay. So now let's talk about overfitting.
+1:03:46
+So in general when you're doing learning, if you have a few data points you have a lot of parameters you can overfit.
+1:03:53
+And for Bayesian networks it's no different. So imagine you have um just again the simplest variable Bayesian network.
+1:04:01
+So just a single rating and you have two data points a one and a four.
+1:04:12
+So remember that I have this handy function that just does learning.
+1:04:17
+It gives me 5050 on one and four.
+1:04:21
+So we kind of saw this before. But if you think, stop and think about what this is saying.
+1:04:25
+This is saying probability of two is zero.
+1:04:32
+Like is it impossible that someone would ever rate a movie to mean.
+1:04:37
+And you look at this as like, okay, that doesn't seem too reasonable. This is very close minded.
+1:04:42
+Okay. So maximum likelihood by fitting the data.
+1:04:47
+If you have little data it's going to overfit the data. So the solution here is something called Laplace smoothing.
+1:04:52
+Um when we did classification and regression in general learning you can regularize with a quadratic penalty on the weights.
+1:05:01
+This is actually much kind of simpler. So the simple idea is you add lambda to all your accounts.
+1:05:11
+So this is what I'm going to call pseudo counts. Um, and a pseudo counts is given by a lambda parameter, which is a smoothing,
+1:05:19
+and it basically says, um, okay, you I am going to just precede the counts with ones.
+1:05:29
+Okay. Before I start with zeros and I then I go through my data and I build up my counts.
+1:05:42
+But now I'm just going to initialize with something that's not zero.
+1:05:48
+And then I call the same function as before. And now remember there was this other code path.
+1:05:53
+If I have um, pseudo counts and I just use those pseudo counts and I do a deep copy so I don't mess anything up.
+1:05:58
+Okay. So then, um, what you get is this actually, let me, let me just step through this just so everyone's on the same page.
+1:06:06
+So when you count you, you start with all ones and then you step through and you say, I saw one.
+1:06:16
+So I'm just going to directly count and add one to this.
+1:06:27
+R equals one. And then I saw a four. And I'm going to increment the four position okay.
+1:06:32
+And then I'm going to normalize um and I'm going to get this.
+1:06:40
+So notice now that this distribution is no longer placed zero probability on two.
+1:06:46
+It does sort of do the right thing in that it places more probability on one and four, because I did see them in my data.
+1:06:55
+So they deserve higher probability. But everything else has sort of this baseline 0.14 okay.
+1:07:04
+So just to smoothing as a parameter. So if you have lambda going to zero then you get back the original distribution.
+1:07:14
+And if lambda goes to infinity, you get a uniform distribution.
+1:07:25
+So if lambda is is 20, which you've never used in practice, this is way over smoothing.
+1:07:29
+You get. Well actually this is pretty close to uniform distribution, but only one and four are a little bit,
+1:07:35
+um, greater than uniform and the others are a little bit less than uniform.
+1:07:41
+One other interesting fact is that no matter what the smoothing is, as we get more data, it sort of gets washed out.
+1:07:47
+So if I see a movie or see a thousand movies and they're all rated for, then you're probably thinking,
+1:07:55
+well, it probably should be pretty likely that somehow in this weird world, I only get four star ratings.
+1:08:05
+And that's even if you have a smoothing of like 20. So you can think about these pseudo counts as sort of fake data.
+1:08:16
+Like in general, you're not supposed to make up data, except for this is maybe the one exception where you sort of pretend you saw a little
+1:08:27
+bit of each configuration because you're sort of reserving the possibility of that.
+1:08:33
+You might see it. So then you put like a one or probably in general, it's like a 0.1 or even a 0.01 smoothing.
+1:08:40
+Okay. Questions about Laplace smoothing. Overfitting. Regularization.
+1:08:49
+Yeah. The last thing really added this kind of a small variable to the weights epsilon.
+1:08:54
+It was said that this is a very small amount right.
+1:09:00
+How do we select the value of lambda on a general problem.
+1:09:04
+Like do we have different values or like for example,
+1:09:08
+in this case you saw if training data is small enough and you choose a very big lambda, the like modeling is very badly affected.
+1:09:13
+So all we do is value. Yeah. So how do you choose the value of lambda?
+1:09:22
+I guess it's sort of the same questions. How do you choose?
+1:09:26
+I guess it's also called lambda in or that's how you choose a learning rate or any of these hyperparameters.
+1:09:30
+Um, the so I'll give you two answers.
+1:09:36
+One is a process answer, which is you kind of just have to try a various values.
+1:09:39
+Generally you try different values and you see if the results are sensitive.
+1:09:45
+If they're not sensitive then it sort of doesn't matter.
+1:09:49
+If they're sensitive then you have to maybe see which one gets you a better, um, result on some validation set.
+1:09:51
+Um, usually there could be a like optimal value of lambda that you can tune if it's too small.
+1:10:00
+If it's too large, then you get bad results. Um, and then the second answer is I don't know, 0.10.01 depends on depends on your problem.
+1:10:06
+But generally it should be small. Okay.
+1:10:18
+Yeah. So it's like how much data is small data or given number of variables.
+1:10:23
+Is it a heuristic which says okay for x number of variables you need to have y number of variables.
+1:10:29
+Yeah. Yeah. So the question is how small is small data. How big is big data.
+1:10:34
+Um so also importantly it's not the number of variables that matters, right?
+1:10:39
+It's the number of parameters that matters. And the number of parameters is the number of entries in those probability tables.
+1:10:45
+Right. So you look at the number of probability entries in your probability table.
+1:10:51
+The general rule is that the number of data points you have should be on the order of number of points.
+1:10:56
+So you have 100 parameters you should have 100 times let's say ten.
+1:11:06
+Just to make up a number uh, like data points to get reasonable results.
+1:11:11
+So as you get more data, you can probably afford larger models.
+1:11:19
+It makes no sense to train a like a three parameter model on like a million examples.
+1:11:24
+Yeah. Is Lambda always uniform or can we take multiple different values of lambda?
+1:11:32
+Yeah. Right. So, uh, is does lambda have to be uniform.
+1:11:39
+So the answer is no. So you can put counts drop these pseudo counts in um, however you want.
+1:11:43
+Um and then you use the word prior distribution. There's actually you can think about the lambda as a prior.
+1:11:50
+There's one whole literature of work on like actual kind of Bayesian modeling where you have priors and your likelihoods and posteriors.
+1:11:57
+Um, which I'm not have time to get into, but.
+1:12:06
+Yeah. Okay. So so far, the training data has consisted of four assignments.
+1:12:10
+And now what happens if some of the variables are observed?
+1:12:18
+So for example, um, if I, I fully observe means that for every variable, every data point has a value associated with that variable, okay.
+1:12:22
+And for that we can do supervised learning and everything's great.
+1:12:35
+So in this example just to walk through it. So I have a drama I saw an a God was really bad and a comedy was I guess a little bit better.
+1:12:39
+But and the two raters agree. Okay.
+1:12:49
+So if I rated that then it's you get this thing where, um, you know, have a probability.
+1:12:52
+So I'm not doing any smoothing for simplicity here in practice you would probably do a bit of smoothing.
+1:13:01
+Um, comedies are rated two with probably one dramas already, one with probability one.
+1:13:06
+Okay. All right. So but now I'm going to talk about partially observed setting.
+1:13:12
+So this is like um, there's many words you can use.
+1:13:20
+You can say, um, learning with latent variables or learning with hidden variables.
+1:13:24
+Um, or semi-supervised learning. These are examples. So here now I have no g here.
+1:13:29
+So remember shaded means I observe it. And non shaded means I don't observe it.
+1:13:37
+So now what should we do. Any ideas.
+1:13:43
+We can't just do counter normalize because I don't know what the value of here this is I can't count.
+1:13:51
+So there's an intuitive answer and there's a formal answer. The formal answer if you can read, is maximum likelihood.
+1:14:06
+The intuitive answer is, well, when are you guess? Try to guess what these are and then you can.
+1:14:13
+Now you can count a normalize. Okay. But this time I'm going to lead with the formal answer.
+1:14:19
+Because how do you guess is a it's not maybe completely intuitive how you guess.
+1:14:26
+So let's always you know, the value of having principles is that when in doubt, always go back to your your principles and it can tell you the path.
+1:14:33
+All right. So maximum likelihood says maximize the likelihood of the observed data.
+1:14:46
+And here the data is whatever is observed. Right.
+1:14:51
+So this is maximum likelihood.
+1:14:55
+And and the data here notice that I is a probability of R1 and R2.
+1:14:59
+And there's no g here. Right. Because I don't observe G. But if you think about what this is, this is a marginal distribution of my Bayesian network.
+1:15:11
+The Bayesian network model is G.
+1:15:21
+It's only that I don't observe G, but I can rewrite this as a summation over possible values of g over the joint distribution.
+1:15:23
+Okay. So this is the key thing which is that um, you know I observe R1 and R2, but I don't observe G.
+1:15:36
+So I'm going to just sum over G. All right.
+1:15:46
+So there's a lot going on here. There's the observed variables R1 and R2.
+1:15:54
+There's an unobserved variables G. And then there's the parameters okay.
+1:16:00
+And the hard part here is that you need to figure out both Your unobserved variables, and you also need to figure out your your parameters.
+1:16:05
+So here's one algorithm to solve this. It's called expectation maximization.
+1:16:18
+And it's one of my favorite algorithms because it's just very very natural I would say.
+1:16:24
+Um, you can also try just like here's the objective function. You can do gradient descent on it.
+1:16:29
+But for Bayesian networks M is a much more natural I think.
+1:16:33
+So here's the intuition. It's a chicken and egg problem.
+1:16:39
+So if I knew the parameters then we can just compute the distribution over on these unobserved variables.
+1:16:43
+Right. So I basically can sort of guess what my, uh, variables are unobserved.
+1:16:51
+Variables are. On the other hand, if you knew the unobserved variables G, you can compute the parameters by everything we've done in the last hour.
+1:16:58
+just count to normalize. So the problem is that you have neither.
+1:17:11
+So what do you do? You just do em.
+1:17:16
+Which means that you initialize the parameters randomly. And then you you iterate.
+1:17:20
+So there's two steps the e step and the m step. In the e step.
+1:17:27
+I'm going to fix my parameters. These are the local conditional distributions.
+1:17:31
+I'm going to guess what g could be. And it's a probabilistic guess.
+1:17:36
+There's many values of g. Each one has a particular probability given the data that I have.
+1:17:42
+And this gives me a bunch of sort of fictitious data points which are kind of weighted by the probability.
+1:17:48
+And then in the m step I'm going to use my sort of data that I've kind of hallucinated.
+1:17:59
+And I'm going to just We estimate theta and then we're going to iterate.
+1:18:06
+Okay. So let's walk through an example here. So expectation maximization it takes the training data and then returns the the parameters.
+1:18:14
+And it also takes a number of iterations that I'm going to do this M steps.
+1:18:24
+All right so so this is not a general function.
+1:18:31
+It's going to be specialized to this setting. Um so let's initialize the parameters sort of arbitrarily.
+1:18:36
+Um normally these would be nice around uniform but it can't be exactly uniform um because of symmetries.
+1:18:46
+Um, okay. So this is my initial parameters.
+1:18:56
+So I have 50 over 50. And I say well, um, maybe I like comedy's a little bit better than, uh, sorry.
+1:19:02
+Comedies is more likely to be two than one. 60. 40.
+1:19:10
+And then this is the same as R1 is the same as this distribution.
+1:19:15
+All right. So iteration. So the step I'm going to go through each example in my training set.
+1:19:21
+And um I'm going to compute first the sort of I'm going to impute um g for every value of g.
+1:19:29
+And I'm going to um, you know, compute the probability of joint probability.
+1:19:44
+So the joint probability is probability of g times probability of r1 given g times probability of r2 given g.
+1:19:49
+And then that's for drama. And then for comedy.
+1:19:56
+Um I have the probability of uh comedy Times R1.
+1:20:02
+Given comedy times. R2 given comedy. Okay, so that's the joint.
+1:20:07
+And then I'm going to normalize to get a probability of G given R1 and R2.
+1:20:14
+Okay. So this gives me um, more likely that it's drama than comedy.
+1:20:26
+It's just a guess. And this sort of, um, you know, makes sense because this data point was, um, I guess I didn't print out the data,
+1:20:32
+but it was, um, it was the one that was, uh, um, actually, let me go back to the data.
+1:20:42
+So the first one was one one and. Oops.
+1:20:51
+Um, one one. And I am seeing that comedy is more likely than, I guess, more likely to be true.
+1:21:01
+So if it's a one, then it's more likely to be a drama.
+1:21:13
+Okay, so it sort of makes sense that I'm guessing that this data point is more likely to be a drama than a comedy.
+1:21:17
+And then now I'm going to I'm going to sort of make this a little bit smaller.
+1:21:24
+I'm going to add, um, I'm going to create two data points.
+1:21:28
+Right. So before I was only my one data point was that R1 is one and R2 is one.
+1:21:35
+And I didn't know G. So I'm basically going to make two copies of this data point.
+1:21:41
+One for G could be drama and G could be also comedy.
+1:21:46
+And we're going to attach weights to each data point according to what my current model guesses as the the distribution.
+1:21:51
+So this is going to have a weight of 0.69. And this is going to have a weight of 0.3.
+1:21:59
+So I'm sort of hallucinating these points based on my current parameters. Okay.
+1:22:07
+Any questions about this so far? Yeah.
+1:22:12
+Where do you see I come from.
+1:22:23
+Where do the value. Sorry where the weights come from or the weights.
+1:22:28
+Yeah. So the weights, uh, come from the q and q is just the probability of um g given r1 and r2.
+1:22:36
+And that depends on the current parameters. Okay.
+1:22:50
+So now I have my second example which is the two two.
+1:22:57
+Um, and I can estimate. And Tutu is more likely to be a comedy than a drama.
+1:23:02
+So I have my two data points. Two. Two is drama and two.
+1:23:09
+Two is comedy with higher weight. Okay, so now look, I have I'm back in the fully observable setting.
+1:23:14
+I have my data. I can now, you know, I'm off to the races.
+1:23:24
+I can count, um, and normalize.
+1:23:29
+And this is, uh, I'm going to skip over this because this is, um, you know, you guys already know how to do this, and I get this distribution.
+1:23:35
+Okay, so what has happened is that before it was 0.4 and 0.6, and now comedy two is now 0.969.
+1:23:47
+And uh, now it's, you know, 0.3.
+1:23:57
+Okay. So now I'm going to iterate this again many times the next time I come around.
+1:24:03
+The distribution is now now 0.16 and 0.83.
+1:24:11
+And next time is 0.960.03 and so on and so forth.
+1:24:15
+So what has happened if I, at the end of M is I get this distribution.
+1:24:22
+And if you look at this, this is actually the same as what I had if I had fully observed data.
+1:24:32
+So that's pretty cool. Just for full disclosure, this was set up in a way that it got the same answer.
+1:24:43
+This doesn't happen all the time, but it is kind of interesting that there are certain cases.
+1:24:50
+And you can also prove this, that even if you don't observe the hidden variables.
+1:24:55
+You can somehow learn both the parameters and the hidden variables.
+1:25:01
+And this is, I think, kind of remarkable in this particular setting.
+1:25:06
+The intuition is that the model is using the hidden variables to explain the data.
+1:25:11
+So we saw one one and two two. It's like what's the easiest way to explain why this data.
+1:25:17
+Um, it's let's just say um, comedies are always two and dramas are always one.
+1:25:26
+Okay. That's one way to explain the data. That is sort of you can think of it as Occam's razor.
+1:25:34
+It's like a simple explanation. And of course, the way that this, uh, came about is that I sort of initialize the model.
+1:25:39
+I sort of hinted it, if you remember the point six and 0.4, it sort of hinted that comedies were going to be, um, better than the better than dramas.
+1:25:48
+And then em is has this sort of like, um, rich get richer effect.
+1:25:58
+The more that you believe something, though, the inferences sort of use the model to make an inference,
+1:26:05
+and then the more you're going to reinforce the parameters in that direction.
+1:26:11
+So this is can be a good thing because it sort of sharpens the structure that it's learning.
+1:26:16
+But of course rich gets richer in general is maybe not a good thing.
+1:26:22
+Okay. So I'm gonna let's see. Here's another example.
+1:26:28
+Um, there's more data points here. I have 11111122.
+1:26:33
+And then some things that are a little bit, uh, where the users disagree.
+1:26:39
+And when I run em, um, this time it gives you more sort of smooth probabilities.
+1:26:44
+Okay. So the only reason that it was, like, very sharp probabilities, because there was sort of overfitting,
+1:26:51
+I wasn't smoothing and we'll have two data points, but in general you get smoother probabilities.
+1:26:55
+Okay, a few kind of notes. So m I presented this as just an algorithm.
+1:27:02
+But there's actually a really nice theory behind this. This is actually guaranteed to increase the likelihood at each iteration.
+1:27:08
+So remember we're doing maximum likelihood. So M is an optimization algorithm for maximum likelihood.
+1:27:15
+And eventually this converges to a local maximum. It's not guaranteed to converge to a global maximum and can get stuck just like gradient descent.
+1:27:21
+Um you need to remember to initialize and non-uniform distributions.
+1:27:30
+Otherwise everything is like just stays at a uniform.
+1:27:34
+Because if my guess of the G is like it's 50 over 50, then next time it's still going to be 50 over 50 and you don't kind of move anywhere.
+1:27:38
+Um, and then one other subtlety is that, you know, from M's perspective, drama and comedy are just labels.
+1:27:48
+They're just like position one and position two.
+1:27:58
+So I could have also gotten that dramas were, um, you know, really good and comedies were not good, but this is just the way that it came out.
+1:28:01
+Okay. To summarize, um, maybe, maybe actually just any questions about, um.
+1:28:13
+Yeah. So if we just reinforce the priors of 0.4 and point six at the end,
+1:28:19
+so did we just reinforce the priors of 0.4 and point six with M in this very simple case?
+1:28:25
+Yes. So basically it looks like we didn't really do that much.
+1:28:32
+We just sharpen the priors. Um, m if you have a more complicated setting, it is like, genuinely kind of trying to find structure.
+1:28:35
+Yeah. Do you have a question? So how much information can we rely on for the estimates?
+1:28:45
+So.
+1:28:54
