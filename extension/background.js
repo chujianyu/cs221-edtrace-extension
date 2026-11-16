@@ -28,9 +28,11 @@ const SYSTEM = `You are a teaching assistant for Stanford CS221 (Artificial Inte
 executable lecture notes and clicked one line. Explain that line for the student in 3-5 sentences of plain prose:
 what the line does or says, and why it matters at this point in the lecture. Ground the explanation in the
 professor's own words from the transcript excerpt (which comes from an automatic speech recognizer and may contain
-errors such as "salsa" for SARSA); briefly quote or paraphrase him where it helps. If the excerpt is not about this
-line, say so in one short clause and explain from the code and slide text instead. Do not invent details about the
-lecture. No headings or bullet points.`;
+errors such as "salsa" for SARSA); briefly quote or paraphrase him where it helps. If the excerpt does not directly
+support a lecture-specific explanation of this line, explain from the code and slide text without adding any
+message about missing lecture discussion or evidence. Missing quoted evidence does not mean the line was not
+explained in the lecture, and does not amend the separately aligned lecture timestamp. Do not invent details
+about the lecture. No headings or bullet points.`;
 
 function buildPrompt(p) {
   const captions = p.excerpt.map(([t, s]) => `[${fmt(t)}] ${s}`).join("\n");
@@ -45,14 +47,62 @@ Transcript from the lecture recording around ${fmt(p.t)}, where the aligner says
 ${captions}`;
 }
 
+const explanationCache = {};
+const liveControllers = new Map();
+async function explanationData(lecture, data) {
+  if (!data?.explanations_file) return null;
+  if (!explanationCache[lecture]) {
+    const response = await fetch(chrome.runtime.getURL(data.explanations_file));
+    if (!response.ok) throw new Error("Explanation bundle could not be loaded");
+    const bundle = await response.json();
+    if (bundle.schema_version !== 1 || bundle.source_hash !== data.source_hash || !bundle.lines) {
+      throw new Error("Unsupported or mismatched explanation bundle");
+    }
+    explanationCache[lecture] = bundle;
+  }
+  return explanationCache[lecture];
+}
+
 async function explain(p) {
+  const controller = new AbortController();
+  liveControllers.set(p.requestId, controller);
+  try {
+    const data = await lectureData(p.lecture);
+    if (data?.source_hash && p.sourceHash !== data.source_hash && !(data.compatible_source_hashes || []).includes(p.sourceHash)) {
+      return {error: "source_mismatch", requestId: p.requestId};
+    }
+    const bundle = await explanationData(p.lecture, data);
+    const entry = bundle?.lines?.[p.line];
+    if (entry) {
+      if (!Array.isArray(entry.what) || !entry.what.length || !entry.what.every(x => typeof x === "string") || !Array.isArray(entry.lecture)) {
+        return {error: "bundle_invalid", requestId: p.requestId};
+      }
+      return {...entry, origin: "precomputed", artifactId: bundle.artifact_id, requestId: p.requestId};
+    }
+    const config = await settings();
+    if (!config.allowLiveExplanationFallback) return {error: "not_precomputed", requestId: p.requestId};
+    if (controller.signal.aborted) return {error: "cancelled", requestId: p.requestId};
+    const result = await explainLive(p, controller.signal);
+    return {...result, origin: "live_unreviewed", requestId: p.requestId};
+  } catch (error) {
+    return {error: "bundle_invalid", detail: String(error), requestId: p.requestId};
+  } finally {
+    liveControllers.delete(p.requestId);
+  }
+}
+
+async function explainLive(p, signal) {
   const s = await settings();
-  if (!s.apiKey) return { error: "no_key" };
-  const cacheKey = `exp:${p.lecture}:${p.line}:${p.t}:${s.model}`;
+  const cacheInput = JSON.stringify(["live-v2", p.sourceHash, p.lecture, p.line, p.t, s.model, s.apiBase, SYSTEM, buildPrompt(p)]);
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(cacheInput));
+  const cacheKey = "exp:v2:" + Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
   const cached = (await chrome.storage.local.get(cacheKey))[cacheKey];
   if (cached) return { text: cached, cached: true };
+  if (!s.apiKey) return { error: "no_key" };
+  if (signal.aborted) return {error: "cancelled"};
   try {
     const res = await fetch(`${s.apiBase}/v1/messages`, {
+      signal,
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -80,6 +130,7 @@ async function explain(p) {
 chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
   (async () => {
     if (msg.type === "data") reply({ data: await lectureData(msg.lecture), settings: await settings() });
+    else if (msg.type === "cancelExplanation") { liveControllers.get(msg.requestId)?.abort(); reply({cancelled: true}); }
     else if (msg.type === "explain") reply(await explain(msg.payload));
     else if (msg.type === "options") { chrome.runtime.openOptionsPage(); reply({}); }
   })();

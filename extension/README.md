@@ -3,7 +3,7 @@
 A Chrome extension for the CS221 lecture notes at `stanford-cs221.github.io/lectures/?trace=...`. Click any line number to open a card with:
 
 - **When it's explained:** the moment in the lecture recording where the professor starts on that line, plus a **Watch from here** button that opens Panopto at that time.
-- **An explanation** of the line from Claude. It's grounded in what the professor said at that moment, taken from the transcript.
+- **An explanation** with Concept, Function, and Outcome bullets from the saved source/transcript-grounded output.
 - **What he says at this moment:** the transcript right there, so you can check the explanation against it.
 
 The viewer's own click behavior (jumping to that step) still works as before.
@@ -13,22 +13,22 @@ The viewer's own click behavior (jumping to that step) still works as before.
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and choose this `extension/` folder.
 3. Open the extension's **Details → Extension options**, or use **Settings** at the bottom of any card. There:
-   - paste a Claude API key, which explanations need but timestamps don't;
+   - optionally paste a Claude API key and enable live fallback; saved explanations and timestamps need no key;
    - check the Panopto session IDs. Only `reinforcement_learning` is filled in. You can paste the full Panopto URL; the ID is extracted automatically.
 4. Go to https://stanford-cs221.github.io/lectures/?trace=reinforcement_learning and click a line number, for example 577.
 
 ## How it works
 
-- **Timestamps** are computed offline by `alignment/`'s HMM aligner: the no-LLM version with forward-backward decoding. The results are bundled in `data/<lecture>.json`. On a lecture never used for tuning (deep learning), about 75% of steps land within 10s of the labeled moment and about 90% within 30s.
+- **Timestamps** are computed offline by the recommended `alignment/` HMM with step descriptions, hidden-step filtering, and forward-backward decoding. Results are bundled in `data/<lecture>.json`; see [alignment](../alignment/README.md) for evaluation.
 - **Live notes that changed after the lecture.** The extension fetches the viewer's own trace file, diffs its source against the source from lecture day (bundled), and maps each live line number to the line it was during the lecture. Lines edited or added since then are flagged on the card.
 - **Lines that weren't stepped through** (imports, blank lines, `def` lines) show the nearest line that was, with a note saying so.
-- **Explanations** are one Claude API call per line, made from the extension's background worker. The call includes:
+- **Explanations** load from the local bundle first. Optional live fallback makes one Claude API call per line from the background worker. The call includes:
   - the line;
   - ±6 lines of lecture-day source;
   - the slide text the line renders;
   - the transcript from 20s before to 90s after the aligned time.
 
-  Answers are cached per line, so a second click is free.
+  Live answers are cached per line.
 
 ## Lectures included
 
@@ -49,3 +49,7 @@ To add a lecture:
 - **Bundled course material.** The data files include the lecture transcripts. Keep this repo and any packaged copies private.
 - **Panopto session ID.** The `reinforcement_learning` ID is the one from our notes. Check that it opens the right recording.
 - **Timestamp accuracy.** The known failure modes, such as Q&A tangents and quiet code lines, are in `alignment/experiments/EXPERIMENTS.md`.
+
+## Saved explanations
+
+See [explanations/README.md](../explanations/README.md) for the single maintained generation, evaluation, and installation workflow. The current RL bundle uses C: full transcript for all 559 target lines, with AI-generated/unreviewed labels. Additional lecture evidence below the badge is currently hidden; the evidence remains available to evaluation. Reload the extension and refresh the lecture page after installing a bundle.

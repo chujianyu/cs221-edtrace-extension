@@ -5,9 +5,31 @@
   if (!lecture) return;
 
   let DATA = null, SETTINGS = null, LINEMAP = null, loading = null;
+  let sourceVerified = false, sourceHash = null, activeRequestId = null, requestSequence = 0;
+  const clientId = crypto.randomUUID();
+  async function hashSource(source) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(source));
+    return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+  }
+  // Async boundary catches both synchronous invalidated-context throws and rejections.
+  async function send(message) {
+    return await chrome.runtime.sendMessage(message);
+  }
+  function connectionNotice() {
+    if (document.getElementById?.("cs221ll-reload-notice")) return;
+    const notice = document.createElement("div");
+    notice.id = "cs221ll-reload-notice";
+    notice.className = "cs221ll-card";
+    notice.textContent = "The extension connection is unavailable, usually after reloading it. Refresh this lecture page to reconnect.";
+    document.body.append(notice);
+  }
+  function openSettings(e) {
+    e.preventDefault();
+    send({type: "options"}).catch(connectionNotice);
+  }
   function load() {
     if (!loading) {
-      loading = chrome.runtime.sendMessage({ type: "data", lecture }).then(async r => {
+      loading = send({ type: "data", lecture }).then(async r => {
         DATA = r.data; SETTINGS = r.settings;
         if (DATA) LINEMAP = await buildLineMap();
       });
@@ -22,7 +44,13 @@
     const base = location.pathname.match(/^(.*\/lectures)(\/|$)/)?.[1] ?? "";
     try {
       const trace = await (await fetch(`${base}/var/traces/${lecture}.json`)).json();
-      const live = (trace.files?.[`${lecture}.py`] ?? "").split("\n").map(s => s.trimEnd());
+      const liveSource = trace.files?.[`${lecture}.py`];
+      if (typeof liveSource !== "string") return null;
+      const recordedHash = await hashSource(DATA.source);
+      sourceHash = await hashSource(liveSource);
+      // Only explicitly inspected whole-file versions may reuse these line keys.
+      sourceVerified = sourceHash === recordedHash || (DATA.compatible_source_hashes || []).includes(sourceHash);
+      const live = liveSource.split("\n").map(s => s.trimEnd());
       const old = DATA.source.split("\n").map(s => s.trimEnd());
       if (!live.length) return null;
       return diffLines(live, old);
@@ -119,7 +147,12 @@
     if (text !== undefined) e.textContent = text;
     return e;
   }
-  function closeCard() { card?.remove(); card = null; }
+  function closeCard() {
+    if (activeRequestId) send({type: "cancelExplanation", requestId: activeRequestId}).catch(() => {});
+    activeRequestId = null;
+    card?.remove();
+    card = null;
+  }
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeCard(); });
 
   function panoptoUrl(t) {
@@ -146,12 +179,19 @@
       return;
     }
     const r = resolve(lineNo);
-    if (!r) {
+    if (!r && !sourceVerified) {
       card.append(el("div", "cs221ll-note", "This line isn't stepped through in the lecture, and no nearby line is either."));
       document.body.append(card);
       return;
     }
-    const entry = DATA.lines[r.key];
+    const aligned = r ? DATA.lines[r.key] : null;
+    const recordedCode = r ? DATA.source?.split("\n")[Number(r.key) - 1] : code;
+    const entry = {
+      t: Number.isFinite(aligned?.t) ? aligned.t : null,
+      code: typeof aligned?.code === "string" ? aligned.code : (recordedCode || code || ""),
+      slide: typeof aligned?.slide === "string" ? aligned.slide : ""
+    };
+    const explanationLine = sourceVerified ? String(lineNo) : null;
     const notes = {
       same: "",
       edited: "This line was edited after the lecture; showing where its earlier version was explained.",
@@ -161,29 +201,29 @@
 
     const when = el("div", "cs221ll-when");
     when.append(el("div", "cs221ll-label", "Explained in the lecture at"));
-    when.append(el("div", "cs221ll-time", fmt(entry.t)));
+    when.append(el("div", "cs221ll-time", entry.t === null ? "No aligned timestamp" : fmt(entry.t)));
     card.append(when);
-    if (notes[r.how]) card.append(el("div", "cs221ll-note", notes[r.how]));
+    if (r && notes[r.how]) card.append(el("div", "cs221ll-note", notes[r.how]));
 
-    const url = panoptoUrl(entry.t);
+    const url = entry.t === null ? null : panoptoUrl(entry.t);
     const btn = el("a", "cs221ll-watch", `▶  Watch from ${fmt(entry.t)}`);
     if (url) { btn.href = url; btn.target = "_blank"; btn.rel = "noopener"; }
     else {
       btn.classList.add("cs221ll-disabled");
-      btn.textContent = "Add this lecture's Panopto session in Settings";
-      btn.onclick = e => { e.preventDefault(); chrome.runtime.sendMessage({ type: "options" }); };
+      btn.textContent = entry.t === null ? "No aligned video timestamp" : "Add this lecture's Panopto session in Settings";
+      btn.onclick = openSettings;
     }
     card.append(btn);
 
     const exp = el("div", "cs221ll-section");
     exp.append(el("div", "cs221ll-label", "Explanation"));
-    const body = el("div", "cs221ll-exp cs221ll-loading", "Asking Claude, grounded in what the professor said…");
+    const body = el("div", "cs221ll-exp cs221ll-loading", "Loading explanation…");
     exp.append(body);
     card.append(exp);
 
-    const ex = excerpt(entry.t, 6, 40);
+    const ex = entry.t === null ? [] : excerpt(entry.t, 6, 40);
     const det = el("details", "cs221ll-section");
-    det.append(el("summary", "cs221ll-label", "What he says at this moment"));
+    det.append(el("summary", "cs221ll-label", "Nearby speech (alignment reference)"));
     ex.forEach(([t, s]) => {
       const row = el("div", "cs221ll-cap");
       row.append(el("span", "cs221ll-capt", fmt(t)), el("span", "", s));
@@ -192,32 +232,55 @@
     card.append(det);
 
     const foot = el("div", "cs221ll-foot");
-    foot.append(el("span", "", "Timestamp: offline HMM aligner · Explanation: Claude, may be wrong · "));
+    foot.append(el("span", "", "Timestamp: offline aligner · Explanations are AI-generated · "));
     const set = el("a", "", "Settings");
     set.href = "#";
-    set.onclick = e => { e.preventDefault(); chrome.runtime.sendMessage({ type: "options" }); };
+    set.onclick = openSettings;
     foot.append(set);
     card.append(foot);
     document.body.append(card);
 
-    chrome.runtime.sendMessage({
+    if (!sourceVerified) {
+      body.classList.remove("cs221ll-loading");
+      body.textContent = "Could not verify this source version. Historical explanations are withheld because the code may have changed.";
+      return;
+    }
+    const requestId = `${clientId}:${++requestSequence}`;
+    activeRequestId = requestId;
+    send({
       type: "explain",
       payload: {
-        lecture, line: r.key, code: entry.code, t: entry.t,
+        lecture, line: explanationLine, code, t: entry.t, requestId, sourceHash,
         slide: entry.slide ? cleanSlide(entry.slide) : "",
-        context: context(r.key),
-        excerpt: excerpt(entry.t)
+        context: context(explanationLine),
+        excerpt: entry.t === null ? [] : excerpt(entry.t)
       }
     }).then(res => {
-      if (!card || !body.isConnected) return;
+      if (!card || !body.isConnected || activeRequestId !== requestId || res?.requestId !== requestId) return;
       body.classList.remove("cs221ll-loading");
-      if (res.text) body.textContent = res.text;
-      else if (res.error === "no_key") {
-        body.textContent = "Add a Claude API key in Settings to see explanations. The timestamp above works without one.";
-        body.classList.add("cs221ll-muted");
+      if (res.origin === "precomputed") {
+        body.textContent = "";
+        const what = el("ul", "cs221ll-bullets");
+        res.what.forEach(text => what.append(el("li", "", text)));
+        body.append(what);
+        body.append(el("div", "cs221ll-note", `AI-generated · ${res.review_status || "unreviewed"}`));
+        // Keep the review badge last; additional lecture evidence is hidden for now.
+      } else if (res.text) {
+        body.textContent = `Live AI explanation · unreviewed\n${res.text}`;
       } else {
-        body.textContent = `Couldn't get an explanation (${res.detail || res.error}).`;
+        const messages = {
+          no_key: "Optional live generation needs an API key in Settings.",
+          not_precomputed: "No precomputed explanation is available yet. Returned model outputs must be validated and bundled first.",
+          source_mismatch: "This explanation belongs to a different source version.",
+          bundle_invalid: "The explanation bundle could not be validated."
+        };
+        body.textContent = messages[res.error] || "The explanation could not be loaded.";
         body.classList.add("cs221ll-muted");
+      }
+    }).catch(() => {
+      if (body.isConnected && activeRequestId === requestId) {
+        body.classList.remove("cs221ll-loading");
+        body.textContent = "The extension could not load the explanation. Reload the page after reloading the extension.";
       }
     });
   }
@@ -229,9 +292,13 @@
     const lineEl = num.closest(".line");
     const lineNo = num.textContent.trim();
     const code = lineEl ? lineCode(lineEl) : "";
-    await load();
-    show(lineNo, code, lineEl);
+    try {
+      await load();
+      show(lineNo, code, lineEl);
+    } catch (error) {
+      connectionNotice();
+    }
   }, true);
 
-  load();
+  load().catch(connectionNotice);
 })();

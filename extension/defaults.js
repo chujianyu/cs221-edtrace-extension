@@ -1,6 +1,7 @@
 // Default settings. Anything set on the options page overrides these.
 const DEFAULTS = {
   apiKey: "",
+  allowLiveExplanationFallback: false,
   model: "claude-sonnet-5-5",
   apiBase: "https://api.anthropic.com",
   panoptoHost: "https://stanford-pilot.hosted.panopto.com",
