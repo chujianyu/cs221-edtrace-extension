@@ -4,39 +4,59 @@
   <meta charset="utf-8">
   <title>CS221 Lecture Linker – Settings</title>
   <style>
-    body { font: 14px/1.5 system-ui, sans-serif; color: #1d2433; max-width: 640px; margin: 32px auto; padding: 0 16px; }
-    h1 { font-size: 20px; }
-    label { display: block; font-weight: 600; margin-top: 18px; }
-    .hint { color: #6b7487; font-size: 12.5px; font-weight: 400; }
-    input { width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid #cfd6e2; border-radius: 6px; font: inherit; margin-top: 4px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 6px; }
-    td { padding: 4px 0; vertical-align: middle; }
-    td:first-child { width: 42%; font-family: ui-monospace, monospace; font-size: 13px; }
-    button { margin-top: 22px; padding: 8px 16px; border: 0; border-radius: 6px; background: #e8930c; color: #fff; font-weight: 700; cursor: pointer; }
-    #saved { margin-left: 10px; color: #2f8f4e; }
-    details { margin-top: 18px; }
+    body { font: 14px/1.5 system-ui, sans-serif; color: #1d2433; max-width: 680px; margin: 32px auto; padding: 0 16px; }
+    h1 { font-size: 20px; } h2 { font-size: 16px; margin-top: 28px; }
+    .hint { color: #6b7487; font-size: 12.5px; }
+    code { font-size: 12.5px; }
+    label { display: block; margin-top: 10px; }
+    input[type=password], input[type=text] { width: 100%; box-sizing: border-box; padding: 7px 9px; border: 1px solid #cfd6e2; border-radius: 6px; font: inherit; margin-top: 4px; }
+    button { margin: 12px 8px 0 0; padding: 8px 16px; border: 0; border-radius: 6px; background: #e8930c; color: #fff; font-weight: 700; cursor: pointer; }
+    button.secondary { background: #e9edf3; color: #1d2433; }
+    button:disabled { opacity: .5; cursor: default; }
+    #status { margin-top: 12px; white-space: pre-wrap; }
+    .error { color: #b42318; } .ok { color: #2f8f4e; }
+    ul { padding-left: 20px; }
+    #maint { display: none; }
   </style>
 </head>
 <body>
-  <h1>CS221 Lecture Linker – Settings</h1>
+  <h1>CS221 Lecture Linker</h1>
+  <p>Click a line number in the <a href="https://stanford-cs221.github.io/lectures/" target="_blank">CS221 lecture notes</a> to see when it's explained in the lecture recording. Nothing to set up.</p>
+  <p class="hint">Lectures with recordings linked: <span id="lectures">…</span></p>
 
-  <label>Claude API key <span class="hint">(stored only in this browser; needed for explanations, not for timestamps)</span>
-    <input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-...">
-  </label>
+  <h2>Maintainer mode</h2>
+  <p class="hint">For whoever adds new recordings. It lets this extension read the course's Panopto folder in your signed-in browser, to fetch captions of recordings that haven't been processed yet.</p>
+  <label><input type="checkbox" id="enable"> Turn on maintainer mode</label>
 
-  <label>Panopto session ID per lecture
-    <span class="hint">The <code>id=</code> value from the recording's Panopto URL.</span>
-  </label>
-  <table id="sessions"></table>
+  <div id="maint">
+    <button id="check">Check for new recordings</button>
+    <div id="status"></div>
+    <div id="result" style="display:none">
+      <ul id="list"></ul>
+      <button id="download" class="secondary">Download file</button>
+      <button id="send">Send to repo</button>
+      <p class="hint">Either put the downloaded file in <code id="inbox"></code> of <code id="repo"></code> and push it, or use <b>Send to repo</b>. The release pipeline then processes it.</p>
+    </div>
+    <details>
+      <summary>GitHub settings for "Send to repo"</summary>
+      <p class="hint">Only needed for <b>Send to repo</b>. <b>Check for new recordings</b> and <b>Download file</b> work without it.</p>
+      <p class="hint">Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank">fine-grained token</a> with:</p>
+      <ul class="hint">
+        <li>Repository access: <b>Only select repositories</b> → <code id="repo3"></code></li>
+        <li>Repository permissions: <b>Contents: Read and write</b> (Metadata: read-only is added automatically). Nothing else.</li>
+        <li>Expiration: short, e.g. 7 days.</li>
+      </ul>
+      <p class="hint">A commit made with your token starts the release workflow by itself; it opens the PR or issue with its own built-in token. Sending is refused if the branch requires changes to go through pull requests.</p>
+      <label>Token <span class="hint">(stored in this browser only)</span>
+        <input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
+      </label>
+      <label>Branch to send to <span class="hint">(leave as <code>main</code>; change only to test an unmerged branch)</span>
+        <input id="branch" type="text" autocomplete="off">
+      </label>
+      <button id="saveToken" class="secondary">Save</button> <span id="tokenSaved" class="ok"></span>
+    </details>
+  </div>
 
-  <details>
-    <summary>Advanced</summary>
-    <label>Model <input id="model"></label>
-    <label>Panopto host <input id="panoptoHost"></label>
-    <label>API base URL <input id="apiBase"></label>
-  </details>
-
-  <button id="save">Save</button><span id="saved"></span>
   <script src="defaults.js"></script>
   <script src="options.js"></script>
 </body>

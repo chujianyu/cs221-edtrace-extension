@@ -1,0 +1,61 @@
+{
+  "_comment": "Shared cases for the line-matching rule. Both alignment/tools/mapping_match.py and extension/mapping_match.js must produce `expected` exactly: {current line number: {t, recording[, explanation]}}. Lines absent from `expected` get no link.",
+  "cases": [
+    {
+      "name": "games notes after edits: shifted, moved, edited and new lines",
+      "mapping": {"format": 1, "lecture": "games", "recordings": [{"term": "Autumn 2026", "date": "2026-10-27",
+        "panopto": {"host": "https://stanford-pilot.hosted.panopto.com", "session": "3d2bc70a-3e58-4561-acef-b4c20169e91a"},
+        "lines": [
+          {"code": "text(\"**Game 1** 🎮:\")", "t": 259},
+          {"code": "text(\"- You choose one of the three bins.\")", "t": 273},
+          {"code": "text(\"- I choose a number from that bin.\")", "t": 288},
+          {"code": "text(\"- Your goal is to maximize the chosen number.\")", "t": 288},
+          {"code": "image(\"images/game-bins.svg\", width=450)", "t": 301},
+          {"code": "text(\"What should your strategy be?\")", "t": 319},
+          {"code": "text(\"- Minimax provides both optimality and a lower bound against any (unknown) opponent\")", "t": 3580}
+        ]}]},
+      "source": "def main():\n    text(\"**Game 1** 🎮:\")\n    image(\"images/game-bins.svg\", width=450)\n    text(\"- You choose one of the three bins.\")\n    text(\"- I choose a number from that bin.\")\n    text(\"- Your goal is to maximize the chosen number.\")\n    text(\"What should your strategy be?\")\n    text(\"Next time: learning the evaluation function\")\n    text(r\"- Minimax provides both optimality (against $\\pi_\\text{min}$) and a lower bound against any (unknown) opponent $\\pi_\\text{opp}$\")",
+      "expected": {"2": {"t": 259, "recording": 0}, "3": {"t": 301, "recording": 0}, "4": {"t": 273, "recording": 0},
+                   "5": {"t": 288, "recording": 0}, "6": {"t": 288, "recording": 0}, "7": {"t": 319, "recording": 0}}
+    },
+    {
+      "name": "repeated lines match copy by copy",
+      "mapping": {"format": 1, "lecture": "x", "recordings": [{"term": "Autumn 2026", "date": "2026-10-01",
+        "panopto": {"host": "h", "session": "s"},
+        "lines": [{"code": "plot(x)", "t": 100}, {"code": "plot(x)", "copy": 1, "t": 200}, {"code": "show()", "t": 150}]}]},
+      "source": "plot(x)\nshow()\nplot(x)\nplot(x)",
+      "expected": {"1": {"t": 100, "recording": 0}, "2": {"t": 150, "recording": 0}, "3": {"t": 200, "recording": 0}}
+    },
+    {
+      "name": "indentation and blank lines are ignored",
+      "mapping": {"format": 1, "lecture": "x", "recordings": [{"term": "Autumn 2026", "date": "2026-10-01",
+        "panopto": {"host": "h", "session": "s"}, "lines": [{"code": "  y = f(x)  ", "t": 42}]}]},
+      "source": "\n\ndef g():\n        y = f(x)\n",
+      "expected": {"4": {"t": 42, "recording": 0}}
+    },
+    {
+      "name": "newest recording wins; an older one fills in lines only it has",
+      "mapping": {"format": 1, "lecture": "x", "recordings": [
+        {"term": "Autumn 2027", "date": "2027-10-01", "panopto": {"host": "h", "session": "new"},
+         "lines": [{"code": "a = 1", "t": 10}]},
+        {"term": "Autumn 2026", "date": "2026-10-01", "panopto": {"host": "h", "session": "old"},
+         "lines": [{"code": "a = 1", "t": 99}, {"code": "b = 2", "t": 120}]}]},
+      "source": "a = 1\nb = 2\nc = 3",
+      "expected": {"1": {"t": 10, "recording": 0}, "2": {"t": 120, "recording": 1}}
+    },
+    {
+      "name": "explanations are passed through",
+      "mapping": {"format": 1, "lecture": "x", "recordings": [{"term": "Autumn 2026", "date": "2026-10-01",
+        "panopto": {"host": "h", "session": "s"},
+        "lines": [{"code": "z = x + y", "t": 7, "explanation": "Adds the two inputs."}, {"code": "w = z ** 2", "t": 9}]}]},
+      "source": "z = x + y\nw = z ** 2",
+      "expected": {"1": {"t": 7, "recording": 0, "explanation": "Adds the two inputs."}, "2": {"t": 9, "recording": 0}}
+    },
+    {
+      "name": "no recordings, no links",
+      "mapping": {"format": 1, "lecture": "x", "recordings": []},
+      "source": "a = 1",
+      "expected": {}
+    }
+  ]
+}

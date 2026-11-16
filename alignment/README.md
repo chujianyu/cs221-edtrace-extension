@@ -13,7 +13,7 @@ This prototype maps every line of an EdTrace lecture to the point in the Panopto
   - Accuracy: 78.7% of 623 labeled lines within 10s and 93.4% within 30s, across six lectures. See `experiments/EXPERIMENTS.md`.
 - **Off (`--no-desc-hide`, or `build_output(..., desc_hide=False)`): the previous aligner.**
   - It is exactly the behaviour described below: 62.1% within 10s and 84.3% within 30s on the same lines.
-  - In `extension/tools/build_data.py`, `--no-desc-hide` likewise restores the extension's previous data, byte for byte.
+  - The release pipeline (`tools/process_recordings.py`) uses the recommended aligner when a lecture's descriptions match its lecture-day notes, and the no-description HMM otherwise.
 
 The steps below describe the previous aligner. The recommended one shares steps 1–3, with a 1-caption window instead of 3.
 
