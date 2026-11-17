@@ -24,9 +24,11 @@
     connection.textContent = "Disconnected. The session token was removed.";
   };
   const fields = ["apiKey", "model", "panoptoHost", "apiBase"];
-  const stored = await chrome.storage.local.get([...fields, "sessions"]);
+  const stored = await chrome.storage.local.get([...fields, "sessions", "allowLiveExplanationFallback"]);
   const s = { ...DEFAULTS, ...stored, sessions: { ...DEFAULTS.sessions, ...(stored.sessions || {}) } };
   fields.forEach(f => { document.getElementById(f).value = s[f] || ""; });
+
+  document.getElementById("allowLiveExplanationFallback").checked = Boolean(s.allowLiveExplanationFallback);
 
   const lectures = await (await fetch(chrome.runtime.getURL("data/lectures.json"))).json();
   const table = document.getElementById("sessions");
@@ -47,6 +49,7 @@
   document.getElementById("save").onclick = async () => {
     const out = {};
     fields.forEach(f => { out[f] = document.getElementById(f).value.trim(); });
+    out.allowLiveExplanationFallback = document.getElementById("allowLiveExplanationFallback").checked;
     out.sessions = {};
     table.querySelectorAll("input").forEach(i => {
       // accept a full Panopto URL too

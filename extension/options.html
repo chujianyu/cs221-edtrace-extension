@@ -37,9 +37,12 @@
   <p id="githubStatus" role="status" aria-live="polite"></p>
   <hr>
 
-  <label>Claude API key <span class="hint">(stored only in this browser; needed for explanations, not for timestamps)</span>
+  <label>Claude API key <span class="hint">(used only for optional live generation; bundled explanations work without a key)</span>
     <input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-...">
   </label>
+
+  <label><input id="allowLiveExplanationFallback" type="checkbox" style="width:auto"> Allow live generation when a bundled explanation is unavailable</label>
+  <p class="hint">Live generation sends the selected code and transcript excerpt to the configured API and may incur charges.</p>
 
   <label>Panopto session ID per lecture
     <span class="hint">The <code>id=</code> value from the recording's Panopto URL.</span>
