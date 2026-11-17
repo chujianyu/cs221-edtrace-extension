@@ -52,7 +52,14 @@ const liveControllers = new Map();
 async function explanationData(lecture, data) {
   if (!data?.explanations_file) return null;
   if (!explanationCache[lecture]) {
-    const response = await fetch(chrome.runtime.getURL(data.explanations_file));
+    let response;
+    try {
+      response = await fetch(chrome.runtime.getURL(data.explanations_file));
+    } catch {
+      // Private bundles are optional and may be absent from a fresh checkout.
+      return null;
+    }
+    if (response.status === 404) return null;
     if (!response.ok) throw new Error("Explanation bundle could not be loaded");
     const bundle = await response.json();
     if (bundle.schema_version !== 1 || bundle.source_hash !== data.source_hash || !bundle.lines) {
