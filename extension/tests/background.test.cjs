@@ -12,7 +12,7 @@ async function testUnavailableBundles(source) {
       const context = vm.createContext({
         AbortController, TextEncoder, crypto: webcrypto, importScripts(){},
         DEFAULTS: {apiKey:'test-key', apiBase:'https://api.anthropic.com', model:'test-model', allowLiveExplanationFallback},
-        chrome: {runtime:{getURL:x=>x,onMessage:{addListener(){}}},storage:{local:{get:async()=>({}),set:async()=>{}}}},
+        chrome: {action:{onClicked:{addListener(){}}},runtime:{getURL:x=>x,onMessage:{addListener(){}}},storage:{local:{get:async()=>({}),set:async()=>{}}}},
         fetch: async (url, options) => {
           if (url === 'data/lectures.json') return {ok:true,json:async()=>['test']};
           if (url === 'data/test.json') return {ok:true,json:async()=>({source_hash:'abc',explanations_file:'data/explanations/test.json'})};
@@ -48,7 +48,7 @@ async function runTests() {
   const calls = [];
   const context = vm.createContext({
     AbortController, importScripts(){}, DEFAULTS:{apiKey:'',allowLiveExplanationFallback:false},
-    chrome:{runtime:{getURL:x=>x,onMessage:{addListener(){} }},storage:{local:{get:async()=>({}),set:async()=>{}}}},
+    chrome:{action:{onClicked:{addListener(){}}},runtime:{getURL:x=>x,onMessage:{addListener(){} }},storage:{local:{get:async()=>({}),set:async()=>{}}}},
     fetch:async url=>{calls.push(url);return {ok:true,json:async()=>url==='data/lectures.json'?['test']:url==='data/test.json'?data:bundle};}
   });
   vm.runInContext(source,context);

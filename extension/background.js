@@ -1,5 +1,50 @@
 // Service worker: serves alignment data to the content script and calls Claude for explanations.
-importScripts("defaults.js");
+importScripts("defaults.js", "github_upload.js");
+
+async function githubMessage(msg, sender) {
+  const { githubUpload } = await chrome.storage.local.get("githubUpload");
+  const { githubToken } = await chrome.storage.session.get("githubToken");
+  if (msg.type === "github_status") return { configured: !!githubUpload && !!githubToken, config: githubUpload || null };
+  if (msg.type === "github_configure" || msg.type === "github_forget") {
+    if (sender.url !== chrome.runtime.getURL("options.html")) throw new Error("Open the extension settings to configure GitHub.");
+    if (msg.type === "github_forget") { await chrome.storage.session.remove("githubToken"); return { ok: true }; }
+    if (!await chrome.permissions.contains({ origins: ["https://api.github.com/*"] })) throw new Error("Allow GitHub API access from extension settings first.");
+    const token = msg.token || githubToken;
+    const checked = await GitHubTranscriptUpload.check(msg.config, token);
+    await chrome.storage.local.set({ githubUpload: checked });
+    await chrome.storage.session.setAccessLevel({ accessLevel: "TRUSTED_CONTEXTS" });
+    await chrome.storage.session.set({ githubToken: token });
+    return { ok: true, config: checked };
+  }
+  if (msg.type === "github_upload") {
+    const url = new URL(sender.url || "");
+    if (!sender.tab || url.protocol !== "https:" || !/\.hosted\.panopto\.(com|eu)$/i.test(url.hostname) ||
+        !/\/Panopto\/Pages\/Viewer\.aspx$/i.test(url.pathname) || url.searchParams.get("id") !== msg.bundle?.session_id) {
+      throw new Error("Uploads must be started from the matching Panopto recording.");
+    }
+    if (!githubUpload || !githubToken) throw new Error("Connect GitHub in extension settings first.");
+    if (msg.repository !== githubUpload.repository || msg.branch !== githubUpload.branch) throw new Error("GitHub destination changed. Reopen the exporter before uploading.");
+    return await GitHubTranscriptUpload.upload(msg.bundle, { ...githubUpload, lecture: msg.lecture }, githubToken);
+  }
+  throw new Error("Unknown GitHub action.");
+}
+
+// Temporary activeTab access is granted by clicking the extension icon. No Panopto
+// cookies, passwords, OAuth credentials, or persistent Panopto host access are used.
+chrome.action.onClicked.addListener(async tab => {
+  try {
+    const url = new URL(tab.url || "");
+    if (url.protocol !== "https:" || !/\.hosted\.panopto\.(com|eu)$/i.test(url.hostname) ||
+        !/\/Panopto\/Pages\/Viewer\.aspx$/i.test(url.pathname)) {
+      throw new Error("Open a logged-in Panopto recording, then click the extension again.");
+    }
+    await chrome.action.setBadgeText({ tabId: tab.id, text: "" });
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["panopto_export.js"] });
+  } catch (error) {
+    await chrome.action.setBadgeText({ tabId: tab.id, text: "!" });
+    await chrome.action.setTitle({ tabId: tab.id, title: String(error.message || error) });
+  }
+});
 
 async function settings() {
   const stored = await chrome.storage.local.get(Object.keys(DEFAULTS));
@@ -134,7 +179,11 @@ async function explainLive(p, signal) {
   }
 }
 
-chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
+chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (String(msg.type).startsWith("github_")) {
+    githubMessage(msg, sender).then(reply).catch(error => reply({ error: error.message || "GitHub upload failed." }));
+    return true;
+  }
   (async () => {
     if (msg.type === "data") reply({ data: await lectureData(msg.lecture), settings: await settings() });
     else if (msg.type === "cancelExplanation") { liveControllers.get(msg.requestId)?.abort(); reply({cancelled: true}); }

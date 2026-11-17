@@ -20,6 +20,23 @@
 <body>
   <h1>CS221 Lecture Linker – Settings</h1>
 
+  <h2>Panopto → GitHub (no terminal)</h2>
+  <p>Collect a recording using the extension icon, then click Upload to GitHub.
+    Uploads contain the transcript and provenance on a dedicated branch.</p>
+  <label>GitHub repository<input id="githubRepo" placeholder="owner/repository"></label>
+  <label>Upload branch<input id="githubBranch" value="codex/panopto-transcripts"></label>
+  <label>Fine-grained GitHub token
+    <span class="hint">Select only your destination repository and give Contents read/write access.
+      The token stays in extension session storage, is cleared when Chrome restarts or the extension reloads,
+      and is sent only to api.github.com. It is never included in exports.</span>
+    <input id="githubToken" type="password" autocomplete="off" placeholder="Enter token; leave blank to keep this session’s connection">
+  </label>
+  <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained GitHub token</a></p>
+  <button id="githubConnect" type="button">Save and check GitHub</button>
+  <button id="githubForget" type="button">Disconnect GitHub</button>
+  <p id="githubStatus" role="status" aria-live="polite"></p>
+  <hr>
+
   <label>Claude API key <span class="hint">(used only for optional live generation; bundled explanations work without a key)</span>
     <input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-...">
   </label>
