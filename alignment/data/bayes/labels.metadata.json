@@ -1,0 +1,36 @@
+{
+  "lecture": "bayes",
+  "annotator": "chunhao",
+  "label_source": "one human video annotation pass using a prediction-hidden tool",
+  "independent_second_review": false,
+  "sample_count": 30,
+  "labeled_count": 30,
+  "ambiguous_count": 0,
+  "not_discussed_count": 0,
+  "label_keys": "zero-based trace step indices (not source line numbers)",
+  "label_values": "M:SS or H:MM:SS, relative to the original recording start",
+  "recording_url": "https://stanford-pilot.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=5d1f22b1-3a40-4570-8a98-b4c20169e961",
+  "notes_commit": "f8d6512a2944ad1891bda2584699b602862fbe13",
+  "trace_sha256": "ecdf003f0ec03866fb8ea28d3ac551ac2888740e40fea32ee48afc1b5f33f698",
+  "selection_sha256": "9debee3e2fa66c17732bd5ff016dab9f8f26a17ac75ec04b15ec818baebe6747",
+  "selection_file": "annotation_selection.json",
+  "annotation_file": "annotations_human.json",
+  "selection_method": "Evenly spaced in first-visit execution order, endpoints included; exclude hidden lines, imports, definitions, comments, and blank lines. No transcript, descriptions, labels, or predictions used for selection.",
+  "export_date": "2026-11-11",
+  "note": "User-supplied timestamps preserved without retiming or snapping to transcript captions. Human annotations have not been independently video-verified by the exporting assistant.",
+  "baseline_evaluation": {
+    "aligner": "default desc+hide, unchanged at commit 27aabc085831f9ffe3bdfd8c83a82912a6c8d334",
+    "metrics": {
+      "n": 30,
+      "within_5s": 0.5333333333333333,
+      "within_10s": 0.6333333333333333,
+      "within_15s": 0.7,
+      "within_30s": 0.7333333333333333,
+      "within_60s": 0.9,
+      "median_err_s": 4.5,
+      "mean_err_s": 19.833333333333332
+    },
+    "threshold_file": "../../tests/thresholds.json",
+    "threshold_policy": "Allows at most one fewer hit among 30 labels at each checked time tolerance; median error ceiling is 6 seconds. No aligner tuning was performed using these labels."
+  }
+}

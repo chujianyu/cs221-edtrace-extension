@@ -1,0 +1,220 @@
+{
+  "lecture": "gibbs_sampling",
+  "count": 30,
+  "trace_sha256": "e6b1ed3dfe4391365de3bc663d03a4e6c440275cb8f32a322765fd62047d7048",
+  "notes_commit": "e1430afed63a8dd04a1570a4391dc1795dc24cec",
+  "candidate_count": 316,
+  "selection_method": "Evenly spaced in first-visit execution order, endpoints included; exclude hidden lines, imports, definitions, comments, and blank lines. No transcript, descriptions, labels, or predictions used for selection.",
+  "samples": [
+    {
+      "step": 1,
+      "line": 13,
+      "code": "text(\"# Gibbs sampling\")",
+      "kind": "prose",
+      "rendered_text": "# Gibbs sampling"
+    },
+    {
+      "step": 12,
+      "line": 40,
+      "code": "text(r\"  * Example: $p(b)$, $p(e)$, $p(a \\mid b, e)$\")",
+      "kind": "prose",
+      "rendered_text": "* Example: $p(b)$, $p(e)$, $p(a \\mid b, e)$"
+    },
+    {
+      "step": 26,
+      "line": 56,
+      "code": "text(\"2. Normalize distribution\")",
+      "kind": "prose",
+      "rendered_text": "2. Normalize distribution"
+    },
+    {
+      "step": 37,
+      "line": 69,
+      "code": "text(r\"b. Divide: $\\displaystyle P(B \\mid A = 1) = \\frac{P(B, A = 1)}{P(A = 1)}$\")",
+      "kind": "prose",
+      "rendered_text": "b. Divide: $\\displaystyle P(B \\mid A = 1) = \\frac{P(B, A = 1)}{P(A = 1)}$"
+    },
+    {
+      "step": 50,
+      "line": 82,
+      "code": "return {\"B\": B, \"E\": E, \"A\": A}",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 62,
+      "line": 96,
+      "code": "text(\"How can we perform probabilistic inference faster?\")",
+      "kind": "prose",
+      "rendered_text": "How can we perform probabilistic inference faster?"
+    },
+    {
+      "step": 75,
+      "line": 110,
+      "code": "text(\"- Repeatedly resample one variable at a time conditioned on all the other variables\")",
+      "kind": "prose",
+      "rendered_text": "- Repeatedly resample one variable at a time conditioned on all the other variables"
+    },
+    {
+      "step": 87,
+      "line": 135,
+      "code": "text(r\"3. $C$ receives a bit from $B$ (corrupt with probability 0.2)\")",
+      "kind": "prose",
+      "rendered_text": "3. $C$ receives a bit from $B$ (corrupt with probability 0.2)"
+    },
+    {
+      "step": 98,
+      "line": 154,
+      "code": "sample = telephone()  # @inspect sample",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 111,
+      "line": 163,
+      "code": "text(r\"- For each (non-evidence) variable $X_i$:\")",
+      "kind": "prose",
+      "rendered_text": "- For each (non-evidence) variable $X_i$:"
+    },
+    {
+      "step": 122,
+      "line": 176,
+      "code": "text(r\"$\\displaystyle P(A = a, C = c) = \\sum_{b'} P(A = a, B = b', C = c)$\")",
+      "kind": "prose",
+      "rendered_text": "$\\displaystyle P(A = a, C = c) = \\sum_{b'} P(A = a, B = b', C = c)$"
+    },
+    {
+      "step": 136,
+      "line": 192,
+      "code": "p_b1_given_ac = p_ab1c / p_ac  # P(B = 1 | A = 1, C = 1) @inspect p_b1_given_ac",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 148,
+      "line": 393,
+      "code": "x[var] = int(sample_dict(probs))  # @inspect x",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 216,
+      "line": 208,
+      "code": "text(\"- The last factor of $n$ comes from computing the joint probability\")",
+      "kind": "prose",
+      "rendered_text": "- The last factor of $n$ comes from computing the joint probability"
+    },
+    {
+      "step": 231,
+      "line": 226,
+      "code": "text(r\"Suppose we're resampling $C$ given $A = a, B = b, D = d, E = e$:\")",
+      "kind": "prose",
+      "rendered_text": "Suppose we're resampling $C$ given $A = a, B = b, D = d, E = e$:"
+    },
+    {
+      "step": 241,
+      "line": 238,
+      "code": "text(r\"Example (telephone chain): $\\text{MarkovBlanket}(C) = \\{B, D\\}$\")",
+      "kind": "prose",
+      "rendered_text": "Example (telephone chain): $\\text{MarkovBlanket}(C) = \\{B, D\\}$"
+    },
+    {
+      "step": 253,
+      "line": 261,
+      "code": "text(r\"Now we can run Gibbs sampling with the Markov blanket on the telephone network (evidence $C = 1$):\")",
+      "kind": "prose",
+      "rendered_text": "Now we can run Gibbs sampling with the Markov blanket on the telephone network (evidence $C = 1$):"
+    },
+    {
+      "step": 265,
+      "line": 275,
+      "code": "text(\"- Markov blanket of a variable: its parents, children, and the other parents of its children\")",
+      "kind": "prose",
+      "rendered_text": "- Markov blanket of a variable: its parents, children, and the other parents of its children"
+    },
+    {
+      "step": 282,
+      "line": 298,
+      "code": "text(r\"Resample only the non-evidence variables ($B$ and $E$):\")",
+      "kind": "prose",
+      "rendered_text": "Resample only the non-evidence variables ($B$ and $E$):"
+    },
+    {
+      "step": 294,
+      "line": 312,
+      "code": "text(r\"- From $(B, E) = (0, 1)$, getting to $B = 1$ requires sampling $B = 1$ given $E = 1$ (probability 0.05)\")",
+      "kind": "prose",
+      "rendered_text": "- From $(B, E) = (0, 1)$, getting to $B = 1$ requires sampling $B = 1$ given $E = 1$ (probability 0.05)"
+    },
+    {
+      "step": 310,
+      "line": 333,
+      "code": "evidence = lambda sample: sample[\"B\"] == 1   # Evidence: B = 1",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 325,
+      "line": 352,
+      "code": "evidence = lambda sample: True       # No evidence",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 338,
+      "line": 121,
+      "code": "text(\"- A more general MCMC algorithm is Metropolis-Hastings (uses a proposal distribution)\")",
+      "kind": "prose",
+      "rendered_text": "- A more general MCMC algorithm is Metropolis-Hastings (uses a proposal distribution)"
+    },
+    {
+      "step": 351,
+      "line": 439,
+      "code": "text(r\"- $P(A = a, B = b) = p(a) \\, p(b)$\")",
+      "kind": "prose",
+      "rendered_text": "- $P(A = a, B = b) = p(a) \\, p(b)$"
+    },
+    {
+      "step": 362,
+      "line": 453,
+      "code": "text(\"Example 4 (common cause):\")",
+      "kind": "prose",
+      "rendered_text": "Example 4 (common cause):"
+    },
+    {
+      "step": 373,
+      "line": 466,
+      "code": "text(r\"- $A$ and $B$ are conditionally independent given $C$\")",
+      "kind": "prose",
+      "rendered_text": "- $A$ and $B$ are conditionally independent given $C$"
+    },
+    {
+      "step": 384,
+      "line": 480,
+      "code": "text(r\"1. Shade the variables in $C$\")",
+      "kind": "prose",
+      "rendered_text": "1. Shade the variables in $C$"
+    },
+    {
+      "step": 396,
+      "line": 532,
+      "code": "graph(married_graph)",
+      "kind": "figure",
+      "rendered_text": ""
+    },
+    {
+      "step": 458,
+      "line": 508,
+      "code": "result = cond_indep(MED_POSITIONS, MED_EDGES, \"C\", \"I\", given={\"A\"})  # @inspect result",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 490,
+      "line": 27,
+      "code": "text(\"Next unit: learning the parameters of Bayesian networks\")",
+      "kind": "prose",
+      "rendered_text": "Next unit: learning the parameters of Bayesian networks"
+    }
+  ]
+}

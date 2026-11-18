@@ -1,0 +1,596 @@
+Okay. So now we're going to turn over to a different way of doing reinforcement learning called Policy gradient.
+48:42
+Okay. So so far what we've done is we learned the call key values and we derive the policy.
+48:53
+And now we're just going to derive the policy directly. Okay.
+49:00
+So here's the context and motivation. So when we started we said we're going to estimate the MDP.
+49:04
+And we're going to estimate the Q values from that.
+49:12
+And then we're going to use the Q values to get the policy. And then we said well you don't need to estimate the MDP.
+49:16
+Let's just go estimate the Q values directly. And so you can go and estimate the q values.
+49:24
+And then you can estimate the policy and policy based methods.
+49:30
+Say we don't even need the Q values at all.
+49:36
+Let's just go directly estimate the policy. Okay.
+49:39
+So how do we do that. So the way to think about policy methods is as a classifier.
+49:46
+So it's a classifier that given any state, you can produce an output action.
+49:55
+Okay. So there's a kind of a nice analog.
+50:04
+If you think about Q-learning as being analogous to linear regression, because Q values are, you know, rewards which are numbers.
+50:06
+Um, policy based methods are like classification, where you're going to try to choose one of the actions given your state.
+50:15
+Now, we saw the hard way that learning a classifier is hard.
+50:26
+You can't optimize it directly. The zero one loss has zero gradients everywhere.
+50:33
+So we went there.
+50:38
+Um, so we needed to think about a classifier as a probabilistic classifier where you place a distribution over actions given your state.
+50:40
+Okay. So that's the object we're going to try to optimize.
+50:54
+Okay. So so let's warm up with something a lot easier.
+51:03
+And this is called imitation learning. So suppose some someone really nice gave you a bunch of demonstration of what a good policy should be doing.
+51:11
+Then I argue it's pretty easy to do this.
+51:25
+So for example, in the flaky tram, uh, case, um, if someone just said, well, you know, in this case you should just walk, walk and then take the tram.
+51:28
+Um, and then and then that gives you.
+51:42
+Sorry. So suppose someone just gave you this demonstration.
+51:48
+Okay. Walk. Walk. Take the tram. Okay. Then I argue that this is basically going to be standard supervised learning.
+51:52
+And what I'm going to do is I'm going to form a bunch of examples of state and action pairs where the action is whatever followed,
+52:02
+whatever the expert did in that state. So from one I walked, from two I walked, and three I took the tram.
+52:13
+And given these three examples, I can train them classifiers to maximize the log likelihood.
+52:20
+So this is what we did in classification. The notation was a bit different, but hopefully that doesn't bother you too much.
+52:28
+It's just saying I have a probabilistic classifier that places a distribution over actions given state,
+52:35
+and I'm going to set the parameters now so that the probability of the actions that I observe here are as high as possible,
+52:42
+given the states that I observe. Okay.
+52:52
+So this is just called imitation learning because you're literally imitating an expert.
+52:56
+Okay. So there's some real life examples. So this is not reinforcement learning.
+53:07
+But it's often kind of associated with reinforcement learning because it still is in the context of these sequential decision making problems.
+53:11
+So for example in robotics it's typical to do tele operation where a human demonstrates a robot.
+53:20
+Here's how you do some dishes or math.
+53:26
+There are human written solutions to problems, and these are demonstrations of how to do solve problems.
+53:32
+Okay. So whenever someone just hands you some demonstrations.
+53:41
+You can just go back to week two and do classification and that's it.
+53:46
+Okay. Any questions about imitation learning? Yeah.
+53:55
+First day of data one more time. And how it has to do with like the example we see in the results we get.
+54:01
+So the question is can I explain J of theta one more time.
+54:09
+So j of theta is um the log likelihood of the data, which is the sum over all the time steps of log,
+54:13
+whatever the probability of the action at that the policy assigns given s t right.
+54:24
+This is equivalently basically maximizing the probability,
+54:32
+the joint probability of the action sequence given the the state sequence um In a classification we minimize loss.
+54:36
+So if you define the loss as minus this then you're basically have you're in the sort of loss minimization framework.
+54:47
+And then you can do gradient descent on this objective. Yeah.
+54:56
+So. So uh because a lot I mean so basically uh, so, so how to understand how to, why we want to like,
+55:04
+multiply, uh, or the, uh, like the, like the probability of all the things.
+55:12
+So basically like because it's log likelihood. Right. So you basically was doing the uh, is that probability of, uh, yeah.
+55:21
+All the time together. Right. So the question is like, why do you multiply these probabilities together?
+55:31
+Right. Um, So I mean, I'll try to give you two answers here.
+55:38
+One is forget the probabilistic interpretation.
+55:45
+You can just think about these as a bunch of examples. Each example you can define a loss function which is minus log of pi theta at a given state.
+55:49
+And then the objective is that we have now a batch of examples.
+56:00
+Let's just think about the sum or the average loss.
+56:04
+Okay. Okay. Not necessarily like this time. Not so.
+56:10
+So that is an answer. If you don't want to think about probabilities too hard it's just a loss function.
+56:15
+And you're optimizing the average loss which hopefully is intuitive.
+56:19
+Um now the probabilistic interpretation is that, um, if you think about this, this will become maybe clearer a little bit later.
+56:24
+But if you think about what is happening here, the model is given a state.
+56:35
+Uh. Let's see, it's taken. It's generating an action with this probability, and then it's going to the next state.
+56:45
+And it's generally a, um, uh, output sorry action with this probability and so on and so forth.
+56:53
+Right. And so the probability that it generated this entire action sequence is the product of these.
+57:01
+So it's kind of like the chain rule in probability. Yeah.
+57:08
+Okay. So um now I'm going to talk about policy gradient.
+57:16
+So in reinforcement learning unlike in imitation learning we don't have demonstrations.
+57:26
+There's no one sitting there giving you uh telling you what to do.
+57:30
+You're just on your own and you're only getting rewards after you have done a thing.
+57:35
+So what should you do in this case? Okay, maybe I'll ask the crowd, what should you do in this case if you don't have demonstrations intuitively.
+57:42
+Like what? What can you do? And I tell you, I want to optimize my policy.
+57:53
+Yeah, we can estimate after. We can essentially just try doing things and then seeing what the reward is and then try to maximize the reward.
+57:59
+Uh, almost like it's a loss function except backwards.
+58:10
+Yeah. Okay, so the first part of your answer is you just tried doing things, and clearly that's the only thing you can do.
+58:15
+So just do things and then you get a rollout, you get some utility, and then you need to use that utility somehow to um determine how you update.
+58:21
+Right. So, um, just to kind of anchor on some intuition, which hopefully will become clear later.
+58:33
+You can think about it as suppose your reward was just always, uh, um, your utility is either 0 or 1.
+58:41
+Right. So you roll out and then all the zero ones you just throw out, and if you get a one,
+58:48
+then you treat that as an expert because then you kind of got the answer right.
+58:54
+And then you're sort of back into imitation learning. So even if you don't have an expert, you kind of explore.
+58:59
+And then your reward tells you which trajectories are good and which ones are not good.
+59:05
+Okay. So let me let me try to work out some math to, um, give you a more general version of that.
+59:10
+But that's the kind of the basic intuition. Okay.
+59:17
+So suppose you get a roll out, okay. Because that's the only thing you can do.
+59:22
+Um, so remember each each rollout is a state.
+59:27
+Take an action. You get a reward. Go into another state action reward and state action reward and so on, so forth.
+59:37
+And this has a utility which is discounted some of the rewards. So now what is the probability of a rollout.
+59:43
+Okay. So I'm going to derive this intuition through probabilistic terms. So now put your probability through the probability hat okay.
+59:53
+So the chain rule says the probability of some big thing is the product of the basically each little thing, each part of it.
+1:00:00
+Given the things that you've generated so far. Okay.
+1:00:13
+So what is the first thing that happened. The first thing is that you're at a starting state.
+1:00:16
+You chose A0 with some probability, um, under under the theta because you're rolling out with theta.
+1:00:22
+This is the probability that you chose A0. And then what happened?
+1:00:33
+Then you have a transition probability of s1 given s0 and a0.
+1:00:38
+So it's written in this form. But you can also think about this as s1 given s0 a0.
+1:00:45
+Um okay. And then so there shouldn't be these commas here I don't know why the rendering is is broken.
+1:00:52
+Um, so then you're in S1.
+1:00:59
+Now the then you have the probability of A1 given S1.
+1:01:03
+What's the probability of taking the action x action.
+1:01:08
+And then having taken that action, then the environment gives you the probability of s2 given s1 and a1.
+1:01:11
+And then you take the the next probability of the next action a2 given s2.
+1:01:22
+And then you have the final s3 given s2 and a2 okay?
+1:01:28
+And the reason that this chain rule works and you don't have the full history is because of the Markov property of Markov decision processes,
+1:01:37
+where if you're in state, let's say S1, and you take action A1, then the probability of S2 only depends on these two.
+1:01:46
+It doesn't depend on where you've been in the past and then the way that the policy defined.
+1:01:56
+Just by definition, the probability of generating a particular action only depends on the state you're in.
+1:02:02
+Okay. So that's why this is the probability of the rollout okay.
+1:02:09
+So just in terms of let's see I don't have this here okay.
+1:02:14
+So it's like the probability of an you know an action given the state times the transition probability
+1:02:18
+of state given the action in the state times the the probability of an action under the policy.
+1:02:27
+Times the probability. The transition probability of state given action, and so on and so forth.
+1:02:33
+Okay. So any questions about the probability of a of of a rollout.
+1:02:40
+Okay. So just so the components the you have the start state, you have the policy which depends on theta.
+1:02:47
+And then you have the transition probabilities which don't depend on theta.
+1:02:53
+Okay. So the goal you can say is to maximize the expected value utility of a rollout.
+1:03:05
+Okay so let me break this down.
+1:03:16
+So v theta is in some sense if I have parameters theta and I go out into this world and I act using those parameters theta,
+1:03:17
+what is the what is the value of that policy. Okay.
+1:03:27
+So remember theta directly defines a policy now. Okay.
+1:03:32
+So then and remember the value of a a pi theta is just the expected utility.
+1:03:37
+So what this notation says is I have an expectation where with respect to sampling this um, this trajectory tau um from p theta.
+1:03:48
+And then I'm going to look at the utility of that trajectory.
+1:04:03
+So writing this out some it's basically consider all trajectories that could happen.
+1:04:07
+What is the probability that I get that trajectory times the utility of that trajectory.
+1:04:15
+Okay. So this is as first principles as it gets Right I have theta.
+1:04:25
+Theta defines a policy pi.
+1:04:30
+So actually sorry this p okay. Actually that's fine.
+1:04:34
+P p theta depends on pi theta. So um, so I have this policy and I'm trying to literally maximize the expected utility of that policy.
+1:04:37
+Okay. So you can't argue with this basically. Okay.
+1:04:50
+So now there is some math here which I'll kind of walk through.
+1:04:59
+But it's basically just taking gradients. Okay. So let's take the gradient of this v theta with respect to theta.
+1:05:04
+Okay. So let's see what we have. Okay.
+1:05:15
+So here I'm just expanding v theta.
+1:05:19
+So I haven't done anything. Don't worry. Um I'm also just now writing this expectation in terms of a sum, as I've done here before.
+1:05:23
+Okay. Now I'm going to push this, uh, gradient operation inside the sum because this is just a linear operation.
+1:05:35
+Okay. So now I have a summation of trajectories gradient of the probability times utt youth tau.
+1:05:45
+Okay. So this is the only interesting step here.
+1:05:53
+And I'm going to write gradient of the probability as the probability times the gradient of the log.
+1:05:57
+And you're like why are you doing that. It will become clear.
+1:06:07
+So two questions is like why are you doing that and why is that even true.
+1:06:12
+So the true part is, is easier because if you remember your calculus, um, what is the derivative of the a log.
+1:06:16
+One over that thing. Times the gradient.
+1:06:29
+So the chain rule says if you have a gradient of the log of this, then that is one over this which is p tau times the gradient of that thing.
+1:06:31
+Okay. And then so now you multiply both sides by p theta tau.
+1:06:46
+And you see on the right hand side you have the expression that I was had before.
+1:06:53
+And on the left hand side I have this thing.
+1:06:59
+Okay. So hopefully you believe me.
+1:07:06
+That's true. And now you're wondering like why did you do that?
+1:07:09
+That just made it more complicated. I thought you're trying to simplify this.
+1:07:13
+So the nice thing about this is that now I'm going to whenever you see a summation over tau of Probability of a tau.
+1:07:17
+I can rewrite that as an expectation over this, this quantity.
+1:07:26
+Um, and this is actually called the policy gradient theorem.
+1:07:36
+Um, I mean, it's a theorem or identity.
+1:07:40
+I guess if you want to be a little bit more modest, since it's not much of a much of a theorem,
+1:07:44
+but it is also kind of a cornerstone of policy gradient. Okay.
+1:07:49
+So the point is that okay, so maybe I'll stop there.
+1:07:55
+Any question about this this little derivation here. Yeah. Can you explain the uh t tilde p theta t tilde.
+1:07:59
+Oh you mean this notation. Yeah. So this notation let's just look up here.
+1:08:09
+What this means is um, this is a random variable tau that's drawn from this distribution p theta.
+1:08:13
+And then um, and then something. So generally in probability you have expectation of some random variable.
+1:08:22
+And this notation basically says what is the distribution of that random variable okay.
+1:08:30
+And by definition of expectation basically um this is can be written as a sum.
+1:08:36
+You know continuous basis is integral. But this is just a sum over the probability of various values that that random variable could take on.
+1:08:43
+Um, of the thing that's inside. So having gotten this into this form, then there's sort of this observation, um, that shows up a lot of places in,
+1:08:54
+in machine learning where if you whenever you see an expectation, you should think, aha, I can just replace it with a sample, okay.
+1:09:21
+And you get an unbiased estimate. This is exactly what happens in stochastic gradient descent.
+1:09:32
+Instead of having an average over your entire data set, you basically sample a batch or even one example and compute the gradient.
+1:09:38
+And on average that random variable has expectation equal to the whole thing.
+1:09:46
+So now this allows you to.
+1:09:55
+Define this objective function j which now depends on this theta and the particular trajectory.
+1:10:01
+Um and I write it as log p theta tau Utah.
+1:10:12
+Okay. Um, and then I can update theta by taking a step in the direction of this, uh,
+1:10:21
+of this gradient and that doing that will be an unbiased estimate of the gradient of this original function.
+1:10:30
+So this is a cool thing, right?
+1:10:43
+Because once I get it, you know, this this at this point, you know, I started out as this is like a sum, but it's and I have this gradient here.
+1:10:45
+It's not clear what I do, but once you get the sum, I basically have this expectation on the outside.
+1:10:56
+I can replace this with just a single rollout.
+1:11:02
+And then so I sample a rollout and then I compute this gradient and I step in that direction.
+1:11:06
+And this J is basically uh kind of Re redefining it in this in this way.
+1:11:15
+Okay. So now I can break down, you know, the gradient.
+1:11:27
+So remember I have a this log a p theta tau term.
+1:11:33
+Um if I remember p theta is equal to the probability of all the, the policy probabilities times the transitions.
+1:11:41
+Um, this is equal.
+1:11:52
+I have a log. So the log hits the the product and everything becomes a sum.
+1:11:56
+So I have a sum over all the time steps of the probability of the policy.
+1:12:01
+You know, choosing the action at given EST.
+1:12:08
+And then I have over all time steps the probability of the environment Transitioning into.
+1:12:13
+S t plus one given. Snart. Okay, so now when I take the.
+1:12:18
+The important thing is that the transitions don't depend on data, okay?
+1:12:28
+So the gradients are zero. And therefore the gradient of this j function is simply equal to Utah times this of the gradient of this this term.
+1:12:35
+So it is important that this the the transitions go away here.
+1:12:56
+Because remember I don't know the transitions I can sample like that's really
+1:13:03
+interesting I don't know the transitions if you ask me what's the problem. I end up and say I have no idea.
+1:13:09
+But by running in the world.
+1:13:14
+The world gives me samples according to these transitions. Okay, so it's very convenient that this disappears.
+1:13:17
+Otherwise I wouldn't be able to compute this. There was a question there.
+1:13:26
+Can you explain how the utility of how can you take it out of the derivative?
+1:13:31
+The utility of Tor can be taken out of the derivative.
+1:13:37
+Oh I see, so this is a this is a constant.
+1:13:42
+So remember the gradient is with respect to theta. So U of tau doesn't depend on theta.
+1:13:47
+So it's just a constant that comes out. Okay.
+1:13:56
+So this is basically the reinforcement learning algorithm from the early 90s.
+1:14:04
+Um and you know let's go back to this intuition that we have from before.
+1:14:12
+So imitation learning, remember, is I give you a set of rollouts and then you just maximize the probability of those rollouts.
+1:14:17
+And now reinforce is basically imitation learning on the agent's own rollouts.
+1:14:29
+But we're waiting by the utility. Okay.
+1:14:36
+So going back to the example, suppose that the utility of a trajectory is either 0 or 1.
+1:14:40
+Did you get the answer to the math problem correct or not correct. Then this is just imitation learning on the agent's own successful rollouts.
+1:14:45
+Yeah. So given a rule how do you compute the gradient of pi?
+1:15:06
+So the question is, given a rollout, how do you compute a log pi theta?
+1:15:15
+And all of a sudden. Um, so this is exactly the same computation that we did in a classification and also in imitation learning.
+1:15:21
+I'm going to show code how to do this very soon.
+1:15:31
+Um, but you basically define a, you know, this function, use a cross-entropy, and then you can let PyTorch kind of backprop through that.
+1:15:34
+Okay. So just to kind of walk through kind of a very quick example here.
+1:15:48
+So suppose you got this rollout. So walk walk.
+1:15:55
+Then take your tram. Um, the utility of this assuming discount equals one is minus one, minus one minus two.
+1:16:01
+So that's minus four. And then so your objective function that you would try,
+1:16:09
+you'll be trying to maximize is minus four times the gradient of walk given one plus walk given two plus tram given three.
+1:16:13
+So one kind of side note here is that the term credit assignment will happen in reinforcement.
+1:16:32
+Come up in reinforcement learning a lot. And there's a question of you know which of these was in some sense in this case I got minus four at the end.
+1:16:38
+And that is my reward. And basically every single action, um, gets that get hit with that reward.
+1:16:50
+They're kind of working as a team. There are other algorithms that allow you to do more fine grained, ah, you know, credit assignment.
+1:16:58
+Okay. So the summary is, um, I'm going to optimize the policy directly to maximize expected utility.
+1:17:09
+You cannot argue with that principle.
+1:17:16
+At least the policy gradient theorem is a sort of mathematical derivation trick that allows you to get an unbiased estimate of this expected utility,
+1:17:19
+but which allows you to just roll out from your policy and then compute a gradient with respect to that.
+1:17:32
+Um, and the algorithm is you sample a roll out, this is on policy, and then you update,
+1:17:39
+um, using each state action pair and that rollout weighted by mu tau.
+1:17:49
+Okay. So let's go through the implementation to see what that looks like.
+1:18:00
+So reinforce um Let's see.
+1:18:06
+There's nothing kind of interesting happening here. The only thing is that I'm defining my model to be this linear map between a number of locations.
+1:18:09
+I'm assuming the features are just locations to, um, the actions.
+1:18:19
+So I'm going to do a multi-class classification over to the actions here. Um, and then in this case, uh, we don't need an explicit exploration policy.
+1:18:24
+And the reason is that the stochastic I already have a stochastic policy.
+1:18:37
+And this essentially gives me, uh, intrinsic, uh, exploration.
+1:18:41
+I'm already getting a distribution over actions. Okay.
+1:18:47
+So let's get a rollout. So get action from state one.
+1:18:50
+And what I do is I compute the feature representation of state one, which is just indicate over the location.
+1:18:55
+I have my model, I get the logits over which are scores for each action.
+1:19:04
+Um, and I mass to make sure that there is no invalid actions.
+1:19:10
+And then I compute the softmax over these logits to give me a distribution over the actions, and then I can sample from that distribution.
+1:19:15
+In this case I get uh, action zero and then action zero is walk.
+1:19:27
+So I just returned that okay.
+1:19:32
+So that is how I get the action given, um, my current model.
+1:19:36
+So now what happens when I incorporate feedback?
+1:19:44
+Um, so this is going to look like kind of model three Monte Carlo where I need to I'm going to accumulate this utility.
+1:19:47
+I'm also going to, um, use this, uh, look at this rollout.
+1:19:57
+Um, append the my steps just roll out, but then I'm going to have to wait until the end of the episode because I can't.
+1:20:04
+I'm not using bootstrapping here. Um, so I go to the end, and now at the end I can compute the loss and update.
+1:20:15
+Okay, so let's final stretch here. So um, for every time step I have, I have a state I took an action in that state.
+1:20:25
+So now I'm going to encode my state into a vector phi.
+1:20:37
+Um, I compute my logits. Um, and now given these logits, I am going to have a target which is the one hot on the the action.
+1:20:43
+So remember, I, I mean, I have a I'm looking at a particular trajectory that I just rolled out and I have a state and action pair,
+1:20:57
+so the target is going to be whatever action I took.
+1:21:06
+Okay. And now I have whenever I have logits and I have a target, I can compute the cross-entropy between those logits and the target.
+1:21:10
+And remember I have to wait it by the utility. And that gives me the loss.
+1:21:19
+Right. So I in general, I don't know if this action is a good action or not.
+1:21:26
+It is the action I chose and this is the action I'm going to do something about.
+1:21:29
+And then the utility is basically the thing that is slapped on to say, is this a, is this a good action or not a good action?
+1:21:34
+Okay. So um, I go through this for all the time steps.
+1:21:46
+Um, and then at the end I update the parameters zero out the gradients, compute the gradients, and update the weights of the optimizer.
+1:21:53
+Okay. And then, just like a model free Monte Carlo, I reset the the rollout so I can go on to the next step.
+1:22:07
+Okay, maybe I'll pause there. Any questions about the implementation?
+1:22:16
+What part is a classic early imitation learning part.
+1:22:34
+So I can explain which part is the classification of the imitation learning.
+1:22:42
+So if I had to do the imitation learning, um, the only thing that would differ is that I wouldn't have the self utility here, right?
+1:22:47
+Everything else would be the same because this code basically says I have a rollout and I want to update my policy with respect to this rollout.
+1:22:57
+I would set the utility to one. I guess that's and that would be imitation learning.
+1:23:08
+Okay. So let's run this agent for multiple rollouts. In this case I get a value of -5.74.
+1:23:16
+I extract the policy.
+1:23:24
+The policy, remember is a probabilistic policy which also gives you some kind of insights because before the optimal policy for one is to,
+1:23:27
+um, I guess I'll walk in this case.
+1:23:39
+Okay. Maybe this is not optimal, but it has some distribution of a walking and taking the tram.
+1:23:43
+Um, and you see that from, uh, state three.
+1:23:49
+The the best thing is to take a tram by kind of a larger margin than it is from one.
+1:23:53
+Okay, so that seems pretty reasonable. Um, so summary of this implementation is get action.
+1:24:01
+You just sample from the policy Pi and then incorporate feedback.
+1:24:08
+You accumulate the rollout.
+1:24:12
+And then at the end of the uh, rollout, you update the parameters on each, um, state action pair weighted by the utility of that entire rollout.
+1:24:13
+Okay. So summary here. Now we've seen three classes of, um, RL algorithms model based estimate the MDP value based estimate the Q values,
+1:24:29
+and then policy based where you just directly optimize the policy.
+1:24:43
+In all three algorithms, there's kind of a very of kind of common undercurrent,
+1:24:47
+which is in all cases you have to do rollouts under the agent's acting policy.
+1:24:54
+This could be epsilon greedy. This could just be a stochastic policy that the model is updating in the case of policy gradient.
+1:25:00
+You define some sort of loss function of the parameters.
+1:25:06
+It could be regression for q values. That could be classification for policy.
+1:25:11
+Um, and then you update the parameters of the model by taking a gradient step.
+1:25:16
+Okay. So next time is our final lecture on reinforcement learning.
+1:25:23
+Um we're going to talk about some upgrades to policy gradient.
+1:25:28
+Um, we're going to talk maybe a bit more about credit assignment, um, and how we can minimize the variance of policy gradient because this algorithm,
+1:25:33
+I kind of said, oh, you can't argue with this algorithm in terms of the objective function.
+1:25:43
+It is the right objective function. But we'll see that the variance of this, uh, kind of taking a sample can be quite high.
+1:25:49
+And there's ways you can, uh, reduce the the gradient variance.
+1:25:57
+Okay, until next time.
+1:26:03

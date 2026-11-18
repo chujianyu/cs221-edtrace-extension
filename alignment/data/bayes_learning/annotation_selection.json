@@ -1,0 +1,220 @@
+{
+  "lecture": "bayes_learning",
+  "count": 30,
+  "trace_sha256": "9ac859f0548ea796285ae1a218029b1baef014de7fd095afe6c761920c789e91",
+  "notes_commit": "98f6b78e5ecefe28be6a602eda25097398567c9c",
+  "candidate_count": 455,
+  "selection_method": "Evenly spaced in first-visit execution order, endpoints included; exclude hidden lines, imports, definitions, comments, and blank lines. No transcript, descriptions, labels, or predictions used for selection.",
+  "samples": [
+    {
+      "step": 1,
+      "line": 10,
+      "code": "text(\"# Learning parameters of Bayesian networks\")",
+      "kind": "prose",
+      "rendered_text": "# Learning parameters of Bayesian networks"
+    },
+    {
+      "step": 20,
+      "line": 49,
+      "code": "text(\"\ud83d\udd2e **Probabilistic inference**: answer questions (like SQL queries) on the joint distribution\")",
+      "kind": "prose",
+      "rendered_text": "\ud83d\udd2e **Probabilistic inference**: answer questions (like SQL queries) on the joint distribution"
+    },
+    {
+      "step": 38,
+      "line": 69,
+      "code": "text(\"What if you don't know the parameters?\")",
+      "kind": "prose",
+      "rendered_text": "What if you don't know the parameters?"
+    },
+    {
+      "step": 57,
+      "line": 103,
+      "code": "training_data = [{\"R\": r} for r in [1, 3, 4, 4, 4, 4, 4, 5, 5, 5]]  # @inspect training_data",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 103,
+      "line": 125,
+      "code": "text(r\"- $G \\in \\{\\text{drama}, \\text{comedy}\\}$: genre of a movie\")",
+      "kind": "prose",
+      "rendered_text": "- $G \\in \\{\\text{drama}, \\text{comedy}\\}$: genre of a movie"
+    },
+    {
+      "step": 119,
+      "line": 144,
+      "code": "counts_g[x[\"G\"]] += 1  # @inspect counts_g",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 156,
+      "line": 163,
+      "code": "text(r\"- $G \\in \\{\\text{drama}, \\text{comedy}\\}$: genre of a movie\")",
+      "kind": "prose",
+      "rendered_text": "- $G \\in \\{\\text{drama}, \\text{comedy}\\}$: genre of a movie"
+    },
+    {
+      "step": 172,
+      "line": 182,
+      "code": "counts_a = defaultdict(float)",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 217,
+      "line": 85,
+      "code": "inverted_v_structure()",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 233,
+      "line": 213,
+      "code": "training_data = [",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 273,
+      "line": 237,
+      "code": "p_r2_given_g = {}",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 294,
+      "line": 257,
+      "code": "{\"G\": \"drama\", \"R1\": 4, \"R2\": 4},",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 330,
+      "line": 275,
+      "code": "p_g = normalize_dict(counts_g)",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 351,
+      "line": 297,
+      "code": "text(\"\ud83d\udccd **Example**: hidden Markov model\")",
+      "kind": "prose",
+      "rendered_text": "\ud83d\udccd **Example**: hidden Markov model"
+    },
+    {
+      "step": 367,
+      "line": 316,
+      "code": "for x in training_data:  # @inspect x",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 394,
+      "line": 332,
+      "code": "p_emit[h] = normalize_dict(counts_emit[h])",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 415,
+      "line": 355,
+      "code": "{\"H1\": 0, \"E1\": 1, \"H2\": 0, \"E2\": 1, \"H3\": 0, \"E3\": 1},",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 432,
+      "line": 402,
+      "code": "parameter_name, parent_vars = network_structure[var]  # @inspect parameter_name parent_vars",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 566,
+      "line": 421,
+      "code": "text(\"It turns out this corresponds exactly to maximum likelihood estimation!\")",
+      "kind": "prose",
+      "rendered_text": "It turns out this corresponds exactly to maximum likelihood estimation!"
+    },
+    {
+      "step": 583,
+      "line": 450,
+      "code": "graph(draw_data(training_data, SINGLE_NET))  # @stepover",
+      "kind": "figure",
+      "rendered_text": ""
+    },
+    {
+      "step": 601,
+      "line": 471,
+      "code": "{\"G\": \"drama\", \"R\": 5},",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 619,
+      "line": 17,
+      "code": "introduce_laplace_smoothing()           # Prevent overfitting",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 671,
+      "line": 509,
+      "code": "pseudocounts = get_pseudocounts(smoothing=0)  # @inspect pseudocounts @stepover",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 689,
+      "line": 530,
+      "code": "text(\"Now: what if some of the variables are unobserved?\")",
+      "kind": "prose",
+      "rendered_text": "Now: what if some of the variables are unobserved?"
+    },
+    {
+      "step": 704,
+      "line": 550,
+      "code": "{\"R1\": 2, \"R2\": 2},",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 720,
+      "line": 571,
+      "code": "text(r\"- If we know the parameters $\\theta$, we can compute the distribution over the unobserved variables $P(G = g \\mid R_1 = r_1, R_2 = r_2; \\theta)$.\")",
+      "kind": "prose",
+      "rendered_text": "- If we know the parameters $\\theta$, we can compute the distribution over the unobserved variables $P(G = g \\mid R_1 = r_1, R_2 = r_2; \\theta)$."
+    },
+    {
+      "step": 737,
+      "line": 624,
+      "code": "for g in p_g:",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 791,
+      "line": 646,
+      "code": "for g in counts_gr:",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 1072,
+      "line": 593,
+      "code": "{\"R1\": 2, \"R2\": 1},",
+      "kind": "code",
+      "rendered_text": ""
+    },
+    {
+      "step": 1089,
+      "line": 26,
+      "code": "text(\"Next unit: logic (higher-order reasoning - e.g., *every student has a TA*)!\")",
+      "kind": "prose",
+      "rendered_text": "Next unit: logic (higher-order reasoning - e.g., *every student has a TA*)!"
+    }
+  ]
+}
