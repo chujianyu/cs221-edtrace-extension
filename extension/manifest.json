@@ -3,42 +3,19 @@
   "name": "CS221 Lecture Linker",
   "version": "0.2.0",
   "description": "Click a line number in the CS221 lecture notes to jump to the moment in the lecture recording where it is explained.",
-  "permissions": [
-    "storage",
-    "activeTab"
-  ],
-  "optional_permissions": [
-    "scripting"
-  ],
-  "optional_host_permissions": [
-    "https://stanford-pilot.hosted.panopto.com/*",
-    "https://api.github.com/*"
-  ],
-  "background": {
-    "service_worker": "background.js"
-  },
+  "permissions": ["storage", "activeTab"],
+  "action": { "default_title": "Export this recording to the release pipeline" },
+  "optional_permissions": ["scripting"],
+  "optional_host_permissions": ["https://stanford-pilot.hosted.panopto.com/*", "https://api.github.com/*"],
+  "background": { "service_worker": "background.js" },
   "content_scripts": [
     {
-      "matches": [
-        "https://stanford-cs221.github.io/lectures/*"
-      ],
-      "js": [
-        "mapping_match.js",
-        "content.js"
-      ],
-      "css": [
-        "content.css"
-      ],
+      "matches": ["https://stanford-cs221.github.io/lectures/*"],
+      "js": ["mapping_match.js", "content.js"],
+      "css": ["content.css"],
       "run_at": "document_idle"
     }
   ],
   "options_page": "options.html",
-  "icons": {
-    "16": "icons/icon16.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
-  },
-  "action": {
-    "default_title": "Export this recording to the release pipeline"
-  }
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
 }

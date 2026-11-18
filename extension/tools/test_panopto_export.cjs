@@ -64,4 +64,3 @@ test('missing Captions tab reports login/viewer requirements', async () => {
   const doc = { location: { href: url }, getElementById() { return null; } };
   await assert.rejects(collect(doc), /Sign in/);
 });
-
