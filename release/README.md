@@ -62,3 +62,27 @@ git checkout -- release extension/data && git clean -fd release extension/data a
 ```
 
 The `process-recordings` workflow itself only runs on GitHub. It starts when an inbox file is pushed, or by hand from the Actions tab.
+
+## PR #2 capture handoff
+
+The single-recording toolbar exporter submits a deterministic
+`release/inbox/panopto-<session-id>.json`, containing a recording entry with
+`captions_capture` in the original `cs221.panopto-captions.v1` format. A raw exporter
+capture dropped into the inbox also works. The pipeline validates identity, caption
+count/order/text, and completion evidence before consuming original video times.
+It does not invent SRT end times. For new lecture folders it saves the full capture
+as `transcript.panopto.capture.json` alongside notes, transcript, and metadata.
+Existing folders are preserved and reported explicitly.
+
+Repeated session IDs are attempted only once per run, even with `--redo`, including
+failed records and duplicates across several inbox files. The exporter additionally
+checks pending inbox files and the processed registry before committing, so repeated
+exports do not generate new inbox commits. Workflow runs on the same branch are
+serialized, and Python/Node regression checks run on generated results before the
+result branch and PR are published.
+
+The follow-up targets `feature/release-integration`; it does not replace the mapping
+UI or merge this branch's older extension implementation over current `main`.
+When integrating the release branch into `main`, retain the newer explanation work
+and this inbox adapter. GitHub repository settings must allow Actions to create
+pull requests. Generated PRs remain subject to repository review/CI approval rules.

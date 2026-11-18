@@ -38,7 +38,7 @@ ALIGNMENT = os.path.dirname(TOOLS)
 ROOT = os.path.dirname(ALIGNMENT)
 sys.path.insert(0, ALIGNMENT)
 import align  # noqa: E402
-from tools import export_mapping, lecture_notes, match_recordings, panopto_captions  # noqa: E402
+from tools import export_mapping, lecture_notes, match_recordings, panopto_captions, panopto_capture  # noqa: E402
 
 LIMITS = {"max_same_time": 0.10, "max_gap": 0.25, "min_coverage": 0.80, "min_captions": 50}
 
@@ -90,7 +90,12 @@ def process_one(rec, course, readme, repo, ref, data_dir):
             raise Stop(f"{n}: {e}")
         warnings += picked[n]["warnings"]
     # 3. captions
-    if rec.get("captions_srt"):
+    if rec.get("captions_capture") is not None:
+        try:
+            segments = panopto_capture.validate(rec["captions_capture"], session=session, host=course["panopto_host"])
+        except (ValueError, TypeError) as e:
+            raise Stop(f"invalid viewer capture: {e}")
+    elif rec.get("captions_srt"):
         segments = panopto_captions.parse_srt(rec["captions_srt"])
         segments = [{"start": int(s["start"] + 0.5), "text": s["text"]} for s in segments]
     elif rec.get("transcript_path"):
@@ -135,7 +140,8 @@ def process_one(rec, course, readme, repo, ref, data_dir):
             tr, n, local, term=m["term"], date=m["date"], host=host, session=session,
             notes_commit=picked[n]["commit"], aligner="desc+hide" if have_all else "hmm (no descriptions)")
     return {"title": title, "session": session, "date": m["date"], "notes": notes, "recordings": out,
-            "warnings": warnings, "segments": segments, "picked": picked}
+            "warnings": warnings, "segments": segments, "picked": picked,
+            "capture": rec.get("captions_capture"), "captions_origin": rec.get("captions_origin", "Panopto captions")}
 
 
 def save_data_folder(data_dir, n, result):
@@ -155,6 +161,9 @@ def save_data_folder(data_dir, n, result):
                                     "(shared with other notes taught that day)" if len(result["notes"]) > 1
                                     else "Panopto captions via the release pipeline",
                "alignment_ready": True}, open(os.path.join(path, "metadata.json"), "w"), indent=1)
+    if result.get("capture"):
+        capture = result["capture"]
+        json.dump(capture, open(os.path.join(path, "transcript.panopto.capture.json"), "w"), indent=2)
     return True
 
 
@@ -192,9 +201,20 @@ def main(argv=None):
     inbox = []
     for pattern in args.inbox:
         for path in sorted(glob.glob(pattern)) or [pattern]:
-            inbox += json.load(open(path))["recordings"]
+            doc = json.load(open(path))
+            if isinstance(doc, dict) and doc.get("schema") == "cs221.panopto-captions.v1":
+                # Raw downloads from PR #2 also work when placed in release/inbox/.
+                inbox.append({"recording_title": doc.get("title", ""), "recording_session_id": doc.get("session_id", ""),
+                              "recording_url": doc.get("recording_url", ""), "captions_capture": doc})
+            else:
+                inbox += doc["recordings"]
+    attempted = set()
     for rec in inbox:
         title, session = rec.get("recording_title", "?"), rec.get("recording_session_id", "?")
+        if session in attempted:
+            report["skipped"].append({"title": title, "session": session, "reason": "duplicate recording in this batch"})
+            continue
+        attempted.add(session)
         if session in done and not args.redo:
             report["skipped"].append({"title": title, "session": session, "reason": "already processed"})
             continue
@@ -211,6 +231,8 @@ def main(argv=None):
                 written += export_mapping.write(doc, args.mapping_dir, args.extension_dir)
                 if save_data_folder(args.data_dir, n, result):
                     written.append(os.path.join(args.data_dir, n))
+                else:
+                    result["warnings"].append(f"Skipped existing alignment/data/{n}/; notes, transcript and labels were preserved")
             registry["recordings"] = [r for r in registry["recordings"] if r["session"] != session] + [{
                 "session": session, "title": title, "date": result["date"], "notes": result["notes"],
                 "notes_commits": {n: p["commit"] for n, p in result["picked"].items()},

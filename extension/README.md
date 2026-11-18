@@ -43,3 +43,59 @@ For whoever adds new recordings. In the extension's settings, turn on **Maintain
 ## Lectures included
 
 See `data/panopto/index.json`. As of this version: `backpropagation`, `deep_learning`, `games`, `improved_policy_gradient`, `linear_regression`, `reinforcement_learning`. The reinforcement-learning times come from the aligner without descriptions, because the descriptions we have were written for a later version of those notes.
+
+## Submit one recording with the PR #2 exporter
+
+The single-recording exporter is an alternative to **Check for new recordings**.
+It scans the viewer's rendered Captions list, so it also works when the caption
+API download is unavailable.
+
+1. Reload this unpacked extension and enable **Maintainer mode** in its options.
+2. In **GitHub settings for Send to repo**, save a fine-grained token with
+   **Contents: Read and write** on this private repository. Save also requests
+   optional GitHub API access. Tokens are kept only in trusted extension session
+   storage; reconnect after Chrome restarts or the extension reloads. **Disconnect
+   GitHub** removes the session token. Legacy persistent tokens are removed when
+   settings open.
+3. Until the release pipeline is merged into `main`, set **Branch to send to** to
+   `feature/release-integration`. To test this follow-up before merging it, use
+   `codex/transcript-pipeline-handoff` after that branch is available in this repository.
+4. Open the full Panopto viewer while signed in, click the extension icon, and wait
+   for **Ready**. Scroll the exporter panel if needed. Click **Send capture to
+   release pipeline**. Settings and TXT/JSON downloads remain available there.
+5. Follow the returned inbox-file link. In the repository's **Actions** tab, the
+   `process-recordings` run prepares the lecture data and opens a PR targeting the
+   branch that received the input. Failed recordings produce an issue. Review and
+   merge the generated PR manually.
+
+The exporter commits only `release/inbox/panopto-<session-id>.json`. The pipeline
+matches the recording title/date to the course schedule, retrieves lecture-day
+notes, and creates `alignment/data/<lecture>/` plus mapping files. It does not
+precreate a transcript-only lecture folder. Existing lecture folders and human
+labels stay untouched, with a warning in the generated PR.
+
+A recording already processed or already present in any JSON inbox file on the
+selected or default branch is skipped with a visible notice and link, including
+batch inbox files from the older maintainer flow. A failed/pending inbox entry is
+not overwritten: resolve its issue and rerun the workflow to retry it. Concurrent
+submissions use non-force branch updates and recheck pending state before retrying.
+Only the browser performs authenticated Panopto access; GitHub Actions processes
+stored inputs and does not sign in to Panopto.
+
+Collection completeness means stable overlapping DOM scans, not an API-verified
+total. Original whole-second video times and capture provenance are preserved.
+Descriptions/explanations remain subject to the release pipeline's existing TODOs;
+this does not generate human labels or claim new accuracy measurements.
+
+For a download-only handoff, put the exporter's `.captions.json` in `release/inbox/`
+and push it to a branch containing the workflow. Raw `cs221.panopto-captions.v1`
+captures and `{ "recordings": [{ "captions_capture": ... }] }` envelopes are both
+accepted. Existing SRT and transcript-path inputs continue to work.
+
+Verification:
+
+```sh
+cd alignment && python -m pytest tests -q
+# From the repository root:
+node --test extension/tools/test_*.cjs
+```
