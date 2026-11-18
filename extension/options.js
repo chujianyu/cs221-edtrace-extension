@@ -11,7 +11,9 @@ function status(text, cls = "") { $("status").textContent = text; $("status").cl
   $("lectures").textContent = index?.lectures?.join(", ") || "none";
   $("inbox").textContent = MAINTAINER.inboxDir + "/";
   $("repo").textContent = $("repo3").textContent = MAINTAINER.repo;
-  const { maintainer, githubToken, githubBranch } = await chrome.storage.local.get(["maintainer", "githubToken", "githubBranch"]);
+  const { maintainer, githubBranch } = await chrome.storage.local.get(["maintainer", "githubBranch"]);
+  const {githubToken} = await chrome.storage.session.get("githubToken");
+  await chrome.storage.local.remove("githubToken"); // remove legacy persistent credentials; reconnect for this session
   $("branch").value = githubBranch || MAINTAINER.branch;
   const granted = await chrome.permissions.contains(PANOPTO);
   $("enable").checked = Boolean(maintainer && granted);
@@ -31,14 +33,29 @@ $("enable").onchange = async () => {
 };
 
 $("saveToken").onclick = async () => {
+  // Request the optional API permission directly from the Save user gesture.
+  if (!await chrome.permissions.request(GITHUB)) {
+    $("tokenSaved").textContent = "GitHub access was not granted";
+    return;
+  }
   const update = { githubBranch: $("branch").value.trim() || MAINTAINER.branch };
-  if ($("token").value.trim()) update.githubToken = $("token").value.trim();   // empty field keeps the saved token
+  if ($("token").value.trim()) {
+    await chrome.storage.session.setAccessLevel({accessLevel:"TRUSTED_CONTEXTS"});
+    await chrome.storage.session.set({githubToken:$("token").value.trim()});
+    $("token").placeholder = "(saved for this session)";
+  }
   await chrome.storage.local.set(update);
   $("branch").value = update.githubBranch;
   $("token").value = "";
-  if (update.githubToken) $("token").placeholder = "(saved)";
+
   $("tokenSaved").textContent = "Saved";
   setTimeout(() => { $("tokenSaved").textContent = ""; }, 1500);
+};
+
+$("forgetToken").onclick = async () => {
+  await chrome.storage.session.remove("githubToken");
+  $("token").value = ""; $("token").placeholder = "github_pat_...";
+  $("tokenSaved").textContent = "Disconnected";
 };
 
 // Runs inside a Panopto tab, so requests carry the user's Panopto sign-in. Must be self-contained.
@@ -126,7 +143,8 @@ $("download").onclick = () => {
 };
 
 $("send").onclick = async () => {
-  const { githubToken, githubBranch } = await chrome.storage.local.get(["githubToken", "githubBranch"]);
+  const { githubBranch } = await chrome.storage.local.get("githubBranch");
+  const { githubToken } = await chrome.storage.session.get("githubToken");
   const branch = githubBranch || MAINTAINER.branch;
   if (!githubToken) return status("Save a GitHub token first (below), or use Download file.", "error");
   if (!(await chrome.permissions.request(GITHUB))) return status("GitHub access wasn't allowed.", "error");

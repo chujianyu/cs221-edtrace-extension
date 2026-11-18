@@ -15,6 +15,10 @@ on:
         type: boolean
         default: false
 
+concurrency:
+  group: process-recordings-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
@@ -28,7 +32,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy scipy scikit-learn
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install numpy scipy scikit-learn pytest
       - name: Clone the lecture notes (full history, to find lecture-day versions)
         run: git clone --filter=blob:none https://github.com/stanford-cs221/lectures "$RUNNER_TEMP/lectures"
       - name: Run the pipeline
@@ -52,6 +59,16 @@ jobs:
           print("\nFix the cause (or resolve it with the add-lecture skill in `.agents/skills/add-lecture/`) and re-run this workflow.")
           EOF
           gh issue create --title "Release pipeline: recordings need attention" --body-file "$RUNNER_TEMP/issue.md"
+      - name: Validate generated results before publishing
+        id: validate
+        run: |
+          python -m pytest alignment/tests -q
+          node --test extension/tools/test_*.cjs
+          python - <<'EOF'
+          import json, os
+          report = json.load(open(os.path.join(os.environ['RUNNER_TEMP'], 'report.json')))
+          assert isinstance(report['processed'], list) and isinstance(report['failed'], list)
+          EOF
       - name: Commit results to a branch and open a PR here
         env:
           GH_TOKEN: ${{ github.token }}

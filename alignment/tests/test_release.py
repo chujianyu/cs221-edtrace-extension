@@ -198,7 +198,8 @@ def test_alignment_checks_catch_bunching_and_gaps():
         process_recordings.check_alignment(segs, steps, np.linspace(0, 2000, 100), ["toy"])
 
 
-def test_pipeline_end_to_end(tmp_path):
+@pytest.mark.parametrize("input_format", ["transcript_path", "capture", "raw_capture"])
+def test_pipeline_end_to_end(tmp_path, input_format):
     """A recording of the games lecture goes through every step and produces a valid, accurate mapping file."""
     repo = tmp_path / "lectures"
     repo.mkdir()
@@ -207,16 +208,37 @@ def test_pipeline_end_to_end(tmp_path):
     trace = json.loads((ALIGNMENT / "data" / "games" / "trace.json").read_text())
     commit_trace(repo, "games", trace, "2026-10-27T14:58:00-07:00")
     inbox = tmp_path / "inbox.json"
-    inbox.write_text(json.dumps({"recordings": [{"recording_title": "CS221 on 10/27/2026 (Tue)", "recording_session_id": SESSION,
-                                                 "transcript_path": "alignment/data/games/transcript.txt"}]}))
+    rec = {"recording_title": "CS221 on 10/27/2026 (Tue)", "recording_session_id": SESSION,
+           "transcript_path": "alignment/data/games/transcript.txt"}
+    if input_format != "transcript_path":
+        segs = align.load_transcript(str(ALIGNMENT / "data/games/transcript.txt"))
+        rows = [{"id": str(k), "seconds": int(seg["start"]), "time": panopto_captions.fmt(seg["start"]), "text": seg["text"]}
+                for k, seg in enumerate(segs)]
+        capture = {"schema": "cs221.panopto-captions.v1", "session_id": SESSION,
+                   "recording_url": f"https://stanford-pilot.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id={SESSION}",
+                   "title": rec["recording_title"], "method": "logged_in_viewer_dom",
+                   "completeness": {"stable": True, "passes": 2, "server_total_verified": False},
+                   "caption_count": len(rows), "captions": rows,
+                   "transcript": ''.join(f"{r['text']}\n{r['time']}\n" for r in rows)}
+        rec.pop("transcript_path")
+        rec["captions_capture"] = capture
+    doc = capture if input_format == "raw_capture" else {"recordings": [rec, rec]}
+    inbox.write_text(json.dumps(doc))
     out = {k: tmp_path / k for k in ("panopto", "ext", "data")}
     (out["data"] / "games").mkdir(parents=True)
     for f in ("trace.json", "descriptions.json"):           # descriptions written for exactly this trace
         shutil.copy(ALIGNMENT / "data" / "games" / f, out["data"] / "games" / f)
     args = [str(inbox), "--lectures-repo", str(repo), "--config", str(ROOT / "release" / "course.json"),
             "--registry", str(tmp_path / "recordings.json"), "--mapping-dir", str(out["panopto"]),
-            "--extension-dir", str(out["ext"]), "--data-dir", str(out["data"])]
+            "--extension-dir", str(out["ext"]), "--data-dir", str(out["data"]), "--report", str(tmp_path / "report.json")]
     assert process_recordings.main(args) == 0
+    report = json.loads((tmp_path / "report.json").read_text())
+    assert len(report["processed"]) == 1
+    if input_format != "raw_capture":
+        assert any(s["reason"] == "duplicate recording in this batch" for s in report["skipped"])
+    assert any("Skipped existing alignment/data/games/" in w for w in report["processed"][0]["warnings"])
+    # Never fill in a pre-existing folder, even when it only contains notes/descriptions.
+    assert not (out["data"] / "games/transcript.txt").exists()
     doc = json.loads((out["panopto"] / "games.json").read_text())
     assert export_mapping.validate(doc) == [] and doc["recordings"][0]["aligner"] == "desc+hide"
     assert (out["ext"] / "games.json").read_text() == (out["panopto"] / "games.json").read_text()

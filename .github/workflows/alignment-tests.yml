@@ -18,4 +18,8 @@ jobs:
           cache: pip
           cache-dependency-path: alignment/requirements*.txt
       - run: pip install -r requirements.txt -r requirements-dev.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: python -m pytest tests -v
+      - run: node --test ../extension/tools/test_*.cjs
