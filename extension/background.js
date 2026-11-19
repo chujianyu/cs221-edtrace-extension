@@ -1,4 +1,5 @@
-// Service worker: serves alignment data to the content script and calls Claude for explanations.
+// Service worker: serves the mapping files (timestamps) and saved explanation bundles to the content script,
+// and handles the GitHub actions of the settings page and the Panopto exporter.
 importScripts("defaults.js", "github_upload.js");
 
 async function githubMessage(msg, sender) {
@@ -20,7 +21,7 @@ async function githubMessage(msg, sender) {
     // Maintainer mode's "Send to repo": one inbox file on the connected repository; the release pipeline
     // (.github/workflows/process-recordings.yml) picks it up from there.
     if (sender.url !== chrome.runtime.getURL("options.html")) throw new Error("Send from the extension settings.");
-    if (!githubUpload || !githubToken) throw new Error("Connect GitHub under “Panopto → GitHub” first.");
+    if (!githubUpload || !githubToken) throw new Error("Connect GitHub in step 1 first.");
     return await sendInbox(githubUpload.repository, msg.branch, msg.inbox, githubToken);
   }
   if (msg.type === "github_upload") {
@@ -73,23 +74,12 @@ chrome.action.onClicked.addListener(async tab => {
   }
 });
 
-// Settings are the defaults plus the one user setting, useMappingFiles. Values older versions saved for the removed
-// settings (API key, live generation, session IDs, model, hosts) are ignored, so live generation stays off.
+// Fixed settings for the live-generation fallback, which has no settings page and so stays off (defaults.js).
 async function settings() {
-  const { useMappingFiles } = await chrome.storage.local.get("useMappingFiles");
-  return { ...DEFAULTS, sessions: { ...DEFAULTS.sessions }, useMappingFiles: useMappingFiles ?? DEFAULTS.useMappingFiles };
+  return { ...DEFAULTS };
 }
 
-const dataCache = {};
-async function lectureData(lecture) {
-  if (dataCache[lecture]) return dataCache[lecture];
-  const list = await (await fetch(chrome.runtime.getURL("data/lectures.json"))).json();
-  if (!list.includes(lecture)) return null;
-  dataCache[lecture] = await (await fetch(chrome.runtime.getURL(`data/${lecture}.json`))).json();
-  return dataCache[lecture];
-}
-
-// Mapping files from the release pipeline (see defaults.js, useMappingFiles).
+// Mapping files written by the ingest pipeline: data/panopto/<lecture>.json, listed in data/panopto/index.json.
 const mappingCache = {};
 async function mappingData(lecture) {
   if (!(lecture in mappingCache)) {
@@ -136,21 +126,21 @@ ${captions}`;
 
 const explanationCache = {};
 const liveControllers = new Map();
-async function explanationData(lecture, data) {
-  if (!data?.explanations_file) return null;
-  if (!explanationCache[lecture]) {
+// Saved explanations: data/explanations/<lecture>.json (explanations/install.py), keyed by line number of the
+// notes version in its source_hash. Missing bundles are normal (most lectures have none yet).
+async function explanationData(lecture) {
+  if (!(lecture in explanationCache)) {
     let response;
     try {
-      response = await fetch(chrome.runtime.getURL(data.explanations_file));
+      response = await fetch(chrome.runtime.getURL(`data/explanations/${lecture}.json`));
     } catch {
-      // Private bundles are optional and may be absent from a fresh checkout.
       return null;
     }
     if (response.status === 404) return null;
     if (!response.ok) throw new Error("Explanation bundle could not be loaded");
     const bundle = await response.json();
-    if (bundle.schema_version !== 1 || bundle.source_hash !== data.source_hash || !bundle.lines) {
-      throw new Error("Unsupported or mismatched explanation bundle");
+    if (bundle.schema_version !== 1 || typeof bundle.source_hash !== "string" || !bundle.lines) {
+      throw new Error("Unsupported explanation bundle");
     }
     explanationCache[lecture] = bundle;
   }
@@ -161,17 +151,19 @@ async function explain(p) {
   const controller = new AbortController();
   liveControllers.set(p.requestId, controller);
   try {
-    const data = await lectureData(p.lecture);
-    if (data?.source_hash && p.sourceHash !== data.source_hash && !(data.compatible_source_hashes || []).includes(p.sourceHash)) {
-      return {error: "source_mismatch", requestId: p.requestId};
-    }
-    const bundle = await explanationData(p.lecture, data);
-    const entry = bundle?.lines?.[p.line];
-    if (entry) {
-      if (!Array.isArray(entry.what) || !entry.what.length || !entry.what.every(x => typeof x === "string") || !Array.isArray(entry.lecture)) {
-        return {error: "bundle_invalid", requestId: p.requestId};
+    const bundle = await explanationData(p.lecture);
+    if (bundle) {
+      // Line numbers are only meaningful for the notes version the explanations were written for.
+      if (p.sourceHash !== bundle.source_hash && !(bundle.compatible_source_hashes || []).includes(p.sourceHash)) {
+        return {error: "source_mismatch", requestId: p.requestId};
       }
-      return {...entry, origin: "precomputed", artifactId: bundle.artifact_id, requestId: p.requestId};
+      const entry = bundle.lines[p.line];
+      if (entry) {
+        if (!Array.isArray(entry.what) || !entry.what.length || !entry.what.every(x => typeof x === "string") || !Array.isArray(entry.lecture)) {
+          return {error: "bundle_invalid", requestId: p.requestId};
+        }
+        return {...entry, origin: "precomputed", artifactId: bundle.artifact_id, requestId: p.requestId};
+      }
     }
     const config = await settings();
     if (!config.allowLiveExplanationFallback) return {error: "not_precomputed", requestId: p.requestId};
@@ -227,11 +219,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     return true;
   }
   (async () => {
-    if (msg.type === "data") {
-      const s = await settings();
-      // The mapping file is sent in both modes: with the flag off it only supplies the lecture's Panopto session.
-      reply({ data: await lectureData(msg.lecture), settings: s, mapping: await mappingData(msg.lecture) });
-    }
+    if (msg.type === "mapping") reply({ mapping: await mappingData(msg.lecture) });
     else if (msg.type === "cancelExplanation") { liveControllers.get(msg.requestId)?.abort(); reply({cancelled: true}); }
     else if (msg.type === "explain") reply(await explain(msg.payload));
     else if (msg.type === "options") { chrome.runtime.openOptionsPage(); reply({}); }

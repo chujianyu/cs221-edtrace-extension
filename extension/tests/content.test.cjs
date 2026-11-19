@@ -21,14 +21,17 @@ class Element {
   querySelectorAll() { return []; }
 }
 
-async function harness(liveSource='x = 1\ny = 2\n', approved=[], lineEntry={t:30,code:'y = 2',slide:''}) {
+// A mapping file (docs/panopto-mapping.md) for notes "x = 1\ny = 2\n": only line 2 has a moment.
+const MAPPING = {format:1, lecture:'test', file:'test.py', recordings:[
+  {term:'Autumn 2026', date:'2026-10-15', panopto:{host:'https://example.com', session:'sess-new'}, lines:[{code:'y = 2', t:30}]},
+  {term:'Autumn 2025', date:'2025-10-16', panopto:{host:'https://example.com', session:'sess-old'}, lines:[{code:'z = 3', t:99}]}]};
+
+async function harness(liveSource='x = 1\ny = 2\n', mapping=MAPPING) {
   const body=new Element('body');body.root=true;
   const listeners={};
   let invalidated=false;
   const pending=[];
   const cancelled=[];
-  const source='x = 1\ny = 2\n';
-  const data={source,compatible_source_hashes:approved,lines:{'2':lineEntry},transcript:[[30,'The second assignment.']]};
   const context=vm.createContext({
     URLSearchParams, TextEncoder, crypto:webcrypto,
     location:{search:'?trace=test',pathname:'/lectures/'},
@@ -36,116 +39,106 @@ async function harness(liveSource='x = 1\ny = 2\n', approved=[], lineEntry={t:30
     fetch:async()=>({json:async()=>({files:{'test.py':liveSource}})}),
     chrome:{runtime:{sendMessage:message=>{
       if(invalidated)throw new Error('Extension context invalidated.');
-      if(message.type==='data')return Promise.resolve({data,settings:{sessions:{test:'id'},panoptoHost:'https://example.com'}});
+      if(message.type==='mapping')return Promise.resolve({mapping});
       if(message.type==='cancelExplanation'){cancelled.push(message.requestId);return Promise.resolve({});}
       return new Promise(resolve=>pending.push({message,resolve}));
     }}}
   });
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../mapping_match.js'),'utf8'),context);
   vm.runInContext(fs.readFileSync(path.join(__dirname,'../content.js'),'utf8'),context);
+  const lines=liveSource.split('\n');
   async function click(number) {
-    const line=new Element('div',number===1?'x = 1':'y = 2');
+    const line=new Element('div',lines[number-1]);
     const num={textContent:String(number),closest:()=>line};
     await listeners.click({target:{closest:()=>num}});
   }
   return {body,pending,cancelled,click,invalidate:()=>{invalidated=true;}};
 }
 
+function find(node, test, out=[]) { if(test(node))out.push(node); node.children.forEach(c=>find(c,test,out)); return out; }
+const tick = () => new Promise(resolve=>setImmediate(resolve));
+
 async function runTests() {
+  // Time and Watch link come from the mapping file, matched by exact text.
   const evidence=await harness();
   await evidence.click(2);
+  assert.ok(evidence.body.textContent.includes('Explained in the lecture at'));
+  assert.ok(evidence.body.textContent.includes('0:30'));
+  const watch=find(evidence.body,n=>n.tagName==='a'&&n.href)[0];
+  assert.equal(watch.href,'https://example.com/Panopto/Pages/Viewer.aspx?id=sess-new&start=28');
+  assert.ok(!evidence.body.textContent.includes('Nearby speech'),'mapping files carry no transcript');
   const request=evidence.pending[0];
+  assert.equal(request.message.payload.line,'2');
   request.resolve({requestId:request.message.payload.requestId,origin:'precomputed',
     what:['Function: keep this explanation.'],review_status:'unreviewed',
     lecture:[
       {text:'DUPLICATE nearby claim',quote:'DUPLICATE nearby quote',t:30.4},
-      {text:'KEEP missing caption',quote:'Evidence not in nearby rows',t:50},
       {text:'KEEP distant claim',quote:'Distant evidence',t:100}
     ]});
-  await new Promise(resolve=>setImmediate(resolve));
-  assert.ok(!evidence.body.textContent.includes('DUPLICATE'));
-  assert.ok(!evidence.body.textContent.includes('Lecture evidence at 0:30'));
-  assert.ok(evidence.body.textContent.includes('The second assignment.'));
+  await tick();
   assert.ok(evidence.body.textContent.includes('Function: keep this explanation.'));
   assert.ok(evidence.body.textContent.includes('AI-generated · unreviewed'));
-  assert.ok(!evidence.body.textContent.includes('KEEP missing caption'));
-  assert.ok(!evidence.body.textContent.includes('KEEP distant claim'));
-  assert.ok(!evidence.body.textContent.includes('Evidence not in nearby rows'));
-  assert.ok(!evidence.body.textContent.includes('Distant evidence'));
-  assert.ok(!evidence.body.textContent.includes('Lecture evidence at'));
-  const populatedBadges=[];
-  function collectPopulatedBadges(node){
-    if(node.text==='AI-generated · unreviewed')populatedBadges.push(node);
-    node.children.forEach(collectPopulatedBadges);
-  }
-  collectPopulatedBadges(evidence.body);
-  assert.equal(populatedBadges.length,1);
-  assert.equal(populatedBadges[0].parent.children.at(-1),populatedBadges[0],
-    'populated lecture evidence must render nothing after the review badge');
-  assert.ok(!evidence.body.textContent.includes('No lecture discussion identified'));
-  for (const search_basis of ['full', 'window']) {
-    const emptyLecture = await harness();
-    await emptyLecture.click(2);
-    const pending = emptyLecture.pending[0];
-    pending.resolve({requestId:pending.message.payload.requestId,origin:'precomputed',
-      what:['Function: keep the code explanation.'],lecture:[],
-      review_status:'unreviewed',search_basis});
-    await new Promise(resolve=>setImmediate(resolve));
-    assert.ok(emptyLecture.body.textContent.includes('Explained in the lecture at'));
-    assert.ok(emptyLecture.body.textContent.includes('Function: keep the code explanation.'));
-    assert.ok(emptyLecture.body.textContent.includes('AI-generated · unreviewed'));
-    assert.ok(!emptyLecture.body.textContent.includes('No lecture discussion identified'));
-    assert.ok(!emptyLecture.body.textContent.includes('No discussion found in the searched section'));
-    const badges=[];
-    function collectBadges(node){
-      if(node.text==='AI-generated · unreviewed')badges.push(node);
-      node.children.forEach(collectBadges);
-    }
-    collectBadges(emptyLecture.body);
-    assert.equal(badges.length,1);
-    assert.equal(badges[0].parent.children.at(-1),badges[0],
-      'empty lecture evidence must render nothing after the review badge');
-  }
-  const missingCode=await harness(undefined,[],{t:30});
-  await missingCode.click(1);
-  assert.equal(missingCode.pending.length,1,'timestamp metadata without code must still allow explanation');
-  assert.ok(missingCode.body.textContent.includes('nearest line'));
+  for (const hidden of ['DUPLICATE','KEEP distant claim','Distant evidence','Lecture evidence at'])
+    assert.ok(!evidence.body.textContent.includes(hidden), hidden);
+  const badges=find(evidence.body,n=>n.text==='AI-generated · unreviewed');
+  assert.equal(badges.length,1);
+  assert.equal(badges[0].parent.children.at(-1),badges[0],'nothing may render after the review badge');
+
+  // The live source hash goes with every explanation request; the worker checks it against the bundle.
+  const hash=Buffer.from(await webcrypto.subtle.digest('SHA-256',new TextEncoder().encode('x = 1\ny = 2\n'))).toString('hex');
+  assert.equal(request.message.payload.sourceHash,hash);
+
+  // A line without its own moment uses the nearest linked line, but the explanation stays on the clicked line.
+  const nearest=await harness();
+  await nearest.click(1);
+  assert.ok(nearest.body.textContent.includes('nearest line'));
+  assert.ok(nearest.body.textContent.includes('0:30'));
+  assert.equal(nearest.pending[0].message.payload.line,'1','nearest timestamp must not replace exact target');
+
+  // Edited lines: an edited line has no own link; an older recording can still cover a line.
+  const older=await harness('z = 3\ny = 2\n');
+  await older.click(1);
+  assert.ok(older.body.textContent.includes('From an earlier recording (Autumn 2025, 2025-10-16)'));
+  assert.equal(find(older.body,n=>n.tagName==='a'&&n.href)[0].href,'https://example.com/Panopto/Pages/Viewer.aspx?id=sess-old&start=97');
+
+  // Notes with no mapping file: a clear message and no explanation request.
+  const unlinked=await harness(undefined,null);
+  await unlinked.click(2);
+  assert.ok(unlinked.body.textContent.includes('No lecture recording has been linked to these notes yet.'));
+  assert.equal(unlinked.pending.length,0);
+
+  // Notes changed since the explanations were written.
+  const stale=await harness('x = 99\ny = 2\n');
+  await stale.click(2);
+  stale.pending[0].resolve({requestId:stale.pending[0].message.payload.requestId,error:'source_mismatch'});
+  await tick();
+  assert.ok(stale.body.textContent.includes('The notes have changed since the explanations were written'));
+
+  // A reloaded extension: the Settings link shows the reconnect notice instead of throwing.
   const disconnected=await harness();
-  await disconnected.click(1);
+  await disconnected.click(2);
   disconnected.invalidate();
-  const buttons=[];
-  function collect(node){if(node.onclick)buttons.push(node);node.children.forEach(collect);}
-  collect(disconnected.body);
-  const settingsButton=buttons.find(node=>node.textContent.includes('Settings'));
+  const settingsButton=find(disconnected.body,n=>n.onclick&&n.textContent.includes('Settings'))[0];
   assert.ok(settingsButton);
   settingsButton.onclick({preventDefault(){}});
-  await new Promise(resolve=>setImmediate(resolve));await new Promise(resolve=>setImmediate(resolve));
+  await tick();await tick();
   assert.ok(disconnected.body.textContent.includes('Refresh this lecture page'));
-  await disconnected.click(2); // Cancellation must also tolerate synchronous throws.
-  await new Promise(resolve=>setImmediate(resolve));await new Promise(resolve=>setImmediate(resolve));
+  await disconnected.click(1); // Cancellation must also tolerate synchronous throws.
+  await tick();await tick();
+
+  // Rapid clicks: the first request is cancelled and its late answer ignored; text is never parsed as HTML.
   const h=await harness();
   await h.click(1);
-  assert.equal(h.pending[0].message.payload.line,'1','nearest timestamp must not replace exact target');
   await h.click(2);
   assert.equal(h.cancelled.length,1);
   const first=h.pending[0], second=h.pending[1];
   first.resolve({requestId:first.message.payload.requestId,text:'STALE RESPONSE'});
-  await new Promise(resolve=>setImmediate(resolve));
+  await tick();
   assert.ok(!h.body.textContent.includes('STALE RESPONSE'));
-  second.resolve({requestId:second.message.payload.requestId,origin:'precomputed',what:['<img onerror=alert(1)>'],lecture:[],review_status:'unreviewed',search_basis:'window'});
-  await new Promise(resolve=>setImmediate(resolve));
+  second.resolve({requestId:second.message.payload.requestId,origin:'precomputed',what:['<img onerror=alert(1)>'],lecture:[],review_status:'unreviewed'});
+  await tick();
   assert.ok(h.body.textContent.includes('<img onerror=alert(1)>'));
-  assert.ok(!h.body.textContent.includes('No discussion found in the searched section'));
-  const tags=[];
-  function visit(node){tags.push(node.tagName);node.children.forEach(visit);}
-  visit(h.body);assert.ok(!tags.includes('img'));
-  const inspected='x = 1  \ny = 2\n';
-  const hash=Buffer.from(await webcrypto.subtle.digest('SHA-256',new TextEncoder().encode(inspected))).toString('hex');
-  const compatible=await harness(inspected,[hash]);await compatible.click(1);
-  assert.equal(compatible.pending.length,1);
-  assert.equal(compatible.pending[0].message.payload.sourceHash,hash);
-  const stale=await harness('x = 99\ny = 2\n');await stale.click(2);
-  assert.equal(stale.pending.length,0);
-  assert.ok(stale.body.textContent.includes('Could not verify this source version'));
+  assert.ok(!find(h.body,n=>n.tagName==='img').length);
 }
 module.exports=runTests;
 if(require.main===module)runTests().then(()=>console.log('content tests passed')).catch(e=>{console.error(e);process.exitCode=1;});

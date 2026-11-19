@@ -23,17 +23,9 @@
     document.getElementById("githubToken").value = "";
     connection.textContent = "Disconnected. The session token was removed.";
   };
-  // Only setting left for regular users. The API key, live generation, per-lecture session IDs, model and hosts were
-  // removed: session IDs come from the mapping files (recordings[].panopto.session), filled in by the release pipeline.
-  const { useMappingFiles } = await chrome.storage.local.get("useMappingFiles");
-  document.getElementById("useMappingFiles").checked = Boolean(useMappingFiles ?? DEFAULTS.useMappingFiles);
-
-  document.getElementById("save").onclick = async () => {
-    await chrome.storage.local.set({ useMappingFiles: document.getElementById("useMappingFiles").checked });
-    // Clear values the removed settings may have saved in an earlier version.
-    await chrome.storage.local.remove(["apiKey", "allowLiveExplanationFallback", "model", "apiBase", "panoptoHost", "sessions"]);
-    const saved = document.getElementById("saved");
-    saved.textContent = "Saved";
-    setTimeout(() => { saved.textContent = ""; }, 1500);
-  };
+  // Nothing for regular users to set: timestamps and sessions come from the mapping files.
+  const index = await (await fetch(chrome.runtime.getURL("data/panopto/index.json"))).json().catch(() => null);
+  document.getElementById("lectures").textContent = index?.lectures?.join(", ") || "none";
+  // Clear values that earlier versions' settings may have saved.
+  await chrome.storage.local.remove(["apiKey", "allowLiveExplanationFallback", "model", "apiBase", "panoptoHost", "sessions", "useMappingFiles"]);
 })();

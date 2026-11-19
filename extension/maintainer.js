@@ -1,6 +1,6 @@
 // Maintainer mode on the options page: fetch captions of every recording in the course's Panopto folder that the
 // release pipeline hasn't processed yet, then download them or send them to release/inbox/ (which starts the
-// process-recordings workflow). Sending reuses the "Panopto → GitHub" connection; the token stays in the
+// process-recordings workflow). Sending reuses the "1. Connect GitHub" connection; the token stays in the
 // background worker.
 (() => {
   const $ = id => document.getElementById(id);
