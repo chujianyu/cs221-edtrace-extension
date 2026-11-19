@@ -6,7 +6,11 @@ name: process-recordings
 # LECTURES_PR_TOKEN secret (a token that can push to a fork of stanford-cs221/lectures) is set.
 
 on:
+  # Automatically only on main. Other branches would re-run it whenever they merge main and so pick up an inbox file
+  # that main is already processing (duplicate results PRs). To test another branch, run it by hand from the Actions
+  # tab ("Run workflow", pick the branch).
   push:
+    branches: [main]
     paths: ["release/inbox/*.json"]
   workflow_dispatch:
     inputs:

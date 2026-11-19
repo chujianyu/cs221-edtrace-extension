@@ -55,7 +55,7 @@
     <p class="hint">Reads the course's Panopto folder in your signed-in browser and fetches captions of every recording that hasn't
       been processed yet. <b>Send to repo</b> puts them in <code id="inboxDir"></code> on the connected repository; the
       <code>process-recordings</code> workflow then aligns them and opens a pull request with the mapping files.</p>
-    <label>Branch to send to <span class="hint">(<code>main</code> normally; change it only to test an unmerged branch that has the workflow)</span>
+    <label>Branch to send to <span class="hint">(<code>main</code> normally. On any other branch the pipeline doesn't start by itself: run <code>process-recordings</code> on that branch from GitHub's Actions tab)</span>
       <input id="maintainerBranch" autocomplete="off">
     </label>
     <button id="check" type="button">Check for new recordings</button>
