@@ -1,0 +1,97 @@
+name: process-recordings
+
+# Runs the release pipeline when the maintainer button (or the add-lecture skill) adds a file to release/inbox/.
+# Results go to a branch with a PR in this repo for review. If a check fails, it opens an issue with the reasons.
+# Opening the PR to the professor's lectures repo is off until vars.OPEN_LECTURES_PR is "true" and the
+# LECTURES_PR_TOKEN secret (a token that can push to a fork of stanford-cs221/lectures) is set.
+
+on:
+  push:
+    paths: ["release/inbox/*.json"]
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: "Reprocess recordings already in release/recordings.json"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy scikit-learn
+      - name: Clone the lecture notes (full history, to find lecture-day versions)
+        run: git clone --filter=blob:none https://github.com/stanford-cs221/lectures "$RUNNER_TEMP/lectures"
+      - name: Run the pipeline
+        id: run
+        continue-on-error: true
+        run: |
+          python alignment/tools/process_recordings.py release/inbox/*.json \
+            --lectures-repo "$RUNNER_TEMP/lectures" --report "$RUNNER_TEMP/report.json" \
+            ${{ inputs.redo && '--redo' || '' }}
+      - name: Open an issue if any recording failed its checks
+        if: steps.run.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'EOF' > "$RUNNER_TEMP/issue.md"
+          import json, os
+          r = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "report.json")))
+          print("The release pipeline stopped for these recordings:\n")
+          for f in r["failed"]:
+              print(f"- **{f['title']}** (`{f['session']}`): {f['reason']}")
+          print("\nFix the cause (or resolve it with the add-lecture skill in `.agents/skills/add-lecture/`) and re-run this workflow.")
+          EOF
+          gh issue create --title "Release pipeline: recordings need attention" --body-file "$RUNNER_TEMP/issue.md"
+      - name: Commit results to a branch and open a PR here
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard release extension/data alignment/data)" ]; then
+            echo "Nothing new."; exit 0
+          fi
+          branch="release/recordings-${{ github.run_id }}-${{ github.run_attempt }}"   # unique per re-run
+          git config user.name "release-pipeline"
+          git config user.email "release-pipeline@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add release extension/data alignment/data
+          git commit -m "Add mapping files for new recordings"
+          git push origin "$branch"
+          python - <<'EOF' > "$RUNNER_TEMP/pr.md"
+          import json, os
+          r = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "report.json")))
+          print("New recordings processed by the release pipeline.\n")
+          for p in r["processed"]:
+              print(f"- **{p['title']}**: " + ", ".join(f"{n} ({k} lines)" for n, k in p["lines"].items()))
+              for w in p["warnings"]:
+                  print(f"  - ⚠️ {w}")
+          EOF
+          # PR back into the branch that received the inbox file (main normally; a feature branch when testing)
+          gh pr create --base "${{ github.ref_name }}" --head "$branch" --title "Mapping files for new recordings" --body-file "$RUNNER_TEMP/pr.md"
+      - name: Open a PR to the lectures repo (disabled until configured)
+        if: vars.OPEN_LECTURES_PR == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.LECTURES_PR_TOKEN }}
+        run: |
+          fork="${{ vars.LECTURES_FORK }}"   # e.g. chujianyu/lectures
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/${fork}" "$RUNNER_TEMP/fork"
+          cd "$RUNNER_TEMP/fork"
+          git remote add upstream https://github.com/stanford-cs221/lectures && git fetch upstream main
+          git checkout -b "panopto-${{ github.run_id }}" upstream/main
+          mkdir -p var/panopto && cp "$GITHUB_WORKSPACE"/release/panopto/*.json var/panopto/
+          git add var/panopto && git commit -m "Add Panopto video links for recent lectures" && git push origin HEAD
+          gh pr create --repo stanford-cs221/lectures --head "${fork%%/*}:panopto-${{ github.run_id }}" \
+            --title "Add Panopto video links for recent lectures" \
+            --body "Mapping files in the format of docs/panopto-mapping.md (CS221 lecture linker project)."
+      - name: Fail the run if any recording failed
+        if: steps.run.outcome == 'failure'
+        run: exit 1

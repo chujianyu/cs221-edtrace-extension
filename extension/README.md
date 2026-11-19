@@ -186,6 +186,14 @@ in a local synthetic browser fixture. For a live smoke test, reload the extensio
 and last caption against the viewer, then verify that the GitHub upload contains
 only the transcript and provenance on the configured branch.
 
+## Mapping files and maintainer mode (release pipeline)
+
+- **Where timestamps come from** is a setting, **Read timestamps from the release pipeline's mapping files** (`useMappingFiles` in `defaults.js`), **off by default**:
+  - off: the original per-lecture files, `data/<lecture>.json` (described below);
+  - on: `data/panopto/<lecture>.json`, written by the release pipeline (`release/README.md`) and matched to the current notes by exact line text (`mapping_match.js`, rule in `docs/panopto-mapping.md`). Explanations and nearby speech still come from the original files where they exist.
+  - TODO: consolidate on the mapping files, then remove the setting, `data/<lecture>.json`, `data/lectures.json` and `tools/build_data.py`.
+- **Maintainer mode** (settings page) fetches captions of every recording in the course's Panopto folder that `data/panopto/index.json` doesn't list yet. **Send to repo** writes them to `release/inbox/` on the repository connected under **Panopto → GitHub** (same session-only token; the worker sends it), on the branch you choose (default `main`). That starts the `process-recordings` workflow.
+
 ## Lecture-line linking
 
 - **Timestamps** are computed offline by the recommended `alignment/` HMM with step descriptions, hidden-step filtering, and forward-backward decoding. Results are bundled in `data/<lecture>.json`; see [alignment](../alignment/README.md) for evaluation.
