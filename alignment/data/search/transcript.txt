@@ -1,0 +1,1438 @@
+You can probably. You probably know. Yeah.
+2:12
+Yeah. Um, okay.
+2:19
+Uh, okay. Oh, yeah.
+2:26
+I was actually here. Yeah. Did you really get that? Yeah.
+2:29
+It's not showing up. Yeah, definitely.
+2:34
+Is it this one? Um.
+2:47
+Yeah. I guess. It's like a bunch of different.
+3:01
+Yeah, I usually use the left one, and it works, but it's somewhat stochastic, it seems.
+3:13
+Is it working? Yeah.
+3:22
+Yeah. No, I think it's interesting. Um, is anyone up there?
+3:28
+Anyone? Um, okay. This doesn't seem to be working for some reason.
+3:42
+Maybe I should try this one. I don't think I got.
+3:49
+There. No, I think it was.
+4:03
+Is it working? Yeah. That's okay. Okay. Sometimes you have to plug in the right one.
+4:17
+Sometimes you have to plug in the left one. Okay. Let's see.
+4:22
+Okay. Let's get started. Welcome back everyone. Today's lecture is on search.
+4:32
+So we're going to do something a bit different today. Um so far we've been talking about machine learning.
+4:38
+So as a reminder, machine learning is the process of taking training data.
+4:44
+In our case examples of input output pairs and producing a predictor.
+4:48
+We saw that if the output is continuous, then it's regression, if it's discrete, then it's classification.
+4:54
+But if we take a step back, recall the ingredients of intelligence.
+5:03
+In some sense, what we focused on is a predictor that takes percepts and produces actions or some sort of prediction.
+5:07
+And of course we're learning this predictor or agent.
+5:15
+But many problems in the real world require some sort of reasoning and thinking.
+5:20
+And that's what we're going to try to tackle today. So this reasoning bit is what we're going to spend the next few lectures on.
+5:26
+And today we're going to talk about search, which is the simplest form of reasoning where we assume the world is deterministic.
+5:37
+So we can kind of plan everything out and we have full knowledge of everything.
+5:44
+And this is the point where people often ask, what's the difference between Kes 221 and Kes 229.
+5:49
+The search is something that shows that AI is a bit broader than just just learning.
+5:56
+So some examples of search, just to give you some motivation.
+6:03
+So if you're given a Rubik's Cube, you want to solve it. You know, this is a kind of a classic search problem.
+6:07
+You want to find a sequence of moves. If you want to find a shortest path from point A to point B, um, that's another search problem.
+6:14
+So this is something that you're going to be exploring on the third homework. Um, a word ladder.
+6:22
+Uh, some of you have familiar with this, you're given two words and you're trying to find a sequence of words between one of them and the other one,
+6:29
+where you're changing one letter at a time. Um, game is 24.
+6:38
+You're given four numbers. You're trying to figure out how to combine them to get the number 24.
+6:44
+Um, theorem proving you're given a theorem you're trying to generate it's proof.
+6:50
+So all of these examples are things that are quite distant from classification, which you might imagine to be a kind of reflexive operation.
+6:54
+These kind of require a bit of thinking and search.
+7:03
+So one question you might have is that search is very emblematic of symbolic AI.
+7:08
+Remember from the first lecture, it was one of these traditions of AI that really kicked off AI in the 50s.
+7:14
+It kind of didn't really pan out because it turned out that search was too brittle.
+7:22
+Um, so the question is, is it still relevant today?
+7:27
+So those of you who haven't read Rich sun's bitter lesson essay, um, should go read it.
+7:32
+Um, probably many of you have heard about the bitter lesson, and usually the better lesson is, uh, not always well understood,
+7:39
+I think there is an says from this article that general methods that leverage computation are ultimately most effective by a large margin.
+7:49
+So it's really advocating for things at scale as opposed to, um, you know, manually crafting a bunch of rules for your particular problem at hand.
+7:59
+But then the part that I think people kind of sometimes miss is that he says the two methods are seem to scale arbitrarily in this way,
+8:11
+are search and learning.
+8:18
+So often the bitter lesson is associated with this kind of wave of language, large language models where it's all about learning.
+8:19
+But the other piece is search is also the other thing that scales kind of indefinitely.
+8:28
+You can do as much as search as you want. In fact, you can spend way more time on search than on learning.
+8:34
+Um, because of exponentials, right?
+8:41
+You have massive data sets, but you're still kind of linear at the end of the day where a search can be exponential.
+8:44
+And if you think about a lot of the advancements in reinforcement learning, that is really about kind of search.
+8:49
+And we'll get to RL, um, next week. So search, you start to see crop up a lot more.
+8:54
+I think if you think about the 20 tens, there was a lot of it was kind of classification and, and learning and even through kind of language models.
+9:02
+But, you know, since, you know, 2024, I would say where reasoning and language models became a thing, it's clear that search is pretty important.
+9:11
+And the the way to reconcile with the failure of search in the, in the past.
+9:22
+Is that what you need search and learning to succeed jointly. And I think we kind of finally have figured out some recipes that combine the two.
+9:28
+Okay. So that's a high level motivation. So now let's start with a simple example.
+9:37
+Um, we're going to formalize search using this abstraction called a search problem.
+9:44
+So search problem is a very specific term that refers to a type of structure.
+9:50
+So let's start with some examples. So imagine that you have a street with blocks numbered one through n and a six.
+9:54
+In this example um from one block you can either do one of two things.
+10:04
+You can walk to the next block takes one minute, or there is a magic tram that takes you from I to two I, and that takes two minutes.
+10:10
+Okay. And the question is how do you travel from block one to block N in the least amount of time?
+10:24
+Okay. You might try to try to solve this, but, you know, don't solve it.
+10:32
+Um, the point of this is not here's a, here's a problem to solve the problem.
+10:37
+The point is that we are formalizing.
+10:43
+We want to formalize this problem in a structure and then use general methods to solve it as well as any problem.
+10:46
+So we're going to see we're going to develop methods that are so general and
+10:53
+powerful that any you can solve used to solve a range of different search problems.
+10:57
+Okay. So so hopefully this intuitively makes sense.
+11:03
+Let's try to formalize it. So first do it in code.
+11:06
+Okay. So we have this thing called a travel search problem okay.
+11:11
+And the number of locations is ten number of blocks.
+11:18
+And the search problem has a few different methods in it.
+11:23
+So this is a class. It has a start state. The start state is simply where you start.
+11:28
+So that returns the starting point which is one. Then for each state you have a function called successors that takes a state and return Successor.
+11:34
+So let's look at what this does. So this is going to return a list of steps.
+11:45
+So let's we start with no successors. And we what are the things we can do.
+11:51
+Remember we can walk. Um and just to be careful, I don't want to walk off the faces of the earth.
+11:56
+So I check that if I walk from state to state plus one, that this is still within range because the last state is a number of locations.
+12:03
+And if that's the case, then I add to successors my step, which includes the action walk.
+12:12
+It costs 1 or 1 minute and it takes me to state two.
+12:19
+Okay, so what else can I do? I can take a tram. So again I don't want to fall off the face of Earth.
+12:25
+So I check that if I took a tram, the location to I or two state time state is going to be within bounds.
+12:31
+And if it is, then I can add another action which is a tram.
+12:38
+It costs two minutes and it also takes me, in this case to state two.
+12:44
+Okay. And I return a successor. So this successors function takes a given state in this case one, and returns a list of things I can do.
+12:50
+And the things are packages upt. So I know what action I'm taking, how much it costs and where I end up.
+12:59
+And the third part and final part of a search. Problem is I need to know when I'm done.
+13:09
+So there's this is end function which takes a state and returns.
+13:14
+Have we reached the destination yet. And in this case I just check whether the state is equal to the destination state number of locations.
+13:19
+And in this case it's no. Okay.
+13:28
+So I can visualize the search problem also as a graph where each state is represented as a node and actions are edges labeled with action cost.
+13:34
+And so, for example, I have a state here.
+13:46
+And here is one action which is whack.
+13:50
+It costs one and it results in state four. Here's another action I have a action tram.
+13:53
+It costs two and it results in state six. And if you see a node that is has double circles that means it's an end state.
+14:01
+Okay. Any questions about what a search problem is at least in the context of this example.
+14:15
+Yeah. So if so I guess the the search problem, if you have a source node and you have the successor functions, it's just an implicitly defined graph.
+14:23
+So are we just going to is this just going to be something like Dijkstra's or Graph algorithm on an implicit graph.
+14:34
+Yeah. So the question is I've defined these classes right.
+14:42
+And this implicitly defines a graph which I can kind of lazily roll out.
+14:46
+Um so what are algorithms going to look like for this Dijkstra's. Some of you might have heard of that.
+14:53
+We're going to talk about on Wednesday. Uh, sorry, Thursday.
+14:57
+Um, we're going to see other algorithms that can, can work, uh, depending on the properties of the graph.
+15:01
+Okay. So in general, I'm drawing the graph for your viewing pleasure here.
+15:12
+But in general you don't necessarily instantiate the entire graph.
+15:16
+You can do it lazily or implicitly as you go. Okay.
+15:20
+So so to formalize this a little bit more general, a search problem has a following pieces.
+15:26
+It has a start state. In math I would write s sub start and uppercase states to be the set of all states, um, where we go from each state.
+15:32
+Um, successors return the action costs and use state tuples.
+15:44
+So in math, this sort of one function is broken down into three functions, which I see on your homework.
+15:49
+So first I have actions that takes the set of returns the set of actions I can take from state's.
+15:57
+So these are the valid actions. Um, you know successor succ s a is the state that you end up with if you take
+16:05
+action A in state's and that action that if you did that that has cost cost se.
+16:14
+And the reason implementation Y is this is all wrapped up into one rather than defining separate functions,
+16:22
+is that sometimes the logic for specifying what actions are permissible and the successor and costs are all kind of a bundled up together.
+16:27
+So it's just easier to kind of define it jointly rather than having separate functions.
+16:36
+But mathematically you can think about them as kind of separate.
+16:41
+And finally, end state test, um, is just a function that takes a state and returns whether it's the end or not.
+16:45
+In this case, there is only one end state, but in general you can imagine multiple end states.
+16:54
+Yeah. So this is true for both discrete and continuous states right.
+17:01
+So the question is does this work for both discrete and continuous states.
+17:08
+In this lecture in this class we're just going to assume discrete states.
+17:13
+There is also a kind of a mathematical framework and things you can do in continuous states spaces.
+17:17
+Okay. So now I've defined a search problem. What do you do with a search problem.
+17:26
+We're going to say that the objective of solving a search problem,
+17:31
+what it means to solve a search problem is to find a solution that minimizes the total cost.
+17:35
+Okay, so what is the solution and what is the total cost? So here is a solution.
+17:41
+A solution is just a sequence of steps okay. So this solution says um hold on I'm going to walk take the tram walk take the tram.
+17:45
+So it's a sequence of steps. And um so it can be visualized like this.
+17:56
+These are the steps. Um, the cost of the solution is you take all the cost of the individual steps and you add them up, and that's your total cost.
+18:03
+So one plus two plus one plus two is six. Okay.
+18:14
+So that is what a solution kind of looks like.
+18:21
+And I can also visualize this by just a path through the graph from the start state to n and state and in orange is the solution depicted here.
+18:25
+Walk. Tram. Walk. Tram. Okay, so this is only one possible solution.
+18:39
+Is it the best solution? I don't know. We'll see.
+18:47
+Okay. But the point is that we're not trying to solve anything yet. We're just defining what a search problem is, what a solution is.
+18:53
+What is the cost of a solution. And then next we're later we're going to see how we solve these search problems.
+18:59
+Okay. We're going to spend a little bit more time talking about different. Another search problem.
+19:08
+Because search problems are kind of a modeling language. They allow you to express, um problems in the world.
+19:14
+So there's an art of taking something in the real world and translate it into a search problem.
+19:22
+And then once you have a search problem, you can have algorithms, generic algorithms that solve the search problem.
+19:27
+Okay. So, you know, let's make the problem a little bit more complicated.
+19:35
+Suppose that the magic tram now requires tickets. You know, there's too many freeloaders you need.
+19:39
+Now you have to get a ticket to go on the magic tram. And you at the beginning, only have a fixed number of tickets.
+19:45
+Okay, so now how do you modify the search problem to incorporate this constraint?
+19:52
+Yeah. Can you have each state store how many tickets you may need?
+20:01
+Yeah. So that's the basic idea. So before the state was just the current location.
+20:05
+And now we also need to track the number of tickets we have.
+20:10
+So let's just say that. So we're going to define this new search problem called limited travel search problem.
+20:13
+And this problem is going to have a start state which has location I so sorry one.
+20:22
+And I have in this case I'm going to assume I have one ticket to start out with.
+20:30
+And what are the successors look like now? So let's jump in and see.
+20:35
+It's pretty much the same structure. Um, I can always walk.
+20:41
+So this this part is the same. Um, I can always walk, but here I have a new condition here, which is I need tickets.
+20:46
+If the state dot tickets is greater than zero, and I don't fall off the face of Earth, then I can take the tram.
+20:56
+But if states dot tickets equals zero, then I can't take the tram.
+21:02
+Okay. So the search problem is kind of defined using code.
+21:08
+Or you can define an equivalent using math um by just writing a little piece of logic.
+21:15
+Right. And I should emphasize that um, when you define a search problem, you're kind of just describing the dynamics of what a solution.
+21:22
+How the world works. In some sense, you're not trying to figure out how to solve the problem or what actions will be best or not best.
+21:32
+And that's a that's a kind of a very important kind of distinction that to get into your head.
+21:41
+All right. So these are the successors I have an action cost.
+21:48
+And the new state which is now this kind of more structured object okay.
+21:54
+And finally I have is end is end is the same thing.
+21:59
+I just look at the state dot location checking it.
+22:04
+I have I reached the end. I don't care about how many tickets I have as long as I get to the end, you know it's the end.
+22:08
+Okay, so now let's look at the what the graph looks like. So the graph is kind of cool.
+22:16
+So now there are twice as many um nodes or states as before.
+22:22
+And notice that here in the top row are all the states where I have one ticket, and on the bottom row is all the states where I have zero tickets.
+22:29
+And look what happens when I go take a tram from a.
+22:41
+From this note, for example, I transition into a bottom node and this is because I take the state,
+22:47
+I double it, I get eight, but now I have to decrement the counter from one ticket to zero tickets.
+22:54
+And now notice that also I can't take the tram from the bottom row because there's no edge.
+23:01
+It is coming out labeled tram. And that's what I designed because that's how I enforce the constraint.
+23:07
+Once I am on the bottom row, the state remembers that I have no tickets left and therefore I can't take the tram anymore.
+23:13
+Okay, in contrast, up here, um, I only have one row.
+23:23
+So if I'm at six or let's say I'm at six, I don't know whether I got here by taking the tram or by walking.
+23:29
+So this is this is also the reason why, you know, states are nice.
+23:41
+States are kind of capturing what you need at this moment.
+23:46
+And if I don't need to remember if I took the tram or not, then I don't need to keep track of it in that state.
+23:49
+Um, but if I have a constraint which is given to me by the problem statement of,
+23:55
+I need to keep track of how many tickets I have, then I have to, well, keep track.
+24:00
+Okay. Any questions about this limited travel search problem?
+24:08
+Okay, let us move on then. So in general, the state contains all the information that is needed to evaluate the actions,
+24:28
+costs and successors, which also includes any constraints of the problems.
+24:40
+Um, so here's another example. What happens if you can't take the tram twice in a row?
+24:45
+How should I modify the state? Of the state?
+24:51
+Uh, got a like a flag that tracks whether or not you just used it?
+24:57
+Yeah. Yeah. And now there's. I guess you add another layer to the ground, uh, where you essentially copy everything, where you cut all the nodes.
+25:02
+Yeah. Where you use the trails. Yeah. So the basic idea is that you have, um, you know, you have your location, your number of tickets.
+25:10
+Uh, assuming we're still charging for the tram and then a flag, as you put it, where the last action was taking the tram.
+25:20
+Did you take the tram or not? Okay. And I didn't visualize the, uh, the graph here,
+25:27
+but you can imagine that it sort of explodes the states into two, and the edges now go between the two halves.
+25:34
+So why not? You just include everything into the state? Well, you could you would get the correct answer.
+25:46
+But as you see later, some algorithms, such as dynamic programing scale with a number of states.
+25:53
+So generally you want to keep the number of states small. It's like you're going on a trip.
+25:58
+You could take everything with you, but it's easier to travel if you just take only what you need.
+26:05
+Okay. So so far I have said nothing about how to find minimum cost solutions.
+26:13
+I've only focused on the modeling, which is about how you represent a problem formally.
+26:18
+So often I'll give you like a word problem essentially that says I want to Alice and Bob want to do blah blah blah,
+26:24
+and you have to basically write it down as a search problem,
+26:31
+which means spelling out formally what is the start state, what are the successors actions, costs, and next states, and what is the end criteria?
+26:35
+And when you write down things formally, now that is the definition of a search problem.
+26:45
+And now we can talk about how you search solve a search problem.
+26:52
+Okay. So we're going to look at two classes of solutions here.
+27:00
+One is exact methods that are guaranteed to find the minimum cost solution.
+27:05
+And then later we're going to look at if it's too expensive you can cut corners by doing something approximate.
+27:09
+Okay. So the most kind of maybe a natural or obvious thing is.
+27:17
+Well, you just try everything. That's called exhaustive search.
+27:23
+Given a search problem, find a sequence of actions that minimizes a cost, and you just try all possible sequence of actions.
+27:27
+Now I'm going to do exhaustive search in a particular way, which will make it very easy to see how dynamic programing is related to exhaustive search.
+27:36
+There's many ways you can enumerate possible solutions. I'm going to choose one possible way to do it.
+27:46
+Um, and and this actually has the advantage that this way of thinking about things also eventually generalizes to MDPs and reinforcement learning.
+27:52
+So there's some planning here. Like we are laying down the foundations in this like very easy to understand setting, which hopefully you can take.
+28:03
+And as we go through the next week or so, you can understand, get a deeper understanding of reinforcement learning as well.
+28:13
+Okay. So the key object I want to introduce here is a notion of future cost.
+28:22
+So the future cost of a state's is the minimum cost it takes to get from state's to any end state.
+28:27
+Okay. So here's the picture you should have in your head. So I'm at a particular state.
+28:39
+Any state there are many things I can can many places I can go.
+28:44
+And you know from any of these the states I can get to the end state somehow.
+28:52
+Okay. So, um, how do you compute future cost?
+28:59
+So, um, this is where I'm going to define a recurrence.
+29:05
+And, you know, this is a kind of a general, I guess, a life principle.
+29:10
+You're confronted with a very hard problem. So what do you do?
+29:15
+Well, remember, there's always the first step you take. Right.
+29:20
+Every solution starts with a first step. So consider a first step action, eh.
+29:23
+And this has cost. Cost s a. And then once you've taken the first step now you have a smaller problem.
+29:30
+Okay. Um, then the, the optimal rest of the solution is that you say, well, it's not my problem.
+29:39
+It's someone else's problem. The successor state.
+29:48
+Now I'm this new state and I evaluate the future cost.
+29:52
+Okay. So in the concept of this picture state I take, the first step is one action.
+29:57
+I get to some state and then I say go solve the problem from there.
+30:04
+Okay. And now the the problem is I don't know which of these is the the best one.
+30:10
+So what can I do? Just check that alone.
+30:18
+Yeah, just check them all. Take the best. Right. So you minimize over all possible actions.
+30:27
+So you take a step. Try to solve it. Take this one.
+30:33
+Solve it. Take this one. Solve it. And then you see which one is the best.
+30:37
+Okay. So this recurrence basically describes, um, what I just said.
+30:42
+Okay. So let's walk through this. So the future cost of a state.
+30:49
+Remember the future cost is defined as the minimum cost to get from state's to an end state.
+30:53
+And this is if I'm at the end then this is zero because I'm done.
+30:59
+I don't have to take any more actions. I'm not done.
+31:05
+Then what I'm going to do is I'm going to consider all actions a in actions s,
+31:09
+and then I have the cost of taking the first step and then the cost of acting kind of optimally from the resulting state.
+31:15
+And this is a quantity that I have for every action.
+31:25
+And I choose the action that gives us gives me the minimum.
+31:32
+Yeah. If you if you run future cost once and then you like for all the first steps that you can do and
+31:40
+then you iterate over like continuously iterate over all possible steps to find the minimum cost.
+31:48
+After running it once, haven't you found the perfect time? Sorry.
+31:54
+The question is, if I run this once, um, you iterate over.
+31:58
+Yeah. Yeah, yeah. So if I need a run.
+32:06
+So if I iterate over. If I compute features cost of state, and I do it for all states that I'm done right.
+32:13
+For all the stars, there's only one star state. So if I if I compute future cost of star State, then I'm done.
+32:24
+Okay. Yeah. Okay, let's actually drive this out a bit more.
+32:30
+Um, so so here's a simple travel search problem.
+32:42
+Okay, so I only have four locations. Um, you can think about what Exhaustive Search is doing is exploring a search tree.
+32:47
+So here I've drawn a tree. And the idea here is that for every node, it represents a state that I'm computing the future cost of.
+32:57
+And the children of that node are the the first steps that I take from there.
+33:08
+Okay, so now each blue tea leaf path is a solution.
+33:16
+And so if I search this entire tree then I can compute the the optimal solution.
+33:22
+Um, and in particular the, the orange is the future cost of a particular of that node.
+33:30
+Okay. So all the future costs of the leaves are zero. Um, the future cost of three is, is one.
+33:40
+Because I have to take this one action here.
+33:47
+The future cost here is two, which comes from either, um, the min over this two plus zero or this one plus one.
+33:50
+Okay. There's a tie here. Um.
+34:04
+And the cost of the future cost of here is three, which comes from the min of one plus two and two plus two.
+34:08
+Okay, so if you see this, there's always two terms.
+34:20
+The media cost which is the cost on the edge, plus the future cost of the child node which is the orange one.
+34:23
+So this is the media cost one. This is the future cost of the successor.
+34:31
+This is another action immediate cost and the future cost okay.
+34:35
+And this number is the minimum over this plus this and this plus this.
+34:41
+Okay. Any questions about what future cost is. Yeah.
+34:50
+So if ever you have a false statement um, for the else case, um, like, would you mean here?
+35:01
+Yes. Yeah. The Action and actions as well.
+35:09
+So basically what this notation means. Okay. So this cost SA plus future cost.
+35:15
+This is an expression right.
+35:22
+If I have a particular a then that gives me a number and min um a over actions means that I consider all possible a and I evaluate this expression.
+35:24
+Each A gives me a number and I'm going to take the minimum over all those numbers.
+35:41
+Got it. Okay.
+35:47
+So now let's try to do this in in code. Um so there's an exhaustive search function.
+35:53
+It takes a problem. Um, and here this is just for kind of debugging.
+36:01
+I'm going to keep track of how many states we've explored. Um, but it doesn't really factor into computing the solution.
+36:07
+I'm going to define this, um, future solution, which is a is a recurrence that takes a state and returns the best solution.
+36:14
+And the reason that I don't just have future costs is that if I tell you to solve a problem and you tell me,
+36:24
+you know, 42 is the answer, that's not very useful. I also need to know what actions do I actually take and therefore future solution.
+36:32
+Solution can includes both the actions and also the cost.
+36:40
+Okay, so I start at the root which is start state.
+36:47
+State equals one. And I'm going to call the future solution of the state.
+36:53
+This will just give me the solution and I'm done. Okay. So what does this uh recurrence do.
+36:58
+So um, first I'm incrementing how many states we've explored just kind of as a metric.
+37:05
+And then I have, um, is this state the end state?
+37:13
+If it is the end state, then the solution is to do nothing.
+37:19
+The best solution is to do nothing. If it's not the end state, then I'm going to look at this.
+37:25
+My successors, which are the possible actions I can take from that point.
+37:30
+So these are essentially the edges coming out of a node. And then I'm going to basically consider each of these successors.
+37:36
+Each of these successors gives me a first step. So consider walking.
+37:45
+Um, what I'm going to do is now I'm going to call recursively future solution on first step dot state.
+37:49
+And this is basically going to be two. Which means I'm going to say go solve this.
+37:57
+For if I arrived at two I'm going to take those steps, and then I'm going to add that to the first step.
+38:03
+And that's a solution. Okay.
+38:11
+So this solution is um, um, actually okay.
+38:15
+So, so actually I've done both, uh, both solutions uh, here.
+38:22
+But um, so let's see.
+38:28
+Sorry. Um, okay.
+38:34
+So then I go through the, the second successor, which is tram.
+38:39
+I basically go to step four and I say go solve this.
+38:43
+And then I concatenate this with, um, the first step and the future steps, and I get another solution.
+38:48
+Um, and now I, you know, pick.
+38:58
+Pick the best one, which is I take all the solutions and I look at each solutions cost and choose the minimum, and that gives me the best solution.
+39:04
+Okay, so just to say this again, I look at the successors coming out of say these are the edges.
+39:19
+For each edge, I'm going to look at where the edge takes me, and I'm going to basically solve that subproblem.
+39:26
+And then the cost of taking that path is going to be equal to the cost of taking
+39:37
+the first step and the future steps which are coming from solving that subproblem.
+39:44
+And then now solutions is basically all the one.
+39:51
+I have one solution for every first step, and I take the best one.
+39:57
+Okay. So then this gives me in the end, um, the solution optimal solution, which is going to be walk walk walk.
+40:06
+Okay. And that has a cost of three. So this makes sense.
+40:21
+There's no point in taking the tram if you're only, you know, going a distance of three.
+40:25
+Okay. So notice that the number of states explored is larger than the number of states that I have in my graph.
+40:33
+That means we're kind of doing some redundant work right.
+40:41
+We're exploring some states more than once. So we'll come back to this point later.
+40:45
+Okay. So now I have a working solution. Right.
+40:51
+And the beautiful thing about this is that this exhaustive search has nothing to do with trams and say you can, even if you look at the code.
+40:54
+Write this. If you look at this code, there's no mention of um, let's see if I hide the environment.
+41:08
+It should be even clearer. So there's no mention of like trams or states or anything.
+41:16
+This is like fully generic. And that's the nice thing about that is now I can just work on developing the search algorithms.
+41:22
+And then if I come along and I have a new search problem, bam, it just works.
+41:31
+Okay, so let's try some scaling this up. Let's go to um oops the ten location problem okay.
+41:39
+So I have ten locations. Um, the search tree becomes a bit larger now.
+41:48
+Um, but it's the same idea. Um, and if I call this exhaustive search.
+41:55
+On this problem, I get the answer, which is walk, walk, walk, walk, tram.
+42:03
+Okay. And this gives me a cost of six, which is the same cost as the solution that I had before.
+42:09
+And this kind of verifies that six is indeed the minimum cost solution for this particular tram problem.
+42:16
+But there are also multiple distinct paths, all with six, and the number of explored is 59.
+42:24
+Okay, so you can visualize the solution here. Walk walk walk walk tram.
+42:32
+All right. So what about if I have 17 locations? Um, okay.
+42:38
+Now the graph gets, uh, pretty, pretty big. Um, and I have 237, um, you know, a states explored.
+42:44
+So this if you, you know, this does not look good, right?
+42:55
+The number of states is growing exponentially with the number of locations.
+43:02
+So the time complexity of exhaustive search is, worst case exponential in number of states.
+43:05
+Memory complexity is actually good, meaning that I'm not going to run out of memory anytime soon because all at any point in time,
+43:11
+future cost only depends on the basically the length of a solution, basically the stack and the recurrence.
+43:20
+So I can kind of just, you know, go on and on. I might just have to wait a very long time.
+43:27
+Okay. So so, you know, it's good to always start with something that works okay.
+43:35
+Don't try to be too clever and find optimization. It's good to just write down the obvious thing because now you have something that works.
+43:42
+You can go and and optimize it. All right.
+43:49
+So now we're going to make this faster question.
+43:52
+Can you explain why it grows exponentially in the number of seats? So the question is, why does this grow exponentially in the number of states?
+43:58
+Um, so this is in general, it's not for all search problems,
+44:07
+but the idea is that if you think about every node, uh, there being even just two actions.
+44:13
+So that's branching, right. And then um, suppose that the length of a solution is D, then the number of nodes in this tree is two to the d, um.
+44:21
+And in this case it's not exactly two to D because you can't take the tram from some locations.
+44:35
+But macro picture that's that's what's going on.
+44:39
+Yeah. Um, could you explain all the smaller graph? Um, so the one of the four states, why, um, the number of states explored was nine.
+44:44
+Uh, so the question is, why is the number of states explored? Nine.
+44:54
+Um, let's see. How many do I have here? One. Two. Three.
+44:59
+Four five. Six. Seven. Eight. Nine. So every every thing that you travel through.
+45:02
+Yeah. Exactly. Right. And you can see that there's duplication.
+45:08
+Right. Because this is state two and this is also state two like these.
+45:12
+This graph in this graph are actually the same graph which means that you should think hmm.
+45:17
+You know, how do I make this faster? Well, if I already computed this, maybe I shouldn't compute that.
+45:24
+Okay. So that's what we're going to do with dynamic programing.
+45:32
+So the dynamic programing the term comes from Richard Bellman who developed the theory of MDPs back in the 1950s.
+45:35
+Dynamic means that there are multiple actions over time.
+45:43
+Um, you know, you're taking multiple actions over time here. And programing back then just meant in that context meant Ization.
+45:48
+Okay. Um, for us we're going to introduce dynamic probing is essentially exhaustive search with caching also known as memoization.
+45:56
+This is I found the easiest way to kind of explain dynamic programing.
+46:07
+You write the the really simple thing that works and then you just add a few lines as you'll see.
+46:11
+Okay. So recall the exhaustive search explores some states more than once.
+46:18
+Dynamic programing says if you've already seen a state and computed don't just don't do it again.
+46:22
+Okay so here's our search problem. Let's walk through what dynamic programing does.
+46:28
+Mathematically it's computed exact same thing. It's just doing it faster.
+46:35
+So so this this function should look pretty much the same as exhaustive search.
+46:41
+Um I'll highlight the thing in new where there's differences.
+46:49
+So one thing that's different is I now have this cash. The cash says for every state.
+46:53
+I'm going to keep track of the best solution from that state.
+47:00
+And initially it's cash is empty because I don't know anything.
+47:03
+Future solution is the exact same structure function I started with at the root state equals one, and I start to recurse.
+47:08
+And the new thing that I'm adding here is that I'm first going to check whether the state is in the cash,
+47:17
+and if it's in the cash, I'm just going to return it. So I'm not going to do any work.
+47:25
+Okay. If I haven't computed it, then I can compute it.
+47:30
+This is exactly the same piece of code you can check offline.
+47:33
+Um, and the only difference now is that at the bottom, once I computed it, I enter it into the cash.
+47:37
+Okay. So there's literally two line change to exhaustive search.
+47:46
+Okay. All right. So once you run it, you see that the cache gets populated with for every state.
+47:52
+Um, the the the best solution. Okay.
+48:01
+And then you read the, you know, the best solution of the the root node as before, and then you're kind of done.
+48:05
+Okay. So, um, you can visualize this as follows for every state.
+48:14
+I keep track of the future costs as well as the basically the best action to take from there.
+48:22
+Um, and you know, in the code, I keep track of the entire sequence of actions just because it's I'm being kind of lazy.
+48:31
+You can also just keep track of the next action. Um, if you if you like.
+48:39
+Um, so this actually gives you a lot of information. It says that.
+48:44
+Well, from here the best action is to walk.
+48:48
+Here it's walk. Here's it's walk. And at some point this is taking the tram and so on and so forth.
+48:51
+Okay. And note that the number of states explored is equal to the number of states.
+48:59
+Because you never compute something for a state more than once by construction.
+49:05
+Okay. So let's try some larger problems.
+49:13
+Okay. So number of locations 17.
+49:18
+It gets the right answer. And I only explored 17.
+49:22
+Um, number of locations equals 100.
+49:28
+I get the right answer. And number of explored is also equal to 100.
+49:34
+So this I wouldn't even do for, um, the exhaustive search because, um, you just take too long.
+49:38
+Okay. So that is really cool, right? Because you have this recurrence.
+49:50
+You wrote that out. The naive thing I changed two lines and now it's exponentially faster.
+49:55
+So um, to caveat that a little bit.
+50:01
+So when can you use dynamic programing. Okay. So in in general um, memory in some sense is a bounded resource in the way that time isn't right.
+50:06
+Like you only have a fixed amount of memory in your in your computer.
+50:20
+If you run out of memory then you just can't run the algorithm, whereas if it takes longer you can run off.
+50:24
+Um, so run run the algorithm for longer.
+50:30
+So dynamic programing only really works when the number of states fits in your your memory,
+50:34
+whereas exhaustive search kind of doesn't really care because it's kind of re computing things on the fly anyway.
+50:41
+Okay. So then the question is when does dynamic programing provide a speedup over exhaustive search?
+50:48
+It's useful when there are lots of ways to reach a state.
+50:55
+Okay. Remember that um, that that means that states subgraph subtree in the whole search tree is going to be present many,
+50:59
+many times in the the the overall search tree.
+51:09
+And by caching once, you can kind of eliminate that duplication.
+51:13
+If every action you take takes you to a new state, then there's no point in doing a dynamic program,
+51:19
+because every state is a new state and nothing you don't have any cache reuse.
+51:25
+Okay. Okay. So summary dynamic programing is just exhaustive search plus caching used when the number of states fits into memory.
+51:33
+And there's a lot of ways to reach the same state. Okay.
+51:42
+Any questions about dynamic programing? Okay.
+51:49
+Let's go on. Okay. So far we've computed the minimum cost solution.
+52:02
+Um, this is pretty nice. Uh, the time complexity is, you know, at least the number of states.
+52:08
+It's exactly the number of states. If it's. Well, okay, the number of states is, uh, the number of things explored is the number of states.
+52:16
+There's also maybe a multiple factor, which is number of actions. Um, but what if the state is, you know, a set of locations.
+52:24
+So in your homework, you're going to see a case where the state has to be keep track of a whole set of things.
+52:32
+And that itself could be very large or, um, a sequence of words generated so far.
+52:39
+Later we'll see an example from language modeling where the state is actually a whole sentence, let's say.
+52:45
+Remember that the number of states might not even fit into memory.
+52:51
+So you can't use dynamic programing, and you certainly don't want to do exhaustive search over all possible sentences.
+52:55
+So exact search will be intractable. Okay.
+53:02
+So now I'm going to turn to approximate search.
+53:06
+And the idea is that I'm just going to not search everything.
+53:10
+This is going to be absolutely heuristic. I might miss something, but you know I have to just better than nothing.
+53:15
+I have to do something. Um, so I'm going to consider two methods here.
+53:23
+Best of n and beam search. So best of n is really kind of simple.
+53:30
+The idea is I'm just going to choose random actions from the start until we reach the end state.
+53:38
+I'm going to do this end times and then just take the best solution. Okay.
+53:45
+Um, okay. So let's take an example here. Uh, the travel search problem.
+53:50
+Um, so now I have to say something about this.
+53:56
+Randomly choose actions. Because when I say random choose actions, I don't necessarily mean uniformly random over actions.
+54:00
+I could, but I don't have to. So in general, um, I define a policy pi as a mapping from a state to a actually a distribution of actions.
+54:07
+So this should say distribution over actions. Um, because a policy can be non-deterministic.
+54:22
+Um, I'm introducing this in the search problem. The policy is exactly what you'll see later in reinforcement learning.
+54:30
+Um, so I'm just laying the groundwork here. Okay, so suppose I start in state one.
+54:37
+A very simple policy is I'm going to define a uniform policy.
+54:44
+What a uniform policy does is it takes a problem given state.
+54:48
+I'm looking at the successors and I'm going to choose a random successor.
+54:54
+And then I'm just going to return it. Okay. So pretty pretty simple.
+54:59
+Um, again this uniform policy is independent of the the search problem.
+55:06
+So it's something I can apply to any, any problem. And if I call the uniform policy multiple times then sometimes I get lost.
+55:10
+Sometimes I get tram. Okay. So now I have this policy that given a state it can give me an action.
+55:19
+Now I'm going to define a notion of a rollout. So I'm going to iteratively apply a policy until we release the end state.
+55:27
+Um so rollout takes a policy and a problem and it's going to repeatedly apply this policy.
+55:36
+Okay. So what does this do? I'm also going to have a number of steps.
+55:43
+So I don't infinite loop. So I'm going to start with a state.
+55:47
+I'm going to keep track of the steps I've taken.
+55:52
+And so while I am not at an end state and I haven't run out of patience, then I take a step, which means I call the policy on the state.
+55:54
+I get a step, I record that step, and then I advance the state.
+56:04
+Okay, so very simple. And I can just kind of do this repeatedly.
+56:14
+Um, and that will get me a rollout.
+56:20
+So here's a rollout, um, which is also aka a solution.
+56:25
+Um, number of steps. Each step is taking an action which has some cost.
+56:31
+Okay. So if I roll out it again, I get a different sequence of actions with a different cost.
+56:39
+I roll out again. I'm going to get some other sequence of actions.
+56:47
+Sometimes you can get duplicates, but you know it doesn't matter. Okay, so now I'm ready to define the best of n function.
+56:52
+So best of n takes a problem a policy for doing the rollout.
+57:04
+And n which is the number of candidates I'm going to generate.
+57:09
+So this is also fairly straightforward. I'm going to repeat some number of candidates.
+57:13
+Time's going to roll out a solution that's going to have some cost six in this case.
+57:21
+And I'm just going to record the solution. Okay.
+57:28
+Um roll out another solution. Roll out another solution.
+57:32
+Um, so on and so forth. Let me just jump down here. You can also visualize all the solutions being rolled out as I start at the root.
+57:37
+And then I'm just going to roll out, roll out, roll out.
+57:44
+And each solution has some sort of cost associated with it.
+57:50
+And then I find the solution that gives me the lowest cost.
+57:55
+And in this case I actually get the right answer, which is cost of six.
+57:59
+Yeah. There's the search problem. Implicitly assume that there are no cycles in the graph.
+58:08
+Yeah. So the question is does the amount of assuming there's no cycles?
+58:14
+I'll get to that point in a moment. The answer is yes here.
+58:18
+Okay. So that's it. Best of n.
+58:28
+Um, and there's a guarantee here, which is that as n goes to infinity And your policy places at least positive probability on every action.
+58:31
+Your solution will converge to a minimum cost solution, because eventually you'll look at everything in some sense.
+58:44
+Uh, you know, um, not that useful of a guarantee because it could take exponentially long.
+58:51
+So for any finite amount of time, you know, you will might be arbitrarily far from the optimal solution.
+58:58
+The nice thing about this best of n is that it's very embarrassingly parallel.
+59:05
+If you have a thousand machines, because we all have 1000 machines lying around,
+59:08
+you can just like do rollouts independently on all of these machines and then just take the best.
+59:12
+Okay. Um, any questions on best event?
+59:20
+All right. So despite its simplicity, it's actually used quite often if you think about it in a language model context.
+59:29
+When you look at like, best of K or something, this is basically what it's doing.
+59:36
+All right. So now let's talk about something a little bit smarter, which is called beam search.
+59:42
+Um, so again let's look at this travel search example. Um, so here's a basic idea of beam search.
+59:48
+I'm going to start with the empty solution.
+59:56
+Okay I'm starting at the at the root. And I'm going to consider what are the possible ways I can extend this candidate solution.
+1:00:00
+So what does extend mean. That means um, I'm going to basically for every candidate there's only one candidate here.
+1:00:10
+I'm going to consider all its successors. So let's walk through this this function here.
+1:00:19
+So I'm going to accumulate into this new array called new candidates.
+1:00:25
+Um for each of the candidates that I'm considering.
+1:00:32
+I look at the last state, which is the last step and the resulting state, and then I'm going to say, is this at the end?
+1:00:36
+If it's at the end, then I'm just keep that candidate as is.
+1:00:46
+And if it's not, then I'm going to consider all possible successors from the last state of that solution.
+1:00:50
+And then I'm just going to build up an extended solution.
+1:00:59
+Okay. And what this looks like graphically is that I've taken this node and I've just kind of grown it along,
+1:01:05
+all possible, you know, actions I could walk, I could take the tram.
+1:01:14
+And here in orange, I've, uh, depicted the, the cost so far.
+1:01:19
+Right. I'm not at the end. So this is not like a cost of this. These are not solutions because they don't take me to an end state.
+1:01:26
+But these are partial solutions with a partial cost.
+1:01:32
+Okay, so now I have two candidates here. Every candidate you can think visually as a path through this, this tree that I'm building out.
+1:01:37
+And then I can extend this. So now I get this right.
+1:01:46
+So this this two becomes this three and four this two becomes this three and four.
+1:01:51
+Okay. And I keep on doing this. But wait, wait a minute. If I keep on doing this, you're just going to end up with exhaustive search, right.
+1:02:03
+Which is we were trying to avoid because it's too expensive.
+1:02:09
+But this is the basic structure is that you're sort of doing this breadth first traversal of the search tree,
+1:02:12
+whereas exhaustive search was doing it, that first traversal of the search tree.
+1:02:18
+Um, and now the key idea of the beam search is that you just say keep the best K candidates after each extension.
+1:02:23
+Okay, so beam corresponds to if you're driving a late at night,
+1:02:32
+you're you're you have a beam of light that basically allows you to focus only on a part.
+1:02:37
+You're not you're not like lighting up the whole world. You're just lighting up the part that you're you're going.
+1:02:43
+Um, so the beam is refers to the set of partial solutions at each step.
+1:02:50
+Okay. So let's walk through the beam search algorithm.
+1:02:57
+Okay. So the beam search takes the problem. Again. This doesn't depend on trams or anything.
+1:03:02
+It's just like a fully generic I'm just walking through the tram example. So you have something visual to to latch on to.
+1:03:07
+Um the there's a parameter which is beam width k here, which is the number of candidate solutions I'm going to keep track of every time.
+1:03:14
+And then as before max steps. So I don't know infinite loop okay.
+1:03:23
+So I'm going to start with an empty candidate, which is.
+1:03:29
+You can think about as a root node. Okay. So I have a root node.
+1:03:33
+I'm going to extend all the candidates here.
+1:03:37
+Now I'm going to sort them by cost by increasing cost.
+1:03:41
+Okay. So I have my two candidates here. And now I'm going to prune only keep the candidates that are up to K.
+1:03:46
+Okay. So beam width here is two. So I don't actually prune anything.
+1:03:56
+Okay. So now I take another step.
+1:04:01
+Now my candidates are, you know one two and one two.
+1:04:05
+And I extend I sort and I have this.
+1:04:10
+And now I'm going to prune down to two candidates, which means I'm going to just grab the top two here.
+1:04:15
+Okay. So now I'm left with just these two.
+1:04:25
+Okay, so now I go. Start with this.
+1:04:31
+Now I'm going to extend. So from this candidate I'm going to grow.
+1:04:34
+To its children. From this one I'm going to grow to its children. So what I end up with is this.
+1:04:39
+And now I'm going to prune again. I'm going to take the the top two okay.
+1:04:46
+So hopefully you get the idea. I'm going to extend sort of prune extend or prune.
+1:04:54
+And look here I got reach this solution. But I'm going to keep on going because I might not be at the optimum yet.
+1:05:02
+Um, okay. I'm just going to jump out of that. So at the end I actually maybe it'd be interesting to.
+1:05:12
+So at the end I have a basically two candidates which corresponds to these two paths.
+1:05:19
+Okay. And these are. This is probably you'll notice that this is not an optimal top.
+1:05:32
+It happened to get the right optimal path. But the second best is not the optimal because there should be another six.
+1:05:41
+Um, so in general, beam search is an approximation.
+1:05:50
+Um, it doesn't always work, but hopefully you'll get something good.
+1:05:55
+Um, just like best of N, there's a beam K which trades off speed and accuracy.
+1:06:00
+If beam searches, if the beam width is one, then beam search is exactly doing greedy search,
+1:06:06
+which means that every state you choose the action with the lowest cost, and then you go forward from there.
+1:06:11
+And if as k goes to infinity, then beam search becomes exhaustive search, which is not the most terribly interesting regime,
+1:06:18
+but as a thought experiment, it's probably useful to keep in mind beam search is deterministic.
+1:06:25
+Later in this class, you'll see the sort of stochastic version of this, which is particle filtering.
+1:06:33
+Um, and, you know, one note of difference between beam search and best of N is that best of N incorporates a policy as a prior um,
+1:06:38
+meaning that I have a policy that I'm following sampling from Beam search.
+1:06:50
+I'm just kind of always considering the, um, exhaustive set of actions and just looks at the cost.
+1:06:54
+So best of N is simpler in some ways, and more parallelizable than beam search.
+1:07:01
+But beam search can be better because it is if you think that along the way,
+1:07:06
+you're kind of choosing better actions than you're going to use your resources on the more promising areas of your search space.
+1:07:14
+Okay. Any questions about, uh, beam search? Yeah.
+1:07:25
+Like, how do we. What should be the beam get? Because if k is equal to one, we are being like we are doing a greedy search, right?
+1:07:30
+So it's the most optimal global solution. Yeah.
+1:07:38
+So the question is how do you optimize. K k is a hyperparameter that like all hyperparameters this class you kind of just have to experiment with.
+1:07:42
+Um, my suggestion is you try k equals one up until let's say k equals three k equals 1030.
+1:07:51
+And at some point you'll realize that you're you're getting really diminishing returns.
+1:08:00
+And of course your computation scales with um k.
+1:08:03
+So um, it's I guess it's whatever trade off you're willing to pay for.
+1:08:10
+Yeah. Is it a notion of going a certain level of depth in that branch?
+1:08:17
+Because at a given state I my cost might be higher, so I might just prune that state.
+1:08:21
+But the subsequent successors of that will be really low cost.
+1:08:27
+And I might be missing a really good pathway. Yeah. Yeah. So that's a good point.
+1:08:30
+So, um, so the question is that is there a notion of kind of levels here sometimes maybe I'm just comparing apples and oranges because I might have,
+1:08:35
+um, like I'm taking you know, this solution takes two actions.
+1:08:46
+This solution takes two actions. But what if these these actions were, um, kind of harder?
+1:08:51
+I shouldn't overly penalize that. So there's variants of beam search that allow you to kind of, uh, have multiple beams.
+1:08:57
+Um, each beam kind of corresponds to, like, a thing you've done, right?
+1:09:04
+Like maybe, um. Um, but but then that sort of starts to be more expensive.
+1:09:11
+Yeah. Oh, sorry. So it was just for the best of. And, uh, I didn't follow exactly how well you do the, uh, parallelizable passes.
+1:09:21
+Are they selected, like, randomly or like. Well, yeah.
+1:09:29
+So the question is about best of n and, um, parallelization.
+1:09:32
+So, um, basically you roll out um, n times.
+1:09:37
+Right. So each rollout is independent, has nothing to do with the other rollouts.
+1:09:47
+So you can do these on in parallel. And now at the end of your rollouts you can now um, go over all your solutions and take the minimum cost.
+1:09:52
+Is that, uh, what you wrote out. Was it policy. Same.
+1:10:04
+Yeah. So all the rollouts use the same policy. So so was it kind of like multi colors?
+1:10:07
+Yeah. This is a form of Monte Carlo. The idea of Monte Carlo is that you're using sampling to approximate On average.
+1:10:15
+And this is just generally IED samples.
+1:10:22
+Yeah. Can you explain why? Um, for like, exhaustive search, it doesn't care if the number of states is a memory.
+1:10:27
+Oh, yeah. So. Okay. Going back to exhaustive search. The question is, um, why does exhaustive search not care about, um, memory?
+1:10:38
+Um, sorry. It does. I mean, it does care about memory, but, um, so you look at this thing.
+1:10:49
+Wow. This thing is huge but exhaustive search.
+1:10:57
+Um, at every point in time, you're going to be at a particular node, and all you're going to have to remember is basically where you came from.
+1:11:00
+So basically the route to that node, you don't have to store the whole tree in memory.
+1:11:08
+Whereas if you're doing a dynamic programing, it is true that you've collapsed some of these nodes, but you have to store all the nodes.
+1:11:14
+Yeah. Why is beam search not parallelizable? Like at each step or step level, can't you just, um, generate the next state in parallel?
+1:11:23
+Or is it just because it has to create new threads even every single time?
+1:11:33
+Um, so the question is, why is beam search not parallelizable?
+1:11:37
+Um, you can parallelize this in some ways.
+1:11:42
+I guess maybe the more accurate thing is it's not embarrassingly parallel because you do have to like kind of synchrony.
+1:11:45
+There's more synchronization points. Okay. Yeah. All right I'm going to great questions I'm going to move on.
+1:11:53
+In the interest of time. So going back to this question about cycles, um,
+1:12:00
+I've sort of implicitly assumed that the graphs are acyclic because otherwise you can end up in, um, loops.
+1:12:05
+Um, that's why we had to do these max steps to make sure we're not looping.
+1:12:15
+So what happens? And in fact, mathematically, the future cost recurrence is not even well defined if there's infinite loops.
+1:12:20
+Okay. So um, so what happens if you have a search problem where there are loops.
+1:12:30
+So for example, if I have locations A, B and C and I can kind of just go to be back to a loop my or myself go to see, um, how do I solve this.
+1:12:39
+So one answer is next time we're going to see exact algorithms that allow for cycles.
+1:12:51
+This is a uniform cost search aka Dijkstra's algorithm.
+1:12:59
+And so stay tuned for that. In the meantime, here's one thing you can do.
+1:13:03
+And this is called playing with a state. You can basically add the number of steps into the state Okay.
+1:13:09
+So if you add the number of states, um, steps into the state, then there will be no cycles.
+1:13:17
+Okay. Um, and you define is n to be true when the number of steps reaches some sort of max steps.
+1:13:25
+And then it's like an infinite cost after that point.
+1:13:35
+Um, so here is what this graph would look like.
+1:13:40
+So this looks like it cycles right. But what I've done here is I've basically blown up the state by saying a actually exists in multiple forms.
+1:13:43
+It's like a if I'm at step zero at step one.
+1:13:56
+At step two or step three. So now basically this is the time dimension and time.
+1:14:02
+There's no cycles in time. We're always going forward in time. So that means if I go A to B to A to B, that's not a cycle anymore.
+1:14:09
+Okay, so with is a kind of trick I can just make up a get rid of cycles.
+1:14:20
+Now of course this increases the number of states.
+1:14:24
+So I have to pay for it. But you know that's life.
+1:14:28
+Okay. Um, in the remaining time, I'm going to walk through some examples fairly quickly to give you a sense of what other search problems there are.
+1:14:34
+So going back to the game of 24, which I talked about, um, given a set of numbers, combine them to get 24.
+1:14:45
+Um, so think about this as a modeling problem. You know, on a problem or an exam I'm going to give you.
+1:14:52
+Okay. Tell me what the states and actions and costs are.
+1:15:00
+Okay. So you might say the state is the set of numbers we have left.
+1:15:04
+So I started with four numbers and I'm going to sort of reduce take two of them, apply some operation.
+1:15:11
+And so state is what numbers do I have left. Um, to work with action is pick two numbers and operation and replace the two numbers with the result.
+1:15:18
+Cost is going to be one per operation. Um, except for if I produce something that's not 24, then I assume I have infinite cost.
+1:15:28
+So this is kind of a modeling trick where there's no notion of a constraints and costs in these search problems.
+1:15:39
+So the way you enforce constraints is you just set some cost of infinity, and the search algorithm will avoid these, um, at all costs.
+1:15:45
+And then end state is whether there's one number left. Okay.
+1:15:53
+So here is a kind of a simple example. So suppose I have 566.
+1:15:57
+Normally you're given four numbers. But you know I'm going to define it more generally to be any number of numbers doesn't really matter.
+1:16:02
+Um the start state is going to be just the, the, you know, the set of set of numbers,
+1:16:09
+um, successor's here just to kind of show you briefly basically I can um,
+1:16:18
+okay, so there's a bunch of code, but more or less this basically says I'm going to pick two numbers, I and J.
+1:16:25
+And then I'm going to try out different.
+1:16:31
+I'm going to try adding them multiplying them, subtracting them, dividing them.
+1:16:36
+And then I'm going to form the new states based on the result.
+1:16:40
+Define the cost. And then the result is I have all these successors.
+1:16:46
+Um, so if I have five, six, six I can take an action like five minus six equals minus one.
+1:16:51
+And I end up with state minus one six. Okay.
+1:16:56
+So you can visualize the graph here. Um, this is acyclic because you're always reducing the number of states over time.
+1:17:01
+And here is a possible solution. You, uh.
+1:17:10
+Um, you can actually. Okay, you multiply five by six, you get 30.
+1:17:15
+So now you have six and 30, and then you do 30 minus six. You get 24.
+1:17:21
+Okay. So here's a, you know, a hard instance you can solve with dynamic programing.
+1:17:27
+Um, and actually okay.
+1:17:34
+So that gives me a solution here of, of cost three to get um, you know the number 24.
+1:17:39
+Okay. So I'm going to go quickly over this, uh, so word ladder I think maybe I'll just skip this.
+1:17:48
+You can, you can look at it and on the slides if you want.
+1:17:54
+But it's kind of a similar story. Um, maybe I'll say something kind of about language models since this is, um, kind of an interesting example.
+1:17:57
+So. So a language model takes a prompt and produces a distribution over the next tokens.
+1:18:08
+That's just what autoregressive language model is. And then you have a verifier that takes a response and produces a boolean.
+1:18:15
+So this might kind of check whether your answer is correct or that makes or it passes unit tests or makes sense.
+1:18:23
+Um, and suppose the goal is to produce a response that passes a verifier that has um, and also has high probability of a language model.
+1:18:29
+So there's this idea that has been, you know, popularized, uh, lately called, well, just best of hand sampling.
+1:18:37
+You just generate from the language model and then you check your answer.
+1:18:45
+So what I'm going to do is I'm going to define a search problem based on this language model.
+1:18:48
+The state is the prompt and the prefix of the response.
+1:18:55
+So far the action is choose the next token.
+1:18:59
+And then the cost is the negative log probability of the next token.
+1:19:04
+And the reason it's a negative log probability is that if you think about the probability of generating a sequence,
+1:19:10
+that's the product of the probability of the generating each of the tokens.
+1:19:17
+And that is something I want to be big. That is equivalent to minimizing the cost.
+1:19:21
+If the cost is minus log probability because I'm multiplying probabilities I'm summing um costs which are negative log probabilities.
+1:19:28
+Okay. So then I can define this search problem.
+1:19:39
+Um, there's some kind of grungy implementation here.
+1:19:44
+I'm going to use coin 30.6 speed model. Uh there's some tokenizer kind of nonsense I have to deal with.
+1:19:48
+Um, but I'll try to skip over that. So the Star State is just the prompt.
+1:19:56
+So I'm going to say Stanford is the. And then I'm going to look at successors okay.
+1:20:00
+So what are the successors? I, um, have to tokenize my, you know, state.
+1:20:06
+And then I call this this hugging face API that gives me all the, the logits.
+1:20:14
+Um, and, um, and I can basically consider all the topics.
+1:20:22
+So I'm going to generate the top k um next tokens.
+1:20:29
+The cost remember is minus log probability. And then I can add this.
+1:20:34
+So one possible new state is Stanford is the only. Um and then I'm going to say that generating completes sentence is going to be have a high reward.
+1:20:39
+Um this is not the most interesting reward function, but um, given the 0.6 P model I can get the model to anything interesting.
+1:20:52
+Um, okay. So that is a possible successor.
+1:20:59
+And then let's see if I can get the whole list of successors.
+1:21:04
+So these are from this state. I can take each of any of these actions and that will give me a possible future states.
+1:21:09
+Okay. Um, and then the policy is just going to be sampling from the language model,
+1:21:21
+which I think I'm going to skip over because that's, um, not that interesting.
+1:21:28
+Um, okay. So now I can run this event search.
+1:21:34
+Um, and we already saw this code, so I'll just kind of jump to the end here and we'll see that this these are the possible generations.
+1:21:37
+Um, Stanford is the only one of the following.
+1:21:50
+Um, Stanford is the only one who can solve this.
+1:21:54
+Um, and so on. So again, 0.6 be model is is not terribly interesting, but you can kind of get the idea.
+1:22:00
+That I've taken a language modeling problem and mapped it onto search problems.
+1:22:07
+Okay. And apparently this is like the best response.
+1:22:14
+Stanford is the number. Dot dot dot. Um, you'll see that what happened was that I think there was a length bias.
+1:22:18
+So the more tokens you generate, the the worse the cost is.
+1:22:25
+So that's what happens. Okay. Um, so here the language model success criteria defines the search problem.
+1:22:29
+Um, the language of model itself. I'm using it as the sampling policy.
+1:22:39
+Um, and in practice you would do you would not do this.
+1:22:45
+You would do something much faster. Okay. To conclude search problems, I give you a word problem.
+1:22:48
+And search problems formally defines the problems in terms of states, actions, cost and end state.
+1:22:54
+The goal of solving a search problem is to find a solution, which is a sequence of actions that minimizes the total cost.
+1:23:01
+I looked at, um, four different search algorithms.
+1:23:07
+Exhaustive search. You find the exact solution, but it takes one hour each time.
+1:23:11
+The dynamic programing find the exact solution can be exponential faster if the number of states is small.
+1:23:15
+Best of n is approximate solution. Basically, you're throwing n darts and then taking the best and beam search finds approximate solution by
+1:23:22
+running kind of a breadth first search on the a truncated breadth first search on the search tree.
+1:23:31
+And one parting thought here is that the language model example kind of shows you the synergy between learning and search, right?
+1:23:37
+The cost and the states are all learned from data.
+1:23:45
+That's how you get a language model in the first place.
+1:23:48
+And then search allows you to operate on top of that by generating the best solution given those, those costs.
+1:23:50
+Okay. So next time um, uh, Marina is going to talk about, uh, I'll be traveling, so Marina is going to give the lecture,
+1:23:59
+and she's going to be talking about the exact algorithms that allow for cycles.
+1:24:07
+So this is more kind of, uh, um, things like uniform cost search and Astar.
+1:24:13
+All right. See you next time. Hi.
+1:24:20

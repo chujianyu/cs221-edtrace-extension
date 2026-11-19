@@ -1,0 +1,1422 @@
+Like I was thinking. Like 42 year old, like House of values.
+0:00
+And that's something that I. Think actually stronger.
+0:06
+Is a good question. And I.
+0:25
+Mentioned this being some representations. Of.
+0:40
+What is fine. In some sense.
+0:48
+This is. He stepped down.
+0:58
+So if I could just let me just. I mean, if you have a quick question.
+1:58
+Yeah, yeah. I.
+2:19
+Okay. Thank you. All right.
+4:03
+So today's lecture is on linear classification. Last lecture we talked about linear regression.
+4:07
+And if you recall the linear regression task is you're given an input which is usually a real vector.
+4:14
+And your output is a number. And we in particular looked at linear functions as a hypothesis class to fit a particular data set.
+4:21
+And now we're going to talk about linear classification.
+4:34
+The main difference is that the prediction task is input is still a vector, but the output is a class or a label,
+4:37
+and a class or a label generally is going to be represented as one of k discrete choices, usually one through k or zero through k minus one.
+4:46
+And the hypothesis class here is going to still be linear functions by threshold,
+4:57
+because we want to take a real value and map it onto one of the k choices.
+5:03
+Okay. So what we're going to do is we're going to walk through the same steps as we did for linear regression and see what has to change.
+5:10
+So remember the first order of business is to define what the prediction task is a bit more carefully.
+5:18
+So here's an example. If you're doing image classification your input might be an image.
+5:24
+And your output is a label that specifies what kind of object it is.
+5:31
+If you're doing sentiment classification,
+5:36
+maybe your input is a whole document and the output is the sentiment of that document, whether it's positive or negative.
+5:38
+This will appear in homework two, which is out now. Um, and so one thing you could wonder about is what is the type of the input.
+5:46
+So in the image case, you can represent this fairly naturally as a width by height by three tensor three because there's RGB three channels for text.
+5:55
+Well a document is a string. That's not really a tensor.
+6:10
+But we'll come back to this later. So what about the output.
+6:14
+So it's a bit of terminology. So binary classification refers to prediction tasks where the output is one of two values.
+6:18
+And generally these are represented as minus one and plus one.
+6:26
+Um but they could be cat or dog or spam or not spam if you want.
+6:31
+But just mathematically it's going to be convenient to think about it as positive and negative.
+6:35
+Um, in the multi-class setting, you have more than two choices.
+6:40
+Um, generally it's going to range from zero to k minus one.
+6:45
+Um, often in math you'll go from one to K, but because we're doing math and code,
+6:50
+it's going to be confusing if one is one based and one is zero based. So I'm just going to go with a zero based.
+6:55
+Okay. So remember a predictor is a function that takes an input and produces a predicted output.
+7:02
+Um, the mathematical way to describe it, we're going to use f uh to map from some input space to some output space.
+7:09
+Um, and here's an example for binary classification. The input space is a D, which is a, you know, a d dimensional real vector.
+7:17
+And the output, as we discussed before is -1 or 1.
+7:26
+Um, so here is a possible input. It's a two dimensional vector.
+7:30
+One, two. Um we feed it through the simple binary classifier which is this hard coded classifier.
+7:35
+What I'm doing is looking at the first, uh, coordinate minus the second coordinate minus one.
+7:42
+And that is the logit, which is the raw score of the classifier encoding some prediction.
+7:47
+And then this is the thresholding part where I look at the logit if it's greater than zero.
+7:54
+I predict a positive label if it's less than zero or equal to zero.
+7:58
+I predict a negative label. So in this case minus two is less than zero.
+8:03
+So I predict minus one. Okay.
+8:08
+So here's another example. 20I can go through the same story.
+8:11
+Compute the logit that is one which is two -0 minus one.
+8:16
+And then in this case I have a positive label because one is greater than zero.
+8:20
+And then here's another example zero zero goes to minus one.
+8:25
+Okay. So in general the predictor returns plus one to denote a positive label and minus one to denote a negative label.
+8:30
+And it depends on the sign of this logit. So note that there's a sort of a special case where the logit is zero.
+8:37
+And here we've decided to break ties arbitrarily and just return minus one.
+8:44
+You could have also returned one. But just as a matter of convention, this is what we do.
+8:49
+So pictorially a predictor, you can think of it as a function that takes input and output.
+8:55
+And that's what it is. You can also depict what it does to input space.
+9:00
+So in input space you have the set of all possible inputs.
+9:06
+And there's two regions one the inputs for which the logit is greater than zero, and negative inputs which are logit is less than zero.
+9:11
+And this is separated by the decision boundary where logit equals zero.
+9:21
+So here's a picture of our example before we have these three points um you know 0012 and two zero.
+9:24
+So here I'm using red to denote positive and blue to denote negative.
+9:33
+So this is the decision boundary here.
+9:37
+And this region everything in shaded and red here are points for inputs for which this the classifier would predict positive,
+9:40
+and the blue region has all the inputs for which the classifier will return negative.
+9:53
+Okay. Any questions so far? Okay.
+10:00
+So so far we've defined the prediction task, what a predictor is and how to visualize a predictor.
+10:09
+But now the question is how do you get a predictor. So far we've just hand coded this predictor up here by just writing some code.
+10:16
+Um, but obviously in machine learning we want to learn the predictor.
+10:24
+So the machine learning problem you're given a set of training data D it's a set of examples.
+10:28
+And each example is an x y pair where x is the input and y is the target output.
+10:36
+Um And so a data set might look like this.
+10:44
+One two should be labeled minus one two zero should be labeled one, and zero zero should be labeled minus one.
+10:48
+Okay. So we can visualize this as follows.
+10:57
+Um here are the three points with the colors denoting the the labels.
+11:02
+So here again red is positive and um blue is negative.
+11:08
+Okay.
+11:15
+So the training data as as with linear regression is a specification, a partial specification of what kind of behavior we want our predictor to have.
+11:16
+We want a predictor that is going to more likely output a plus over here and minuses over here.
+11:24
+And it's a partial specification because I'm not really specifying what the predictor should do in the remaining inputs.
+11:33
+It has to generalize. Okay.
+11:39
+So formally a learning algorithm takes this training data, these three points and produces a predictor.
+11:43
+Okay. So remember the three key questions for machine learning.
+11:51
+One is what are the possible predictors that determines the hypothesis class.
+11:54
+How good is the predictor that specifies a loss function.
+11:59
+And then how do we get the best predictor or a good predictor. And that's the topic of an optimization algorithm.
+12:03
+Okay. So we're going to walk through these three starting with hypothesis class.
+12:10
+So what predictors are we going to consider. So classifier is another name for predictor in the case of well classification.
+12:14
+Um so as with linear regression we're going to parameterize our predictors.
+12:24
+So in the case of linear classification um the parameters denoted theta is going to have two parts.
+12:29
+It's going to have a weight vector w um and a bias which is just a scalar.
+12:37
+Okay. So in code, I can package it into a data class with weight being some vector and bias being some number.
+12:45
+Okay. So suppose we have this, this input um x.
+12:54
+Um the the I'm going to define a predictor based on the, the weights and show what it does to the input.
+13:00
+So the predictor is going to make a prediction by first computing the logit.
+13:12
+And the logit is going to be w transpose w x plus v.
+13:17
+And then we're going to take the sine of the logit to define the linear classifier.
+13:23
+So this is a bit of notation. So f is going to be generally our notation for denote a predictor I'm subscript it with the parameters.
+13:29
+I could have written theta here as well. And this is the sign of the logit, and in particular the sign um, returns plus one.
+13:39
+If this is greater than if the larger is greater than zero and minus one otherwise.
+13:48
+Okay. Question and answer.
+13:58
+So the question is why is B a scalar and not a vector.
+14:03
+Um, so the weight vector is a vector because it is inner product with the um the x which is also a vector.
+14:06
+But this returns a scalar. So I'm just adding a scalar to a scalar.
+14:18
+And ultimately the function has to return a scalar. Okay.
+14:22
+All right.
+14:31
+So here's what it looks like in code I have some parameters I have an input I compute the logit which is a dot product between the weights and x,
+14:32
+I add the bias I get. In this case a logit of minus one, and this is going to be a threshold.
+14:40
+This is computing the sine and it gives me minus one. Okay.
+14:47
+So I can visualize what this particular is doing now.
+14:53
+Um, and it's the same kind of diagram that I showed before.
+14:59
+The red region is the part of input space where the predictor says plus.
+15:04
+And this blue region is where the predictor says minus.
+15:09
+Um, note that I have this. I'm drawing this arrow here. And the arrow.
+15:13
+The way to think about the arrow is if you look at the weight vector, it's one minus one okay.
+15:18
+So that is a vector. Um, it's you know, I'm sort of centering it at on the decision boundary, but this is basically the direction of the weight.
+15:24
+And in general the decision boundary will be perpendicular to the weight vector.
+15:36
+And if you think about it for a moment, this kind of makes sense, because these are exactly the points where,
+15:42
+um, the dot product between the weight vector and the, um, the weight vector and the x factor should be zero.
+15:49
+Okay. So so moving on. So here's another predictor.
+16:03
+So minus two one with a bias of zero. Um and I feed in um the same input x and this um sorry.
+16:07
+Okay. So this is yet another predictor.
+16:20
+Um, and in general you can think about the hypothesis class of being the set of all predictors that you can choose get by choosing parameters.
+16:25
+So any way of sort of drawing a decision boundary a straight decision boundary through the space.
+16:34
+Yeah. So if we wanted to create a classifier that can perfectly classify, we'd need the data to have a line in the middle that separates it.
+16:42
+Otherwise this can't work, right? So the question is, if you want to find a classifier that correctly classifies all the training examples,
+16:51
+then the data has to be what is known as separable, which means that there exists a classifier in your family that is able to separate the the two.
+17:00
+Yeah. And here we're just doing with dealing with linear classifiers.
+17:11
+So you can construct examples where you can't cut the space and separate the two to classes.
+17:15
+Um, but in general it is also not necessary to always get all your training examples correctly.
+17:22
+Because if your training examples have noise, you can't expect to be perfect.
+17:28
+And that's okay. Okay, lots of questions maybe. Yeah.
+17:32
+Up there. again with that perpendicular reference. So yeah, the question is about this perpendicular vector.
+17:35
+Um, so the weight vector is a just a vector.
+17:43
+And you can draw vectors in this input space.
+17:50
+Um, so this way vector is um what is it.
+17:54
+One. One minus one. So technically one minus one would be here like this vector.
+17:58
+I've shifted it down because of the the bias term.
+18:06
+Um, but so you can think about representing the wave vector as just a vector, like a direction.
+18:11
+Or you can think about it as the decision boundary. And the decision boundary is what is, um,
+18:18
+actually the effect that it has on the input space and the relationship between the wave vector and the decision boundary is that they're orthogonal.
+18:24
+Okay. There are two other questions I saw. Nope.
+18:33
+They disappeared. Okay. All right.
+18:38
+Let's move on. So the hypothesis class is all a set of predictors that you could get for linear classification.
+18:44
+As you. You choose any value of W. Choose any value of B that defines a predictor.
+18:50
+You take the set of all predictors. That's your hypothesis class.
+18:55
+And here just a reminder is a decision boundary is the set of all points that are I've written
+18:59
+that this sort of like weird wave that are infinitesimally close to more than one label.
+19:06
+And that means that if you're sitting here, you can move no matter.
+19:10
+There's a way to move to a left and to move away, to move to a right, that you hit different labels.
+19:15
+And in the case of linear classification, the decision boundary is exactly where the logit equals zero.
+19:21
+So this is because we're doing linear classification.
+19:30
+We're thinking about lines that cut through the input space with a straight cut, so to speak.
+19:34
+But in general, the decision boundaries could be curved. In the case of non-linear classifiers.
+19:41
+Or they could be even disconnected. Um, but we're going to get to maybe get to that later.
+19:47
+Okay. So at this point you should know what the hypothesis class is.
+19:57
+You define a w define a b, you get a set of predictors okay.
+20:02
+So the next task is to figure out how good a predictor is.
+20:08
+So how good is a predictor. Well let's pick up a predictor.
+20:13
+This is our running example here. Uh and and remember the how good a predictor is intuitively is how well it fits the training data.
+20:18
+So let's pick up the training data And let's visualize this sort of situation here.
+20:29
+Okay. So here's my predictor. It's one one which means that the weight vector points here.
+20:36
+The decision boundary is perpendicular. And it splits up the input space into these two halves where this point.
+20:42
+These are the three training examples. Um so one two is this point.
+20:51
+And this is a target has a target label of minus one.
+20:59
+Um but what label does the classifier assign it plus one because it's in this red region.
+21:05
+So a blue point and a red region means that it's incorrect. Um, two zero is this point.
+21:12
+It's a target is one and it is assigned one.
+21:19
+So that's correct. And this point is zero zero. It's supposed to be minus and it is minus or it.
+21:24
+The predictor does assign a minus label to it. So that's correct. Okay.
+21:32
+So intuitively this is like kind of two out of three.
+21:35
+It's like okay maybe classifier okay.
+21:39
+So um so to answer that maybe just to try to write that down in math, um, let's give it a shot.
+21:43
+So the loss function is going to be a function that measures how unhappy we are with the parameters on a given example.
+21:53
+Um, for regression remember we use the squared loss. So which had the intuition of how far away the prediction was from the target.
+22:01
+And the squared loss just looks like this I have a logit.
+22:09
+I subtract y and I square it. So in this case let's say I have one two, um with a minus one label I call the squared loss function.
+22:15
+Um, and I look at the predicted y.
+22:26
+Um, which in the case of regression, remember, there's no taking a sign, it's just the logit.
+22:30
+And then I subtract the logit from the, um, the target, I get a residual of three,
+22:36
+I square the residual I get at nine, and I say, okay, this is a loss of nine.
+22:44
+Okay. And remember the picture for the squared loss.
+22:50
+If the residual which is the difference between the logit and the target is zero, then I get a zero loss.
+22:53
+And if it's not then I get a larger loss.
+23:02
+Okay. So does this. Uh, how many of you think this loss works?
+23:08
+How many things doesn't work? Okay, why does it work?
+23:14
+You have to have a zero loss in a real life scenario, Okay.
+23:25
+So it's very hard to have a zero loss in a real life scenario.
+23:28
+Um, but, you know, I don't have to have zero loss. I can have, like, 0.1.
+23:33
+Maybe that's fine. Yeah. I guess the logic is just minus one.
+23:38
+So you can say you want. You want the one as an argument.
+23:44
+Uh, yeah. So I think something about the logic being larger is actually kind of more positive.
+23:49
+And so it's forcing it to be exactly what it doesn't seem.
+23:56
+Right. Um, I mean, in some sense, this actually, maybe surprisingly, is consistent, meaning that when you have lost zero,
+23:59
+you are actually guaranteed to predict 100% accurately on your training examples.
+24:11
+Right. So because that's predicting equals target, that means you are on the right side.
+24:16
+But the problem isn't that it's like doesn't force you to kind of drive the loss down.
+24:23
+It's it's when you're classifying you don't need these precise values like in regression.
+24:30
+I'm not predicting. I'm just saying is it positive or negative? I'm not saying it has to be five.
+24:35
+So in binary classification instead what typically we use is the zero and Los which is essentially did the classifier make a mistake.
+24:41
+Um, and in math this basically looks like the loss on an input output with respect to some
+24:50
+parameters is you look at the predictor on that input and you say does it not equal y?
+24:57
+Okay. And this one notation is basically a condition and is one if this condition is true, and zero if this condition is false.
+25:06
+So the loss will be one if the prediction and the target are not the same, and zero if they are the same.
+25:16
+Okay. So in code, what this looks like is um, here's my example.
+25:26
+Here's a parameters. I'm going to, um, you know, make a prediction of one.
+25:32
+And then I'm going to say look at this one.
+25:38
+I mean look at the target. Look at the prediction. They are the same.
+25:42
+And in that case the loss is zero okay.
+25:46
+And this int just basically converts. This is the sort of the one function here.
+25:50
+Okay. So if you have this other example of two zero with minus one the loss is is one.
+25:56
+In that case okay.
+26:07
+So this is very intuitive I my loss is basically going to be one if I get the example incorrect and zero if I get the example correct.
+26:10
+And just to help us. Um, you know, you'll see why this is useful.
+26:21
+I'm going to just rewrite the neuron loss. It's the same loss, but in a slightly different way.
+26:27
+And I'm going to introduce this notion of a margin. So the margin is the logit times y.
+26:31
+And it's the semantics is going to be positive if and only if the prediction is correct.
+26:39
+Okay. So now the zero one loss is going to be can be written as is the margin less or equal to zero which means that the prediction is not correct.
+26:47
+Okay. So um so in the code this basically looks like you compute the logit.
+27:00
+And then you multiply the logit by y that gives you the margin.
+27:06
+And then you can say is the margin less or equal to zero. And that gives you the loss.
+27:10
+So just some intuitions here okay. Suppose the target were a plus one label and you're legit as 100.
+27:16
+Okay, that means the remember the margin is the product of these two.
+27:24
+So the margin is 100. That means it's correct. And that's also high confidence.
+27:28
+You can think about the magnitude of the margin as like how confident you are. Um if the logit is one and the target is one then the margin is one.
+27:33
+So this is also correct. But lower confidence. Um, if the target is minus one, the logit is 100, minus margin is -100.
+27:41
+It's incorrect. And also high confidence which is probably the the worst place to be.
+27:51
+And if the target is minus one logit is -100.
+27:56
+The margin is again 100. Just like the first example.
+28:01
+And the it's correct. And also your higher confidence. Okay.
+28:05
+So the margin is just a very compact number that captures basically how correct you are.
+28:10
+Yeah. Explain the notation with the square brackets. So the question is can you explain the notation with square brackets.
+28:17
+So the square brackets is just um, one of something is basically one if the condition in between is uh is true and zero otherwise.
+28:25
+Okay. Any other questions about the the margin here? Relating the confidence to the magnitude of the number.
+28:42
+Sorry. How are you calling the confidence with the magnitude of margin.
+28:53
+So we say okay if we see 100, which is high confidence. Yeah.
+28:58
+How do we get confidence from the um, so the question is how do you derive the confidence from margin.
+29:02
+So I'm using confidence in colloquially right now.
+29:09
+Later we're going to talk about how margin connects to probabilities, which will give us a more formal notion of confidence.
+29:11
+But just now think about it as if it's large. Then it's high confidence.
+29:20
+If it's smaller, it's lower confidence. Okay, so this is what the zero one loss looks like.
+29:24
+So on the x axis I'm not partying I'm plotting margin.
+29:31
+Because remember margin is the single statistic. It's logit times y which tells you how correct you are before for the square loss
+29:35
+I had residual but not that's not going to be the relevant quantity to look at.
+29:43
+So um, so if the margin is positive then the loss zero and loss is zero because this is I'm classifying correctly.
+29:47
+And if the margin is less than zero then the loss is one.
+29:57
+And that's the region where I'm classifying incorrectly and I get a loss of one okay okay.
+30:02
+So I defined a zero and loss. This is for a given example.
+30:12
+And the training loss, as before, is just the average over your individual losses.
+30:16
+So one over the number of examples sum over all the examples of the loss on a given example x y.
+30:22
+So in code this looks like I have my training data, I compute the losses and I take the average.
+30:31
+And for this example I have a loss of one third okay.
+30:40
+Which is what we saw before. Okay.
+30:44
+Summary. So logit is this raw score from the linear model whose sign is a prediction and whose magnitude
+30:49
+is the confidence margin is a large at times the target label which is either plus 1 or -1.
+30:57
+And the sign tells us whether the projection is correct or not.
+31:05
+Zero and loss is going to be one. If we get the if the prediction is wrong and zero if the prediction is correct,
+31:09
+and then the train loss is just the average over the zero and loss over all your examples.
+31:18
+Otherwise known as the the error rate. Okay.
+31:23
+So now we have established how good a predictor is.
+31:28
+Now we go to optimization. How do we find a good predictor.
+31:34
+So um so recall that now for any parameters we can compute this training loss.
+31:39
+And in linear regression we simply use gradient descent on this training loss.
+31:49
+Um and we were able to train the model. Okay. So let's do the same thing here.
+31:55
+So we have some parameters. We've got some data here.
+32:00
+We compute the loss. Um we already went through this and it's 0.3.
+32:05
+Um now we want to find the parameters that yield the lowest loss.
+32:11
+Let's take the gradient. Okay. So let's take the gradient of the zero loss.
+32:15
+Um and so here I have my example.
+32:20
+I have my parameters. Um I have I have to compute the logit and the margin.
+32:26
+And then I find that the gradient is zero everywhere except for the margin when a margin is zero.
+32:33
+Hmm. Okay. Well, that's that's interesting.
+32:43
+So the gradient is zero. Everywhere. Almost everywhere. Um, so what do you think gradient descent is going to do?
+32:46
+Basically nothing. Yeah. Um, basically or almost exactly.
+32:56
+Or nothing. Okay. So this is a this is a problem.
+33:00
+Um, so in math, what basically is saying is that the gradient of zero and loss is zero, except for this corner case.
+33:07
+And if you look at this diagram, it's like oh yeah of course.
+33:15
+Right. Because look at these. Look at this flat flatness.
+33:19
+Of course the gradient is zero because remember the chain rule is the chain rule goes through is the
+33:24
+product of the any gradient is the product of the derivative of this function times a bunch of other stuff.
+33:30
+But the derivative value is already zero for this. Then the gradient is going to be just zero.
+33:37
+And so if you run gradient descent, you'll realize that the parameters don't move at all okay.
+33:43
+And intuitively this makes sense if you think about it.
+33:51
+So zero and loss says it doesn't really matter where a what the margin is.
+33:56
+If I'm here versus I'm here, it's always getting a loss of one.
+34:00
+And so it's almost like if I'm wrong by a little bit and I'm run by a lot, then like moving around doesn't really change that.
+34:05
+So, um, you know, gradient is like really this local procedure and it's like, okay, I give up.
+34:14
+There's no way I'm looking around me. There's no way to make life better. So I'm just not going to do anything.
+34:21
+Okay. Well, that's a kind of a bummer because I thought we would end lecture early here, and, um, I guess we have some work to do.
+34:28
+Um, so. So here, what I'm going to do is I'm going to have to change the loss function.
+34:36
+So even though we, we really care about the zero and loss function, right?
+34:44
+I mean, it's like the number of mistakes I want, the number of mistakes to be low. Um, that's that is the right thing.
+34:48
+That's what all these papers report. Right. Like the error rate. You want that to be low, but I can't even optimize it.
+34:54
+So, um, that's that's too bad. Okay, so we have to rethink the loss function.
+34:59
+Um, but actually, let's take a step back. I think we can rethink what the the classifier is doing.
+35:06
+And that's kind of it's going to relate to this notion of confidence that was brought up earlier.
+35:12
+So let's take some parameters and take an example.
+35:17
+And um, so so far our predictor which is parameterized by params just turns the prediction.
+35:22
+Sorry turns this example into a single prediction one okay.
+35:33
+And so the problem is that this threshold is a very discreet observation.
+35:38
+Right. I've computed this like logit which is a real value.
+35:42
+And then I've thresholding it. And that's what gives it this sort of like, you know, flat zero one.
+35:46
+Uh, no notion. So what if I relax this notion and I think about having the classifier output a distribution over labels.
+35:52
+So for example, instead of just outputting one and say, okay, the answer is one.
+36:05
+I'm going to say that the answer is 70% one and 30% minus one.
+36:11
+Okay. So okay, so how do I do this.
+36:19
+So the key is I'm going to use this logistic function.
+36:24
+And this logistic function is actually a very old idea from statistics way back when.
+36:29
+But it's still used. You see it a lot.
+36:34
+Sometimes people talk about the kind of sigmoid sigmoid technically is anything that's S-shaped, but logistic is a particular function.
+36:39
+So I'm just going to call it logistic okay. So remember the logit is a number between minus infinity and infinity.
+36:46
+So it's a number. And I want to convert this logic z into a probability p.
+36:54
+And probabilities as we know have to be between 0 and 1.
+37:00
+And there's many ways to do this. But the logistic one is.
+37:04
+Function is a standard choice. Logistic function is defined as follows.
+37:09
+It's um it's denoted as sigma um and it takes a logit z and it's just one over one plus e to the minus z.
+37:14
+Okay. Um, and if you plot it, it looks like this.
+37:25
+So when the logit is very small and or very negative, then the probability is zero.
+37:30
+When the logit is very positive, the the probability is one.
+37:39
+When the logit is zero, the probability is 0.5. Okay. So it makes sense.
+37:43
+Um and in code this is what it looks like.
+37:48
+The logistic function is you just do one over one plus each of the minus logit.
+37:51
+Um, and you can see, uh, this is just demonstrating the intuition I gave.
+37:57
+So if it's a very negative, then it will be a very low probability.
+38:03
+So another way to think about the logic you might wonder like hmm, okay, where does where does this come from?
+38:10
+A slightly, I think, more intuitive way to think about it is in terms of log odds.
+38:16
+And so here's the way I'm going to think about it.
+38:22
+I'm going to start with a probability and convert it into a logit.
+38:25
+So the way to think about that is you have a probability let's say 0.2 the odds.
+38:30
+Just you know, when you're given a probability is the probability divided by one minus that probability.
+38:36
+So if you're betting on heads then the odds is you know the probability of heads divided by probability of tails.
+38:43
+And the logit is basically the log of the odds hence log odds.
+38:51
+And that's going to be a number that's going to be between um minus infinity no ability.
+38:57
+The neutron electric dipole moment. Okay.
+39:04
+So just to check that this works, um, I'm going to take this logit that I computed and send it through the logistic function.
+39:08
+And um okay that assertion passed because now it's uh, this, this process is the inverse of the logistic.
+39:15
+So basically I'm trying to motivate the logistic through the other direction where
+39:25
+you take a probability and you derive the log odds which are the the logits okay.
+39:29
+So in math the logistic function one over one plus e to a minus z that's in the forward direction.
+39:36
+And then if you want to go backwards take a probability compute its log odds.
+39:42
+And that's logit okay.
+39:45
+So as I said before here are some properties.
+39:49
+Logic goes to minus infinity probably goes to zero plus infinity.
+39:53
+The probability goes to one at zero it's 0.5. And there is a sort of beautiful symmetry around it where if you take a logit and
+39:57
+you add and you look at the probability plus the logistic of the minus logit,
+40:05
+then that gives you one. And you could just kind of check that here okay.
+40:13
+The derivative of the logistic function is also pretty cool. Um, you can uh it's just the logistic function times one minus the logistic function.
+40:20
+Okay. And this looks like this. Um, intuitively, uh, what this is saying is that as the logit is increasing in magnitude, either positive,
+40:32
+very positive or very negative, uh, the gradient is zero which goes to zero does not exactly zero.
+40:43
+Um, and then the gradient is largest or the derivative is largest when logit is zero.
+40:50
+So if you look back here that kind of makes sense. It's very flat here.
+40:55
+Gradient derivatives basically zero and here And the steepest part is in the middle.
+40:59
+So one thing to kind of watch out with the logistic is that even though it's a,
+41:07
+you know, the gradient is never zero anywhere, it gets kind of pretty close to zero.
+41:13
+So that means if your logits are very small or very big, then you might have some problems in the optimization.
+41:17
+Okay. So so that's a logistic function maybe.
+41:26
+Any questions about the logistic function. So you map logits to probabilities.
+41:30
+You can do a calculation okay. A slightly smaller number. All right. So okay now we have this tool called a logistic function.
+41:43
+Now let's compute the probability of a particular label given an input x okay.
+41:51
+So I'm going to first compute the logit. And now I'm going to just declare that the probability of positive label.
+41:57
+I can also write as p of y equals one. Given x is the logistic of the logit just by VI, I'm just defining it to be that way.
+42:07
+And the probability of the negative label is logistic minus logit or aka one minus logistic of logit.
+42:17
+Okay. And in math you know we have the same thing. Okay.
+42:31
+So. Um, now we can express sort of both cases succinctly in terms of margin.
+42:37
+So remember the margin is the logit times the true label.
+42:46
+And the probability of the target is logistic of the margin.
+42:50
+And this kind of makes sense because if you look at this, um, if y equals one, then you get just logistic of the logit.
+42:58
+And if y equals minus one then you get logistic of the minus logit okay.
+43:07
+So this is a very nice compact way to write the probability of a particular a label one.
+43:12
+And that's why um using label as in binary classification using plus one and minus one makes the math very elegant because you can just multiply by y.
+43:20
+If you use zero and one, then you have to do other shenanigans. Okay.
+43:33
+So now, um, what we've done is we've sort of defined a probabilistic classifier.
+43:38
+So that's cool. So we have an input x. And then given set of parameters w b I can define a distribution over y okay.
+43:44
+So now there is a principle called the maximum likelihood principle, which says, well, just maximize the probability of the data you see.
+43:56
+In this case is the probability of the training targets.
+44:08
+Okay. So what this looks like is um, you if you have multiple examples, I might just multiply the probabilities.
+44:13
+Or equivalently I can sum the log probabilities.
+44:23
+So for the entire data set here's the maximum likelihood objective.
+44:28
+It's the product over all training examples. And of the probability of my um you know, label y given x.
+44:32
+And I'm maximizing over the parameters of this model. Or equivalently I can write this as maximize the sum over the log probability.
+44:43
+Here you see Lagrangian. Here is the case. Okay.
+44:56
+Because log is a monotone function. So maximizing the log of something is the same as maximizing something.
+44:59
+And the axion solution is to promote the data to a minimum quantity.
+45:08
+Okay. Questions. Yeah. So there's a very high energy scale.
+45:12
+So the question is does it assume the training data are independent.
+45:19
+So yes, if you buy into this probabilistic interpretation the training examples have to be independent for this factorization to uh to happen.
+45:22
+Um they have to be independent conditioned on x smaller uh, more accurately.
+45:32
+Yeah. Not a whole lot cheaper. One of the key because, uh, first of all, I took over D and now, uh, so the question is, would it be lossy?
+45:41
+Because sometimes the probabilities are very low. Are you worried about numerical precision or something?
+45:54
+Or the like the probability of y given x?
+46:00
+Yeah. Since the graph is either on the range, it is like, uh like higher.
+46:06
+Yeah. When you try to optimize for the training data, which is higher in value as compared to x.
+46:14
+Um, so the question is is it going to optimize, pay more attention to like maybe outliers or examples that are farther away?
+46:22
+Um, it's certainly if you have a example that is like misclassified or and is is very misclassified, then it will pay attention to it.
+46:30
+Um, but that's also sort of what you want, right.
+46:42
+The zero one loss kind of didn't said, okay, well I don't care. I can't do anything about it.
+46:46
+So logistic loss will try to drive down the lots.
+46:50
+Um, I mean, it's not as sensitive to allies or something like the square loss where you have a quadratic kind of blow up.
+46:55
+This is kind of a linear blow up, but there's something to kind of worry about.
+47:00
+Yeah. Okay, so so before I had the probability of, uh, the, the target here and I just take the log and that's the log probability of the target.
+47:07
+Okay. So let's, um, you know, this is maximum likelihood.
+47:19
+I can turn this into a loss function by simply negating it.
+47:24
+Because maximizing a likelihood is going to be the same as minimizing the loss.
+47:28
+So here is my loss function that is called the logistic loss.
+47:33
+Um and this takes an example x y with some parameters theta and it computes the inside.
+47:39
+This is the margin. And the logistic function applied to that margin gives me the remember the probability of y given x.
+47:47
+And then I take the log and I negate it.
+47:56
+And that's the the loss. But neutrinos would be okay.
+47:59
+And in code this looks like this. So I'll just say it again in code.
+48:04
+Um you take an example. You compute the logit. Um, you take that and multiply by the target y, it gives you the margin,
+48:09
+and then you compute the probability of the target by sending it through the logistic function.
+48:20
+And then you take minus log of that. And that gives you a loss okay.
+48:27
+Um and so we can, you know, contrast it with A01 loss which has this kind of very sharp cliff.
+48:34
+The logistic loss looks like this. So again on the x axis I have margin.
+48:42
+And this is the loss that is logistic loss and a few things to kind of point out is one is that as the margin increases, the loss goes down.
+48:47
+And when I'm very much out here, that means remember, high, very high margin means I'm correct and confident.
+48:58
+That means the loss is going to go to zero. Notice that it's not going to be exactly zero.
+49:05
+You can always do better. But you know at some point it kind of doesn't really matter whether it's zero or not zero.
+49:11
+Um, whereas out here anything over here is the the margin is negative.
+49:19
+That means I'm incorrectly classifying this and there's action to take.
+49:27
+Um, and if you look at the kind of the slope of this, this is essentially kind of linear,
+49:31
+which means that it's going to drive the weights in a way that will move the slice down.
+49:37
+Okay. So that's for one example. And if I have a data set, then the training loss is going to be defined as simply, um, you know,
+49:47
+taking computing the losses on every single example in the training data, averaging them and returning the average.
+49:58
+Okay. So that part is fairly standard. The intuition is the following.
+50:05
+Okay. So let me pause there for questions. So I've introduced the logistic loss.
+50:11
+Um through this probabilistic motivation um you could have also just written you can draw some any loss function that looks like this.
+50:16
+And just to go and optimize it there's other loss functions. There's the hinge loss.
+50:27
+Um there's a Huber I guess hinge loss for classification. There's other things you can do.
+50:31
+But the logistic loss is often used primarily because it has this nice probabilistic
+50:36
+interpretation of your maximizing the probability of your labels given your Inputs.
+50:41
+Okay. Questions on logistics of this potential, which gives rise to this.
+50:50
+All right. So now let's go to question three and say how do we optimize this.
+50:58
+Okay let's try to optimize the logistic loss. Let's compute the gradient for one example.
+51:04
+Um so here uh the gradient with respect to W is um going to be, you know, this, this quantity.
+51:11
+Um, I'm, I'm not deriving this.
+51:25
+I'll skip over the derivation.
+51:29
+I think you can maybe, uh, do it in your spare time, but the derivative of the loss is essentially this thing times y times x.
+51:30
+So often you'll see in linear classification is that the gradient with respect to W is always some some scalar times x.
+51:40
+and then the gradient with respect to the bias is just some quantity here.
+51:47
+Okay. Um, and you can kind of also maybe check that.
+51:54
+So what is inside here is, you know, the margin.
+52:00
+And if the margin is um, very large then this thing is so the margin is very large.
+52:04
+This is a very negative number. This is going to go to zero and therefore the gradient will be zero.
+52:15
+Okay. So that's just a sanity check. Um, let me actually kind of, uh, skip over this code.
+52:21
+I think you can look at it if you, if you want. Um, but, you know, you can implement the gradient of the loss function.
+52:29
+Um, this is done kind of by hand, but you can also use the computational graphs that we, uh, looked at last lecture.
+52:37
+Okay. So now we have the we can compute the gradient of the training loss.
+52:45
+Um and now we do gradient descent. Okay.
+52:52
+So in gradient descent oops. This is in render.
+52:57
+Um we're trying to minimize the training loss.
+53:01
+Um, there's a learning rate ETA which specifies how fast we want to drive.
+53:06
+And we just repeatedly update the parameters in the direction of a negative gradient.
+53:11
+So you take your parameters theta, you compute the gradient and you subtract eta times that.
+53:16
+Okay. So I get my data. Here's my params.
+53:23
+I'm going to use a learning rate of one I guess just for this example because it works, but generally use a lower learning rate.
+53:27
+Um, and then I'm just going to kind of step through it.
+53:36
+And you can see over time that the loss is function should be going down.
+53:39
+Um, and also the gradients should be getting smaller and closer to zero and the weights should be changing in some some way.
+53:47
+Okay. Let me just skip down here and. Hold on.
+53:59
+Um, I can't really see for some reason.
+54:06
+Oh, there we go. Okay, so this is what the learning curve looks like.
+54:11
+The loss goes down across the number of steps. It's pretty smooth.
+54:16
+Um, and at the end of the day, after all this, here is a new, uh, classifier that we've learned so before.
+54:20
+Remember it got this example incorrect. But now after some learning, it's it's sort of oriented to point in this direction.
+54:31
+And now it has classified all examples correctly.
+54:39
+So notice that the training logistic loss is not zero, because the probability of correct answer is never going to be exactly one.
+54:44
+For that to happen, your weights have to be like infinite. So the grain is never zero.
+54:53
+But you know it's probably smaller small enough.
+54:58
+Um, but you know, the zero on loss is zero.
+55:04
+So and because you only care about the sign as soon as you cross over the from margin less than zero to a margin greater than zero,
+55:08
+then you sort of drop off that cliff and your zero one loss is zero, even though your logistic loss is still non-zero and going down.
+55:18
+Question. Um, once you get to the point where all the margins are positive, um,
+55:26
+technically the line would be the same if you multiply the bias and the weight vector by the same scaling,
+55:33
+and because it wants to make the margins as high as possible with This model just learns to make all of the choices really, really big.
+55:38
+Yeah. So the after the question is after the model basically gets the examples correct.
+55:45
+Like in this case. And you keep on. You can keep on running gradient descent.
+55:54
+And this line is going to keep on getting longer, which means that the logits are going to be big,
+55:58
+which means that the probabilities will be very accentuated. Right.
+56:04
+Given that we know we know the way the line is, we know that we divided everything.
+56:10
+It would still classify correctly. Do we ever start to normalize it to the number?
+56:15
+Can you see that? Yeah. So the question is do you normalize things.
+56:18
+And once we get to deep learning you definitely normalize all sorts of things. And you don't want norms to grow big.
+56:22
+I mean linear classification I don't think it's that big of an issue.
+56:27
+Um, one thing to note is that even if you get to this point, um, your weights are still going to change your decision boundary.
+56:32
+The weights are definitely going to grow, but your decision boundary is also going to potentially shift around maybe like slightly,
+56:40
+but it's and there can be a reason why you still want to push the margin even of 0 to 1.
+56:47
+Loss is zero. You might still want to push your margin higher, because it's like having a safety net.
+56:55
+Like you want to not just be barely correct, but you want to be correct by some margin.
+57:01
+But if you go too far, you could overfit. So there is a sort of like a delicate balance here.
+57:06
+Yeah. Which is a very positive learning rate.
+57:13
+So what do I mean by that? Yeah. So the question is how do you select an optimal learning rate.
+57:19
+This is one hyperparameter that you generally tune.
+57:25
+So you try 0.1. You try 0.3 try 0.03.
+57:29
+And then you train. And then you have a validation set and you see which one works better.
+57:35
+Um, it's. Yeah. Um, fortunately, there's not much of a, uh, you know, principal way to do this.
+57:43
+There are some algorithms, for example, if you this is gradient, but if you use algorithm like atom,
+57:50
+then it'll be, um, you might have to do less tuning of your learning rate.
+57:56
+Certain types of models that you have to do less tuning.
+58:00
+But there's always some amount of like you know, fiddling that you have to do the optimizer step by step.
+58:03
+So yeah, how many steps do you take? It's again another hyperparameter that you might step.
+58:13
+For large models often it's like how long do you want to wait.
+58:20
+Um, essentially you can always also monitor the loss, um, as you, as you go along and see if it's like,
+58:24
+yeah, it looks like it's basically done, then you can stop it early.
+58:32
+Average overall. Yeah. Okay, let me move on.
+58:36
+Do you have a okay. Maybe I'll take that question later. All right.
+58:42
+So we have finished binary classification. Um, we define a hypothesis class of linear classifiers.
+58:46
+We define the zero one loss. That kind of didn't work for optimization, but we defined the logistic loss.
+58:53
+And we can do gradient descent on the logistic loss. So great.
+58:58
+So now I'm going to talk about a few extensions um of based on the same machinery here.
+59:02
+So the first is multi-class classification. So far we've only considered a case where y is either plus 1 or -1.
+59:08
+Um, but in other cases where you want to predict, let's say this, um, you know,
+59:15
+a digit for digit recognition or image label, there might be 1000 image labels or you want the distribution over words.
+59:21
+Um, you know, k is often greater than two. So in binary Reclassification.
+59:30
+We just had a single logit for a given input, and that logit, the sine of that logit is the predicted class.
+59:36
+Okay. So um, and one minus the probability of that, um, that um so sorry, the logit, if you send it through a logistic function,
+59:46
+that's a probability of positive and one minus that is the probability of negative.
+59:57
+So for multi-class um that we can't squeeze, you know, a distribution of a k labels from a single number.
+1:00:03
+So what we're going to have to do is we're going to define a weight vector for each class.
+1:00:13
+And then for each class we can compute a logit and then turn those logits a vector of logits into a distribution.
+1:00:17
+Okay. So here is what parameters we're going to look like for multi-class classification.
+1:00:25
+Now the weights are is a matrix. Now where the number of rows is, the number of classes, and the number of columns is the number of dimensions.
+1:00:30
+So you can think about this weight matrix as a bunch of rows, one for every class.
+1:00:40
+And the bias is also a vector. Now we have one bias for every class okay.
+1:00:45
+So we have my input. And here I compute the logits which is the product between this matrix and this vector.
+1:00:53
+That gives me a vector of logits one for every class.
+1:01:02
+And in math what this looks like is I have a bunch of weight vectors bias, and the logit of every class is wq x plus pq.
+1:01:07
+Okay. So now the question is how do I turn these logits into a probability.
+1:01:17
+So um, spatial resolution for a binary case.
+1:01:22
+Remember the logistic function was taking a single logit and mapping it to zero one.
+1:01:27
+So the logit softmax function is essentially a generalization of that to handle multiple classes.
+1:01:32
+So I'm going to have a vector of logits zeros zero through z k minus one.
+1:01:38
+And then I'm just defining the softmax function which returns a vector.
+1:01:45
+But its kth element is e to the kth logit divided by this normalization constant, which is the sum over all the classes of e to that logit.
+1:01:52
+Okay, so let's do a kind of example in code. So suppose I have logits one minus one and zero the softmax function.
+1:02:05
+Exponentiate each of them. And then I'm going to just divide um each of these by the sum here okay.
+1:02:14
+And then that's my distribution okay.
+1:02:25
+And because I'm dividing by the sum. By construction, this is a distribution.
+1:02:30
+So you can think about this as sort of the laziest way to take a bunch of numbers and give you a distribution.
+1:02:37
+It's like, okay, I have this number. Um, probabilities have to be can't be negative.
+1:02:42
+So I'm just going to exponentiate and then oh shoot, they don't sum to one.
+1:02:46
+Let's just make them sum to one by just normalizing it.
+1:02:51
+Okay. Um, so one kind of fun fact is that if you have some bunch of logits and you add the same number to each logit,
+1:02:56
+it actually doesn't change the, the probability. Okay.
+1:03:09
+Um, and this is because if you think about this expression, you add a number here.
+1:03:16
+It's just like multiplying every e to the something with a constant.
+1:03:24
+And all the constants kind of cancel, and this is a trick that is used sometimes to you can sort of shift everything around for numerical stability.
+1:03:29
+So I'm not going to get into that. But there are reasons why you want to do that. Okay.
+1:03:39
+So now we have the softmax. Um, so I'm going to take some logits, exponentiate them and divide by the normalization factor to get some probabilities.
+1:03:44
+Great. So now let's define the the loss function.
+1:03:58
+Okay. So this is something called a cross-entropy loss. So let me talk about what that is.
+1:04:04
+So the cross-entropy loss. Cross-entropy in general is something that measures the difference between one distribution
+1:04:09
+called the target distribution and another distribution called the predicted distribution.
+1:04:18
+So in math the cross-entropy between a target p and a predicted Q is minus of the sum of p of the various labels labeled times log of q,
+1:04:22
+so p log q is the way to think about it. Okay, so here are some examples of two distributions.
+1:04:39
+And the way to think about what this is doing is that um, this loss is in general we want it to be kind of low.
+1:04:46
+So when the target puts um, a high probability.
+1:04:58
+So if p of something is very high, um, and then but log this, the q of that thing is, is low, then the loss is going to be very high okay.
+1:05:04
+So you can also think about this equivalently as uh instead of having this minus
+1:05:20
+you can think about a log over one over Q so which means that if Q is very small,
+1:05:24
+one over that number is going to be very big, and that's going to be a big loss.
+1:05:32
+There's also some connections to coding um, which and compression which I won't talk about here.
+1:05:36
+Okay. So for this particular target and this particular predicted um, this is in code, this is what you do for cross entropy.
+1:05:44
+Um, you have target times minus log of the predicted.
+1:05:52
+And that gives you some terms. And then the cross entropy is just the sum.
+1:05:56
+Okay. Mastering the audio issue in the back I don't know if.
+1:06:02
+Oh yes. Like I don't know if someone's like Savage. There seems to be like the sound of their mouth.
+1:06:08
+That's the sound of K. Oh. Do you think there is the recording coming out or is it coming from the very back?
+1:06:13
+The gauge couplings are also set. Or is someone finds something.
+1:06:22
+Okay. It's. Okay.
+1:06:27
+Thank you. Okay. Should I keep on going? I'll just keep on going. Okay.
+1:06:32
+All right. So hopefully that isn't too distracting for people.
+1:06:36
+Um. All right. So. Okay.
+1:06:40
+So that's cross entropy and math. Cross entropy in encode.
+1:06:45
+Okay. So this is a general thing from information theory. Okay.
+1:06:49
+So how do we apply this now. Um well the cross entropy is minimized when prediction equals target.
+1:06:52
+And then the cross entropy is simply the entropy of the target.
+1:07:01
+So um, you know, if p equals q then this is exactly the entropy of of p.
+1:07:05
+There is a special case that is worth pointing out, which is if the target is a single label.
+1:07:14
+So I can represent a single label as a one hot vector, which means it's a distribution where I have probability on that particular label.
+1:07:21
+So label two in this or one in this case has probability one, and I have zero on the others.
+1:07:30
+And then suppose my model predicts 0.10.50.4. Um then I can compute the various terms and sum it up.
+1:07:37
+And that is the cross entropy. And notice that all that's going on here is I am just looking at the the log of this predicted.
+1:07:47
+Okay. So if you didn't you know, you don't like to think about cross entropy in the special case where your target is just a single label,
+1:08:01
+which is most of the time in our case, then the cross entropy loss is exactly just the minus log probability of the correct label,
+1:08:09
+which is exactly the same thing that we had in the binary classification setting.
+1:08:18
+Okay. So just to say again, if P, which is the target, puts all its probability mass on a particular class Y,
+1:08:25
+then the the cross-entropy loss between the target and the and the predicted q is minus log q of why predictions contradict each other.
+1:08:35
+And. All right. So now that I've talked about cross-entropy we can define the cross-entropy loss uh for a given example.
+1:08:48
+So here um remember that I have my w x plus b.
+1:08:56
+This gives me the logits for all the classes. I take the softmax that gives me a distribution over the classes.
+1:09:04
+And then I can access the width element which is the probability of that y.
+1:09:10
+And I do a minus log of that. And that's the loss that I incur.
+1:09:16
+Okay. So let's do a quick example in code here. So here's my example um x y and then um I'm going to compute the cross entropy.
+1:09:21
+So here are my parameters. Um I'm going to there's three classes here.
+1:09:34
+Uh first I'm going to compute all the logits for of all these, uh, these classes.
+1:09:41
+I guess I could have also not used the for loop in just a mammal, but anyway.
+1:09:47
+So three, three zero and then, um, I'm going to do the softmax.
+1:09:51
+Um, and that gives me a distribution, um, and that I compute the cross entropy of that loss.
+1:09:57
+And that's going to give me a loss. Okay. We have a lot of ideas.
+1:10:06
+So now given this loss function, we can now apply the same gradient descent procedure to optimize the parameters.
+1:10:11
+So this is kind of a nice thing where the optimization algorithm is sort of modular
+1:10:19
+and independent of what I'm doing here with constructing the loss function.
+1:10:23
+So in multi-class classification, I just had to define my hypothesis.
+1:10:29
+Oops. Um, um, hypothesis class which is defined in terms of my my parameters define the loss function I use cross-entropy.
+1:10:35
+And then I can just apply gradient descent. Okay.
+1:10:47
+So the key parts of this is that softmax is this function that turns logits into probabilities.
+1:10:51
+Cross entropy measures the difference between my ground truth distribution and the predicted distribution.
+1:10:58
+And this cross-entropy loss generalizes the logistic loss to more than two classes.
+1:11:03
+And it's basically the predicted probability of the target class is to gamma gamma numerically.
+1:11:10
+So you might wonder, why do I bother with talking about the cross entropy?
+1:11:18
+Well, in certain cases, let's say you're doing distillation or something where I my ground truth is actually a distribution.
+1:11:22
+Then I can just, you know, the cross entropy loss is doing something more than just picking out the,
+1:11:30
+the probability of a given, um, label energy is conserved quanta of the electromagnetic.
+1:11:35
+Okay. Any questions about multi-class classification? Yeah.
+1:11:42
+How do we get the gradient. So the question is how do you get the gradient of this cross entropy.
+1:11:48
+So I'm not deriving it here. You can derive it by hand by just going through the motions.
+1:11:56
+Or you can just use an auto grad and it will compute the gradient for you.
+1:12:03
+Turns out this sense right on the radio spectrum. Yeah, I told you the galaxy We're surrounded by.
+1:12:09
+Dark matter. Another thing to know is that there's also magnetic fields out there.
+1:12:20
+You might think you can look with the radio telescope or the galaxy and start to see all of this structure, but.
+1:12:26
+And indeed, that's a line of research. Okay.
+1:12:35
+We can follow up offline. All right. So the last thing I want to talk about is remember this question of if I'm classifying text.
+1:12:38
+My input is a string. It's not a tensor. So what do I do.
+1:12:48
+Um, so the short answer is well, convert it into a tensor because that's what all of modern machine learning knows what to deal with.
+1:12:54
+So here's a string. The cat in the hat. So, you know, how do I represent the string as a tensor.
+1:13:04
+And the answer here is you have to tokenize the string into a tensor.
+1:13:12
+And the tokenization is the process where you take a string and you convert it into a sequence of integer indices,
+1:13:17
+and then you represent each index integer as a one hot vector, and a one half vector is a vector, therefore a tensor.
+1:13:23
+Okay, so what is this tokenization business?
+1:13:31
+Um, so I have the string. There are many ways to tokenize.
+1:13:37
+Um, you know, a very simple thing is you say you split this string by a space into words and then convert every word into an integer.
+1:13:43
+So the typical way you would do this is you define some sort of vocabulary which maintains a bijection between indices and strings.
+1:13:54
+So index to string and string to index. And then um, I split the string into a bunch of a list of words and then I call get index on the word.
+1:14:06
+So now basically the vocab constructs this sort of mapping between, um, you know, strings and integers okay.
+1:14:19
+And then given this mapping this sequence of words becomes encoded as 01203 okay.
+1:14:31
+And you can check that zero is the one is cat two is in, zero is the and three is uh hat.
+1:14:39
+Um, you know, you often you might use fancier tokenizer.
+1:14:52
+So in language models when people talk about tokenization generally it refers to something like a bike pair encoding or BP tokenizer.
+1:14:58
+Um there's a line of sight you can check out which allows you to, um, you know, play with how tokenization works.
+1:15:07
+I'm not going to do that right now. Um, and you know, you can check out different tokenizer.
+1:15:16
+For example, the GPT two tokenizer takes the string and maps it into a bunch of other indices.
+1:15:21
+Okay. So. Um, the interpretation here is now we take the string, we have a bunch of indices.
+1:15:27
+And now I'm going to represent each index as a one hot vector.
+1:15:38
+So each index is going to be represented by some, you know, vector in a v dimensional where v is the vocabulary size.
+1:15:44
+Um and so for example uh this the the in sorry.
+1:15:55
+The fourth uh element here is has a value of three.
+1:16:05
+Um, and and if I look at that vector, it's going to be represented by 0001.
+1:16:14
+So the one is in the three position okay.
+1:16:23
+Um, and so I can, you know, do this for all the indices.
+1:16:28
+And I represent this, um, sequence of integers as this matrix.
+1:16:35
+And you can read off. So this is 01203.
+1:16:42
+Okay. So conceptually you should think about, um,
+1:16:52
+a sentence or a sequence of tokens as representing either a sequence of integers or this matrix where the number
+1:16:56
+of rows corresponds to the sequence length and the number of columns corresponds to the vocab dimension.
+1:17:04
+It's a very, very sparse matrix. But so that's why I'm saying conceptually that's what, um, what the mathematical object is.
+1:17:10
+Okay. So in practice you would not store, um, this, you would just store the indices and you can kind of operate directly on the indices.
+1:17:20
+So for example, if you want to take the dot product, um,
+1:17:31
+of this matrix with a particular weight vector, um, so let's just define a random weight vector.
+1:17:36
+Um, what this product is doing is multiplying this weight vector by this matrix.
+1:17:45
+Um, and that gives me this vector which is length is the number of, of, of tokens in my sequence.
+1:17:53
+Or I can just do this and say I have my indices and I'm going to index directly into W.
+1:18:02
+okay, which is going to be much more efficient. So this is what people do.
+1:18:10
+But I just write this because mathematically that's uh, sometimes nice to think about is everything is just mammals.
+1:18:14
+Um, here's another thing that is useful.
+1:18:24
+So often you have a this document, it can be variable length.
+1:18:30
+It could be 20 tokens, it could be 100 tokens. And um, you know, what do I, I want to compress that ultimately into a single classification label.
+1:18:35
+So I want to take that sequence and I want to get it into one fixed dimensional vector.
+1:18:45
+So how do I do this? Um, what is called a bag of words representation is I have each token, remember, as a one hot vector.
+1:18:52
+And I can just represent each text as the average over the token vectors.
+1:19:03
+So. Math. If I have token indices t1 through TL.
+1:19:10
+Then I just take the average over these um, these embedding, not even embedding, but these just like, uh, um, these one hot vectors.
+1:19:13
+Okay. So this is a little handsome for you. Um, or in ops.
+1:19:25
+So. Okay. So let's see if we can kind of um, and you know, interpret that.
+1:19:29
+So matrix remember is a position which is the sequence dimension and vocal by vocab matrix.
+1:19:36
+And what I'm saying is that I'm going to produce a vector which has the same number of dimensions as the vocabulary size.
+1:19:44
+But I'm going to sum over all possible positions except for.
+1:19:54
+Here's the operator I'm going to use instead of sum, I'm going to take the mean, which is a one way to implement this.
+1:19:58
+So now, given the bag of words representation, we can, um,
+1:20:06
+operate on this fixed dimensional vector, okay, by taking dot products with some wave vector.
+1:20:11
+Um, another way you can do this is you can also operate directly on the indices.
+1:20:20
+So remember that, um, you know w indices is equivalent to um, you know, matrix uh at uh w.
+1:20:26
+So I can also just index this, um, and then I can take the mean.
+1:20:40
+So these are kind of two ways of, of computing the same thing.
+1:20:49
+Um, so bag of words representations are pretty convenient because they allow you to
+1:20:55
+take an arbitrary length sequence and reduce it into a fixed dimensional vector.
+1:21:01
+The con here is that it doesn't pay attention to the word order.
+1:21:07
+So dog bites man has the same representation of man bites dog, even though those are semantically very different.
+1:21:10
+But often it's used in text classification where you just want a general gist of what the document is about.
+1:21:18
+And there are ways to, um, you know, make the models a little bit more, um, pay attention to word order.
+1:21:25
+And that's what a lot of modern deep learning and Transformers is about.
+1:21:33
+But this is sort of like you have to kind of understand the bag of words representation to understand,
+1:21:38
+um, you know, kind of Transformers, um, super duper 1978.
+1:21:43
+Um, okay. So the summary here, actually, fun fact is, uh, if you think look at the carefully at the transformer,
+1:21:49
+you'll realize that that's actually also a bag of things if you don't have the positional encodings.
+1:21:57
+Just, um, FYI. Okay. So here the problem was that we had these strings and machine learning needs tensors.
+1:22:03
+So we can convert strings to tensors by first doing tokenization and then encoding each token as a one hot encoding.
+1:22:13
+Okay. So here the tokenization is we just split the string into words and we built up a vocab.
+1:22:24
+But you can imagine more sophisticated ways to do this. And mathematically you can think about these one hot vectors as the representation.
+1:22:31
+But in code often you work with these indices which allow you to not store a giant matrix.
+1:22:41
+Okay. To summarize today we talked about linear classification.
+1:22:49
+And here we're basically taking the machinery of linear functions and mapping them onto one of either two or more than two choices.
+1:22:53
+We talked about the zero one loss, which is the thing we kind of care about and report in our papers often,
+1:23:04
+but it leads to zero gradients almost everywhere.
+1:23:10
+So we went to the logistic loss, which has this nice probabilistic interpretation as the minus log probabilities of the correct answer.
+1:23:14
+And this leads to nonzero gradients, which we were happy about.
+1:23:24
+Then we saw the extension to multi-class classification, where we have one logit per class,
+1:23:28
+and you can convert these vector of logits into a soft probabilities via the softmax function, which generalizes the logistic.
+1:23:33
+And then finally we saw that we can handle text too, because you can tokenize and convert the tokens into indices.
+1:23:41
+Okay. So that concludes today's lecture. Next week we will venture into deep learning, which will be exciting and also terrifying in some ways.
+1:23:51
+Okay. What would happen if Fermi did could catch the next black?
+1:24:01
