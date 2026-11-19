@@ -1,21 +1,39 @@
-"""Install a complete local preview without rebuilding timestamps or the lecture index."""
+"""Install a complete local preview as the extension's saved explanations: extension/data/explanations/<lecture>.json.
+
+The extension looks the bundle up by lecture name and shows it only when the current notes match its
+source_hash (or one of compatible_source_hashes). Timestamps live separately in the ingest pipeline's mapping files.
+"""
 import argparse
 from pathlib import Path
 
 from .bundle import preview_bundle
 from .import_outputs import verified_run
-from .store import fingerprint, read_json, source_hash, write_json
+from .store import fingerprint, read_json, write_json
+
+
+def check_installable(artifact, allow_unreviewed_preview=False):
+    """The checks a bundle must pass before the extension ships it (formerly in extension/tools/build_data.py)."""
+    checked = dict(artifact)
+    if checked.pop('artifact_id', None) != fingerprint(checked):
+        raise ValueError('Explanation artifact hash mismatch')
+    if artifact.get('schema_version') != 1 or not artifact.get('private_demo'):
+        raise ValueError('Unsupported explanation bundle')
+    if not isinstance(artifact.get('source_hash'), str) or not artifact.get('file') or not artifact.get('lines'):
+        raise ValueError('Explanation bundle has no source identity or lines')
+    if artifact.get('publication_mode') == 'unreviewed_private_preview':
+        if not allow_unreviewed_preview or not artifact.get('preview_authorization_hash'):
+            raise ValueError('Unreviewed preview requires explicit opt-in and authorization record')
+        if artifact.get('quality_review') != 'not_completed' or any(v.get('review_status') != 'unreviewed' for v in artifact['lines'].values()):
+            raise ValueError('Preview must not claim quality review')
+    elif not artifact.get('decision_hash'):
+        raise ValueError('Explanation bundle has no reviewed decision')
+    return artifact
 
 
 def install(run, output, extension_data, authorization, arm='C'):
-    from extension.tools.build_data import attach_explanations
-
     run, output, extension_data = map(Path, (run, output, extension_data))
     manifest, prepared = verified_run(run)
     lecture = prepared['lecture']
-    data = read_json(extension_data / f'{lecture}.json')
-    if source_hash(data['source']) != prepared['source_hash'] or data['file'] != prepared['file']:
-        raise ValueError('Extension source differs from the validated explanation source')
     destination = extension_data / 'explanations' / f'{lecture}.json'
     old = read_json(destination) if destination.exists() else None
     if old:
@@ -28,8 +46,6 @@ def install(run, output, extension_data, authorization, arm='C'):
             if key in old:
                 artifact[key] = old[key]
         write_json(output / 'previous-installations' / f"{lecture}-{old['artifact_id']}.json", old)
-    elif data.get('source_hash') == artifact['source_hash']:
-        artifact['compatible_source_hashes'] = data.get('compatible_source_hashes', [])
     requests = [r for r in manifest['requests'].values() if r['arm'] == arm and r['replicate'] == 0]
     full = all(set(r['allowed_caption_ids']) == set(prepared['captions']) for r in requests)
     if manifest.get('protocol')=='expert_notes_v1':full=manifest['method']=='full'
@@ -49,12 +65,9 @@ def install(run, output, extension_data, authorization, arm='C'):
         row['search_basis'] = 'full_transcript' if full else 'selected_lecture_facts'
     artifact.pop('artifact_id', None)
     artifact['artifact_id'] = fingerprint(artifact)
+    check_installable(artifact, allow_unreviewed_preview=True)
     write_json(output / f'{lecture}.json', artifact)
-    # attach_explanations writes only the sidecar. The existing lecture JSON and
-    # lectures.json remain untouched, including source compatibility and alignment.
-    attached = attach_explanations(data, output, extension_data, True, True)
-    if attached != data:
-        write_json(extension_data / f'{lecture}.json', attached)
+    write_json(destination, artifact)
     return artifact
 
 

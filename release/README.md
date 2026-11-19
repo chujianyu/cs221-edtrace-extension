@@ -36,7 +36,6 @@ Expect all passing. The JavaScript matching test needs `node`; without it, that 
 
 **2. The extension**
 1. `chrome://extensions` → remove the old prototype → **Load unpacked** → choose `extension/`.
-   In its settings (Details → Extension options), tick **Read timestamps from the release pipeline's mapping files** and click **Save**. It's off by default, so the extension behaves as before.
 2. Open https://stanford-cs221.github.io/lectures/?trace=games and click line numbers:
    - an unchanged line, for example **Game 1**: shows a time and a Watch button that opens Panopto there;
    - the Minimax bullet that was edited after the lecture ("…optimality (against π_min)…"): shows the nearest linked line with a note;

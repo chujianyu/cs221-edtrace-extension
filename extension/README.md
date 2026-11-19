@@ -3,8 +3,7 @@
 A Chrome extension for the CS221 lecture notes at `stanford-cs221.github.io/lectures/?trace=...`. Click any line number to open a card with:
 
 - **When it's explained:** the moment in the lecture recording where the professor starts on that line, plus a **Watch from here** button that opens Panopto at that time.
-- **An explanation** with saved expert-style notes on mechanisms, concepts, and relationships, grounded in the code and lecture.
-- **What he says at this moment:** the transcript right there, so you can check the explanation against it.
+- **An explanation** with saved expert-style notes on mechanisms, concepts, and relationships, grounded in the code and lecture (lectures with a saved bundle only; currently `reinforcement_learning`).
 
 The viewer's own click behavior (jumping to that step) still works as before.
 
@@ -12,9 +11,7 @@ The viewer's own click behavior (jumping to that step) still works as before.
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and choose this `extension/` folder.
-3. Open the extension's **Details → Extension options**, or use **Settings** at the bottom of any card. There:
-   - the shipped RL explanations are precomputed and need no API key or running model; optional live fallback has separate settings;
-   - check the Panopto session IDs. Only `reinforcement_learning` is filled in. You can paste the full Panopto URL; the ID is extracted automatically.
+3. Nothing to set up: timestamps, Panopto links and the RL explanations are bundled. The settings page (**Details → Extension options**) lists the linked lectures and holds maintainer mode.
 4. Go to https://stanford-cs221.github.io/lectures/?trace=reinforcement_learning and click a line number, for example 577.
 
 ## Export Panopto transcripts without an API client
@@ -31,7 +28,7 @@ provenance to your configured GitHub repository. This flow does not call Claude.
 
 1. Reload this extension in `chrome://extensions`, then open its **Details →
    Extension options**. You can also use **GitHub settings** in the Panopto export panel.
-2. In **Panopto → GitHub**, set the repository to
+2. Turn on **Maintainer mode**; in **1. Connect GitHub**, set the repository to
    `owner/repository` for your destination repository and keep the
    `codex/panopto-transcripts` branch.
 3. Use the provided link to create a **fine-grained GitHub token**, restricted to
@@ -186,49 +183,25 @@ in a local synthetic browser fixture. For a live smoke test, reload the extensio
 and last caption against the viewer, then verify that the GitHub upload contains
 only the transcript and provenance on the configured branch.
 
-## Mapping files and maintainer mode (release pipeline)
+## Where the data comes from
 
-- **Where timestamps come from** is a setting, **Read timestamps from the release pipeline's mapping files** (`useMappingFiles` in `defaults.js`), **off by default**:
-  - off: the original per-lecture files, `data/<lecture>.json` (described below);
-  - on: `data/panopto/<lecture>.json`, written by the release pipeline (`release/README.md`) and matched to the current notes by exact line text (`mapping_match.js`, rule in `docs/panopto-mapping.md`). Explanations and nearby speech still come from the original files where they exist.
-  - TODO: consolidate on the mapping files, then remove the setting, `data/<lecture>.json`, `data/lectures.json` and `tools/build_data.py`.
-- **Maintainer mode** (settings page) fetches captions of every recording in the course's Panopto folder that `data/panopto/index.json` doesn't list yet. **Send to repo** writes them to `release/inbox/` on the repository connected under **Panopto → GitHub** (same session-only token; the worker sends it), on the branch you choose (default `main`). That starts the `process-recordings` workflow.
+- **Timestamps:** `data/panopto/<lecture>.json` (listed in `data/panopto/index.json`), copies of `release/panopto/` written by the ingest pipeline (`recording_ingest_pipeline/`, `release/README.md`). Each file holds, per recording, the Panopto session and every line's text with its time. Format: `docs/panopto-mapping.md`.
+- **Matching lines:** the current notes (the trace file the viewer itself loads) are matched to the mapping by exact line text (`mapping_match.js`). A line with no entry, such as one edited after the lecture, shows the nearest linked line within 12 lines, with a note. An older recording is used for a line the newest one doesn't cover.
+- **Explanations:** `data/explanations/<lecture>.json` (see below), keyed by line number of one notes version and shown only when the current notes match its source hash.
+- **Maintainer mode** (settings page) fetches captions of every recording in the course's Panopto folder that `data/panopto/index.json` doesn't list yet. **Send to repo** writes them to `release/inbox/` on the repository connected in step 1 (same session-only token; the worker sends it), on the branch you choose (default `main`). On `main` that starts the `process-recordings` workflow, which opens a PR with the new mapping files.
 
-## Lecture-line linking
+## Adding lectures
 
-- **Timestamps** are computed offline by the recommended `alignment/` HMM with step descriptions, hidden-step filtering, and forward-backward decoding. Results are bundled in `data/<lecture>.json`; see [alignment](../alignment/README.md) for evaluation.
-- **Live notes that changed after the lecture.** The extension fetches the viewer's own trace file, diffs its source against the source from lecture day (bundled), and maps each live line number to the line it was during the lecture. Lines edited or added since then are flagged on the card.
-- **Lines that weren't stepped through** (imports, blank lines, `def` lines) show the nearest line that was, with a note saying so.
-- **Explanations** load from the local bundle first. Optional live fallback makes one Claude API call per line from the background worker. The call includes:
-  - the line;
-  - ±6 lines of lecture-day source;
-  - the slide text the line renders;
-  - the transcript from 20s before to 90s after the aligned time.
-
-  Live answers are cached per line.
-
-## Lectures included
-
-`reinforcement_learning`, `games`, `improved_policy_gradient`, `deep_learning`, `backpropagation`, `linear_regression`.
-- **Shared recording.** The last two come from one recording, split at 1:03:30.
-- **Experiment-only folder.** `backprop_linreg` holds both traces joined together for an experiment, and the build skips it.
-
-To add a lecture:
-
-1. Put its `trace.json` (the version from lecture day) and `transcript.txt` in `alignment/data/<lecture>/`.
-2. Add `descriptions.json`: one spoken-style sentence per code or figure step, written by an LLM that sees the notes but not the transcript.
-3. Run `python extension/tools/build_data.py`. It uses the recommended aligner by default; `--no-desc-hide` goes back to the previous one, and is needed if there are no descriptions.
-4. Add its Panopto session ID in Settings.
+New recordings come in through maintainer mode (or the `add-lecture` skill), not by hand. After the pipeline's PR is merged, reload the extension.
 
 ## Prototype limitations
 
-- **API key storage.** The key is stored in this browser's extension storage and sent straight to the Claude API. That's fine for a demo. A real release should call the API through a small backend so students don't need keys.
-- **Bundled course material.** The data files include the lecture transcripts. Keep this repo and any packaged copies private.
-- **Panopto session ID.** The `reinforcement_learning` ID is the one from our notes. Check that it opens the right recording.
+- **Bundled course material.** The explanation bundles quote lecture captions. Keep this repo and any packaged copies private. The mapping files contain no transcript text.
+- **Live generation.** `background.js` still contains the live-generation fallback, but it has no settings and stays off.
 - **Timestamp accuracy.** The known failure modes, such as Q&A tangents and quiet code lines, are in `alignment/experiments/EXPERIMENTS.md`.
 
 ## Saved explanations
 
-Saved explanation bundles under `data/explanations/` are runtime assets and should be committed with the extension. Raw generation exchanges, experimental outputs, and model caches remain excluded from Git. If a referenced bundle is unavailable, the extension uses live generation only when live fallback is enabled in Settings; otherwise it reports that no precomputed explanation is available. Loaded bundles with invalid structure or mismatched source hashes remain errors.
+Saved explanation bundles under `data/explanations/` are runtime assets and should be committed with the extension. Raw generation exchanges, experimental outputs, and model caches remain excluded from Git. The extension looks for `data/explanations/<lecture>.json`; if there is none, the card says no explanation is available. A bundle with invalid structure is an error, and one written for a different version of the notes is withheld.
 
 See [explanations/README.md](../explanations/README.md) for the generation, evaluation, and installation workflow. The bundled RL explanations were generated with local Qwen3 using the full-transcript method for all 559 target lines, with AI-generated/unreviewed labels. Additional lecture evidence below the badge is currently hidden; the evidence remains available to evaluation. Reload the extension and refresh the lecture page after installing a bundle.
