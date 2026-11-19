@@ -1,0 +1,1256 @@
+Okay, let's get started. So today's lecture is going to be about logic.
+5:20
+Um, so you can think about this as a continuation of last time when we talked about Bayesian networks and the idea of reasoning.
+5:27
+But we're going to take this in a kind of a different direction.
+5:37
+So remember our general motivation an agent needs to perceive to reason, act and learn.
+5:41
+And so far we focus on a lot of this class on reasoning, starting with state based models such as search MDPs games.
+5:48
+And then we started looking at Bayesian networks, which was a different reasoning paradigm where we model the world as as random variables.
+5:58
+And this time we're going to, in some ways take a step back, um, because we're going to throw away the probabilities.
+6:09
+But in some ways take a step forward, because we're going to be able to increase the expressivity of the type of reasoning we can do.
+6:17
+So I want to start with a motivating example of for logic.
+6:26
+So here's a math problem. So if a plus b equals ten and a minus b equals four what is a.
+6:32
+Seven. Good okay. We have some logical reasoners in the audience here.
+6:42
+Um so what's the point of this. Of course, you know everyone should know how to solve this problem.
+6:47
+Um, it's a prerequisite. Um, but that's not really the point, right?
+6:54
+I'm sure all of you can solve this. The point is, how do you get a computer to solve these type of problems automatically?
+6:59
+Um, and there's a question of how do you how do you solve it?
+7:08
+Well, certainly you didn't go through enumerate, I hope all the possible values of A and B,
+7:14
+um, instead, you probably did something you learned a long time ago called algebra.
+7:21
+And algebra is an example of symbolic or logical reasoning.
+7:25
+And you know, in this lecture we're going to go through a lot of terms and, um, and concepts, but just kind of keep this in mind.
+7:30
+The ability to solve problems by just manipulating symbols is the essence of doing logic.
+7:40
+Okay. So there's a historical note.
+7:49
+Logic, as I've said before in the class, was a dominant way that people did AI before the 1990s,
+7:54
+but it was problematic because it didn't handle uncertainty, and it also didn't leverage data.
+8:01
+And we have probability and machine learning addressing this. So then why are we visiting it?
+8:08
+Is it still relevant? And one thing, the sliver of a kind of of what, what logic does well is that it has a strength,
+8:15
+which is that it provides expressivity in a compact way.
+8:27
+And we'll see what that means through some examples. We'll probably see more of that next lecture.
+8:32
+Um, so the way to think about logic is as a language.
+8:39
+Okay. So um, there are two things you want to do with a language you want to represent.
+8:44
+Knowledge about the world and you want to reason with that knowledge.
+8:50
+So it might be a little bit weird to think about logic as a language, because as logic is, it's something like you, you do.
+8:53
+But but I think in order to have a very systematic and rigorous way of having algorithms that work in logic,
+9:00
+you kind of have to think about it as a language. Okay.
+9:09
+So if you think about language, the first thing you might think about is, well, why don't we just use words?
+9:13
+Okay. So use natural language. Um, so you can do reasoning and natural language.
+9:20
+You can. Um, this is what language models do. Right. A dime is better than a nickel.
+9:26
+A nickel is better than a penny. Therefore, a dime is better than a penny. So this is pretty sound.
+9:31
+Good reasoning. Um, here's another example. A penny is better than nothing.
+9:36
+Nothing is better than world peace. Therefore, a penny is better than world peace.
+9:41
+Hmm. Okay. So maybe that doesn't quite check out.
+9:46
+So the point is that language is a little bit more natural.
+9:51
+Language is a little bit slippery right. You can't just substitute words and expect things to go on.
+9:55
+And if you study linguistics you'll understand what is exactly happening in the deep structure of language.
+10:02
+That isn't obvious, maybe just by looking at the words. So okay, so what other languages are there?
+10:08
+Well, there's natural languages, um, which are informal.
+10:16
+There's programing languages which are, you're used to, um, Python, C++ and then there's logical languages.
+10:20
+So we're going to look at this first order logic in the next lecture.
+10:28
+Um today will be a kind of building up to that. And there's other logics.
+10:33
+There's a lot of logics like description logic, um, with other funny symbols.
+10:37
+Um, and the way to think about is like programing languages, logical languages have a formal semantics,
+10:42
+but it is closer in some ways to natural language and that it's it's declarative.
+10:49
+Okay, so here are the ingredients of the logic. So here's a picture.
+10:57
+Um, there's hopefully by the end of the lecture this will make sense.
+11:02
+So I just want to point out three things. Each logic code language has a syntax which specifies the set of valid formulas.
+11:08
+Think about a formula as a statement you might make. Um, the logic has semantics which defines the meaning of these formulas.
+11:19
+And then you have inference rules that show you how you can take a set of formulas and derive other valid formulas.
+11:29
+Okay. And these inference rules have to be consistent with the semantics.
+11:40
+Okay. So we're going to I mean, if that was a bunch of abstract nonsense that that might be true, but.
+11:44
+Well, this will all make sense at the end of the lecture. Yeah.
+11:52
+What exactly why, if we're being very abstract about it, I get why semantics makes sense for us.
+11:56
+But why do we need semantics? Can't you just define the language of typographic in the pool?
+12:02
+And it doesn't matter what they like intuitively? Not at all. Yeah.
+12:08
+So the question is why do you need semantics? Can you just define formulas and define some inference rules.
+12:12
+And then you go to town? Um, the reason is that if you care about truth and then you want to make sure that your inference rules are, are good.
+12:17
+And, um, you can always define a bunch of rules, but sometimes you might get contradictions.
+12:30
+And sometimes your inference rules are don't give you all the possible, um, You know, consequences.
+12:37
+And so to be extra sure, you have to define the semantics and reason about that.
+12:44
+So um, okay, so there's a quick, um, no point about syntax versus semantics.
+12:49
+So syntax is about what expressions are in the language, which are grammatical and semantics is what is the meaning of these expressions.
+13:00
+So, um, you know, people probably don't think about this very much, but here are some examples that show why the two matters.
+13:08
+So these are two expressions with different syntax and by the same semantics.
+13:16
+So two plus three the semantics are five.
+13:23
+That's the value of that expression three plus two. The semantics are five.
+13:27
+So they have the same semantics but different syntax. If you do two plus three look at that as a string that is not equal three plus two.
+13:31
+Um now, if these were. Well, yeah.
+13:41
+Anyway, um, so there are also cases where you have the same syntax but different semantics.
+13:46
+For example, it used to be the case that when you did three divided by two in Python you get one and now you get 1.5.
+13:52
+Okay. So this is why syntax is a little bit slippery.
+14:01
+Because unless you're very precise about what the symbols mean, um, you might be doing something that you don't intend.
+14:05
+Yeah. But you in that case, for the difference of syntax and semantics,
+14:12
+because if you're being exact with your syntax, that sort of thing theoretically won't happen.
+14:18
+Can you think of can you think of semantics, just an equivalence relation on the syntaxes?
+14:22
+Can you think about semantics as an equivalence relation on syntax?
+14:28
+That is one of the things that it does. But it does more than that. Yeah.
+14:32
+Okay. So summary so far. Logic, I'm going to argue, enables expressive representations and reasoning.
+14:38
+You should think about it as a language that which is defined by syntax, semantics and inference rules.
+14:45
+So today I'm going to focus on propositional logic which is the simplest logic.
+14:50
+And we're going to develop all the different concepts needed.
+14:56
+In general about a logic. And then next time we're going to talk about first order logic is when it actually gets interesting.
+15:00
+And then there's higher order logics. But we won't really have time for that in this class.
+15:07
+Okay. So um, here's again the picture.
+15:12
+So in order to define a logic I have to tell you what the syntax is.
+15:18
+Then I have to tell you what the semantics is are, and then talk about inference rules and how it connects to semantics.
+15:22
+So let's start with the syntax. So remember syntax is about what are the valid formulas.
+15:28
+So the way I'm going to define a set of valid formulas is recursively.
+15:34
+So from a base, the base case is I have these things called propositional symbols or atomic formula.
+15:38
+Okay. So these are generally any sort of symbols like P or Q or rain or wet.
+15:47
+Think about these as variable names if you want, as we've discussed in a Bayesian networks.
+15:54
+Now given a bunch of symbols we can build using them by stitching them together using logical connectives.
+16:04
+And here are the five logical connectives in first order logic and or not implies equivalence.
+16:12
+Okay. But these are just symbols. So the way it works is that if you take any two propositional formulas, f and g,
+16:22
+for example, rain and wet, then the following are also propositional formulas.
+16:30
+Valid propositional formulas. So it could be not f, um, not and f and g f or g f implies g f is equivalent to g okay, and nothing else is a formula.
+16:37
+So just like that I've defined the full syntax of propositional logic.
+16:54
+Okay. Given a set of. Propositional symbols, you can recursively build up larger and larger formulas by connecting them.
+17:00
+So here are some examples. So P is a propositional formula or sorry a um a formula.
+17:11
+Yeah. Propositional formula. Um not P is one as well.
+17:18
+Not p or q. P implies q or not p okay.
+17:22
+And if you're wondering what these what is the intuition. Don't worry about that.
+17:28
+This is just like the syntax. These are valid. Um, here are some things that are not proposition of, uh, formulas.
+17:32
+P not Q this is not valid. There's no connective there.
+17:41
+P plus Q plus is not one of the valid logical connectives, uh, p of A or q of B.
+17:45
+There's no parentheses or anything. These are just, you know, uh that should need to be standalone symbols okay.
+17:53
+Okay. So these are the valid set of formulas.
+18:03
+Um, now the next question is what do these formulas mean. Any questions about the syntax so far.
+18:08
+So if I give you a, um, a string, you should tell me whether it's valid or not.
+18:14
+All right. So let's talk about the semantics. So formulas themselves are just strings or symbols.
+18:26
+They don't have any meaning. In order to define the meaning.
+18:34
+I have to introduce a bunch of concepts. So this lecture will be fairly heavy on terminology and notation.
+18:39
+Um, hopefully the concepts won't be that complicated.
+18:47
+So the first idea here is that of a model which represents a state of the world.
+18:53
+So it's unfortunate and a bit confusing that in logic a model, um, is this is synonymous with world.
+18:59
+Um, and whereas a model with machine learning is means something completely different.
+19:08
+But we're going to because this is a logic lecture, we're not doing any learning.
+19:13
+I'm just going to use model to refer to world. And sometimes I'll just use them interchangeably.
+19:17
+So a model or world in propositional logic is an assignment of truth values to the propositional symbols.
+19:23
+Okay. So as an example, suppose we have three propositions symbols a, b and c.
+19:33
+There are two to 3 or 8 possible models.
+19:40
+So here's a model A is false B is false C is false. Here's another model C is true.
+19:44
+And so on and so forth. Okay. Each of these represents a possible state of the world.
+19:50
+This should be very familiar if you think about Bayesian networks, um, where we have assignments as representing possible state of the world.
+19:56
+Okay. So um, now we define an interpretation function.
+20:09
+So an interpretation function is what connects syntax with semantics.
+20:17
+Okay. So formally it's a function that takes a formula.
+20:22
+You should think about this as a statement or a sentence and a model.
+20:27
+Think about it as a world and it returns a value which is either true or false.
+20:31
+Okay, so a picture. Imagine you have syntax over and over here.
+20:42
+Semantics line over here. Here's the set of all possible models or worlds.
+20:47
+And here's a particular world. Here's my statement or formula.
+20:52
+And I'm assessing whether this statement is true in this world.
+20:56
+Okay. So here is an example. So I have propositional symbols a, b or c.
+21:04
+And um I'm going to define this function recursively.
+21:10
+So here's a possible world okay. Oops. Um this possible world corresponds to a is true B is true C is false.
+21:15
+Okay. So that's world. And I'm going to try out different formulas and try to Interpret them.
+21:25
+So here's a simple formula. F equals a.
+21:31
+Okay. So um in the interpretation of A with respect to w is going to be true.
+21:37
+Um because a is true here okay.
+21:47
+So this is the base case. And just to see the code.
+21:50
+So I takes a formula and w it's a recursive function.
+21:54
+And if I say on the formula doesn't have any arguments meaning that it's a propositional symbol,
+21:58
+then I just look up the world with that symbol and I just get the result and I return it.
+22:04
+Okay, so that's the that's the base case. Here is some more interesting case.
+22:13
+So what about not a okay. What is the interpretation of not a with respect to the the worlds here.
+22:19
+Um, so the way to think about it as well. Um, we know that a is one is interprets to one, therefore not A should interpret to zero okay.
+22:28
+And the the function here is now I'm looking at this case is f is a sort of not something.
+22:40
+Um and g is going to be the.
+22:51
+So f is not a and g is um is a because it's an argument of not um, and then what I do here is I'm going to interpret g this returns zero.
+22:54
+Sorry. This returns one. And I'm going to negate it. And that's going to give me a zero.
+23:09
+Oops okay. Or false. All right.
+23:16
+So here's a more complicated example. There's now um a formula which is ad not a B, so not A and B.
+23:21
+Um, okay, so I already did this. Not A is zero, B is one.
+23:31
+This is just kind of the base case. B is true. Um, and then now I have to interpret this, this thing.
+23:38
+So here I, I go down to this case where um f is and g h.
+23:47
+So g is not a, h is b. And I interpret each of the sort of the arguments and then I add it and I get false okay.
+23:58
+Right. The and of zero and one is zero. Okay.
+24:12
+Yeah. So what is the domain is more than two here.
+24:19
+It is only true or false. So not a was Once a delta value of these logits is like say A, b, and C, so not of A would be like one.
+24:22
+For example, we have not of A. We could say because a f of l of a was true, so not of A was false.
+24:37
+So in propositional logic, all the interpretation function always returns true or false.
+24:47
+The interpretation of every single statement is either true or false.
+24:54
+In first order logic we're going to see the interpretation is going to be like an entity or object.
+24:56
+Yeah. Okay.
+25:03
+So here's a final example. Um this is not A and b is equivalent to c.
+25:08
+Um we already computed this subexpression is interprets to zero, C interprets is zero and then zero is equivalent to zero equals zero.
+25:15
+So therefore this is interprets to one. Okay.
+25:25
+So this interpretation function which I've implemented in Python you can go read it is specifying the meaning of propositional logic okay.
+25:32
+What it means to define meaning is to define an interpretation function which takes a statement and a model and tell me is this true or false?
+25:43
+Okay. And it intuitively makes sense, right? We're here, here sitting in the world and someone utters a sentence.
+25:56
+Right. To understand what that meaning is, you have to be able to determine is that sentence true or false in this in this world?
+26:02
+Okay. That's the way you should think about it. Okay.
+26:12
+Any questions about the interpretation function takes a formula a world and returns a truth value.
+26:16
+All right. So now we're going to build up. Um so there's a function.
+26:26
+So recall the interpretation function takes a formula and a model and returns a truth value.
+26:33
+Now I'm going to introduce this other notation which will be handy later.
+26:39
+Um um m of f to denote the models of a formula.
+26:44
+F is basically the set of all models such that, um, interpretation of f and w equals one.
+26:51
+Okay. So the picture you should have remember that for every point here f I f of that point tells me a one or a zero.
+26:59
+And so what I do is I take the set of all possible points where, um, the interpretation function returns one.
+27:09
+Okay. And the way I should think about this is that, you close your eyes.
+27:19
+You don't know what's going on in the world. And then someone says, f that should tell you that you're in one of these worlds.
+27:23
+In general, we don't know which world we're in, right? We don't know fully.
+27:33
+Is this is this hard? Okay. All right.
+27:44
+Something happened. But, um.
+27:48
+So basically what, when people tell you things, it's you can think about it as restricting the set of possible worlds we might live in.
+27:51
+Okay, so I'll walk through a kind of more concrete example here.
+28:01
+So suppose that there's two propositional symbols rain and wet.
+28:06
+Okay. So here's a formula. This formula says it is raining or it's wet.
+28:11
+So rain or wet.
+28:17
+And this function gap models, which is, um, you know, takes a formula and returns all the set of models is um, is is going to do the following.
+28:19
+I'm going to iterate over all possible worlds.
+28:33
+Um, w and I'm going to say is the interpretation of f in that world.
+28:39
+True. And if it is true then I add it.
+28:44
+And if it's not true I don't add it. So I'm going to just accumulate all the worlds.
+28:49
+And I basically see that I have these three worlds and I return it.
+28:54
+Okay. So I can visualize that here. So here's a two by two which represents the all possible worlds given my little example here.
+29:00
+So here's it's not rainy not wet. Here is it's raining.
+29:11
+It's wet. Here is it's not raining and it's wet. Okay.
+29:14
+so this formula, rain or wet, is true in these three worlds.
+29:19
+And therefore the models of this formula is everything that's shaded here.
+29:25
+So if I tell you close your eyes and I tell you it's raining or wet.
+29:33
+Okay. So that means you know that we're in one of these squares, but we're definitely not in this one, right?
+29:38
+Okay, here's another example. So if I tell you it's raining and wet, then there's only one model here for which this formula returns true.
+29:49
+And that is this one. It's raining and wet. Okay.
+30:02
+So what we've essentially done is we use a very small formula to compactly represent a potentially large set of models.
+30:11
+These are very small, but imagine you had 100 propositional symbols.
+30:23
+The total number of models is 2 to 100, and with a very small formula you can carve out like an exponential number of possible models.
+30:26
+So the point of logic is you can express big things with small things.
+30:36
+That's sort of expressivity in in a certain sense.
+30:41
+Okay. Any questions about this Em function. What the models of a formula is.
+30:46
+Yeah. So to clarify, the M function contains all the worlds such that the interpolation function is true.
+30:55
+Yes. Yeah m of f is just defined in terms of I.
+31:03
+So I is the recursive thing that we looked at. M is just a sort of a summary where I'm looking at only the W that for which this is one.
+31:11
+Okay, now let's move on. Um, in some sense I've already defined this semantics,
+31:24
+but here what I'm trying to do is build up more intuition, um, towards how you would kind of use logic.
+31:29
+So here's an idea of a knowledge base. A knowledge base is a set of formulas.
+31:37
+And think about it as a set of facts that you add to over time.
+31:42
+Um, someone tells you a formula you put in your knowledge base, someone else tells you a formula, you put it in your analogy.
+31:48
+It's just your a bag of facts. Okay, so the semantics of a knowledge base are the models that satisfy every formula in the knowledge base.
+31:53
+Okay. So these are the the possible worlds.
+32:06
+Um, given all the knowledge we have. So here's an example.
+32:11
+rain and wet. Sorry. Rain is and wet are two symbols.
+32:15
+Suppose my knowledge base contains two formulas. Rain and rain implies wet.
+32:21
+Okay, so the models of this knowledge base is the intersection of the models of its formula.
+32:28
+So here are the models for rain. It's this one.
+32:35
+It's raining I don't care about what's happening with wet. And then I have rain implies wet.
+32:39
+So this is a good thing to remember. If you see rain implies wet.
+32:46
+It's sort of this like, um, you know, three, three square thing because it could be not raining, in which case it doesn't really matter or, um, wet.
+32:50
+And then when you intersect them, you get this square.
+33:05
+It's raining and wet. Okay.
+33:10
+So, Um, one other thing you might notice is that this semantically a knowledge base is equivalent to the conjunction of these formulas.
+33:12
+So, um, I had the knowledge base up here be two formulas rain and then imply rain implies wet.
+33:23
+But equivalently, I can think about it as one formula where it's just rain and rain implies wet.
+33:30
+So knowledge base technically is a set, but I should think about it as a conjunction or a and of all the the formulas in that set.
+33:38
+And you can see that if I take this formula in I, um, get the models of it.
+33:48
+It's the exact same. Yeah.
+33:55
+Is it incorrect to think of these in terms of truth tables? Uh, they are kind of different representations of the same.
+33:59
+So the question is, is this basically a truth table? It is a table, but it's the truth table is when we looked at Bayesian networks,
+34:07
+every row is a possible assignment to all the variables and then a probability, or in this case it might be like a one or a zero.
+34:16
+Here I'm just this is more like the tensor behind the probability table.
+34:24
+I'm just looking at a visual representation of the states.
+34:29
+Yeah. Okay.
+34:36
+Any questions about knowledge base. It's not a terribly deep concept, but it's a hopefully a nice intuitive one to have.
+34:40
+Okay. So now three more ideas here of entailment contradiction and contingency.
+34:49
+So remember a knowledge base is the things you know.
+34:56
+Um over time you will add more facts to your knowledge base okay.
+35:01
+So you, you add a formula, which is a new fact.
+35:08
+And so your knowledge base is growing. Your knowledge is growing. But what this is doing is it shrinks the set of models.
+35:13
+Right. Because remember the models of KBA, Union F is kind of the intersection of these.
+35:23
+And if you take the models of KB and you intersect it, then you get you can only shrink the set of models okay.
+35:29
+And this makes sense because as you gain knowledge, as you get more formulas,
+35:38
+you're sort of narrowing down the set of possible worlds you might be in.
+35:42
+Okay. So here is well, yeah.
+35:49
+If we look at that thing that set the model of the union is the intersection of the models.
+35:55
+What it says is um, model A or model B is model A and B, basically.
+36:01
+Yeah. If you turn a model into a knot symbol, then that becomes the mortgage laws.
+36:08
+So if there are any relation, can you think of model U and intersection as not and and or and actually make a whole logic out of them.
+36:14
+Um okay. There's a lot there. So the question is, um, you know, the models of A and B is the models of a union.
+36:25
+Um, sorry, intersect models of B, and that sort of looks a little bit like De Morgan's.
+36:36
+It's not quite because you don't have the, um, you don't have the knot there.
+36:43
+Um, if you replace the word ab with not and you replace it.
+36:48
+Yeah. I mean, so does that mean that M is not in some sort of fundamental way?
+36:52
+Or is that too much of a stress? I mean, there could be some deeper thing here.
+36:58
+I'm not aware of it. Um, but that's an interesting thing to look at.
+37:03
+Um, okay. So I'm going to define this, uh, helper function, which is basically m of a knowledge base.
+37:10
+This gap models I converted this set of formulas into, um, a formula, and I get the formulas.
+37:18
+Okay, so there's a question here. Suppose I know knowledge I have knowledge KB is a set of facts.
+37:25
+And then someone tells you f okay.
+37:34
+So there's a question of what happens. So there's three possibilities here.
+37:38
+One is entailment. Um so knowledge base entails f um.
+37:44
+And what this means is that, um, you know, the models of the resulting knowledge base with F is the exact same as the models of the knowledge base.
+37:52
+Okay, so the intuition here is that F adds no more information.
+38:09
+So these are all the models. And over time you're trying to shrink the model.
+38:15
+So the models of F is this superset. Then when you intersect it back you get exactly the same thing.
+38:18
+So that is entailment. That means you don't really need f.
+38:26
+It doesn't tell you anything new. Okay. So here's an example.
+38:29
+So um, rain and rain implies what.
+38:34
+Um, if I look at the knowledge base, um, of, of KBE and look at the knowledge base of KB plus F, these are exactly the same thing.
+38:39
+So, um, this knowledge base entails the formula.
+38:53
+Okay. So here's another case.
+38:59
+Um, The knowledge base could contradict F.
+39:04
+So what this means is that you add the formula to your knowledge base, and you look at the models and it's empty.
+39:08
+So that means f is not compatible with f. So here's the models of F I think I'm over here.
+39:16
+And then someone tells you some fact that says, oh, we live over here and there's no intersection.
+39:21
+So rain and wet contradicts not wet.
+39:29
+So here's the old models of models of KBE models of the resulting thing.
+39:33
+And that's empty okay. So that's a contradiction.
+39:41
+Which kind of makes sense here. Um, so the third case is everything else.
+39:45
+It's called contingency. So F is contingent with respect to knowledge base.
+39:53
+If the resulting set of models is neither empty nor is it the original.
+39:58
+Okay, so this is an interesting case where the set of models get shrunk but not to zero.
+40:06
+Okay. So I'm, I think I'm over here somewhere and someone utters a sentence and says, we're over here.
+40:14
+And then what you end up with is the intersection. If you believe them and and say, okay, now I know I'm somewhere in here.
+40:21
+So the contingent of if you know that it's raining and someone tells you it's wet, then, um,
+40:33
+then this resulting is neither empty nor is it equal to old models, and therefore it's a contingent.
+40:43
+So this is an interesting case where, you know, um, it's not vacuous and it's not contradictory.
+40:51
+Okay. Questions? Yeah. Why is this case and the previous not treated as a union where they're treated as intersectional?
+41:01
+Why is this case in a previous case treated as a union? You mean this union?
+41:09
+You're good talking in terms of intersection for both of these cases and saying yeah, intersection is a null set.
+41:14
+So it's a contradiction. Or intersection is a smaller area.
+41:22
+So it shrinks but not fully. Yeah. But why don't we talk about these in terms of union.
+41:26
+Oh yeah. So y intersection is union. So the union happens on the set of facts.
+41:32
+Right. As you grow knowledge you get more facts. You list them. There's a lot of them.
+41:38
+Right. But the semantics is the models and that gets intersected.
+41:42
+So remember the set of models of the knowledge base shrinks.
+41:48
+Ideally as you um, as you add more facts because the set of models is the size of that set is your uncertainty.
+41:51
+If you don't know anything, you have to say, okay.
+42:00
+I could be in any world and it's all models. And the more you say, the more it shrinks to the point where maybe if you're if you're lucky,
+42:04
+you basically get down to one model, which I guess generally doesn't happen, but it could.
+42:11
+Okay, there's kind of a neat relationship between entailment and contradiction.
+42:20
+So knowledge base contradicts F. If knowledge base entails not f okay.
+42:24
+So both of these are kind of extreme examples and they're sort of inverses of each other.
+42:33
+Okay. So to kind of summarize. So the idea is that you start with a knowledge base.
+42:39
+This carves out a set of models. And then use someone tells you F and that if you just naively kind of update that you will get okay,
+42:45
+here's my new set of models, which is no larger, And you can talk about how the set of models changes.
+42:56
+Entailment means that there is no change. You didn't learn anything.
+43:03
+Contradiction means that the resulting set is empty and you say, wait a minute, something's wrong here.
+43:07
+And then contingency is everything else. Yeah.
+43:14
+What's the mental image you have included in computations or relationships?
+43:20
+What is the relationship between entailment and contradiction?
+43:26
+How do we visualize it? Um, how do you visualize the relationship?
+43:31
+So I think okay, if you look at contradiction here and in entailment.
+43:37
+So, um, think about this as so this is the model as a path,
+43:43
+which means that everything outside this is not models of not f in particular that will sort of surround um models of KB,
+43:49
+which is this picture over here, entailment. So you think about this as like kind of flipping and you end up with that.
+44:03
+Okay. So let's let's move on. Um, so now we have this idea of a knowledge base entailment contradiction.
+44:15
+Um, we can do some fun things with the knowledge base.
+44:23
+Okay. So suppose you have a knowledge base. Um, you okay?
+44:27
+I have my helper function.
+44:33
+Um, you can ask questions, which I'm going to denote as ask a formula, or you can tell a knowledge base, new statements okay.
+44:35
+And this is again kind of building an intuition. So what are the possible responses.
+44:44
+Um, the responses to each of these requests depends on the.
+44:51
+relationship between the knowledge base and your formula. So let's start with ask.
+44:58
+So I'm going to ask a yes or no question to a knowledge base.
+45:03
+And there's three possible responses. Yes no or I don't know.
+45:07
+Okay. So suppose that it is raining. And what. And I ask is it raining or wet.
+45:12
+So what should the answer be. Yes.
+45:19
+Okay so let's see. So rainy and wet or rainy or wet gets intersected.
+45:25
+So you end up with the same thing. The, the basically the model is then change.
+45:32
+So knowledge base entails F and you return. Yes. And this is a strong yes in logic so far.
+45:37
+It is like absolutely sure it's not like yeah probably yes.
+45:44
+There's no probability this is absolutely true. Um what about is raining.
+45:47
+Sorry it is wet and not raining. And I ask.
+45:56
+Is it raining? So what is the answer here?
+46:00
+False. And what is the type of relationship between knowledge base and contradiction?
+46:06
+Okay. So let's check it out. So here's old models. New models end up with the empty set.
+46:13
+And then that is a no. Okay.
+46:18
+All right. So in the third case if it's raining and then I say is it wet.
+46:23
+So here's all models here's new models. Um, and it's the third case is I don't know.
+46:29
+Okay. So contingency maps onto I don't know because you could remember you're in a world you could be here or you could be here, right?
+46:38
+If you were here, then it's true. If you're here, it's not true. So if there's a split, then you say, I don't know.
+46:49
+Okay, so here's tell. It's sort of the same idea, except for you're mutating the knowledge base and you output a different string.
+46:59
+So there's three possible responses. I already knew that.
+47:07
+I don't by that I learned something new. Okay. So suppose it's a it's raining and if it's raining it's wet.
+47:11
+So rain implies wet. And I tell the knowledge base wet.
+47:21
+It's wet. Okay. And what you the the I guess the AI system will look at old models.
+47:27
+It will say here's a new models and it will say I already knew that.
+47:37
+It didn't learn anything. Okay. Um, so what about if it's raining and wet and I tell it, it's actually not raining.
+47:42
+Um, then you end up with an empty set, and then you say, I don't buy that.
+47:56
+Okay. So it's basically it's all the same entailment contradiction or contingency.
+48:02
+There's just a little bit more sass here. Um, okay.
+48:08
+So if it's raining and then I say it's not wet, then, then the old models and the new models are non-trivial.
+48:12
+Kind of related. This is not empty. This is not old models. And then therefore I say I learned something new.
+48:25
+Thank you very much. Okay.
+48:31
+So summary ask queries a knowledge base with yes or no questions.
+48:40
+Tell adds new information to a knowledge base and in both cases the response could be Entailment.
+48:45
+If you're asking a question that's. Yes. And tell is.
+48:52
+I already knew that contradiction. Um ask would return no and tell returns.
+48:55
+I don't buy that and contingency I don't know or I learned something new.
+49:03
+Okay. Any questions? If if lies has always been my A is a bidirectional language.
+49:10
+Sorry. If A implies B, then then B does not always imply A.
+49:20
+Those are different formulas or different syntax and also different semantics.
+49:26
+And if you need to be convinced, you can draw out the set of models for the two of them and see that they're different.
+49:31
+Okay, so let me just take a brief digression and connect this to Bayesian network.
+49:41
+So recall a Bayesian network Has a joint distribution on a set of variables.
+49:46
+So my variables here are rain and wet. And I have for every joint assignment some probability okay between 0 and 1.
+49:52
+So this is basically you can think about as related to propositional logic with a mapping of terminology.
+50:01
+So before we call them random variables and now we call them propositional symbols.
+50:12
+Um we call them assignments before.
+50:18
+And now they're called models or worlds.
+50:22
+And if you look at what we did with probabilistic inference, we were asked conditioning on some evidence and looking at the probability of a query.
+50:27
+And now in this language we have evidence is what we talked about as a knowledge base.
+50:36
+Query is a former formula that we asked about. And so when you do something like rain given what equals one.
+50:42
+What you're doing basically is you tell wet and then you ask rain.
+50:50
+Okay. So there's a kind of a neat, um, isomorphism here.
+50:55
+And the key difference is that in Bayesian networks, uh, query and evidence were simple assignments to the variables.
+50:59
+So we only condition on rain equals one, white equals zero.
+51:08
+And so on and so forth. And propositional logic, these are arbitrary formulas you can condition on rain and wet or snow rain and not snow for example.
+51:12
+So it's a little bit more kind of interesting um expressive.
+51:24
+So here is a way to also connect the conditional probability.
+51:30
+You can actually generalize the Bayesian networks and uh and probability using propositional logic as follows.
+51:36
+So what is the probability of a knowledge base?
+51:47
+Is the probability over all possible worlds in the models of this knowledge base of the probability of that world.
+51:50
+Okay. So that's the probability of the knowledge base. Um, and the what's the probability of the knowledge base with f.
+52:00
+This is just the you're looking at the set of worlds that are, um, that are uh, I guess like in the models of this expanded knowledge base.
+52:10
+And then f a given knowledge base is simply the, the ratio of the two.
+52:23
+Okay. And then this provides you a number between 0 and 1, which generalizes the yes no, I don't know responses.
+52:30
+So if this is zero remember this. That means this numerator is zero.
+52:36
+Probability of zero. This happens when. This can happen when this is a sort of empty set.
+52:41
+Probably an empty set is zero. And then if the numerator equals the denominator.
+52:48
+So these are the if this. These are models are the same. Then you get one.
+52:54
+And then otherwise you get some number in between. And you say I don't know.
+52:58
+Yeah. Why do we use the union instead of the intersection to the third expression.
+53:03
+Why do you use the unions of the intersection? So if you see knowledge based and formulas, you always union them.
+53:10
+Um, yeah. Yeah.
+53:17
+And then if you see models, uh, if you're operating on models, you intersect.
+53:21
+Okay. Um, let me go on.
+53:31
+So final thing I'm going to say about the semantics at this point is, um, I haven't told you how to solve anything yet.
+53:35
+Right? This is all definitions. So what are the algorithms?
+53:48
+Um, so, you know, so far the apps can tell are implemented in terms of entailment, contradiction and contingency.
+53:51
+So how do you implement these checks. So you could go in enumerate all the models.
+54:01
+But that is um pretty expensive.
+54:08
+So you don't want to do that. Um so to make some progress, what we are going to do is to reduce each of these three options into a single operation,
+54:12
+two calls to a single operation that makes this operation fast. Okay. And this operation is called satisfiability checking.
+54:24
+So I'm going to define, say a knowledge base is satisfiable if the set of models is not, uh, empty okay.
+54:31
+That means that knowledge base is sort of self-consistent. There is at least one possible world that is is true given the knowledge base.
+54:40
+So now let's reduce, um entailment contradiction contingency to satisfiability.
+54:51
+So what we're going to do is we're going to call this satisfiability checker on the expanded knowledge base with F.
+54:59
+If I'm not satisfiable then I'm going to say this is a contradiction right.
+55:09
+That means assuming knowledge base was already satisfiable if I add f and now it's not satisfiable, that means there's a contradiction.
+55:15
+But if it is satisfiable, then I don't.
+55:23
+I mean, it could be it's not a contradiction, but it could be entailment or contingency.
+55:28
+So it can't literally reduce this three way, uh, decision to a single call because, you know, three is larger than two.
+55:34
+Um, but I can make another call so I can say, um.
+55:44
+Recall that the knowledge base entails f if KB contradicts not f.
+55:49
+Okay. So something same and I made before. So I'm just going to call the satisfiability checker on KB union with not F.
+55:55
+So I'm going to try F first. And I'm going to try not f first. And if this is not satisfiable then I'm going to return entailment.
+56:04
+Okay. So this is kind of analogous to proof by contradiction right.
+56:13
+So I'm going to assume that it's actually proof by you know for sake of proof by contradiction, assume not f.
+56:18
+And if you derive a contradiction then f must hold. Okay.
+56:25
+So here's a decision tree. So first you check if, um you put in not f here if this is not satisfiable, then you say it's entailment.
+56:32
+If it is satisfiable, then you try the other way, you try f and if that is not satisfiable, then that's a contradiction.
+56:44
+Otherwise it's contingent. So and contingent is say, yeah, I could go this way or go that way.
+56:54
+That's sort of the definition of contingent. Okay.
+57:01
+So you need two calls to the satisfiability checker because one calling gives you one bit of information.
+57:07
+You have three outcomes. Okay.
+57:14
+So now we have this. All we need to do is do satisfiability checking which turns out to be NP complete.
+57:18
+But that doesn't stop us from coming up with some algorithm.
+57:27
+Um, so model checking is this task of determining whether a knowledge base is satisfiable.
+57:32
+So you're given a knowledge base. You output whether it's satisfiable or not.
+57:40
+Um, I'm not going to talk about the algorithms for doing this.
+57:44
+Um, it's uh, basically based on search, you try a bunch of, uh, I mean, it's an exponential space,
+57:48
+so you just try things, but there's a lot of clever heuristics for how to prune.
+57:57
+Um, and in past lectures, you know, we've talked more about the algorithms, but for now, I'm just going to focus on sort of the interface.
+58:02
+So, um, Z3 is this package which I'm using in this lecture, um, to so far just defined symbols of an and or and everything.
+58:11
+But um, you can also it comes with a really powerful satisfiability checker.
+58:20
+And so you can do things like well you have rain and wet.
+58:28
+Here's my knowledge base. I'm going to create a solver. I'm going to add to the solver, everything in my knowledge base.
+58:32
+And I'm going to just call check. And this is satisfiable.
+58:39
+And if it is satisfiable you can get also a particular model.
+58:45
+It might not be a unique, but it will give you one model that sort of certifies that this is satisfiable.
+58:50
+Okay. And underneath the hood there's various algorithms like DPL which is basically backtracking search with pruning.
+59:00
+And there's also conflict driven clause load lane where as you search you kind of keep track of conflict clauses which helps you prune more.
+59:08
+Okay. So in this little unit I showed you that entailment contradiction contingency can be reduced to satisfiability.
+59:19
+And we are using model checking to compute Satisfiability.
+59:31
+Okay. Questions. Okay.
+59:38
+All right. So we've talked extensively about the semantics right.
+59:51
+We talked a lot about models. And that's all about semantics. Now we're going to take a little bit of a different tack and talk about inference rules.
+59:56
+And remember solving the um a plus B equals ten in your example.
+1:00:07
+Um we didn't do meta model checking.
+1:00:14
+You just did some simple manipulation. Right? You probably just added these two and say okay, two k equals ten plus four.
+1:00:20
+So a is seven. And this is normally what you do for some of these problems.
+1:00:27
+So What is the equivalent of that for propositional logic.
+1:00:33
+So. So I'm going to talk about first something called forward inference.
+1:00:40
+And the idea here is that um I'll go through a simple example.
+1:00:45
+So suppose it's um what is an example of an inference.
+1:00:51
+Um, so suppose it's raining and um, and raining implies wet.
+1:00:56
+Therefore it is wet. So remember the slippery natural language examples before.
+1:01:03
+You know I'm just going to define some rules. And I'm going to represent this as follows.
+1:01:10
+So an inference rule has two parts premises and a conclusion okay.
+1:01:14
+And the premises is a set of formulas that I sort of match on.
+1:01:22
+So if premises then.
+1:01:27
+Conclusion okay. So this inference rule is called modus ponens.
+1:01:30
+Um, and it basically says if I have a propositional formula P and I have a formula P implies q, then that means it derives q okay.
+1:01:40
+So notice that importantly this is not entailment.
+1:01:57
+This is no there's no semantics here. This is just like pure simple manipulation okay.
+1:02:02
+Just like in the equations if I have two valid equations I can add them.
+1:02:08
+And I get another valid equation. That's also another inference rule. So generally an inference rule says I have a set of formulas.
+1:02:13
+And I can conclude or derive another formula. So these operate on the syntax and semantics.
+1:02:22
+So forward inference says, I have a set of inference rules.
+1:02:30
+I have a knowledge base. And then what formal inference does is that it's going to choose a formal set of formulas from the knowledge base.
+1:02:36
+If there is a matching rule, then I get to add g to the knowledge base.
+1:02:47
+So it's an iterative algorithm where I'm sort of thinking about what else is true,
+1:02:53
+what is what can be derived using these rules from the things I know.
+1:03:00
+So we say that the knowledge base derives um f if f eventually gets added to the knowledge base by applying rules.
+1:03:07
+Okay, so here is a quick example. So I have rain wet slippery.
+1:03:19
+And my knowledge base is I know it's raining and I also know general facts about the world if it's rained and it's wet.
+1:03:24
+Also, if it's wet, it's slippery. Okay. And then I'm going to call this function called derive with modus ponens.
+1:03:33
+So this is my knowledge base. It has three facts in it. And what this does is it's going to iterate through the formulas in my knowledge base.
+1:03:41
+Look for ones that have the form p implies q.
+1:03:52
+Okay. So now I have I've picked up rain implies what. And then I'm going to go check if rain and wet are in my knowledge base.
+1:03:58
+Um, and if it is then I can add Q okay, so I have this formula.
+1:04:10
+Rain implies what I look in a knowledge base to see if P exists and also not Q exists, so that means I haven't added it.
+1:04:19
+I don't know cue yet. Then I'm just going to add Q to my knowledge base.
+1:04:30
+Okay, I iterate. Now I have wet implies a slippery.
+1:04:37
+So now I look for is wet. Um, in my knowledge base.
+1:04:41
+Yes it is slippery is not in my knowledge base. Therefore I'm going to add slippery.
+1:04:48
+Okay. And then now rain.
+1:04:55
+Let's see. Implies rain. Wet. Okay. So I'm just going through and checking.
+1:04:59
+Sometimes you have to revisit a rule multiple times because the first time you weren't able to add it.
+1:05:04
+Um, and uh, and so on and so forth until basically you don't make any more changes to a knowledge base, and then you end up with a new knowledge base.
+1:05:08
+Okay. So this is what it means to apply a set of rules to a knowledge base.
+1:05:20
+You get more facts, And add it to this knowledge base.
+1:05:25
+And notice that you can't derive all facts. You know, you can't derive some things like wet, wet, which is good because that's this.
+1:05:31
+Sorry, you can't derive things like not wet, which is good because you know it's not a valid deduction.
+1:05:41
+There's some things like rain implies slippery, which intuitively you think might should be there, but it's not derived either.
+1:05:48
+But anyway, this is just a set of rules. It's pure syntax. Okay.
+1:05:56
+Any questions about forward inference. You have a set of rules.
+1:06:03
+Each rule says if I see some premises in my knowledge base, then I can add conclusion to my knowledge base.
+1:06:06
+It's a very kind of mechanical process. Yeah.
+1:06:15
+So I guess in order, in order to have rain of life slippery, You would need a rule on the inference rule.
+1:06:17
+So then do you need first order logic? So in order to describe transitivity of.
+1:06:31
+Yeah. So the question is like how do you get rain implies slippery. You don't need first order logic.
+1:06:40
+You need a fancier propositional logic rules.
+1:06:46
+Yeah. Because you need rules on the input. Yeah. So um yeah I'll talk about that.
+1:06:51
+Not not today, but next time. Okay. So um, so now we have two kind of ideas here.
+1:06:57
+One is in syntax, we have the idea of a knowledge base proving or deriving formulas.
+1:07:08
+This is a mechanical application of inference rules. We also have semantics which remember going back to interpretation function the models function.
+1:07:13
+And We say that knowledge base entails f if the set of models of KB is equal to the set of models KB Union F, right?
+1:07:23
+That's a semantic notion. So now the big question is what is the relationship between these two okay.
+1:07:35
+And in particular we are going to compare two things.
+1:07:43
+The set of formulas that can be derived from the knowledge base and the set of formulas that you entailed by KB.
+1:07:50
+And what we ideally want is the formulas that are entailed because that's the gold standard.
+1:07:59
+That's truth. So here's a metaphor which might help you remember things.
+1:08:05
+So imagine there is a space inside a glass as the entailed formulas.
+1:08:12
+And water is the right formula. So here is truth.
+1:08:18
+So here is a space of all true or entailed formulas.
+1:08:22
+So soundness is a is a property of inference rules.
+1:08:28
+If the set of derived formulas is a larger than the set of entailed formulas.
+1:08:33
+So that means it sounds everything. Every formula that gets pumped out is actually entailed.
+1:08:42
+So those are all true. That's good. There could be things that you don't reach, but that's not an issue of soundness.
+1:08:49
+Complete means that of course this picture isn't quite accurate.
+1:08:58
+Imagine water flowing out, spilling over the sides.
+1:09:03
+Complete means that the set of formulas that is entailed is sort of covered by the set of formulas that are derived.
+1:09:06
+That means you've generated you can generate anything that's true.
+1:09:16
+You're going to generate. Okay.
+1:09:20
+You could also generate some things that are not entailed, which is bad, but at least you generate the ones that are all there and depending on the.
+1:09:22
+Ideally you want the both soundness and completeness.
+1:09:33
+So you want the whole the truth, the whole truth and nothing but the truth.
+1:09:38
+Okay. So soundness means nothing but the truth.
+1:09:43
+Completeness means the whole truth. Okay.
+1:09:47
+Any questions about this definition of what soundness and completeness means here?
+1:09:53
+You have to imagine I should draw this, but like some water over here. Yeah.
+1:09:58
+How do these relate to classifications? The question is how do they relate to contradictions.
+1:10:06
+So now we're operating on a sort of a different level here.
+1:10:14
+Contradiction is um, Uh, you know.
+1:10:17
+Well, okay. So contradiction is related to entailment.
+1:10:23
+So knowledge base contradicts not f okay.
+1:10:29
+So that means you wouldn't want not f to be added but you want f to be added.
+1:10:34
+Um and then yeah.
+1:10:41
+So that's the relationship between contradiction entailment. And then that entailment defines the gold standard of the glass.
+1:10:45
+Um, and um the what we're doing is comparing an algorithm for trying to generate entailed formulas.
+1:10:52
+Okay. So here is an example. So modus ponens.
+1:11:08
+Remember this, uh, thing that I just spat out?
+1:11:11
+Rain I claim rain if I see rain and I see rain implies wet.
+1:11:17
+That means I'm going to throw wet into my knowledge base. And now the question is, is this sound?
+1:11:21
+Um, okay. So the way you check for soundness is you say, um, look at the models of of rain.
+1:11:30
+Okay, so that's rain. Look at the models of rain. Implies what?
+1:11:42
+That's this. You intersect them. That gives you this, um, this lower right.
+1:11:46
+And is this a subset of models of the conclusion?
+1:11:51
+And the answer is yes. So therefore modus ponens is sound.
+1:11:59
+Okay. In other words, if you have these in your knowledge base, that means you're already committed to being in that lower right square.
+1:12:11
+So therefore if someone says what that's not any more information.
+1:12:21
+So therefore what is entailed. So this this rule is sound.
+1:12:27
+So what about this other rule. So this seems like a nice rule.
+1:12:34
+So if it's wet and you know that rain implies wet, can you infer that it's rained.
+1:12:39
+So sort of the reverse. Okay.
+1:12:47
+So I don't know. Seems seems plausible.
+1:12:50
+Um, but you look at this and you say, here's the models of wet.
+1:12:54
+Here's the models of rain implies wet. The intersection is the right column here.
+1:12:58
+And that turns out to not be a subset of models of rain.
+1:13:03
+Okay. So therefore it is not a sound inference rule.
+1:13:12
+So anyone can write down an inference rule. But ideally you want sound inference rules.
+1:13:20
+Okay, so what about completeness? Is modus ponens complete?
+1:13:31
+So this is a little bit of a harder thing. So it's sort of depends on how you ask the question.
+1:13:49
+So remember rain implies slippery is a valid formula but modus ponens does not generate it.
+1:13:55
+So modus ponens is not complete for all propositional logic.
+1:14:02
+If you restrict a set of formulas that you're entertaining then it can't be complete.
+1:14:08
+But it is. Modus ponens is not complete. So we're going to have to fix that next time.
+1:14:12
+All right. Um, so I will, um, summarize.
+1:14:24
+So here this picture hopefully makes sense now. So each formula represents this bar is a statement about the world okay.
+1:14:32
+Um you can apply inference rules and you can get new statements from previous statements.
+1:14:42
+So think about this as chain of thought in modern lingo.
+1:14:51
+Um, you just have some statements and you think, think, think, think, produce some more statements.
+1:14:55
+Um, now that is all fine and well. But you know, what does this have to do with reality?
+1:15:01
+And logic has a very crisp answer to that. It says define Semantics.
+1:15:08
+So in order to define semantics, we first identified the interpretation function,
+1:15:14
+which minimally says in a if I told you I'm in this world, is this formula true or false?
+1:15:21
+And that's what it means to understand, you know, a formula, you have to be able to interpret it in a possible world.
+1:15:28
+And then we define a models of a formula to be the set of of models.
+1:15:35
+Sorry. Set of. Well yeah. Set of models or worlds where the formula is true, where the interpretation function returns true.
+1:15:43
+Okay. And then we explored notions of entailment which are relationships between these models contradiction and contingency.
+1:15:52
+So now this picture is basically saying I have sound inference rules right.
+1:16:02
+A completeness and soundness is a connection between syntax and semantics.
+1:16:08
+So this formula has these models. And this formula has a superset.
+1:16:12
+Which means that this formula entails this formula. And therefore I can add it.
+1:16:18
+Right. Okay. So that's all I have for today.
+1:16:25
+Any any questions. Yeah. Can you explain the entailment one more time with the diagram.
+1:16:34
+Right. So explain entailment one more time. So each formula you can think about has a or a twin in in semantics land.
+1:16:41
+Right. It sort of carves out a set of models that where you're sort of indicating I live here.
+1:16:54
+Now entailment remember is a property of two formulas which is defined in terms of their semantics.
+1:17:01
+So here is a formula. This is blue. Here's a formula that's green.
+1:17:12
+And basically when you intersect them you get back blue.
+1:17:16
+So green. If someone told you green you don't learn anything if you're a new blue.
+1:17:21
+So that is the definition of entailment. Okay.
+1:17:26
+Any other questions. Yeah.
+1:17:36
+So logic is kind of a different beast right. It's not like a lot of of of math.
+1:17:47
+It's not. It's sort of a it's more conceptually I think different because you have to think about I think in logic,
+1:17:53
+you really have to sort of proceed methodically and keep things straight.
+1:18:00
+Often in logic, you'll look at us, um. you know, a symbol like, you know, rain or wet and implies.
+1:18:07
+And you'll you'll. It'll be very natural to think about the meaning of things.
+1:18:15
+Um, but remember, if you're dealing with syntax, it's just a bunch of symbols.
+1:18:21
+So you almost have to kind of erase your priors over that and don't be tripped up.
+1:18:25
+Um, just because you sort of can take leaps just because it's true, it doesn't mean that the logic will, you know, derive it.
+1:18:31
+Okay, so that's all for today.
+1:18:44
+Next time I'm going to talk about, uh, first order logic, which will, you'll see really the kind of the power of of logic.
+1:18:46
+Up until now, I think you can kind of use something like Bayesian networks, um, and get probabilities and do all this stuff.
+1:18:55
+But first order logic, I think, uh, takes it to the next level.
+1:19:02
+So I'll see you Thursday.
+1:19:07
