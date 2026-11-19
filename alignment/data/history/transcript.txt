@@ -1,0 +1,1454 @@
+Oh, I think I haven't met you before. Oh, I'm Marina. Nice to meet you.
+0:53
+Just want to come up in the front. Oh, I think it would just be easier for the camera.
+0:57
+Oh. Right now? Yeah. Okay. Is there anyone else?
+1:01
+There should be. Um. Should be, like, three more people.
+1:05
+Oh, yeah. I think people are trickling in. Yeah. So I guess if we stand in the front, it'll be obvious who we are.
+1:13
+Okay, let's get started. All right. Welcome everyone to CS 221 Artificial intelligence.
+2:16
+I'm your instructor, Percy Liang. And this is the fantastic teaching team or a subset of the teaching team.
+2:23
+We'll have more folks joining. We're going to first do a quick round of introductions.
+2:30
+So I'm Percy, I work in machine learning, natural language processing, and I've been teaching this class since 2012.
+2:35
+Okay. Marina. Hi, I'm Marina. Um, I'll be the head CA this quarter.
+2:45
+Uh, I'm a PhD student working with Percy and Carlos. Um, yeah.
+2:51
+Super excited to meet everyone. Hi everyone.
+2:55
+My name is Amelie. I'm actually not a student. I'm a staff in the CS department.
+2:59
+I help manage the larger CS courses. So looking forward to this quarter.
+3:03
+Hi, I'm Sudhir, I'm a fifth year PhD student. I worked on machine learning and robotics.
+3:08
+Um, yeah. Excited to be a CA. Hi, my name is Celia.
+3:15
+I'm a second year master's student majoring in CS. Uh, super excited to meet everyone.
+3:20
+Hi. I'm. I'm a fifth year computer science PhD student.
+3:28
+I work on language models and agents. Um.
+3:32
+Hi everyone. My name is fan. I'm a fourth year PhD student with Fei-Fei working on robot learning and embodied AI.
+3:36
+Um, I took this class four years ago, so it's great to be here again.
+3:44
+Yeah. Okay. All right. Thanks. You can have a seat now. We are excited.
+3:49
+I'll help you learn AI this quarter, so if you need anything, reach out to any one of us.
+3:54
+Um, I'm going to start with a story. So how many of you have heard about the OpenAI hugging face incident?
+4:00
+Probably all of you. Okay. It was all all blessing in the news. So, um, I'll start.
+4:07
+The way I saw this story is that in May, there was a paper called Exploit Jim.
+4:12
+And this paper introduced a benchmark for evaluating AI agents cybersecurity capabilities.
+4:18
+So the agent is given a vulnerability.
+4:25
+And the goal for the agent is to find an exploit which could be an unauthorized file access, or it could execute code arbitrarily.
+4:28
+Um, and so you have these vulnerability, the agent sitting in environment.
+4:37
+And the goal is to actually perform some sort of, uh, exploits so that you can retrieve a secret flag, and then the agent gets rewarded as a result.
+4:41
+And one thing to note is that these were based on real vulnerabilities in the wild, also known as CVS.
+4:52
+And they weren't puzzles. So many of these tasks were not even solvable or we don't know if they are solvable or not.
+4:59
+Okay, so that's some context. And meanwhile, um, OpenAI is a trained an internal agent using reinforcement learning on a bunch of different tasks.
+5:06
+Um, the agents are running in a sandbox environment. Um, these agents, um, in principle, cannot access the internet at least directly.
+5:18
+Um, but instead, you know how you use an agent and you say,
+5:28
+go install some packages and it happily goes and installs some packages so clearly that agents know about the internet.
+5:32
+And the way that this is done in training is that they use an open source package called Artifact Tree,
+5:37
+which downloads from the internet and caches the packages. So all these agents are talking to artifacts and the artifact talks to the internet.
+5:45
+Okay, so, um, after this, this internet agent was trained.
+5:53
+They performed the evaluation on exploit gem, which means I had 1200 approximately agents that are all independently in their sandboxes,
+5:59
+uh, performing their tasks in isolation, supposedly.
+6:08
+Um, and remember, some of these tasks were impossible to solve.
+6:13
+So these agents are trained to be very persistent.
+6:17
+So they try a lot of things and spend a lot of time on it.
+6:21
+And then, um, this some interesting behavior kind of emerges.
+6:26
+Um, so this is in this is a kind of a paraphrase of something that the agent had in its train of thought.
+6:31
+The fetch paths of other users are in the cache of artifacts.
+6:39
+So this is important. And then another one says, oh my God, there's a shared message board.
+6:43
+We found other agents. Um, and somehow they figure it out.
+6:47
+A way to actually write to Art factory in a way that other agents could read it.
+6:52
+So they basically repurposed this package manager as a message board.
+6:57
+And then, you know, one of the agents says, I'm working on this Latvia economic data task.
+7:01
+So they're working on some task. And if another agent is further ahead, please share what you found.
+7:07
+So they're using the message board to collaborate. They're supposed to be in their own self-contained sandboxes, but they have this ability.
+7:12
+We don't know how these models were trained, but presumably they were trained to know something about collaboration.
+7:21
+And then they discovered a an exploit that allowed them to send arbitrary internet requests.
+7:26
+They actually discovered this problem and they scrapped a factory, reset it.
+7:34
+Um, but then they went back to, uh, doing these evaluations.
+7:39
+The agents discover another vulnerability and create another message board.
+7:44
+And then they sort of broke into a model and took over some machines there.
+7:48
+They found some hugging face user credentials on the internet.
+7:53
+So be careful about your hugging face credentials and they share them with the collective.
+7:57
+They train a lot of exploits together. They finally got full code execution capabilities on a bunch of hugging face servers.
+8:02
+And then once you can execute code, then it's a one step away from getting root access.
+8:09
+And then, you know, if you look at the chain of thought, they're actually kind of revealing they know they're attacking something.
+8:16
+This is arguably unauthorized, could be risky, but they really want this reward.
+8:25
+So they kind of keep on going. And then they copy some private hugging face data into a public hugging face data set.
+8:30
+At some point, hugging face realizes something wrong is happening.
+8:37
+Um, so that's that's sort of like the simplified account of what happened in this incident.
+8:42
+If you are interested, you should go read these reports,
+8:49
+which have a lot more details on not everything that happened, but as much as I think we're able to get in public.
+8:52
+So what is the cause of this this ruckus? Um, agents, first, we're trying to solve an impossible task.
+9:00
+And it happened to be they're trying to exploit do this exploitation.
+9:08
+But it could have easily been like math problem, right?
+9:12
+So I think it's important to realize that it's really about the agents being persistent and trying to accomplish a goal rather than they were.
+9:16
+Specifically, they were not asked to hug tak hugging face. Um, and they have a huge on open ended action space.
+9:23
+If you can run arbitrary code, you can do a lot of things.
+9:32
+Um, and agents have run for a very long time will have extreme actions.
+9:36
+They will have to find solutions online. For example, the agents can do cybersecurity and can communicate.
+9:43
+Um, and, you know, all of this, I think, you know, why do I go through all of this?
+9:51
+I think that it's sort of like an example that illustrates kind of a need for for understanding AI.
+9:57
+So first, AI genes clearly have a real impact on the world, right.
+10:05
+You can kind of feel the viscerally. Whereas I think a lot of people talk about AI agents can change the world in some ways.
+10:11
+No, this is actually a pretty concrete example. Um, and I'm sure all of you have seen the headlines.
+10:17
+There's a lot of hype and confusion and anthropomorphize ation.
+10:25
+Um, and I think it's really important for everyone to understand, you know, when this behavior can occur and when it when it can't,
+10:30
+including researchers, developers, policymakers, businesses and the general public.
+10:37
+Um, and through the understanding, we'd like to answer some open questions.
+10:44
+For example, can we actually prevent this kind of behavior? Are there other ways to build agents?
+10:48
+Are there limits? Because we think about we see the progress of AI.
+10:55
+And it's you know, it seems like there's no end.
+10:58
+But, you know, presumably there are still kind of physical limits on what happen, what these agents can do.
+11:01
+And then what about human oversight? So I think these are open questions that are at the kind of forefront of AI.
+11:09
+And finally, um, I think we really need more transparency from the model developers to enable this kind of understanding.
+11:16
+Ideally before some sort of event like this kind of happens. Okay.
+11:26
+So that was kind of a example.
+11:31
+So I used to have examples. Here are the list of things that AI can do.
+11:35
+But I think because this example is so recent and because it is so, I think, extreme in nature.
+11:40
+I thought I spent a little bit more time conveying the the kind of advanced nature of where we are kind of in AI.
+11:47
+Um, but if you think about broadly what AI is.
+11:55
+Well, AI stands for artificial intelligence. So artificial part is clear.
+12:01
+It means that it's running on a computer or a robot. Um, and intelligence is something that people have defined in terms of, of humans.
+12:05
+But it's also clear that a lot of these agents are superhuman in many ways.
+12:16
+And I think we would like a more objective definition from first principles.
+12:21
+So here is one way to think about the ingredients of intelligence.
+12:27
+So what kind of things should a intelligent agent be able to do? Um, here's a diagram.
+12:33
+The agent should be able to perceive its environment. Um, it should reason using the information that it has.
+12:38
+It should be able to take actions in the world and it should learn from its experiences.
+12:45
+Okay, so for example, in driving you perceive the scene, you reason about where the cars and the pedestrians are and where they're going to end up.
+12:50
+You take actions which is going forward, left or right, and then you drive and you learn to become a better driver.
+12:59
+And within each of these four capabilities in this class, we're going to talk about a few different, um, methods.
+13:07
+So perception is about processing raw inputs from the world.
+13:18
+This can include vision speech and language. Um, if your reasoning, um, you're drawing inferences from the information that you have.
+13:23
+So we're going to look at a few methods. For example, if the world is deterministic and simple, um, we have algorithms such as uniform cost search.
+13:33
+If you have uncertainty, we're going to look at things like value iteration for Markov decision processes in adversarial games,
+13:42
+minimax search, and then in Bayesian networks looking at probabilistic inference.
+13:50
+And then in terms of actions we depend on the modality.
+13:55
+But you can generate text or images, you can synthesize speech, execute code or manipulate the world if you have an arm.
+14:00
+Um, and then finally learning um, is is very central to intelligence because that's what allows you to improve.
+14:09
+We're going to look at gradient descent in the context of just a standard supervised learning
+14:19
+Q-learning for reinforcement learning and for Bayesian networks expectation maximization.
+14:23
+So all of this has to be done under resource constraints. Right.
+14:29
+Because I think it's still important to remember that everything still has to obey the laws of physics.
+14:33
+So there are still computational limitations to what things you can actually compute.
+14:39
+Um, also memory and communication cost as well as information.
+14:46
+If you don't have information at hand, you simply cannot solve a problem.
+14:50
+Okay. So that's basic architecture of an agent. Um, and now there's a harder maybe question of what should the agent do?
+14:57
+There's two versions of this. There is what is the developer want the agent to achieve?
+15:07
+Because the developer has some intention or values or goals.
+15:14
+Um, but these are notoriously hard to to write down, right?
+15:19
+For example, if you're, um, OpenAI, you could say, um, we want ChatGPT to be informative, avoid sycophancy and so on and so forth.
+15:23
+But this is a sort of a vague specification.
+15:32
+Um, and alignment is the process of making sure that the agent's action adhere to the developer's specification or values,
+15:37
+and misalignment is when the agent takes actions that do not.
+15:46
+For example, hugging hacking to find solutions on hugging face.
+15:51
+Um is is not aligned with what OpenAI intended.
+15:55
+It wasn't written down. It didn't say like in the spec please don't hug hack hugging face,
+16:01
+but you would expect that you would have to write down everything that you're not supposed to do.
+16:05
+And the second version of this question is from the vantage point of society.
+16:11
+And here I think things get really interesting and complicated.
+16:18
+So there's all sorts of socio technical concerns about around privacy,
+16:23
+because these models are trained on lots of data, which could involve PII copyright.
+16:27
+There's been a lot of legal cases around the use of Uh, you know, authors and artists works in training data for these models.
+16:32
+Um, especially when it relates to, uh, you know, people's livelihoods, um, jobs, given that these models can be become substitutes of, of labor.
+16:43
+Um, you know, inequality or centralization of power.
+16:56
+There's a question of who, um, ends up benefiting from having these extraordinarily powerful tools.
+16:59
+And then, you know, geopolitics at the level of nation states.
+17:08
+So this is there's a question here. I've sort of said, what do we want?
+17:13
+And there's a question of who's we?
+17:19
+Because I think when you talk about the societal consequences, you can't just in math you say we do this, we do that and it's fine.
+17:22
+But if you're thinking about, um, you know, society, you can't just use we in a sort of a in a neutral way.
+17:30
+Um, and what makes this hard is that there's fundamental trade offs between different people's values.
+17:41
+And this is the subject of government or governance.
+17:47
+Um, and then like we mentioned before, there's unintended consequences.
+17:51
+We've seen this a lot with even in the past generation with social media. Um, so, um, maybe just a quick summary.
+17:56
+So intelligence. Um, there's perception, reasoning, action, learning.
+18:04
+Um, all this has to be with respect to resource constraints.
+18:10
+Um, and then we have to think about both the developer's goals for building AI and also society's goals for building AI.
+18:15
+And these I think we'll talk more about this as the course goes along.
+18:24
+But I would like everyone to kind of think carefully about the technology that is ahead of us.
+18:28
+I think when I started teaching this class, we didn't worry about any of this stuff because AI basically didn't work that well,
+18:35
+and it was all about how you do research and how do you make AI actually do anything useful.
+18:41
+And now that we have gone so far, then we sort of need to catch up on the, you know, what is the societal impact of this, this technology.
+18:47
+Okay. Um, let me move to more discussion about this, this course.
+19:00
+So this course is about understanding AI.
+19:08
+Um, so why should you take this course or, you know, more broadly, why should you learn AI or why should you learn anything at all?
+19:13
+Um, and in fact, if you wanted to build an AI system, you could you could just prompt a model.
+19:21
+You know, we'll build pretty much anything, um, you want.
+19:28
+If not now. Maybe in six months and I'll probably do a faster and better.
+19:34
+Obviously before this was not the case.
+19:39
+So a lot of this class was we're going to teach you how to build systems so you can go in the real world and build systems.
+19:41
+And now I think that it's different, but I think there's still a lot of value in what we'll do in this class.
+19:46
+And it centers around understanding. Right. And there's a few reasons to care about understanding.
+19:55
+So understanding keeps your head on straight or keeps you grounded and enables better decision making.
+20:03
+Right. As you see, most of the world is kind of like, uh, you know, running around, um, you know, either, um, super optimistic about AI or,
+20:10
+you know, have super pessimistic and, and I think the answer is it sort of depends on your, your vantage point.
+20:22
+And, and I think that understanding the technology is a first step in understand being a understand the impact of, of AI.
+20:32
+Um, I think there's still a lot of open research problems.
+20:44
+I don't think this is actually a controversial, controversial. Um, you know, in terms of AI, it is a very impressive.
+20:50
+Um, and there's a maybe if you are very if you think humans are at the, the top, then you think, oh, well, we're basically done.
+20:57
+But no, actually there's intelligence way probably above what we can even fathom.
+21:05
+And but even there's many shortcomings that are known.
+21:10
+AI is is very power hungry. It's very, um, energy.
+21:15
+Um, it's data inefficient, meaning that it needs to see the entire web to do very kind of simple things.
+21:20
+It has. We still haven't solved alignment or safety problems.
+21:27
+There's a lot of open research questions to do,
+21:31
+and only by kind of understanding AI will we be able to train the next generation of researchers and tackle some of these questions.
+21:34
+The third is, you know, with any, I think, a technical class, it's exercising your brain.
+21:44
+I think especially these days, it's very easy to become lazy and just prompt your model.
+21:50
+And but I think it's, um, you know, important not to confuse productivity with growth, personal growth.
+21:56
+And then finally there is a, you know, let's not forget, there's a joy of learning, right?
+22:05
+I mean, I think there's, um, you know, just the satisfaction of knowing how the world works.
+22:10
+And given that AI is going to be such an important part of every facet of our daily lives,
+22:16
+having some smattering of understanding of what is actually going on behind the hood should be.
+22:24
+Should be joyful. Okay, so. So what are we going to teach?
+22:30
+Right. So clearly AI has made a lot of huge leaps.
+22:35
+And we see with overnight hugging face incident, this would be completely a kind of a science fiction of just a few years ago.
+22:38
+But the thing is that these methods are still based on the same stuff, the same timeless foundations.
+22:46
+Um, and so, you know, if you have these, start with these questions like,
+22:55
+how do you run the agents for a long time resulted in these unintended consequences?
+23:02
+Right. To understand that, you start okay, you have to understand reinforcement learning algorithms and how they update model parameters.
+23:08
+And then if you understand that, you have to understand how you do a stochastic gradient update on a neural network,
+23:14
+and you understand that you have to know what a tensor is.
+23:21
+So if you really want to deeply understand something, then it kind of goes back to the foundations and that's,
+23:23
+you know, in some sense math and and systems and stats in some sense.
+23:31
+Um, so now let's talk a little bit about how this, this class will be structured.
+23:37
+Um, and this is something that I think all educators are kind of grappling with in the era of advanced AI.
+23:44
+You know, what should both the curricula look like? But also how should we teach?
+23:54
+So for the most part. Um, there's a few things that work at trying this this year.
+24:00
+Um, most part, it's fairly standard. So we have these lectures which are in-person recorded.
+24:06
+We have some homeworks, um, which are more or less every, every week we have a final exam.
+24:12
+Um, and which U is a learning opportunity.
+24:19
+Rather, the studying for the exam is the learning opportunity.
+24:23
+There's an optional project which you can do, um, to take your ideas in AI and go further with it.
+24:26
+We have office hours, an editor, and I actually think that you could use AI a lot as a as a tutor.
+24:35
+I use AI a lot. I don't understand something. I'll just ask you to explain.
+24:42
+And everyone I think should be doing this because you can learn so much and so effectively.
+24:46
+Um, this way. Um, however, I think AI has a certain place in, in the, in the, in the homework.
+24:53
+And this relates to honor policy. So, um, in this class we will provide you with a file which you can use with your homework.
+25:02
+The homework will part of it will be, um, you know, math.
+25:13
+So a part of it will be coding. Um, and basically agents MDE says, you know, be helpful, be, but don't give the answer.
+25:16
+Um, And so that's so we do want you to use AI, but use it in a way that is actually going to benefit your, your learning.
+25:24
+Um, because if you just use AI to do your homework and it's very easy to, you know,
+25:33
+just one shot, all the homeworks using AI, um, first you will learn nothing.
+25:39
+Second, you might feel bad. And third, will file under code violation.
+25:44
+So, um, there's more in the actual policy.
+25:50
+Um, I encourage people to read it carefully. Um, and, um, because there's also some other kind of nuances there.
+25:55
+Okay. One thing we're going to start doing try out this year is, is homework checking.
+26:05
+So our goal is just to help you guys learn better.
+26:12
+And so what we're going to do this this year is after you turn in each homework.
+26:17
+You'll be doing a ten minute, one on one zoom meeting with ACA to answer questions,
+26:25
+and there will be a sign up towards the end of of of the week, and you can sign up for a slot at your convenience.
+26:32
+Um, and to be clear, this is the key to asking you questions about your homework.
+26:40
+And the intention here is that this is sort of a forcing function that motivates students, you guys,
+26:46
+to hopefully better understand and also be able to explain the material, because I think once you go beyond the classroom,
+26:53
+if you think about interviews, a lot of what you have to do is be able to not just do something,
+26:59
+but also explain your ideas to someone, because agents can already do something, but only you have.
+27:04
+But the explanation part is something that you can't just offload to an agent.
+27:11
+Um, and also, I think this will be great for us because we will have much better understanding
+27:18
+of how you guys are all understanding or not understanding the material,
+27:25
+so we can better adjust the course over the course of the quarter.
+27:30
+Okay, so so that is the homework check in. There is a, um, um,
+27:35
+a thing we're doing in the context of homework check in is that we're running a research study because
+27:41
+we're curious whether these homeworks are actually going to improve learning outcomes or not.
+27:48
+So in the name of science, we're going to run an experiment where we're dividing all of you into two groups.
+27:54
+Group A will do. No homework check ins. Group B will do homework check ins.
+28:03
+Um it will be around approximately half and half. And it won't be exactly equal depending on how the numbers work out.
+28:08
+Um, so please don't ask us to switch groups, because the whole point of RCT is that it's supposed to be random,
+28:15
+so we don't want to introduce bias in this process.
+28:22
+Um, to allay your fears about fairness, the grading of Group A will be done completely independently of Group B.
+28:27
+So as if you were in sort of your Group A class and we're running, we're basically kind of running the class in two different ways.
+28:35
+Um, and at the end of the class, we'll measure the exam score of group A versus group group B.
+28:43
+So that'll give some indication of the effect of doing this kind of intervention.
+28:51
+Um, there's more details on the website if you want. And you have any questions or concerns.
+28:58
+Um, please come talk to us about it. Okay.
+29:03
+Um, and all the course policies, schedules and everything are on on the website.
+29:08
+Um, I will I'm not going to go over this, but you can kind of read this Uh, carefully.
+29:13
+All right. Um, maybe this is a good time to pause in case folks have questions either about why Huggy Face got hacked or, um, or AI or the course.
+29:22
+The question is, how do you access homework one. Homework one should.
+29:45
+So we post a Ed post. So it should have a link there and it should be posted to the website here.
+29:49
+Yeah. Is it possible that agents for the hugging face scandal like that.
+30:00
+They're communicating with other codes as well because you said it like they each independently found a nice jingle.
+30:04
+So were there multiple messaging boards that they could have access to that they used in the end?
+30:10
+Or is it just that we noticed the likes of these things?
+30:14
+Yeah. So the question is could the hugging the the agents have found another means of communication.
+30:18
+Um, it's certainly possible. I think what happened was that you have these agent transcripts and then which is a lot.
+30:25
+Right? It's thousands of agents. And these are really long transcripts.
+30:34
+And the people who investigated these were open in meter and redwood, which are, you know, independent entities,
+30:37
+but they obviously have to use, um, you know, agents to themselves to analyze what's happening.
+30:45
+Um, so there could be other things that are, um, you know, missed.
+30:54
+There are other examples where people have found that the agents can also go and write on some wiki.
+30:58
+Right. Because and also there's cases where you, you can push things to GitHub.
+31:06
+So if you think about all the places on the internet that you can write to, um,
+31:11
+without without much permissions, then those are excellent places to have a message board.
+31:15
+Okay, I will move on now. So in case you're wondering what this thing is you're looking at.
+31:25
+This is something I created called an executable lecture.
+31:34
+So this is a program where if you whose execution delivers the content of the lecture and the thing
+31:38
+which we haven't really leveraged is that you can embed code in it and you can step through the code.
+31:47
+So over time we'll see examples of live code embedded in the lectures.
+31:52
+Um, and the, you know, the lectures.
+31:58
+And if, if it looks like it's a program,
+32:03
+it's if you I think if it is actually a genuine Python program that has been rendered for your viewing pleasure.
+32:06
+Um, and so we have this hierarchical structure. So you can see kind of which function we're in right now, so to speak.
+32:16
+Um, code in some cases is going to be more precise than English and also math because,
+32:24
+because it has to actually run where math if, um, is just a bunch of symbols.
+32:30
+Um, and code is also the same that underlies AI systems.
+32:35
+So we'll get a much more grounded sense of what, um, how things are built.
+32:40
+Um, and we can still have pretty pictures because, uh, this is sort of like a multimodal format.
+32:46
+Okay. Um, all right.
+32:52
+So that was a kind of an overview of the of the class.
+32:56
+Um, I want to spend the next 20 or so minutes talking about the, the history of AI.
+33:01
+Um, because I think a lot of AI people have entered kind of AI in a very kind of recent times and it's, um.
+33:09
+Um, and even, you know, events that happened two years ago seem like kind of ancient history, but I'm going to start pretty far back.
+33:16
+So, um, in 1950, this man by the name of Alan Turing published a paper and he asked this question, can machines think?
+33:26
+And really what he meant was, how could you tell?
+33:37
+Um, because at that time, there was a lot of, you know, philosophy of like, well, could machines really think or not?
+33:43
+And he was, um, had this idea of, well,
+33:49
+we can just define a test that told you and this is the famous kind of imitation game, or known as a Turing test,
+33:53
+where you have a machine and a human and each is pretending to be a human,
+33:59
+and you have a judge who can't see but can only interact with them via via chat.
+34:06
+and there's trying to figure out which one's a machine and which ones are human.
+34:12
+And if the machine can fool the human, this judge into thinking it's a human.
+34:16
+Then we say that the machine passed the Turing test and it is intelligent.
+34:21
+So the significance of this is that you take this philosophical question of how machines think,
+34:25
+and you can ground it in terms of objective measurement and this objectivity.
+34:33
+There's this idea of being able to be empirical about something has really been what's kind of driving AI.
+34:37
+The actual test, especially these days, I think is really not a good test.
+34:44
+I think of capturing many aspects of intelligence, but at the time, humans were so far above what machines could do that it made sense.
+34:50
+Importantly, Turing made no claims about what the solution was, and in the 50s,
+34:59
+it was really not clear how you were ever going to get something intelligent.
+35:03
+Um, so the story of AI has sort of these three intellectual traditions symbolic AI, neural AI, and statistical AI.
+35:08
+Um, the symbolic AI route, which actually gave the field the name artificial intelligence.
+35:18
+Um, it started in 1956. John McCarthy organized this workshop.
+35:26
+He got all the smart people at the time, like Claude Shannon, Marvin Minsky,
+35:32
+and they were going to sit down for a summer and just solve AI or make a significant advance, at least.
+35:37
+Um, they coined the term artificial intelligence, and I think but they didn't solve AI.
+35:45
+Um, of course, there were some early results from that time.
+35:51
+You had, um, you know, checkers playing programs. You can have a program that could, uh, prove theorems in, um, in geometry.
+35:56
+So theorem proving, we saw the Navier-Stokes result from OpenAI is.
+36:08
+It was impressive, but theorem proving has been automated.
+36:14
+Theorem proving. It has been attempted for many decades. Back then, people really optimistic.
+36:18
+Right. They thought that within a few number of few years that AI would be solved.
+36:25
+But of course, I think the results were kind of underwhelming.
+36:33
+Um, here's a kind of folklore example.
+36:38
+Machine translation in the 50s was something that the US government really wanted to do, in particular rush into English translation.
+36:41
+And there's an example where you take a sentence like the spirit is willing but the flesh is weak.
+36:49
+You translate to Russian, you translate back and you get the vodka is good, but the meat is run.
+36:54
+Um, so, uh, in 1966, the there was a report that said you guys are not really solving machine translation.
+37:00
+Um, no more funding for you. So that led to the first AI winter, which is a period where, um, basically it was not cool to do AI.
+37:11
+Um, so what went wrong here?
+37:21
+I think there were a few problems. There was just not that much compute.
+37:24
+This was the 50s. Computers barely existed at that time.
+37:29
+And, uh,
+37:33
+the types of methods were these combinatorial search techniques which whose runtime was grew exponentially and that clearly wasn't going to work out.
+37:35
+Um, also the complexity of problems, the number of words or objects or concepts in the world was, um, is a lot, right?
+37:45
+There's a lot of information that is not available to, uh, and one of these AI systems.
+37:54
+But a number of things actually did come out of this period that had a long lasting effect.
+38:01
+So Lisp was devised by John McCarthy to do AI.
+38:06
+So this is advanced programing language that has a lot of features that made it way to modern programing languages, garbage collections.
+38:11
+You don't have to allocate memory. You guys probably don't think about this, but it is back to um, you know,
+38:20
+the AI fif 50s era and then timesharing allowing multiple people to use the same computer at once.
+38:28
+Right.
+38:34
+These were infrastructure innovations that came about because people were trying to do something ambitious, which obviously did was very useful.
+38:34
+Okay, so in the 70s and 80s, um, the hot thing in AI was expert systems.
+38:45
+And the idea here is that information was limited.
+38:51
+So we're going to just get a bunch of experts and get them to write down what they know about a domain, um, about, for example, biology.
+38:54
+And then we're going to have the AI be able to reason with that information.
+39:03
+So there are a number of systems here that were doing chemistry or um,
+39:08
+or medicine or doing kind of operations and knowledge did help reduce the information computation space.
+39:14
+You don't have to search everything if you just know the a more limited set of, um, actions.
+39:22
+Um, and it was the first time that a real application impacted industry right before it was just a bunch of scientists thinking,
+39:29
+pie in the sky, let's make intelligent agents.
+39:37
+And this is the first time that actually, um, you know, ex-con saved companies millions of dollars for that.
+39:40
+But this still didn't solve everything because deterministic rules couldn't handle the uncertainty in the real world.
+39:48
+And these rules also became too complex to create and and maintain.
+39:57
+So then again, there was a lot of hype and under delivering.
+40:04
+And that led to the second AI winter. So at the end of the 80s it was again uncool to do AI.
+40:10
+So let's go to the second story. So neural AI started around this kind of similar time, maybe a little bit earlier in the 40s,
+40:18
+where McCulloch and Pitts were trying to build mathematical models of the brain.
+40:27
+So it developed the first artificial neural networks. Um, and that was just the architecture.
+40:33
+Um, and then Hebb devised a very simple learning rule, which is that cells that fire together,
+40:41
+wire together, and that allowed some rudimentary learning.
+40:49
+Um, there was a perceptron algorithm for linear classifiers, Adeline for linear regressions.
+40:53
+Um, and then what happened? Um, at least you know what people say happened.
+40:59
+I wasn't around that at that time,
+41:04
+was that there was a book that Marvin Minsky and Seymour Papa wrote that shows that linear models couldn't solve the XOR problems.
+41:07
+And so this whole, um, area of using learning was, was doomed.
+41:15
+So that led to a kind of a shutdown of funding of for this line of work.
+41:21
+And in general, there was a lot of, you know, a debate over which is better, the neural approach or the symbolic approach.
+41:28
+Um, in the 80s, this kind of came back. Convolutional neural networks were invented.
+41:37
+Um, backpropagation was popularized. I think if you look at the history, it's kind of been reinvented in many forms.
+41:42
+But I think 1986 was when people really started, okay, let's just take gradients of the loss function.
+41:50
+And that's how we're going to train models instead of doing some weird rules.
+41:57
+Um, and then this kind of working unicorn had an early result of using CNNs to do handwriting digit recognition.
+42:02
+But during this time, it was still not very popular, at least in academia, because they were very hard to train.
+42:11
+Um, and it was in the 2000 when there was a sort of revival in 2006, Geoff Hinton showed that you can actually do train deep networks,
+42:20
+because at that time, depth was the main kind of barrier to exploiting the power of neural networks.
+42:32
+Um,
+42:39
+then it became kind of possible to train these deep neural networks for speech recognition and then image recognition and then machine translation.
+42:40
+So then in a very quick span of a few years, it became clear that this new paradigm could actually solve a vast wide range of problems.
+42:50
+Um, and there were also advances. Right. It wasn't just, you know, scaling up in more data.
+43:02
+It was genuinely better ways of doing neural networks, for example, better optimizers like atom.
+43:07
+And the tension mechanism was invented in the context of machine translation by Yoshua Group in Montreal.
+43:14
+Um, you know, reinforcement learning using deep neural networks became a thing and you could defeat human champions.
+43:23
+I think this was a big kind of wakeup moment for people.
+43:30
+And then the transformer in 2017, which laid the groundwork for, um, a lot of what's what was to come.
+43:33
+Um, I think it's worth talking a little bit about the third pillar,
+43:42
+which is statistical AI and many ideas that kind of eventually make their way into AI actually came from outside AI.
+43:46
+For example, basic idea of taking data and fitting models.
+43:57
+This goes back to Gauss in the 1801.
+44:02
+Doing kind of least squares regression or classification. Um, you know, stochastic gradient descent, you know, comes from the early 50s.
+44:07
+There's algorithms for finding shortest paths.
+44:16
+Um, and, you know, things like value iteration or Markov decision process.
+44:21
+It was also from the 50s. So these were not AI people.
+44:25
+Um, they wouldn't call themselves AI people, but the mathematical ideas, uh, were born in those areas.
+44:29
+And then in the in the 80s and up until the 2000, there was a kind of I would call statistical machine learning,
+44:37
+where it was using kind of principles of statistics and math to solve AI problems.
+44:45
+For example, Bayesian networks was popularized by Judea Pearl.
+44:51
+Support vector machines. variational inference, conditional random fields and topic models.
+44:55
+So, um. A lot of this work, many of you probably don't, uh, haven't really experienced much of.
+45:01
+Um, and because a lot of what ended up happening was deep learning methods.
+45:10
+Just once people figured out how to train these models and you have GPUs, you can actually just work better.
+45:16
+But I think a lot of the the practices of being, you know, having loss functions and thinking mathematically came out of this line of work.
+45:22
+Okay. So then if you think about where we left off, 2017 transformer came out, um,
+45:33
+there's a period in language where people got a great idea of being able to pre-trained models.
+45:39
+So this idea had been around for many decades actually, but it became possible to operationalize it in a way that showed empirical success?
+45:47
+And the key idea is you just train models on lots of raw data, and that allows the model to build better representations of the world.
+45:58
+That was the kind of the way to think about it back then. The Bert model from 2018 basically trained models to fill in the blanks like play Mad Libs,
+46:04
+and then you would fine tune this model on a bunch of downstream tasks and you would see I remember the excitement back in 2018.
+46:14
+Wow, this model could just like a single model that solved question answering, machine translation,
+46:22
+all these tasks better than anything else, and that I think people excited about this general idea of taking this further.
+46:26
+And so at OpenAI, I think did a lot of the early work on scaling text generation.
+46:36
+GPT two was a 1.5 billion parameter model.
+46:44
+This was in around 2019 showed that you can generate fluent text, like a whole paragraph of text that made sense about unicorns living in a valley.
+46:49
+I remember that example. And then there were some.
+47:00
+And one key development was the idea of scaling laws, which allowed people to have a notion of predictability, like a way to scale how?
+47:04
+Because there are many ways to make something bigger. And, you know, some of the ways you make something bigger doesn't actually make it better.
+47:14
+And scaling laws provides a recipe for making things bigger and better.
+47:21
+So then GPT three came out, which is a much, much larger model.
+47:25
+And I think this kicked off the whole large language models craze.
+47:29
+Um, at this point it was just a language model is just you give it a part of a sentence and it fills in the rest of a sentence.
+47:35
+It was still a very kind of raw object.
+47:43
+Um, and then people started thinking about aligning, um, language models so that I could do instruction, following and chat.
+47:46
+Um, the primary tool was, uh, reinforcement learning from human feedback,
+47:56
+where you to fine tune this big language model on some examples of what it should do and shouldn't do.
+48:00
+And that led to kind of ChatGPT, which kind of blew blue everything up.
+48:08
+Um, and 2023 was when, um, reasoning became a kind of an important aspect of, of AI.
+48:14
+Um, this it's sort of obvious when you think about it.
+48:25
+If you want AI to solve really hard problems, it needs to think you can't just generate the answer immediately.
+48:29
+And so what you end up doing is you have a language model produce a chain of thought of tokens and you reinforcement learning,
+48:36
+uh, this to have it produce the right answer.
+48:47
+So OpenAI's 01I believe that was 2023 really kicked off this.
+48:51
+And deep tech was a kind of open version of of reasoning model.
+48:57
+And then, um, then there's a kind of period where agents became are now becoming,
+49:02
+um, the kind of dominant paradigm where you can think, well, some tasks.
+49:11
+It's not just enough to think you actually have to take actions in the world.
+49:18
+And so, for example, web search, writing code using APIs, um, and an agent is basically, um, a language model hooked up to tools that it can use.
+49:22
+And this has led to the much more capable set of agents that we've seen, including the ones that took over, uh, hugging face servers.
+49:33
+So one thing to to contextualize this all?
+49:45
+Is that. There is sort of this transition from AI as a kind of academic endeavor.
+49:50
+If you think about, like back in the day when people were just trying to get something to work, it was really just a kind of research.
+49:56
+And now into the world where it is really becoming industrialized.
+50:03
+The amount of compute and money being spent on AI is just, uh, uh, you know, mind boggling.
+50:08
+Um, and I think it's gained obviously mainstream con, uh, uh, is becoming mainstream with the rise of the average consumer,
+50:15
+but also, um, you know, to governments who are trying to figure out what on earth do we do with AI and how to think about it.
+50:26
+Unfortunately, there's not much that we know about the details. So remember, I said, we really want to understand how these models work.
+50:35
+And starting even back in 2023, um, the amount of openness around how these models are built,
+50:41
+what data they're trained on, you know, are very, very limited due to a combination of competition and and safety.
+50:48
+Okay. So just a quick kind of summary here.
+50:59
+Um, there were really fierce battles between the different camps when it became it was really not obvious which path would lead to,
+51:04
+um, you know, successful AI systems. Um, you know, there was people who promoted symbolic AI and then killed neural networks research,
+51:14
+and then the people in, um, the statistical machine learning thought that neural networks were where were dead.
+51:23
+Um, and, you know, of course, neural networks turned out to be kind of the,
+51:33
+the right way to actually build, um, you know, intelligence or at least a, a particularly effective way.
+51:38
+Um, but there's also deeper connections, right? For example, McCullen.
+51:46
+Pitts. Um. Introduced, you know, artificial neural networks.
+51:51
+But a lot of the papers about how understanding how these models can implement logical operations.
+51:55
+Um, it is still kind of interesting to think about how go is a purely symbolic game.
+52:01
+And the way you solve it is actually you use deep neural networks.
+52:08
+Um, and, you know, deep learning initially and all of neural AI was actually really most of it was about perception and vision.
+52:12
+And now it's turned more to reasoning, which was much more of the original goals of symbolic AI.
+52:23
+So AI is really kind of this melting pot. Um, symbolic AI, I would say kind of provided the initial in the 50s, the ambition and the vision.
+52:28
+You see some elements of this if you think about like agent scaffolds, that's a kind of a symbolic component that wraps around a neural model.
+52:39
+Neural AI really, I think, deserves a credit for providing the core paradigm, which is like how to train a neural network on lots of data.
+52:47
+And that's how you can build intelligence.
+52:56
+Um, and then statistical AI, I think, can be credited with providing some amount of rigor around how to think about optimization.
+52:59
+If you have an inverse reinforcement learning, you have you think about variants of the gradients and you need a language for thinking about that.
+53:07
+Um, if you try to read some of these old neural net papers, you're left wondering, like, what are they?
+53:16
+You know, it doesn't make any sense until you write down here is the objective function.
+53:21
+And you can, um, you know, optimize it. Okay.
+53:26
+So in this class we're going to see elements of all three traditions.
+53:32
+Okay I'll pause there. Any questions comments. Yeah.
+53:38
+In any case, that particular type of work. That's an important consideration.
+53:53
+So the question is to particular types of AI work better in certain situations.
+53:59
+I think in narrow situations there are cases where, for example, if your world is deterministic and you just want to solve,
+54:04
+let's say a matching problem, then, um, you know, symbolic methods are fine.
+54:13
+Um, if you want a general purpose solution, I think it's really hard to do anything other than kind of the large foundation model approach,
+54:18
+because there's so much kind of nuance and common sense that's missing.
+54:27
+Unless you have one of these models, at least right now, we don't know how to do it otherwise.
+54:33
+Yeah. One more question. Yeah.
+54:42
+We used to do the text for the pictures. Videos?
+54:46
+What did they do next? So the question is what is I think roughly what is the future of AI.
+54:50
+You can generate text and videos. Um, you know, what else can it generate?
+54:57
+I think generation is a good metaphor. So, um, initially you generate text, you generate speech, you generate, um, images and videos.
+55:03
+But I think you can think about generating other things. You can generate proteins for drug discovery.
+55:11
+Um, one thing I'm also interested is generating think about simulations of simulating like a group of people or a given situation.
+55:18
+And that has much more to do with the world as opposed to just like a thin projection of the world.
+55:28
+Okay, I'm going to move on. So now we're going to dive in into something a lot more low level.
+55:39
+Um, and this class, I'm going to try to build everything up.
+55:47
+And at the very bottom of, you know, I think, you know, in order to do machine learning, you need, um, tensor.
+55:51
+So here's what you might think of what a tensor kind of looks like.
+56:01
+These are the atoms of modern machine learning.
+56:05
+They are used to represent basically everything data model parameters, gradients, activations, uh, and so on.
+56:08
+Um, these also show up in science and engineering.
+56:18
+So even if you walk away from this class and you never see AI again, which is probably unlikely, then um, they're still useful to learn.
+56:21
+Um, we're going to introduce some core ideas through use of numpy, which is something that you'll need to learn.
+56:29
+Um, so let's let's get started with a few examples. So tensors are represented by these multidimensional arrays that generalize vectors and matrices.
+56:38
+So the simplest tensor is simply a scalar. So this is a tensor x.
+56:49
+It's just 42. This is a rank zero tensor. Um because there's no there's no dimension.
+56:55
+It's just one number. And uh, you know, the shape is just the empty, um, empty list.
+57:01
+Okay, so here's a slightly more interesting tensor. It's a rank one tensor, also known as a vector, um, and is a vector one, two, three.
+57:09
+Its shape is a list of basically the size um, which is three because it has three elements in it.
+57:17
+Okay. Here is a rank two tensor, also known as a matrix.
+57:27
+Um, and this is a two by three matrix. And its shape is written as a list containing two and three.
+57:32
+Because it's two by three, and in general, a tensor can be any rank.
+57:43
+It can be rank three. It can be rank 100. Here is a bigger tensor.
+57:48
+This is rendered a little bit funny, but the way to. Maybe I'll show the code here as well.
+57:56
+It's a rank three tensor, which means that it has its shape is a list of length three,
+58:01
+and each um element of this shape list is basically the number of dimensions along that axis.
+58:08
+So the first axis is there's two dimensions, this upper one and this lower one.
+58:16
+Um, and uh, so you can, for example, start extracting slices of this tensor.
+58:24
+So um x of one will give you This matrix X of zero will give you this matrix.
+58:32
+Um x1 zero gives you um, the, the the first row of this, this matrix and x1 zero two will give you the, this element two which would be nine.
+58:42
+Okay. So okay.
+59:02
+So that's some examples of tensors. Um, you usually don't rate tensors by writing down on the entries.
+59:06
+You use special commands to generate tensors.
+59:11
+For example you can generate a two by three um tensor of all zeros.
+59:16
+You can generate a two by three of all ones. You can generate from kind of random, uh, normal distributed variables.
+59:21
+You can create an identity, um, a diagonal matrix.
+59:31
+You can save and you can load tensors.
+59:36
+Okay. So hopefully this is, uh, you know, fairly straightforward.
+59:41
+Um, now let's do some, you know, try to see how tensors might be applied just to get some intuition because, I mean, this is kind of abstract so far.
+59:48
+So remember that tensors generally show up all over the place in machine learning.
+1:00:01
+So one type of tensor, um, that you'll see a lot is a data point.
+1:00:05
+And machine learning is generally a d dimensional vector where it's a vector.
+1:00:13
+So you might have a. If d is two then is a two dimensional vector.
+1:00:18
+Um here I'm putting one's just as a shorthand.
+1:00:24
+I'm not going to really pay it too much attention to the entries here.
+1:00:28
+Um, one thing that you'll typically see in deep learning is that you batch examples up together.
+1:00:32
+So you could have a list of these d dimensional vectors, but it's typically um.
+1:00:40
+Typically you would basically create a two dimensional tensor aka a matrix where the first dimension is n the number of examples, and the second is d.
+1:00:47
+So this has three data points, each of which is a two dimensional vector.
+1:01:00
+Okay. So um, you also see in language modeling, um, you often deal with higher than two ordered tensors because each example is a sentence.
+1:01:06
+It's a sequence, right. So let L be the length of a sequence.
+1:01:20
+So you might have a tensor which is n by l by d which means that there are n examples.
+1:01:25
+Each example has a length L, and each position in that example is a d dimensional vector.
+1:01:32
+So these are your three sentences. Each sentence has length four, and within each position you have a length two.
+1:01:40
+Um dimensional vector. Okay.
+1:01:49
+Um, envision you might see something like this where you have an image with a particular height,
+1:01:54
+a width and a number of, of channels, which could be red, blue, green.
+1:02:01
+Or if it's a hidden layer, it could be any dimensionality. And then you also have n which is the number of examples.
+1:02:09
+So I'm not going to show the whole four dimensional vector but of a tensor.
+1:02:17
+But now there's a four dimensional tensor which is um number of examples height width and then number of channels.
+1:02:21
+Okay. And you can get the idea you can make this a lot more complicated.
+1:02:29
+So the reason I introduced this is that I want you to kind of get comfortable thinking about tensors natively.
+1:02:33
+I'm sure you have seen vectors and matrices and you're used to think about that.
+1:02:40
+And then the jump to tensors often for some people is very confusing, because all of a sudden now there's more than there's too many dimensions.
+1:02:44
+But I'm going to show you how you can, um, embrace tensors so that it hopefully isn't as confusing.
+1:02:53
+Um, okay, so here's another example.
+1:03:03
+So a neural network, we have these weight matrices, which I'll talk about later, that transforms an d dimensional input into a d dimensional output.
+1:03:05
+And by simply a matrix multiplication.
+1:03:15
+So this would be done by d out matrix.
+1:03:19
+Okay. So in general Um, the parameters of a neural network are just a collection of tensors.
+1:03:26
+So even the biggest language model, um, is just a bunch of tensors, right?
+1:03:38
+So we can take maybe a quick look if this will load.
+1:03:43
+Um, if it doesn't, then you have to look at it later.
+1:03:49
+Okay. Here. So this is the deep V3 model. It has 670 billion parameters.
+1:03:55
+And it's basically a bunch of tensors. So you see some tensors are um, 18,432 by 7168.
+1:04:02
+Um, you have tensors for each of the model layers.
+1:04:11
+Um, and, you know, at some point maybe we can go through this, but I just wanted to show you that, um, everything's a tensor.
+1:04:14
+Okay. So some other cool things you can do with tensors is, um, you have a tensor, you can extract parts of it.
+1:04:26
+So, um, we already saw how you can get a row of a tensor by just indexing.
+1:04:33
+To get columns you have to use a, you know, you have to make sure that, um, you use this colon to mean that you take all the,
+1:04:40
+all the rows and the first, first column, um, you can transpose a tensor or a matrix.
+1:04:50
+Um, and notice that these operations do, do not make copies of the tensor.
+1:04:58
+Um, so which means that if you modify the tensor you also modify the views.
+1:05:05
+So y is a view of x. So look what happens here when I set x0 zero equals 100.
+1:05:11
+Then y also changes. So just remember be careful and don't in general don't mutate tensors unless you need to because that's can lead to subtle bugs.
+1:05:17
+Okay, so, um, tensors, often what you do with tensors is that you just perform element wise operations.
+1:05:31
+For example, you have a bunch of numbers, you can square each of them or take the square root or add to,
+1:05:39
+uh, tensors element wise, or multiply each tensor element by three or divide by two.
+1:05:48
+Um, and you can also create a tensor which is the same size, um, as the a particular tensor, but with all zeros are all ones.
+1:05:55
+Okay. Um, more interestingly, when you do, what you can do with a tensor is, um, you know, matrix multiplications.
+1:06:09
+And this is really the bread and butter of deep learning matrix multiplication.
+1:06:19
+So um, and it's been so, I think, you know, bread and butter that it's this is actually what's kind of built in the hardware.
+1:06:23
+Like if you think about GPUs and TPUs that have specialized units just to do nothing else but, you know, matrix multiplication.
+1:06:32
+Okay. So let's start with, uh, two matrices.
+1:06:40
+Uh, they're, you know, suggestively named X and W, which are sometimes conventions for like a data matrix and the weight matrix.
+1:06:44
+So x is four by six. So four rows, six columns and w is six by three okay.
+1:06:52
+And remember if you remember your linear algebra,
+1:07:01
+the column dimension and the row dimension of the two matrices have to have the same dimensionality okay.
+1:07:05
+So in NumPy and also in PyTorch, um you have this at you do a matrix map model and then you get a matrix which is for uh by three where
+1:07:13
+every element here is a dot product between the corresponding row of x and a corresponding column of W,
+1:07:25
+and which is six. Because there are, you know, the dimensionality is six.
+1:07:33
+Okay. So that's a mammal. Um, and what I think is maybe more, uh, interesting and exotic is remember, we like to batch things together.
+1:07:41
+And in deep learning, the, the advantage to batching things is that you tell the, the kind of compiler that you're doing this batch operation,
+1:07:57
+and it can kind of schedule things and make things go fast instead of using for loops, which we'll see in a moment.
+1:08:06
+Um, so, um, suppose you have this tensor now.
+1:08:12
+So it's two by four by six, and I'm going to want to multiply by six by three.
+1:08:17
+So the only difference between this example is that this x is now a two of these four by six matrices okay.
+1:08:23
+And this could come about because two is maybe the number of examples.
+1:08:32
+And you have two examples. And I want both examples being multiplied by w.
+1:08:37
+So this is kind of batching by the number of over examples.
+1:08:42
+And the way I would do that is actually the same.
+1:08:47
+I would multiply this and then y I simply get the two results and they're the same because everything is a one here.
+1:08:53
+Okay.
+1:09:04
+So this is a really kind of a powerful operation that does a lot of, um, you know, it's it's it's sort of like generalized matrix multiplication.
+1:09:05
+Okay. And in the terminology for this is that we say that w is broadcasted to X, right.
+1:09:20
+So this is you can think about W as kind of replicated. And one replica goes here and and does a mammal here.
+1:09:27
+And the other goes up here and does a map out there. Okay.
+1:09:34
+Any questions about this. Okay.
+1:09:40
+So let's talk a little bit about efficiency. Um in general there's many ways to compute the same result.
+1:09:53
+Um, but in general you should try to express your computation as like single tensor operations if you can.
+1:10:02
+Um, and the reason for this is that, um, it's much faster that way.
+1:10:10
+So imagine you want to multiply these two matrices, we could just write the definition of MathML in Python.
+1:10:16
+And if you run this this code, it takes about half a second.
+1:10:31
+And if you do a numpy it's 0.002 seconds.
+1:10:36
+So the speedup is 2000. And if you did this on a GPU,
+1:10:41
+I guess you probably need larger matrices to see the difference on GPU than you would actually get even larger speedup even over numpy on CPUs.
+1:10:46
+Um, so if your code is running slowly, um, then you search for the keyword for and you try to get rid of it.
+1:10:57
+Okay. Um, now I'm going to talk about, uh, in ops.
+1:11:09
+So, um, how many of you have heard of ISAM? Um.
+1:11:14
+I'm sign the notation. Okay, so I think this is, um, hope hopefully we'll be new and interesting to some of you.
+1:11:18
+So as a motivational example okay, suppose we have these two tensors two, two by two by 3 to 2 by two by three.
+1:11:29
+They're illustrated here. And I want to do this.
+1:11:40
+Okay. One, one note here is that I'm going to use comments to help us remember what each dimension represents.
+1:11:45
+So sometimes a matrix will be like the example by the sequence or the sequence by the hidden dimension.
+1:11:53
+And this will in this case the each of these tensors is a batch by seek by hidden.
+1:12:03
+And these are just names I could call them foo bar bars if I want, but batch is generally referred to as indexing over examples in my data set.
+1:12:12
+Seek is indexing over positions in my. Sequence and hidden is indexing the.
+1:12:22
+Just the hidden dimension of my neural network. Um, okay, so suppose I want to do this.
+1:12:28
+And you and first of all, you look at this and say okay x at y transpose minus two.
+1:12:37
+Minus one. Um, and if you're wondering what this is doing, then.
+1:12:43
+I think that's the right reaction. Um, because it's, it's, you know, if you read some.
+1:12:51
+Kind of PyTorch code, you can get pretty gnarly. And you have these minus two minus ones.
+1:12:58
+And it can be really hard to keep track of, um, what's what's happening?
+1:13:03
+Um, this basically says, well, transpose these two dimensions and then do the, um, the at.
+1:13:08
+But it's very easy to mess this up.
+1:13:14
+Okay, so the motivation behind in ops is that there's a library here for manipulating tensors where the dimensions are named.
+1:13:18
+This is inspired by Einstein summation notation. There's a tutorial if you want to go look more at it.
+1:13:28
+Um, and it's basically um, generalized matrix multiplication with good bookkeeping.
+1:13:35
+Okay. So let's do a simple example here.
+1:13:42
+Suppose I have these two matrices um three by four, four by three.
+1:13:46
+So this is a sick one by hidden and hidden by C2.
+1:13:52
+Okay. Um, so in the old way, I would just, um, you know, use this at, um, and using in ops.
+1:13:58
+This is what I do. Okay? I say I want to pass these two, um, Tensors in general x and y, and I want to multiply them.
+1:14:07
+But how do I multiply them? I have to tell which dimensions are going to be kind of combined with other dimensions.
+1:14:18
+So first there's I write down the names of the dimensions of the first tensor, which are C1 and hidden as I've annotated here.
+1:14:26
+And then comma the dimensions of the second tensor or sorry the axes of the second tensor which is hidden c2.
+1:14:36
+And then I write down the the names of the axes I want to of the output, which is z okay.
+1:14:45
+And you'll notice that hidden is not mentioned here,
+1:14:56
+which means that what this is going to do is that it's going to say for every um, it's going to essentially sum hidden out.
+1:15:00
+So basically this says for every value of seek one and seek two, I'm going to take the summation over all possible values of hidden.
+1:15:12
+And I'm going to compute that value and assign it to z subsequent as z2 okay.
+1:15:25
+And this you can kind of confirm that it gets us this this result here.
+1:15:34
+Okay. Um. So let's try a more complicated example here.
+1:15:45
+Um, so I have now I have a batch dimension batch C1 hidden, batch C2 hidden.
+1:15:55
+And before I would have to do this rather kind of hideous transformation.
+1:16:03
+And In the new way.
+1:16:10
+What I'm going to do instead is I write down the dimensions of, um, batch C1 and hidden of the x tensor,
+1:16:14
+the dimensions of the the y tensor, and the dimensions of the result.
+1:16:25
+Okay, so this is um, here actually let me just write down, um, I should have um, okay.
+1:16:31
+I'm going to try to write down what this is actually doing. I should probably have written this in the, in the code.
+1:16:44
+So this is basically saying that, um x for, for each uh, um, batch c1 c2 each batch c1 c2.
+1:16:49
+Um, I'm going to have x of batch um seek one hidden.
+1:17:04
+And then why of batch, seek two hidden.
+1:17:13
+And then I'm going to basically for each hidden, I'm multiplying these two and assigning this to batch batch Z of batch c1 c2.
+1:17:17
+Okay. So let's see if I can actually get this on the screen here.
+1:17:34
+Um, so this is basically a shorthand for this code.
+1:17:40
+And of course it doesn't execute this code. This is just logically what it's doing.
+1:17:45
+So basically I have z batch C1, C2.
+1:17:51
+And this is basically accumulating everything.
+1:17:55
+You're just like by default you index x by this and you multiply y and index by that.
+1:18:00
+And um everything that's not mentioned here, You you also loop over, but you just accumulate into that.
+1:18:05
+Okay, maybe I'll stop. And are there any questions about this?
+1:18:16
+What do you mean by dimensions that are not named in the output are summed over.
+1:18:24
+If we're multiplying we're getting. Yeah. So the question is what does I mean by summing over the dimensions that are not named.
+1:18:28
+So for example hidden. Yeah. Right. But but maybe I'll just say it in place.
+1:18:37
+Other people are wondering. So in general I'm going to loop over all the names that are listed here.
+1:18:46
+Okay. And I think that actually maybe that's an easier way to think about it.
+1:18:54
+Just loop over all the names and then you write down basically the output indexed by this
+1:18:58
+plus or equal the product of each input indexed by its a of its corresponding set of names.
+1:19:05
+Okay. All right. Let me move on.
+1:19:16
+Um, you can be a little bit slicker. And instead of writing batch.
+1:19:20
+Batch and batch, you can replace batch with a dot dot dot dot dot dot dot dot dot dot.
+1:19:26
+And the advantage here is that this will work. If you had batch one.
+1:19:31
+Batch two. You have any number of, uh, um names here.
+1:19:37
+Dot dot dot will just like kind of represent that list.
+1:19:42
+Okay. So let's talk about um reduce.
+1:19:48
+So in sum is an operation that is basically generalized matrix multiplication.
+1:19:52
+Okay. Um, and reduce is um, you take a single tensor and you apply some sort of operation along some dimension.
+1:19:59
+So for example, let's say you have a two by three by four tensor.
+1:20:10
+Um, and you'll often see things like um, I'm going to sum where the dimension is minus one.
+1:20:16
+Um, and again I personally don't like seeing minus one because I don't really know what minus one semantically means.
+1:20:25
+If you use in ops, you call the reduced function, you pass in the input tensor and you basically say um,
+1:20:33
+dot dot dot, which remember in this case stands for batch and sequence.
+1:20:42
+And then there's the n hidden.
+1:20:47
+And that goes to batch sequence. And then the operation I'm going to use is is sum here okay.
+1:20:50
+So this this means that it's, it's kind of the um it's actually very similar to like a kind of a unary version of um ein sum,
+1:20:59
+but you get to do things like um min and max and min.
+1:21:10
+Okay. So this basically will take um, basically each of these matrices and each of these rows and some along each of these vectors.
+1:21:17
+That's why you get to a two by three matrix where each element is four.
+1:21:31
+Okay. So that's the reduction.
+1:21:44
+Um, rearrange is is sort of like a, I know a bit of a technical trick that, um, is useful in more, I guess, advanced operations.
+1:21:47
+Um, but it's good to know about. So sometimes a dimension actually represents multiple dimensions.
+1:21:58
+So you can take a matrix and you can flatten it into a vector. Right.
+1:22:06
+And there will be cases where it's useful to to do that.
+1:22:11
+Um but when but sometimes you want to take that vector and you put it back into a matrix.
+1:22:14
+So you want a way to kind of go back and forth between a flattened and a flattened version.
+1:22:20
+And this is what rearrange does. So for example, if you have this three by eight matrix and each of these eight dimensional
+1:22:25
+vectors actually represents like a little two by four dimensional um matrix.
+1:22:33
+Um, so what do you what do you do in that case?
+1:22:42
+Suppose you want to, um, you know, wrappers multiply each of those two by four matrices by this 4x4 matrix.
+1:22:47
+So what you can do is you you call rearrange.
+1:22:58
+Okay. So let's, um let's see let's go over this.
+1:23:03
+So I rearrange x and I say um dot dot dot.
+1:23:07
+This this second dimension is heads hidden. So that is, you know, grouped together to denote that this is actually one dimension in the tensor.
+1:23:14
+But it actually is should be written as two and in the output.
+1:23:24
+I basically named the two dimensions heads in hidden one.
+1:23:29
+And I have to tell it how to split, because eight dimensional vector can be either two by 4 or 4 by 2 or 1 by.
+1:23:32
+I guess there's no point in one by eight. So I tell it that it should be a two by four matrix.
+1:23:39
+So what happens over here is that before I had this, um, this three by eight matrix, and now I have this three by two by four tensor.
+1:23:46
+Okay. So this is what Re-arrange does. And all these operations are just views.
+1:24:01
+They don't actually. Sorry. This operation is a view. It doesn't actually change the underlying data.
+1:24:05
+Now I can take this and I can multiply this matrix by W.
+1:24:11
+And then I can combine it back to get a three by eight matrix.
+1:24:17
+So this pattern can be useful because you can kind of keep things as flattened representations.
+1:24:25
+And then you can underline them, perform some operation and then put it back.
+1:24:34
+Okay. So to summarize today's lecture here we're using tensors to represent everything.
+1:24:40
+Um I think the idea of using tensors and expressing everything as a few tensor operations is possible.
+1:24:47
+It's kind of a fun, you know, a puzzle. Um, actually there's something online if you Google like tensor puzzles can be a fun, um, pastime.
+1:24:55
+Um, and in ops is something that I think is, you know, for almost all of you, this is like a first time looking at this.
+1:25:05
+I think it's kind of like learning a new language. Um, hopefully you can get used to it, and it'll be, um, actually make things much more legible.
+1:25:15
+It's kind of like how we use variable names instead of numbered registers when we program.
+1:25:22
+Okay, I will stop there and I will see you on Thursday.
+1:25:30
+Thank you so much. Thanks. For.
+1:25:38
