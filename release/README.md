@@ -47,7 +47,7 @@ Expect all passing. The JavaScript matching test needs `node`; without it, that 
    - Expect: "15 recordings in the folder; 10 new with captions". Close any Panopto tab first to also check that it opens and closes its own.
 4. Click **Download file**, or test one-click ingestion:
    - under **Panopto → GitHub**, connect the repository with a fine-grained token (Contents: read and write, this repository only);
-   - set **Branch to send to** to a branch that has the `process-recordings` workflow (e.g. `feature/release-on-main`; leave `main` only once this is merged);
+   - leave **Branch to send to** as `main` (on any other branch the workflow doesn't start by itself; run `process-recordings` on that branch from the Actions tab);
    - click **Send to repo**. The workflow opens a PR with the mapping files into that branch within a few minutes.
 
 **3. The pipeline on the real new recordings** (dry run: checks only, writes nothing)
@@ -64,4 +64,4 @@ Without `--dry-run` it writes the mapping files, `recordings.json` and new `alig
 git checkout -- release extension/data && git clean -fd release extension/data alignment/data
 ```
 
-The `process-recordings` workflow itself only runs on GitHub. It starts when an inbox file is pushed, or by hand from the Actions tab.
+The `process-recordings` workflow itself only runs on GitHub. It starts when an inbox file is pushed to `main`, or by hand from the Actions tab for any branch.
