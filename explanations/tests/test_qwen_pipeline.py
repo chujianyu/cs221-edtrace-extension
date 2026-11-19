@@ -250,5 +250,7 @@ class GeneratorDownloadTests(unittest.TestCase):
             p=Path(temp)/('models--'+GENERATOR_MODEL.replace('/','--'))/'snapshots'/GENERATOR_REVISION
             p.mkdir(parents=True)
             for name in ('config.json','tokenizer.json','model.safetensors'):(p/name).write_text('{}')
-            with patch('huggingface_hub.snapshot_download',side_effect=AssertionError('No network needed')):
+            download=Mock(side_effect=AssertionError('No network needed'))
+            with patch.dict('sys.modules',{'huggingface_hub':Mock(snapshot_download=download)}):
                 self.assertEqual(generator_snapshot(Path(temp)),p)
+            download.assert_not_called()
