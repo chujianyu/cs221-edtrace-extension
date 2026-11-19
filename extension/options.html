@@ -19,45 +19,57 @@
 </head>
 <body>
   <h1>CS221 Lecture Linker – Settings</h1>
+  <p>Click a line number in the <a href="https://stanford-cs221.github.io/lectures/" target="_blank" rel="noopener">CS221 lecture notes</a>
+    to see when it's explained in the lecture recording. Nothing to set up.</p>
 
-  <h2>Panopto → GitHub (no terminal)</h2>
-  <p>Collect a recording using the extension icon, then click Upload to GitHub.
-    Uploads contain the transcript and provenance on a dedicated branch.</p>
-  <label>GitHub repository<input id="githubRepo" placeholder="owner/repository"></label>
-  <label>Upload branch<input id="githubBranch" value="codex/panopto-transcripts"></label>
-  <label>Fine-grained GitHub token
-    <span class="hint">Select only your destination repository and give Contents read/write access.
-      The token stays in extension session storage, is cleared when Chrome restarts or the extension reloads,
-      and is sent only to api.github.com. It is never included in exports.</span>
-    <input id="githubToken" type="password" autocomplete="off" placeholder="Enter token; leave blank to keep this session’s connection">
-  </label>
-  <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained GitHub token</a></p>
-  <button id="githubConnect" type="button">Save and check GitHub</button>
-  <button id="githubForget" type="button">Disconnect GitHub</button>
-  <p id="githubStatus" role="status" aria-live="polite"></p>
+  <label><input id="useMappingFiles" type="checkbox" style="width:auto"> Read timestamps from the release pipeline's mapping files</label>
+  <p class="hint">Off: the original per-lecture files. On: <code>data/panopto/</code>, written by the release pipeline and matched by
+    exact line text. Explanations and nearby speech still come from the original files where they exist. Click Save, then reload the lecture page.</p>
+  <button id="save">Save</button><span id="saved"></span>
   <hr>
 
-  <label>Claude API key <span class="hint">(used only for optional live generation; bundled explanations work without a key)</span>
-    <input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-...">
-  </label>
+  <h2>Maintainer mode</h2>
+  <p class="hint">For whoever adds new lecture recordings. Regular users don't need it.</p>
+  <label><input type="checkbox" id="maintainerEnable" style="width:auto"> Turn on maintainer mode</label>
+  <div id="maint" style="display:none">
 
-  <label><input id="allowLiveExplanationFallback" type="checkbox" style="width:auto"> Allow live generation when a bundled explanation is unavailable</label>
-  <p class="hint">Live generation sends the selected code and transcript excerpt to the configured API and may incur charges.</p>
+    <h3>1. Connect GitHub</h3>
+    <p class="hint">Used by <b>Send to repo</b> below and by the single-recording exporter (the extension icon on a Panopto page).</p>
+    <label>GitHub repository<input id="githubRepo" placeholder="owner/repository"></label>
+    <label>Fine-grained GitHub token
+      <span class="hint">Select only this repository and give Contents read/write access.
+        The token stays in extension session storage, is cleared when Chrome restarts or the extension reloads,
+        and is sent only to api.github.com. It is never included in exports.</span>
+      <input id="githubToken" type="password" autocomplete="off" placeholder="Enter token; leave blank to keep this session’s connection">
+    </label>
+    <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained GitHub token</a></p>
+    <label>Branch for single-recording transcript uploads
+      <span class="hint">Only for the extension-icon exporter, which writes <code>alignment/data/&lt;lecture&gt;/transcript.txt</code>; must start with <code>codex/</code>. <b>Send to repo</b> uses its own branch below.</span>
+      <input id="githubBranch" value="codex/panopto-transcripts">
+    </label>
+    <button id="githubConnect" type="button">Save and check GitHub</button>
+    <button id="githubForget" type="button">Disconnect GitHub</button>
+    <p id="githubStatus" role="status" aria-live="polite"></p>
 
-  <label>Panopto session ID per lecture
-    <span class="hint">The <code>id=</code> value from the recording's Panopto URL.</span>
-  </label>
-  <table id="sessions"></table>
+    <h3>2. Add all new recordings</h3>
+    <p class="hint">Reads the course's Panopto folder in your signed-in browser and fetches captions of every recording that hasn't
+      been processed yet. <b>Send to repo</b> puts them in <code id="inboxDir"></code> on the connected repository; the
+      <code>process-recordings</code> workflow then aligns them and opens a pull request with the mapping files.</p>
+    <label>Branch to send to <span class="hint">(<code>main</code> normally; change it only to test an unmerged branch that has the workflow)</span>
+      <input id="maintainerBranch" autocomplete="off">
+    </label>
+    <button id="check" type="button">Check for new recordings</button>
+    <p id="maintStatus" role="status" aria-live="polite" style="white-space:pre-line"></p>
+    <div id="maintResult" style="display:none">
+      <ul id="maintList"></ul>
+      <button id="download" type="button">Download file</button>
+      <button id="send" type="button">Send to repo</button>
+      <p class="hint">Or put the downloaded file in <code id="inboxDir2"></code> yourself and push it.</p>
+    </div>
+  </div>
 
-  <details>
-    <summary>Advanced</summary>
-    <label>Model <input id="model"></label>
-    <label>Panopto host <input id="panoptoHost"></label>
-    <label>API base URL <input id="apiBase"></label>
-  </details>
-
-  <button id="save">Save</button><span id="saved"></span>
   <script src="defaults.js"></script>
   <script src="options.js"></script>
+  <script src="maintainer.js"></script>
 </body>
 </html>

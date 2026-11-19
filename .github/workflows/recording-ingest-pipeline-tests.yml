@@ -1,0 +1,21 @@
+name: recording ingest pipeline tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: alignment/requirements*.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r alignment/requirements.txt -r alignment/requirements-dev.txt
+      - run: python -m pytest recording_ingest_pipeline/tests -v

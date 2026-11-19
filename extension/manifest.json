@@ -6,12 +6,12 @@
   "permissions": ["storage", "activeTab", "scripting"],
   "action": { "default_title": "Export captions from this Panopto recording" },
   "host_permissions": ["https://api.anthropic.com/*"],
-  "optional_host_permissions": ["https://api.github.com/*"],
+  "optional_host_permissions": ["https://api.github.com/*", "https://stanford-pilot.hosted.panopto.com/*"],
   "background": { "service_worker": "background.js" },
   "content_scripts": [
     {
       "matches": ["https://stanford-cs221.github.io/lectures/*"],
-      "js": ["content.js"],
+      "js": ["mapping_match.js", "content.js"],
       "css": ["content.css"],
       "run_at": "document_idle"
     }
