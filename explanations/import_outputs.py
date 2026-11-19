@@ -1,5 +1,6 @@
 """Validate external responses while preserving immutable raw attempts."""
 from pathlib import Path
+import math
 from .store import fingerprint, read_json, write_json
 
 
@@ -59,6 +60,21 @@ def validate_response(response, request, prepared):
                 errors.append(f'{key}: missing lecture claim')
             if isinstance(item.get('t'),bool) or item.get('t')!=captions[ids[0]]['start']:
                 errors.append(f'{key}: wrong caption time')
+    if request.get('protocol') == 'expert_notes_v1':
+        from .expert_contract import validate_expert_entry
+        execution=response.get('execution')
+        if execution is not None and not isinstance(execution,dict):
+            errors.append('execution must be an object or null')
+        elif isinstance(execution,dict):
+            for field in ('model','model_snapshot'):
+                if execution.get(field) is not None and not isinstance(execution[field],str):errors.append(f'execution.{field} must be text or null')
+            for field in ('temperature','top_p','seed'):
+                value=execution.get(field)
+                if value is not None and (type(value) not in (int,float) or not math.isfinite(value)):
+                    errors.append(f'execution.{field} must be a finite number or null')
+        for key,entry in lines.items():
+            if isinstance(entry,dict) and key in request.get('line_evidence',{}):
+                errors.extend(validate_expert_entry(key,entry,request['line_evidence'][key]))
     return errors
 
 

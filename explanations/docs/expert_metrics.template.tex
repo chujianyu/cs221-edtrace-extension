@@ -1,0 +1,140 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,listings,hyperref}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,frame=single}
+\newcommand{\Ent}{\mathsf E}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\begin{center}{\Large Source-Grounded Evaluation of Expert Lecture Notes}\end{center}
+\section{Task and notation}
+For target line $i\in I$, $D_i$ is its displayed statement/code and $Y_i$ the
+student-facing notes. The two methods use identical generation instructions,
+local alignment context and bounded external evidence. Full receives the complete
+transcript; selected retrieves passages before Qwen selects supplementary evidence.
+The primary timestamp remains fixed by the aligner.
+
+An independent source-only procedure freezes code/content facts $F_i$ and teaching
+facts $P_i$ from the complete transcript and permitted external section, without
+candidate answers or generation selections. Each teaching fact has one category:
+definition, motivation, mechanism, benefit, comparison, or limitation. $G_i\subseteq
+P_i$ denotes facts with lecture evidence; external facts retain source identifiers.
+Repeated facts associated with different target lines are separate instances.
+Qwen independently atomizes each generated note into claims $A_i$, preserving its
+bullet identity. Each note declares exactly one source kind
+$s\in\{\text{code},\text{lecture},\text{external}\}$; cross-kind additions are split
+into linked notes. Multiple passages of the same kind may support a comparison.
+Evidence metadata does not count
+as additional student-facing explanation. $\Ent(p,h)\in[0,1]$ is the frozen NLI
+entailment score; it is uncalibrated and is not a probability of factual correctness.
+
+\section{Metrics and calculations}
+All values pool units across the complete target set; they do not average group
+or line means. Empty eligible sets are N/A. Missing text has zero recall wherever
+reference facts exist. Extraction failures cannot become successful empty records.
+
+\paragraph{Attribution precision, separately for lecture and external sources.}
+For source $s$, let $A_{i,s}$ contain claims linked to it. Define $S_s(a)$ as the
+entailment from the concatenation of the claim's cited quotations of that source type.
+Quotes must occur verbatim in supplied evidence; lecture IDs must be contiguous
+and ordered with the correct timestamp. Invalid citations fail import. Then
+\[
+ \mathrm{AP}_s=\frac{\sum_i\sum_{a\in A_{i,s}}S_s(a)}{\sum_i|A_{i,s}|}.
+\]
+External-only claims do not enter lecture attribution or code-support denominators.
+Support of the separate evidence-description metadata is reported diagnostically.
+
+\paragraph{Code/content-fact, lecture-fact, and explanatory-fact recall.}
+For reference sets $Z_i=F_i$, $G_i$, or $P_i$, respectively,
+\[
+ R_Z=\frac{\sum_i\sum_{z\in Z_i}\Ent(Y_i,z)}{\sum_i|Z_i|}.
+\]
+For displayed text, $F_i$ concerns its meaning rather than rendering mechanics.
+Explanatory recall also has category breakdowns; each reference instance enters
+the overall denominator once. Recall uses original notes, not atomizer paraphrases.
+
+\paragraph{Reference-unsupported code-claim rate.}
+For code-linked claims, $S_{\rm code}(a)=\Ent(\operatorname{concat}(F_i),a)$.
+At fixed threshold $\tau=0.5$,
+\[
+ U_{\rm code}=\frac{\sum_i\sum_{a\in A_{i,\rm code}}
+   \ind[S_{\rm code}(a)<\tau]}{\sum_i|A_{i,\rm code}|}.
+\]
+This means reference support was not established, not that the claim is false.
+It is not verification against raw-code semantics.
+
+\paragraph{Grounded added-value and restatement rates.}
+Let $S(a)=\max_sS_s(a)$, $V(a)=\Ent(\operatorname{concat}(F_i\cup P_i),a)$,
+and $B(a)=\Ent(D_i,a)$. Define
+\[
+ \mathrm{GAV}=\frac{\sum_i\sum_{a\in A_i}
+ \ind[S(a)\geq\tau\land V(a)\geq\tau\land B(a)<\tau]}{\sum_i|A_i|},
+ \qquad
+ \mathrm{Restatement}=\frac{\sum_i\sum_{a\in A_i}\ind[B(a)\geq\tau]}{\sum_i|A_i|}.
+\]
+These rates need not sum to one: unsupported or irrelevant additions qualify for
+neither. Added information and model-estimated relevance do not establish insight.
+
+\paragraph{Lecture evidence retrieval recall.}
+For each $g\in G_i$, let $C_g$ be its original support captions and $R_i$ the
+captions available for that target during generation:
+\[
+ \mathrm{ERR}=\frac{\sum_i\sum_{g\in G_i}\ind[C_g\subseteq R_i]}{\sum_i|G_i|}.
+\]
+The same frozen full-transcript reference inventory evaluates both methods.
+
+\paragraph{Primary-evidence sequence consistency.}
+Eligible targets have an alignment anchor and an independently selected lecture
+fact supported inside their fixed nearby region. Score one if at least one primary
+citation is supplied and all primary citations belong to that region; otherwise
+score zero. Average over eligible targets. Earlier definitions and later comparisons
+remain valid supplementary citations. This checks conformance to alignment, not
+actual timestamp accuracy; the latter needs independent checked timestamps.
+
+\paragraph{Token efficiency.}
+For each generation request $j$, count its saved prompt and compact returned JSON
+once with the same frozen tokenizer. Generation tokens per target are
+$\sum_j(T^{\rm in}_j+T^{\rm out}_j)/|I|$.
+End-to-end tokens add method-specific Qwen selection, including repairs, before
+dividing by $|I|$. Shared bounded-source ingestion has no LLM calls. Evaluation
+costs are separate. Reconstructed tokens are not historical billing; unknown
+selection usage gives N/A rather than a fabricated zero.
+
+\section{Actual reinforcement-learning example}
+The recap at \path{reinforcement_learning.py:35} distinguishes SARSA from episodic
+Monte Carlo and Q-learning. Its fixed primary alignment is 1:22:16. Earlier
+definitions may support notes without moving this timestamp. The first actual
+full-transcript note from experiment \texttt{@@RUN@@} (notation normalized for typesetting) is:
+\begin{quote}\small\raggedright @@EXAMPLE@@\end{quote}
+Useful reference propositions explain bootstrapping, why updates need not wait
+for the episode's end, and how the next-action choice differs from Q-learning.
+Merely restating that SARSA is on-policy does not cover those definitions.
+
+\section{Complete reinforcement-learning explanation metrics}
+@@TABLE@@
+
+\appendix
+\section{Key pseudocode}
+\begin{lstlisting}
+freeze source, alignment context, and ONE bounded book section
+retrieve transcript candidate passages for each target
+Qwen selects only from candidates; retain mandatory nearby speech
+export FULL and QWEN_SELECTED with identical generator instructions
+import/validate all returned notes, quotes, roles and source mappings
+independently freeze source-only facts; never use candidate answers
+require both return sets to cover every requested target
+for each note: independently atomize; retain original evidence mapping
+score support per source, relevance, and entailment from clicked text
+score original notes against each independent reference instance
+pool all claims/facts; count each request's tokens once
+verify hashes, full target coverage and reaggregated denominators
+publish Section 4 only when BOTH complete RL runs cover all 559 targets
+\end{lstlisting}
+
+Qwen uses the frozen local Qwen2.5-Coder-7B-Instruct 4-bit model.
+
+NLI uses \path{cross-encoder/nli-deberta-v3-small}. JSON artifacts retain exact model
+revisions, references, implementation snapshots, denominators, and limitations.
+External enrichment is bounded to the explicitly selected section and any short
+verified research passages, identical in both methods. Book source:
+\url{http://incompleteideas.net/book/RLbook2020.pdf}.
+\end{document}
