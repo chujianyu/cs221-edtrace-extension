@@ -32,8 +32,19 @@ def install(run, output, extension_data, authorization, arm='C'):
         artifact['compatible_source_hashes'] = data.get('compatible_source_hashes', [])
     requests = [r for r in manifest['requests'].values() if r['arm'] == arm and r['replicate'] == 0]
     full = all(set(r['allowed_caption_ids']) == set(prepared['captions']) for r in requests)
-    artifact['generation_method'] = 'full_transcript' if full else ('fact_guided' if manifest.get('run_id') == 'fact_guided' else 'selected_evidence')
+    if manifest.get('protocol')=='expert_notes_v1':full=manifest['method']=='full'
+    artifact['generation_method'] = 'full_transcript' if full else ('qwen_selected' if manifest.get('method')=='qwen_selected' else 'fact_guided' if manifest.get('run_id') == 'fact_guided' else 'selected_evidence')
     artifact['generation_run'] = str(run)
+    if manifest.get('generation_transport')=='qwen-source-bound-v1':
+        generation=read_json(run/'generation.json')
+        generator=generation['backend']
+        artifact['generation_backend']=generator['backend']
+        artifact['generator_model']=generator['model']
+        artifact['generator_snapshot']=generator.get('model_snapshot')
+        artifact['generator_identity']=fingerprint(generator)
+        artifact['generation_pipeline_identity']=fingerprint({k:v for k,v in generation.items() if k!='manifest'})
+        artifact['generation_stages']=generation.get('stages',[])
+        artifact['generation_limits']={'draft_output_tokens':generation.get('draft_max_tokens'),'final_output_tokens':generation['max_tokens']}
     for row in artifact['lines'].values():
         row['search_basis'] = 'full_transcript' if full else 'selected_lecture_facts'
     artifact.pop('artifact_id', None)

@@ -44,15 +44,23 @@ def collect_lines(run, arm, manifest, prepared):
         if request['arm']!=arm or request['replicate']!=0:
             continue
         response=read_json(run/'validated'/f'{rid}.json')
+        if manifest.get('generation_transport')=='qwen-source-bound-v1':
+            from .qwen_pipeline import verified_generation_usage
+            if verified_generation_usage(run,request,response) is None:
+                raise ValueError('Qwen generation receipt required before installation')
         errors=validate_response(response,request,prepared)
         if errors:
             raise ValueError('; '.join(errors))
         response_hashes[rid]=fingerprint(response)
         for key,value in response['lines'].items():
             record=prepared['lines'][key]
+            if request.get('protocol')=='expert_notes_v1':
+                evidence=request['line_evidence'][key]
+                used={b['source_id'] for b in value['external']}
+                value={**value,'external_sources':{p['id']:p for p in evidence['external'] if p['id'] in used}}
             lines[str(record['line_number'])]={**value,'group_id':request['group_id'],'hidden':record['hidden'],
                 'line_state':'visited' if record['step_indices'] else 'unvisited','review_status':'unreviewed',
-                'search_basis':'window' if arm=='A_adapted' else 'full_transcript',
+                'search_basis':('selected_lecture_facts' if manifest.get('method')=='qwen_selected' else 'window' if arm=='A_adapted' else 'full_transcript'),
                 'citation_scope':'outside_window' if any(cid not in request['window_ids'] for bullet in value['lecture'] for cid in bullet['caption_ids']) else 'within_window',
                 'anchor':record['anchor']}
     targets={str(r['line_number']) for r in prepared['lines'].values() if not r['hidden']}
