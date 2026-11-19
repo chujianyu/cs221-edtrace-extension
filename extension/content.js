@@ -5,6 +5,10 @@
   if (!lecture) return;
 
   let DATA = null, SETTINGS = null, LINEMAP = null, loading = null;
+  // Set when settings.useMappingFiles is on (see defaults.js): timestamps then come from the release pipeline's
+  // mapping file, matched by exact line text (mapping_match.js). DATA, when present, still supplies explanations
+  // and the nearby-speech view.
+  let MAPPING = null, LINKS = null, LIVE_LINES = null;
   let sourceVerified = false, sourceHash = null, activeRequestId = null, requestSequence = 0;
   const clientId = crypto.randomUUID();
   async function hashSource(source) {
@@ -32,6 +36,11 @@
       loading = send({ type: "data", lecture }).then(async r => {
         DATA = r.data; SETTINGS = r.settings;
         if (DATA) LINEMAP = await buildLineMap();
+        if (r.mapping?.format === 1) MAPPING = r.mapping;
+        if (SETTINGS?.useMappingFiles && MAPPING) {
+          const live = await liveSource();
+          if (live !== null) { LIVE_LINES = live.split("\n"); LINKS = matchLines(live, MAPPING); }
+        }
       });
     }
     return loading;
@@ -57,6 +66,28 @@
     } catch (e) {
       return null; // fall back to assuming line numbers are unchanged
     }
+  }
+
+  // The notes as they are now: the source embedded in the trace file the viewer itself loads.
+  async function liveSource() {
+    const base = location.pathname.match(/^(.*\/lectures)(\/|$)/)?.[1] ?? "";
+    try {
+      const trace = await (await fetch(`${base}/var/traces/${lecture}.json`)).json();
+      const source = trace.files?.[`${lecture}.py`];
+      return typeof source === "string" ? source : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Mapping-file mode: the clicked line's own entry, or (the spec's one optional fallback) the nearest linked
+  // line within 12 lines, below first since function bodies follow their headers.
+  function resolveMapped(lineNo) {
+    const n = Number(lineNo);
+    if (LINKS[n]) return { line: n, how: "same" };
+    for (let d = 1; d <= 12; d++) if (LINKS[n + d]) return { line: n + d, how: "nearest" };
+    for (let d = 1; d <= 12; d++) if (LINKS[n - d]) return { line: n - d, how: "nearest" };
+    return null;
   }
 
   function diffLines(a, b) {
@@ -155,8 +186,10 @@
   }
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeCard(); });
 
+  // Original-file mode: the session from settings defaults, else from this lecture's mapping file. Its oldest
+  // recording is the one the original files were aligned on (recordings are listed newest first).
   function panoptoUrl(t) {
-    const id = SETTINGS.sessions[lecture];
+    const id = SETTINGS.sessions[lecture] || MAPPING?.recordings?.at(-1)?.panopto?.session;
     if (!id) return null;
     return `${SETTINGS.panoptoHost}/Panopto/Pages/Viewer.aspx?id=${encodeURIComponent(id)}&start=${Math.max(0, Math.round(t) - 2)}`;
   }
@@ -173,24 +206,38 @@
     card.append(head);
     card.append(el("div", "cs221ll-code", code || "(empty line)"));
 
-    if (!DATA) {
-      card.append(el("div", "cs221ll-note", "No lecture recording has been aligned for this trace yet."));
+    const stop = text => {
+      card.append(el("div", "cs221ll-note", text));
       document.body.append(card);
-      return;
-    }
-    const r = resolve(lineNo);
-    if (!r && !sourceVerified) {
-      card.append(el("div", "cs221ll-note", "This line isn't stepped through in the lecture, and no nearby line is either."));
-      document.body.append(card);
-      return;
-    }
-    const aligned = r ? DATA.lines[r.key] : null;
-    const recordedCode = r ? DATA.source?.split("\n")[Number(r.key) - 1] : code;
-    const entry = {
-      t: Number.isFinite(aligned?.t) ? aligned.t : null,
-      code: typeof aligned?.code === "string" ? aligned.code : (recordedCode || code || ""),
-      slide: typeof aligned?.slide === "string" ? aligned.slide : ""
     };
+    const mapped = Boolean(SETTINGS?.useMappingFiles);
+    let r, entry, url, olderNote = "";
+    if (mapped) {
+      // Timestamps from the mapping file (data/panopto/<lecture>.json).
+      if (!MAPPING) return stop("No lecture recording has been linked to these notes yet.");
+      if (!LINKS) return stop("Couldn't read the current notes to match this line.");
+      r = resolveMapped(lineNo);
+      if (!r) return stop("This line isn't stepped through in the lecture, and no nearby line is either.");
+      const hit = LINKS[r.line];
+      const recording = MAPPING.recordings[hit.recording];
+      const aligned = sourceVerified ? DATA?.lines?.[String(lineNo)] : null;   // slide text for live explanations
+      entry = { t: hit.t, code: (LIVE_LINES[r.line - 1] || "").trim(), slide: typeof aligned?.slide === "string" ? aligned.slide : "" };
+      const { host, session } = recording.panopto;
+      url = `${host}/Panopto/Pages/Viewer.aspx?id=${encodeURIComponent(session)}&start=${Math.max(0, Math.round(hit.t) - 2)}`;
+      if (hit.recording > 0) olderNote = `From an earlier recording (${recording.term}, ${recording.date}); the newest one doesn't cover this line.`;
+    } else {
+      if (!DATA) return stop("No lecture recording has been aligned for this trace yet.");
+      r = resolve(lineNo);
+      if (!r && !sourceVerified) return stop("This line isn't stepped through in the lecture, and no nearby line is either.");
+      const aligned = r ? DATA.lines[r.key] : null;
+      const recordedCode = r ? DATA.source?.split("\n")[Number(r.key) - 1] : code;
+      entry = {
+        t: Number.isFinite(aligned?.t) ? aligned.t : null,
+        code: typeof aligned?.code === "string" ? aligned.code : (recordedCode || code || ""),
+        slide: typeof aligned?.slide === "string" ? aligned.slide : ""
+      };
+      url = entry.t === null ? null : panoptoUrl(entry.t);
+    }
     const explanationLine = sourceVerified ? String(lineNo) : null;
     const notes = {
       same: "",
@@ -204,14 +251,13 @@
     when.append(el("div", "cs221ll-time", entry.t === null ? "No aligned timestamp" : fmt(entry.t)));
     card.append(when);
     if (r && notes[r.how]) card.append(el("div", "cs221ll-note", notes[r.how]));
+    if (olderNote) card.append(el("div", "cs221ll-note", olderNote));
 
-    const url = entry.t === null ? null : panoptoUrl(entry.t);
     const btn = el("a", "cs221ll-watch", `▶  Watch from ${fmt(entry.t)}`);
     if (url) { btn.href = url; btn.target = "_blank"; btn.rel = "noopener"; }
     else {
       btn.classList.add("cs221ll-disabled");
-      btn.textContent = entry.t === null ? "No aligned video timestamp" : "Add this lecture's Panopto session in Settings";
-      btn.onclick = openSettings;
+      btn.textContent = entry.t === null ? "No aligned video timestamp" : "No recording is linked to this lecture yet";
     }
     card.append(btn);
 
@@ -221,15 +267,18 @@
     exp.append(body);
     card.append(exp);
 
-    const ex = entry.t === null ? [] : excerpt(entry.t, 6, 40);
-    const det = el("details", "cs221ll-section");
-    det.append(el("summary", "cs221ll-label", "Nearby speech (alignment reference)"));
-    ex.forEach(([t, s]) => {
-      const row = el("div", "cs221ll-cap");
-      row.append(el("span", "cs221ll-capt", fmt(t)), el("span", "", s));
-      det.append(row);
-    });
-    card.append(det);
+    // Needs the original per-lecture file (its transcript); mapping files carry no transcript.
+    if (DATA) {
+      const ex = entry.t === null ? [] : excerpt(entry.t, 6, 40);
+      const det = el("details", "cs221ll-section");
+      det.append(el("summary", "cs221ll-label", "Nearby speech (alignment reference)"));
+      ex.forEach(([t, s]) => {
+        const row = el("div", "cs221ll-cap");
+        row.append(el("span", "cs221ll-capt", fmt(t)), el("span", "", s));
+        det.append(row);
+      });
+      card.append(det);
+    }
 
     const foot = el("div", "cs221ll-foot");
     foot.append(el("span", "", "Timestamp: offline aligner · Explanations are AI-generated · "));
@@ -240,6 +289,12 @@
     card.append(foot);
     document.body.append(card);
 
+    if (!DATA) {   // mapping-file mode, lecture without an original per-lecture file: no explanations yet
+      body.classList.remove("cs221ll-loading");
+      body.classList.add("cs221ll-muted");
+      body.textContent = "No explanation is available for this lecture yet.";
+      return;
+    }
     if (!sourceVerified) {
       body.classList.remove("cs221ll-loading");
       body.textContent = "Could not verify this source version. Historical explanations are withheld because the code may have changed.";

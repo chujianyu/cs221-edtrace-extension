@@ -16,6 +16,13 @@ async function githubMessage(msg, sender) {
     await chrome.storage.session.set({ githubToken: token });
     return { ok: true, config: checked };
   }
+  if (msg.type === "github_inbox") {
+    // Maintainer mode's "Send to repo": one inbox file on the connected repository; the release pipeline
+    // (.github/workflows/process-recordings.yml) picks it up from there.
+    if (sender.url !== chrome.runtime.getURL("options.html")) throw new Error("Send from the extension settings.");
+    if (!githubUpload || !githubToken) throw new Error("Connect GitHub under “Panopto → GitHub” first.");
+    return await sendInbox(githubUpload.repository, msg.branch, msg.inbox, githubToken);
+  }
   if (msg.type === "github_upload") {
     const url = new URL(sender.url || "");
     if (!sender.tab || url.protocol !== "https:" || !/\.hosted\.panopto\.(com|eu)$/i.test(url.hostname) ||
@@ -27,6 +34,26 @@ async function githubMessage(msg, sender) {
     return await GitHubTranscriptUpload.upload(msg.bundle, { ...githubUpload, lecture: msg.lecture }, githubToken);
   }
   throw new Error("Unknown GitHub action.");
+}
+
+async function sendInbox(repository, branch, inbox, token) {
+  branch = String(branch || MAINTAINER.branch).trim();
+  if (!Array.isArray(inbox?.recordings) || !inbox.recordings.length) throw new Error("Nothing to send.");
+  const bytes = new TextEncoder().encode(JSON.stringify(inbox, null, 1));
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  const path = `${MAINTAINER.inboxDir}/inbox-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.json`;
+  const res = await fetch(`https://api.github.com/repos/${repository}/contents/${path}`, {
+    method: "PUT", redirect: "error",
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+    body: JSON.stringify({ message: `Add ${inbox.recordings.length} recording(s) from the maintainer button`, content: btoa(bin), branch })
+  });
+  if (!res.ok) {
+    const detail = (await res.json().catch(() => ({}))).message || "";
+    throw new Error(`GitHub refused it (HTTP ${res.status})${detail ? ": " + detail : ""}`);
+  }
+  const commit = (await res.json()).commit?.html_url || null;
+  return { ok: true, repository, branch, path, commit };
 }
 
 // Temporary activeTab access is granted by clicking the extension icon. No Panopto
@@ -46,11 +73,11 @@ chrome.action.onClicked.addListener(async tab => {
   }
 });
 
+// Settings are the defaults plus the one user setting, useMappingFiles. Values older versions saved for the removed
+// settings (API key, live generation, session IDs, model, hosts) are ignored, so live generation stays off.
 async function settings() {
-  const stored = await chrome.storage.local.get(Object.keys(DEFAULTS));
-  const s = { ...DEFAULTS, ...stored };
-  s.sessions = { ...DEFAULTS.sessions, ...(stored.sessions || {}) };
-  return s;
+  const { useMappingFiles } = await chrome.storage.local.get("useMappingFiles");
+  return { ...DEFAULTS, sessions: { ...DEFAULTS.sessions }, useMappingFiles: useMappingFiles ?? DEFAULTS.useMappingFiles };
 }
 
 const dataCache = {};
@@ -60,6 +87,21 @@ async function lectureData(lecture) {
   if (!list.includes(lecture)) return null;
   dataCache[lecture] = await (await fetch(chrome.runtime.getURL(`data/${lecture}.json`))).json();
   return dataCache[lecture];
+}
+
+// Mapping files from the release pipeline (see defaults.js, useMappingFiles).
+const mappingCache = {};
+async function mappingData(lecture) {
+  if (!(lecture in mappingCache)) {
+    try {
+      const index = await (await fetch(chrome.runtime.getURL("data/panopto/index.json"))).json();
+      mappingCache[lecture] = index?.lectures?.includes(lecture)
+        ? await (await fetch(chrome.runtime.getURL(`data/panopto/${lecture}.json`))).json() : null;
+    } catch {
+      mappingCache[lecture] = null;
+    }
+  }
+  return mappingCache[lecture];
 }
 
 function fmt(t) {
@@ -185,7 +227,11 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     return true;
   }
   (async () => {
-    if (msg.type === "data") reply({ data: await lectureData(msg.lecture), settings: await settings() });
+    if (msg.type === "data") {
+      const s = await settings();
+      // The mapping file is sent in both modes: with the flag off it only supplies the lecture's Panopto session.
+      reply({ data: await lectureData(msg.lecture), settings: s, mapping: await mappingData(msg.lecture) });
+    }
     else if (msg.type === "cancelExplanation") { liveControllers.get(msg.requestId)?.abort(); reply({cancelled: true}); }
     else if (msg.type === "explain") reply(await explain(msg.payload));
     else if (msg.type === "options") { chrome.runtime.openOptionsPage(); reply({}); }
