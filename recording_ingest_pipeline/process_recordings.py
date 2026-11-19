@@ -20,7 +20,7 @@ For each recording not yet in release/recordings.json:
 Every step checks its result; a failed check stops that recording with a reason, and the run exits non-zero.
 Warnings (e.g. notes edited during class) don't stop it but are listed for review.
 
-    python alignment/tools/process_recordings.py release/inbox/*.json --lectures-repo ../lectures
+    python recording_ingest_pipeline/process_recordings.py release/inbox/*.json --lectures-repo ../lectures
 """
 import argparse
 import datetime
@@ -33,12 +33,12 @@ from collections import Counter
 
 import numpy as np
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
-ALIGNMENT = os.path.dirname(TOOLS)
-ROOT = os.path.dirname(ALIGNMENT)
-sys.path.insert(0, ALIGNMENT)
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+ALIGNMENT = os.path.join(ROOT, "alignment")
+sys.path[:0] = [HERE, ALIGNMENT]
 import align  # noqa: E402
-from tools import export_mapping, lecture_notes, match_recordings, panopto_captions  # noqa: E402
+import export_mapping, lecture_notes, match_recordings, panopto_captions  # noqa: E402,E401
 
 LIMITS = {"max_same_time": 0.10, "max_gap": 0.25, "min_coverage": 0.80, "min_captions": 50}
 

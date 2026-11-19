@@ -6,7 +6,7 @@ validate() checks a file against the spec.
 
 Manual use, from a prepared data folder (trace.json, transcript.txt, optional descriptions.json):
 
-    python alignment/tools/export_mapping.py --lecture games --session 3d2bc70a-... --date 2026-10-27 \
+    python recording_ingest_pipeline/export_mapping.py --lecture games --session 3d2bc70a-... --date 2026-10-27 \
         --term "Autumn 2026" --notes-commit 9129d59 --out release/panopto
 """
 import argparse
@@ -15,7 +15,8 @@ import os
 import re
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ALIGNMENT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "alignment")
+sys.path.insert(0, ALIGNMENT)
 import align  # noqa: E402
 
 FORMAT = 1
@@ -145,7 +146,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", nargs="+", default=["release/panopto"])
     ap.add_argument("--desc-hide", action=argparse.BooleanOptionalAction, default=align.DEFAULT_DESC_HIDE)
     args = ap.parse_args()
-    d = args.data_dir or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", args.lecture)
+    d = args.data_dir or os.path.join(ALIGNMENT, "data", args.lecture)
     trace = json.load(open(os.path.join(d, "trace.json")))
     segs = align.load_transcript(os.path.join(d, "transcript.txt"))
     steps = align.load_steps(os.path.join(d, "trace.json"))

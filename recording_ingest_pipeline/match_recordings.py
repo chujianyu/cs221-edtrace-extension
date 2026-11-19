@@ -4,7 +4,7 @@ The README lists lectures as "### Lecture 8 (Thu Oct 15): RL II" followed by lin
 Panopto names recordings "CS221 on 10/15/2026 (Thu)". Joining the two on the date gives the notes for each
 recording, in README order (one recording can cover several sets of notes).
 
-    python alignment/tools/match_recordings.py --readme path/to/README.md "CS221 on 10/15/2026 (Thu)"
+    python recording_ingest_pipeline/match_recordings.py --readme path/to/README.md "CS221 on 10/15/2026 (Thu)"
 """
 import argparse
 import datetime

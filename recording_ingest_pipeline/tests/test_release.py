@@ -12,13 +12,14 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-ALIGNMENT = Path(__file__).resolve().parents[1]
-ROOT = ALIGNMENT.parent
-sys.path.insert(0, str(ALIGNMENT))
+PIPELINE = Path(__file__).resolve().parents[1]
+ROOT = PIPELINE.parent
+ALIGNMENT = ROOT / "alignment"
+sys.path[:0] = [str(PIPELINE), str(ALIGNMENT)]
 
 import align  # noqa: E402
-from tools import export_mapping, lecture_notes, match_recordings, panopto_captions, process_recordings  # noqa: E402
-from tools.mapping_match import match_lines  # noqa: E402
+import export_mapping, lecture_notes, match_recordings, panopto_captions, process_recordings  # noqa: E402,E401
+from mapping_match import match_lines  # noqa: E402
 
 CASES = json.loads((Path(__file__).parent / "fixtures" / "mapping_match_cases.json").read_text())["cases"]
 SESSION = "3d2bc70a-3e58-4561-acef-b4c20169e91a"

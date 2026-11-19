@@ -7,7 +7,7 @@ description: Add a new CS221 lecture recording to the release pipeline when the 
 
 Normally the maintainer button in the extension's settings does this. Use this procedure when the button fails (for example Panopto changed its pages), or when `process-recordings` opened an issue saying a recording needs attention. It works for any agent with a browser and a shell, or for a person following it by hand.
 
-Background: `docs/panopto-mapping.md` (output format), `alignment/tools/process_recordings.py` (pipeline steps), `release/course.json` (Panopto host, course folder, class times).
+Background: `docs/panopto-mapping.md` (output format), `recording_ingest_pipeline/process_recordings.py` (pipeline steps), `release/course.json` (Panopto host, course folder, class times).
 
 ## 1. Get the recording's captions
 
@@ -59,7 +59,7 @@ If you built a `transcript.txt` instead, save it under `alignment/data/<notes>/t
 
 ```sh
 git clone --filter=blob:none https://github.com/stanford-cs221/lectures ../lectures   # once
-python alignment/tools/process_recordings.py release/inbox/<your file> --lectures-repo ../lectures --dry-run
+python recording_ingest_pipeline/process_recordings.py release/inbox/<your file> --lectures-repo ../lectures --dry-run
 ```
 
 **If it prints `OK`:** commit the inbox file on a branch and push. The `process-recordings` workflow does the rest and opens a PR with the mapping files for review.

@@ -35,7 +35,7 @@ jobs:
         id: run
         continue-on-error: true
         run: |
-          python alignment/tools/process_recordings.py release/inbox/*.json \
+          python recording_ingest_pipeline/process_recordings.py release/inbox/*.json \
             --lectures-repo "$RUNNER_TEMP/lectures" --report "$RUNNER_TEMP/report.json" \
             ${{ inputs.redo && '--redo' || '' }}
       - name: Open an issue if any recording failed its checks

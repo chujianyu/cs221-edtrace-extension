@@ -1,5 +1,5 @@
 // The line-matching rule from docs/panopto-mapping.md (JavaScript implementation, used by the content script).
-// Same rule as alignment/tools/mapping_match.py; both must pass alignment/tests/fixtures/mapping_match_cases.json.
+// Same rule as recording_ingest_pipeline/mapping_match.py; both must pass recording_ingest_pipeline/tests/fixtures/mapping_match_cases.json.
 //
 // Match each current line to a mapping entry by its exact text (leading/trailing whitespace ignored). When the
 // same text appears several times, the k-th copy today matches the entry with "copy": k (0-based, default 0).

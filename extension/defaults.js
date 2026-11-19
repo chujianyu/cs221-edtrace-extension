@@ -22,7 +22,7 @@ const DEFAULTS = {
 };
 
 // Maintainer mode ("Check for new recordings" / "Send to repo" on the options page).
-// Keep in sync with release/course.json (alignment/tests/test_release.py checks this).
+// Keep in sync with release/course.json (recording_ingest_pipeline/tests/test_release.py checks this).
 const MAINTAINER = {
   panoptoHost: "https://stanford-pilot.hosted.panopto.com",
   // the course's Panopto folder ("Fall 2026 - Artificial Intelligence: Principles and Techniques")

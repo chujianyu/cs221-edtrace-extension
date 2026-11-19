@@ -90,6 +90,6 @@ That's the whole rule: string equality, with no diffing.
 
 ## Reference code and tests
 
-- Python: `alignment/tools/mapping_match.py`
+- Python: `recording_ingest_pipeline/mapping_match.py`
 - JavaScript (about 25 lines, dependency-free): `extension/mapping_match.js`
-- Shared test cases both pass: `alignment/tests/fixtures/mapping_match_cases.json`. These include a real before/after edit of the games notes.
+- Shared test cases both pass: `recording_ingest_pipeline/tests/fixtures/mapping_match_cases.json`. These include a real before/after edit of the games notes.

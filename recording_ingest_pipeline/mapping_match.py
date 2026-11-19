@@ -5,7 +5,7 @@ notes, match each current line to an entry by its exact text (leading/trailing w
 same text appears several times, the k-th copy today matches the entry with "copy": k (0-based, default 0).
 Recordings are listed newest first; a line uses the first (newest) recording that has it.
 
-extension/mapping_match.js implements the same rule; alignment/tests/fixtures/mapping_match_cases.json
+extension/mapping_match.js implements the same rule; recording_ingest_pipeline/tests/fixtures/mapping_match_cases.json
 holds the shared test cases both must pass.
 """
 

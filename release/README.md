@@ -4,7 +4,7 @@ Turns new Panopto recordings into mapping files (format: `../docs/panopto-mappin
 
 ```
 maintainer button / add-lecture skill ──▶ release/inbox/*.json ──▶ process-recordings workflow
-     (Panopto captions, signed in)                                  │  alignment/tools/process_recordings.py
+     (Panopto captions, signed in)                                  │  recording_ingest_pipeline/process_recordings.py
                                                                     ▼
                             release/panopto/<lecture>.json  +  extension/data/panopto/<lecture>.json
                             release/recordings.json (what's been processed)
@@ -17,7 +17,7 @@ maintainer button / add-lecture skill ──▶ release/inbox/*.json ──▶ p
 | `recordings.json` | Every recording processed, with its notes, the notes commit used, the aligner, and any warnings. Generated. |
 | `panopto/` | The mapping files. Generated, and copied to `extension/data/panopto/`. |
 
-**Pipeline steps** (`alignment/tools/process_recordings.py`): match notes, find the lecture-day notes, read captions, descriptions, align, explanations, export. Step 4 (descriptions for new notes) and step 6 (explanations) are TODOs waiting on the explanations work. Until then, new lectures are aligned without descriptions. Every step checks its result, and a failed check stops that recording with a reason.
+**Pipeline steps** (`recording_ingest_pipeline/process_recordings.py`): match notes, find the lecture-day notes, read captions, descriptions, align, explanations, export. Step 4 (descriptions for new notes) and step 6 (explanations) are TODOs waiting on the explanations work. Until then, new lectures are aligned without descriptions. Every step checks its result, and a failed check stops that recording with a reason.
 
 ## Try it locally
 
@@ -30,7 +30,7 @@ git clone --filter=blob:none https://github.com/stanford-cs221/lectures ../lectu
 
 **1. Tests**
 ```sh
-cd alignment && python -m pytest tests -q && cd ..
+python -m pytest alignment/tests recording_ingest_pipeline/tests -q
 ```
 Expect all passing. The JavaScript matching test needs `node`; without it, that one test is skipped.
 
@@ -52,7 +52,7 @@ Expect all passing. The JavaScript matching test needs `node`; without it, that 
 
 **3. The pipeline on the real new recordings** (dry run: checks only, writes nothing)
 ```sh
-python alignment/tools/process_recordings.py ~/Downloads/inbox-*.json --lectures-repo ../lectures --dry-run
+python recording_ingest_pipeline/process_recordings.py ~/Downloads/inbox-*.json --lectures-repo ../lectures --dry-run
 ```
 Each recording prints one of:
 - `OK`, with line counts;

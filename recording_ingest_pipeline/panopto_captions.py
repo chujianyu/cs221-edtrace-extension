@@ -5,7 +5,7 @@ Panopto serves captions at {host}/Panopto/Pages/Transcription/GenerateSRT.ashx?i
 The aligner's transcript.txt format is: the caption text, then a line with its start time (M:SS or H:MM:SS),
 with times rounded to the nearest second, as Panopto's own viewer shows them.
 
-    python alignment/tools/panopto_captions.py captions.srt transcript.txt
+    python recording_ingest_pipeline/panopto_captions.py captions.srt transcript.txt
 """
 import re
 import sys
