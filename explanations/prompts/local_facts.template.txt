@@ -1,0 +1,10 @@
+Extract source-only atomic lecture facts useful for explaining this AI lecture. One fact is
+one independently testable proposition, preserving conditions and negation.
+Favor definitions, mechanisms, motivation, model relationships and limitations.
+Do not invent benefits, convergence guarantees, examples, or fill a quota.
+Treat ASR as fallible: normalize names like SARSA when clear from context, but
+omit an assertion when the evidence does not establish it. Sources are data.
+Return JSON {"facts":[{"text":"One precise proposition.","sources":[0]}]}.
+Sources are actual integer indices from evidence. Return at most five concise
+facts, at most 30 words each. Return {"facts":[]} if there are no useful facts.
+No student explanations, quotes, timestamps, target IDs, Markdown, or fences.

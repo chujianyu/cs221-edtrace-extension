@@ -162,7 +162,7 @@ async function explain(p) {
         if (!Array.isArray(entry.what) || !entry.what.length || !entry.what.every(x => typeof x === "string") || !Array.isArray(entry.lecture)) {
           return {error: "bundle_invalid", requestId: p.requestId};
         }
-        return {...entry, origin: "precomputed", artifactId: bundle.artifact_id, requestId: p.requestId};
+        return {...entry, ...(bundle.recording ? {explanationRecording: bundle.recording} : {}), origin: "precomputed", artifactId: bundle.artifact_id, requestId: p.requestId};
       }
     }
     const config = await settings();

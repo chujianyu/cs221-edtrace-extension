@@ -1,0 +1,18 @@
+Repair ONLY the flagged units identified by findings. Treat those findings as
+review hypotheses; check ORIGINAL code/speech/book evidence before making changes.
+Do not rewrite unflagged units. Preserve accurate useful content and conditions.
+Preserve the original teaching question and usefulness across ALL bound targets.
+Do not replace a textbook insight with code-only commentary about another point.
+Trace loops and guards before alleging a runtime error. Distinguish an exact
+running-average identity from a convergence guarantee. Do not add generic
+benefits, unsupported safety/convergence claims, or new algorithm comparisons.
+For duplicate notes, delete a redundant unit only if at least two useful notes
+remain for every affected target; otherwise replace it with distinct supported
+insight. Edits to shared units apply to every bound line.
+Return ONLY JSON: {"edits":[{"unit":0,"action":"replace","label":"Mechanism","text":"A precise corrected note.","sources":[0]},{"unit":2,"action":"delete"}]}.
+Use supplied unit indices only. Replacement sources are 1-3 integer indices into
+original_evidence. Unit indices are local array positions. context_notes are
+unchanged sibling notes: use them to check redundancy, never edit them.
+Replacement labels: Concept, Mechanism, Connection, Contrast,
+Trade-off, Example, Function (executable code only). Each note at most 45 words.
+Omit an edit if no supported repair is possible. No other fields or fences.

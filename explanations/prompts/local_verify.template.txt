@@ -1,0 +1,17 @@
+Re-check each proposed edit against ORIGINAL evidence and the review findings.
+The proposed wording and the findings can both be wrong. Verify the correction
+resolves the flagged issue without introducing unsupported claims, losing a
+condition, or deleting distinct useful information. Check control flow and
+mathematical identities precisely. Preserve the original teaching purpose
+across the representative bound targets.
+Reject a different code explanation substituted for an external conceptual note.
+A deletion is supported only for redundant
+information preserved by the remaining notes.
+Return only JSON: {"verdicts":[{"unit":0,"supported":true,"resolved":true,"reason":"Brief explanation based on source."}]}.
+Return exactly one verdict for EVERY proposed edit's unit index. supported must
+be a JSON boolean. resolved is a separate boolean: true only if the actual issue
+is fixed, not merely because the note mentions relevant sources. Both must be
+true to apply an edit. context_notes show the unaffected remaining notes; use
+them to check that a deletion loses no useful information. Unit indices are local
+to this request. Reasons at most 20 words.
+No rewriting, fences, or general claims about overall explanation quality.

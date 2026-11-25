@@ -219,13 +219,12 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Private local explanation exchanges and generated artifacts
-explanations/.cache/
-explanations/exchange/
-explanations/output/
+# Current explanation sources, environments, inputs, caches and products stay
+# visible, including paths otherwise matched by generic lib/build/log rules.
+!/explanations/**
 
-# Archived private prompts, transcripts, responses, and judgments
-/explanations/archive/experiments/
+# Only retired explanation material belongs in the ignored archive.
+/explanations/archive/
 
 # macOS metadata
 .DS_Store

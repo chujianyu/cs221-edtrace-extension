@@ -174,10 +174,66 @@
       if (res.origin === "precomputed") {
         body.textContent = "";
         const what = el("ul", "cs221ll-bullets");
-        res.what.forEach(text => what.append(el("li", "", text)));
+        const textbookSources = Array.isArray(res.external) ? res.external : [];
+        const textbookByNote = new Map();
+        const textbookLinks = new Map();
+        (Array.isArray(res.evidence_map) ? res.evidence_map : []).forEach(row => {
+          if (!Number.isInteger(row?.note) || row.note < 0 || row.note >= res.what.length) return;
+          (Array.isArray(row.sources) ? row.sources : []).forEach(source => {
+            if (source?.kind !== "external" || !Number.isInteger(source.index)) return;
+            const ref = textbookSources[source.index];
+            if (!ref || typeof ref.url !== "string" || !/^https?:\/\/[^\s]+$/.test(ref.url)) return;
+            const page = Number.isInteger(ref.pdf_page) && ref.pdf_page > 0 ? ref.pdf_page : null;
+            const href = page ? `${ref.url.split("#")[0]}#page=${page}` : ref.url;
+            textbookByNote.set(row.note, true);
+            textbookLinks.set(href, {href, title: ref.title || "Textbook source", page});
+          });
+        });
+        res.what.forEach((text, index) => {
+          const note = el("li", "", text);
+          if (textbookByNote.has(index)) note.append(el("span", "cs221ll-muted", " · textbook"));
+          what.append(note);
+        });
         body.append(what);
         body.append(el("div", "cs221ll-note", `AI-generated · ${res.review_status || "unreviewed"}`));
-        // Keep the review badge last; additional lecture evidence is hidden for now.
+        if (textbookLinks.size) {
+          const references = el("details", "cs221ll-section");
+          references.append(el("summary", "cs221ll-label", "Textbook references"));
+          textbookLinks.forEach(ref => {
+            const row = el("div", "cs221ll-section");
+            const link = el("a", "cs221ll-capt", `${ref.title}${ref.page ? ` · PDF p. ${ref.page}` : ""}`);
+            link.href = ref.href; link.target = "_blank"; link.rel = "noopener";
+            row.append(link); references.append(row);
+          });
+          body.append(references);
+        }
+        // Suggestions refer to the explanation's original lecture recording;
+        // they never replace the separately aligned primary timestamp.
+        const evidenceRecording = res.explanationRecording && /^https:\/\//.test(res.explanationRecording.host || '') && typeof res.explanationRecording.session === 'string' ? res.explanationRecording : {host, session};
+        const seen = new Set(Number.isFinite(hit.t) ? [Math.round(hit.t)] : []);
+        const suggestions = (Array.isArray(res.lecture) ? res.lecture : []).filter(item => {
+          if (!Number.isFinite(item?.t) || item.t < 0) return false;
+          if (Number.isFinite(hit.t) && Math.abs(item.t - hit.t) <= 180) return false;
+          const time = Math.round(item.t);
+          if (seen.has(time)) return false;
+          seen.add(time);
+          return true;
+        });
+        if (suggestions.length) {
+          const details = el("details", "cs221ll-section");
+          details.append(el("summary", "cs221ll-label", "Additional lecture timestamps"));
+          suggestions.forEach(item => {
+            const row = el("div", "cs221ll-section");
+            const link = el("a", "cs221ll-capt", `Lecture evidence at ${fmt(item.t)}`);
+            const evidenceUrl = `${evidenceRecording.host}/Panopto/Pages/Viewer.aspx?id=${encodeURIComponent(evidenceRecording.session)}&start=${Math.max(0, Math.round(item.t) - 2)}`;
+            if (evidenceUrl) { link.href = evidenceUrl; link.target = "_blank"; link.rel = "noopener"; }
+            row.append(link);
+            if (item.text) row.append(el("div", "", item.text));
+            if (item.quote) row.append(el("div", "", `“${item.quote}”`));
+            details.append(row);
+          });
+          body.append(details);
+        }
       } else if (res.text) {
         body.textContent = `Live AI explanation · unreviewed\n${res.text}`;
       } else {

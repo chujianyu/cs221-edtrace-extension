@@ -3,7 +3,7 @@
 A Chrome extension for the CS221 lecture notes at `stanford-cs221.github.io/lectures/?trace=...`. Click any line number to open a card with:
 
 - **When it's explained:** the moment in the lecture recording where the professor starts on that line, plus a **Watch from here** button that opens Panopto at that time.
-- **An explanation** with saved expert-style notes on mechanisms, concepts, and relationships, grounded in the code and lecture (lectures with a saved bundle only; currently `reinforcement_learning`).
+- **An explanation** with saved notes on mechanisms, concepts, and relationships, grounded in code, lecture evidence, and identified textbook references. Available for lectures with a source-matched explanation bundle. See the [generation guide](../explanations/README.md) for all-lecture commands and reports.
 
 The viewer's own click behavior (jumping to that step) still works as before.
 
@@ -11,7 +11,7 @@ The viewer's own click behavior (jumping to that step) still works as before.
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and choose this `extension/` folder.
-3. Nothing to set up: timestamps, Panopto links and the RL explanations are bundled. The settings page (**Details → Extension options**) lists the linked lectures and holds maintainer mode.
+3. Nothing to set up: timestamps, Panopto links and completed explanation bundles are included; reading saved notes needs no model or API key. The settings page (**Details → Extension options**) lists the linked lectures and holds maintainer mode.
 4. Go to https://stanford-cs221.github.io/lectures/?trace=reinforcement_learning and click a line number, for example 577.
 
 ## Export Panopto transcripts without an API client
@@ -204,4 +204,4 @@ New recordings come in through maintainer mode (or the `add-lecture` skill), not
 
 Saved explanation bundles under `data/explanations/` are runtime assets and should be committed with the extension. Raw generation exchanges, experimental outputs, and model caches remain excluded from Git. The extension looks for `data/explanations/<lecture>.json`; if there is none, the card says no explanation is available. A bundle with invalid structure is an error, and one written for a different version of the notes is withheld.
 
-See [explanations/README.md](../explanations/README.md) for the generation, evaluation, and installation workflow. The bundled RL explanations were generated with local Qwen3 using the full-transcript method for all 559 target lines, with AI-generated/unreviewed labels. Additional lecture evidence below the badge is currently hidden; the evidence remains available to evaluation. Reload the extension and refresh the lecture page after installing a bundle.
+See [explanations/README.md](../explanations/README.md) for the generation, evaluation, and installation workflow. The bundled RL explanations were generated with local Qwen3 using the full-transcript method for all 559 target lines, with AI-generated/unreviewed labels. Expand **Additional lecture timestamps** below the badge to see saved evidence, quotations, and video links. When a main timestamp is available, only suggestions more than three minutes earlier or later are shown. These suggestions use the original lecture recording and do not replace the aligned timestamp above. Repeated timestamps are omitted; lines without additional evidence show no placeholder. Reload the extension and refresh the lecture page after installing a bundle.

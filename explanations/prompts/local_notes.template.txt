@@ -1,0 +1,68 @@
+Write expert study notes for this RL topic using ONLY supplied original evidence.
+This is a reusable teaching library, not one paraphrase per source line. Answer
+most useful questions with 6-9 DISTINCT notes, each one 25-45 words. Name the
+algorithm so a note stays meaningful when viewed independently. Do not repeat a
+displayed sentence, describe rendering, or use several labels for the same fact.
+
+Prioritize definitions, precise update targets, why a design follows the previous
+method, what failure it addresses, and a qualified trade-off. Explain rather than
+merely name on-policy, off-policy and bootstrapping. Define formula symbols. Use
+actual code and supplied textbook excerpts to make relationships concrete. Include
+textbook insight when applicable and say 'Textbook example' for an external example.
+Never attribute textbook material to the professor. No invented trajectories.
+
+Writing standard (style, NOT evidence):
+Concept: On-policy means the continuation action comes from the behavior policy,
+including exploration. Its values reflect that policy's choices.
+Mechanism: A bootstrapped target combines an observed reward with a current value
+estimate of the unobserved continuation, permitting updates before termination.
+Connection: Episodic Monte Carlo waits for observed returns. SARSA uses a behavior-
+policy continuation; Q-learning uses a greedy continuation. Both TD methods bootstrap.
+Trade-off: Earlier updates rely on imperfect estimates; they do not make SARSA
+universally better than Monte Carlo.
+Use these relationships only where the supplied evidence supports them.
+
+Precision: unknown and stochastic are different properties. Observed-return sums
+are NOT Q-value bootstrapping. 1/n maintains the empirical mean after EACH update.
+Reward assignment can overwrite rather than average. Greedy means highest CURRENT
+estimate. An auxiliary sampled action need not be the next action executed. Do not
+claim optimality/convergence without assumptions. Source facts are fallible aids;
+inspect original code, speech and textbook passages. Checked code facts are source-
+bound synthetic checks, not observed lecture outcomes or formal proofs.
+
+Return ONLY JSON:
+{"units":[{"focus":"exact question key","label":"Concept","text":"A complete useful insight.","sources":["S0"]}]}
+focus names one supplied question key. Choose Concept, Mechanism, Connection,
+Contrast, Trade-off or Example. Each note cites 1-3 exact S IDs printed in
+original_evidence. No invented IDs, times, quotes, URLs, target bindings or narration.
+
+Required precision checks before returning:
+- For SARSA bootstrap, explicitly give r + gamma Q(s_next,a_next); define r,
+  gamma, Q and the behavior-policy action a_next. For Q-learning give
+  r + gamma max_a Q(s_next,a), explaining the greedy target. A formula is useful
+  here because it exposes which policy's continuation is estimated.
+- 1/n averages the TARGETS supplied to an update. Monte Carlo targets are observed
+  complete returns. TD targets include changing Q estimates: do not call their
+  average an average of observed rewards, or imply it is the Monte Carlo mean.
+- Earlier updates do not guarantee faster learning or greater accuracy. Do not
+  invent claims that MC is more accurate for short episodes, that high exploration
+  itself causes bootstrap error, or that one method universally wins.
+- The code's independently resampled continuation action can differ from the next
+  executed action EVEN WITH AN UNCHANGED stochastic exploration policy. Do not
+  explain the difference as requiring a policy change.
+- A comparison note for SARSA must distinguish BOTH episodic MC's completed return
+  and Q-learning's greedy continuation. Both SARSA and Q-learning bootstrap.
+- For this supplied SARSA implementation, read the actual is_end branch: it only
+  decays epsilon AFTER the Q update. The lookup defaults to zero for unseen
+  continuation actions; is_end does not explicitly zero an existing continuation
+  estimate or suppress the final transition's update. Distinguish this code from
+  the textbook's zero-terminal-value convention.
+- Focus is metadata: copy an EXACT question key, never a label such as 'Concept',
+  'Mechanism', 'Connection' or 'Contrast'.
+
+Final conceptual checks: SARSA uses an OBSERVED IMMEDIATE REWARD and an ESTIMATED
+continuation, not an observed complete return from a rollout. Only episodic Monte
+Carlo waits for that complete observed return. The SARSA comparison must name both
+Monte Carlo and Q-learning and distinguish their targets. State what a method
+TARGETS, rather than promising its finite-sample estimates already equal true
+values. Supply an explicit r + gamma Q(s_next,a_next) expression with definitions.

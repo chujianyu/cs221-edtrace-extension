@@ -73,17 +73,80 @@ async function runTests() {
     what:['Function: keep this explanation.'],review_status:'unreviewed',
     lecture:[
       {text:'DUPLICATE nearby claim',quote:'DUPLICATE nearby quote',t:30.4},
-      {text:'KEEP distant claim',quote:'Distant evidence',t:100}
+      {text:'KEEP missing caption',quote:'Evidence not in nearby rows',t:211},
+      {text:'KEEP distant claim',quote:'Distant evidence',t:300}
     ]});
   await tick();
   assert.ok(evidence.body.textContent.includes('Function: keep this explanation.'));
   assert.ok(evidence.body.textContent.includes('AI-generated · unreviewed'));
-  for (const hidden of ['DUPLICATE','KEEP distant claim','Distant evidence','Lecture evidence at'])
-    assert.ok(!evidence.body.textContent.includes(hidden), hidden);
-  const badges=find(evidence.body,n=>n.text==='AI-generated · unreviewed');
-  assert.equal(badges.length,1);
-  assert.equal(badges[0].parent.children.at(-1),badges[0],'nothing may render after the review badge');
-
+  assert.ok(evidence.body.textContent.includes('KEEP missing caption'));
+  assert.ok(evidence.body.textContent.includes('KEEP distant claim'));
+  assert.ok(evidence.body.textContent.includes('Evidence not in nearby rows'));
+  assert.ok(evidence.body.textContent.includes('Distant evidence'));
+  assert.ok(evidence.body.textContent.includes('Additional lecture timestamps'));
+  assert.ok(evidence.body.textContent.includes('Lecture evidence at 3:31'));
+  assert.ok(evidence.body.textContent.includes('Lecture evidence at 5:00'));
+  const evidenceLinks=[];
+  function collectEvidenceLinks(node){
+    if(node.tagName==='a' && node.textContent.startsWith('Lecture evidence at'))evidenceLinks.push(node);
+    node.children.forEach(collectEvidenceLinks);
+  }
+  collectEvidenceLinks(evidence.body);
+  assert.equal(evidenceLinks.length,2);
+  assert.ok(evidenceLinks[0].href.endsWith('&start=209'));
+  assert.equal(evidenceLinks[0].rel,'noopener');
+  const populatedBadges=[];
+  function collectPopulatedBadges(node){
+    if(node.text==='AI-generated · unreviewed')populatedBadges.push(node);
+    node.children.forEach(collectPopulatedBadges);
+  }
+  collectPopulatedBadges(evidence.body);
+  assert.equal(populatedBadges.length,1);
+  assert.notEqual(populatedBadges[0].parent.children.at(-1),populatedBadges[0],
+    'additional timestamp suggestions should be restored after the review badge');
+  assert.ok(!evidence.body.textContent.includes('No lecture discussion identified'));
+  const invalidEvidence = await harness();
+  await invalidEvidence.click(2);
+  const invalidRequest = invalidEvidence.pending[0];
+  invalidRequest.resolve({requestId:invalidRequest.message.payload.requestId,origin:'precomputed',
+    what:['Saved explanation'],lecture:[{t:null},{t:-1},{t:'50'},{t:30.1}],review_status:'unreviewed'});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.ok(!invalidEvidence.body.textContent.includes('Additional lecture timestamps'));
+  assert.ok(invalidEvidence.body.textContent.includes('Explained in the lecture at'));
+  const thresholdMapping=JSON.parse(JSON.stringify(MAPPING));
+  thresholdMapping.recordings[0].lines[0].t=500;
+  const threshold = await harness(undefined, thresholdMapping);
+  await threshold.click(2);
+  const thresholdRequest = threshold.pending[0];
+  thresholdRequest.resolve({requestId:thresholdRequest.message.payload.requestId,origin:'precomputed',
+    what:['Saved explanation'],review_status:'unreviewed',
+    lecture:[319,320,321,679,680,681].map(t=>({t,text:`candidate-${t}`}))});
+  await new Promise(resolve=>setImmediate(resolve));
+  for(const t of [319,681])assert.ok(threshold.body.textContent.includes(`candidate-${t}`));
+  for(const t of [320,321,679,680])assert.ok(!threshold.body.textContent.includes(`candidate-${t}`));
+  for (const search_basis of ['full', 'window']) {
+    const emptyLecture = await harness();
+    await emptyLecture.click(2);
+    const pending = emptyLecture.pending[0];
+    pending.resolve({requestId:pending.message.payload.requestId,origin:'precomputed',
+      what:['Function: keep the code explanation.'],lecture:[],
+      review_status:'unreviewed',search_basis});
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.ok(emptyLecture.body.textContent.includes('Explained in the lecture at'));
+    assert.ok(emptyLecture.body.textContent.includes('Function: keep the code explanation.'));
+    assert.ok(emptyLecture.body.textContent.includes('AI-generated · unreviewed'));
+    assert.ok(!emptyLecture.body.textContent.includes('No lecture discussion identified'));
+    assert.ok(!emptyLecture.body.textContent.includes('No discussion found in the searched section'));
+    const badges=[];
+    function collectBadges(node){
+      if(node.text==='AI-generated · unreviewed')badges.push(node);
+      node.children.forEach(collectBadges);
+    }
+    collectBadges(emptyLecture.body);
+    assert.equal(badges.length,1);
+    assert.equal(badges[0].parent.children.at(-1),badges[0],
+      'empty lecture evidence must render nothing after the review badge');
+  }
   // The live source hash goes with every explanation request; the worker checks it against the bundle.
   const hash=Buffer.from(await webcrypto.subtle.digest('SHA-256',new TextEncoder().encode('x = 1\ny = 2\n'))).toString('hex');
   assert.equal(request.message.payload.sourceHash,hash);
@@ -101,6 +164,19 @@ async function runTests() {
   assert.ok(older.body.textContent.includes('From an earlier recording (Autumn 2025, 2025-10-16)'));
   assert.equal(find(older.body,n=>n.tagName==='a'&&n.href)[0].href,'https://example.com/Panopto/Pages/Viewer.aspx?id=sess-old&start=97');
 
+  // Additional evidence belongs to the saved explanation recording, even when
+  // the primary matched line links to an older recording.
+  const separateRecording=await harness('z = 3\ny = 2\n');
+  await separateRecording.click(1);
+  const separateRequest=separateRecording.pending[0];
+  separateRequest.resolve({requestId:separateRequest.message.payload.requestId,origin:'precomputed',
+    what:['Concept: Saved note.'],review_status:'unreviewed',
+    explanationRecording:{host:'https://example.com',session:'sess-new'},
+    lecture:[{text:'Supplementary definition',quote:'Original evidence',t:400}]});
+  await tick();
+  const supplemental=find(separateRecording.body,n=>n.tagName==='a'&&n.textContent==='Lecture evidence at 6:40')[0];
+  assert.ok(supplemental);assert.ok(supplemental.href.includes('id=sess-new&start=398'));
+
   // Notes with no mapping file: a clear message and no explanation request.
   const unlinked=await harness(undefined,null);
   await unlinked.click(2);
@@ -114,7 +190,6 @@ async function runTests() {
   await tick();
   assert.ok(stale.body.textContent.includes('The notes have changed since the explanations were written'));
 
-  // A reloaded extension: the Settings link shows the reconnect notice instead of throwing.
   const disconnected=await harness();
   await disconnected.click(2);
   disconnected.invalidate();
@@ -139,6 +214,22 @@ async function runTests() {
   await tick();
   assert.ok(h.body.textContent.includes('<img onerror=alert(1)>'));
   assert.ok(!find(h.body,n=>n.tagName==='img').length);
+
+  const books=await harness();
+  await books.click(2);
+  books.pending[0].resolve({requestId:books.pending[0].message.payload.requestId,origin:'precomputed',
+    what:['Concept: Compact factors reduce representation size.'],lecture:[],
+    external:[{title:'Probabilistic Graphical Models',url:'https://pgm.stanford.edu/intro.pdf',pdf_page:4},
+              {title:'Unsafe source',url:'javascript:alert(1)'}],
+    evidence_map:[{note:0,sources:[{kind:'external',index:0},{kind:'external',index:1}]}]});
+  await tick();
+  assert.ok(books.body.textContent.includes('Textbook references'));
+  assert.ok(books.body.textContent.includes('textbook'));
+  const bookLinks=find(books.body,n=>n.tagName==='a'&&n.href?.startsWith('https://pgm.'));
+  assert.equal(bookLinks.length,1);
+  assert.equal(bookLinks[0].href,'https://pgm.stanford.edu/intro.pdf#page=4');
+  assert.equal(bookLinks[0].rel,'noopener');
+  assert.ok(!find(books.body,n=>n.tagName==='a'&&n.href?.startsWith('javascript:')).length);
 }
 module.exports=runTests;
 if(require.main===module)runTests().then(()=>console.log('content tests passed')).catch(e=>{console.error(e);process.exitCode=1;});
