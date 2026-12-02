@@ -677,5 +677,1656 @@
     }
    ]
   }
- ]
+ ],
+ "explanations": [
+  {
+   "code": "from edtrace import text, image, link, graph",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "from typing import Any",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "from typing import Callable",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "from mdp import FlakyTramMDP, draw_mdp_graph, draw_rollout_graph",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques.",
+    "Mechanism: Expectations over trajectories are estimated by sampling a single rollout. This transforms the full dataset gradient into an unbiased stochastic gradient, enabling online parameter updates without storing all history."
+   ]
+  },
+  {
+   "code": "from reinforcement_learning import generate_rollouts_rl, Agent, Step, Rollout",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "from dataclasses import dataclass",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "import torch",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "import torch.nn as nn",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "from util import set_random_seed, one_hot",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "def main():",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "text(\"# Policy gradient\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(r\"So far: learn the Q-values, then derive the policy\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(\"This unit: learn the policy directly\")",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "policy_gradient_motivation()",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "imitation_learning()",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "policy_gradient_math()",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "policy_gradient_implementation()",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(\"Summary:\")",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "text(\"- Model-based: estimate the MDP\")",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers.",
+    "Mechanism: Expectations over trajectories are estimated by sampling a single rollout. This transforms the full dataset gradient into an unbiased stochastic gradient, enabling online parameter updates without storing all history.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ]
+  },
+  {
+   "code": "text(\"- Value-based: estimate Q-values\")",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers.",
+    "Mechanism: Expectations over trajectories are estimated by sampling a single rollout. This transforms the full dataset gradient into an unbiased stochastic gradient, enabling online parameter updates without storing all history.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ]
+  },
+  {
+   "code": "text(\"- Policy-based: estimate the policy\")",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: Expectations over trajectories are estimated by sampling a single rollout. This transforms the full dataset gradient into an unbiased stochastic gradient, enabling online parameter updates without storing all history."
+   ]
+  },
+  {
+   "code": "text(\"General form of the algorithms:\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "text(\"1. Generate rollouts from the agent's acting policy\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "text(\"2. Define a loss function in terms of the parameters (of the MDP, Q-values, or policy)\")",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "text(\"3. Update the parameters (e.g., by taking a gradient step)\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Mechanism: Expectations over trajectories are estimated by sampling a single rollout. This transforms the full dataset gradient into an unbiased stochastic gradient, enabling online parameter updates without storing all history.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "text(\"Next time: enhancements to reduce the variance of policy gradient\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "def policy_gradient_motivation():",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "text(r\"Model-based: estimate the MDP $\\to$ $\\hat Q(s, a)$ $\\to$ policy $\\pi(s)$\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques.",
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "image(\"images/rl-model-based.svg\", width=600)",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "text(r\"Value-based: estimate Q-values $\\hat Q(s, a)$ $\\to$ policy $\\pi(s)$\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques.",
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "image(\"images/rl-q-learning.svg\", width=600)",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(r\"Policy-based: estimate the $\\pi_\\theta(a \\mid s)$ directly\")",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "image(\"images/rl-policy-gradient.svg\", width=600)",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "text(r\"Think of the policy as a classifier (input $s$ $\\to$ output $a$).\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ]
+  },
+  {
+   "code": "text(\"Recall that a classifier is hard to optimize directly (the zero-one loss has zero gradient almost everywhere)\")",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "text(r\"...so we instead optimize a probabilistic classifier $\\pi_\\theta(a \\mid s)$ (a distribution over actions $a$ given state $s$).\")",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ]
+  },
+  {
+   "code": "def imitation_learning():",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "text(\"If we had demonstrations of a good policy, it'd be easy.\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "text(\"Example: flaky tram MDP\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "mdp = FlakyTramMDP(num_locs=6, failure_prob=0.1)  # @stepover",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "graph(draw_mdp_graph(mdp))  # @stepover",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "text(r\"Suppose we have a demonstration rollout $\\tau$:\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "rollout = Rollout(steps=[  # @inspect rollout",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "Step(action=\"walk\", prob=1, reward=-1, state=2),",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "Step(action=\"walk\", prob=1, reward=-1, state=3),",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "Step(action=\"tram\", prob=1, reward=-2, state=6),",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "], discount=1)",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "text(r\"We create the following examples $(s_t, a_t)$:\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "examples = [  # @inspect examples",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "Example(input=1, output=\"walk\"),",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "Example(input=2, output=\"walk\"),",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "Example(input=3, output=\"tram\"),",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "]",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "text(r\"Train the classifier to maximize the log-likelihood: $\\displaystyle J(\\theta) = \\sum_t \\log \\pi_\\theta(a_t \\mid s_t)$\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "text(\"This is called **imitation learning**.\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "text(\"Examples:\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "text(\"- Robotics: teleoperation\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "image(\"https://news.stanford.edu/__data/assets/image/0028/134857/mobilealoha_2.jpg\", width=200)",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "text(\"- Math: human-written solutions to math problems\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(\"  * Problem: *What is the sum of the first 100 positive integers?*\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ]
+  },
+  {
+   "code": "text(r\"  * Solution: *Pair up the numbers: $1 + 100 = 2 + 99 = \\cdots = 50 + 51 = 101$. There are $50$ pairs, so the sum is $50 \\cdot 101 = 5050$.*\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "@dataclass(frozen=True)",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "class Example:",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "input: Any",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "output: Any",
+   "notes": [
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "def policy_gradient_math():",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(\"But in reinforcement learning, we don't have demonstrations.\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ]
+  },
+  {
+   "code": "text(\"We only have rewards...\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(\"So what do we do?\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(\"Suppose we have a rollout (trajectory, episode):\")",
+   "notes": [
+    "Mechanism: Expectations over trajectories are estimated by sampling a single rollout. This transforms the full dataset gradient into an unbiased stochastic gradient, enabling online parameter updates without storing all history.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "text(r\"$\\tau = (s_0, a_0, r_0, s_1, a_1, r_1, s_2, a_2, r_2, s_3)$\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ]
+  },
+  {
+   "code": "rollout = Rollout(steps=[  # @inspect rollout",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "Step(action=\"walk\", prob=1, reward=-1, state=2),",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "Step(action=\"walk\", prob=1, reward=-1, state=3),",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "Step(action=\"tram\", prob=1, reward=-2, state=6),",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "], discount=1)",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "text(r\"Each rollout has a utility $u(\\tau) = r_0 + \\gamma r_1 + \\gamma^2 r_2$.\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "text(\"What is the probability of a rollout?\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ]
+  },
+  {
+   "code": "text(r\"$p_\\theta(\\tau) = \\pi_\\theta(a_0 \\mid s_0) \\, T(s_0, a_0, s_1) \\, \\pi_\\theta(a_1 \\mid s_1) \\, T(s_1, a_1, s_2) \\, \\pi_\\theta(a_2 \\mid s_2) \\, T(s_2, a_2, s_3)$\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ]
+  },
+  {
+   "code": "text(\"Components:\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(r\"- $s_0 = s_\\text{start}$: start state\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\pi_\\theta(a_t \\mid s_t)$: policy (depends on $\\theta$)\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ]
+  },
+  {
+   "code": "text(r\"- $T(s_t, a_t, s_{t+1})$: transition probabilities (doesn't depend on $\\theta$)\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "text(\"Our goal is to maximize the expected utility of a rollout:\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "text(r\"$\\displaystyle V(\\theta) = \\mathbb E_{\\tau \\sim p_\\theta}[u(\\tau)] = \\sum_\\tau p_\\theta(\\tau) u(\\tau)$\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(r\"Let's just take the gradient of $V(\\theta)$ with respect to $\\theta$:\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(r\"$\\displaystyle \\nabla_\\theta V(\\theta) = \\nabla_\\theta \\mathbb E_{\\tau \\sim p_\\theta}[u(\\tau)]$\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(r\"$\\displaystyle \\phantom{\\nabla_\\theta V(\\theta)} = \\nabla_\\theta \\sum_\\tau p_\\theta(\\tau) u(\\tau)$\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(r\"$\\displaystyle \\phantom{\\nabla_\\theta V(\\theta)} = \\sum_\\tau \\nabla_\\theta p_\\theta(\\tau) u(\\tau)$\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(r\"$\\displaystyle \\phantom{\\nabla_\\theta V(\\theta)} = \\sum_\\tau p_\\theta(\\tau) \\nabla_\\theta \\log p_\\theta(\\tau) u(\\tau)$ (since $\\nabla_\\theta \\log p_\\theta(\\tau) = \\frac{\\nabla_\\theta p_\\theta(\\tau)}{p_\\theta(\\tau)}$)\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(r\"$\\displaystyle \\phantom{\\nabla_\\theta V(\\theta)} = \\mathbb E_{\\tau \\sim p_\\theta}[\\nabla_\\theta \\log p_\\theta(\\tau) u(\\tau)]$\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(\"This is the **policy gradient theorem (identity)**.\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "text(r\"Whenever you see $\\mathbb E_{\\tau \\sim p_\\theta}[\\cdots]$, you can replace it with a sample $\\tau \\sim p_\\theta$ (i.e., do a rollout)...\")",
+   "notes": [
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques.",
+    "Mechanism: Expectations over trajectories are estimated by sampling a single rollout. This transforms the full dataset gradient into an unbiased stochastic gradient, enabling online parameter updates without storing all history.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "text(r\"...define the objective function $J(\\theta, \\tau) = \\log p_\\theta(\\tau) u(\\tau)$\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "text(r\"...and update $\\theta$ by taking a step in the direction of $\\nabla_\\theta J(\\theta, \\tau)$.\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Concept: Policy-based methods estimate the probability distribution over actions directly, treating the agent as a probabilistic classifier. This avoids the optimization difficulties of discrete zero-one loss inherent in deterministic classifiers."
+   ]
+  },
+  {
+   "code": "text(\"Breaking down the gradient:\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\displaystyle \\log p_\\theta(\\tau) = \\sum_t \\log \\pi_\\theta(a_t \\mid s_t) + \\sum_t \\log T(s_t, a_t, s_{t+1})$\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ]
+  },
+  {
+   "code": "text(r\"- The transitions $T$ don't depend on $\\theta$, so their gradient is zero (we don't need to know the MDP!):\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(r\"$\\displaystyle \\nabla_\\theta J(\\theta, \\tau) = u(\\tau) \\sum_t \\nabla_\\theta \\log \\pi_\\theta(a_t \\mid s_t)$\")",
+   "notes": [
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ]
+  },
+  {
+   "code": "text(\"This is the REINFORCE algorithm \"), link(\"https://link.springer.com/article/10.1007/BF00992696\", title=\"Williams, 1992\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action."
+   ]
+  },
+  {
+   "code": "text(\"Intuition:\")",
+   "notes": [
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data."
+   ]
+  },
+  {
+   "code": "text(\"- Imitation learning on the agent's own rollouts, weighted by their utility.\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Mechanism: The gradient of expected utility equals the expectation of the utility times the gradient of the log policy probability. Transitions are constant with respect to policy parameters, so their gradient vanishes in the final update rule."
+   ]
+  },
+  {
+   "code": "text(r\"- If $u(\\tau) \\in \\{0, 1\\}$ (failure/success), then this is just imitation learning on the agent's own successful rollouts.\")",
+   "notes": [
+    "Contrast: Policy gradient is effectively imitation learning where the demonstrations are the agent's own past rollouts. The objective maximizes the log-likelihood of actions taken in high-utility trajectories rather than fixed expert data.",
+    "Example: In the tram scenario, the agent learns to balance walking versus taking a tram. The policy assigns probabilities to actions based on the state, updated by the gradient of the log probability of the chosen action.",
+    "Trade-off: Using a single sampled rollout to estimate the expectation introduces high variance. This noise in the gradient direction can slow learning or cause instability, motivating future variance-reduction techniques."
+   ]
+  },
+  {
+   "code": "text(\"For the example rollout:\")",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "mdp = FlakyTramMDP(num_locs=6, failure_prob=0.1)  # @stepover",
+   "notes": [
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "graph(draw_rollout_graph(mdp, rollout))  # @stepover",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "text(r\"$u(\\tau) = -1 - 1 - 2 = -4$\")",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "text(r\"$\\displaystyle \\nabla_\\theta J(\\theta, \\tau) = -4 \\big(\\nabla_\\theta \\log \\pi_\\theta(\\text{walk} \\mid 1) + \\nabla_\\theta \\log \\pi_\\theta(\\text{walk} \\mid 2) + \\nabla_\\theta \\log \\pi_\\theta(\\text{tram} \\mid 3)\\big)$\")",
+   "notes": [
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function."
+   ]
+  },
+  {
+   "code": "text(\"Summary:\")",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "text(\"- Objective: optimize policy directly to maximize expected utility\")",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "text(\"- Policy gradient theorem: we can compute an unbiased estimate of the gradient from a rollout\")",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "text(r\"- Algorithm: sample a rollout $\\tau$ (on-policy), update using each $(s_t, a_t)$ in $\\tau$, weighted by $u(\\tau)$\")",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The agent accumulates steps in a list until termination. Only upon reaching an end state does it compute the total utility and perform a single parameter update for the entire history."
+   ]
+  },
+  {
+   "code": "def policy_gradient_implementation():",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "mdp = FlakyTramMDP(num_locs=6, failure_prob=0.1)  # @stepover",
+   "notes": [
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights."
+   ],
+   "copy": 2
+  },
+  {
+   "code": "set_random_seed(1)",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "graph(draw_mdp_graph(mdp))  # @stepover",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "agent = Reinforce(num_locs=mdp.num_locs, actions=[\"walk\", \"tram\"], valid_actions=mdp.actions, discount=1, learning_rate=0.01)",
+   "notes": [
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "text(\"Note that we don't need an explicit exploration policy...\")",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters."
+   ]
+  },
+  {
+   "code": "text(r\"...because the stochastic policy $\\pi_\\theta(a \\mid s)$ gives us exploration.\")",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters."
+   ]
+  },
+  {
+   "code": "text(\"Let's try a rollout:\")",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "agent.get_action(state=1)",
+   "notes": [
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function."
+   ]
+  },
+  {
+   "code": "agent.incorporate_feedback(state=1, action=\"walk\", reward=-1, next_state=2, is_end=False)",
+   "notes": [
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Mechanism: The agent accumulates steps in a list until termination. Only upon reaching an end state does it compute the total utility and perform a single parameter update for the entire history."
+   ]
+  },
+  {
+   "code": "agent.get_action(state=2)",
+   "notes": [
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function."
+   ]
+  },
+  {
+   "code": "agent.incorporate_feedback(state=2, action=\"tram\", reward=-2, next_state=2, is_end=False)  # Tram broke down",
+   "notes": [
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The agent accumulates steps in a list until termination. Only upon reaching an end state does it compute the total utility and perform a single parameter update for the entire history."
+   ]
+  },
+  {
+   "code": "agent.get_action(state=2)",
+   "notes": [
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "agent.incorporate_feedback(state=2, action=\"walk\", reward=-1, next_state=3, is_end=False)",
+   "notes": [
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Mechanism: The agent accumulates steps in a list until termination. Only upon reaching an end state does it compute the total utility and perform a single parameter update for the entire history."
+   ]
+  },
+  {
+   "code": "agent.get_action(state=3)",
+   "notes": [
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function."
+   ]
+  },
+  {
+   "code": "agent.incorporate_feedback(state=3, action=\"tram\", reward=-2, next_state=6, is_end=True)",
+   "notes": [
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The agent accumulates steps in a list until termination. Only upon reaching an end state does it compute the total utility and perform a single parameter update for the entire history."
+   ]
+  },
+  {
+   "code": "text(\"Now let's run this agent for multiple rollouts:\")",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "value = generate_rollouts_rl(mdp, agent, num_trials=50)  # @inspect value agent @stepover",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Trade-off: While the objective is theoretically sound, estimating the gradient from a single sample can result in high variance, potentially requiring many trials to converge reliably."
+   ]
+  },
+  {
+   "code": "text(r\"We can extract the agent's current policy $\\pi_\\theta(a \\mid s)$:\")",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Trade-off: While the objective is theoretically sound, estimating the gradient from a single sample can result in high variance, potentially requiring many trials to converge reliably.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "states = [state for state in range(1, mdp.num_locs + 1) if not mdp.is_end(state)]  # No actions in end states",
+   "notes": [
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Mechanism: The agent accumulates steps in a list until termination. Only upon reaching an end state does it compute the total utility and perform a single parameter update for the entire history."
+   ]
+  },
+  {
+   "code": "pi = {state: agent.pi(state) for state in states}  # @inspect pi @stepover",
+   "notes": [
+    "Mechanism: The agent accumulates steps in a list until termination. Only upon reaching an end state does it compute the total utility and perform a single parameter update for the entire history.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters."
+   ]
+  },
+  {
+   "code": "text(\"Summary:\")",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ],
+   "copy": 2
+  },
+  {
+   "code": "text(r\"- `get_action`: sample from the policy $\\pi_\\theta(a \\mid s)$\")",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "text(r\"- `incorporate_feedback`: at the end of the rollout $\\tau$, update the parameters on each $(s_t, a_t)$, weighted by $u(\\tau)$\")",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The agent accumulates steps in a list until termination. Only upon reaching an end state does it compute the total utility and perform a single parameter update for the entire history."
+   ]
+  },
+  {
+   "code": "class Reinforce(Agent):",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "def __init__(self, num_locs: int, actions: list[str], valid_actions: Callable[[Any], list[str]], discount: float, learning_rate: float):",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights."
+   ]
+  },
+  {
+   "code": "self.num_locs = num_locs",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "self.actions = actions  # All actions",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "self.valid_actions = valid_actions  # The actions available in a given state (told by the environment)",
+   "notes": [
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "self.discount = discount",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "self.learning_rate = learning_rate",
+   "notes": [
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function."
+   ]
+  },
+  {
+   "code": "self.model = nn.Linear(self.num_locs, len(actions))",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "self.optimizer = torch.optim.SGD(self.model.parameters(), lr=learning_rate)",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "# Keep track of the current rollout (like model-free Monte Carlo)",
+   "notes": [
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights."
+   ]
+  },
+  {
+   "code": "self.start_state = None",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "self.rollout: list[Step] = []",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "self.utility = 0",
+   "notes": [
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights."
+   ]
+  },
+  {
+   "code": "def phi(self, state: int) -> torch.Tensor:",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "index = state - 1",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "return one_hot(index, self.num_locs)",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "def mask_invalid_actions(self, state: int, logits: torch.Tensor) -> torch.Tensor:",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "\"\"\"Set the logits of actions that aren't valid in `state` to a large negative number (so they get probability 0).\"\"\"",
+   "notes": [
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "valid = torch.tensor([action in self.valid_actions(state) for action in self.actions])",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "return logits.masked_fill(~valid, -1e9)",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "def pi(self, state: int) -> dict[str, float]:",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "\"\"\"Return a distribution over actions.\"\"\"",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "phi = self.phi(state)",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "logits = self.mask_invalid_actions(state, self.model(phi))",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "probs = torch.softmax(logits, dim=0)",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "return dict(zip(self.actions, probs.tolist()))",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "def get_action(self, state: int) -> str:  # @inspect state",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "\"\"\"Sample an action from the policy.\"\"\"",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "# Compute logits under the model",
+   "notes": [
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "phi = self.phi(state)  # @inspect phi @stepover",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "logits = self.model(phi)  # @inspect logits",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "# Only consider valid actions",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "logits = self.mask_invalid_actions(state, logits)  # @inspect logits @stepover",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "# Sample from the distribution given by the logits",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "probs = torch.softmax(logits, dim=0)  # @inspect probs",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "index = torch.multinomial(probs, num_samples=1).item()  # @inspect index",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Trade-off: While the objective is theoretically sound, estimating the gradient from a single sample can result in high variance, potentially requiring many trials to converge reliably."
+   ]
+  },
+  {
+   "code": "# Return the action",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "action = self.actions[index]  # @inspect action",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "return action",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "def incorporate_feedback(self, state: int, action: str, reward: float, next_state: int, is_end: bool) -> None:",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights."
+   ]
+  },
+  {
+   "code": "\"\"\"Update the policy parameters.\"\"\"",
+   "notes": [
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Mechanism: The agent accumulates steps in a list until termination. Only upon reaching an end state does it compute the total utility and perform a single parameter update for the entire history."
+   ]
+  },
+  {
+   "code": "# Remember the rollout",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "if self.start_state is None:",
+   "notes": [
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Trade-off: While the objective is theoretically sound, estimating the gradient from a single sample can result in high variance, potentially requiring many trials to converge reliably.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "self.start_state = state",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "self.utility += reward * self.discount ** len(self.rollout)  # @inspect self.utility",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters."
+   ]
+  },
+  {
+   "code": "self.rollout.append(Step(action=action, prob=1, reward=reward, state=next_state))  # @inspect self.rollout",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function."
+   ]
+  },
+  {
+   "code": "if is_end:",
+   "notes": [
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Trade-off: While the objective is theoretically sound, estimating the gradient from a single sample can result in high variance, potentially requiring many trials to converge reliably.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "# Compute the loss",
+   "notes": [
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function."
+   ]
+  },
+  {
+   "code": "loss = 0  # @inspect loss",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "for t in range(len(self.rollout)):",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function."
+   ]
+  },
+  {
+   "code": "state = self.start_state if t == 0 else self.rollout[t - 1].state  # @inspect state",
+   "notes": [
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "action = self.rollout[t].action  # @inspect action",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function."
+   ]
+  },
+  {
+   "code": "# Compute cross-entropy loss for state -> action (= -log π_θ(a_t | s_t))",
+   "notes": [
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "phi = self.phi(state)  # @inspect phi @stepover",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "logits = self.mask_invalid_actions(state, self.model(phi))  # @inspect logits @stepover",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "cross_entropy = nn.CrossEntropyLoss()  # @inspect cross_entropy",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "target = one_hot(self.actions.index(action), len(self.actions))  # @inspect target",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "loss += self.utility * cross_entropy(logits, target)  # Minimizing this maximizes J(θ, τ) @inspect self.utility loss",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "# Update parameters",
+   "notes": [
+    "Mechanism: The agent accumulates steps in a list until termination. Only upon reaching an end state does it compute the total utility and perform a single parameter update for the entire history.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "self.optimizer.zero_grad()",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "loss.backward()",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "self.optimizer.step()  # @inspect self",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "# Reset the rollout",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "self.start_state = None",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "self.rollout = []",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy."
+   ]
+  },
+  {
+   "code": "self.utility = 0",
+   "notes": [
+    "Mechanism: The agent accumulates rewards incrementally during the rollout and computes total utility only upon termination before updating parameters.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "def asdict(self):",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "return dict(self.model.named_parameters())",
+   "notes": [
+    "Mechanism: The `Reinforce` agent uses a neural network to output action probabilities. Sampling from this distribution inherently provides exploration, removing the need for an explicit epsilon-greedy strategy.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "if __name__ == \"__main__\":",
+   "notes": [
+    "Contrast: If the utility is binary (0 or 1), the policy gradient update mathematically reduces to imitation learning on successful rollouts, though the general case uses continuous utility weights.",
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function.",
+    "Example: In a tram example, a failed journey yields negative utility (-4). The gradient update subtracts the log-probability of taken actions scaled by this negative utility, pushing the policy away from failure."
+   ]
+  },
+  {
+   "code": "main()",
+   "notes": [
+    "Concept: The objective optimizes the policy directly to maximize expected utility, using an unbiased gradient estimate derived from a single rollout without needing a value function."
+   ]
+  }
+ ],
+ "explanations_version": "qwen_selected, mlx-community/Qwen3.5-9B-4bit, unreviewed, notes 6ace542"
 }

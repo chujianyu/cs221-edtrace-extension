@@ -3,18 +3,22 @@
 importScripts("defaults.js", "github_upload.js");
 
 async function githubMessage(msg, sender) {
-  const { githubUpload } = await chrome.storage.local.get("githubUpload");
-  const { githubToken } = await chrome.storage.session.get("githubToken");
+  // The repository and token persist across browser sessions (chrome.storage.local) until "Disconnect GitHub".
+  // Older versions kept the token in session storage only; it is still read from there until reconnected.
+  const { githubUpload, githubToken: savedToken } = await chrome.storage.local.get(["githubUpload", "githubToken"]);
+  const githubToken = savedToken || (await chrome.storage.session.get("githubToken")).githubToken;
   if (msg.type === "github_status") return { configured: !!githubUpload && !!githubToken, config: githubUpload || null };
   if (msg.type === "github_configure" || msg.type === "github_forget") {
     if (sender.url !== chrome.runtime.getURL("options.html")) throw new Error("Open the extension settings to configure GitHub.");
-    if (msg.type === "github_forget") { await chrome.storage.session.remove("githubToken"); return { ok: true }; }
+    if (msg.type === "github_forget") {
+      await chrome.storage.local.remove("githubToken"); await chrome.storage.session.remove("githubToken");
+      return { ok: true };
+    }
     if (!await chrome.permissions.contains({ origins: ["https://api.github.com/*"] })) throw new Error("Allow GitHub API access from extension settings first.");
     const token = msg.token || githubToken;
     const checked = await GitHubTranscriptUpload.check(msg.config, token);
-    await chrome.storage.local.set({ githubUpload: checked });
-    await chrome.storage.session.setAccessLevel({ accessLevel: "TRUSTED_CONTEXTS" });
-    await chrome.storage.session.set({ githubToken: token });
+    await chrome.storage.local.set({ githubUpload: checked, githubToken: token });
+    await chrome.storage.session.remove("githubToken");
     return { ok: true, config: checked };
   }
   if (msg.type === "github_inbox") {

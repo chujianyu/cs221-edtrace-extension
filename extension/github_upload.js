@@ -1,4 +1,4 @@
-// Direct extension uploads. Only api.github.com receives the session-only token.
+// Direct extension uploads. Only api.github.com receives the saved GitHub token.
 (() => {
   "use strict";
   const encoder = new TextEncoder();

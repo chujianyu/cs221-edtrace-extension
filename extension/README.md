@@ -55,11 +55,10 @@ and `descriptions.json` still need to be prepared from the lecture notes; the
 exporter does not fabricate them. If an upload fails,
 the panel keeps its download buttons and lets you retry.
 
-The GitHub token is held in extension **session storage**, restricted to trusted
-extension contexts. It is not exposed to the Panopto page, content-script replies,
-Claude, or exported files. It is sent only to `https://api.github.com`, and you
-must reconnect after Chrome restarts or the extension reloads. Use **Disconnect
-GitHub** to clear it sooner. Uploads inherit the repository's visibility. Existing
+The GitHub repository and token are saved in this browser's extension storage, so they survive browser restarts
+and extension reloads; **Disconnect GitHub** removes the token. The token is not exposed to the Panopto page,
+content-script replies, Claude, or exported files, and is sent only to `https://api.github.com`. The repository field
+defaults to `chujianyu/cs221-edtrace-extension`. Uploads inherit the repository's visibility. Existing
 SSH Git authentication cannot be reused by a browser extension; this scoped token
 is the extension-only authentication method.
 
@@ -188,7 +187,7 @@ only the transcript and provenance on the configured branch.
 - **Timestamps:** `data/panopto/<lecture>.json` (listed in `data/panopto/index.json`), copies of `release/panopto/` written by the ingest pipeline (`recording_ingest_pipeline/`, `release/README.md`). Each file holds, per recording, the Panopto session and every line's text with its time. Format: `docs/panopto-mapping.md`.
 - **Matching lines:** the current notes (the trace file the viewer itself loads) are matched to the mapping by exact line text (`mapping_match.js`). A line with no entry, such as one edited after the lecture, shows the nearest linked line within 12 lines, with a note. An older recording is used for a line the newest one doesn't cover.
 - **Explanations:** `data/explanations/<lecture>.json` (see below), keyed by line number of one notes version and shown only when the current notes match its source hash.
-- **Maintainer mode** (settings page) fetches captions of every recording in the course's Panopto folder that `data/panopto/index.json` doesn't list yet. **Send to repo** writes them to `release/inbox/` on the repository connected in step 1 (same session-only token; the worker sends it), on the branch you choose (default `main`). On `main` that starts the `process-recordings` workflow, which opens a PR with the new mapping files.
+- **Maintainer mode** (settings page) fetches captions of every recording in the course's Panopto folder that `data/panopto/index.json` doesn't list yet. **Send to repo** writes them to `release/inbox/` on the repository connected in step 1 (same saved token; the worker sends it), on the branch you choose (default `main`). On `main` that starts the `process-recordings` workflow, which opens a PR with the new mapping files.
 
 ## Adding lectures
 

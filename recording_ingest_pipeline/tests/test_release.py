@@ -19,9 +19,10 @@ sys.path[:0] = [str(PIPELINE), str(ALIGNMENT)]
 
 import align  # noqa: E402
 import export_mapping, lecture_notes, match_recordings, panopto_captions, process_recordings  # noqa: E402,E401
-from mapping_match import match_lines  # noqa: E402
+from mapping_match import match_explanations, match_lines  # noqa: E402
 
-CASES = json.loads((Path(__file__).parent / "fixtures" / "mapping_match_cases.json").read_text())["cases"]
+FIXTURES = json.loads((Path(__file__).parent / "fixtures" / "mapping_match_cases.json").read_text())
+CASES, EXPLANATION_CASES = FIXTURES["cases"], FIXTURES["explanation_cases"]
 SESSION = "3d2bc70a-3e58-4561-acef-b4c20169e91a"
 
 
@@ -33,14 +34,35 @@ def test_python_matching_rule(case):
     assert got == case["expected"]
 
 
+@pytest.mark.parametrize("case", EXPLANATION_CASES, ids=[c["name"] for c in EXPLANATION_CASES])
+def test_python_explanation_rule(case):
+    got = {str(k): v for k, v in match_explanations(case["source"], case["mapping"]).items()}
+    assert got == case["expected_explanations"]
+    assert {str(k): v for k, v in match_lines(case["source"], case["mapping"]).items()} == case["expected_times"]
+    assert export_mapping.validate_explanations(case["mapping"].get("explanations")) == []
+
+
+def test_explanations_table_is_validated():
+    bad = [{"code": " x ", "notes": ["a"]}, {"code": "y", "copy": -1, "notes": []}, {"code": "z", "notes": ["n"]},
+           {"code": "z", "notes": ["again"]}]
+    text = " ".join(export_mapping.validate_explanations(bad))
+    for problem in ("code must be non-empty trimmed", "copy must be a non-negative", "notes must be a non-empty list",
+                    "repeats code+copy"):
+        assert problem in text
+    assert export_mapping.validate_explanations("nope") == ["explanations must be a list"]
+
+
 def test_javascript_matching_rule_agrees():
     node = shutil.which("node")
     if not node:
         pytest.skip("node is not installed")
     script = """
-      const {matchLines} = require(process.argv[1]);
-      const cases = require(process.argv[2]).cases;
-      const bad = cases.filter(c => JSON.stringify(matchLines(c.source, c.mapping)) !== JSON.stringify(c.expected)).map(c => c.name);
+      const {matchLines, matchExplanations} = require(process.argv[1]);
+      const all = require(process.argv[2]);
+      const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+      const bad = all.cases.filter(c => !same(matchLines(c.source, c.mapping), c.expected)).map(c => c.name)
+        .concat(all.explanation_cases.filter(c => !same(matchExplanations(c.source, c.mapping), c.expected_explanations)
+                                               || !same(matchLines(c.source, c.mapping), c.expected_times)).map(c => c.name));
       console.log(JSON.stringify(bad));"""
     out = subprocess.run([node, "-e", script, str(ROOT / "extension" / "mapping_match.js"),
                           str(Path(__file__).parent / "fixtures" / "mapping_match_cases.json")],

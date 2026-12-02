@@ -31,12 +31,12 @@
 
     <h3>1. Connect GitHub</h3>
     <p class="hint">Used by <b>Send to repo</b> below and by the single-recording exporter (the extension icon on a Panopto page).</p>
-    <label>GitHub repository<input id="githubRepo" placeholder="owner/repository"></label>
+    <label>GitHub repository<input id="githubRepo" placeholder="chujianyu/cs221-edtrace-extension"></label>
     <label>Fine-grained GitHub token
       <span class="hint">Select only this repository and give Contents read/write access.
-        The token stays in extension session storage, is cleared when Chrome restarts or the extension reloads,
-        and is sent only to api.github.com. It is never included in exports.</span>
-      <input id="githubToken" type="password" autocomplete="off" placeholder="Enter token; leave blank to keep this session’s connection">
+        The token is saved in this browser's extension storage until you click <b>Disconnect GitHub</b> (it survives
+        browser restarts), and is sent only to api.github.com. It is never included in exports.</span>
+      <input id="githubToken" type="password" autocomplete="off" placeholder="Enter token; leave blank to keep the saved one">
     </label>
     <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a fine-grained GitHub token</a></p>
     <label>Branch for single-recording transcript uploads

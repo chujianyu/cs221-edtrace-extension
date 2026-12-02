@@ -112,6 +112,29 @@ def validate(doc: dict) -> list[str]:
             keys.add((code, copy))
         if not r.get("lines"):
             p.append(f"{where} has no lines")
+    p += validate_explanations(doc.get("explanations"))
+    return p
+
+
+def validate_explanations(entries) -> list[str]:
+    """Optional top-level "explanations": [{"code", "copy"?, "notes": [text, ...]}], no time needed."""
+    if entries is None:
+        return []
+    if not isinstance(entries, list):
+        return ["explanations must be a list"]
+    p, keys = [], set()
+    for j, e in enumerate(entries):
+        w = f"explanations[{j}]"
+        code, copy, notes = e.get("code"), e.get("copy", 0), e.get("notes")
+        if not isinstance(code, str) or not code.strip() or code != code.strip():
+            p.append(f"{w}.code must be non-empty trimmed text")
+        if not isinstance(copy, int) or copy < 0:
+            p.append(f"{w}.copy must be a non-negative integer")
+        if not isinstance(notes, list) or not notes or not all(isinstance(x, str) and x.strip() for x in notes):
+            p.append(f"{w}.notes must be a non-empty list of text")
+        if (code, copy) in keys:
+            p.append(f"{w} repeats code+copy of an earlier explanation")
+        keys.add((code, copy))
     return p
 
 
