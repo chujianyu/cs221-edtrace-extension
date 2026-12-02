@@ -1,9 +1,9 @@
 (async () => {
   const github = await chrome.runtime.sendMessage({ type: "github_status" });
-  document.getElementById("githubRepo").value = github.config?.repository || "";
+  document.getElementById("githubRepo").value = github.config?.repository || MAINTAINER.repository;
   document.getElementById("githubBranch").value = github.config?.branch || "codex/panopto-transcripts";
   const connection = document.getElementById("githubStatus");
-  connection.textContent = github.configured ? `Connected to ${github.config.repository} (${github.config.visibility}).` : "GitHub is not connected for this browser session.";
+  connection.textContent = github.configured ? `Connected to ${github.config.repository} (${github.config.visibility}).` : "GitHub is not connected.";
   document.getElementById("githubConnect").onclick = async () => {
     try {
       // Call directly from the user gesture, before asynchronous validation.
@@ -21,7 +21,7 @@
   document.getElementById("githubForget").onclick = async () => {
     await chrome.runtime.sendMessage({ type: "github_forget" });
     document.getElementById("githubToken").value = "";
-    connection.textContent = "Disconnected. The session token was removed.";
+    connection.textContent = "Disconnected. The saved token was removed.";
   };
   // Nothing for regular users to set: timestamps and sessions come from the mapping files.
   const index = await (await fetch(chrome.runtime.getURL("data/panopto/index.json"))).json().catch(() => null);

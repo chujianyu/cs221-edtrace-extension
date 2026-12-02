@@ -108,11 +108,11 @@ test('concurrent branch creation retries against the latest head',async()=>{
 });
 
 test('background keeps tokens out of replies and rejects untrusted configuration',async()=>{
-  let listener, removed=false, trusted=false;
+  let listener, removed=false, saved=null;
   const chrome={
-    storage:{local:{async get(){return {githubUpload:settings};},async set(){}},
-      session:{async get(){return {githubToken:'private-session-token'};},async set(){},
-        async setAccessLevel(value){trusted=value.accessLevel==='TRUSTED_CONTEXTS';},async remove(){removed=true;}}},
+    // An older version left the token in session storage; configuring moves it to local storage (persists).
+    storage:{local:{async get(){return {githubUpload:settings};},async set(value){saved=value;},async remove(){removed=true;}},
+      session:{async get(){return {githubToken:'private-session-token'};},async set(){},async remove(){}}},
     permissions:{async contains(){return true;}},
     action:{onClicked:{addListener(){}}},
     runtime:{getURL:p=>'chrome-extension://test/'+p,onMessage:{addListener(fn){listener=fn;}}}
@@ -128,7 +128,8 @@ test('background keeps tokens out of replies and rejects untrusted configuration
   assert.equal(removed,false);
   const checked=await send({type:'github_configure',config:settings},{url:'chrome-extension://test/options.html'});
   assert.equal(checked.ok,true);
-  assert.equal(trusted,true);
+  assert.equal(saved.githubToken,'private-session-token');
+  assert.deepEqual(saved.githubUpload.repository,settings.repository);
   assert.ok(!JSON.stringify(checked).includes('private-session-token'));
   const rejectedUpload=await send({type:'github_upload',bundle:capture(),repository:settings.repository,branch:settings.branch},{url:'https://example.org',tab:{id:1}});
   assert.match(rejectedUpload.error,/matching Panopto/);
