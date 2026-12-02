@@ -28,4 +28,21 @@ function matchLines(source, mapping) {
   return out;
 }
 
-if (typeof module !== "undefined") module.exports = { matchLines };
+// Explanations: the top-level "explanations" table, matched by the same text+copy rule. A line can have notes
+// without a time; matchLines (the times) ignores this table.
+function matchExplanations(source, mapping) {
+  const table = new Map();
+  for (const e of mapping.explanations || []) table.set(`${e.copy || 0}\u0000${e.code.trim()}`, e.notes);
+  const out = {}, seen = new Map();
+  source.split("\n").forEach((raw, i) => {
+    const text = raw.trim();
+    if (!text) return;
+    const copy = seen.get(text) || 0;
+    seen.set(text, copy + 1);
+    const notes = table.get(`${copy}\u0000${text}`);
+    if (notes && notes.length) out[i + 1] = notes;
+  });
+  return out;
+}
+
+if (typeof module !== "undefined") module.exports = { matchLines, matchExplanations };

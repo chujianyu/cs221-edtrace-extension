@@ -5,6 +5,9 @@ notes, match each current line to an entry by its exact text (leading/trailing w
 same text appears several times, the k-th copy today matches the entry with "copy": k (0-based, default 0).
 Recordings are listed newest first; a line uses the first (newest) recording that has it.
 
+Explanations live in a separate top-level table (`explanations`), so a line can have one without a time. They are
+matched with the same text-and-copy rule by match_explanations(); match_lines() (the times) is unaffected by them.
+
 extension/mapping_match.js implements the same rule; recording_ingest_pipeline/tests/fixtures/mapping_match_cases.json
 holds the shared test cases both must pass.
 """
@@ -37,4 +40,20 @@ def match_lines(source: str, mapping: dict) -> dict[int, dict]:
                     result["explanation"] = hit["explanation"]
                 out[number] = result
                 break
+    return out
+
+
+def match_explanations(source: str, mapping: dict) -> dict[int, list[str]]:
+    """{current line number (1-based): notes} from the top-level "explanations" table, by the same text+copy rule."""
+    table = {entry_key(e["code"], e.get("copy", 0)): e["notes"] for e in mapping.get("explanations", [])}
+    out, seen = {}, {}
+    for number, raw in enumerate(source.split("\n"), 1):
+        text = raw.strip()
+        if not text:
+            continue
+        copy = seen.get(text, 0)
+        seen[text] = copy + 1
+        notes = table.get((text, copy))
+        if notes:
+            out[number] = notes
     return out

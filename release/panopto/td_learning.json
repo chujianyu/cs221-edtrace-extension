@@ -734,5 +734,1655 @@
     }
    ]
   }
- ]
+ ],
+ "explanations": [
+  {
+   "code": "from functools import partial",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "from typing import Any",
+   "notes": [
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "from edtrace import text, image, graph",
+   "notes": [
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "import numpy as np",
+   "notes": [
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "from reinforcement_learning import SARSA, Agent, walk_tram_policy",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "from mdp import MDP, Policy, FlakyTramMDP, get_action_successors, draw_mdp_graph, draw_rollout_graph, Rollout, Step",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "from collections import defaultdict",
+   "notes": [
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "from util import set_random_seed",
+   "notes": [
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "from games import Node, draw_game_tree, draw_policy_chain",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "def main():",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "text(\"# TD learning\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(\"Last unit: two-player zero-sum games, minimax + evaluation function\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(\"This unit: use reinforcement learning (TD learning) to learn the evaluation function\")",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "review_games()",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "td_learning_motivation()",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "td_learning()",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "td_learning_for_games()",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "historical_examples()",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "text(\"Next:\")",
+   "notes": [
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(\"- Turn-based → simultaneous games\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(\"- Zero-sum → non-zero-sum games\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "def review_games():",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(\"Recall the definition of a (two-player zero-sum) game:\")",
+   "notes": [
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "text(r\"- $s_\\text{start} \\in \\text{States}$: where the game starts\")",
+   "notes": [
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\text{Actions}(s)$: the actions that can be taken in state $s$\")",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\text{Succ}(s, a)$: the state we end up in if action $a$ is taken in state $s$\")",
+   "notes": [
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\text{Player}(s) \\in \\text{Players} = \\{\\text{agent}, \\text{opp}\\}$: the player in control of state $s$\")",
+   "notes": [
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\text{IsEnd}(s)$: whether $s$ is an end state (game over)\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\text{Utility}(s)$: the agent's utility at end state $s$ (the opponent's is $-\\text{Utility}(s)$)\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(\"Minimax value: value of the game when an optimal agent (max) plays an optimal opponent (min)\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(r\"$\\displaystyle V_\\text{minmax}(s) = \\begin{cases} \\text{Utility}(s) & \\text{if } \\text{IsEnd}(s) \\\\ \\max_{a \\in \\text{Actions}(s)} V_\\text{minmax}(\\text{Succ}(s, a)) & \\text{if } \\text{Player}(s) = \\text{agent} \\\\ \\min_{a \\in \\text{Actions}(s)} V_\\text{minmax}(\\text{Succ}(s, a)) & \\text{if } \\text{Player}(s) = \\text{opp} \\end{cases}$\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known."
+   ]
+  },
+  {
+   "code": "graph(draw_game_tree(  # @stepover",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(\"Speeding up minimax:\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "text(\"- Alpha-beta pruning (exact)\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "text(r\"- Evaluation functions (approximate): stop at depth $d_\\text{max}$ and use $\\text{Eval}(s)$\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "image(\"images/limited-depth.svg\", width=500)",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "text(\"Example: chess\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "image(\"images/chess-board.svg\", width=300)",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "text(r\"$\\text{Eval}(s) = \\text{material} + \\text{mobility} + \\text{king-safety} + \\text{center-control}$\")",
+   "notes": [
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(r\"$\\text{material} = 10^{100}(K - K') + 9(Q - Q') + 5(R - R') + 3(B - B' + N - N') + 1(P - P')$\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"$\\text{mobility} = 0.1(\\text{num-legal-moves} - \\text{num-legal-moves}')$\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "text(\"This is a manually designed heuristic...can we learn the evaluation function?\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "def td_learning_motivation():",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(\"Recall the flaky tram MDP:\")",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "mdp = FlakyTramMDP(num_locs=6, failure_prob=0.1)  # @stepover",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "graph(draw_mdp_graph(mdp))  # @stepover",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"- $V_\\pi(s)$ (value): expected utility of starting in state $s$ and following policy $\\pi$\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "text(r\"- $Q_\\pi(s, a)$ (Q-value): expected utility of taking action $a$ in state $s$, and then following policy $\\pi$\")",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "text(\"Recall SARSA from reinforcement learning:\")",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "text(r\"- On-policy: estimates the Q-values of the current policy, $\\hat Q_\\text{act}(s, a)$\")",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(\"- Bootstrapping: target is the immediate reward + the estimated future utility\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "text(r\"- On each $(s_t, a_t, r_t, s_{t+1}, a_{t+1})$ (where $a_{t+1}$ is the action the agent takes next):\")",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "text(r\"$\\displaystyle \\hat Q_\\text{act}(s_t, a_t) \\leftarrow \\hat Q_\\text{act}(s_t, a_t) - \\eta \\Big(\\underbrace{\\hat Q_\\text{act}(s_t, a_t)}_\\text{prediction} - \\underbrace{\\big(r_t + \\gamma \\hat Q_\\text{act}(s_{t+1}, a_{t+1})\\big)}_\\text{target}\\Big)$\")",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "# Implement it!",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "agent = SARSA(exploration_policy=partial(walk_tram_policy, 6), epsilon=0.4, discount=1)",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "agent.get_action(state=1)",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "agent.incorporate_feedback(state=1, action=\"walk\", reward=-1, next_state=2, is_end=False)",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "agent.get_action(state=2)",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "agent.incorporate_feedback(state=2, action=\"walk\", reward=-1, next_state=3, is_end=False)",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "agent.get_action(state=3)",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "agent.incorporate_feedback(state=3, action=\"tram\", reward=-2, next_state=6, is_end=True)",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(\"From Q-values, you can read out a (greedy) policy:\")",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"$\\displaystyle \\pi(s) = \\arg\\max_{a \\in \\text{Actions}(s)} Q_\\pi(s, a)$\")",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(r\"Question: if you only knew $V_\\pi(s)$, could you compute a policy?\")",
+   "notes": [
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "text(\"Recall policy evaluation from MDPs:\")",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "image(\"images/q-value.svg\", width=560)",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\displaystyle V_\\pi(s) = \\begin{cases} 0 & \\text{if } \\text{IsEnd}(s) \\\\ Q_\\pi(s, \\pi(s)) & \\text{otherwise} \\end{cases}$\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\displaystyle Q_\\pi(s, a) = \\sum_{s'} T(s, a, s') [\\text{Reward}(s, a, s') + \\gamma V_\\pi(s')]$\")",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(r\"$\\displaystyle \\pi(s) = \\arg\\max_{a \\in \\text{Actions}(s)} \\sum_{s'} T(s, a, s') [\\text{Reward}(s, a, s') + \\gamma V_\\pi(s')]$\")",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(r\"Note that this requires knowing the MDP (transitions $T$ and rewards $\\text{Reward}$)\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known."
+   ]
+  },
+  {
+   "code": "text(\"...so the answer is: only if you know the MDP!\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"However, for games, we do know $T$ and $\\text{Reward}$ (they're the rules of the game)!\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"- Transitions are deterministic ($s' = \\text{Succ}(s, a)$)\")",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(r\"- Rewards are captured by $\\text{Utility}(s)$ of end states\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "text(r\"So we can compute a policy from just $V_\\pi$:\")",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"$\\displaystyle \\pi(s) = \\arg\\max_{a \\in \\text{Actions}(s)} V_\\pi(\\text{Succ}(s, a))$\")",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(\"Wait, if we already know the MDP, why don't we just solve it via value iteration?\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(\"Because it's too expensive (the number of states is exponential)!\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "text(\"So we'll have to fall back on reinforcement learning...\")",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "text(\"...not because the MDP is unknown (the original motivation),\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(\"...but because the number of states is exponential!\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "def td_learning():",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"TD learning is to values as SARSA is to Q-values:\")",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"- SARSA: Q-values tell us how good each action is\")",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"- TD learning: values tell us how good each state is (enough when we know where each action leads)\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"Use function approximation: $V_\\theta(s)$ with parameters $\\theta$ (as with $Q_\\theta(s, a)$ last week)\")",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "text(r\"In deep reinforcement learning, a neural network $V_\\theta(s)$ is called a **value network**.\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "text(r\"On each piece of experience $(s_t, a_t, r_t, s_{t+1})$:\")",
+   "notes": [
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "text(r\"- Prediction: $V_\\theta(s_t)$\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"- Target (bootstrapping): $\\text{target} = r_t + \\gamma V_\\theta(s_{t+1})$ (just $r_t$ if $s_{t+1}$ is an end state)\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known."
+   ]
+  },
+  {
+   "code": "text(r\"- Squared loss: $\\text{Loss}(\\theta) = \\frac{1}{2} \\big(V_\\theta(s_t) - \\text{sg}(\\text{target})\\big)^2$\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"  * $\\text{sg}$ (stop-gradient): treat the target as a constant (don't differentiate through $V_\\theta(s_{t+1})$)\")",
+   "notes": [
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model."
+   ]
+  },
+  {
+   "code": "text(r\"- Gradient step: $\\theta \\leftarrow \\theta - \\eta \\nabla_\\theta \\text{Loss}(\\theta)$\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"TD learning update, on each $(s_t, a_t, r_t, s_{t+1})$:\")",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "text(r\"$\\displaystyle \\theta \\leftarrow \\theta - \\eta \\Big(\\underbrace{V_\\theta(s_t)}_\\text{prediction} - \\underbrace{\\text{sg}\\big(r_t + \\gamma V_\\theta(s_{t+1})\\big)}_\\text{target}\\Big) \\nabla_\\theta V_\\theta(s_t)$\")",
+   "notes": [
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known."
+   ]
+  },
+  {
+   "code": "text(r\"With indicator features ($V_\\theta(s) = \\theta_s$), this is:\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\hat V(s_t) \\leftarrow \\hat V(s_t) - \\eta \\big(\\hat V(s_t) - (r_t + \\gamma \\hat V(s_{t+1}))\\big)$\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(\"Let's implement TD learning (with a lookup table for the values) for the flaky tram MDP:\")",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Mechanism: The update rule adjusts parameters by the difference between the current value prediction and a bootstrapped target, using stop-gradient to treat the next state's value as constant."
+   ]
+  },
+  {
+   "code": "set_random_seed(1)",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "mdp = FlakyTramMDP(num_locs=6, failure_prob=0.1)",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "policy = partial(walk_tram_policy, 6)",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "text(\"Suppose the agent walks from 1 to 2 to 3, and then takes the tram to 6:\")",
+   "notes": [
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences.",
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "graph(draw_rollout_graph(mdp, rollout))  # @stepover",
+   "notes": [
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards.",
+    "Contrast: Unlike minimax which computes exact values, TD learning uses a learned approximation; unlike Q-learning, it estimates state values rather than action values when transitions are known.",
+    "Example: Chess evaluation combines material, mobility, king safety, and center control; TD learning aims to learn these heuristic weights from self-play game experiences."
+   ]
+  },
+  {
+   "code": "# Note that TDLearning needs knowledge of the MDP to compute the policy (for policy improvement)",
+   "notes": [
+    "Connection: TD learning estimates state values like SARSA estimates action values, adapting the on-policy temporal difference update from MDPs to learn game evaluation functions.",
+    "Trade-off: The method requires knowing the game's transition and reward rules to compute policies, limiting its direct application to unknown environments without a model.",
+    "Connection: TD learning learns evaluation functions for games when state space is too large for value iteration, despite knowing deterministic transitions and utility rewards."
+   ]
+  },
+  {
+   "code": "agent = TDLearning(mdp=mdp, exploration_policy=policy, epsilon=0.2, discount=1, learning_rate=0.1)  # @stepover",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The get_action method implements exploration by selecting random actions with probability epsilon, otherwise choosing the action maximizing the current value estimate. This balances exploring unknown states against exploiting known high-value states within the current policy."
+   ]
+  },
+  {
+   "code": "agent.get_action(state=1)",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Mechanism: The get_action method implements exploration by selecting random actions with probability epsilon, otherwise choosing the action maximizing the current value estimate. This balances exploring unknown states against exploiting known high-value states within the current policy."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "agent.incorporate_feedback(state=1, action=\"walk\", reward=-1, next_state=2, is_end=False)",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "agent.get_action(state=2)  # @stepover",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Mechanism: The get_action method implements exploration by selecting random actions with probability epsilon, otherwise choosing the action maximizing the current value estimate. This balances exploring unknown states against exploiting known high-value states within the current policy."
+   ]
+  },
+  {
+   "code": "agent.incorporate_feedback(state=2, action=\"walk\", reward=-1, next_state=3, is_end=False)  # @stepover",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "agent.get_action(state=3)  # @stepover",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Mechanism: The get_action method implements exploration by selecting random actions with probability epsilon, otherwise choosing the action maximizing the current value estimate. This balances exploring unknown states against exploiting known high-value states within the current policy."
+   ]
+  },
+  {
+   "code": "agent.incorporate_feedback(state=3, action=\"tram\", reward=-2, next_state=6, is_end=True)  # @stepover",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "text(\"Summary:\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step."
+   ]
+  },
+  {
+   "code": "text(r\"- TD learning estimates $V_\\pi(s)$ from experience $(s_t, a_t, r_t, s_{t+1})$\")",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model."
+   ]
+  },
+  {
+   "code": "text(\"- On-policy (estimates the value of the policy that's acting)\")",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step."
+   ]
+  },
+  {
+   "code": "text(\"- Uses bootstrapping (target = immediate reward + estimated discounted future utility)\")",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model."
+   ]
+  },
+  {
+   "code": "text(\"- Needs to know the MDP to act (to see where each action leads)\")",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Mechanism: The get_action method implements exploration by selecting random actions with probability epsilon, otherwise choosing the action maximizing the current value estimate. This balances exploring unknown states against exploiting known high-value states within the current policy."
+   ]
+  },
+  {
+   "code": "class TDLearning(Agent):",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "\"\"\"Implements the TD learning algorithm.\"\"\"",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap."
+   ]
+  },
+  {
+   "code": "def __init__(self, mdp: MDP, exploration_policy: Policy, epsilon: float, discount: float, learning_rate: float):",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Mechanism: The get_action method implements exploration by selecting random actions with probability epsilon, otherwise choosing the action maximizing the current value estimate. This balances exploring unknown states against exploiting known high-value states within the current policy.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "self.mdp = mdp",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Trade-off: A key limitation is the requirement to know the MDP structure to compute actions and update values. This restricts applicability to environments where the transition dynamics are unknown, contrasting with model-free algorithms that learn Q-values directly from experience."
+   ]
+  },
+  {
+   "code": "self.exploration_policy = exploration_policy",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The get_action method implements exploration by selecting random actions with probability epsilon, otherwise choosing the action maximizing the current value estimate. This balances exploring unknown states against exploiting known high-value states within the current policy."
+   ]
+  },
+  {
+   "code": "self.epsilon = epsilon",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "self.discount = discount",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap."
+   ]
+  },
+  {
+   "code": "self.learning_rate = learning_rate",
+   "notes": [
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "self.V = defaultdict(float)",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "def get_action(self, state: Any) -> Any:",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The get_action method implements exploration by selecting random actions with probability epsilon, otherwise choosing the action maximizing the current value estimate. This balances exploring unknown states against exploiting known high-value states within the current policy."
+   ]
+  },
+  {
+   "code": "\"\"\"Epsilon-greedy: explore with probability epsilon, otherwise act greedily with respect to V.\"\"\"",
+   "notes": [
+    "Mechanism: The get_action method implements exploration by selecting random actions with probability epsilon, otherwise choosing the action maximizing the current value estimate. This balances exploring unknown states against exploiting known high-value states within the current policy.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model."
+   ]
+  },
+  {
+   "code": "if np.random.random() < self.epsilon:",
+   "notes": [
+    "Mechanism: The get_action method implements exploration by selecting random actions with probability epsilon, otherwise choosing the action maximizing the current value estimate. This balances exploring unknown states against exploiting known high-value states within the current policy.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "return self.exploration_policy(state)",
+   "notes": [
+    "Mechanism: The get_action method implements exploration by selecting random actions with probability epsilon, otherwise choosing the action maximizing the current value estimate. This balances exploring unknown states against exploiting known high-value states within the current policy.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "else:",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The get_action method implements exploration by selecting random actions with probability epsilon, otherwise choosing the action maximizing the current value estimate. This balances exploring unknown states against exploiting known high-value states within the current policy."
+   ]
+  },
+  {
+   "code": "return self.pi(state)",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The get_action method implements exploration by selecting random actions with probability epsilon, otherwise choosing the action maximizing the current value estimate. This balances exploring unknown states against exploiting known high-value states within the current policy."
+   ]
+  },
+  {
+   "code": "def pi(self, state: Any) -> Any:",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "\"\"\"Return the greedy action with respect to the current V (computing Q-values using the MDP).\"\"\"",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Trade-off: A key limitation is the requirement to know the MDP structure to compute actions and update values. This restricts applicability to environments where the transition dynamics are unknown, contrasting with model-free algorithms that learn Q-values directly from experience.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model."
+   ]
+  },
+  {
+   "code": "# Compute Q-value for each action",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Trade-off: A key limitation is the requirement to know the MDP structure to compute actions and update values. This restricts applicability to environments where the transition dynamics are unknown, contrasting with model-free algorithms that learn Q-values directly from experience.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model."
+   ]
+  },
+  {
+   "code": "# Note this is the only place where we use knowledge of the MDP",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Trade-off: A key limitation is the requirement to know the MDP structure to compute actions and update values. This restricts applicability to environments where the transition dynamics are unknown, contrasting with model-free algorithms that learn Q-values directly from experience.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model."
+   ]
+  },
+  {
+   "code": "q_values = {}  # action -> Q-value  @inspect q_values",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Trade-off: A key limitation is the requirement to know the MDP structure to compute actions and update values. This restricts applicability to environments where the transition dynamics are unknown, contrasting with model-free algorithms that learn Q-values directly from experience."
+   ]
+  },
+  {
+   "code": "for action, successors in get_action_successors(self.mdp, state).items():",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "q_values[action] = sum(succ.prob * (succ.reward + self.discount * self.V[succ.state]) for succ in successors)  # @inspect q_values",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "# Take the action with the highest Q-value",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Trade-off: A key limitation is the requirement to know the MDP structure to compute actions and update values. This restricts applicability to environments where the transition dynamics are unknown, contrasting with model-free algorithms that learn Q-values directly from experience.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "action = max(q_values.keys(), key=lambda action: q_values[action])  # @inspect action",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Trade-off: A key limitation is the requirement to know the MDP structure to compute actions and update values. This restricts applicability to environments where the transition dynamics are unknown, contrasting with model-free algorithms that learn Q-values directly from experience.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "return action",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Trade-off: A key limitation is the requirement to know the MDP structure to compute actions and update values. This restricts applicability to environments where the transition dynamics are unknown, contrasting with model-free algorithms that learn Q-values directly from experience."
+   ]
+  },
+  {
+   "code": "def incorporate_feedback(self, state: Any, action: Any, reward: Any, next_state: Any, is_end: bool) -> None:",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step."
+   ]
+  },
+  {
+   "code": "\"\"\"Update V(s) based on the feedback (s, a, r, s').\"\"\"",
+   "notes": [
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model."
+   ]
+  },
+  {
+   "code": "# Prediction",
+   "notes": [
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "predicted = self.V[state]  # @inspect predicted",
+   "notes": [
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "# Target",
+   "notes": [
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model."
+   ]
+  },
+  {
+   "code": "target = reward + self.discount * self.V[next_state]  # @inspect target",
+   "notes": [
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "# Update",
+   "notes": [
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model."
+   ]
+  },
+  {
+   "code": "self.V[state] += self.learning_rate * (target - predicted)  # @inspect self.V",
+   "notes": [
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "def td_learning_for_games():",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap."
+   ]
+  },
+  {
+   "code": "text(\"TD learning works for arbitrary MDPs.\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap."
+   ]
+  },
+  {
+   "code": "text(\"Now we adapt it to games:\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\text{Succ}(s, a)$ captures the transition (deterministically)\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(r\"- No utility until the end of the game (all rewards are 0 except at the end)\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model."
+   ]
+  },
+  {
+   "code": "text(\"- Two players: agent and opponent\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "text(r\"Both agent and opponent use the same value function $V_\\theta(s)$ (**self-play**)...\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(\"...but the agent maximizes and the opponent minimizes:\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\displaystyle \\pi_\\text{agent}(s) = \\arg\\max_{a \\in \\text{Actions}(s)} V_\\theta(\\text{Succ}(s, a))$\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\displaystyle \\pi_\\text{opp}(s) = \\arg\\min_{a \\in \\text{Actions}(s)} V_\\theta(\\text{Succ}(s, a))$\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "text(\"### Backgammon\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(\"Each player tries to move all their pieces off the board:\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "image(\"images/backgammon1.jpg\", width=300)",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(\"Dice determine how many places the player can move:\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap."
+   ]
+  },
+  {
+   "code": "image(\"images/backgammon2.jpg\", width=300)",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(\"Other rules:\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap."
+   ]
+  },
+  {
+   "code": "text(\"- If you land on a point with 1 opponent piece, that piece is moved to the bar\")",
+   "notes": [
+    "Trade-off: A key limitation is the requirement to know the MDP structure to compute actions and update values. This restricts applicability to environments where the transition dynamics are unknown, contrasting with model-free algorithms that learn Q-values directly from experience.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model."
+   ]
+  },
+  {
+   "code": "text(\"- You cannot land on a point with more than 1 opponent piece\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(\"Note that this game has randomness (dice).\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap."
+   ]
+  },
+  {
+   "code": "text(\"Roll out the policies:\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap."
+   ]
+  },
+  {
+   "code": "graph(draw_policy_chain([\"circle\", \"max\", \"circle\", \"min\", \"circle\", \"max\"], [\"π_dice\", \"π_agent\", \"π_dice\", \"π_opp\", \"π_dice\"]))  # @stepover",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "text(r\"We are learning $\\pi_\\text{agent}$ and $\\pi_\\text{opp}$, but $\\pi_\\text{dice}$ is fixed.\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Trade-off: A key limitation is the requirement to know the MDP structure to compute actions and update values. This restricts applicability to environments where the transition dynamics are unknown, contrasting with model-free algorithms that learn Q-values directly from experience.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(\"Let's define the parameterized value function.\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "text(r\"First, define a feature vector $\\phi(s)$ for each state $s$, for example:\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap."
+   ]
+  },
+  {
+   "code": "image(\"images/backgammon-state.svg\", width=280)",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\mathbf 1[\\text{number of o in column 0} = 1] = 1$\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\text{number of o on the bar} = 1$\")",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\text{fraction of o removed} = \\frac12$\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\mathbf 1[\\text{number of x in column 1} = 1] = 1$\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\mathbf 1[\\text{number of x in column 3} = 3] = 1$\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model."
+   ]
+  },
+  {
+   "code": "text(r\"- $\\mathbf 1[\\text{it is o's turn}] = 1$\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap."
+   ]
+  },
+  {
+   "code": "text(r\"Then define a linear value function $V_\\theta(s) = \\theta \\cdot \\phi(s)$...\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(r\"...or an MLP value function $V_\\theta(s) = \\text{MLP}_\\theta(\\phi(s))$\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "text(\"Then just apply TD learning!\")",
+   "notes": [
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap."
+   ]
+  },
+  {
+   "code": "def historical_examples():",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(\"### Checkers\")",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "image(\"images/checkers.jpg\", width=200)",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(\"Arthur Samuel's checkers program [1959]:\")",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "text(\"- Learned by playing itself repeatedly (self-play)\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model."
+   ]
+  },
+  {
+   "code": "text(\"- Smart features, linear evaluation function, intermediate rewards\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap."
+   ]
+  },
+  {
+   "code": "text(\"- Used alpha-beta pruning + search heuristics\")",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(\"- Reached human amateur level of play\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(\"- Ran on the IBM 701: 9K of memory!\")",
+   "notes": [
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "text(\"### Backgammon\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "image(\"images/backgammon1.jpg\", width=200)",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model."
+   ]
+  },
+  {
+   "code": "text(\"Gerald Tesauro's TD-Gammon [1992]:\")",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step."
+   ]
+  },
+  {
+   "code": "text(\"- Learned weights by playing itself repeatedly (1 million times)\")",
+   "notes": [
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model.",
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes."
+   ]
+  },
+  {
+   "code": "text(\"- Dumb features, neural network, no intermediate rewards\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step."
+   ]
+  },
+  {
+   "code": "text(\"- Reached human expert level of play, provided new insights into openings\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "text(\"### Go\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model."
+   ]
+  },
+  {
+   "code": "image(\"images/go.jpg\", width=200)",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model."
+   ]
+  },
+  {
+   "code": "text(\"AlphaGo Zero [2017]:\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model."
+   ]
+  },
+  {
+   "code": "text(\"- Learned by self-play (4.9 million games)\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model."
+   ]
+  },
+  {
+   "code": "text(\"- Dumb features (stone positions), neural network, no intermediate rewards, Monte Carlo Tree Search\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The algorithm updates the current state value using a target composed of the immediate reward plus the discounted estimated value of the next state. This recurrence allows learning from single transitions without waiting for episode termination, utilizing the current estimate as a bootstrap.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step."
+   ]
+  },
+  {
+   "code": "text(\"- Beat AlphaGo, which beat Lee Sedol in 2016\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The incorporate_feedback method updates the value of the current state by adding the learning rate times the difference between the bootstrapped target and the predicted value. This operation adjusts the value function based on the specific transition observed in the current step.",
+    "Mechanism: Unlike methods that learn transition models, this implementation requires knowledge of the MDP to compute greedy actions. The code calculates Q-values by summing probabilities of successors weighted by immediate rewards and discounted future state values, necessitating a known environment model."
+   ]
+  },
+  {
+   "code": "text(\"- Provided new insights into the game\")",
+   "notes": [
+    "Example: The algorithm adapts to games by using self-play to learn a value function. Agents maximize or minimize the estimated value of the next state, allowing learning in environments with no intermediate rewards, such as Backgammon or Go, by relying solely on final game outcomes.",
+    "Mechanism: The get_action method implements exploration by selecting random actions with probability epsilon, otherwise choosing the action maximizing the current value estimate. This balances exploring unknown states against exploiting known high-value states within the current policy.",
+    "Contrast: TD learning estimates state values V, whereas Q-learning estimates action values Q. While Q-learning is off-policy and model-free, this approach estimates V_pi for the acting policy, requiring the MDP to derive actions but avoiding the need to learn the full transition model."
+   ]
+  },
+  {
+   "code": "if __name__ == \"__main__\":",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  },
+  {
+   "code": "main()",
+   "notes": [
+    "Concept: TD learning estimates the value of the specific policy currently being executed, not an optimal policy. It relies on the agent's actual actions to update state values, distinguishing it from off-policy methods that learn from behavior different from the target policy."
+   ]
+  }
+ ],
+ "explanations_version": "qwen_selected, mlx-community/Qwen3.5-9B-4bit, unreviewed, notes 0553827"
 }
