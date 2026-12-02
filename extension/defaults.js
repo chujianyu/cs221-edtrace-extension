@@ -1,12 +1,3 @@
-// Fixed settings for the live-generation fallback (background.js explainLive). It has no settings page, so it stays
-// off: explanations come only from saved bundles. Timestamps and Panopto sessions come from the mapping files.
-const DEFAULTS = {
-  apiKey: "",
-  allowLiveExplanationFallback: false,
-  model: "claude-sonnet-5-5",
-  apiBase: "https://api.anthropic.com"
-};
-
 // Maintainer mode ("Check for new recordings" / "Send to repo" on the options page).
 // Keep in sync with release/course.json (recording_ingest_pipeline/tests/test_release.py checks this).
 const MAINTAINER = {

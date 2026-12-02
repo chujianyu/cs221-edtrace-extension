@@ -1,9 +1,9 @@
-# CS221 Lecture Linker (prototype)
+# CS221 Lecture Linker
 
 A Chrome extension for the CS221 lecture notes at `stanford-cs221.github.io/lectures/?trace=...`. Click any line number to open a card with:
 
 - **When it's explained:** the moment in the lecture recording where the professor starts on that line, plus a **Watch from here** button that opens Panopto at that time.
-- **An explanation** with saved notes on mechanisms, concepts, and relationships, grounded in code, lecture evidence, and identified textbook references. Available for lectures with a source-matched explanation bundle. See the [generation guide](../explanations/README.md) for all-lecture commands and reports.
+- **An explanation:** short AI-generated notes on the line, where the line has some (they can exist without a time). See the [generation guide](../explanations/README.md) for how they are made.
 
 The viewer's own click behavior (jumping to that step) still works as before.
 
@@ -11,7 +11,7 @@ The viewer's own click behavior (jumping to that step) still works as before.
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
 2. Click **Load unpacked** and choose this `extension/` folder.
-3. Nothing to set up: timestamps, Panopto links and completed explanation bundles are included; reading saved notes needs no model or API key. The settings page (**Details → Extension options**) lists the linked lectures and holds maintainer mode.
+3. Nothing to set up: timestamps, Panopto links and explanation notes are included in `data/panopto/`; nothing calls a model or needs an API key. The settings page (**Details → Extension options**) lists the linked lectures and holds maintainer mode.
 4. Go to https://stanford-cs221.github.io/lectures/?trace=reinforcement_learning and click a line number, for example 577.
 
 ## Export Panopto transcripts without an API client
@@ -186,21 +186,26 @@ only the transcript and provenance on the configured branch.
 
 - **Timestamps:** `data/panopto/<lecture>.json` (listed in `data/panopto/index.json`), copies of `release/panopto/` written by the ingest pipeline (`recording_ingest_pipeline/`, `release/README.md`). Each file holds, per recording, the Panopto session and every line's text with its time. Format: `docs/panopto-mapping.md`.
 - **Matching lines:** the current notes (the trace file the viewer itself loads) are matched to the mapping by exact line text (`mapping_match.js`). A line with no entry, such as one edited after the lecture, shows the nearest linked line within 12 lines, with a note. An older recording is used for a line the newest one doesn't cover.
-- **Explanations:** `data/explanations/<lecture>.json` (see below), keyed by line number of one notes version and shown only when the current notes match its source hash.
+- **Explanations:** the `explanations` table in the same mapping files, matched by the same exact-text rule but only to the clicked line itself (no nearest fallback). An edited line loses its notes; the rest keep theirs.
 - **Maintainer mode** (settings page) fetches captions of every recording in the course's Panopto folder that `data/panopto/index.json` doesn't list yet. **Send to repo** writes them to `release/inbox/` on the repository connected in step 1 (same saved token; the worker sends it), on the branch you choose (default `main`). On `main` that starts the `process-recordings` workflow, which opens a PR with the new mapping files.
+
+## Publishing to the Chrome Web Store
+
+One build for everyone: maintainer mode stays behind its switch on the settings page, and its GitHub and Panopto access are optional permissions requested only when it's used. Bump `version` in `manifest.json`, then build the zip to upload:
+
+    python extension/tools/package_extension.py     # dist/cs221-lecture-linker-<version>.zip
+
+It holds only runtime files (no `tests/`, `tools/`, README or `data/explanations/`) and fails if a file the extension loads is missing.
 
 ## Adding lectures
 
 New recordings come in through maintainer mode (or the `add-lecture` skill), not by hand. After the pipeline's PR is merged, reload the extension.
 
-## Prototype limitations
+## Limitations
 
-- **Bundled course material.** The explanation bundles quote lecture captions. Keep this repo and any packaged copies private. The mapping files contain no transcript text.
-- **Live generation.** `background.js` still contains the live-generation fallback, but it has no settings and stays off.
+- **Explanations are AI-generated and unreviewed**, and labeled so on the card.
 - **Timestamp accuracy.** The known failure modes, such as Q&A tangents and quiet code lines, are in `alignment/experiments/EXPERIMENTS.md`.
 
-## Saved explanations
+## Explanation bundles (not used by the extension)
 
-Saved explanation bundles under `data/explanations/` are runtime assets and should be committed with the extension. Raw generation exchanges, experimental outputs, and model caches remain excluded from Git. The extension looks for `data/explanations/<lecture>.json`; if there is none, the card says no explanation is available. A bundle with invalid structure is an error, and one written for a different version of the notes is withheld.
-
-See [explanations/README.md](../explanations/README.md) for the generation, evaluation, and installation workflow. The bundled RL explanations were generated with local Qwen3 using the full-transcript method for all 559 target lines, with AI-generated/unreviewed labels. Expand **Additional lecture timestamps** below the badge to see saved evidence, quotations, and video links. When a main timestamp is available, only suggestions more than three minutes earlier or later are shown. These suggestions use the original lecture recording and do not replace the aligned timestamp above. Repeated timestamps are omitted; lines without additional evidence show no placeholder. Reload the extension and refresh the lecture page after installing a bundle.
+`data/explanations/<lecture>.json` is where the explanation pipeline (`explanations/`) installs its bundles. They are keyed by line number of one notes version and quote lecture captions, so they stay in this private repo and are left out of the store zip. The extension doesn't read them: `recording_ingest_pipeline/attach_explanations.py --lectures-repo <path>` copies their notes into the mapping files' `explanations` table. Run it after installing new bundles, then reload the extension.

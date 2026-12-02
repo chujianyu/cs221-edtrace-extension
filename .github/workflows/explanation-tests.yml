@@ -17,3 +17,4 @@ jobs:
       - run: python -m pytest explanations/tests -q
       - run: node extension/tests/background.test.cjs
       - run: node extension/tests/content.test.cjs
+      - run: python extension/tools/package_extension.py --out-dir "$RUNNER_TEMP/dist"

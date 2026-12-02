@@ -3,7 +3,7 @@
 - **Repo layout:**
   - `alignment/`: the aligner and its experiments (`alignment/tools/`: Panopto transcript import/upload tools).
   - `recording_ingest_pipeline/`: turns new lecture recordings into mapping files (entry point `process_recordings.py`).
-  - `extension/`: the Chrome extension.
+  - `extension/`: the Chrome extension (store zip: `python extension/tools/package_extension.py`; it reads only `extension/data/panopto/`).
   - `release/`: the pipeline's config, registry and output.
   - `docs/panopto-mapping.md`: the mapping-file format given to the course.
 - **Tests:** `python -m pytest alignment/tests recording_ingest_pipeline/tests -q`.

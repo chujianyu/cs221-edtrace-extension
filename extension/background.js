@@ -1,5 +1,6 @@
-// Service worker: serves the mapping files (timestamps) and saved explanation bundles to the content script,
-// and handles the GitHub actions of the settings page and the Panopto exporter.
+// Service worker: serves the mapping files (data/panopto/, with each line's time and explanation notes) to the
+// content script, and handles the GitHub actions of the settings page and the Panopto exporter.
+// It contacts no server except GitHub (maintainer mode only, after the user grants access) and Panopto pages.
 importScripts("defaults.js", "github_upload.js");
 
 async function githubMessage(msg, sender) {
@@ -78,11 +79,6 @@ chrome.action.onClicked.addListener(async tab => {
   }
 });
 
-// Fixed settings for the live-generation fallback, which has no settings page and so stays off (defaults.js).
-async function settings() {
-  return { ...DEFAULTS };
-}
-
 // Mapping files written by the ingest pipeline: data/panopto/<lecture>.json, listed in data/panopto/index.json.
 const mappingCache = {};
 async function mappingData(lecture) {
@@ -98,125 +94,6 @@ async function mappingData(lecture) {
   return mappingCache[lecture];
 }
 
-function fmt(t) {
-  t = Math.round(t);
-  const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
-  const mm = String(m).padStart(h ? 2 : 1, "0"), ss = String(s).padStart(2, "0");
-  return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
-}
-
-const SYSTEM = `You are a teaching assistant for Stanford CS221 (Artificial Intelligence). A student is reading the
-executable lecture notes and clicked one line. Explain that line for the student in 3-5 sentences of plain prose:
-what the line does or says, and why it matters at this point in the lecture. Ground the explanation in the
-professor's own words from the transcript excerpt (which comes from an automatic speech recognizer and may contain
-errors such as "salsa" for SARSA); briefly quote or paraphrase him where it helps. If the excerpt does not directly
-support a lecture-specific explanation of this line, explain from the code and slide text without adding any
-message about missing lecture discussion or evidence. Missing quoted evidence does not mean the line was not
-explained in the lecture, and does not amend the separately aligned lecture timestamp. Do not invent details
-about the lecture. No headings or bullet points.`;
-
-function buildPrompt(p) {
-  const captions = p.excerpt.map(([t, s]) => `[${fmt(t)}] ${s}`).join("\n");
-  return `Lecture: ${p.lecture}
-Clicked line ${p.line}:
-${p.code}
-
-Surrounding code:
-${p.context}
-${p.slide ? `\nText this line shows on screen:\n${p.slide}\n` : ""}
-Transcript from the lecture recording around ${fmt(p.t)}, where the aligner says this line is explained:
-${captions}`;
-}
-
-const explanationCache = {};
-const liveControllers = new Map();
-// Saved explanations: data/explanations/<lecture>.json (explanations/install.py), keyed by line number of the
-// notes version in its source_hash. Missing bundles are normal (most lectures have none yet).
-async function explanationData(lecture) {
-  if (!(lecture in explanationCache)) {
-    let response;
-    try {
-      response = await fetch(chrome.runtime.getURL(`data/explanations/${lecture}.json`));
-    } catch {
-      return null;
-    }
-    if (response.status === 404) return null;
-    if (!response.ok) throw new Error("Explanation bundle could not be loaded");
-    const bundle = await response.json();
-    if (bundle.schema_version !== 1 || typeof bundle.source_hash !== "string" || !bundle.lines) {
-      throw new Error("Unsupported explanation bundle");
-    }
-    explanationCache[lecture] = bundle;
-  }
-  return explanationCache[lecture];
-}
-
-async function explain(p) {
-  const controller = new AbortController();
-  liveControllers.set(p.requestId, controller);
-  try {
-    const bundle = await explanationData(p.lecture);
-    if (bundle) {
-      // Line numbers are only meaningful for the notes version the explanations were written for.
-      if (p.sourceHash !== bundle.source_hash && !(bundle.compatible_source_hashes || []).includes(p.sourceHash)) {
-        return {error: "source_mismatch", requestId: p.requestId};
-      }
-      const entry = bundle.lines[p.line];
-      if (entry) {
-        if (!Array.isArray(entry.what) || !entry.what.length || !entry.what.every(x => typeof x === "string") || !Array.isArray(entry.lecture)) {
-          return {error: "bundle_invalid", requestId: p.requestId};
-        }
-        return {...entry, ...(bundle.recording ? {explanationRecording: bundle.recording} : {}), origin: "precomputed", artifactId: bundle.artifact_id, requestId: p.requestId};
-      }
-    }
-    const config = await settings();
-    if (!config.allowLiveExplanationFallback) return {error: "not_precomputed", requestId: p.requestId};
-    if (controller.signal.aborted) return {error: "cancelled", requestId: p.requestId};
-    const result = await explainLive(p, controller.signal);
-    return {...result, origin: "live_unreviewed", requestId: p.requestId};
-  } catch (error) {
-    return {error: "bundle_invalid", detail: String(error), requestId: p.requestId};
-  } finally {
-    liveControllers.delete(p.requestId);
-  }
-}
-
-async function explainLive(p, signal) {
-  const s = await settings();
-  const cacheInput = JSON.stringify(["live-v2", p.sourceHash, p.lecture, p.line, p.t, s.model, s.apiBase, SYSTEM, buildPrompt(p)]);
-  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(cacheInput));
-  const cacheKey = "exp:v2:" + Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
-  const cached = (await chrome.storage.local.get(cacheKey))[cacheKey];
-  if (cached) return { text: cached, cached: true };
-  if (!s.apiKey) return { error: "no_key" };
-  if (signal.aborted) return {error: "cancelled"};
-  try {
-    const res = await fetch(`${s.apiBase}/v1/messages`, {
-      signal,
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": s.apiKey,
-        "anthropic-version": "2023-06-01",
-        "anthropic-dangerous-direct-browser-access": "true"
-      },
-      body: JSON.stringify({
-        model: s.model,
-        max_tokens: 500,
-        system: SYSTEM,
-        messages: [{ role: "user", content: buildPrompt(p) }]
-      })
-    });
-    const body = await res.json();
-    if (!res.ok) return { error: "api", detail: body?.error?.message || `HTTP ${res.status}` };
-    const text = (body.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
-    await chrome.storage.local.set({ [cacheKey]: text });
-    return { text };
-  } catch (e) {
-    return { error: "network", detail: String(e) };
-  }
-}
-
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (String(msg.type).startsWith("github_")) {
     githubMessage(msg, sender).then(reply).catch(error => reply({ error: error.message || "GitHub upload failed." }));
@@ -224,8 +101,6 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   }
   (async () => {
     if (msg.type === "mapping") reply({ mapping: await mappingData(msg.lecture) });
-    else if (msg.type === "cancelExplanation") { liveControllers.get(msg.requestId)?.abort(); reply({cancelled: true}); }
-    else if (msg.type === "explain") reply(await explain(msg.payload));
     else if (msg.type === "options") { chrome.runtime.openOptionsPage(); reply({}); }
   })();
   return true; // async reply
