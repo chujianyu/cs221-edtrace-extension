@@ -19,6 +19,22 @@ maintainer button / add-lecture skill ──▶ release/inbox/*.json ──▶ p
 
 **Pipeline steps** (`recording_ingest_pipeline/process_recordings.py`): match notes, find the lecture-day notes, read captions, descriptions, align, explanations, export. Step 4 (descriptions for new notes) and step 6 (explanations) are TODOs waiting on the explanations work. Until then, new lectures are aligned without descriptions. Every step checks its result, and a failed check stops that recording with a reason.
 
+## Send the mapping files to the course repo
+
+Manual, after the ingestion PR is merged: Actions → **send-to-course-repo** → Run workflow.
+
+1. **mode `preview`** (default): checks every file (spec, timestamps only, same as the extension's copy, notes exist in
+   the course repo) and lists what would be new or changed in `stanford-cs221/lectures/var/panopto/`, in the run
+   summary. Sends nothing. Have a teammate look at it.
+2. **mode `push to fork`**: waits for approval if the `course-repo` environment has required reviewers, then pushes a
+   branch to your fork and prints a link.
+3. Open the PR to `stanford-cs221/lectures` yourself from that link. Nothing reaches the course staff before this.
+
+Setup, once: fork `stanford-cs221/lectures`; add the repo variable `LECTURES_FORK` (e.g. `chujianyu/lectures`) and the
+secret `LECTURES_FORK_TOKEN` (fine-grained token, that fork only, Contents read and write); optionally add required
+reviewers to the `course-repo` environment (Settings → Environments). Locally: `python
+recording_ingest_pipeline/course_repo_preview.py --upstream ../lectures`.
+
 ## Try it locally
 
 **Setup, once:**
