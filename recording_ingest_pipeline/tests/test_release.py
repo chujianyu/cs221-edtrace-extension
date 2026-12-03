@@ -250,6 +250,9 @@ def test_pipeline_end_to_end(tmp_path):
             for k, v in labels.items() if "@hide" not in trace["steps"][int(k)]["stack"][-1]["code"]]
     assert np.mean(np.array(errs) <= 10) >= 0.77
     assert process_recordings.main(args) == 0                 # second run: already processed, nothing changes
+    report = tmp_path / "report.json"                         # sent twice: processed once
+    assert process_recordings.main([str(inbox), str(inbox)] + args[1:] + ["--redo", "--report", str(report)]) == 0
+    assert len(json.loads(report.read_text())["processed"]) == 1
     assert json.loads((tmp_path / "recordings.json").read_text())["recordings"][0]["session"] == SESSION
 
 

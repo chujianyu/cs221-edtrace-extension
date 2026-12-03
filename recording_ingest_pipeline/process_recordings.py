@@ -193,7 +193,10 @@ def main(argv=None):
     for pattern in args.inbox:
         for path in sorted(glob.glob(pattern)) or [pattern]:
             inbox += json.load(open(path))["recordings"]
+    latest = {}   # the same recording sent more than once: keep the newest copy (inbox files sort by send time)
     for rec in inbox:
+        latest[rec.get("recording_session_id", "?")] = rec
+    for rec in latest.values():
         title, session = rec.get("recording_title", "?"), rec.get("recording_session_id", "?")
         if session in done and not args.redo:
             report["skipped"].append({"title": title, "session": session, "reason": "already processed"})

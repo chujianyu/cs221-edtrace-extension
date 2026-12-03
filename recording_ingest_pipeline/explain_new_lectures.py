@@ -9,7 +9,9 @@ bundle's notes into the mapping files (attach_explanations.py), the same as for 
 
 --setup fetches what the generator expects in explanations/.cache/ (done once per runner): the pinned Qwen
 tokenizer files (no weights; the endpoint generates), the NLI model its evaluation uses, and the textbook
-excerpt library. Needs LLM_BASE_URL and LLM_API_KEY in the environment. A lecture that fails is reported
+excerpt library. Run it with the generation environment (explanations/requirements-local.txt; on Linux that
+installs everything but MLX) and create the evaluation environment first, as on Alisha's Mac:
+explanations/.cache/metrics-venv with explanations/requirements-metrics.txt. Needs LLM_BASE_URL and LLM_API_KEY in the environment. A lecture that fails is reported
 and skipped; the timestamps for it are unaffected.
 """
 import argparse
@@ -70,11 +72,10 @@ def setup():
         if not (pinned / "config.json").exists():
             raise SystemExit(f"Tokenizer snapshot missing after download: {pinned}")
     snapshot_download("cross-encoder/nli-deberta-v3-small", cache_dir=hub)
-    metrics = CACHE / "metrics-venv" / "bin"   # the evaluation runs this interpreter; here the same environment
-    metrics.mkdir(parents=True, exist_ok=True)
-    if not (metrics / "python").exists():
-        (metrics / "python").symlink_to(sys.executable)
-    subprocess.run([sys.executable, "-m", "explanations.textbook_sources", "--download"], cwd=ROOT, check=True)
+    metrics = CACHE / "metrics-venv" / "bin" / "python"   # her evaluation environment (transformers<5, CPU torch)
+    if not metrics.exists():
+        raise SystemExit(f"Missing evaluation environment {metrics} (explanations/requirements-metrics.txt)")
+    subprocess.run([str(metrics), "-m", "explanations.textbook_sources", "--download"], cwd=ROOT, check=True)
 
 
 def run(lectures, lectures_repo, out, model, python=sys.executable, runner=subprocess.run):
@@ -89,7 +90,10 @@ def run(lectures, lectures_repo, out, model, python=sys.executable, runner=subpr
         result = runner(command, cwd=ROOT)
         row = {"lecture": lecture, "minutes": round((time.monotonic() - started) / 60, 1)}
         if result.returncode != 0:
-            rows.append({**row, "ok": False, "reason": f"generator exited {result.returncode}; log in {Path(out) / lecture}"})
+            log = Path(out) / lecture / f"{lecture}.log"   # where run_lectures sends the worker's output
+            if log.exists():   # show the error in the workflow output, not only in the saved log
+                print(f"--- end of {log} ---\n" + "\n".join(log.read_text(errors="replace").splitlines()[-40:]), flush=True)
+            rows.append({**row, "ok": False, "reason": f"generator exited {result.returncode} (end of its log is in the run output)"})
             continue
         attach = runner([python, str(ROOT / "recording_ingest_pipeline" / "attach_explanations.py"),
                          "--lectures-repo", str(lectures_repo), "--lecture", lecture], cwd=ROOT)

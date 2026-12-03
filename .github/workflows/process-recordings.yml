@@ -56,11 +56,16 @@ jobs:
       - name: Which lectures need explanations
         id: need
         run: echo "lectures=$(python recording_ingest_pipeline/explain_new_lectures.py --list --lectures '${{ inputs.explain || 'missing' }}')" >> "$GITHUB_OUTPUT"
-      - name: Set up Alisha's generator (CPU only; the course API does the generating)
+      - name: Set up Alisha's generator (the course API does the generating)
         if: steps.need.outputs.lectures != ''
         run: |
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install -r explanations/requirements-metrics.txt
+          # Two environments, as on her Mac. Generation: her requirements (mlx-lm brings the transformers>=5 that
+          # her pinned tokenizers need; MLX itself is Mac-only and isn't installed here).
+          pip install -r explanations/requirements-local.txt huggingface-hub
+          # Evaluation and textbook preparation: her separate environment (transformers<5, CPU torch).
+          python -m venv explanations/.cache/metrics-venv
+          explanations/.cache/metrics-venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+          explanations/.cache/metrics-venv/bin/pip install -r explanations/requirements-metrics.txt
       - name: Cache tokenizers, the NLI model and the textbook library
         if: steps.need.outputs.lectures != ''
         uses: actions/cache@v4
