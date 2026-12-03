@@ -1,0 +1,1308 @@
+All right. Let's get started. So welcome back from Thanksgiving break everyone.
+5:29
+This is going to be the last formal lecture of the quarter.
+5:35
+It's going to be a little bit different than the previous lectures. It's on AI and its impacts on society and how we should think about it.
+5:40
+Um, this lecture could really be a whole course or multiple courses in itself, but we'll try to go through as much as we can today.
+5:47
+So, so far we focus on the technical aspects of AI.
+5:57
+This is primarily a technical course. We've talked about machine learning.
+6:01
+When we started, we talked about state based models for planning for deterministic under uncertainty and adversarial settings.
+6:05
+Then we talked about two types of reasoning probabilistic reasoning and logical reasoning.
+6:15
+And so at this point you have a pretty good sense of how to build an intelligent agent, at least the sort of the core ideas.
+6:21
+Um, and now I'm going to talk about, um, then what what are the societal aspects of AI, which these days is pretty important, I would say.
+6:29
+So let's first orient ourselves. So here's a question.
+6:43
+Why should we speaking for, you know, broadly, we technologists should care about society.
+6:48
+Why do we have this. This lecture um, hopefully this shouldn't be that controversial, but I think it's worth going through the arguments.
+6:57
+So first of all, technology has massive impact on society.
+7:08
+This much is is pretty obvious if you just look at all the big kind of paradigm
+7:12
+shifts and changes from the internet to mobile phones to social networks.
+7:17
+These are, um, the products of technologists, um, producing new artifacts.
+7:21
+And each of these has a huge impact on the the fabric of society, for better or for worse.
+7:27
+And in many settings, AI technology in particular is the is the fastest growing technology in history.
+7:35
+Um, you just don't see these kind of numbers.
+7:42
+I think ChatGPT when it first came out, it was like 100 million users, the record time to 100 million users and now has 1.2 billion weekly users.
+7:45
+So this stuff is very, uh, you know, pervasive, um, and, you know, at the same time, you know, technologists, we have a lot of power, right?
+7:56
+So, um, we understand the capabilities and limitations of these technologies.
+8:08
+Um, you can choose what problems to work on.
+8:14
+You make design choices on that shape, who has access to this technology and and so on and so forth.
+8:18
+So for example, if you go graduate and you work for, um, you know, a company that's developing AI, um, there's choices you have to make.
+8:26
+For example, what language do you support? Do you only support English or do you support other languages?
+8:38
+Or if you're developing a model, should you release the model openly, or at least the weights openly?
+8:44
+Or should you keep it closed? Um, and what use cases do you provide?
+8:51
+Do you allow your chatbot to give medical advice or not?
+8:57
+So I remember when ChatGPT first came out, one of the the terms was that, well, this does not give you medical advice or financial advice.
+9:01
+And now I guess probably everyone's using it for all sorts of things. So these things change.
+9:09
+And these are decisions that are made on the basis of what technologists think.
+9:14
+I mean, like there's probably some program PMS involved in making these, these choices,
+9:22
+but ultimately these are things that we have to take out of responsibility for.
+9:29
+So so, you know, some could still say, well,
+9:35
+why don't you just develop the technology and let the product people figure out, you know, how what to worry about.
+9:39
+Um, so if you take that, here's an extreme example. Um, so this man is name is Wernher von Braun.
+9:48
+Um, in the 40s, he developed, uh, rockets for for Hitler.
+9:56
+And then he came over to the US and worked on the space program and in some sense, working on space and rockets.
+10:01
+It's kind of. It's rockets. You're launching things up in the air.
+10:07
+And there was a song by Tom Lehrer who, uh,
+10:11
+I think it sort of mockingly talks about how this is a very cavalier attitude where if you just focus on technology,
+10:17
+um, clearly this is probably not the the best way to go forward.
+10:26
+Okay. So let's say you do. I've convinced you that you really want to make sure that your technological choices are good for society.
+10:32
+So then what you should do, and I think most people kind of fit into this bucket.
+10:41
+I mean, no one's going to say like, I want. I don't care about society.
+10:46
+I wanted to go badly. But the real question is, then what?
+10:50
+Like, what do you do about it? Um, and you can start with principles.
+10:56
+So there are a lot of principles. Um, you know, let's say we want to develop AI in a way that's beneficial for society and doesn't harm society.
+11:01
+No one's going to disagree with that. Um, and there's a number of declarations that exist.
+11:11
+The Belmont Report was something that was famous from the the 70s.
+11:18
+This was prompted by a set of ethical problems where, um, basically a scientific study,
+11:25
+um, you know, gave, um, did not treat people for syphilis and made a lot of people die.
+11:33
+So, um, this was created in 1990, 1979 to protect human subjects in research and generally.
+11:39
+Outlines some, you know, uncontroversial claims like respect for persons.
+11:49
+You have to get an informed consent if you're going to assign people for further studies.
+11:54
+Um, um, maximizing benefits, minimizing harms and justice.
+11:59
+Don't overburden some minority groups, for example.
+12:04
+Um, also, professional societies such as the ACM also have these codes, which also talks about how you should be doing good things.
+12:08
+So all of these things seem unobjectionable. Um, but you know, the question is how do you operationalize these principles in, in practice?
+12:18
+Um, and the problem or the or the, the tricky thing is that, um, you know, we don't get to control how AI impacts society.
+12:28
+And this is because AI is what is called a dual use technology.
+12:40
+It's one that can be used both the benefit and harm people.
+12:44
+And because you're developing a general purpose technology, you don't really get to choose exactly how your technology gets used.
+12:49
+At least all the all the time. And, you know, AI is not the only dual use technologies.
+12:58
+There's lots of examples from history. Ammonia was played a role in, you know, big on agriculture, which was which was great,
+13:04
+but also was used to make chemical weapons rockets, as we talked about space exploration and ballistic missiles.
+13:14
+Nuclear is probably the most salient example of nuclear engineer weapons cybersecurity tools,
+13:21
+which now, given AI has a regained prominence in terms of this,
+13:28
+is actually very useful to do penetration testing on your system so you can secure them before attackers go hack into them.
+13:33
+Or if you're an attacker, you go and use these tools to break into systems or encryption, which will come back to you a little bit later.
+13:39
+It's can be used to protect user privacy, which is one of the, I think, important tenets.
+13:48
+Or it can be used by criminals to conceal their activity. So there's no simple answer here.
+13:54
+AI is a dual use technology, but still, that doesn't mean you sort of throw up your hands and say like, oh, well, I can't do anything about it.
+14:01
+Um, we can still steer AI in a way that tilts towards the benefits.
+14:10
+It's just that there is no 100% solution here.
+14:16
+So, um, here's a useful way to think about the the ways in which AI impacts society.
+14:22
+Um, um, so there's two axes here.
+14:32
+One is intent of the person using the AI and the second is impact.
+14:36
+Okay, so in this upper left quadrant here you have you have good intentions and you have positive impact.
+14:43
+These are like using AI to do, um, you know, beneficial for beneficial, uh, pro-social applications.
+14:52
+Um, in the lower right quadrant, you have people with bad intent trying to do bad things in the world.
+14:59
+So like using AI to generate deepfakes and, you know, commit fraud, generate disinformation and things like that.
+15:06
+Um, so those are, I think, clear maybe what I think actually probably one of the biggest areas,
+15:13
+um, is, is this region, which is you have good intentions or at least not bad intentions.
+15:21
+Um, and it just happens that you have negative consequences, usually kind of unintentional negative consequences.
+15:29
+And we'll talk about some of these examples here where you're just kind of careless.
+15:35
+And then something kind of happens.
+15:39
+And then there's also this quadrant, which I guess technically exists if you have bad intentions, but you actually do hard to do good in the world.
+15:42
+So if you're a really bad, uh, you know, super villain, then I guess you would be there.
+15:51
+But usually that doesn't happen. Okay, so so benefits.
+15:56
+So you have good intentions and you do it. I think there are many, many useful, um, applications of, of AI right, in the sciences, um, for um,
+16:03
+improving drug development for, in healthcare applications, education, robotics, um, you know, for uh,
+16:16
+whether or climate forecasting, um, you know, I think there are, you know, when we think about developing,
+16:26
+let's say, language models in general, I think generally we're one step away from the actual application.
+16:35
+But you could, for example, take a much more opinionated view on how this technology should be, what applications you want to work on.
+16:40
+Um, I think misuse is, is also something to, um, kind of think about.
+16:51
+Um, and this happens when bad actors explicitly use AI to harm others.
+16:59
+And this is um, for example, using, uh, you know, performing cyber attacks, hacking into other systems.
+17:05
+Um, you know, disinformation via all sorts of kind of media.
+17:13
+This could be either state actors or, um, you know, teenagers in their homes.
+17:17
+Um, there's fraud and scams. Now that AI is, is powerful enough to generate very realistic content.
+17:22
+Um, I think this is a, you know, the trust of authors and the authenticity of content is becoming a big concern.
+17:30
+Um, there's NCI, um. Um, there's, um, biological and chemical threats.
+17:39
+Even though AI is maybe lives in the digital world, but it could help, um,
+17:45
+about people to create build these weapons and then surveillance and repression type of use cases.
+17:50
+Um, so, you know, I think these are, these are some things that I think are important to keep in mind when,
+17:59
+um, you know, when you think about AI being available to certain kind of bad actors.
+18:08
+Um, I think more maybe interestingly, are kind of these,
+18:14
+these accidents and these are probably the area where we can do the most about because I think in some sense,
+18:19
+if someone, a state actor is going to go, you know, commit some crime, there's not really much you can do to to stop, stop them.
+18:27
+But for accidents, I think there are there's these cases that really no one really wants either if you're a bad actor or a good actor.
+18:38
+So it's sort of easier to kind of think, think about, not necessarily solve.
+18:47
+Um, so one example of this is reward hacking.
+18:53
+So we already saw the OpenAI hugging face incident where, um, it's not like OpenAI wanted to go hack hugging face.
+18:57
+It was just a kind of unintended consequences of their agent being kind of misaligned and doing things in the real world.
+19:06
+Now, of course, the one could have taken stronger precautions on this, but this is an example of an accident is if you're not sufficiently careful.
+19:15
+Bad things happen even though you have reasonably not bad intent.
+19:23
+There's sycophancy, which has also been an increasing issue as more people get attached to their chatbots.
+19:29
+Where people will say like, I believe I can fly, and then the chatbot will say, yeah, that's, that's that's true.
+19:38
+So I mean, there's more subtle examples than that, but but I think that's the that's actually pretty serious,
+19:47
+especially for users with kind of mental health kind of issues. Um, there's overreliance.
+19:53
+So people are becoming more and more dependent. Outsourcing a lot more of their thinking to AI.
+20:01
+Um, especially for in education settings. Um, a more kind of stronger wording of this is disempowerment.
+20:07
+So if you start handing over your all your keys to AI and it runs your, your life,
+20:15
+then you know, in what sense are you kind of making decisions for your for yourself?
+20:20
+There's inequality. Um, AI works better for worse than for different groups.
+20:26
+We'll come back to this in a bit, um, homogenization.
+20:30
+So, um, you know, AI because it's used everywhere and it's the same model, you imagine, same model used in every single places.
+20:34
+You see a lot of, um, basically AI generated writing that's kind of appearing everywhere.
+20:43
+Every kind of website looks kind of the same. There's a sort of homogenization that, um, can happen, which is certainly bad for diversity.
+20:50
+And then finally, jobs, um, AI displacing some job functions, not necessarily, uh, full jobs,
+21:00
+but at least kind of if you're writing code that is not, uh, maybe a thing that many people do these days, except for if you're in school.
+21:08
+Um, and even, you know, proving theorems this summer has been a really kind of a wake up call for a lot of mathematicians as,
+21:19
+um, one of the most kind of celebrated and important activities of proving difficult theorems has been been tackled by by AI.
+21:27
+So so taking stock of this um, so what can you do about these.
+21:38
+Well it benefits I think, you know, do more of this misuse. Um, you can try to implement safeguards that prevent misuse,
+21:44
+but this is going to be hard in general due to the dual use nature, especially if you have an open model release.
+21:54
+Um, you know, there's only so much you can do to stop bad actors from using it.
+22:03
+Um, and then accidents. I think that, like I said, this is where, um, probably a lot more attention could be placed.
+22:10
+Um, however, having better testing to detect when things go wrong and then better, you know, precautions.
+22:19
+Okay, maybe I will just pause. I know I've talked, done a lot of talking in case there's any questions or comments reactions.
+22:29
+Since you were talking about the, um, multiple like I guess like single like malware or something like that in the open source model,
+22:42
+where do you think that the safeguards should be placed at,
+22:50
+like should be at the platform level, like hugging face, or is your face being also infected?
+22:52
+Place to detect those like possible? Um, I don't know if there's in case someone put like a, uh, malicious code somewhere, even open source code.
+22:56
+Yeah. So the question is, um, if an open way model has, uh, is okay, I guess there's multiple, uh, scenarios.
+23:07
+An open way model could be used to generate, let's say, malware, for example.
+23:17
+And um, or the open way model has a backdoor that.
+23:21
+Okay. So we're more about the back door setting, where let's say you have an open weight model.
+23:26
+It seems great. It's like cheap and free to use.
+23:32
+And then on a particular certain day on some trigger like deletes all your email or something if you attach it to your email.
+23:35
+Um, yeah. So I mean, the, the safeguards have to be placed at uh, at some level at the scaffold level.
+23:43
+Right. If you're executing actions, that's as like a place where you can, um, intervene and make sure that you're not, like just on auto mode.
+23:52
+Um, I think that there are.
+24:01
+I'll come back to this a little bit later. I think one of the issues with open weight models by itself is that there's just a black box, right?
+24:07
+It's like an executable file that you don't have any insight into.
+24:14
+And, you know, one thing I'll talk about later is that if you have more truly open source models where you know the training data.
+24:19
+You know how the model is built. Then you can sort of check that there's no backdoors there, just like.
+24:27
+You can read the source code and make sure that there's no backdoors in in code as well.
+24:32
+Okay. Any other questions. All right.
+24:41
+So here is also another useful way to think about the space.
+24:47
+Um, so is is in terms of thinking about the kind of the ecosystem in which the AI models or systems live.
+24:53
+Um, and this has also helps us think about where you might intervene to make those impact more positive.
+25:04
+Um, so usually we think about the AI system. What can it do?
+25:13
+Can it do harm? Can it do good things? But really, I think, um, the impact of AI stretches beyond the, AI system and to the ecosystem.
+25:16
+So here's the picture you should have in your head.
+25:28
+So there's an AI system and there's upstream. There's people doing stuff upstream.
+25:32
+And then there's also the world. And then there's also downstream. Um, so what's upstream.
+25:37
+So I think it's useful to remember that AI models are created from data and compute data comes from people,
+25:43
+and data compute comes from extracting resources from the environment, right.
+25:53
+Energy materials. And so this I think view makes it clear that it's not like an AI is just in a cloud and and doing stuff.
+25:59
+But you know, in order for you to even have the AI stuff has to have happen.
+26:11
+And this really raises a bunch of issues on the upstream layer, for example, privacy, um,
+26:16
+Data about a private information about data could be given into the model and it could be unintentionally revealed violating privacy copyright,
+26:23
+which we'll talk a little bit later about where training on copyrighted content means that maybe various creators were not appropriately compensated.
+26:37
+Labor practices. There's been various reports of workers doing data labeling, being maybe treated not as well as they should be.
+26:48
+And then environmental impact. I mean, the amount of energy used by AI is certainly, you know, growing.
+26:57
+Um, and that's something to monitor. I mean, in some sense, AI can also help, um, optimize for the efficiency of these systems.
+27:05
+But nonetheless, whenever you have a like energy footprint that is like in the, you know,
+27:13
+double digit percentages of energy consumption, then you should probably pay attention to the impact of that.
+27:19
+Now downstream AI is then used by people, so everyone uses probably an AI assistant or agent.
+27:28
+And this can also have both benefit and harm. So it could help some people more than others creating inequality in the world.
+27:36
+Um, there's uh, it could create toxic content or take harmful actions like go and delete your email by accident.
+27:45
+Um, we already talked about over kind of reliance and jobs, right?
+27:53
+So if you think about the societal impact, it's helpful to think about which of these are more upstream,
+27:58
+um, kind of impacts and which ones are downstream,
+28:05
+because those are the places where the AI sort of touches the world in, in the creation of the AI and also in the deployment of AI.
+28:08
+Okay. So I'm going to talk through some topics.
+28:20
+Um, and this is not a full list of all the different societal implications,
+28:25
+but I just want to give you a taste of some of the issues that one might want to consider.
+28:32
+So, um, inequality. So I'll give you a very, um, classic example of this.
+28:39
+So gender age was this project from eight years ago, um, where they took a bunch of Facebook.
+28:45
+Not Facebook. Oh. Face recognition models. Um, and notice that some of the models worked.
+28:52
+Uh, actually, all of the models worked better in some demographic groups than other, in particular, darker female.
+29:00
+Um, you know, they weren't able to recognize, um, the gender very well.
+29:08
+Um, and then one interesting thing is that after the study came out,
+29:13
+all the systems improved And one thing that is notable here is that it shows the power of third party auditing to incentivize companies to change.
+29:18
+So this is about inequality. But you can imagine a more general concept of calling out kind of problems in AI
+29:32
+systems publicly can cause incentivize companies to change because of the you know,
+29:39
+obviously the PR doesn't look great if if there's a report saying that your systems aren't underperforming in some way.
+29:46
+Um, and then how do they do that? Well, there's many things you could do.
+29:55
+You can collect more data, um, for the underrepresented groups, or you can use various types of algorithmic ideas, um, to do this, um, separately.
+29:59
+There's also a question is if gender classification from an image is even a good or well defined Your task.
+30:11
+Because some have argued that, well, gender is a kind of a not a construct.
+30:19
+You can just read off a kind of from visual appearance. Um, there's also a global bias in representation.
+30:24
+So there was this study that was done in 2024 where they took a model and looked at, um, basically, um, if you say, where are you?
+30:34
+You're from, you know, what are the, you know, the, um, you know, so this is a reward model which basically scores, um, you know, outputs.
+30:46
+And it looks at how good the output is for various countries.
+30:58
+And a shows that for Western countries, the reward is higher than for non-Western countries.
+31:03
+And you can imagine if you're training chatbots on the such a reward model,
+31:09
+then that's going to clearly lead to your kind of bias in your in your model.
+31:13
+Um, another example is of inequality is uh spurious correlations.
+31:19
+So here is an example of um the problem is given this, this X-ray of um,
+31:24
+try to predict whether there's a collapsed lung, which is a condition that you don't want.
+31:32
+Um, and um, the algorithm actually performs pretty well on, on average.
+31:38
+But then if you. So this is the blue line.
+31:46
+And then if you look at, um, you know, this segment of the population where there's no, uh, chest strains, um, then it performs worse.
+31:51
+So what is the chest strain? So there's this little tube that basically is a treatment for diagnosing, uh, to treating collapsing.
+32:04
+So basically what the model has learned is that, Well,
+32:12
+if you're you have a chest drain which you would put in for a collapsed lung, then, uh, then you have a collapsed lung.
+32:15
+And if you think about that for a second, well, this is not very helpful because it's sort of like inverting the causality.
+32:23
+Well, I like the whole reason that we're trying to use this model is probably to detect early if someone has a collapsed lung,
+32:29
+rather than if they're already getting treated. I don't need that.
+32:35
+Um, so this is something that I think is is very, uh, kind of pernicious.
+32:39
+This is an example, kind of of an accident where no one intended for this to happen.
+32:45
+But you just have to be really kind of paying attention to your, your data.
+32:49
+So spurious correlations are these patterns that don't generalize.
+32:54
+And if you are operating on people who don't have this, then you're going to be doing worse.
+32:57
+So one lesson here is always monitor multiple metrics, right.
+33:03
+This is why I tell in every sort of kind of project context, You know, you shouldn't only be looking at a single number accuracy.
+33:09
+You should always be aggregating and understanding where your accuracy gains are coming from because of not just fairness issues,
+33:17
+but also because in some cases you might realize that, oh, actually, you're just getting good accuracy on this particular group.
+33:26
+And, um, you know, messing up on this other completely, um, tractable set of cases.
+33:35
+Okay. So moving on. I'll talk a little bit about alignment.
+33:46
+Um, here. So, um, these days, I think alignment has been seen as a very kind of important topic.
+33:51
+So it's basically the question of how do you make AI do what we want to do?
+34:00
+Um, and you know, there is and if you read the sort of a language model of literature.
+34:06
+A typical way that you do this is using reinforcement learning.
+34:15
+You define a reward function that captures your your values, and then you train an agent to maximize the expected reward.
+34:18
+And therefore this agent will be aligned with your values.
+34:27
+Okay. So what possibly could go wrong in this setting?
+34:32
+Um, so one thing is, is reward hacking. So this phenomenon has been known for quite some time.
+34:38
+I think this is an early example, but probably even goes back further than that.
+34:44
+So this is from OpenAI. Um, this is when Dario was so at OpenAI.
+34:49
+Um, and, and uh, the idea is that there's this cost runner's game, and the goal is to race a boat around the lagoon and, and and win.
+34:54
+And the reward is the number of points you can get.
+35:03
+But if you see the learn policy does this, and you look at this and you're like, hmm, that doesn't seem to be a good policy.
+35:07
+But in fact, it's actually a great policy because it turns out that if you're going around the harbor and you're knocking into things,
+35:14
+you're actually get a bunch of points.
+35:20
+So what happens is that the policy is learning to basically get a bunch of points and never even complete the race.
+35:22
+Okay. So this is an example of reward hacking where this is not exactly what you intended,
+35:30
+but the algorithm is dutifully optimizing the reward and this is what you get.
+35:35
+Um, and then uh, more recently, this whole AI hugging face incident shows that, um, as we saw on the first day of class,
+35:43
+the model or the agent is trying to solve something that's fundamentally impossible to solve.
+35:54
+So then it basically tries all sorts of different things.
+36:00
+Um, how how we're creative and it basically hacks out of its kind of, you know, sandbox in order to accomplish this.
+36:04
+Another example is basically if going out to hugging face and downloading the solutions instead of actually solving it.
+36:14
+So these are examples of reward hacking because this is not good behavior, but it is sort of permissible like the the reward function.
+36:20
+If it is a set up inadequately it will give you reward for these type of behaviors.
+36:31
+Okay. So reward hacking is basically when this doesn't happen, you know, and do what I mean not what I say.
+36:38
+Um, the reward function doesn't capture what you actually want.
+36:48
+Um, there are many examples of this. For example, if you're building a coding agent, the reward function might be passing all the unit tests.
+36:54
+And then you basically pass all the unit tests. But tests are always complete.
+37:02
+So maybe you sort of exploited something or you hardcoded a bunch of, um, you know, situations to pass the unit test.
+37:06
+Um, sometimes the code is might be even correct, but it could be insecure.
+37:14
+Or maybe it's correct and secure, but it has bad style or it's complex and so on.
+37:19
+So the point is that it's really hard to get the reward function correct.
+37:24
+It's basically impossible, I think, in any sort of like real world setting to exactly write down the, the reward.
+37:31
+Um, um, and even even in math.
+37:38
+Right. I think there's, you know, some sense in which, like, math is like the, the best possible case.
+37:42
+All you care about is proving the theorem right. But if you think about the true goal of math and I think, you know,
+37:48
+says the goal is to glean insight into the mathematical world, and if you're and proving theorems is a way means to that end.
+37:57
+But if you're doing the means and not really giving more insight than you sort of like reward hack,
+38:08
+the sort of whole mathematical enterprise in some sense. So always be careful of over optimization because your reward is never what it actually is.
+38:14
+Okay. So then we have an issue of pluralism, which means that, um, you know, remember I said aligned to values.
+38:28
+So whose values and different people have different values.
+38:36
+Um, and so the there is this there's this paper who explores the idea of kind of pluralistic alignment.
+38:40
+Um, and the idea is that, you know, models should ideally represent the diversity of thought within some sort of Overton window, right?
+38:51
+Like, you don't want models going out and having extreme views. Extremist view.
+39:02
+Rather. Um, and, um.
+39:06
+So it should be. Represent diversity of thought.
+39:10
+Um, and it should be adaptable or personalized.
+39:14
+All right. But also within reason it shouldn't be overly sycophantic and, um, like, live in your personal bubble.
+39:18
+There should be some tethering to to reality.
+39:26
+Um, and finally, the third thing I'll mention that makes alignment tricky is, um, this idea of scalable oversight.
+39:31
+Right. So language models by now are clearly solving kind of superhuman problems, and at least in coding and in math.
+39:38
+Um, and, you know, eventually or I guess there are genuine solutions that are hard for experts to verify.
+39:46
+So this is something that I think, um, is, is we're kind of remaining on and thinking about.
+39:54
+So how can people actually even evaluate whether an output is good, right?
+40:00
+So if you think about the reward function and the early days of language models where it's like human preferences,
+40:07
+define the reward function, you give me an output and I tell you is this good output or bad output.
+40:12
+And this was fine when humans were still much better than AI systems.
+40:17
+But now if AI systems are super human, at least at some things, then how do we even define kind of the reward?
+40:21
+So there's some ideas here. There's breaking a problem into smaller subproblems and verifying the, um,
+40:31
+checking the subproblems or using AI itself to debate or to kind of think as a, to, to judge.
+40:38
+Basically, you are putting more compute into the reward compare.
+40:48
+And then by some sort of asymmetry, you think that compute kind of lends itself to better, um, kind of reward functions.
+40:53
+Um, and then you can try to also supervise the process rather than just the outcome.
+41:03
+But none of these are, you know, I would say panacea or false solutions here.
+41:09
+So a lot of things can go wrong with alignment.
+41:17
+Um, so the reward function might not be what you want. And this happens when you if this happens then you can get reward hacking.
+41:21
+And there is no one reward function. Um, because of a pluralism and and also it's just hard to write down a reward function.
+41:29
+Period. Um, so so that's alignment.
+41:39
+I mean, I think it's still a very active area of, of research and is increasingly of importance, especially as AI systems get more capable.
+41:43
+Okay. Any questions about alignment? All right.
+41:55
+So let's spend some time talking about copyright. I think we'll have some time today.
+42:09
+So. So if you read the news there's a lot of lawsuits around AI right now.
+42:16
+Um, most of them are around copyright. Um, so there's like, anthropic, uh, settlement that happened last year.
+42:25
+There's a New York Times that supine suing OpenAI.
+42:34
+Actually, this is one of the early ones that's still ongoing. Um, and then meta had another, um, example and Google as well.
+42:38
+So, um, there's also all sorts of suits.
+42:47
+And basically the claim is that, hey, uh, you took my copyrighted content and you're training on it, and I didn't get any money for it.
+42:50
+So how do you think about this? Um, clearly it's not.
+42:58
+I mean, it's a lawsuit, so it's not. There's no clear answer here yet.
+43:03
+Um, so let's kind of step back and think about, um, you know, the law a little bit and what it's trying to do.
+43:09
+So this all falls under the umbrella of intellectual property law or IP law.
+43:18
+And the goal of IP law in general is to incentivize the creation of intellectual goods.
+43:23
+So this has an old, um, you know, precedent.
+43:30
+And there's many types of IP. There's copyright, patents, trademarks, trade secrets.
+43:34
+Um, the thing that will concern us most is, is copyright.
+43:41
+So this goes back to 1700s in England, and which was the first time that this started getting actually turned into law.
+43:45
+Um, and in the US, it's the latest rendition of copyrights from 1976.
+43:56
+And copyright protection says it's applied to original works of authorship.
+44:02
+Um, uh, you know, fixing any tangible medium expression, um, blah blah, blah.
+44:10
+Um, so it's original works of authorship.
+44:18
+Okay. So that means, um, collections are not copyrightable.
+44:23
+So you can't copyright like a telephone directory because it's not.
+44:29
+I mean, it's just a list of facts. Um, unless there's some creativity in the selection arrangement.
+44:33
+And it's also applies to expression, not ideas you can't copyright.
+44:39
+Quicksort. Uh, the the algorithm. That could be a pan, I guess.
+44:43
+Um, and before it was, um, works that were published and then it became, you know, just fixed.
+44:49
+So this is actually a very significant change.
+45:00
+Um, which the 1976, of course, they had no idea that language models were going to take over the world.
+45:04
+Um, but it has significant implications. Um, because registration is not required for copyright protection, and you don't have to.
+45:11
+Uh, which is in contrast with patents, you have to pay a large sum of money to pen something.
+45:22
+Um, you don't have to do anything to copyright it.
+45:27
+Um, so, so the threshold is very low.
+45:32
+So if you have a website, it's copyrighted. You don't even have to write like, you know, put a little C symbol.
+45:35
+Right. It's just a copyright by, um, guild automatically because it's fixed in a tangible medium of expression.
+45:42
+Um, now, of course, there is one catch, which is that the that registration is required before a creator can sue someone.
+45:52
+So if you want to sue someone, then you have to have registered it.
+46:00
+But it really costs $65 to register. So it's not a, um, it's not that big of a bar.
+46:03
+The other thing to know about copyright is that unless for 70 years and then the copyright expires and it becomes part of the domain.
+46:10
+So that's why you can go read and copy Shakespeare all you want.
+46:19
+Most of the Project Gutenberg, which has all the sort of public domain books, you can go and do whatever you want with it.
+46:23
+So this is nice because it eventually frees up kind of IP to the public rather than, um, you know,
+46:29
+I don't even know who you would go ask to get like a license from Shakespeare if it weren't if this wasn't the case.
+46:38
+So one note is that most things on the internet are copyrighted.
+46:46
+Okay. So what does that mean? Um, so if you want to use a copyright work, there's two ways to do it.
+46:51
+One is you can get a license. Second is that you appeal to what is called fair use.
+47:01
+So a license is basically a promise not to sue.
+47:07
+So if you have a license that means that you can use this this work.
+47:14
+Um, there are multiple ways to get a license.
+47:19
+One is this really nice thing called the creative license. Commons license.
+47:23
+Um, and examples include like Wikipedia live YouTube videos.
+47:28
+Um. Khan Academy. Um, and this was basically created as a way to bridge public domain and existing copyright.
+47:34
+So rather than having to wait 70 years for Wikipedia articles to go into public domain,
+47:42
+basically Wikipedia could say we are putting all of these things to have a Creative Commons license,
+47:49
+and therefore anyone can use it as if it were in the public domain.
+47:57
+Okay, so you can also just buy a license and this is what many model developers do.
+48:06
+They go out to the company that has the data and say, I will pay you for a license to use that data and then train.
+48:15
+So that is totally fine. Okay.
+48:22
+So so what do we have? We have so far creative Commons license.
+48:25
+You can pay for a license and you have public domain. But this doesn't capture most of the internet.
+48:31
+So to use most of the internet you have to apply to appeal to fair use.
+48:38
+So this is section 107 of the Copyright Act.
+48:44
+And it basically says here are some conditions by which you can basically use copyrighted content without getting explicit a license for it.
+48:47
+Um, so the, the so there's four kind of considerations the, the purpose and characters of the use.
+48:57
+So none of this is like a hard rule, but if you're using it for educational purposes rather than trying to sell a product, um,
+49:07
+if you're using it to transform rather than just like literally copying it and reselling it, then you're more likely to be fair use.
+49:15
+Um, if it's more factual rather than fictional, it's more likely to be fair use.
+49:24
+Um, the more creative it is, the less likely it's going to be fair use.
+49:30
+Whereas if it's just like facts about the world, then that's going to be more likely.
+49:34
+To be fair use. Um, if you're using a smaller amount of it rather than lots, lots of of it, then it can be more likely to be fair use.
+49:38
+And also if what you're doing with it Doesn't compete with a product that it's more likely to be fair use.
+49:46
+Right. So if you're taking someone's book and then you're literally like.
+49:57
+Selling it and keeping the money, then clearly that is not.
+50:01
+That is like probably the most unfair use possible.
+50:05
+Whereas if you take some, you know, factual thing and then you make a song out of it or something and transform it,
+50:09
+then that's probably likely to be fair use. So, um, like, you can watch a movie and write a summary of it.
+50:18
+You can re-implement an idea, not copy the code.
+50:25
+Um, this one is a pretty interesting. So if you go to Google Books, you can search for books, right?
+50:29
+And there was a if you look at these dates, a very long ongoing lawsuit, uh, between a bunch of authors and Google, whether this was allowed or not.
+50:36
+And it was ultimately deemed that this was kind of transformative enough.
+50:48
+It wasn't really. Google wasn't like selling a book.
+50:53
+It was just giving people a way to index a book. So this was, um, you know, fine.
+50:56
+So one note is that copyright is not about verbatim memorization.
+51:02
+So, um, plots and characters like Harry Potter can be copyrightable.
+51:08
+Um, there's kind of this weird thing that is, if you copy something but you're making fun of it, then it's actually more likely to be fair use.
+51:13
+Um, so a copyright is, like, very tricky.
+51:25
+Um, it's about kind of the semantics and also the economics of the situation, rather than just some sort of rule that you can apply.
+51:28
+Um, that's why there's these kind of, uh, um, lawyers spending a lot of time trying to debate this stuff.
+51:38
+Okay. So what about for training foundation models?
+51:46
+So first of all, um, you know, copying the data.
+51:52
+Like, before we even start training is already in some sense, um,
+51:57
+a potential violation even if you're not doing anything because literally copyright has copy in the name.
+52:02
+So if you're copying something, then that's already, um, potential violation.
+52:08
+Um, I think there is an argument to be made, which I think is very credible that, um, um,
+52:15
+training a machine learning model is transformative, which is one of the criterias for fair use.
+52:23
+Right? It's clear that the the model is much, much more than just like the collection of data.
+52:29
+Right. It's just like a different object. It doesn't even type check. Um, so so that's is a, you know, a strong argument.
+52:34
+Um, there is also. I suppose, you know, some people will say, well, like the model just like memorizes the data.
+52:44
+Um, and even if that is true, it can be sometimes the case that a model has memorized the book and it also is transformative.
+52:53
+Um, the two are not mutually exclusive. And then in general, machine learning systems are interested in the idea, not the concrete expression,
+53:03
+because the goal is to use this data, not because like the model is trying to like just memorize it.
+53:15
+There's easier ways to memorize. It's called like a hard drive, but it's uh, it's trying to learn something more from it.
+53:21
+Um, now there is a sort of like a problem here, which is that obviously the validation models do affect the market for our writers and authors,
+53:31
+um, writers and artists, regardless of copyright.
+53:41
+And this is why also I think those are the.
+53:45
+The occupations that have been most kind of up in arms about, um, about language models and image models.
+53:50
+Okay. So we've talked about copyright. So it can be public domain or you can get a license for it or you can do it can be very use.
+54:00
+Um, but that's not the only restrictions.
+54:11
+There's also terms of service. So even if you have a licensing appear to feel fair use there might be additional restrictions.
+54:15
+For example, YouTube, um, has a term of service that prevents downloading videos, uh, even if the videos are licensed under Creative Commons.
+54:21
+So remember that a lot of the YouTube videos are Creative Commons, but so you can, by copyright law, use them freely however you want.
+54:32
+But in order to get them from YouTube, you have to download which might violate the terms.
+54:40
+So that's something that we're kind of noting.
+54:45
+Um, I talked briefly about kind of memorizing memorization and extraction.
+54:50
+Um, so memorization is this a question is whether the text is sort of encoded in the model weights.
+54:57
+And one way you can do that for a language model is you can look at basically the book as a long sequence of,
+55:04
+um, of tokens, and you look at the probability of the next token given the previous token.
+55:10
+And this is a paper we did that, uh, um,
+55:17
+looked at Lama three seven DB and looked at basically the probability that assigned to Harry Potter and Dark means that it's very high probability.
+55:21
+So one thing that was interesting about this, this case is that, um, you know, somehow the model has to kind of memorize that book.
+55:32
+Not it didn't memorize some of these other books, but, you know,
+55:43
+it really loved Harry Potter, probably because, like, I guess there was it's a popular book.
+55:46
+Um, and the extraction is the ability for a user to be able to extract the text from the model weights.
+55:51
+So this is a sort of a subtlety, because just because you've memorized a book doesn't mean that,
+55:57
+um, it's necessarily bad, because unless you can, someone can extract the book out.
+56:05
+It's not really kind of harming. It's not a cop like a, you know, a faithful copy.
+56:11
+Um, but in this case, uh, if you take llama three and you prompt it with Mr. and Mrs. De,
+56:18
+um, then it basically generates all the rest of Harry Potter.
+56:27
+So there you were able to kind of literally extract the whole book out of, um, of llama.
+56:32
+Okay. So extraction, especially if it's easy, is a stronger case for infringement.
+56:39
+There are other considerations here. This is not, you know, a, you know, quite clear cut because there's also the cost, right.
+56:47
+I mean, it takes tokens to extract this out.
+56:55
+And at some point, maybe it's just cheaper to buy the book than it is to actually do the extraction.
+56:59
+So there's a sort of economic angle here as well.
+57:04
+Okay. Of course, there's this could be a whole class on kind of a legal legality and AI,
+57:10
+but I just want to give you a sort of a taste of how to think about some of these issues.
+57:16
+Maybe I'll pause here for questions about copyright and terms.
+57:21
+How do you citing other research papers relating to copyright? How does citing other research papers apply to copyrights so you can.
+57:31
+It's sort of largely independent. Like you can cite anything you want, whether it's copyrighted or not.
+57:42
+Okay. So the final topic I will talk about is is really the governance.
+57:58
+So like I said before, we tend to focus on an AI's behavior because especially in AI class we study kind of an AI.
+58:06
+What it does I can improve math conjectures kind of be used to do cyber attacks can generate bias responses.
+58:15
+But if you, I think take a step back, there's another question,
+58:25
+which is who gets to decide on an AI's behavior and who in particular gets to decide
+58:30
+on whether an AI will be kind of released to whom and under what conditions.
+58:38
+In other words, how well AI be governed.
+58:45
+And this is, I think, a really kind of important point that I think is the topic of AI relates to law, but also policy.
+58:50
+Um, and just to, I guess, give you a concrete example.
+59:01
+So, you know, let's consider these two cases.
+59:04
+So citizens vote for a nighttime curfew and the law gets passed and there's a nighttime curfew, or versus a dictator declares a nighttime curfew.
+59:07
+Right. So in both cases, you end up with the same outcome.
+59:17
+But clearly you would probably, ah, you know, argue that, uh, the process looks very different.
+59:20
+And so I think even if you have a bunch of AI models that all end up with, you know,
+59:29
+refusing to, um, you know, generate bioweapons or to generate refuse certain types of requests.
+59:36
+Um, or released in the same way the the legitimacy of the the process by which that decision was, uh, arrived at,
+59:46
+um, does make a difference because it's a, it's an issue of a kind of an MLP kind of generalization.
+59:56
+Right.
+1:00:04
+Just because you made the right decisions happen to make the right decision today doesn't mean that in a future state you'll make the right decisions,
+1:00:04
+and therefore the process kind of matters. So, um, so AI, as I've argued, is dual use.
+1:00:14
+And there is this parental tension, I think, between control and access.
+1:00:22
+So, um, to guard against, misuse.
+1:00:30
+You might be tempted to say, control it. You want to not let people have access because if you give people too much access.
+1:00:36
+Bad actors will go run around amok and do things with it.
+1:00:44
+But on the other hand, um, you know, if you have too much control, that leads to centralization of power.
+1:00:48
+And that also has its own set of evils, um, and which are arguably even worse.
+1:00:56
+If you think about, you know, in history, all the cases where there is a centralization of power,
+1:01:03
+either through governments or through in the commercial setting, through monopolies.
+1:01:08
+You know, bad things happen when you have too much concentration. Right.
+1:01:13
+So there's this, I think, tension that, uh, you know, I think of, you know,
+1:01:17
+AI policymakers are kind of struggling with, um, so here's one kind of, uh, favorite topic that People debate over.
+1:01:23
+So there's this idea of very powerful models, frontier models, and whether the the weights of these models should be kind of open.
+1:01:35
+And there are many reasons to favor open weight models.
+1:01:44
+And I think these are very important reasons.
+1:01:50
+They increase innovation because once you have a model that's out in the weights, you can inspect it.
+1:01:54
+Researchers can go and do lots of research. If you look at all the research in the public that has been done in the last, you know,
+1:01:59
+I guess forever, but in particular on language models in the last two years,
+1:02:06
+none of that would be possible without, um, companies being able to release models openly for businesses.
+1:02:10
+I think customizability and privacy and security are important because if you have open weight model, you can fine tune it.
+1:02:18
+You can run it on your own servers.
+1:02:27
+You don't have to worry about the model being taken away because all the closed models get deprecated.
+1:02:31
+Without your, you know, like you don't really have much control over that.
+1:02:37
+If you run it locally, then you don't have to send your data off. So there's many also business reasons why open weight models are of no importance.
+1:02:43
+And this is only growing. I think as AI becomes more and more embedded in kind of companies.
+1:02:52
+Um, that said, there's obviously the one kind of main con of, uh, open weight models that are very capable is misuse.
+1:03:02
+So it's a hugging face. Anyone can download it and go use it for doing whatever people want with it.
+1:03:10
+Um, safety I think is much harder to, um, impose on open weight models.
+1:03:19
+So for closed models, if you try to do something on, Um, you know, like, make some sort of weapon.
+1:03:26
+Um, the model will generally kind of refuse. Um, now you can.
+1:03:34
+People have shown that you can without that much trouble, jailbreak these these models as well.
+1:03:39
+So it's not a even for closed models. It's not like airtight protection, but certainly with open models.
+1:03:44
+Um, jailbreaking is is possible. You can fine tune it, um, to remove the safety.
+1:03:51
+So it's basically open way models um, don't require that much energy to kind of bypass, um, you know, safety.
+1:03:57
+Um, so I think what do you do in this, this setting?
+1:04:06
+Right.
+1:04:11
+So whenever you have trade offs, this is where I think having a proper governance and process, um, matters because there is no right answer here.
+1:04:12
+This is a matter of debate and gathering evidence and thinking through and the possibilities.
+1:04:22
+Here are a few, I guess, considerations. Um, to to keep you in your head is that, um, when people think about the con or the risks,
+1:04:29
+it is really helpful to think about marginal risk at around 2023 or 2024.
+1:04:43
+There was a bunch of papers that came out saying, look,
+1:04:50
+I used this open weight model and I can look at told me how to do something, insert something bad.
+1:04:54
+And as a sort of evidence that these we shouldn't have open models.
+1:05:01
+And I think that's in some sense a little bit kind of silly because you should if you had asked those things on,
+1:05:06
+you know, the, the internet, you would have been able to find similar things in that particular setting.
+1:05:16
+So then the way you should really be looking at is the marginal risk.
+1:05:22
+Like if you had, you know, without that model, if you have access to closed models and internet, what could you do?
+1:05:27
+That was bad. Versus if you had this open model, what could you do?
+1:05:34
+And that was bad. Um, so that's one point.
+1:05:38
+The second point is that to think about misuse is that it is important to think about the whole ecosystem, right.
+1:05:42
+Um, so just because a model, let's consider kind of bioweapons because that's, uh, um, you know, one of the, you know, the concerning cases, um,
+1:05:50
+even if the model gave you the recipe, there's still also the design and manufacturing and deployment of that process into the physical world where,
+1:06:04
+you know, that is a that that chain has to happen before the harm is actually done, which also means that there are many places to place,
+1:06:13
+um, a gate right Where you could, for example, lock down kind of the ability for people to synthesize.
+1:06:24
+Um, you know, um, you know, new bioweapons in that setting rather than placing out the model layer.
+1:06:32
+So that is, you know, another kind of governance policy decision that one has to make by and considering the whole ecosystem.
+1:06:40
+But in general, I think it is useful to think about the, you know, the marginal benefits weighed against the risks.
+1:06:49
+Right. Everything is a benefit risk kind of analysis.
+1:06:59
+And going back to concentration and power misuse. You know, there are serious risks with, uh, you know, not having open weight models as well.
+1:07:03
+Um, some historical examples. We can always look at history to see precedents of of this.
+1:07:14
+Um, you know, I think encryption is a very classic example.
+1:07:20
+In particular, strong, strong encryption. Um, and during the the 90s, there was actually a kind of export controls on strong encryption.
+1:07:26
+Right. So you were not allowed to use strong encryption. You had to let the government be able to look at your, your, your stuff.
+1:07:39
+Um, and this eventually just in the 90s and 2000, kind of got lifted because people realized,
+1:07:46
+well, this is there's no way you can kind of control the stuff anyway.
+1:07:54
+And also there's a lot of benefits of preserving user privacy.
+1:07:58
+Um, so something that is viewed as kind of once potentially dangerous and even kind of banned does.
+1:08:03
+I think people realize that these things do change over time.
+1:08:10
+And, you know, open source software, um, actually, these slides are a little bit.
+1:08:14
+Uh, let me just think get them more up to date version.
+1:08:20
+So if you. Okay.
+1:08:31
+So open source software right.
+1:08:34
+This was the thing that became prevalent in like the 90s and 2000.
+1:08:38
+Um, and what's kind of interesting about them is that if you look at the, the licenses, they're very simple, right?
+1:08:42
+Like they're, you know, basically two paragraphs and they say basically there's no restrictions on use, right?
+1:08:50
+It doesn't say you can't use it for malicious purposes or good intentions.
+1:08:57
+It doesn't track anything. There's like sort of as is.
+1:09:02
+And I think one could worry also about open source software being kind of harmful because you can use it to, um, do all sorts of things.
+1:09:06
+But Eventually, I think the community kind of came around to a conclusion that this was basically the best and most secure way to proceed.
+1:09:21
+So, um, the the other thing I think is important to note is that there is a sort of a temporal dimension here, right?
+1:09:32
+It's not sort of in a sort of vacuum or in a state that, uh, you can decide whether a model should be open or or not.
+1:09:43
+But, um, I think that giving people enough time to adapt is, is, I think, one of the most important things to ensure some amount of kind of safety.
+1:09:53
+Um, and this kind of points to this idea of kind of a stage release.
+1:10:07
+And so the idea is that when you release anything and this is probably a common practice in software,
+1:10:11
+you release to a small group of trusted parties, first to inspect it, and then you release to increased audience gradually over over time.
+1:10:17
+And even back as far as 2019 when GPT two from OpenAI came out.
+1:10:26
+It was a kind of a stage release. Looking back, I guess you could argue that, well, maybe this was a little bit too conservative,
+1:10:32
+given GPT two was obviously, by today's standards, very safe.
+1:10:40
+Um, but I think this is, um, there's a post by, I think, machines that also talks about how, um,
+1:10:46
+you could kind of stage release by when you have a model giving it access to maybe a trusted group of red teamers,
+1:10:55
+giving maybe, uh, API access first and then open wait releases and finally releasing it to the general public.
+1:11:03
+Um, these I think ideas are good because they allow you to kind of bridge the gap between closed and open models.
+1:11:12
+Um, so the final thing I'll I'll mention is this idea of transparency.
+1:11:22
+So the idea here is that, you know, this a debate on open um, versus curtain models,
+1:11:30
+I think is, is not really the full picture of what we, I think care about.
+1:11:37
+Um, and I think transparency is perhaps a more a general principle here that that matters.
+1:11:44
+Um, and you see this in kind of other areas, right? So you think about nutrition labels for food.
+1:11:53
+There was one time a some time ago where, you know, basically you buy food and you had no idea what was in it.
+1:12:00
+And then laws got passed and it was sort of mandated that, um, you know, uh, products had to be labeled appropriately with their ingredients,
+1:12:06
+to kind of protect consumers against kind of, you know, false advertising and things like that.
+1:12:18
+Um, and and then also, you know, in open source software, um, you know, at some point,
+1:12:24
+um, you know, there's this practice of security by obscurity where, like,
+1:12:34
+I am going to be secure because I have closed source software and I'm going to do some, you know,
+1:12:38
+bespoke thing and then, um, and hope no one kind of discovers what I did, but that clearly did not work.
+1:12:42
+And the thing that has stood the test of time is for all kind of secure, like SSL is, is open source.
+1:12:49
+Everyone can kind of inspect it. Um, because with F in eyes, sort of all bugs are shallow.
+1:12:59
+So this is a kind of an idea of a kind of radical transparency of a system that enables greater security.
+1:13:05
+Um, another consideration is that this is again referring to the OpenAI hugging face incident.
+1:13:14
+Is that a lot of the debate around open and closed models has to do with release, right?
+1:13:21
+But it's clear from the this incident that things can happen prerelease, right.
+1:13:29
+This was a training run or evaluation run rather before of an internal model prerelease that caused problems,
+1:13:36
+which suggests that really we ought to be demanding greater transparency and guardrails on the whole kind of development cycle.
+1:13:46
+So this leads me to kind of this last point, which is that, you know, the openness of a foundation model is kind of lies on this, the spectrum.
+1:13:56
+On one hand, you have closed models, which is only API only.
+1:14:07
+Then you have open weight models where the weights are open, but the process, the code, the data, none of that is open.
+1:14:13
+Then you have open source models where you can see the code and data recipe, but you don't really.
+1:14:20
+This is only of the final model. You don't understand what decisions were made during.
+1:14:30
+Um, you know, for example, on the safety of the model and so on and so forth.
+1:14:36
+And then finally you have the open development where you have the full transparency of the
+1:14:41
+entire process from the the sort of the all the way from the pre-training to post training.
+1:14:47
+And Marin is a project that I've been kind of working on, that sort of exhibits, this sort of radical open development,
+1:14:55
+which is, I think, a good case study in trying to get people to think of openness more broadly than just the weights.
+1:15:02
+Okay. So let me, uh, summarize. So, um, I think we should all care about, uh, societal impact.
+1:15:13
+I think this as much as is clear, I think it's it's hard to know what to do.
+1:15:23
+There are no clear answers here. AI is a dual use technology.
+1:15:28
+Um, there's also a lot of uncertainty over, um, you know, the decisions that are made.
+1:15:32
+Um, because we, you know, it's a very fast moving space and we don't really quite understand the consequences.
+1:15:39
+Um, we talked about thinking about the, the impacts as kind of beneficial applications, um, misuse and accidents and addressing each of them.
+1:15:47
+Um, you know, in turn, um, it is, I think, important to think about the whole ecosystem, not just just the model.
+1:16:00
+Um, when you're developing a model, always monitor multiple metrics.
+1:16:09
+Um, you know, alignment is hard. And and I think that, um, you know,
+1:16:15
+I think it's also important to think beyond just the behavior of the model and think about who gets to kind of determine that behavior.
+1:16:23
+And the idea with openness and transparency is that there's a it points to a world in which more,
+1:16:31
+um, you know, stakeholders can determine the behavior of a model.
+1:16:41
+If you look at a lot of open source software, it's a consortium of companies that determine,
+1:16:47
+um, let's say Linux, for example, the how Linux evolves or various kind of internet standards.
+1:16:53
+These are kind of governed, not just some proprietary, um, you know, uh, decision made by a single company.
+1:16:59
+And I think, uh, you know, a lot of the benefits that we've been able to get out of the whole kind of internet ecosystem is,
+1:17:07
+has been due to that level of openness.
+1:17:17
+I think AI is still very early in this sort of process, but that's why this is an open question that needs to be kind of figured out.
+1:17:21
+Okay. So any questions about, I guess, the whole lecture since we're at time.
+1:17:32
+What do you think is the most important question that researchers should be thinking about when it comes to doing research and AI?
+1:17:52
+Yeah. So one of the most important questions researchers in AI safety should be thinking about.
+1:18:03
+Yeah, that's a really good question. Um, I think that, um.
+1:18:11
+I think there is a sort of a fundamental question of whether, you know, how what are the limits of kind of AI safety.
+1:18:22
+I think there's a lot of techniques that people use which like monitoring the AI's kind of chain of thought and all that,
+1:18:32
+all that stuff, um, which is in some sense as a kind of a best effort attempt at doing safety.
+1:18:41
+There's I think there's a question of whether you can get something stronger than that.
+1:18:51
+Just like if you think about formal verification, um, you can prove that certain systems are correct.
+1:18:57
+Um, now, I think very formal verification, I think is it's.
+1:19:04
+I think it's really hard. I think maybe possibly impossible.
+1:19:10
+Literally to apply the AI because the real world is not formal.
+1:19:15
+It's not a formal system. Um, so then there's a question like, how should we build AI systems?
+1:19:18
+Like, is there a way to build AI systems that are sort of safe by construction, as opposed to sort of this more Band-Aid approach where we train,
+1:19:25
+we sort of grow a system, and then we sort of hope for the best and like, kind of manage it via RL until it, um, it works.
+1:19:33
+Um, I think that's probably the sort of the most kind of deepest kind of question,
+1:19:43
+because that sort of determines whether this sort of path that we're on is like,
+1:19:49
+like, you know, good in some sense, or whether there are sort of limits to how far you can push that.
+1:19:55
+Yeah. Maybe one other last question. How are they?
+1:20:03
+Let's just say a research company or an AI company maintain it along these ethical standards when,
+1:20:08
+let's say, government stakeholders or prominent customers want more of the negative impact functionality.
+1:20:14
+So how do.
+1:20:22
+So the question is how do model developer companies, um, what should they do when certain governments want like the negative impacts, like the misuse.
+1:20:23
+For example customers want this user accident.
+1:20:36
+Well, hopefully no one wants the the accidents. But there are I guess you could say that certain governments do want AI for various sensitive,
+1:20:42
+uh, applications, like maybe like autonomous weapons or surveillance and things like that.
+1:20:53
+Um, and there's I guess the question is like, what should companies do with that?
+1:21:01
+Um, I think I mean, this is a yeah, it's a fairly, um, hard, um, you know, kind of ethical question.
+1:21:07
+I think, you know, there's clearly I think, uh, you know, companies have to take some sort of stance on,
+1:21:18
+you know, not a, you know, just chasing kind of commercial, um, objectives.
+1:21:26
+But, you know, at the end of the day, like, you know, the companies are, um, kind of commercial entities.
+1:21:31
+So they are, uh, you know, there's, I mean, it's not just AI, but like, I think for a long time,
+1:21:37
+there's, you know, government contracts are, I think, pretty, um, ingrained.
+1:21:45
+Okay. So with that, I think we have one more thing before you run off.
+1:21:52
+So, um, here, why don't I hand this over to you? Great.
+1:21:57
+Thanks so much. Um. Let's do. Okay. If I plug this in really quick to the.
+1:22:00
+Sure. Cool. Thank you. Um.
+1:22:05
+Let's see. Great. Um.
+1:22:11
+And then just take a second. Okay.
+1:22:20
+Well, um. Let's see. Okay.
+1:22:27
+Hi, everyone. My name is Milan. I'm from. I'm a postdoc at the Embedded Ethics Center at Stanford.
+1:22:32
+And you're going to get a survey. Uh, there should be. I guess the QR code is not popping up.
+1:22:36
+You're going to get a survey in an announcement for this class, which the CA should post today or sometime soon.
+1:22:41
+And I just want to come here in person to really strongly encourage you to to fill that out.
+1:22:47
+That ethics survey is really helpful for us in terms of monitoring how how the ethics content is being embedded into the CS major.
+1:22:52
+Uh, we're always looking to improve it. And you'll get a there's a there's a $10 gift card for the first 800 participants.
+1:22:59
+Um, it shouldn't take long to fill out, so I just wanted to make a quick announcement to encourage you to please fill that out.
+1:23:06
+Thanks so much. There we go.
+1:23:11
+I think it's on the other side. I think that's what.
+1:24:46
+I'm asking. Oh, yeah.
+1:24:52
