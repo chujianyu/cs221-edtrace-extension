@@ -58,6 +58,10 @@ def as_sent(doc, explanations):
     return doc if explanations == "include" else {k: v for k, v in doc.items() if k not in EXPLANATION_FIELDS}
 
 
+COURSE_DIR = os.path.join("var", "recording_timestamps")   # where the files go in stanford-cs221/lectures
+COURSE_README = os.path.join(os.path.dirname(os.path.abspath(__file__)), "course_repo_README.md")
+
+
 def preview(mapping_dir, extension_dir, upstream=None, explanations="exclude", write_dir=None):
     files = sorted(f for f in os.listdir(mapping_dir) if f.endswith(".json"))
     rows, problems = [], []
@@ -73,7 +77,7 @@ def preview(mapping_dir, extension_dir, upstream=None, explanations="exclude", w
             with open(os.path.join(write_dir, name), "w") as f:
                 json.dump(doc, f, ensure_ascii=False, indent=1)
                 f.write("\n")
-        theirs = os.path.join(upstream, "var", "panopto", name) if upstream else None
+        theirs = os.path.join(upstream, COURSE_DIR, name) if upstream else None
         if not theirs:
             change = "?"
         elif not os.path.exists(theirs):
@@ -84,9 +88,12 @@ def preview(mapping_dir, extension_dir, upstream=None, explanations="exclude", w
         rows.append((name, change, len(recs), sum(len(r.get("lines", [])) for r in recs),
                      ", ".join(r.get("date", "?") for r in recs),
                      explained if explanations == "include" else (f"{explained} (not sent)" if explained else 0)))
+    if write_dir:   # the folder's README, explaining the fields, goes with the files
+        with open(COURSE_README) as src, open(os.path.join(write_dir, "README.md"), "w") as dst:
+            dst.write(src.read())
     removed = []
-    if upstream and os.path.isdir(os.path.join(upstream, "var", "panopto")):
-        removed = sorted(set(os.listdir(os.path.join(upstream, "var", "panopto"))) - set(files))
+    if upstream and os.path.isdir(os.path.join(upstream, COURSE_DIR)):
+        removed = sorted(f for f in set(os.listdir(os.path.join(upstream, COURSE_DIR))) - set(files) if f.endswith(".json"))
     return rows, removed, problems
 
 
@@ -96,7 +103,7 @@ def summary(rows, removed, problems, explanations="exclude"):
     out = ["## Mapping files for the course repo", "", f"{what}. Format: `docs/panopto-mapping.md`.", "",
            "| File | In the course repo | Recordings | Timed lines | Recording dates | Explained lines |",
            "|---|---|---|---|---|---|"]
-    out += [f"| `var/panopto/{n}` | {c} | {k} | {l} | {d} | {x} |" for n, c, k, l, d, x in rows]
+    out += [f"| `var/recording_timestamps/{n}` | {c} | {k} | {l} | {d} | {x} |" for n, c, k, l, d, x in rows]
     counts = {c: sum(1 for r in rows if r[1] == c) for c in ("new", "changed", "unchanged")}
     out += ["", f"**{counts['new']} new, {counts['changed']} changed, {counts['unchanged']} unchanged.**"]
     if removed:

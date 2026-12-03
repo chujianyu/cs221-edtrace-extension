@@ -19,10 +19,10 @@ def test_current_files_pass_and_are_new_to_an_empty_course_repo(tmp_path):
     rows, removed, problems = crp.preview(mapping, ROOT / "extension" / "data" / "panopto", tmp_path)
     assert problems == [] and removed == []
     assert [(r[0], r[1]) for r in rows] == [("games.json", "new"), ("mdp.json", "new")]
-    (tmp_path / "var" / "panopto").mkdir()
+    (tmp_path / "var" / "recording_timestamps").mkdir()
     sent = crp.as_sent(json.loads((mapping / "mdp.json").read_text()), "exclude")   # what a timestamps-only send left
-    (tmp_path / "var" / "panopto" / "mdp.json").write_text(json.dumps(sent))
-    (tmp_path / "var" / "panopto" / "old.json").write_text("{}")
+    (tmp_path / "var" / "recording_timestamps" / "mdp.json").write_text(json.dumps(sent))
+    (tmp_path / "var" / "recording_timestamps" / "old.json").write_text("{}")
     rows, removed, _ = crp.preview(mapping, ROOT / "extension" / "data" / "panopto", tmp_path)
     assert dict((r[0], r[1]) for r in rows)["mdp.json"] == "unchanged" and removed == ["old.json"]
 
@@ -70,3 +70,16 @@ def test_explanations_table_is_left_out_unless_included(tmp_path):
     (mapping / "mdp.json").write_text(json.dumps(doc)); (ext / "mdp.json").write_text(json.dumps(doc))
     _, _, problems = crp.preview(mapping, ext, None, "include")
     assert any("repeats code+copy" in p for p in problems)
+
+
+def test_files_go_out_with_the_readme_explaining_the_fields(tmp_path):
+    out = tmp_path / "send"
+    crp.preview(ROOT / "release" / "panopto", ROOT / "extension" / "data" / "panopto", write_dir=str(out))
+    readme = (out / "README.md").read_text()
+    doc = json.loads((ROOT / "release" / "panopto" / "mdp.json").read_text())
+    fields = {f"`{k}`" for k in doc if k != "explanations_version" and k != "explanations"}
+    fields |= {f"recordings[].{k}" for k in doc["recordings"][0] if k not in ("lines",)}
+    fields |= {"recordings[].lines[].code", "recordings[].lines[].copy", "recordings[].lines[].t"}
+    for field in fields:   # every field a sent file has is explained
+        assert field in readme.replace("`, `.", "`, `recordings[].").replace("`recordings[].", "recordings[]."), field
+    assert sorted(p.name for p in out.glob("*.json")) == sorted(p.name for p in (ROOT / "release" / "panopto").glob("*.json"))

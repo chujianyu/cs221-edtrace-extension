@@ -4,7 +4,7 @@ This spec lets the EdTrace viewer show, next to a line of the lecture notes, a l
 
 ## Where the files live
 
-There is one file per lecture at `var/panopto/<lecture>.json` in the lectures repo. `<lecture>` is the trace name, for example `games` for `?trace=games`.
+There is one file per lecture at `var/recording_timestamps/<lecture>.json` in the lectures repo (with a `README.md` explaining the fields). `<lecture>` is the trace name, for example `games` for `?trace=games`.
 - **Written once per recording.** Each recording is added when it's processed.
 - **Never touched for notes edits.** Editing the notes later requires no change to these files.
 - **No file means no links.** A lecture without a file shows no links.

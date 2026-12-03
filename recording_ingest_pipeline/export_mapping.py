@@ -1,4 +1,4 @@
-"""Write var/panopto/<lecture>.json mapping files (format: docs/panopto-mapping.md).
+"""Write the <lecture>.json mapping files (course repo: var/recording_timestamps/) (format: docs/panopto-mapping.md).
 
 build_recording() turns one recording's aligner times into a recording entry; merge() adds it to a lecture's
 file (replacing an older entry for the same Panopto session and keeping other recordings, newest first);
