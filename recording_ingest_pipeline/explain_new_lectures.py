@@ -14,6 +14,7 @@ and skipped; the timestamps for it are unaffected.
 """
 import argparse
 import json
+import re
 import os
 import subprocess
 import sys
@@ -50,7 +51,7 @@ def choose(spec, mapping_dir=MAPPING_DIR, runnable=None):
     if spec == "missing":
         return missing_lectures(mapping_dir, runnable)
     runnable = runnable_lectures() if runnable is None else runnable
-    names = [x.strip() for x in spec.split(",") if x.strip()]
+    names = [x for x in re.split(r"[,\s]+", spec) if x]   # commas or spaces (--list prints spaces)
     unknown = [n for n in names if n not in runnable]
     if unknown:
         raise SystemExit(f"Unknown lectures: {unknown}")
@@ -115,7 +116,7 @@ def summary(rows, model):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--lectures", default="missing", help='"missing" (default), "none", or comma-separated names')
+    p.add_argument("--lectures", default="missing", help='"missing" (default), "none", or lecture names (commas or spaces)')
     p.add_argument("--lectures-repo", type=Path)
     p.add_argument("--out", type=Path)
     p.add_argument("--model", default=os.environ.get("LLM_MODEL") or "Qwen/Qwen3.5-9B")

@@ -34,6 +34,8 @@ class ExplainNewLecturesTest(unittest.TestCase):
         self.assertEqual(e.missing_lectures(self.dir, self.runnable), ["first_order_logic", "society"])
         self.assertEqual(e.choose("none", self.dir, self.runnable), [])
         self.assertEqual(e.choose("games, society", self.dir, self.runnable), ["games", "society"])
+        # The workflow passes what --list prints: names separated by spaces.
+        self.assertEqual(e.choose("first_order_logic society", self.dir, self.runnable), ["first_order_logic", "society"])
         with self.assertRaises(SystemExit):
             e.choose("nope", self.dir, self.runnable)
 
