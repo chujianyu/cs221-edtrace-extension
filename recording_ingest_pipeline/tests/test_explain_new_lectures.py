@@ -56,13 +56,30 @@ class ExplainNewLecturesTest(unittest.TestCase):
         for flag in (["--method", "qwen_selected"], ["--install-method", "qwen_selected"], ["--source", "live"],
                      ["--backend", "endpoint"], ["--endpoint-model", "Qwen/Qwen3.5-9B"]):
             self.assertIn(flag, [generate[i:i + 2] for i in range(len(generate) - 1)])
-        self.assertEqual(len(calls), 3, "the failed lecture is not attached; the next one still runs")
-        self.assertTrue(calls[2][1].endswith("attach_explanations.py") and calls[2][-2:] == ["--lecture", "society"])
+        self.assertEqual(len(calls), 4, "a failed lecture is retried once and not attached; the next one still runs")
+        self.assertEqual(calls[0], calls[1], "the retry is the same command")
+        self.assertTrue(calls[3][1].endswith("attach_explanations.py") and calls[3][-2:] == ["--lecture", "society"])
         self.assertEqual([r["ok"] for r in rows], [False, True])
         text = e.summary(rows, "Qwen/Qwen3.5-9B")
         self.assertIn("❌ **first_order_logic**", text)
         self.assertIn("Its timestamps are unaffected", text)
         self.assertIn("**society**: 1 explained lines", text)
+
+    def test_a_lecture_that_fails_once_succeeds_on_the_retry(self):
+        outcomes = iter([1, 0, 0])   # generate fails, retry works, attach works
+        calls = []
+
+        def runner(command, cwd):
+            calls.append(command)
+            return SimpleNamespace(returncode=next(outcomes))
+
+        mapping_dir = self.dir / "panopto"
+        mapping_dir.mkdir()
+        (mapping_dir / "society.json").write_text(json.dumps({**mapping("society", True), "explanations_version": "v"}))
+        with mock.patch.object(e, "MAPPING_DIR", mapping_dir):
+            rows = e.run(["society"], "/lectures", self.dir / "out", "m", python="py", runner=runner)
+        self.assertEqual(len(calls), 3)
+        self.assertTrue(rows[0]["ok"])
 
     def test_without_the_key_it_skips_and_says_so(self):
         summary = self.dir / "summary.md"

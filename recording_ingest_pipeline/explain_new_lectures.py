@@ -88,6 +88,9 @@ def run(lectures, lectures_repo, out, model, python=sys.executable, runner=subpr
                    "--backend", "endpoint", "--endpoint-model", model, "--out", str(Path(out) / lecture)]
         print(f"=== {lecture}: Alisha's qwen_selected pipeline on {model} ===", flush=True)
         result = runner(command, cwd=ROOT)
+        if result.returncode != 0:   # the model's answers vary; a second try resumes from the saved answers
+            print(f"=== {lecture}: retrying once ===", flush=True)
+            result = runner(command, cwd=ROOT)
         row = {"lecture": lecture, "minutes": round((time.monotonic() - started) / 60, 1)}
         if result.returncode != 0:
             log = Path(out) / lecture / f"{lecture}.log"   # where run_lectures sends the worker's output
