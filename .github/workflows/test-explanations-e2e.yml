@@ -10,6 +10,10 @@ jobs:
   e2e:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        lecture: [society, first_order_logic, games]   # games: one Alisha's pipeline already handled on her Mac
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,14 +36,14 @@ jobs:
             explanations/.cache/huggingface
             explanations/.cache/textbooks
           key: explanation-inputs-${{ hashFiles('explanations/local_pipeline.py', 'explanations/textbook_sources.py') }}
-      - name: Explanations for society
+      - name: Explanations for ${{ matrix.lecture }}
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1' }}
           LLM_MODEL: ${{ vars.LLM_MODEL || 'Qwen/Qwen3.5-9B' }}
         run: |
           python recording_ingest_pipeline/explain_new_lectures.py --setup \
-            --lectures society --lectures-repo "$RUNNER_TEMP/lectures" \
+            --lectures ${{ matrix.lecture }} --lectures-repo "$RUNNER_TEMP/lectures" \
             --out "$RUNNER_TEMP/explanations" --summary "$RUNNER_TEMP/explanations.md"
       # ---- checks ----
       - name: Check the result
@@ -50,7 +54,8 @@ jobs:
           import json, sys
           sys.path.insert(0, "recording_ingest_pipeline")
           import export_mapping
-          for path in ("release/panopto/society.json", "extension/data/panopto/society.json"):
+          lecture = "${{ matrix.lecture }}"
+          for path in (f"release/panopto/{lecture}.json", f"extension/data/panopto/{lecture}.json"):
               doc = json.load(open(path))
               table = doc.get("explanations", [])
               problems = export_mapping.validate(doc) + export_mapping.validate_explanations(table)
@@ -59,10 +64,22 @@ jobs:
           print("sample:", json.dumps(table[:2], ensure_ascii=False)[:600])
           EOF
           git status --short | head -20
+      - name: What the model answered in the last calls
+        if: failure()
+        run: |
+          python - <<'EOF'
+          import glob, json, os
+          calls = sorted(glob.glob(os.path.join(os.environ["RUNNER_TEMP"], "explanations/**/calls/*.json"), recursive=True), key=os.path.getmtime)
+          for path in calls[-3:]:
+              r = json.load(open(path))
+              print("=====", os.path.basename(path), "finish:", r.get("finish_reason"), "tokens in/out:", r.get("input_tokens"), r.get("output_tokens"))
+              print("PROMPT (end):", r.get("prompt", "")[-1500:])
+              print("RESPONSE:", r.get("response", "")[:3000])
+          EOF
       - name: Keep the logs
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-logs
+          name: e2e-logs-${{ matrix.lecture }}
           path: ${{ runner.temp }}/explanations/**/*.log
           if-no-files-found: ignore
