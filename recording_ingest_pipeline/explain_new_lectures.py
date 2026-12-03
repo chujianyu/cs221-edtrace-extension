@@ -88,11 +88,14 @@ def run(lectures, lectures_repo, out, model, python=sys.executable, runner=subpr
                    "--backend", "endpoint", "--endpoint-model", model, "--out", str(Path(out) / lecture)]
         print(f"=== {lecture}: Alisha's qwen_selected pipeline on {model} ===", flush=True)
         result = runner(command, cwd=ROOT)
+        if result.returncode != 0:   # the model's answers vary; a second try resumes from the saved answers
+            print(f"=== {lecture}: retrying once ===", flush=True)
+            result = runner(command, cwd=ROOT)
         row = {"lecture": lecture, "minutes": round((time.monotonic() - started) / 60, 1)}
         if result.returncode != 0:
             log = Path(out) / lecture / f"{lecture}.log"   # where run_lectures sends the worker's output
             if log.exists():   # show the error in the workflow output, not only in the saved log
-                print(f"--- end of {log} ---\n" + "\n".join(log.read_text(errors="replace").splitlines()[-40:]), flush=True)
+                print(f"--- end of {log} ---\n" + "\n".join(log.read_text(errors="replace").splitlines()[-60:]), flush=True)
             rows.append({**row, "ok": False, "reason": f"generator exited {result.returncode} (end of its log is in the run output)"})
             continue
         attach = runner([python, str(ROOT / "recording_ingest_pipeline" / "attach_explanations.py"),

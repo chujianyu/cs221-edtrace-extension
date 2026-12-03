@@ -174,6 +174,17 @@ class EndpointBackendTest(unittest.TestCase):
         finally:
             endpoint.close()
 
+    def test_releasing_an_endpoint_runner_between_stages(self):
+        from explanations.local_pipeline import release
+        endpoint = Endpoint([])
+        try:
+            with self.env(endpoint):
+                runner = self.runner()
+            release(runner)   # the pipeline frees each stage's runner; there is no MLX cache to clear
+            self.assertIsNone(runner.tokenizer)
+        finally:
+            endpoint.close()
+
     def test_run_identity_records_the_endpoint_without_the_key(self):
         endpoint = Endpoint([])
         try:
