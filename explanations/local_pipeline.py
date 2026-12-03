@@ -203,7 +203,7 @@ def run_stages(generate, repair, evaluate, install):
 def release(runner):
     if hasattr(runner,'model'):runner.model=None;runner.tokenizer=None
     gc.collect()
-    if hasattr(runner,'mx'):runner.mx.clear_cache()
+    if getattr(runner,'mx',None) is not None:runner.mx.clear_cache()   # None with --backend endpoint (no MLX)
 
 
 def instruction(name):return (HOME/'prompts'/name).read_text()

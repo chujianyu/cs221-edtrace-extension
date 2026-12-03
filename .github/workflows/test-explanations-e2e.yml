@@ -1,0 +1,68 @@
+# TEMPORARY end-to-end test of the explanation step (branch test/explanations-e2e only; never merged).
+# Same setup and command as process-recordings.yml, for one real lecture, against the real course API.
+# Doesn't commit or open a PR; fails unless the mapping file ends up with a valid explanations table.
+name: test-explanations-e2e
+on:
+  push:
+    branches: [test/explanations-e2e]
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy scikit-learn
+      - name: Clone the lecture notes (full history, to find lecture-day versions)
+        run: git clone --filter=blob:none https://github.com/stanford-cs221/lectures "$RUNNER_TEMP/lectures"
+      # ---- identical to process-recordings.yml from here ----
+      - name: Set up Alisha's generator (the course API does the generating)
+        run: |
+          pip install -r explanations/requirements-local.txt huggingface-hub
+          python -m venv explanations/.cache/metrics-venv
+          explanations/.cache/metrics-venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+          explanations/.cache/metrics-venv/bin/pip install -r explanations/requirements-metrics.txt
+      - name: Cache tokenizers, the NLI model and the textbook library
+        uses: actions/cache@v4
+        with:
+          path: |
+            explanations/.cache/huggingface
+            explanations/.cache/textbooks
+          key: explanation-inputs-${{ hashFiles('explanations/local_pipeline.py', 'explanations/textbook_sources.py') }}
+      - name: Explanations for society
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'Qwen/Qwen3.5-9B' }}
+        run: |
+          python recording_ingest_pipeline/explain_new_lectures.py --setup \
+            --lectures society --lectures-repo "$RUNNER_TEMP/lectures" \
+            --out "$RUNNER_TEMP/explanations" --summary "$RUNNER_TEMP/explanations.md"
+      # ---- checks ----
+      - name: Check the result
+        if: always()
+        run: |
+          cat "$RUNNER_TEMP/explanations.md" || true
+          python - <<'EOF'
+          import json, sys
+          sys.path.insert(0, "recording_ingest_pipeline")
+          import export_mapping
+          for path in ("release/panopto/society.json", "extension/data/panopto/society.json"):
+              doc = json.load(open(path))
+              table = doc.get("explanations", [])
+              problems = export_mapping.validate(doc) + export_mapping.validate_explanations(table)
+              print(path, "explained lines:", len(table), "version:", doc.get("explanations_version"), "problems:", problems[:3])
+              assert table and not problems, "no valid explanations table"
+          print("sample:", json.dumps(table[:2], ensure_ascii=False)[:600])
+          EOF
+          git status --short | head -20
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-logs
+          path: ${{ runner.temp }}/explanations/**/*.log
+          if-no-files-found: ignore

@@ -92,7 +92,7 @@ def run(lectures, lectures_repo, out, model, python=sys.executable, runner=subpr
         if result.returncode != 0:
             log = Path(out) / lecture / f"{lecture}.log"   # where run_lectures sends the worker's output
             if log.exists():   # show the error in the workflow output, not only in the saved log
-                print(f"--- end of {log} ---\n" + "\n".join(log.read_text(errors="replace").splitlines()[-40:]), flush=True)
+                print(f"--- end of {log} ---\n" + "\n".join(log.read_text(errors="replace").splitlines()[-60:]), flush=True)
             rows.append({**row, "ok": False, "reason": f"generator exited {result.returncode} (end of its log is in the run output)"})
             continue
         attach = runner([python, str(ROOT / "recording_ingest_pipeline" / "attach_explanations.py"),
