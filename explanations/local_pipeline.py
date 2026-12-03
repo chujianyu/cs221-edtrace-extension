@@ -16,7 +16,7 @@ from pathlib import Path
 
 from .store import read_json, write_json, fingerprint, source_hash
 from .expert_evidence import target_context, retrieve_candidates, select_external
-from .local_teaching import (Deadline, LocalRunner, evidence_catalog, source_blocks,
+from .local_teaching import (Deadline, LocalRunner, endpoint_identity, evidence_catalog, source_blocks,
     checked_completion, decode_sources, validate_facts, validate_notes, compile_cards,
     review_markdown, usage_summary, LABELS)
 
@@ -325,6 +325,7 @@ def execute(args, runner_factory=LocalRunner):
         'implementation':implementation_identity(),'generation_minutes':args.generation_minutes,
         'repair_seconds':args.repair_seconds,'evaluation_seconds':args.evaluation_seconds,
         'install_full':not args.no_install,'install_method':getattr(args,'install_method','full'),'extension_data':str(args.extension_data.resolve())}
+    if endpoint_identity():identity['backend']=endpoint_identity()   # local runs keep their original identity
     if (out/'identity.json').exists():
         if not args.resume:raise ValueError('Existing output: use --resume with identical inputs/settings or a fresh --out')
         if read_json(out/'identity.json')!=identity:raise ValueError('Resume identity differs; use a new --out')
@@ -444,7 +445,8 @@ def execute(args, runner_factory=LocalRunner):
         if verified['inputs']['method']!=method or verified['inputs']['prepared_hash']!=fingerprint(prepared):
             raise ValueError('Installation input is not this full-transcript run')
         data=read_json(finals[method]/'explanations.json')
-        generator={'backend':'local_mlx','model':str(args.writer_path.resolve()),'identity':fingerprint(identity)}
+        generator=({'backend':'endpoint','model':identity['backend']['writer_model'],'identity':fingerprint(identity)}
+                   if 'backend' in identity else {'backend':'local_mlx','model':str(args.writer_path.resolve()),'identity':fingerprint(identity)})
         artifact=install_explanations(method,prepared,data['lines'],args.extension_data,out,generator)
         receipt={'status':'installed_unreviewed','artifact_id':artifact['artifact_id'],'lines':len(artifact['lines'])}
         write_json(out/'installation.json',receipt)
@@ -505,7 +507,8 @@ def evaluate_existing(args):
     if not args.no_install and 'full' in finals:
         cards=read_json(finals['full']/'explanations.json')['lines']
         artifact=install_full('full',prepared,cards,args.extension_data,out,
-                             {'backend':'local_mlx','model':identity['writer'],'identity':fingerprint(identity)})
+                             {'backend':'endpoint','model':identity['backend']['writer_model'],'identity':fingerprint(identity)}
+                             if 'backend' in identity else {'backend':'local_mlx','model':identity['writer'],'identity':fingerprint(identity)})
         installation={'method':'full','artifact_id':artifact['artifact_id'],'lines':len(cards),'status':'installed_unreviewed'}
         write_json(out/'installation.json',installation)
         installation['zip']=package_extension(out,args.extension_data.parent)

@@ -61,7 +61,23 @@ def main():
     p.add_argument('--out',type=Path);p.add_argument('--resume',action='store_true');p.add_argument('--dry-run',action='store_true');p.add_argument('--no-install',action='store_true')
     p.add_argument('--resources',type=Path,default=ROOT/'explanations/.cache/textbooks/registry.json')
     p.add_argument('--max-minutes',type=float,default=45);p.add_argument('--repair-seconds',type=float,default=300)
+    p.add_argument('--backend',choices=('local','endpoint'),default='local',
+                   help='local: MLX models on this Mac (default). endpoint: same prompts and checks, answered by an '
+                        'OpenAI-compatible endpoint (LLM_BASE_URL, LLM_API_KEY in the environment)')
+    p.add_argument('--endpoint-model',help='endpoint model for writing and repair (default: LLM_MODEL)')
+    p.add_argument('--endpoint-extractor-model',help='endpoint model for fact extraction and selection (default: the writing model)')
+    p.add_argument('--list-endpoint-models',action='store_true',help='list the models the endpoint serves and exit')
     a=p.parse_args();available=discover_lectures(ROOT)
+    if a.list_endpoint_models:
+        from .local_teaching import endpoint_models
+        print('\n'.join(endpoint_models()));return
+    if a.backend=='endpoint':
+        os.environ['EDTRACE_MODEL_BACKEND']='endpoint'   # read by LocalRunner in every worker process
+        if a.endpoint_model:os.environ['LLM_MODEL']=a.endpoint_model
+        if a.endpoint_extractor_model:os.environ['LLM_EXTRACTOR_MODEL']=a.endpoint_extractor_model
+        from .local_teaching import endpoint_settings
+        endpoint_settings()   # fail now, not inside a worker, if a setting is missing
+    else:os.environ.pop('EDTRACE_MODEL_BACKEND',None)
     if a.list:
         print('\n'.join(available));return
     if not (a.lecture or a.all_lectures):p.error('Choose --lecture NAME or --all-lectures')
@@ -75,6 +91,8 @@ def main():
     install=a.install_method if a.install_method!='auto' else ('full' if a.method in ('full','both') else 'qwen_selected')
     if a.method!='both' and install!=a.method and not a.no_install:p.error('Installation method must be generated')
     manifest={'lectures':lectures,'method':a.method,'install_method':install,'per_lecture_minutes':a.max_minutes,'runs':{}}
+    from .local_teaching import endpoint_identity
+    if endpoint_identity():manifest['backend']=endpoint_identity()
     registry=read_json(a.resources)
     from .textbook_sources import validate_registry
     validate_registry(registry)
@@ -106,14 +124,16 @@ def main():
         if a.resume and (run/'identity.json').exists():
             prior=read_json(run/'run.json') if (run/'run.json').exists() else {}
             from .local_pipeline import implementation_identity,EXTRACTOR,WRITER,METHODS
-            check_resume_identity(read_json(run/'identity.json'),{
+            expected={
                 'prepared':fingerprint(prepared),'book':fingerprint(book),
                 'methods':list(METHODS) if run_method=='both' else [run_method],
                 'implementation':implementation_identity(),'generation_minutes':30,
                 'repair_seconds':a.repair_seconds,'evaluation_seconds':2700,
                 'extractor':str(EXTRACTOR.resolve()),'writer':str(WRITER.resolve()),
                 'install_full':not a.no_install,'install_method':install,
-                'extension_data':str((ROOT/'extension/data').resolve())})
+                'extension_data':str((ROOT/'extension/data').resolve())}
+            if endpoint_identity():expected['backend']=endpoint_identity()
+            check_resume_identity(read_json(run/'identity.json'),expected)
             if prior.get('status','').startswith('complete'):
                 if not a.no_install and not a.dry_run:restore_saved_installation(ROOT,out,run,lecture)
                 manifest['runs'][lecture]={'status':prior['status'],'reused_complete_run':True};continue

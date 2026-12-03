@@ -1,7 +1,9 @@
 name: process-recordings
 
 # Runs the release pipeline when the maintainer button (or the add-lecture skill) adds a file to release/inbox/.
-# Results go to a branch with a PR in this repo for review. If a check fails, it opens an issue with the reasons.
+# Then writes explanations for lectures that have none, with Alisha's generator on the course API (LLM_API_KEY
+# secret; LLM_BASE_URL and LLM_MODEL variables are optional). Results go to a branch with a PR in this repo for
+# review. If a recording fails a check, it opens an issue with the reasons; a failed explanation is noted in the PR.
 # Sending the mapping files to the course repo is a separate, manual workflow (send-to-course-repo.yml), run after the
 # results PR here is merged.
 
@@ -18,6 +20,14 @@ on:
         description: "Reprocess recordings already in release/recordings.json"
         type: boolean
         default: false
+      explain:
+        description: 'Explanations: "missing" (lectures without notes), "none", or comma-separated lecture names'
+        type: string
+        default: missing
+
+concurrency:
+  group: process-recordings   # one run at a time: explanations can take up to ~45 minutes per lecture
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -27,6 +37,7 @@ permissions:
 jobs:
   process:
     runs-on: ubuntu-latest
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -42,6 +53,41 @@ jobs:
           python recording_ingest_pipeline/process_recordings.py release/inbox/*.json \
             --lectures-repo "$RUNNER_TEMP/lectures" --report "$RUNNER_TEMP/report.json" \
             ${{ inputs.redo && '--redo' || '' }}
+      - name: Which lectures need explanations
+        id: need
+        run: echo "lectures=$(python recording_ingest_pipeline/explain_new_lectures.py --list --lectures '${{ inputs.explain || 'missing' }}')" >> "$GITHUB_OUTPUT"
+      - name: Set up Alisha's generator (CPU only; the course API does the generating)
+        if: steps.need.outputs.lectures != ''
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r explanations/requirements-metrics.txt
+      - name: Cache tokenizers, the NLI model and the textbook library
+        if: steps.need.outputs.lectures != ''
+        uses: actions/cache@v4
+        with:
+          path: |
+            explanations/.cache/huggingface
+            explanations/.cache/textbooks
+          key: explanation-inputs-${{ hashFiles('explanations/local_pipeline.py', 'explanations/textbook_sources.py') }}
+      - name: Explanations for lectures without notes
+        id: explain
+        if: steps.need.outputs.lectures != ''
+        continue-on-error: true
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'Qwen/Qwen3.5-9B' }}
+        run: |
+          python recording_ingest_pipeline/explain_new_lectures.py --setup \
+            --lectures '${{ steps.need.outputs.lectures }}' --lectures-repo "$RUNNER_TEMP/lectures" \
+            --out "$RUNNER_TEMP/explanations" --summary "$RUNNER_TEMP/explanations.md"
+      - name: Keep the explanation logs
+        if: always() && steps.need.outputs.lectures != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: explanation-runs
+          path: ${{ runner.temp }}/explanations/*/*.log
+          if-no-files-found: ignore
       - name: Open an issue if any recording failed its checks
         if: steps.run.outcome == 'failure'
         env:
@@ -68,19 +114,24 @@ jobs:
           git config user.email "release-pipeline@users.noreply.github.com"
           git checkout -b "$branch"
           git add release extension/data alignment/data
-          git commit -m "Add mapping files for new recordings"
+          git commit -m "Add mapping files and explanations for new recordings"
           git push origin "$branch"
           python - <<'EOF' > "$RUNNER_TEMP/pr.md"
           import json, os
-          r = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "report.json")))
-          print("New recordings processed by the release pipeline.\n")
+          temp = os.environ["RUNNER_TEMP"]
+          r = json.load(open(os.path.join(temp, "report.json")))
+          print("Results of the release pipeline.\n")
           for p in r["processed"]:
               print(f"- **{p['title']}**: " + ", ".join(f"{n} ({k} lines)" for n, k in p["lines"].items()))
               for w in p["warnings"]:
                   print(f"  - ⚠️ {w}")
+          if not r["processed"]:
+              print("No new recordings.")
+          if os.path.exists(os.path.join(temp, "explanations.md")):
+              print(open(os.path.join(temp, "explanations.md")).read())
           EOF
           # PR back into the branch that received the inbox file (main normally; a feature branch when testing)
-          gh pr create --base "${{ github.ref_name }}" --head "$branch" --title "Mapping files for new recordings" --body-file "$RUNNER_TEMP/pr.md"
+          gh pr create --base "${{ github.ref_name }}" --head "$branch" --title "Mapping files and explanations for new recordings" --body-file "$RUNNER_TEMP/pr.md"
       - name: Fail the run if any recording failed
         if: steps.run.outcome == 'failure'
         run: exit 1

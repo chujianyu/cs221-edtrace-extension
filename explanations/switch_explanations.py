@@ -99,7 +99,8 @@ def switch(method,lectures,*,root=ROOT,release=DEFAULT_RELEASE,run=None,out=None
             old=out/'staged-data/explanations'/destination.name;old.parent.mkdir(parents=True,exist_ok=True);old.write_bytes(before)
         legacy=root/'extension/data'/f'{lecture}.json'
         if legacy.exists():shutil.copy2(legacy,out/'staged-data'/legacy.name)
-        generator={'backend':'local_mlx','model':identity['writer'],'identity':fingerprint(identity)}
+        generator=({'backend':'endpoint','model':identity['backend']['writer_model'],'identity':fingerprint(identity)}
+                   if 'backend' in identity else {'backend':'local_mlx','model':identity['writer'],'identity':fingerprint(identity)})
         artifact=install_explanations(method,prepared,cards,out/'staged-data',out/'exports'/lecture,generator)
         staged[lecture]=(out/'exports'/lecture/'bundle'/f'{lecture}.json').read_bytes()
         details[lecture]={'run':str(source),'artifact_id':artifact['artifact_id'],'lines':len(cards)}

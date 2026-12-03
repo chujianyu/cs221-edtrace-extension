@@ -75,6 +75,27 @@ longer bootstraps from historical experiment outputs. Archived scripts are
 historical snapshots, not supported entry points. The installed extension and
 final release reports are retained.
 
+## Run the same pipeline on the course API (optional)
+
+`--backend endpoint` keeps every stage, prompt, check, repair, textbook evidence and
+receipt, but sends the model calls to an OpenAI-compatible endpoint instead of the local
+MLX models. Run it on the same Mac setup: the pinned local tokenizers still format and
+count prompts, and the textbook registry stays local. The default stays `--backend local`.
+
+```sh
+export LLM_BASE_URL=https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1
+export LLM_API_KEY=...          # the course key; never commit it
+# Which models the endpoint serves:
+explanations/.cache/local-expert-venv/bin/python -m explanations.run_lectures --list-endpoint-models
+# One lecture; --endpoint-extractor-model defaults to the writing model:
+HF_HUB_OFFLINE=1 explanations/.cache/local-expert-venv/bin/python -m explanations.run_lectures --lecture society --source live --method qwen_selected --install-method qwen_selected --backend endpoint --endpoint-model MODEL
+```
+
+Endpoint answers are cached and resumable like local ones but never mixed with them:
+their receipts carry the endpoint model, and a run's identity records the backend
+(never the key). Installed bundles name the endpoint model as their generator, so
+`attach_explanations.py` labels the mapping files with it.
+
 ## Switch saved explanations
 
 Use one extension folder. These commands replace saved sidecars in the repository's
