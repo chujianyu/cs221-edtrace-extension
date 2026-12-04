@@ -1,0 +1,75 @@
+{
+  "input_hash": "73a1bc494e8b8c695ca7402e8c97cfd63ae780f63dc10fccd5dc6f422fd571f9",
+  "units_hash": "4559bcca25d90025141a5b8053b106343649d3356066263a6819f87e49241ce5",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A* modifies edge costs by adding the difference in heuristic values between successor and current states. This transforms the search into a UCS problem where the total path cost shifts by a constant, preserving the optimal path order.",
+      "sources": [
+        "C:399-437",
+        "P:c0366,c0367,c0368,c0369",
+        "P:c0544,c0545,c0546,c0547"
+      ],
+      "generator_heading": "Modified Edge Costs",
+      "id": "ucs_astar_s10:ua64da2ce99b3b238"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The proof shows that summing modified costs results in a telescoping sum where intermediate heuristic terms cancel. The total cost equals the original path cost plus the heuristic at the end state minus the heuristic at the start state.",
+      "sources": [
+        "C:399-437",
+        "P:c0550,c0551,c0552,c0553",
+        "P:c0554,c0555,c0556,c0557"
+      ],
+      "generator_heading": "Telescoping Sum Proof",
+      "id": "ucs_astar_s10:uce896e242853d1da"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "While UCS explores states based solely on past cost, A* explores states where PastCost(s) + h(s) is minimized. A* explores fewer states because it incorporates future cost estimates into the priority ordering.",
+      "sources": [
+        "C:399-437",
+        "P:c0706,c0707,c0708,c0709"
+      ],
+      "generator_heading": "A* vs UCS Efficiency",
+      "id": "ucs_astar_s10:u9237e4fc1347df36"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Consistency ensures modified edge costs remain non-negative, allowing UCS to function correctly. Without consistency, negative edge weights could invalidate the greedy selection of the minimum cost path in the modified graph.",
+      "sources": [
+        "C:399-437",
+        "P:c0504,c0505,c0506,c0507",
+        "P:c0706,c0707,c0708,c0709"
+      ],
+      "generator_heading": "Consistency Requirement",
+      "id": "ucs_astar_s10:u34e42ddef4b48c69"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "If the heuristic h(s) is zero, A* behaves identically to UCS. Conversely, if h(s) equals the exact future cost, A* explores only the states lying strictly on the minimum cost path to the goal.",
+      "sources": [
+        "C:399-437",
+        "L:c0705"
+      ],
+      "generator_heading": "Heuristic Impact on Search",
+      "id": "ucs_astar_s10:u11f898199b4eff07"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The algorithm maintains a frontier as a priority queue ordered by the sum of past cost and heuristic. This structure allows efficient retrieval of the state with the lowest estimated total cost for expansion.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "L:c0365"
+      ],
+      "generator_heading": "Frontier Data Structure",
+      "id": "ucs_astar_s10:ud71f25e055942537"
+    }
+  ]
+}

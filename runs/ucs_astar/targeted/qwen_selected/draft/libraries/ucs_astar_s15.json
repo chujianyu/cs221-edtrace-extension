@@ -1,0 +1,74 @@
+{
+  "input_hash": "510a18f101938b0cdb929b92ba7c898dc0a08fd0555e3a0dec8ee618645d7375",
+  "units_hash": "2d8ff4bcc2ee819ae7c82007fcc4260599b7f964d7d45da1c2861a1caa6a6c69",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Relaxation modifies a problem by reducing action costs from infinity to finite values, effectively removing constraints like walls. This structured reduction allows for closed-form solutions and fewer states in the search space.",
+      "sources": [
+        "C:610-663",
+        "P:c0600,c0601,c0602,c0603",
+        "P:c0686,c0687,c0688,c0689"
+      ],
+      "generator_heading": "Relaxation Principle",
+      "id": "ucs_astar_s15:ue2d61ef8ddff8e04"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The future cost of a relaxed problem, h(s), satisfies h(s) ≤ Cost(s,a) + h(Succ(s,a)). This inequality proves that the heuristic is consistent, ensuring A* expands nodes in non-decreasing order of estimated total cost.",
+      "sources": [
+        "C:610-663",
+        "P:c0686,c0687,c0688,c0689"
+      ],
+      "generator_heading": "Consistent Heuristic Proof",
+      "id": "ucs_astar_s15:uaef521d96f72b8e2"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Multiple consistent heuristics can be combined by taking their maximum: h(s) = max(h1(s), h2(s)). This operation preserves consistency, allowing the algorithm to leverage domain knowledge from different relaxed problem variations simultaneously.",
+      "sources": [
+        "C:610-663",
+        "P:c0716,c0717,c0718,c0719",
+        "P:c0718,c0719,c0720,c0721"
+      ],
+      "generator_heading": "Heuristic Combination",
+      "id": "ucs_astar_s15:ua2056db16112ca18"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Removing constraints in a structured way reduces the number of states and enables closed-form solutions. This design solves the problem of intractable search spaces by breaking hard problems into easier, independent subproblems.",
+      "sources": [
+        "C:610-663",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "generator_heading": "Structured Relaxation Benefits",
+      "id": "ucs_astar_s15:u5b75e3b18e8669b3"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "A relaxed problem is not automatically easier to solve; costs must be reduced in a structured way to enable closed-form solutions or state reduction. Poorly chosen relaxations may fail to simplify the search sufficiently.",
+      "sources": [
+        "C:610-663",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "generator_heading": "Relaxation Difficulty",
+      "id": "ucs_astar_s15:u34eeaf9c08ccbf7d"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The frontier acts as a priority queue ordered by estimated cost f, allowing the algorithm to easily find the minimum cost path to any state. This data structure ensures the most promising partial paths are explored first.",
+      "sources": [
+        "E:aima-p4-0",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Priority Queue Frontier",
+      "id": "ucs_astar_s15:u253cedc963e3cd84"
+    }
+  ]
+}

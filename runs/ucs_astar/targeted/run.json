@@ -1,0 +1,1321 @@
+{
+  "status": "complete",
+  "evaluation": {
+    "coverage": {
+      "evaluation": {
+        "judged": 651,
+        "total": 651
+      }
+    },
+    "status": "complete",
+    "results": "/home/runner/work/_temp/explanations/ucs_astar/ucs_astar/metrics/metrics.json"
+  },
+  "installation": {
+    "status": "installed_unreviewed",
+    "artifact_id": "f5b7c5ba70d2cc9c431b475009a1e95b2149950c835c4f2d212cabde641f9812",
+    "lines": 651,
+    "zip": "/home/runner/work/_temp/explanations/ucs_astar/ucs_astar/extension.zip"
+  },
+  "wall_seconds": 836.6401752329999,
+  "api_cost_usd": 0,
+  "usage": {
+    "preparation": {
+      "fully_uncached": true,
+      "fresh_tokens": {
+        "input_tokens": 51856,
+        "output_tokens": 316
+      },
+      "reused_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "fresh_call_seconds": 9.283315300000027
+    },
+    "qwen_selected_generation": {
+      "fully_uncached": true,
+      "fresh_tokens": {
+        "input_tokens": 67541,
+        "output_tokens": 11300
+      },
+      "reused_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "fresh_call_seconds": 95.89446441999974
+    },
+    "qwen_selected_repair": {
+      "source": "/home/runner/work/_temp/explanations/ucs_astar/ucs_astar/qwen_selected/draft",
+      "source_artifact_hash": "06d844f482015b2bd7d6d4be64f1a25f952aab9c1bd6d7ca188a6cd3eb89bba0",
+      "budget_seconds": 300.0,
+      "api_cost_usd": 0,
+      "timed_out": false,
+      "errors": [
+        {
+          "phase": "repair_validation",
+          "unit": 30,
+          "error": "A no-op replacement cannot resolve a finding"
+        }
+      ],
+      "applied_unit_ids": [
+        "ucs_astar_s00:u68246aca2e979370",
+        "ucs_astar_s02:u3b8f2db93fc317a2",
+        "ucs_astar_s05:u0763efb4960e9f48",
+        "ucs_astar_s14:u76c3e4680a0519a7",
+        "ucs_astar_s17:u29fbf56b72487fc8"
+      ],
+      "changes": [
+        {
+          "unit_id": "ucs_astar_s00:u68246aca2e979370",
+          "action": "replace",
+          "before": {
+            "focus": "tradeoff",
+            "label": "Trade-off",
+            "text": "Both UCS and A* require non-negative action costs. If negative costs exist, the algorithms may fail to terminate or find optimal solutions, as the priority queue ordering becomes invalid.",
+            "sources": [
+              "C:1-61",
+              "P:c0084,c0085,c0086,c0087"
+            ],
+            "generator_heading": "Non-Negative Cost Assumption",
+            "id": "ucs_astar_s00:u68246aca2e979370"
+          },
+          "after": {
+            "focus": "tradeoff",
+            "label": "Trade-off",
+            "text": "Both UCS and A* require non-negative action costs. If negative costs exist, the priority queue ordering becomes invalid, causing algorithms to fail to terminate or find optimal solutions.",
+            "sources": [
+              "C:1-61",
+              "P:c0084,c0085,c0086,c0087"
+            ],
+            "generator_heading": "Non-Negative Cost Assumption",
+            "id": "ucs_astar_s00:u68246aca2e979370"
+          }
+        },
+        {
+          "unit_id": "ucs_astar_s02:u3b8f2db93fc317a2",
+          "action": "replace",
+          "before": {
+            "focus": "example",
+            "label": "Example",
+            "text": "The GridSearchProblem initializes with rows, removing spaces for readability. It locates the start state 'S' and defines successors as adjacent non-obstacle cells with uniform cost.",
+            "sources": [
+              "C:82-143",
+              "O:ucs_astar_s02"
+            ],
+            "generator_heading": "Grid Search Setup",
+            "id": "ucs_astar_s02:u3b8f2db93fc317a2"
+          },
+          "after": {
+            "focus": "example",
+            "label": "Mechanism",
+            "text": "UCS computes past costs in non-decreasing order using a priority queue. It guarantees the minimum cost solution if edge costs are non-negative, even in graphs with cycles.",
+            "sources": [
+              "P:c0322,c0323,c0324,c0325",
+              "P:c0324,c0325,c0326,c0327",
+              "P:c0722,c0723,c0724,c0725"
+            ],
+            "generator_heading": "Grid Search Setup",
+            "id": "ucs_astar_s02:u3b8f2db93fc317a2"
+          }
+        },
+        {
+          "unit_id": "ucs_astar_s05:u0763efb4960e9f48",
+          "action": "replace",
+          "before": {
+            "focus": "mechanism",
+            "label": "Mechanism",
+            "text": "The algorithm handles outdated entries by marking them with a special DONE value. When removing the minimum, the code skips any entry where the stored priority equals DONE, ensuring only current best paths are processed.",
+            "sources": [
+              "C:224-265",
+              "O:ucs_astar_s05"
+            ],
+            "generator_heading": "Lazy Deletion via DONE Flag",
+            "id": "ucs_astar_s05:u0763efb4960e9f48"
+          },
+          "after": {
+            "focus": "mechanism",
+            "label": "Mechanism",
+            "text": "The algorithm marks popped items as DONE immediately (line 254) to prevent reprocessing, not just when removing the minimum.",
+            "sources": [
+              "E:aima-p5-80"
+            ],
+            "generator_heading": "Lazy Deletion via DONE Flag",
+            "id": "ucs_astar_s05:u0763efb4960e9f48"
+          }
+        },
+        {
+          "unit_id": "ucs_astar_s14:u76c3e4680a0519a7",
+          "action": "replace",
+          "before": {
+            "focus": "mechanism",
+            "label": "Mechanism",
+            "text": "If the relaxed problem contains cycles, dynamic programming fails. Instead, run Uniform Cost Search on a reversed version of the relaxed problem to compute past costs, which correspond to future costs in the original direction.",
+            "sources": [
+              "C:557-613",
+              "P:c0084,c0085,c0086,c0087"
+            ],
+            "generator_heading": "Handling Cycles in Relaxed Problems",
+            "id": "ucs_astar_s14:u76c3e4680a0519a7"
+          },
+          "after": {
+            "focus": "mechanism",
+            "label": "Mechanism",
+            "text": "If the relaxed problem contains cycles, dynamic programming fails. Instead, run Uniform Cost Search on a reversed version of the relaxed problem to compute past costs, which correspond to future costs in the original direction.",
+            "sources": [
+              "P:c0664,c0665,c0666,c0667"
+            ],
+            "generator_heading": "Handling Cycles in Relaxed Problems",
+            "id": "ucs_astar_s14:u76c3e4680a0519a7"
+          }
+        },
+        {
+          "unit_id": "ucs_astar_s17:u29fbf56b72487fc8",
+          "action": "replace",
+          "before": {
+            "focus": "comparison",
+            "label": "Contrast",
+            "text": "While BFS uses a FIFO queue for unweighted graphs, UCS uses a priority queue ordered by path cost, making it equivalent to Dijkstra's algorithm for weighted graphs.",
+            "sources": [
+              "E:aima-p5-0",
+              "P:c0020,c0021,c0022,c0023"
+            ],
+            "generator_heading": "UCS vs. Breadth-First Search",
+            "id": "ucs_astar_s17:u29fbf56b72487fc8"
+          },
+          "after": {
+            "focus": "comparison",
+            "label": "Contrast",
+            "text": "While BFS uses a FIFO queue for unweighted graphs, UCS uses a priority queue ordered by path cost, equivalent to Dijkstra's algorithm for weighted graphs with non-negative edge costs.",
+            "sources": [
+              "E:aima-p5-0",
+              "L:c0326"
+            ],
+            "generator_heading": "UCS vs. Breadth-First Search",
+            "id": "ucs_astar_s17:u29fbf56b72487fc8"
+          }
+        }
+      ],
+      "verification": [
+        {
+          "unit": 4,
+          "supported": true,
+          "resolved": true,
+          "reason": "Edit correctly cites source 6 for non-negative costs and fixes the logical contradiction in the original text."
+        },
+        {
+          "unit": 17,
+          "supported": true,
+          "resolved": true,
+          "reason": "Edit correctly adds non-negative cost requirement and cycle handling, resolving the flagged omission."
+        },
+        {
+          "unit": 33,
+          "supported": true,
+          "resolved": true,
+          "reason": "Edit correctly identifies immediate DONE marking in line 254 as the fix for reprocessing."
+        },
+        {
+          "unit": 88,
+          "supported": true,
+          "resolved": true,
+          "reason": "Source confirms DP fails with cycles; edit correctly proposes UCS on reversed graph as solution."
+        },
+        {
+          "unit": 109,
+          "supported": true,
+          "resolved": true,
+          "reason": "Edit adds non-negative cost constraint, fixing unsupported optimality claim per sources 6,7."
+        }
+      ],
+      "source_checked_core_unit_ids": [],
+      "target_review_scope": "Model packets show representative target examples; unit checks do not certify relevance for every binding.",
+      "repair_implementation": "21012ecc1fc5891a870cc6ce57fe7e483ff8706e142395bbf20a38a02faeb238",
+      "limit": "Model review is an automatic proxy, not a proof of semantic correctness.",
+      "audit_retries": [
+        {
+          "error": "Expecting ',' delimiter: line 1 column 401 (char 400)",
+          "units": 6
+        }
+      ],
+      "model_reviewed_unit_ids": [
+        "ucs_astar_s00:u1398127072d8d81c",
+        "ucs_astar_s00:u92efa669a33a30c7",
+        "ucs_astar_s00:u3c5bd8e6977b2fd8",
+        "ucs_astar_s00:u6759880e88e414d1",
+        "ucs_astar_s00:u68246aca2e979370",
+        "ucs_astar_s00:ud6d275aaff4193e1",
+        "ucs_astar_s00:ue28fa9eca40d7477",
+        "ucs_astar_s01:udac2e2dc787c5b49",
+        "ucs_astar_s01:u5a6d586bbaded66f",
+        "ucs_astar_s01:u6d3bef8dc317201f",
+        "ucs_astar_s01:u680f846f76d8e8c8",
+        "ucs_astar_s02:u91174c12ea6a60ff",
+        "ucs_astar_s02:u8338f23f6f0125c1",
+        "ucs_astar_s02:u0ccb214072e11739",
+        "ucs_astar_s02:u6082eeeedfcece10",
+        "ucs_astar_s02:u5c01add971132a48",
+        "ucs_astar_s02:u78d6cf72950912e4",
+        "ucs_astar_s02:u3b8f2db93fc317a2",
+        "ucs_astar_s03:ud68377d543b75843",
+        "ucs_astar_s03:u3f1820124a49949a",
+        "ucs_astar_s03:u8ca6ecb9a602be0b",
+        "ucs_astar_s03:u010693a7d9a99fec",
+        "ucs_astar_s03:u1ea51c46a11599f0",
+        "ucs_astar_s03:u646607e11c5de9c0",
+        "ucs_astar_s03:ubad7a18b7d87ecbe",
+        "ucs_astar_s04:u72d50ac090b2a18a",
+        "ucs_astar_s04:u5e8a09a0585e7644",
+        "ucs_astar_s04:ucf74e18a68f70b83",
+        "ucs_astar_s04:u9e11881fe2364124",
+        "ucs_astar_s04:u57c03df551ee4209",
+        "ucs_astar_s04:uf10076933383aed8",
+        "ucs_astar_s04:ud606d2a42162ab58",
+        "ucs_astar_s05:ueca7c2c62ef9c134",
+        "ucs_astar_s05:u0763efb4960e9f48",
+        "ucs_astar_s05:u34d65cc2b47b0383",
+        "ucs_astar_s05:ud2a90ce264819e2c",
+        "ucs_astar_s05:u377a8c7be8bfff23",
+        "ucs_astar_s05:ud4831a67dc99280a",
+        "ucs_astar_s06:u58c4f25cf1981d79",
+        "ucs_astar_s06:uaca6d96d6fbdb1c5",
+        "ucs_astar_s06:ue03db2c5965d3969",
+        "ucs_astar_s06:u4f46f4f4187909f0",
+        "ucs_astar_s06:uf577ec2c1112d8bc",
+        "ucs_astar_s06:u4ce2f6ab95d5e9b3",
+        "ucs_astar_s07:u4d909e9cf5042a1a",
+        "ucs_astar_s07:ubd1daff58fde5ab7",
+        "ucs_astar_s07:u721c0d74d7609cb5",
+        "ucs_astar_s07:u53d8f10796f0dd06",
+        "ucs_astar_s07:u00e7fbcd12f3cc1a",
+        "ucs_astar_s07:uace20c15dacb343d",
+        "ucs_astar_s08:u1354ef5f0053b6bf",
+        "ucs_astar_s08:ufce6092222621961",
+        "ucs_astar_s08:u36956e7deb6ae4e9",
+        "ucs_astar_s08:ua3c354e44b42e04a",
+        "ucs_astar_s08:ub4a44df77f3de31a",
+        "ucs_astar_s08:u102e7e717a9c0283",
+        "ucs_astar_s09:uf57997ffdeb506e0",
+        "ucs_astar_s09:u987b5ea13c92e0da",
+        "ucs_astar_s09:u6f6777b70d7ce2c8",
+        "ucs_astar_s09:uf12edb3c90f90472",
+        "ucs_astar_s09:uafedfe711c4ef21b",
+        "ucs_astar_s09:uc1a5f23fc7683c7b",
+        "ucs_astar_s10:ua64da2ce99b3b238",
+        "ucs_astar_s10:uce896e242853d1da",
+        "ucs_astar_s10:u9237e4fc1347df36",
+        "ucs_astar_s10:u34e42ddef4b48c69",
+        "ucs_astar_s10:u11f898199b4eff07",
+        "ucs_astar_s10:ud71f25e055942537",
+        "ucs_astar_s11:ub8249d3ca5df6422",
+        "ucs_astar_s11:u1b1800ea8eea5f31",
+        "ucs_astar_s11:u60cba124e4262081",
+        "ucs_astar_s11:u179b19eeaa72f559",
+        "ucs_astar_s11:u854f829551f0227c",
+        "ucs_astar_s11:ueaec50632065daa2",
+        "ucs_astar_s12:ue530e286f5ebdea3",
+        "ucs_astar_s12:u080c63498e171fea",
+        "ucs_astar_s12:u053aff6796707cea",
+        "ucs_astar_s12:uc09616760f716902",
+        "ucs_astar_s12:u23525908a3ef91fd",
+        "ucs_astar_s12:u379c058800833cb1",
+        "ucs_astar_s13:uaffebb5c5e4384e9",
+        "ucs_astar_s13:u0d4f4bbfb9f82d42",
+        "ucs_astar_s13:u71239bbc1f0dfbee",
+        "ucs_astar_s13:u3f0062b8744d4206",
+        "ucs_astar_s14:u5009a64e325e4d0c",
+        "ucs_astar_s14:u5bf283836cb5bff1",
+        "ucs_astar_s14:u45a5220911a638db",
+        "ucs_astar_s14:u07c7e92f166ff6a8",
+        "ucs_astar_s14:u76c3e4680a0519a7",
+        "ucs_astar_s14:uc80235b088865925",
+        "ucs_astar_s14:u6c9fe63cf8f0f7b9",
+        "ucs_astar_s15:ue2d61ef8ddff8e04",
+        "ucs_astar_s15:uaef521d96f72b8e2",
+        "ucs_astar_s15:ua2056db16112ca18",
+        "ucs_astar_s15:u5b75e3b18e8669b3",
+        "ucs_astar_s15:u34eeaf9c08ccbf7d",
+        "ucs_astar_s15:u253cedc963e3cd84",
+        "ucs_astar_s16:u4fc39bc5e4a559e4",
+        "ucs_astar_s16:u617e78f7484f00d9",
+        "ucs_astar_s16:ue9b18f45118ec70c",
+        "ucs_astar_s16:ueba7dce308cabe5a",
+        "ucs_astar_s16:u4149ffba2d29a905",
+        "ucs_astar_s16:u0da854329cf8290b",
+        "ucs_astar_s17:uaf8a597d1e784dba",
+        "ucs_astar_s17:u73c48d2636c6f144",
+        "ucs_astar_s17:u6a7f626e94f18ad5",
+        "ucs_astar_s17:ufd77c08a50a5e54b",
+        "ucs_astar_s17:u0cb96406930c0e2a",
+        "ucs_astar_s17:ud9287466578cc95f",
+        "ucs_astar_s17:u29fbf56b72487fc8",
+        "ucs_astar_s18:uad6a69be4ccd7504",
+        "ucs_astar_s18:u4aa048fa69e89997",
+        "ucs_astar_s18:u68df5a0900cddfda",
+        "ucs_astar_s18:u3e7b2555404a0a2f",
+        "ucs_astar_s18:u771416415934d53c",
+        "ucs_astar_s18:u327e252dc2c2040f"
+      ],
+      "findings": [
+        {
+          "unit": 4,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source (index 6) states costs must be non-negative, but unit text claims 'negative costs exist' as the failure condition, creating a logical contradiction.",
+          "sources": [
+            6
+          ],
+          "unit_id": "ucs_astar_s00:u68246aca2e979370",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 17,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source states UCS requires non-negative costs, but unit claims it handles cycles without this qualification.",
+          "sources": [
+            1,
+            7,
+            8,
+            10
+          ],
+          "unit_id": "ucs_astar_s02:u3b8f2db93fc317a2",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087",
+            "P:c0322,c0323,c0324,c0325",
+            "P:c0324,c0325,c0326,c0327",
+            "P:c0722,c0723,c0724,c0725"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 19,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Unit claims UCS uses a priority queue for the frontier, but source evidence (index 6, line 170) only defines the frontier conceptually without explicitly stating the data structure implementation.",
+          "sources": [
+            6
+          ],
+          "unit_id": "ucs_astar_s03:u3f1820124a49949a",
+          "source_ids": [
+            "C:140-182"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 22,
+          "category": "unsupported",
+          "severity": "low",
+          "reason": "Unit contrasts A* with UCS by mentioning modified costs, but source evidence (index 6, line 179) does not explicitly describe the heuristic modification mechanism, only the cost field.",
+          "sources": [
+            6
+          ],
+          "unit_id": "ucs_astar_s03:u1ea51c46a11599f0",
+          "source_ids": [
+            "C:140-182"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 24,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Source defines Frontier as 'seen but trying to figure out best way'; unit text matches but lacks explicit mention of priority queue ordering mechanism present in source.",
+          "sources": [
+            6
+          ],
+          "unit_id": "ucs_astar_s03:ubad7a18b7d87ecbe",
+          "source_ids": [
+            "C:140-182"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 30,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source states non-negative costs; unit claims negative costs break invariant. Contradiction.",
+          "sources": [
+            2,
+            6,
+            7,
+            10
+          ],
+          "unit_id": "ucs_astar_s04:uf10076933383aed8",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087",
+            "P:c0722,c0723,c0724,c0725",
+            "L:c0263",
+            "C:179-227"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 31,
+          "category": "precision",
+          "severity": "low",
+          "reason": "Example assumes specific costs (1, 100) not present in source code; code handles arbitrary costs.",
+          "sources": [
+            4
+          ],
+          "unit_id": "ucs_astar_s04:ud606d2a42162ab58",
+          "source_ids": [
+            "C:179-227"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 33,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Code marks popped items as DONE immediately (line 254) to prevent reprocessing, not just when removing the minimum.",
+          "sources": [
+            5
+          ],
+          "unit_id": "ucs_astar_s05:u0763efb4960e9f48",
+          "source_ids": [
+            "E:aima-p5-80"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 32,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "States are removed from the priority dictionary (line 254) upon popping, contradicting the claim that the queue stores all states.",
+          "sources": [
+            5
+          ],
+          "unit_id": "ucs_astar_s05:ueca7c2c62ef9c134",
+          "source_ids": [
+            "E:aima-p5-80"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 37,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "The old entry remains in the heap but is removed from the priority dictionary (line 254), not just ignored.",
+          "sources": [
+            5
+          ],
+          "unit_id": "ucs_astar_s05:ud4831a67dc99280a",
+          "source_ids": [
+            "E:aima-p5-80"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 88,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source states DP fails with cycles; unit claims reversed problem solves this without specifying cycle handling in reversed graph.",
+          "sources": [
+            3
+          ],
+          "unit_id": "ucs_astar_s14:u76c3e4680a0519a7",
+          "source_ids": [
+            "P:c0664,c0665,c0666,c0667"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 109,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Claims UCS is equivalent to Dijkstra's algorithm without specifying the non-negative edge cost constraint required for optimality.",
+          "sources": [
+            6,
+            7
+          ],
+          "unit_id": "ucs_astar_s17:u29fbf56b72487fc8",
+          "source_ids": [
+            "E:aima-p5-0",
+            "L:c0326"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 109,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "States that UCS uses a priority queue ordered by path cost but omits the explicit handling of cycles via the reached set in the provided code.",
+          "sources": [
+            6,
+            7
+          ],
+          "unit_id": "ucs_astar_s17:u29fbf56b72487fc8",
+          "source_ids": [
+            "E:aima-p5-0",
+            "L:c0326"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 109,
+          "category": "unsupported",
+          "severity": "low",
+          "reason": "Asserts UCS guarantees minimum cost solution without explicitly stating the non-negative cost assumption in the unit text.",
+          "sources": [
+            2,
+            7
+          ],
+          "unit_id": "ucs_astar_s17:u29fbf56b72487fc8",
+          "source_ids": [
+            "P:c0322,c0323,c0324,c0325",
+            "L:c0326"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 110,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Source code checks frontier.priorities membership, not queue emptiness, for state classification.",
+          "sources": [
+            6
+          ],
+          "unit_id": "ucs_astar_s18:uad6a69be4ccd7504",
+          "source_ids": [
+            "C:745-802"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 113,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Lecture transcript claims costs must be negative; source code and theory require non-negative costs.",
+          "sources": [
+            3
+          ],
+          "unit_id": "ucs_astar_s18:u3e7b2555404a0a2f",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 115,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Lecture transcript claims costs must be negative; source code and theory require non-negative costs.",
+          "sources": [
+            3
+          ],
+          "unit_id": "ucs_astar_s18:u327e252dc2c2040f",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 115,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Algorithm handles cycles only if costs are non-negative; transcript omits this critical condition.",
+          "sources": [
+            3
+          ],
+          "unit_id": "ucs_astar_s18:u327e252dc2c2040f",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 115,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Algorithm handles cycles only if costs are non-negative; transcript omits this critical condition.",
+          "sources": [
+            3
+          ],
+          "unit_id": "ucs_astar_s18:u327e252dc2c2040f",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "open_findings": [
+        {
+          "unit": 19,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Unit claims UCS uses a priority queue for the frontier, but source evidence (index 6, line 170) only defines the frontier conceptually without explicitly stating the data structure implementation.",
+          "sources": [
+            6
+          ],
+          "unit_id": "ucs_astar_s03:u3f1820124a49949a",
+          "source_ids": [
+            "C:140-182"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 22,
+          "category": "unsupported",
+          "severity": "low",
+          "reason": "Unit contrasts A* with UCS by mentioning modified costs, but source evidence (index 6, line 179) does not explicitly describe the heuristic modification mechanism, only the cost field.",
+          "sources": [
+            6
+          ],
+          "unit_id": "ucs_astar_s03:u1ea51c46a11599f0",
+          "source_ids": [
+            "C:140-182"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 24,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Source defines Frontier as 'seen but trying to figure out best way'; unit text matches but lacks explicit mention of priority queue ordering mechanism present in source.",
+          "sources": [
+            6
+          ],
+          "unit_id": "ucs_astar_s03:ubad7a18b7d87ecbe",
+          "source_ids": [
+            "C:140-182"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 30,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source states non-negative costs; unit claims negative costs break invariant. Contradiction.",
+          "sources": [
+            2,
+            6,
+            7,
+            10
+          ],
+          "unit_id": "ucs_astar_s04:uf10076933383aed8",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087",
+            "P:c0722,c0723,c0724,c0725",
+            "L:c0263",
+            "C:179-227"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 31,
+          "category": "precision",
+          "severity": "low",
+          "reason": "Example assumes specific costs (1, 100) not present in source code; code handles arbitrary costs.",
+          "sources": [
+            4
+          ],
+          "unit_id": "ucs_astar_s04:ud606d2a42162ab58",
+          "source_ids": [
+            "C:179-227"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 32,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "States are removed from the priority dictionary (line 254) upon popping, contradicting the claim that the queue stores all states.",
+          "sources": [
+            5
+          ],
+          "unit_id": "ucs_astar_s05:ueca7c2c62ef9c134",
+          "source_ids": [
+            "E:aima-p5-80"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 37,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "The old entry remains in the heap but is removed from the priority dictionary (line 254), not just ignored.",
+          "sources": [
+            5
+          ],
+          "unit_id": "ucs_astar_s05:ud4831a67dc99280a",
+          "source_ids": [
+            "E:aima-p5-80"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 110,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Source code checks frontier.priorities membership, not queue emptiness, for state classification.",
+          "sources": [
+            6
+          ],
+          "unit_id": "ucs_astar_s18:uad6a69be4ccd7504",
+          "source_ids": [
+            "C:745-802"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 113,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Lecture transcript claims costs must be negative; source code and theory require non-negative costs.",
+          "sources": [
+            3
+          ],
+          "unit_id": "ucs_astar_s18:u3e7b2555404a0a2f",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 115,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Lecture transcript claims costs must be negative; source code and theory require non-negative costs.",
+          "sources": [
+            3
+          ],
+          "unit_id": "ucs_astar_s18:u327e252dc2c2040f",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 115,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Algorithm handles cycles only if costs are non-negative; transcript omits this critical condition.",
+          "sources": [
+            3
+          ],
+          "unit_id": "ucs_astar_s18:u327e252dc2c2040f",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 115,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Algorithm handles cycles only if costs are non-negative; transcript omits this critical condition.",
+          "sources": [
+            3
+          ],
+          "unit_id": "ucs_astar_s18:u327e252dc2c2040f",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "reviewed_unit_ids": [
+        "ucs_astar_s00:u1398127072d8d81c",
+        "ucs_astar_s00:u92efa669a33a30c7",
+        "ucs_astar_s00:u3c5bd8e6977b2fd8",
+        "ucs_astar_s00:u6759880e88e414d1",
+        "ucs_astar_s00:u68246aca2e979370",
+        "ucs_astar_s00:ud6d275aaff4193e1",
+        "ucs_astar_s00:ue28fa9eca40d7477",
+        "ucs_astar_s01:udac2e2dc787c5b49",
+        "ucs_astar_s01:u5a6d586bbaded66f",
+        "ucs_astar_s01:u6d3bef8dc317201f",
+        "ucs_astar_s01:u680f846f76d8e8c8",
+        "ucs_astar_s02:u91174c12ea6a60ff",
+        "ucs_astar_s02:u8338f23f6f0125c1",
+        "ucs_astar_s02:u0ccb214072e11739",
+        "ucs_astar_s02:u6082eeeedfcece10",
+        "ucs_astar_s02:u5c01add971132a48",
+        "ucs_astar_s02:u78d6cf72950912e4",
+        "ucs_astar_s02:u3b8f2db93fc317a2",
+        "ucs_astar_s03:ud68377d543b75843",
+        "ucs_astar_s03:u3f1820124a49949a",
+        "ucs_astar_s03:u8ca6ecb9a602be0b",
+        "ucs_astar_s03:u010693a7d9a99fec",
+        "ucs_astar_s03:u1ea51c46a11599f0",
+        "ucs_astar_s03:u646607e11c5de9c0",
+        "ucs_astar_s03:ubad7a18b7d87ecbe",
+        "ucs_astar_s04:u72d50ac090b2a18a",
+        "ucs_astar_s04:u5e8a09a0585e7644",
+        "ucs_astar_s04:ucf74e18a68f70b83",
+        "ucs_astar_s04:u9e11881fe2364124",
+        "ucs_astar_s04:u57c03df551ee4209",
+        "ucs_astar_s04:uf10076933383aed8",
+        "ucs_astar_s04:ud606d2a42162ab58",
+        "ucs_astar_s05:ueca7c2c62ef9c134",
+        "ucs_astar_s05:u0763efb4960e9f48",
+        "ucs_astar_s05:u34d65cc2b47b0383",
+        "ucs_astar_s05:ud2a90ce264819e2c",
+        "ucs_astar_s05:u377a8c7be8bfff23",
+        "ucs_astar_s05:ud4831a67dc99280a",
+        "ucs_astar_s06:u58c4f25cf1981d79",
+        "ucs_astar_s06:uaca6d96d6fbdb1c5",
+        "ucs_astar_s06:ue03db2c5965d3969",
+        "ucs_astar_s06:u4f46f4f4187909f0",
+        "ucs_astar_s06:uf577ec2c1112d8bc",
+        "ucs_astar_s06:u4ce2f6ab95d5e9b3",
+        "ucs_astar_s07:u4d909e9cf5042a1a",
+        "ucs_astar_s07:ubd1daff58fde5ab7",
+        "ucs_astar_s07:u721c0d74d7609cb5",
+        "ucs_astar_s07:u53d8f10796f0dd06",
+        "ucs_astar_s07:u00e7fbcd12f3cc1a",
+        "ucs_astar_s07:uace20c15dacb343d",
+        "ucs_astar_s08:u1354ef5f0053b6bf",
+        "ucs_astar_s08:ufce6092222621961",
+        "ucs_astar_s08:u36956e7deb6ae4e9",
+        "ucs_astar_s08:ua3c354e44b42e04a",
+        "ucs_astar_s08:ub4a44df77f3de31a",
+        "ucs_astar_s08:u102e7e717a9c0283",
+        "ucs_astar_s09:uf57997ffdeb506e0",
+        "ucs_astar_s09:u987b5ea13c92e0da",
+        "ucs_astar_s09:u6f6777b70d7ce2c8",
+        "ucs_astar_s09:uf12edb3c90f90472",
+        "ucs_astar_s09:uafedfe711c4ef21b",
+        "ucs_astar_s09:uc1a5f23fc7683c7b",
+        "ucs_astar_s10:ua64da2ce99b3b238",
+        "ucs_astar_s10:uce896e242853d1da",
+        "ucs_astar_s10:u9237e4fc1347df36",
+        "ucs_astar_s10:u34e42ddef4b48c69",
+        "ucs_astar_s10:u11f898199b4eff07",
+        "ucs_astar_s10:ud71f25e055942537",
+        "ucs_astar_s11:ub8249d3ca5df6422",
+        "ucs_astar_s11:u1b1800ea8eea5f31",
+        "ucs_astar_s11:u60cba124e4262081",
+        "ucs_astar_s11:u179b19eeaa72f559",
+        "ucs_astar_s11:u854f829551f0227c",
+        "ucs_astar_s11:ueaec50632065daa2",
+        "ucs_astar_s12:ue530e286f5ebdea3",
+        "ucs_astar_s12:u080c63498e171fea",
+        "ucs_astar_s12:u053aff6796707cea",
+        "ucs_astar_s12:uc09616760f716902",
+        "ucs_astar_s12:u23525908a3ef91fd",
+        "ucs_astar_s12:u379c058800833cb1",
+        "ucs_astar_s13:uaffebb5c5e4384e9",
+        "ucs_astar_s13:u0d4f4bbfb9f82d42",
+        "ucs_astar_s13:u71239bbc1f0dfbee",
+        "ucs_astar_s13:u3f0062b8744d4206",
+        "ucs_astar_s14:u5009a64e325e4d0c",
+        "ucs_astar_s14:u5bf283836cb5bff1",
+        "ucs_astar_s14:u45a5220911a638db",
+        "ucs_astar_s14:u07c7e92f166ff6a8",
+        "ucs_astar_s14:u76c3e4680a0519a7",
+        "ucs_astar_s14:uc80235b088865925",
+        "ucs_astar_s14:u6c9fe63cf8f0f7b9",
+        "ucs_astar_s15:ue2d61ef8ddff8e04",
+        "ucs_astar_s15:uaef521d96f72b8e2",
+        "ucs_astar_s15:ua2056db16112ca18",
+        "ucs_astar_s15:u5b75e3b18e8669b3",
+        "ucs_astar_s15:u34eeaf9c08ccbf7d",
+        "ucs_astar_s15:u253cedc963e3cd84",
+        "ucs_astar_s16:u4fc39bc5e4a559e4",
+        "ucs_astar_s16:u617e78f7484f00d9",
+        "ucs_astar_s16:ue9b18f45118ec70c",
+        "ucs_astar_s16:ueba7dce308cabe5a",
+        "ucs_astar_s16:u4149ffba2d29a905",
+        "ucs_astar_s16:u0da854329cf8290b",
+        "ucs_astar_s17:uaf8a597d1e784dba",
+        "ucs_astar_s17:u73c48d2636c6f144",
+        "ucs_astar_s17:u6a7f626e94f18ad5",
+        "ucs_astar_s17:ufd77c08a50a5e54b",
+        "ucs_astar_s17:u0cb96406930c0e2a",
+        "ucs_astar_s17:ud9287466578cc95f",
+        "ucs_astar_s17:u29fbf56b72487fc8",
+        "ucs_astar_s18:uad6a69be4ccd7504",
+        "ucs_astar_s18:u4aa048fa69e89997",
+        "ucs_astar_s18:u68df5a0900cddfda",
+        "ucs_astar_s18:u3e7b2555404a0a2f",
+        "ucs_astar_s18:u771416415934d53c",
+        "ucs_astar_s18:u327e252dc2c2040f"
+      ],
+      "unreviewed_unit_ids": [],
+      "model": {
+        "backend": "endpoint",
+        "model_path": "Qwen/Qwen3.5-9B",
+        "revision": "Qwen/Qwen3.5-9B",
+        "host": "cs221-proxy-stanford.northcentralus.cloudapp.azure.com",
+        "role": "writer",
+        "tokenizer": "8b2b98c00a6b4d291155e4890773ca8f769aee53",
+        "thinking": false,
+        "temperature": 0.3,
+        "top_p": 0.9,
+        "implementation": "8ae79125d5a669b678cee6a6a426de346174760cb700d33ee4fa54d075ba3b2b"
+      },
+      "usage": {
+        "fully_uncached": true,
+        "fresh_tokens": {
+          "input_tokens": 145603,
+          "output_tokens": 2244
+        },
+        "reused_tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "fresh_call_seconds": 27.601373706000118
+      },
+      "token_accounting_complete": true,
+      "trusted_correction_count": 0,
+      "model_hypotheses": [
+        {
+          "unit": 4,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source (index 6) states costs must be non-negative, but unit text claims 'negative costs exist' as the failure condition, creating a logical contradiction.",
+          "sources": [
+            6
+          ],
+          "unit_id": "ucs_astar_s00:u68246aca2e979370",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 17,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source states UCS requires non-negative costs, but unit claims it handles cycles without this qualification.",
+          "sources": [
+            1,
+            7,
+            8,
+            10
+          ],
+          "unit_id": "ucs_astar_s02:u3b8f2db93fc317a2",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087",
+            "P:c0322,c0323,c0324,c0325",
+            "P:c0324,c0325,c0326,c0327",
+            "P:c0722,c0723,c0724,c0725"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 19,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Unit claims UCS uses a priority queue for the frontier, but source evidence (index 6, line 170) only defines the frontier conceptually without explicitly stating the data structure implementation.",
+          "sources": [
+            6
+          ],
+          "unit_id": "ucs_astar_s03:u3f1820124a49949a",
+          "source_ids": [
+            "C:140-182"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 22,
+          "category": "unsupported",
+          "severity": "low",
+          "reason": "Unit contrasts A* with UCS by mentioning modified costs, but source evidence (index 6, line 179) does not explicitly describe the heuristic modification mechanism, only the cost field.",
+          "sources": [
+            6
+          ],
+          "unit_id": "ucs_astar_s03:u1ea51c46a11599f0",
+          "source_ids": [
+            "C:140-182"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 24,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Source defines Frontier as 'seen but trying to figure out best way'; unit text matches but lacks explicit mention of priority queue ordering mechanism present in source.",
+          "sources": [
+            6
+          ],
+          "unit_id": "ucs_astar_s03:ubad7a18b7d87ecbe",
+          "source_ids": [
+            "C:140-182"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 30,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source states non-negative costs; unit claims negative costs break invariant. Contradiction.",
+          "sources": [
+            2,
+            6,
+            7,
+            10
+          ],
+          "unit_id": "ucs_astar_s04:uf10076933383aed8",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087",
+            "P:c0722,c0723,c0724,c0725",
+            "L:c0263",
+            "C:179-227"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 31,
+          "category": "precision",
+          "severity": "low",
+          "reason": "Example assumes specific costs (1, 100) not present in source code; code handles arbitrary costs.",
+          "sources": [
+            4
+          ],
+          "unit_id": "ucs_astar_s04:ud606d2a42162ab58",
+          "source_ids": [
+            "C:179-227"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 33,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Code marks popped items as DONE immediately (line 254) to prevent reprocessing, not just when removing the minimum.",
+          "sources": [
+            5
+          ],
+          "unit_id": "ucs_astar_s05:u0763efb4960e9f48",
+          "source_ids": [
+            "E:aima-p5-80"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 32,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "States are removed from the priority dictionary (line 254) upon popping, contradicting the claim that the queue stores all states.",
+          "sources": [
+            5
+          ],
+          "unit_id": "ucs_astar_s05:ueca7c2c62ef9c134",
+          "source_ids": [
+            "E:aima-p5-80"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 37,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "The old entry remains in the heap but is removed from the priority dictionary (line 254), not just ignored.",
+          "sources": [
+            5
+          ],
+          "unit_id": "ucs_astar_s05:ud4831a67dc99280a",
+          "source_ids": [
+            "E:aima-p5-80"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 88,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source states DP fails with cycles; unit claims reversed problem solves this without specifying cycle handling in reversed graph.",
+          "sources": [
+            3
+          ],
+          "unit_id": "ucs_astar_s14:u76c3e4680a0519a7",
+          "source_ids": [
+            "P:c0664,c0665,c0666,c0667"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 109,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Claims UCS is equivalent to Dijkstra's algorithm without specifying the non-negative edge cost constraint required for optimality.",
+          "sources": [
+            6,
+            7
+          ],
+          "unit_id": "ucs_astar_s17:u29fbf56b72487fc8",
+          "source_ids": [
+            "E:aima-p5-0",
+            "L:c0326"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 109,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "States that UCS uses a priority queue ordered by path cost but omits the explicit handling of cycles via the reached set in the provided code.",
+          "sources": [
+            6,
+            7
+          ],
+          "unit_id": "ucs_astar_s17:u29fbf56b72487fc8",
+          "source_ids": [
+            "E:aima-p5-0",
+            "L:c0326"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 109,
+          "category": "unsupported",
+          "severity": "low",
+          "reason": "Asserts UCS guarantees minimum cost solution without explicitly stating the non-negative cost assumption in the unit text.",
+          "sources": [
+            2,
+            7
+          ],
+          "unit_id": "ucs_astar_s17:u29fbf56b72487fc8",
+          "source_ids": [
+            "P:c0322,c0323,c0324,c0325",
+            "L:c0326"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 110,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Source code checks frontier.priorities membership, not queue emptiness, for state classification.",
+          "sources": [
+            6
+          ],
+          "unit_id": "ucs_astar_s18:uad6a69be4ccd7504",
+          "source_ids": [
+            "C:745-802"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 113,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Lecture transcript claims costs must be negative; source code and theory require non-negative costs.",
+          "sources": [
+            3
+          ],
+          "unit_id": "ucs_astar_s18:u3e7b2555404a0a2f",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 115,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Lecture transcript claims costs must be negative; source code and theory require non-negative costs.",
+          "sources": [
+            3
+          ],
+          "unit_id": "ucs_astar_s18:u327e252dc2c2040f",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 115,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Algorithm handles cycles only if costs are non-negative; transcript omits this critical condition.",
+          "sources": [
+            3
+          ],
+          "unit_id": "ucs_astar_s18:u327e252dc2c2040f",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 115,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Algorithm handles cycles only if costs are non-negative; transcript omits this critical condition.",
+          "sources": [
+            3
+          ],
+          "unit_id": "ucs_astar_s18:u327e252dc2c2040f",
+          "source_ids": [
+            "P:c0084,c0085,c0086,c0087"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "status": "needs_review",
+      "wall_seconds": 31.340826294999943,
+      "result_units_hash": "0075e565cacb29d0270e56ecf0aeb7eff94f127ba18fd1de79bfa9b437c4f401",
+      "budget_overrun_seconds": 0,
+      "worker_reported_seconds": 30.96950357500009,
+      "worker_wall_seconds": 31.182384170999967,
+      "worker_finalization_grace_seconds": 20.0,
+      "hard_timeout": false,
+      "supervision": "Fresh Python process; terminate/kill before deadline with reserved finalization time",
+      "worker_exit_code": 0
+    }
+  },
+  "targets": 651,
+  "methods": [
+    "qwen_selected"
+  ],
+  "full_lecture": true,
+  "resumed": false,
+  "timing_scope": "this invocation; cached work is not a fresh benchmark",
+  "quality_status": "unreviewed_automatic_proxies_only",
+  "evaluation_complete": true
+}

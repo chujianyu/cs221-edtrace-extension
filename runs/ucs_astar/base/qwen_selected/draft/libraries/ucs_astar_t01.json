@@ -1,0 +1,69 @@
+{
+  "input_hash": "14e8065eb326a1ba8d1f05209b0fdb5e834715e0c8236e7e308e0a5acabfd862",
+  "units_hash": "63fd479d5650b05700485a9238cad1a2f1de731ca3adc98ceb5b762eb637ebeb",
+  "units": [
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Cycles prevent natural topological ordering, forcing states to be processed by increasing past cost rather than forward direction. This design ensures minimum cost paths are found despite cycles.",
+      "sources": [
+        "C:162-328",
+        "P:c0090,c0091,c0092,c0093",
+        "P:c0092,c0093,c0094,c0095"
+      ],
+      "generator_heading": "Motivation",
+      "id": "ucs_astar_t01:ud236321a442b8c95"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm computes past costs for each state, updating priorities in a frontier. It removes the state with the minimum priority, guaranteeing priority equals past cost under non-negative assumptions.",
+      "sources": [
+        "C:162-328",
+        "P:c0112,c0113,c0114,c0115",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "id": "ucs_astar_t01:u93f643f688931479"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "A PriorityQueue manages the frontier, storing states with their minimum known costs. The update method inserts or lowers priorities, while remove_min extracts the lowest cost state for expansion.",
+      "sources": [
+        "C:162-328",
+        "O:ucs_astar_t01"
+      ],
+      "id": "ucs_astar_t01:uf8a84997322f6b5d"
+    },
+    {
+      "focus": "comparison",
+      "label": "Connection",
+      "text": "UCS is equivalent to Dijkstra's algorithm for graphs with non-negative costs. It differs from dynamic programming by computing past costs instead of future costs to handle cycles.",
+      "sources": [
+        "C:162-328",
+        "P:c0020,c0021,c0022,c0023"
+      ],
+      "id": "ucs_astar_t01:ubcc556148b0f1da5"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS guarantees optimality only if all action costs are non-negative. If negative costs exist, the priority ordering may fail to find the true minimum cost path.",
+      "sources": [
+        "C:162-328",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "id": "ucs_astar_t01:u38d857d58b87642d"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In a grid search problem, UCS expands states by their cumulative cost from the start. It finds the shortest path through obstacles by always exploring the lowest cost frontier node first.",
+      "sources": [
+        "C:162-328",
+        "P:c0202,c0203,c0204,c0205"
+      ],
+      "id": "ucs_astar_t01:uf005c04b7ff054aa"
+    }
+  ]
+}

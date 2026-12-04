@@ -1,0 +1,135 @@
+{
+  "topic": "ucs astar: LineSearchProblem, start_state, successors, is_end; ",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: LineSearchProblem, start_state, successors, is_end; ",
+      "text": "434:     text(\"Consistency implies admissibility.\")\n435: \n436: \n437: class LineSearchProblem(SearchProblem):\n438:     def start_state(self) -> int:\n439:         return 0\n440: \n441:     def successors(self, state: int) -> list[Step]:\n442:         successors = []\n443:         if state >= -2:\n444:             successors.append(Step(action=\"left\", cost=1, state=state - 1))\n445:         if state <= 2:\n446:             successors.append(Step(action=\"right\", cost=1, state=state + 1))\n447:         return successors\n448: \n449:     def is_end(self, state: int) -> bool:\n450:         return state == 2\n451: \n452: \n453: def astar_search(problem: SearchProblem, heuristic: Heuristic) -> tuple[Solution | None, int]:\n454:     \"\"\"Just wrap the problem and return the solution.\"\"\"\n455:     modified_problem = ModifiedSearchProblem(problem, heuristic)  # @stepover\n456:     modified_solution, num_explored = uniform_cost_search(modified_problem)  # @inspect modified_solution num_explored\n457: \n458:     # The actions are correct but the costs are still the modified costs!\n459:     # Need to get the original costs from the modified solution.\n460:     state = problem.start_state()  # @inspect state @stepover\n461:     steps = []  # @inspect steps\n462:     for step in modified_solution.steps:  # step: state ----> step.state @inspect step\n463:         modified_cost = step.cost  # @inspect modified_cost\n464:         # Recall: modified_cost = original_cost + heuristic(step.state) - heuristic(state)\n465:         original_cost = modified_cost - heuristic(step.state) + heuristic(state)  # @inspect original_cost @stepover\n466:         steps.append(Step(step.action, original_cost, step.state))  # @inspect steps\n467:         state = step.state\n468:     solution = Solution(steps=steps)\n469:     return solution, num_explored\n470: \n471: \n472: class ModifiedSearchProblem(SearchProblem):\n473:     \"\"\"A modified search problem where the costs are based on the `heuristic`.\"\"\"\n474:     def __init__(self, problem: SearchProblem, heuristic: Heuristic):\n475:         self.problem = problem\n476:         self.heuristic = heuristic\n477: \n478:     def start_state(self) -> Any:\n479:         return self.problem.start_state()\n480: \n481:     def successors(self, state: Any) -> list[Step]:\n482:         \"\"\"Return the successors of `state`.\"\"\"\n483:         successors = []\n484:         for successor in self.problem.successors(state):  # @inspect successor @stepover\n485:             # Modify the cost using the heuristic\n486:             modified_cost = successor.cost + self.heuristic(successor.state) - self.heuristic(state)  # @inspect modified_cost @stepover\n487:             successors.append(Step(successor.action, modified_cost, successor.state))\n488:         return successors\n489: \n490:     def is_end(self, state: Any) -> bool:\n491:         return self.problem.is_end(state)\n492: \n493: \n494: def astar_relaxations():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "7\nfunction RECURSIVE -B EST-F IRST -S EARCH ( problem) returns a solution or failure\nsolution, fvalue← RBFS( problem, NODE (problem.INITIAL ),∞)\nreturn solution\nfunction RBFS( problem, node, f limit ) returns a solution or failure, and a new f -cost limit\nif problem.IS-G OAL(node.STATE) then return node\nsuccessors← LIST (EXPAND (node))\nif successors is empty then return failure,∞\nfor each s in successors do // update f with value from previous search\ns.f← max(s.PATH-C OST + h(s), node.f ))\nwhile true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure,",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "while true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure, best.f\nalternative← the second-lowest f -value among successors\nresult, best.f← RBFS( problem, best, min( f limit, alternative))\nif result⁄= failure then return result, best.f\nFigure 3.22 The algorithm for recursive best-first search.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:437: class LineSearchProblem(SearchProblem):\nucs_astar.py:438:     def start_state(self) -> int:\nucs_astar.py:439:         return 0\nucs_astar.py:441:     def successors(self, state: int) -> list[Step]:\nucs_astar.py:442:         successors = []\nucs_astar.py:449:     def is_end(self, state: int) -> bool:\nucs_astar.py:450:         return state == 2\nucs_astar.py:453: def astar_search(problem: SearchProblem, heuristic: Heuristic) -> tuple[Solution | None, int]:\nucs_astar.py:454:     \"\"\"Just wrap the problem and return the solution.\"\"\"\nucs_astar.py:472: class ModifiedSearchProblem(SearchProblem):\nucs_astar.py:473:     \"\"\"A modified search problem where the costs are based on the `heuristic`.\"\"\"\nucs_astar.py:474:     def __init__(self, problem: SearchProblem, heuristic: Heuristic):\nucs_astar.py:475:         self.problem = problem\nucs_astar.py:478:     def start_state(self) -> Any:\nucs_astar.py:479:         return self.problem.start_state()\nucs_astar.py:481:     def successors(self, state: Any) -> list[Step]:\nucs_astar.py:482:         \"\"\"Return the successors of `state`.\"\"\"\nucs_astar.py:490:     def is_end(self, state: Any) -> bool:\nucs_astar.py:491:         return self.problem.is_end(state)"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 1531,
+      "text": "Okay. So, yeah, we found, um, like, this minimum cost path, um, successfully using UCS. Um, and I guess we can go over, like, another problem. Um, so for this problem, it'll also show up later when we talk about Astar. But this will be just like a simple grid search problem. Um, where, let's say, like, you have a start."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 1590,
+      "text": "Um, and where can you go? You can only go to the right. So, um, like each action is kind of like constrained in this one. And your end state, the goal is to get to the end here. And if you run UCS on this example, um, oh, okay. Um, you can run UCS on this example in the same way. So you kind of like start from your start state. Um, and then you can basically go to your next one and then update like sort of like the path,"
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 2347,
+      "text": "Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles. Okay. Okay. Awesome. Um, and then, um, we'll talk about Astar. So, um, just to get some intuition of Astar. So this is essentially UCS."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 2585,
+      "text": "Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s, we'll explore, um, uh, like in order of past cost plus sort of this heuristic. Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 2957,
+      "text": "Um, and then we can do this. Um, yeah. For each one. And then um, yeah. Again we'll see that this heuristic makes us favor going to the right. Um, cool. And then if you run a star with this heuristic."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 2964,
+      "text": "Again we'll see that this heuristic makes us favor going to the right. Um, cool. And then if you run a star with this heuristic. Um, actually, just to be more concrete, maybe, um, this is sort of like, uh, like if you have like zero, 1 or 2, um, negative one, negative two, um, Before."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 2973,
+      "text": "Um, actually, just to be more concrete, maybe, um, this is sort of like, uh, like if you have like zero, 1 or 2, um, negative one, negative two, um, Before. Like, the cost of each move is one. Um, and if you do like the difference in the heuristics, you'll see that like going to the right, well modified cost, um, going to the, uh."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 3019,
+      "text": "Oh, um, if you just substitute that. So that's kind of like what our graph would look like. And the idea is we can just run, uh, like a star search is just taking this modified search problem that we've already modified, um, and running UCS on this. So if you run UCS on this, um, I think I'll just."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 3189,
+      "text": "um, to like this sort of triangle inequality to show that, like when a heuristic will actually be correct. Yeah. Um, yes. But just, like, make sure I have my intuition right here. Is that right? Like, for example, there's an edge from -1 to 2 that cost like 0.1. Um, is it right that a star will just miss that solution?"
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 2341,
+      "text": "Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 2373,
+      "text": "Um, but we're trying to incorporate like as we discussed, like already there might be like we're kind of uniformly expanding from our initial state."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 2578,
+      "text": "Um, so we want to try to accurately estimate like the future cost from that state."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 2612,
+      "text": "So the modified cost is equal to the original cost plus."
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "topic": "ucs astar: astar; Proof: - Therefore, minimizing using the original edge costs is equivalent to minimizing using the modified edge costs. How much faster is A* than UCS?",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: astar; Proof: - Therefore, minimizing using the original edge costs is equivalent to minimizing using the modified edge costs. How much faster is A* than UCS?",
+      "text": "399: \n400:     graph(draw_line_graph(problem))  # @stepover\n401: \n402:     text(r\"**Proposition (correctness)**: A* is correct if $h$ is consistent.\")\n403:     text(\"Proof:\")\n404:     text(r\"- Consider any path from the start state to the end state (e.g., $0 \\to 1 \\to 2$).\")\n405:     text(r\"- Let's compute the sum of the original edge costs (e.g., $\\text{Cost}(0, 1) + \\text{Cost}(1, 2)$).\")\n406:     text(r\"- Let's compute the sum of the modified edge costs (e.g., $(\\text{Cost}(0, 1) + h(1) - h(0)) + (\\text{Cost}(1, 2) + h(2) - h(1))$).\")\n407:     text(r\"- Note the $h$ terms form a telescoping sum.\")\n408:     text(r\"- The sum of the modified costs is the sum of the original costs plus $h(s_\\text{end}) - h(s_\\text{start}) = -h(s_\\text{start})$.\")\n409:     text(r\"- Example: $\\text{Cost}(0, 1) + \\text{Cost}(1, 2) - h(0)$\")\n410:     text(r\"- Note that $h(s_\\text{start})$ (e.g., $h(0)$) does not depend on the solution.\")\n411:     text(r\"- Therefore, minimizing using the original edge costs is equivalent to minimizing using the modified edge costs.\")\n412: \n413:     text(\"How much faster is A* than UCS?\")\n414:     text(\"Recall that UCS explores states in increasing order of past cost.\")\n415:     text(r\"So UCS explores all states $s$ such that $\\text{PastCost}(s) \\le \\text{PastCost}(s_\\text{end})$.\")\n416: \n417:     text(\"**Proposition (efficiency)**: A* explores all states satisfying\")\n418:     text(r\"$\\text{PastCost}(s) \\le \\text{PastCost}(s_\\text{end}) - h(s)$.\")\n419:     text(\"We explore fewer states, and the larger $h(s)$ is, the fewer states we explore.\")\n420:     text(r\"Proof:\")\n421:     text(r\"- The modified cost from the start state to a state $s$ is $\\text{PastCost}(s) + h(s) - h(s_\\text{start})$.\")\n422:     text(r\"- The modified cost from the start state to an end state is $\\text{PastCost}(s_\\text{end}) + h(s_\\text{end}) - h(s_\\text{start})$.\")\n423:     text(r\"- A* explores paths in order of increasing modified cost.\")\n424:     text(r\"- Therefore, it only visits $s$ for which $\\text{PastCost}(s) + h(s) - h(s_\\text{start}) \\le \\text{PastCost}(s_\\text{end}) + h(s_\\text{end}) - h(s_\\text{start})$.\")\n425:     text(r\"- Recall that $h(s_\\text{end}) = 0$, cancel the $h(s_\\text{start})$, and the result follows.\")\n426: \n427:     text(\"Notes:\")\n428:     text(r\"- If $h(s) = 0$, then A* = UCS.\")\n429:     text(r\"- If $h(s) = \\text{FutureCost}(s)$, then A* explores only the states on a minimum cost path.\")\n430:     text(r\"- Usually $h(s)$ is somewhere in between.\")\n431: \n432:     text(r\"**Definition (admissibility)**: $h$ is admissible when $h(s) \\le \\text{FutureCost}(s)$ for all $s$.\")\n433:     text(r\"In other words: $h$ never overestimates the future cost.\")\n434:     text(\"Consistency implies admissibility.\")\n435: \n436: \n437: class LineSearchProblem(SearchProblem):"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND ( problem, node) yields nodes\ns← node.STATE\nfor each action in problem.ACTIONS (s) do\ns ′← problem.RESULT (s, action)\ncost← node.PATH-C OST + problem.ACTION -C OST (s, action, s ′)\nyield NODE (STATE=s ′, PARENT =node, A CTION =action, PATH-C OST =cost)\nFigure 3.7 The best-first search algorithm, and the function for expand ing a node. The data\nstructures used here are described in Section ??. See Appendix B for yield.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:402:     text(r\"**Proposition (correctness)**: A* is correct if $h$ is consistent.\")\nucs_astar.py:403:     text(\"Proof:\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue. Um, so this priority for each state in this priority queue in our frontier will represent like so far, what is the minimum cost path we found to get to this state?"
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 2602,
+      "text": "Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs. So the modified cost is equal to the original cost plus. Um, let's say you're going from like some state's to a successor state."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3076,
+      "text": "just like a little bit of bookkeeping because we've like ran um, UCS on like this modified problem. We're using all the modified costs on the edges. So our actual like calculation for like the cost of each path is different because we're using these modified costs. Um, so you kind of just need to like reverse this um, equation."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3335,
+      "text": "And we gave this a modified edge, like a modified like a heuristic of being in like Stacy is like super, super high. So, like, the cost is like a thousand. Um, this would mean that, um, your modified edge cost to go from D to C is super negative, right? Like -999. And again we're running UCS. So um, this means that we actually can't run UCS on this because we can't support negative uh, like edge weights."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 3439,
+      "text": "And then the heuristic, um, evaluated from that different state to the end. So kind of like, uh, what this means is that, like our heuristic must satisfy sort of this triangle inequality, and this will ensure that the modified edge costs are non-negative. That means that we can use UCS to find the minimum cost solution of this modified search problem."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 3668,
+      "text": "So what do we need to show? Um, if we wanted to prove that a star is correct by correct means that, like, we are finding the minimum cost solution. Um, so consider like any path from, like, the start state to the end state so we can go from zero, 1 or 2. Um, just like stepping through this really quickly. Um, basically like you can kind of compute the modified edge costs. Um, basically the cost from 0 to 1 modified is like the cost. The original cost plus h of one minus h of zero."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3708,
+      "text": "like h of one cancels out with like this H of one. And if you keep going like h of two will cancel out. And what you're left with at the end is like just the sum of your original costs. Plus, um, h, uh, evaluated at your end state, which is zero minus h of your your heuristic at your start state. Um, so what this means is that from every, uh, path, from your start to the end state, you're kind of shifting both, um, in your modified graph,"
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 3719,
+      "text": "Plus, um, h, uh, evaluated at your end state, which is zero minus h of your your heuristic at your start state. Um, so what this means is that from every, uh, path, from your start to the end state, you're kind of shifting both, um, in your modified graph, both are like, so all of them are shifted, like the cost of that is shifted down by like, the heuristic evaluated at your start state. So this means that like if you're running, Um, like UCS on this modified edge, like modified graph."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 3739,
+      "text": "both are like, so all of them are shifted, like the cost of that is shifted down by like, the heuristic evaluated at your start state. So this means that like if you're running, Um, like UCS on this modified edge, like modified graph. You're still finding, like, every path from your start to your end are like decreased by the same amount. So the minimum path that you're finding is like equivalent."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 3757,
+      "text": "You're still finding, like, every path from your start to your end are like decreased by the same amount. So the minimum path that you're finding is like equivalent. Um, whether or not you're using the modified or the original one. Yeah. But so in this proof, no."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 3769,
+      "text": "Um, whether or not you're using the modified or the original one. Yeah. But so in this proof, no. Where do you actually use the assumption that H is consistent? Because you always get the big thing by definition no matter what. So even if H is not consistent, minimizing using your original cost is always equivalent to minimizing modified edges."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 3801,
+      "text": "I don't see because H is consistent in telescopes anymore. Yeah. So I guess, um, first is that like you can use UCS and um, the second definition that we use is that the heuristic evaluated at your end state is zero as just part of the definition of consistency. So this proves that the problem's, I was saying for any juristic and because you can use."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 3951,
+      "text": "like a principled way to kind of like get a good heuristic is like thinking about ways to make the problem easier. Um, so what we do here is, uh, and we'll walk through, like, maybe like three examples of this to kind of understand what, like, like a relaxed problem really means. Um, but the idea is we'll define a relaxed problem of our original problem that's sort of like easier to solve."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 4707,
+      "text": "And if you remember like the definition of consistency this is exactly the equation for our modified edge costs. So you can like kind of if you imagine moving like h of S and subtracting it here, this is the modified edge cost. And that is greater than zero. So that means that uh our heuristic is consistent. And and by that it's like again, like the modified edge costs of this problem are, uh, non-negative."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 943,
+      "text": "Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?"
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 980,
+      "text": "And then, um, not only do we need to keep track of that, we also want to keep track of how we got there."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 2593,
+      "text": "we'll explore, um, uh, like in order of past cost plus sort of this heuristic."
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 2623,
+      "text": "Plus the difference between the heuristics of the two, uh, the heuristic evaluated at that successor state minus the heuristic at your current state."
+    },
+    {
+      "index": "S22",
+      "kind": "lecture",
+      "t": 3074,
+      "text": "And the only thing you really need to consider here is like,"
+    },
+    {
+      "index": "S23",
+      "kind": "lecture",
+      "t": 3098,
+      "text": "So like, you already know, like the heuristic value."
+    },
+    {
+      "index": "S24",
+      "kind": "lecture",
+      "t": 3328,
+      "text": "Um, like a case where, like, this would not work is if we really like, we're like, I don't want to go to state C."
+    },
+    {
+      "index": "S25",
+      "kind": "lecture",
+      "t": 3367,
+      "text": "So how can we tell if like, a heuristic is good or not."
+    },
+    {
+      "index": "S26",
+      "kind": "lecture",
+      "t": 3435,
+      "text": "less than or equal to the cost of going to like a different state."
+    },
+    {
+      "index": "S27",
+      "kind": "lecture",
+      "t": 3466,
+      "text": "So I guess you can kind of intuitively think about this as like your heuristic should kind of be like a sort of valid distance in a way."
+    },
+    {
+      "index": "S28",
+      "kind": "lecture",
+      "t": 4699,
+      "text": "definition like you'll see that like h of S is less than or equal to like um like this cost plus the evaluate a successor state."
+    },
+    {
+      "index": "S29",
+      "kind": "lecture",
+      "t": 4735,
+      "text": "Okay. Um. Okay."
+    }
+  ]
+}

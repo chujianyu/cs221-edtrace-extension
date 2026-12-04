@@ -1,0 +1,183 @@
+{
+  "topic": "ucs astar: ModifiedSearchProblem, successors, is_end, astar_relaxations; Key principle: **relaxation** So let's relax the problem to make it easier. Winning recipe:",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: ModifiedSearchProblem, successors, is_end, astar_relaxations; Key principle: **relaxation** So let's relax the problem to make it easier. Winning recipe:",
+      "text": "485:             # Modify the cost using the heuristic\n486:             modified_cost = successor.cost + self.heuristic(successor.state) - self.heuristic(state)  # @inspect modified_cost @stepover\n487:             successors.append(Step(successor.action, modified_cost, successor.state))\n488:         return successors\n489: \n490:     def is_end(self, state: Any) -> bool:\n491:         return self.problem.is_end(state)\n492: \n493: \n494: def astar_relaxations():\n495:     text(r\"So far: A* = UCS with a modified cost based on a heuristic function $h$\")\n496:     text(r\"$h$ needs to be consistent for A* to be correct\")\n497:     text(r\"How do we choose $h$?\")\n498: \n499:     text(\"Key principle: **relaxation**\")\n500:     text(r\"Ideally, $h(s) = \\text{FutureCost}(s)$, but that's just as hard as solving the original problem.\")\n501:     text(\"So let's relax the problem to make it easier.\")\n502: \n503:     text(\"Winning recipe:\")\n504:     text(\"- Define a **relaxed problem** by getting rid of some constraints.\")\n505:     text(r\"- Compute $\\text{FutureCost}_\\text{relaxed}(s)$, the future cost of state $s$ under the relaxed problem.\")\n506:     text(r\"- Run A* using the heuristic $h(s) = \\text{FutureCost}_\\text{relaxed}(s)$.\")\n507: \n508:     text(\"Here are some ways in which the relaxed problem is easier.\")\n509:     closed_form_solution()\n510:     search_fewer_states()\n511:     independent_subproblems()\n512:     unifying_principle()\n513:     combining_heuristics()\n514: \n515: \n516: def closed_form_solution():\n517:     text(\"Recall the grid problem of going from S to E without going through walls (#).\")\n518: \n519:     problem = GridSearchProblem(  # @stepover\n520:         # 0 1 2 3 4\n521:         \" S . . . .\", # 0\n522:         \" # # # . #\", # 1\n523:         \" . . . . .\", # 2\n524:         \" . # # # #\", # 3\n525:         \" . . . . E\", # 4\n526:     )\n527: \n528:     text(\"In the relaxed problem, just remove all the walls!\")\n529:     relaxed_problem = GridSearchProblem(  # @stepover\n530:         # 0 1 2 3 4\n531:         \" S . . . .\", # 0\n532:         \" . . . . .\", # 1\n533:         \" . . . . .\", # 2\n534:         \" . . . . .\", # 3\n535:         \" . . . . E\", # 4\n536:     )\n537:     text(r\"The future cost of a state $(r, c)$ under the relaxed problem has a closed form solution.\")\n538: \n539:     def future_cost_relaxed(state: tuple[int, int]) -> float:\n540:         end_r = relaxed_problem.num_rows - 1  # @stepover  @inspect end_r\n541:         end_c = relaxed_problem.num_cols - 1  # @stepover  @inspect end_c\n542:         # Manhattan distance between (r, c) and (end_r, end_c)\n543:         r, c = state  # @inspect r c\n544:         dist = abs(end_r - r) + abs(end_c - c)  # @inspect dist\n545:         return dist\n546: \n547:     cost = future_cost_relaxed(state=(0, 0))  # @inspect cost\n548:     cost = future_cost_relaxed(state=(0, 1))  # Closer @inspect cost @stepover\n549:     cost = future_cost_relaxed(state=(2, 4))  # Seems so close! @inspect cost @stepover\n550:     cost = future_cost_relaxed(state=(3, 0))  # Seems farther (heuristic is imperfect)! @inspect cost @stepover\n551:     text(\"Intuition: favor states that are closer to E.\")\n552: \n553:     # Run UCS\n554:     solution, num_explored = uniform_cost_search(problem)  # @inspect solution num_explored @stepover @animate\n555:     # Run A*\n556:     solution, num_explored = astar_search(problem, heuristic=future_cost_relaxed)  # @inspect solution num_explored @stepover @animate\n557:     text(\"Note that A* does not provide a benefit in this case.\")\n558: \n559: \n560: def search_fewer_states():\n561:     text(\"Recall the limited travel problem:\")\n562:     text(r\"- Travel from $1$ to $n$ via walking ($i \\to i+1$) or tram ($i \\to 2i$)\")\n563:     text(\"- Can take the tram only a limited number of times (`starting_tickets`)\")\n564:     problem = LimitedTravelSearchProblem(num_locs=10, starting_tickets=3)  # @stepover\n565:     graph(draw_limited_travel_graph(problem))  # @stepover\n566: \n567:     text(\"Relaxed problem: tram is free again!\")\n568:     relaxed_problem = TravelSearchProblem(num_locs=10)  # @stepover\n569:     graph(draw_travel_graph(relaxed_problem))  # @stepover\n570: \n571:     text(\"To define the heuristic, we need to compute future costs of the relaxed problem.\")\n572:     _, num_explored_relaxed, future_costs_relaxed = dynamic_programming(relaxed_problem)  # @stepover @inspect num_explored_relaxed future_costs_relaxed\n573:     def heuristic(state: TravelState) -> float:\n574:         # Note: problem states are (loc, tickets) but relaxed problem states are just loc\n575:         state_relaxed = state.loc\n576:         return future_costs_relaxed[state_relaxed].cost\n577: \n578:     cost = heuristic(TravelState(loc=4, tickets=3))  # @inspect cost\n579: \n580:     text(\"Let's compare UCS and A*:\")\n581:     solution, num_explored = uniform_cost_search(problem)  # @inspect solution num_explored @stepover\n582:     solution, num_explored = astar_search(problem, heuristic=heuristic)  # @inspect solution num_explored @stepover\n583: \n584:     text(\"For accounting purposes, we need to include the cost of solving the relaxed problem!\")\n585:     num_explored += num_explored_relaxed  # @inspect num_explored\n586:     text(\"A* explores fewer states than UCS!\")\n587: \n588:     text(\"Note: dynamic programming cannot deal with cycles.\")\n589:     text(\"If we have cycles, what do we do?\")\n590:     text(\"Solution:\")\n591:     text(r\"- Define a reversed relaxed problem ($A \\to B$ becomes $B \\to A$)\")\n592:     text(\"- Past costs in the reversed relaxed problem = future costs in the relaxed problem\")\n593:     text(\"- Run UCS on the reversed relaxed problem to compute future costs in the relaxed problem\")\n594: \n595:     text(\"Summary:\")\n596:     text(\"- Still have to run search on the relaxed problems\")\n597:     text(\"- But the relaxed problems have fewer constraints and therefore fewer states\")\n598:     text(\"- Thus they are faster to solve than the original problem\")\n599: \n600: \n601: def independent_subproblems():\n602:     text(\"Motivating example: solving the 8-puzzle\")\n603:     image(\"images/8-puzzle.svg\", width=520)\n604: \n605:     text(\"Original problem: tiles cannot overlap\")\n606:     text(\"Relaxed problem: tiles **can** overlap\")\n607:     text(\"As a result, this breaks up into 8 **independent** subproblems\")\n608:     text(\"...and in this case, each subproblem can be solved in closed form.\")\n609:     #                 1   2   3   4   5   6   7   8  # tile\n610:     heuristic_value = 1 + 1 + 3 + 1 + 1 + 1 + 1 + 3  # how far it has to move @inspect heuristic_value\n611: \n612: \n613: def unifying_principle():\n614:     text(\"Examples of relaxed problems so far:\")\n615:     text(\"- Knock down walls\")\n616:     text(\"- Free tram\")\n617:     text(\"- Tiles can overlap\")\n618: \n619:     text(\"These are all examples of removing constraints from the original problem.\")\n620:     text(r\"Removing constraints means reducing the cost of actions from $\\infty$ to a finite value.\")\n621: \n622:     text(\"A more general principle: **reducing costs**\")\n623: \n624:     text(\"Definition: A **relaxation** of a search problem is a modified problem where\")\n625:     text(r\"- $s_\\text{start}$, $\\text{Actions}(s)$, $\\text{Succ}(s, a)$, and $\\text{IsEnd}(s)$ are the same\")\n626:     text(r\"- $\\text{Cost}_\\text{relaxed}(s, a) \\le \\text{Cost}(s, a)$ for all $s, a$\")\n627: \n628:     text(r\"Theorem: Let $h(s) = \\text{FutureCost}_\\text{relaxed}(s)$ be the future cost of a relaxed problem. Then $h$ is a consistent heuristic.\")\n629:     text(\"Proof:\")\n630:     text(r\"$\\qquad h(s)$\")\n631:     text(r\"$\\qquad \\rlap{\\le \\text{Cost}_\\text{relaxed}(s, a) + h(\\text{Succ}(s, a))}\\hspace{17em}$($h$ is the minimum future cost in the relaxed problem)\")\n632:     text(r\"$\\qquad \\rlap{\\le \\text{Cost}(s, a) + h(\\text{Succ}(s, a))}\\hspace{17em}$(definition of relaxation)\")\n633: \n634:     text(\"Of course, a relaxed problem isn't automatically easier to solve!\")\n635: \n636:     text(\"Costs are reduced in a **structured** way so that we can then:\")\n637:     text(\"- Reduce the number of states\")\n638:     text(\"- Get closed form solutions\")\n639:     text(\"- Break up into independent subproblems\")\n640: \n641: \n642: def combining_heuristics():\n643:     text(\"We can use domain knowledge to come up with different relaxations:\")\n644:     text(r\"- $h_1(s)$: future cost if we knock down walls\")\n645:     text(r\"- $h_2(s)$: future cost if we can ride a free tram\")\n646: \n647:     text(\"Which one do you pick?\")\n648:     text(\"Answer: you don't have to—you can use all of them!\")\n649: \n650:     text(\"Theorem:\")\n651:     text(r\"- Suppose $h_1$ and $h_2$ are two consistent heuristics.\")\n652:     text(r\"- Then $h(s) = \\max(h_1(s), h_2(s))$ is a consistent heuristic.\")\n653: \n654:     text(\"Proof:\")\n655:     text(r\"$h(s)$\")\n656:     text(r\"$= \\max(h_1(s), h_2(s))$ (definition of $h$)\")\n657:     text(r\"$\\le \\max(\\text{Cost}(s, a) + h_1(\\text{Succ}(s, a)), \\text{Cost}(s, a) + h_2(\\text{Succ}(s, a)))$ ($h_1$ and $h_2$ are consistent)\")\n658:     text(r\"$= \\text{Cost}(s, a) + \\max(h_1(\\text{Succ}(s, a)), h_2(\\text{Succ}(s, a)))$ (pull out the common term)\")\n659:     text(r\"$= \\text{Cost}(s, a) + h(\\text{Succ}(s, a))$ (definition of $h$)\")"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "7\nfunction RECURSIVE -B EST-F IRST -S EARCH ( problem) returns a solution or failure\nsolution, fvalue← RBFS( problem, NODE (problem.INITIAL ),∞)\nreturn solution\nfunction RBFS( problem, node, f limit ) returns a solution or failure, and a new f -cost limit\nif problem.IS-G OAL(node.STATE) then return node\nsuccessors← LIST (EXPAND (node))\nif successors is empty then return failure,∞\nfor each s in successors do // update f with value from previous search\ns.f← max(s.PATH-C OST + h(s), node.f ))\nwhile true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure,",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "while true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure, best.f\nalternative← the second-lowest f -value among successors\nresult, best.f← RBFS( problem, best, min( f limit, alternative))\nif result⁄= failure then return result, best.f\nFigure 3.22 The algorithm for recursive best-first search.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:488:         return successors\nucs_astar.py:490:     def is_end(self, state: Any) -> bool:\nucs_astar.py:491:         return self.problem.is_end(state)\nucs_astar.py:494: def astar_relaxations():\nucs_astar.py:495:     text(r\"So far: A* = UCS with a modified cost based on a heuristic function $h$\")\nucs_astar.py:516: def closed_form_solution():\nucs_astar.py:517:     text(\"Recall the grid problem of going from S to E without going through walls (#).\")\nucs_astar.py:539:     def future_cost_relaxed(state: tuple[int, int]) -> float:\nucs_astar.py:540:         end_r = relaxed_problem.num_rows - 1  # @stepover  @inspect end_r\nucs_astar.py:560: def search_fewer_states():\nucs_astar.py:561:     text(\"Recall the limited travel problem:\")\nucs_astar.py:573:     def heuristic(state: TravelState) -> float:\nucs_astar.py:574:         # Note: problem states are (loc, tickets) but relaxed problem states are just loc\nucs_astar.py:601: def independent_subproblems():\nucs_astar.py:602:     text(\"Motivating example: solving the 8-puzzle\")\nucs_astar.py:613: def unifying_principle():\nucs_astar.py:614:     text(\"Examples of relaxed problems so far:\")\nucs_astar.py:642: def combining_heuristics():\nucs_astar.py:643:     text(\"We can use domain knowledge to come up with different relaxations:\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 735,
+      "text": "So the only, um, so Dijkstra's algorithm or uniform cost search are, um, like equivalent. Um, and the key idea here is that we have to operate under the assumption that all costs are negative. So like all costs associated with these like edges are negative or non-negative. Um, and um, so this is an assumption we need to operate under."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue. Um, so this priority for each state in this priority queue in our frontier will represent like so far, what is the minimum cost path we found to get to this state?"
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 1531,
+      "text": "Okay. So, yeah, we found, um, like, this minimum cost path, um, successfully using UCS. Um, and I guess we can go over, like, another problem. Um, so for this problem, it'll also show up later when we talk about Astar. But this will be just like a simple grid search problem. Um, where, let's say, like, you have a start."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 2602,
+      "text": "Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs. So the modified cost is equal to the original cost plus. Um, let's say you're going from like some state's to a successor state."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 2819,
+      "text": "Yeah. Yeah. Exactly. Okay. Um, okay. Awesome. So, um, let's just start running a star on this example. Um, so first, to run a star, we need to define a heuristic, right? So we know we want to get to two. So we can just define a really simple heuristic for this example."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 2964,
+      "text": "Again we'll see that this heuristic makes us favor going to the right. Um, cool. And then if you run a star with this heuristic. Um, actually, just to be more concrete, maybe, um, this is sort of like, uh, like if you have like zero, 1 or 2, um, negative one, negative two, um, Before."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3935,
+      "text": "And how do we choose this heuristic? Um, and the idea is, um, we'll introduce like sort of this like concept of relaxation. Um, and sort of what this means is, um, like a principled way to kind of like get a good heuristic is like thinking about ways to make the problem easier. Um, so what we do here is, uh, and we'll walk through, like,"
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 3976,
+      "text": "Um, and we make it easier by, let's say, like getting rid of some constraints that we care about. So like this is like a much easier problem. Um, and we compute the future cost of this relaxed problem. So the future cost can be like we can use whatever algorithm we want to compute the future cost of this relaxed problem. And the idea is that this is much easier to compute than like the future cost in our original problem."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 4439,
+      "text": "So this is UCS. So you can run UCS instead of like dynamic programing if you have cycles. Okay. So as a summary here, um, we kind of thought about like ways to get rid of constraints um, or like decrease the number of states. So this turns into a much easier problem. Um, and that they're like ideally much faster to solve than the original problem. And we can use this as the heuristic to guide a star search. Okay."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 4530,
+      "text": "Awesome. Um, cool. And then, um, yeah. So we've seen some examples of like how you would like, relax. Um, like basically convert like a problem into, like an easier relaxed form. Um, and I guess, like the unifying sort of principle and like, we'll show that like relaxation allows you to define like a consistent heuristic. Um, is that like, we're kind of removing these constraints, right?"
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 4572,
+      "text": "And so formerly a relaxation of a search problem is a problem where everything is the same. Like your start state, your actions, your graph, like everything on your end state are the same, but you've reduced the costs. So your cost of your relaxed problem is always for every edge is less than or equal to the original cost. And then see if I have a little bit of time to go through this."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 4804,
+      "text": "And we can show that this is consistent. Just by like, following through with, like the inequalities, um, and showing. Yeah. I'll skip over this, but yeah, if you can show that you can basically combine heuristics together and that heuristic is still consistent. Okay. Awesome. Um, well, I guess in summary, um, we talked about UCS and Astar in this lecture."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 731,
+      "text": "Um, but yeah."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 759,
+      "text": "Um but we are able to handle if there are cycles."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 943,
+      "text": "Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?"
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 980,
+      "text": "And then, um, not only do we need to keep track of that, we also want to keep track of how we got there."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 2593,
+      "text": "we'll explore, um, uh, like in order of past cost plus sort of this heuristic."
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 2623,
+      "text": "Plus the difference between the heuristics of the two, uh, the heuristic evaluated at that successor state minus the heuristic at your current state."
+    },
+    {
+      "index": "S22",
+      "kind": "lecture",
+      "t": 3924,
+      "text": "So so far, um. We've defined that we want our heuristic to be consistent for a star to be correct."
+    },
+    {
+      "index": "S23",
+      "kind": "lecture",
+      "t": 3964,
+      "text": "maybe like three examples of this to kind of understand what, like, like a relaxed problem really means."
+    },
+    {
+      "index": "S24",
+      "kind": "lecture",
+      "t": 4429,
+      "text": "So you can just like literally invert your graph. Um, and then um, we know we have an algorithm already that computes past costs already."
+    },
+    {
+      "index": "S25",
+      "kind": "lecture",
+      "t": 4470,
+      "text": "Awesome. Um, and then last motivating example, um, is sort of like,"
+    },
+    {
+      "index": "S26",
+      "kind": "lecture",
+      "t": 4563,
+      "text": "Um, so before the action, like would be infinity because you're not allowed to do that, but we're essentially reducing the cost in our problem."
+    },
+    {
+      "index": "S27",
+      "kind": "lecture",
+      "t": 4599,
+      "text": "Um, the we have a theorem like the theorem to show is that this heuristic, which is equal to the future cost of we're computing."
+    }
+  ]
+}

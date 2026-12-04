@@ -1,0 +1,111 @@
+{
+  "topic": "ucs astar: closed_form_solution, future_cost_relaxed; Recall the grid problem of going from S to E without going through walls (#). In the relaxed problem, just remove all the walls! Intuition: favor states that are closer to E.",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: closed_form_solution, future_cost_relaxed; Recall the grid problem of going from S to E without going through walls (#). In the relaxed problem, just remove all the walls! Intuition: favor states that are closer to E.",
+      "text": "513:     combining_heuristics()\n514: \n515: \n516: def closed_form_solution():\n517:     text(\"Recall the grid problem of going from S to E without going through walls (#).\")\n518: \n519:     problem = GridSearchProblem(  # @stepover\n520:         # 0 1 2 3 4\n521:         \" S . . . .\", # 0\n522:         \" # # # . #\", # 1\n523:         \" . . . . .\", # 2\n524:         \" . # # # #\", # 3\n525:         \" . . . . E\", # 4\n526:     )\n527: \n528:     text(\"In the relaxed problem, just remove all the walls!\")\n529:     relaxed_problem = GridSearchProblem(  # @stepover\n530:         # 0 1 2 3 4\n531:         \" S . . . .\", # 0\n532:         \" . . . . .\", # 1\n533:         \" . . . . .\", # 2\n534:         \" . . . . .\", # 3\n535:         \" . . . . E\", # 4\n536:     )\n537:     text(r\"The future cost of a state $(r, c)$ under the relaxed problem has a closed form solution.\")\n538: \n539:     def future_cost_relaxed(state: tuple[int, int]) -> float:\n540:         end_r = relaxed_problem.num_rows - 1  # @stepover  @inspect end_r\n541:         end_c = relaxed_problem.num_cols - 1  # @stepover  @inspect end_c\n542:         # Manhattan distance between (r, c) and (end_r, end_c)\n543:         r, c = state  # @inspect r c\n544:         dist = abs(end_r - r) + abs(end_c - c)  # @inspect dist\n545:         return dist\n546: \n547:     cost = future_cost_relaxed(state=(0, 0))  # @inspect cost\n548:     cost = future_cost_relaxed(state=(0, 1))  # Closer @inspect cost @stepover\n549:     cost = future_cost_relaxed(state=(2, 4))  # Seems so close! @inspect cost @stepover\n550:     cost = future_cost_relaxed(state=(3, 0))  # Seems farther (heuristic is imperfect)! @inspect cost @stepover\n551:     text(\"Intuition: favor states that are closer to E.\")\n552: \n553:     # Run UCS\n554:     solution, num_explored = uniform_cost_search(problem)  # @inspect solution num_explored @stepover @animate\n555:     # Run A*\n556:     solution, num_explored = astar_search(problem, heuristic=future_cost_relaxed)  # @inspect solution num_explored @stepover @animate\n557:     text(\"Note that A* does not provide a benefit in this case.\")\n558: \n559: \n560: def search_fewer_states():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "5\nfunction BREADTH -F IRST -S EARCH ( problem) returns a solution node or failure\nnode← NODE (problem.INITIAL )\nif problem.IS-G OAL(node.STATE) then return node\nfrontier← a FIFO queue, with node as an element\nreached←{ problem.INITIAL}\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif problem.IS-G OAL(s) then return child\nif s is not in reached then\nadd s to reached\nadd child to frontier\nreturn failure\nfunction UNIFORM -C OST-S EARCH ( problem) returns a solution node, or failure\nreturn BEST-F IRST -S EARCH (problem, PATH-C OST )",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:516: def closed_form_solution():\nucs_astar.py:517:     text(\"Recall the grid problem of going from S to E without going through walls (#).\")\nucs_astar.py:539:     def future_cost_relaxed(state: tuple[int, int]) -> float:\nucs_astar.py:540:         end_r = relaxed_problem.num_rows - 1  # @stepover  @inspect end_r"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 1542,
+      "text": "Um, so for this problem, it'll also show up later when we talk about Astar. But this will be just like a simple grid search problem. Um, where, let's say, like, you have a start. Um, you have a start state here, and you want to get to the end state. So it's, um, but you have like, like these, like, walls, um, on your graph or on your grid."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 2819,
+      "text": "Yeah. Yeah. Exactly. Okay. Um, okay. Awesome. So, um, let's just start running a star on this example. Um, so first, to run a star, we need to define a heuristic, right? So we know we want to get to two. So we can just define a really simple heuristic for this example."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 4004,
+      "text": "Yes. Is it if you have a relaxed problem? The original relaxed problem is also useful and it's consistent in everything. Will your heuristic automatically be consistent? Um, so the question is, um, if you define, um, like I guess if your heuristic is like the future cost of your relaxed problem, then is it automatically consistent? Yeah. Yes. And we have a proof in this. Oh, I get it."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 4056,
+      "text": "So remember the grid problem, um, where we have these walls. Like what if like in a relaxed problem, we just remove all of the walls, then we have a closed form solution. We know, like we want to get to s the start state to the end state. Um, and we can just directly compute like how many steps we need to get there."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 4121,
+      "text": "So you actually need to go around so your heuristic won't be perfect. Um, but the intuition is this heuristic will allow you to favor exploring paths that are closer to your end state. Cool. Okay. Um, yeah. So just to walk through what UCS looks like. Um, for this example, like we'll explore all the states and these are like the costs associated, um,"
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4334,
+      "text": "because we can kind of just like we got rid of the tickets When solving this original problem or when solving the relaxed problem okay. And then comparing UCS and a star. If you run. UX on this, we'll explore 23 states. And then if we run a star with this heuristic that we already got from solving the dynamic programing problem,"
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 3997,
+      "text": "And the idea is that this is much easier to compute than like the future cost in our original problem."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 4331,
+      "text": "The heuristic will evaluate to the same value for all of them,"
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 4364,
+      "text": "we'll actually be able to only like we actually only need to explore eight states."
+    }
+  ]
+}

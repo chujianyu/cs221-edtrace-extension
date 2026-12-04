@@ -1,0 +1,60 @@
+{
+  "input_hash": "0d0ed8ed7e52962f53935850a707b00d7becb5d8fcf47022dfb6a527d381aec5",
+  "units_hash": "d39c5fa36d1795a5501856986b364e31820830150da7ef0cd5f011fd9ca99d48",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "If two heuristics are consistent, their maximum is also consistent. This allows combining multiple relaxations to create a stronger, more informed estimate without losing admissibility.",
+      "sources": [
+        "C:654-802",
+        "P:c0716,c0717,c0718,c0719",
+        "P:c0718,c0719,c0720,c0721"
+      ],
+      "generator_heading": "Combining Heuristics",
+      "id": "ucs_astar_t04:u8ddbf967aa6215ef"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The frontier acts as a priority queue where each state's priority represents the minimum cost path found so far. This ordering ensures exploration proceeds by increasing past cost.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "L:c0113"
+      ],
+      "generator_heading": "Frontier Priority",
+      "id": "ucs_astar_t04:uae849f067c56e19e"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The `past_cost_annotation` function calculates a state's cost by summing backpointer costs for explored states or using the frontier priority for frontier states, visualizing the search progress.",
+      "sources": [
+        "C:654-802",
+        "O:ucs_astar_t04"
+      ],
+      "generator_heading": "Past Cost Annotation",
+      "id": "ucs_astar_t04:u3bb92401f8b75129"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Both UCS and A* require non-negative edge costs to guarantee finding the minimum cost solution, even in graphs containing cycles, limiting applicability to negative-cost scenarios.",
+      "sources": [
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "generator_heading": "Non-Negative Cost Requirement",
+      "id": "ucs_astar_t04:u4be77e4965708b11"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "While UCS explores by increasing past cost alone, A* incorporates knowledge of the current state to guide search, allowing it to explore fewer nodes when heuristics are available.",
+      "sources": [
+        "P:c0726,c0727,c0728,c0729"
+      ],
+      "generator_heading": "Heuristic Integration",
+      "id": "ucs_astar_t04:u01b86f42a064ba37"
+    }
+  ]
+}

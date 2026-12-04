@@ -1,0 +1,88 @@
+{
+  "input_hash": "4b24cd443638b017cbf28d98e64767267f342f1972c910011cf47820e2411c35",
+  "units_hash": "500c47069fc9757d046c86e9b625c846d34b939e5cbd9f6517e243606e66d39b",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Astar wraps the original problem in ModifiedSearchProblem, adjusting edge costs by adding the heuristic difference. This transforms the search into Uniform Cost Search on a modified graph where edge weights reflect estimated total path costs.",
+      "sources": [
+        "C:434-494",
+        "P:c0364,c0365,c0366,c0367",
+        "L:c0368"
+      ],
+      "generator_heading": "Modified Search Problem",
+      "id": "ucs_astar_s11:ub8249d3ca5df6422"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The modified cost equals the original cost plus the heuristic at the successor state minus the heuristic at the current state. This algebraic shift allows UCS to prioritize paths with lower estimated total costs while preserving the original path structure.",
+      "sources": [
+        "C:434-494",
+        "P:c0428,c0429,c0430,c0431"
+      ],
+      "generator_heading": "Cost Adjustment Formula",
+      "id": "ucs_astar_s11:u1b1800ea8eea5f31"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Standard UCS explores uniformly by cost alone. Astar modifies costs to incorporate heuristic estimates, guiding the search toward the goal more efficiently without sacrificing the optimality guarantees of Uniform Cost Search.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0326,c0327,c0328,c0329",
+        "P:c0364,c0365,c0366,c0367"
+      ],
+      "generator_heading": "Heuristic Integration",
+      "id": "ucs_astar_s11:u60cba124e4262081"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "LineSearchProblem defines start_state as 0, is_end as state 2, and successors allowing left/right moves with cost 1. This concrete implementation provides a bounded testbed for verifying how Astar's cost modifications affect exploration order.",
+      "sources": [
+        "C:434-494",
+        "O:ucs_astar_s11"
+      ],
+      "generator_heading": "LineSearchProblem Structure",
+      "id": "ucs_astar_s11:u179b19eeaa72f559"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The algorithm assumes non-negative edge costs to guarantee finding the minimum cost solution. If costs were negative, the uniform expansion strategy could fail to terminate or find the optimal path, as proven for standard UCS.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0212,c0213,c0214,c0215",
+        "L:c0325"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s11:uadf7354a011b4b4a"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Astar is effectively UCS applied to a problem with modified costs. The underlying search mechanism remains identical; only the edge weights change to include heuristic information, allowing UCS to guide the search direction.",
+      "sources": [
+        "P:c0326,c0327,c0328,c0329",
+        "P:c0364,c0365,c0366,c0367",
+        "P:c0434,c0435,c0436,c0437"
+      ],
+      "generator_heading": "Relation to UCS",
+      "id": "ucs_astar_s11:u854f829551f0227c"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In the LineSearchProblem, moving right from state 0 to 1 has a modified cost dependent on the heuristic difference. If the heuristic favors the goal, the modified cost decreases, causing UCS to prioritize the rightward path over leftward detours.",
+      "sources": [
+        "C:434-494",
+        "P:c0424,c0425,c0426,c0427",
+        "P:c0428,c0429,c0430,c0431"
+      ],
+      "generator_heading": "Concrete Line Search",
+      "id": "ucs_astar_s11:ueaec50632065daa2"
+    }
+  ]
+}

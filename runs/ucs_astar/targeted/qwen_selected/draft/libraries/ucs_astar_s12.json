@@ -1,0 +1,90 @@
+{
+  "input_hash": "f9055f1936381ca5b70c8400384dc9d57050789d1010b7d83aca8ead73bb53c7",
+  "units_hash": "50a1cc67488b79f11817082a08a0c5e9d2b4cfb547b7563422445540076f1488",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Relaxation simplifies a problem by removing constraints to compute an easier future cost. This relaxed cost serves as the heuristic h(s) for A*, guiding search without solving the original hard problem directly. [Textbook] S0, S6, S7",
+      "sources": [
+        "C:491-516",
+        "P:c0584,c0585,c0586,c0587",
+        "P:c0590,c0591,c0592,c0593"
+      ],
+      "generator_heading": "Relaxation Principle",
+      "id": "ucs_astar_s12:ue530e286f5ebdea3"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm defines a relaxed problem, computes its future cost, and sets h(s) equal to this value. This mechanism transforms the hard original problem into an easier one to derive an admissible heuristic for A* search. S0, S10, S15",
+      "sources": [
+        "C:491-516",
+        "P:c0684,c0685,c0686,c0687",
+        "L:c0688"
+      ],
+      "generator_heading": "Heuristic Construction",
+      "id": "ucs_astar_s12:u080c63498e171fea"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Choosing a good heuristic h(s) is difficult because the ideal future cost is as hard to compute as the original problem. Relaxation solves this by making the problem easier to solve, providing a principled way to estimate costs. S0, S5, S6",
+      "sources": [
+        "C:491-516",
+        "P:c0578,c0579,c0580,c0581",
+        "P:c0584,c0585,c0586,c0587"
+      ],
+      "generator_heading": "Heuristic Selection Problem",
+      "id": "ucs_astar_s12:u053aff6796707cea"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* uses a modified cost function with a heuristic h, whereas UCS lacks a heuristic (h=0). Relaxation allows A* to guide search efficiently, placing it between UCS and perfect heuristic traversal in terms of efficiency. S0, S3, S5",
+      "sources": [
+        "C:491-516",
+        "O:ucs_astar_s12",
+        "P:c0578,c0579,c0580,c0581"
+      ],
+      "generator_heading": "A* vs. UCS",
+      "id": "ucs_astar_s12:uc09616760f716902"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Relaxing a problem by reducing edge costs or removing constraints makes the heuristic easier to compute but less accurate. This trade-off assumes the relaxed cost remains a valid lower bound to ensure A* correctness. S0, S10, S14",
+      "sources": [
+        "C:491-516",
+        "P:c0684,c0685,c0686,c0687",
+        "L:c0683"
+      ],
+      "generator_heading": "Constraint Removal Cost",
+      "id": "ucs_astar_s12:u23525908a3ef91fd"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The frontier acts as a priority queue ordered by f, storing nodes to explore. It tracks the minimum cost path found so far to each state, allowing the algorithm to efficiently select the next state to expand. S1, S4, S12",
+      "sources": [
+        "E:aima-p4-0",
+        "P:c0114,c0115,c0116,c0117",
+        "L:c0113"
+      ],
+      "generator_heading": "Priority Queue Frontier",
+      "id": "ucs_astar_s12:udb67d6661717821b"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Relaxations include finding closed-form solutions, searching fewer states, or treating subproblems independently. These specific relaxations reduce problem complexity, enabling the computation of heuristics that guide A* search effectively. S0, S8, S9",
+      "sources": [
+        "C:491-516",
+        "P:c0664,c0665,c0666,c0667",
+        "P:c0678,c0679,c0680,c0681"
+      ],
+      "generator_heading": "Relaxed Problem Types",
+      "id": "ucs_astar_s12:u379c058800833cb1"
+    }
+  ]
+}

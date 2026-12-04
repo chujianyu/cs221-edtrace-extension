@@ -1,0 +1,72 @@
+{
+  "input_hash": "044457a9d143cd412a908a39b9a668530ac6b3fd08dea9b9d5a7e5cd6553608b",
+  "units_hash": "a0b5bf0a18c0589b9ea0dc180422c6eb375601be7275d106a95e639f4f0b4275",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The function ucs_status determines if a state is 'explored', 'frontier', or 'unexplored' by checking membership in the priority queue. This classification drives visual annotation and search progress tracking.",
+      "sources": [
+        "C:745-802",
+        "P:c0020,c0021,c0022,c0023"
+      ],
+      "generator_heading": "UCS Status Classification",
+      "id": "ucs_astar_s18:uad6a69be4ccd7504"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The past_cost_annotation function calculates total path cost by traversing backpointers for explored states or reading the priority value for frontier states. This mechanism visualizes the cumulative cost from the start.",
+      "sources": [
+        "C:745-802",
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "generator_heading": "Past Cost Accumulation",
+      "id": "ucs_astar_s18:u4aa048fa69e89997"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail to handle cycles effectively. UCS and A* address this by assuming non-negative edge costs, ensuring the algorithm can traverse loops without infinite expansion while guaranteeing optimality.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "L:c0326"
+      ],
+      "generator_heading": "Cycle Handling in Search",
+      "id": "ucs_astar_s18:u68df5a0900cddfda"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Uniform Cost Search is functionally equivalent to Dijkstra's algorithm. Both operate under the assumption of non-negative costs to expand nodes in non-decreasing order of path cost.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "generator_heading": "UCS vs. Dijkstra's Algorithm",
+      "id": "ucs_astar_s18:u3e7b2555404a0a2f"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The solution_edges function reconstructs the path by iterating through solution steps and adding undirected edge pairs to a set. This data structure captures the route regardless of traversal direction.",
+      "sources": [
+        "C:745-802",
+        "O:ucs_astar_s18"
+      ],
+      "generator_heading": "Solution Edge Extraction",
+      "id": "ucs_astar_s18:u771416415934d53c"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS guarantees finding the minimum cost solution only if all edge costs are non-negative. Violating this assumption breaks the proof of optimality and the algorithm's ability to handle cycles safely.",
+      "sources": [
+        "P:c0084,c0085,c0086,c0087",
+        "L:c0326"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s18:u327e252dc2c2040f"
+    }
+  ]
+}

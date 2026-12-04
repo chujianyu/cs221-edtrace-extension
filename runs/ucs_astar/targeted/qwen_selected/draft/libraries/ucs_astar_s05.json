@@ -1,0 +1,75 @@
+{
+  "input_hash": "7a0682aa886c5211d24c012f55b78d1849b19f8de99a0ee32a8231262257db3c",
+  "units_hash": "68a9a8f8d5e89677b68f68f9c888e88411edb5d3d0be9301f096a926d88c5faa",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The priority queue stores states with their minimum known path costs. The priority represents the cost of the best path found so far to reach that state, guiding the search toward lower-cost solutions.",
+      "sources": [
+        "C:224-265",
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0264,c0265,c0266,c0267",
+        "L:c0268"
+      ],
+      "generator_heading": "Priority Queue Invariant",
+      "id": "ucs_astar_s05:ueca7c2c62ef9c134"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm handles outdated entries by marking them with a special DONE value. When removing the minimum, the code skips any entry where the stored priority equals DONE, ensuring only current best paths are processed.",
+      "sources": [
+        "C:224-265",
+        "O:ucs_astar_s05"
+      ],
+      "generator_heading": "Lazy Deletion via DONE Flag",
+      "id": "ucs_astar_s05:u0763efb4960e9f48"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The update method checks if a state exists. If the new priority is lower than the existing one, it updates the dictionary and pushes a new tuple to the heap. This allows re-evaluating paths to the same state with lower costs.",
+      "sources": [
+        "C:224-265",
+        "O:ucs_astar_s05"
+      ],
+      "generator_heading": "Priority Update Logic",
+      "id": "ucs_astar_s05:u34d65cc2b47b0383"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike breadth-first search which uses a simple queue, UCS maintains a frontier of states with tentative costs. The frontier contains states being evaluated, while the explore set holds fully processed states with confirmed costs.",
+      "sources": [
+        "E:aima-p5-80",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Frontier vs. Explore Set",
+      "id": "ucs_astar_s05:ud2a90ce264819e2c"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Using lazy deletion avoids removing items from the heap during updates, which is computationally expensive. However, this allows the heap to grow larger than the number of unique states if many paths are explored.",
+      "sources": [
+        "C:224-265",
+        "O:ucs_astar_s05"
+      ],
+      "generator_heading": "Memory Usage of Lazy Deletion",
+      "id": "ucs_astar_s05:u377a8c7be8bfff23"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "If a path to state A is found with cost 10, and later a path with cost 5 is discovered, the update method replaces the priority. The old entry remains in the heap but is ignored when popped due to the DONE check.",
+      "sources": [
+        "C:224-265",
+        "O:ucs_astar_s05",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "State Re-evaluation",
+      "id": "ucs_astar_s05:ud4831a67dc99280a"
+    }
+  ]
+}

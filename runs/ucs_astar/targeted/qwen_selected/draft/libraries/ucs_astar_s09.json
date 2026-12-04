@@ -1,0 +1,76 @@
+{
+  "input_hash": "7a5b413db706127b1c3505290689ffcfb8a0d6612a5522a901c04788332011ac",
+  "units_hash": "c0fa625b59fcab1a33caa7e8963dd0a6d7dfc8b6151c603fe52ffbb4c0bd8ca1",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A* modifies search by redefining edge costs as original cost plus the heuristic difference between successor and current states. This penalizes moves away from the goal, allowing UCS to find the optimal path on this transformed problem.",
+      "sources": [
+        "C:363-403",
+        "P:c0366,c0367,c0368,c0369",
+        "P:c0412,c0413,c0414,c0415"
+      ],
+      "generator_heading": "Modified Edge Cost",
+      "id": "ucs_astar_s09:uf57997ffdeb506e0"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "The design adds a penalty to edge costs when moving farther from the end state. This intuition forces the search to favor directions where the heuristic value decreases, effectively guiding the agent toward the goal.",
+      "sources": [
+        "C:363-403",
+        "P:c0414,c0415,c0416,c0417",
+        "P:c0416,c0417,c0418,c0419"
+      ],
+      "generator_heading": "Heuristic Penalty",
+      "id": "ucs_astar_s09:u987b5ea13c92e0da"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "A heuristic must satisfy consistency to ensure modified edge costs remain non-negative. If costs become negative, UCS fails to guarantee optimality, as demonstrated by counterexamples where large heuristic drops create negative edges.",
+      "sources": [
+        "C:363-403",
+        "P:c0486,c0487,c0488,c0489",
+        "P:c0504,c0505,c0506,c0507"
+      ],
+      "generator_heading": "Consistency Requirement",
+      "id": "ucs_astar_s09:u6f6777b70d7ce2c8"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is functionally identical to Uniform Cost Search but operates on a modified search problem. The distinction lies solely in the edge cost definition, which incorporates the heuristic to bias exploration without changing the underlying graph structure.",
+      "sources": [
+        "P:c0366,c0367,c0368,c0369",
+        "P:c0412,c0413,c0414,c0415",
+        "P:c0434,c0435,c0436,c0437"
+      ],
+      "generator_heading": "A* as UCS",
+      "id": "ucs_astar_s09:uf12edb3c90f90472"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The line heuristic calculates cost as 2 minus the current state. This specific function increases as the state moves away from the end state (s=2), directly influencing the modified edge costs to favor rightward movement.",
+      "sources": [
+        "C:363-403",
+        "O:ucs_astar_s09"
+      ],
+      "generator_heading": "Line Heuristic",
+      "id": "ucs_astar_s09:uafedfe711c4ef21b"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Correctness relies on the heuristic satisfying a triangle inequality. This ensures modified costs are non-negative, allowing UCS to correctly identify the minimum cost solution for the transformed problem.",
+      "sources": [
+        "C:363-403",
+        "P:c0706,c0707,c0708,c0709"
+      ],
+      "generator_heading": "Correctness Condition",
+      "id": "ucs_astar_s09:uc1a5f23fc7683c7b"
+    }
+  ]
+}

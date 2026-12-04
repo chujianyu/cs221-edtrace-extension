@@ -1,0 +1,83 @@
+{
+  "input_hash": "d8cbab3b742941564ed46cfa2a5774a4c41acf82215552a1614eadfcdc0ea244",
+  "units_hash": "499c8b7c16cad5d5a3490c9a2f5ff9e8e5be3acba209ad9204fda9e6a41e0dc4",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A search problem defines states, actions, successors, costs, and end conditions to find a minimum-cost action sequence. It formalizes reasoning tasks where exact algorithms like dynamic programming or UCS operate.",
+      "sources": [
+        "C:1-61",
+        "P:c0004,c0005,c0006,c0007"
+      ],
+      "generator_heading": "Search Problem Definition",
+      "id": "ucs_astar_s00:u1398127072d8d81c"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "UCS maintains a frontier priority queue ordered by path cost. It expands the node with the lowest accumulated cost, ensuring non-negative costs guarantee finding the optimal solution path.",
+      "sources": [
+        "C:1-61",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "UCS Frontier Priority Queue",
+      "id": "ucs_astar_s00:u92efa669a33a30c7"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Previous exact methods failed on graphs with cycles. UCS and A* allow handling cycles by assuming non-negative costs and using a priority queue to revisit states only if a cheaper path is found.",
+      "sources": [
+        "C:1-61",
+        "P:c0020,c0021,c0022,c0023"
+      ],
+      "generator_heading": "Handling Cycles in Search",
+      "id": "ucs_astar_s00:u3c5bd8e6977b2fd8"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "UCS explores purely by past cost. A* incorporates domain knowledge via a heuristic function to estimate future cost, making it more targeted while remaining equivalent to UCS when the heuristic is zero.",
+      "sources": [
+        "C:1-61",
+        "P:c0334,c0335,c0336,c0337"
+      ],
+      "generator_heading": "UCS vs. A* Search",
+      "id": "ucs_astar_s00:u6759880e88e414d1"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Both UCS and A* require non-negative action costs. If negative costs exist, the algorithms may fail to terminate or find optimal solutions, as the priority queue ordering becomes invalid.",
+      "sources": [
+        "C:1-61",
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s00:u68246aca2e979370"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The algorithm tracks reached states in a lookup table. It updates entries only if a new path to a state has a strictly lower cost than previously recorded paths, preventing redundant exploration.",
+      "sources": [
+        "C:1-61",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "State Reachability Tracking",
+      "id": "ucs_astar_s00:ud6d275aaff4193e1"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "The TravelSearchProblem instance defines locations and edges. Code operations like successors(state) retrieve valid moves, while is_end(state) checks goal conditions to terminate the search process.",
+      "sources": [
+        "C:1-61",
+        "O:ucs_astar_s00"
+      ],
+      "generator_heading": "Travel Search Problem",
+      "id": "ucs_astar_s00:ue28fa9eca40d7477"
+    }
+  ]
+}

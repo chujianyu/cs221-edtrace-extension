@@ -1,0 +1,68 @@
+{
+  "input_hash": "dea8486ac1c4cd4029b73bb3b953f63ae3bf26b43b7742a36eeb6bec2d5f3922",
+  "units_hash": "3e63eaf5f50b82cc089f7a728b22ed6b71ffff2c96e2b8d8556e9eca3259267b",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A* is an exact search algorithm using prior knowledge via a heuristic h(s) to approximate FutureCost(s). It modifies edge costs to guide exploration toward the goal, unlike UCS which ignores end-state information.",
+      "sources": [
+        "C:327-368"
+      ],
+      "generator_heading": "A* Definition",
+      "id": "ucs_astar_s08:u1354ef5f0053b6bf"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A* defines Cost'(s, a) = Cost(s, a) + [h(Succ(s, a)) - h(s)]. This adds a penalty for moving away from the end state, effectively reweighting edges to prioritize paths closer to the goal while maintaining optimality.",
+      "sources": [
+        "C:327-368"
+      ],
+      "generator_heading": "Modified Edge Costs",
+      "id": "ucs_astar_s08:ufce6092222621961"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "UCS orders states by past cost alone, lacking knowledge of the end state. A* introduces a heuristic h(s) to approximate FutureCost(s), enabling the algorithm to explore in the ideal order of PastCost(s) + FutureCost(s).",
+      "sources": [
+        "C:327-368",
+        "P:c0352,c0353,c0354,c0355"
+      ],
+      "generator_heading": "Heuristic Necessity",
+      "id": "ucs_astar_s08:u36956e7deb6ae4e9"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is essentially UCS with modified costs. While UCS explores strictly by increasing past cost, A* incorporates heuristic estimates, allowing it to prioritize states based on estimated total path cost rather than just history.",
+      "sources": [
+        "C:327-368",
+        "P:c0364,c0365,c0366,c0367"
+      ],
+      "generator_heading": "A* vs UCS",
+      "id": "ucs_astar_s08:ua3c354e44b42e04a"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The function line_heuristic(state) returns 2 - state, approximating distance to the end state s=2. This specific linear function guides the search on a number line problem by assigning higher costs to states farther from the goal.",
+      "sources": [
+        "C:327-368"
+      ],
+      "generator_heading": "Line Heuristic",
+      "id": "ucs_astar_s08:ub4a44df77f3de31a"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Since FutureCost(s) is hard to compute exactly, A* uses an approximation h(s). The quality of the heuristic determines search efficiency; a poor estimate may lead to suboptimal exploration paths despite the algorithm's exactness guarantees.",
+      "sources": [
+        "C:327-368"
+      ],
+      "generator_heading": "Heuristic Approximation",
+      "id": "ucs_astar_s08:u102e7e717a9c0283"
+    }
+  ]
+}

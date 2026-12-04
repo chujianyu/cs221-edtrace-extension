@@ -1,0 +1,82 @@
+{
+  "input_hash": "dba3c03e9a323fcf17eb1a05343a8fc5eac0fcb7f01aabcf35cfc699530bb76e",
+  "units_hash": "064f2b65d4d8110330736dcb3be015b30dd4cc9d6ba5463cef661666c993f175",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A search problem defines states, actions, successors, costs, and end conditions to minimize total path cost from start to goal, enabling reasoning over graph structures.",
+      "sources": [
+        "C:1-167"
+      ],
+      "generator_heading": "Search Problem Definition",
+      "id": "ucs_astar_t00:u8ca754fec14aaa22"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "UCS computes past costs in non-decreasing order using a priority queue, ensuring the minimum cost solution is found first if all edge costs are non-negative.",
+      "sources": [
+        "C:1-167",
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "generator_heading": "Uniform Cost Search Strategy",
+      "id": "ucs_astar_t00:u87dc5fb752a2f4cb"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Dynamic programming fails with cycles because future costs depend on unknown predecessors; UCS handles cycles by expanding states based on increasing past cost rather than topological order.",
+      "sources": [
+        "C:1-167",
+        "P:c0020,c0021,c0022,c0023"
+      ],
+      "generator_heading": "Handling Graph Cycles",
+      "id": "ucs_astar_t00:u1540019b7a8f0781"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike DP which computes future costs from end states assuming no cycles, UCS computes past costs from the start, allowing it to operate on graphs containing cycles.",
+      "sources": [
+        "C:1-167",
+        "P:c0046,c0047,c0048,c0049"
+      ],
+      "generator_heading": "UCS vs Dynamic Programming",
+      "id": "ucs_astar_t00:u678e3def571b04f1"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The frontier is implemented as a priority queue where each state's priority represents the minimum known path cost from the start, enabling efficient extraction of the lowest-cost state.",
+      "sources": [
+        "C:1-167",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Priority Queue Frontier",
+      "id": "ucs_astar_t00:ua38da4dea3105775"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS guarantees optimality only if all action costs are non-negative; negative costs can cause the algorithm to fail or loop indefinitely without termination guarantees.",
+      "sources": [
+        "C:1-167",
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_t00:u487457aa8176e2fa"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In the DiamondSearchProblem, UCS processes state B before C because B has a lower past cost (1 vs 100), demonstrating the algorithm's reliance on cost ordering to resolve ambiguity.",
+      "sources": [
+        "C:1-167",
+        "P:c0156,c0157,c0158,c0159"
+      ],
+      "generator_heading": "Diamond Search Problem",
+      "id": "ucs_astar_t00:u495f49521fbe3f45"
+    }
+  ]
+}

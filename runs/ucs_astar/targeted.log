@@ -1,0 +1,84 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Plan: 651 visible lines, 34 teaching blocks, methods ['qwen_selected']
+Retrieve then Qwen-select topic ucs_astar_s00
+Retrieve then Qwen-select topic ucs_astar_s01
+Retrieve then Qwen-select topic ucs_astar_s02
+Retrieve then Qwen-select topic ucs_astar_s03
+Retrieve then Qwen-select topic ucs_astar_s04
+Retrieve then Qwen-select topic ucs_astar_s05
+Retrieve then Qwen-select topic ucs_astar_s06
+Retrieve then Qwen-select topic ucs_astar_s07
+Retrieve then Qwen-select topic ucs_astar_s08
+Retrieve then Qwen-select topic ucs_astar_s09
+Retrieve then Qwen-select topic ucs_astar_s10
+Retrieve then Qwen-select topic ucs_astar_s11
+Retrieve then Qwen-select topic ucs_astar_s12
+Retrieve then Qwen-select topic ucs_astar_s13
+Retrieve then Qwen-select topic ucs_astar_s14
+Retrieve then Qwen-select topic ucs_astar_s15
+Retrieve then Qwen-select topic ucs_astar_s16
+Retrieve then Qwen-select topic ucs_astar_s17
+Retrieve then Qwen-select topic ucs_astar_s18
+Write qwen_selected topic ucs_astar_s00: bind 47 lines
+Validation retry 1: Evidence indices must be integers 0..15; received [0, 7, 31]. Do not use target indices as sources.
+Write qwen_selected topic ucs_astar_s01: bind 18 lines
+Write qwen_selected topic ucs_astar_s02: bind 47 lines
+Write qwen_selected topic ucs_astar_s03: bind 31 lines
+Write qwen_selected topic ucs_astar_s04: bind 37 lines
+Write qwen_selected topic ucs_astar_s05: bind 32 lines
+Write qwen_selected topic ucs_astar_s06: bind 29 lines
+Write qwen_selected topic ucs_astar_s07: bind 23 lines
+Write qwen_selected topic ucs_astar_s08: bind 29 lines
+Write qwen_selected topic ucs_astar_s09: bind 29 lines
+Write qwen_selected topic ucs_astar_s10: bind 29 lines
+Write qwen_selected topic ucs_astar_s11: bind 45 lines
+Write qwen_selected topic ucs_astar_s12: bind 17 lines
+Write qwen_selected topic ucs_astar_s13: bind 37 lines
+Write qwen_selected topic ucs_astar_s14: bind 41 lines
+Write qwen_selected topic ucs_astar_s15: bind 37 lines
+Write qwen_selected topic ucs_astar_s16: bind 32 lines
+Write qwen_selected topic ucs_astar_s17: bind 45 lines
+Write qwen_selected topic ucs_astar_s18: bind 46 lines
+Repair qwen_selected: 300s maximum
+Targeted notes qwen_selected: {'before': {'lines': 651, 'lines_with_notes': 651, 'distinct_notes': 116, 'placements': 1929, 'placements_per_note': 16.63, 'adjacent_repeat_share': 0.945}, 'after': {'lines': 651, 'lines_with_notes': 366, 'distinct_notes': 116, 'placements': 687, 'placements_per_note': 5.92, 'adjacent_repeat_share': 0.641}}
+Evaluation: 2446s remaining, generation/repair already finished
+/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/.cache/metrics-venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+NLI: 5292 unique pairs; 5292 uncached; device=cpu
+NLI 16/5292
+NLI 272/5292
+NLI 528/5292
+NLI 784/5292
+NLI 1040/5292
+NLI 1296/5292
+NLI 1552/5292
+NLI 1808/5292
+NLI 2064/5292
+NLI 2320/5292
+NLI 2576/5292
+NLI 2832/5292
+NLI 3088/5292
+NLI 3344/5292
+NLI 3600/5292
+NLI 3856/5292
+NLI 4112/5292
+NLI 4368/5292
+NLI 4624/5292
+NLI 4880/5292
+NLI 5136/5292
+Finished: /home/runner/work/_temp/explanations/ucs_astar/ucs_astar/run.json
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/local_pipeline.py", line 599, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/local_pipeline.py", line 573, in main
+    (evaluate_existing(args) if args.evaluate_existing else execute(args));return
+                                                            ^^^^^^^^^^^^^
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/local_pipeline.py", line 490, in execute
+    finalize_accounting(out,identity['methods'],len(contexts))
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/token_accounting.py", line 102, in finalize_accounting
+    values=[result['methods'][m]['tokens_per_target'] for m in report['methods']]
+            ~~~~~~~~~~~~~~~~~^^^
+KeyError: 'qwen_selected+targeted'

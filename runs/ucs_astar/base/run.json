@@ -1,0 +1,292 @@
+{
+  "status": "complete",
+  "evaluation": {
+    "coverage": {
+      "evaluation": {
+        "judged": 651,
+        "total": 651
+      }
+    },
+    "status": "complete",
+    "results": "/home/runner/work/_temp/base/ucs_astar/metrics/metrics.json"
+  },
+  "installation": {
+    "status": "not_requested"
+  },
+  "wall_seconds": 405.83512791699997,
+  "api_cost_usd": 0,
+  "usage": {
+    "preparation": {
+      "fully_uncached": false,
+      "fresh_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "reused_tokens": {
+        "input_tokens": 14500,
+        "output_tokens": 83
+      },
+      "fresh_call_seconds": 0
+    },
+    "qwen_selected_generation": {
+      "fully_uncached": true,
+      "fresh_tokens": {
+        "input_tokens": 19622,
+        "output_tokens": 1414
+      },
+      "reused_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "fresh_call_seconds": 10.136852535000003
+    },
+    "qwen_selected_repair": {
+      "source": "/home/runner/work/_temp/base/ucs_astar/qwen_selected/draft",
+      "source_artifact_hash": "8d7988fb7b986e58d3420ab02dd63a7c63aeb61b8535c64ff215e2394b39c556",
+      "budget_seconds": 300.0,
+      "api_cost_usd": 0,
+      "timed_out": false,
+      "errors": [
+        {
+          "phase": "repair_or_verify",
+          "error": "Only explicitly flagged units can be edited, once each"
+        }
+      ],
+      "applied_unit_ids": [
+        "ucs_astar_t00:u495f49521fbe3f45"
+      ],
+      "changes": [
+        {
+          "unit_id": "ucs_astar_t00:u495f49521fbe3f45",
+          "action": "replace",
+          "before": {
+            "focus": "example",
+            "label": "Example",
+            "text": "In the DiamondSearchProblem, UCS processes state B before C because B has a lower past cost (1 vs 100), demonstrating the algorithm's reliance on cost ordering to resolve ambiguity.",
+            "sources": [
+              "C:1-167",
+              "P:c0156,c0157,c0158,c0159"
+            ],
+            "generator_heading": "Diamond Search Problem",
+            "id": "ucs_astar_t00:u495f49521fbe3f45"
+          },
+          "after": {
+            "focus": "example",
+            "label": "Mechanism",
+            "text": "UCS computes past costs in non-decreasing order using a priority queue, ensuring the minimum cost solution is found first if all edge costs are non-negative.",
+            "sources": [
+              "C:1-167"
+            ],
+            "generator_heading": "Diamond Search Problem",
+            "id": "ucs_astar_t00:u495f49521fbe3f45"
+          }
+        }
+      ],
+      "verification": [
+        {
+          "unit": 6,
+          "supported": true,
+          "resolved": true,
+          "reason": "Edit corrects cost assumption to non-negative per source, resolving the flagged error."
+        }
+      ],
+      "source_checked_core_unit_ids": [],
+      "target_review_scope": "Model packets show representative target examples; unit checks do not certify relevance for every binding.",
+      "repair_implementation": "21012ecc1fc5891a870cc6ce57fe7e483ff8706e142395bbf20a38a02faeb238",
+      "limit": "Model review is an automatic proxy, not a proof of semantic correctness.",
+      "model_reviewed_unit_ids": [
+        "ucs_astar_t00:u8ca754fec14aaa22",
+        "ucs_astar_t00:u87dc5fb752a2f4cb",
+        "ucs_astar_t00:u1540019b7a8f0781",
+        "ucs_astar_t00:u678e3def571b04f1",
+        "ucs_astar_t00:ua38da4dea3105775",
+        "ucs_astar_t00:u487457aa8176e2fa",
+        "ucs_astar_t00:u495f49521fbe3f45",
+        "ucs_astar_t01:ud236321a442b8c95",
+        "ucs_astar_t01:u93f643f688931479",
+        "ucs_astar_t01:uf8a84997322f6b5d",
+        "ucs_astar_t01:ubcc556148b0f1da5",
+        "ucs_astar_t01:u38d857d58b87642d",
+        "ucs_astar_t01:uf005c04b7ff054aa",
+        "ucs_astar_t02:ua578cc0758b1dd42",
+        "ucs_astar_t02:u49eb5681e3a12677",
+        "ucs_astar_t02:ud990a27cbb595689",
+        "ucs_astar_t02:u3d9022bcddf55a10",
+        "ucs_astar_t02:u0524ffc6279f6f6c",
+        "ucs_astar_t02:ub2eef2ad19455a26",
+        "ucs_astar_t02:u7fc01537b1b41abd",
+        "ucs_astar_t03:ucdeacbb3727f97aa",
+        "ucs_astar_t03:ub34c2ab44fade4a1",
+        "ucs_astar_t03:ue6700614460ce9e9",
+        "ucs_astar_t03:ue269e94581a59e4e",
+        "ucs_astar_t03:u550c1f8759e958d5",
+        "ucs_astar_t03:ucbdddad16e171e45",
+        "ucs_astar_t04:u8ddbf967aa6215ef",
+        "ucs_astar_t04:uae849f067c56e19e",
+        "ucs_astar_t04:u3bb92401f8b75129",
+        "ucs_astar_t04:u4be77e4965708b11",
+        "ucs_astar_t04:u01b86f42a064ba37"
+      ],
+      "findings": [
+        {
+          "unit": 6,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source states assumption is non-negative costs; unit claims negative costs cause failure without specifying non-negative requirement.",
+          "sources": [
+            0
+          ],
+          "unit_id": "ucs_astar_t00:u495f49521fbe3f45",
+          "source_ids": [
+            "C:1-167"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 19,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source defines h(s)=2-s for LineSearchProblem where end state is 2. Claim 'increasing state values' is correct, but 'distance to end' is only valid if start < end. If start > end, heuristic biases away from goal.",
+          "sources": [
+            0
+          ],
+          "unit_id": "ucs_astar_t02:u7fc01537b1b41abd",
+          "source_ids": [
+            "E:aima-p6-240"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "open_findings": [
+        {
+          "unit": 19,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source defines h(s)=2-s for LineSearchProblem where end state is 2. Claim 'increasing state values' is correct, but 'distance to end' is only valid if start < end. If start > end, heuristic biases away from goal.",
+          "sources": [
+            0
+          ],
+          "unit_id": "ucs_astar_t02:u7fc01537b1b41abd",
+          "source_ids": [
+            "E:aima-p6-240"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "reviewed_unit_ids": [
+        "ucs_astar_t00:u8ca754fec14aaa22",
+        "ucs_astar_t00:u87dc5fb752a2f4cb",
+        "ucs_astar_t00:u1540019b7a8f0781",
+        "ucs_astar_t00:u678e3def571b04f1",
+        "ucs_astar_t00:ua38da4dea3105775",
+        "ucs_astar_t00:u487457aa8176e2fa",
+        "ucs_astar_t00:u495f49521fbe3f45",
+        "ucs_astar_t01:ud236321a442b8c95",
+        "ucs_astar_t01:u93f643f688931479",
+        "ucs_astar_t01:uf8a84997322f6b5d",
+        "ucs_astar_t01:ubcc556148b0f1da5",
+        "ucs_astar_t01:u38d857d58b87642d",
+        "ucs_astar_t01:uf005c04b7ff054aa",
+        "ucs_astar_t02:ua578cc0758b1dd42",
+        "ucs_astar_t02:u49eb5681e3a12677",
+        "ucs_astar_t02:ud990a27cbb595689",
+        "ucs_astar_t02:u3d9022bcddf55a10",
+        "ucs_astar_t02:u0524ffc6279f6f6c",
+        "ucs_astar_t02:ub2eef2ad19455a26",
+        "ucs_astar_t02:u7fc01537b1b41abd",
+        "ucs_astar_t03:ucdeacbb3727f97aa",
+        "ucs_astar_t03:ub34c2ab44fade4a1",
+        "ucs_astar_t03:ue6700614460ce9e9",
+        "ucs_astar_t03:ue269e94581a59e4e",
+        "ucs_astar_t03:u550c1f8759e958d5",
+        "ucs_astar_t03:ucbdddad16e171e45",
+        "ucs_astar_t04:u8ddbf967aa6215ef",
+        "ucs_astar_t04:uae849f067c56e19e",
+        "ucs_astar_t04:u3bb92401f8b75129",
+        "ucs_astar_t04:u4be77e4965708b11",
+        "ucs_astar_t04:u01b86f42a064ba37"
+      ],
+      "unreviewed_unit_ids": [],
+      "model": {
+        "backend": "endpoint",
+        "model_path": "Qwen/Qwen3.5-9B",
+        "revision": "Qwen/Qwen3.5-9B",
+        "host": "cs221-proxy-stanford.northcentralus.cloudapp.azure.com",
+        "role": "writer",
+        "tokenizer": "8b2b98c00a6b4d291155e4890773ca8f769aee53",
+        "thinking": false,
+        "temperature": 0.3,
+        "top_p": 0.9,
+        "implementation": "8ae79125d5a669b678cee6a6a426de346174760cb700d33ee4fa54d075ba3b2b"
+      },
+      "usage": {
+        "fully_uncached": true,
+        "fresh_tokens": {
+          "input_tokens": 66959,
+          "output_tokens": 460
+        },
+        "reused_tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "fresh_call_seconds": 6.795573728999955
+      },
+      "token_accounting_complete": true,
+      "trusted_correction_count": 0,
+      "model_hypotheses": [
+        {
+          "unit": 6,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source states assumption is non-negative costs; unit claims negative costs cause failure without specifying non-negative requirement.",
+          "sources": [
+            0
+          ],
+          "unit_id": "ucs_astar_t00:u495f49521fbe3f45",
+          "source_ids": [
+            "C:1-167"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 19,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source defines h(s)=2-s for LineSearchProblem where end state is 2. Claim 'increasing state values' is correct, but 'distance to end' is only valid if start < end. If start > end, heuristic biases away from goal.",
+          "sources": [
+            0
+          ],
+          "unit_id": "ucs_astar_t02:u7fc01537b1b41abd",
+          "source_ids": [
+            "E:aima-p6-240"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "status": "needs_review",
+      "wall_seconds": 9.812823768000015,
+      "result_units_hash": "641d1f3685654737f5ead3093edeaaf4ca56f82115ea56b2a2652fe0a1bbc4f1",
+      "budget_overrun_seconds": 0,
+      "worker_reported_seconds": 9.486418139000023,
+      "worker_wall_seconds": 9.686285415000015,
+      "worker_finalization_grace_seconds": 20.0,
+      "hard_timeout": false,
+      "supervision": "Fresh Python process; terminate/kill before deadline with reserved finalization time",
+      "worker_exit_code": 0
+    }
+  },
+  "targets": 651,
+  "methods": [
+    "qwen_selected"
+  ],
+  "full_lecture": true,
+  "resumed": true,
+  "timing_scope": "this invocation; cached work is not a fresh benchmark",
+  "quality_status": "unreviewed_automatic_proxies_only",
+  "evaluation_complete": true
+}

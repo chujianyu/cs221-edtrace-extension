@@ -1,0 +1,72 @@
+{
+  "input_hash": "c815c7afdbb137b4fa5a6763015c4c4b1e83c537c28ba070e510257f3d7e72b8",
+  "units_hash": "75b4c9bc977fd3d937aaac2eb6acce4939e7bfc31b1db21941a8ba691142aaab",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A relaxation modifies a problem by reducing action costs to finite values or removing constraints, making the future cost easier to compute. This computed cost serves as a consistent heuristic for A*.",
+      "sources": [
+        "C:485-659",
+        "P:c0684,c0685,c0686,c0687"
+      ],
+      "generator_heading": "Relaxation Principle",
+      "id": "ucs_astar_t03:ucdeacbb3727f97aa"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The algorithm computes a modified cost by adding the successor's heuristic to the action cost, then subtracting the current state's heuristic. This adjustment guides the search toward the goal efficiently.",
+      "sources": [
+        "C:485-659",
+        "P:c0366,c0367,c0368,c0369"
+      ],
+      "generator_heading": "Modified Cost Calculation",
+      "id": "ucs_astar_t03:ub34c2ab44fade4a1"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In a grid problem, the relaxed version removes all walls. The future cost becomes the Manhattan distance to the goal, providing a simple, closed-form heuristic for the original constrained search.",
+      "sources": [
+        "C:485-659",
+        "P:c0202,c0203,c0204,c0205"
+      ],
+      "generator_heading": "Grid Wall Removal",
+      "id": "ucs_astar_t03:ue6700614460ce9e9"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While the relaxed problem is easier to solve, the total cost includes the time spent solving the relaxed problem itself. This overhead must be weighed against the savings in the main search.",
+      "sources": [
+        "C:485-659",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Heuristic Computation Cost",
+      "id": "ucs_astar_t03:ue269e94581a59e4e"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* operates like Uniform Cost Search but uses a modified cost function. This modification incorporates a heuristic estimate, allowing the algorithm to prioritize paths that appear most promising.",
+      "sources": [
+        "C:485-659",
+        "P:c0720,c0721,c0722,c0723"
+      ],
+      "generator_heading": "A* as Modified UCS",
+      "id": "ucs_astar_t03:u550c1f8759e958d5"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Relaxations achieve easier problems either by removing constraints entirely or by reducing infinite action costs to finite values. Both approaches lower the complexity of computing future costs.",
+      "sources": [
+        "C:485-659",
+        "P:c0678,c0679,c0680,c0681"
+      ],
+      "generator_heading": "Constraint Removal vs. Cost Reduction",
+      "id": "ucs_astar_t03:ucbdddad16e171e45"
+    }
+  ]
+}

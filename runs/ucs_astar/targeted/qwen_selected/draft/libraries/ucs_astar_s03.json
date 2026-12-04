@@ -1,0 +1,86 @@
+{
+  "input_hash": "d1a8147ce43ba461593d32ad20c6bbe4278483d5234b27bf4e09466a11954341",
+  "units_hash": "dfee3b6301ea97c28127d90cd7ee0eae497f46ec3c2a0fd5afc699f554cf879f",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "PastCost(s) is the minimum cost from start to s; FutureCost(s) is the minimum cost from s to an end state. These define partial solution costs for search algorithms.",
+      "sources": [
+        "C:140-182",
+        "P:c0046,c0047,c0048,c0049",
+        "P:c0052,c0053,c0054,c0055"
+      ],
+      "generator_heading": "Past and Future Costs",
+      "id": "ucs_astar_s03:ud68377d543b75843"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "UCS expands states in non-decreasing order of their PastCost. A priority queue (frontier) efficiently retrieves the state with the lowest known cost to expand next.",
+      "sources": [
+        "C:140-182",
+        "P:c0090,c0091,c0092,c0093",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "UCS State Expansion",
+      "id": "ucs_astar_s03:u3f1820124a49949a"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Dynamic programming requires acyclic graphs for topological ordering. UCS handles cycles by expanding based on cost rather than a fixed state order, assuming non-negative edge costs.",
+      "sources": [
+        "C:140-182",
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0090,c0091,c0092,c0093"
+      ],
+      "generator_heading": "Cycles and Ordering",
+      "id": "ucs_astar_s03:u8ca6ecb9a602be0b"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The Backpointer dataclass records the previous state, action, and cost to reconstruct the path. It stores how a state was reached to enable solution extraction.",
+      "sources": [
+        "C:140-182",
+        "O:ucs_astar_s03"
+      ],
+      "generator_heading": "Backpointer Data Structure",
+      "id": "ucs_astar_s03:u010693a7d9a99fec"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is essentially UCS with modified costs. It adds a heuristic to the past cost, exploring in order of PastCost plus heuristic estimate of the future.",
+      "sources": [
+        "C:140-182",
+        "P:c0364,c0365,c0366,c0367"
+      ],
+      "generator_heading": "UCS and A* Relationship",
+      "id": "ucs_astar_s03:u1ea51c46a11599f0"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS guarantees optimality only if all edge costs are non-negative. Negative costs violate the assumption that expanding the lowest-cost state yields the optimal path.",
+      "sources": [
+        "C:140-182",
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s03:u646607e11c5de9c0"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "The frontier holds states seen but not finalized, ordered by cost. The explored set contains states where the minimum cost path is guaranteed and finalized.",
+      "sources": [
+        "C:140-182",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "generator_heading": "Frontier vs. Explored Sets",
+      "id": "ucs_astar_s03:ubad7a18b7d87ecbe"
+    }
+  ]
+}

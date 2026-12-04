@@ -1,0 +1,375 @@
+{
+  "kind": "lecture_textbook_excerpts",
+  "lecture": "ucs_astar",
+  "resources": {
+    "aima": {
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "status": "ready",
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44",
+      "pdf_pages": [
+        4,
+        5,
+        6,
+        7,
+        11,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        33,
+        34,
+        35,
+        42,
+        43,
+        46,
+        47,
+        50,
+        51
+      ]
+    },
+    "pgm": {
+      "title": "Probabilistic Graphical Models: Principles and Techniques (authors public introduction)",
+      "url": "https://pgm.stanford.edu/intro.pdf",
+      "status": "unreadable_text",
+      "pdf_sha256": "3eeab4ffff3ade5659521ff56d6aac6f7ef1d1ecefff557fefa2b3e33bd69a3d",
+      "pdf_pages": []
+    },
+    "rl": {
+      "title": "Reinforcement Learning: An Introduction, second edition",
+      "url": "http://incompleteideas.net/book/RLbook2020.pdf",
+      "status": "ready",
+      "pdf_sha256": "2dd0d71d9ee883fbeb99f9b888c65ac3255fae2512203d11b18e838befffe9a6",
+      "pdf_pages": [
+        69,
+        70,
+        71,
+        80,
+        81,
+        82,
+        83,
+        104,
+        105,
+        106,
+        142,
+        143,
+        144,
+        145,
+        151,
+        152,
+        153,
+        223,
+        224,
+        225,
+        226,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353
+      ]
+    },
+    "esl": {
+      "title": "The Elements of Statistical Learning, second edition",
+      "url": "https://hastie.su.domains/ElemStatLearn/printings/ESLII_print12.pdf",
+      "status": "ready_public_previews",
+      "chapters": [
+        3,
+        4,
+        11
+      ],
+      "scope": "Only publisher public two-page previews; full book was not retrieved."
+    }
+  },
+  "passages": [
+    {
+      "id": "aima-p4-0",
+      "kind": "external",
+      "text": "CHAPTER 3\nSOLVING PROBLEMS BY SEARCHING\nfunction BEST-F IRST -S EARCH (problem, f ) returns a solution node or failure\nnode← NODE (STATE=problem.INITIAL )\nfrontier← a priority queue ordered by f , with node as an element\nreached← a lookup table, with one entry with key problem.INITIAL and value node\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nif problem.IS-G OAL(node.STATE) then return node\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif s is not in reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND (",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Search algorithms",
+      "pdf_page": 4,
+      "pdf_pages": [
+        4,
+        4
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "3a0d366d4dbcb27cb2314b79501050ae13c32939fdd45de1530d8f4b31099db2",
+      "lectures": [
+        "search",
+        "ucs_astar"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p4-80",
+      "kind": "external",
+      "text": "reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND ( problem, node) yields nodes\ns← node.STATE\nfor each action in problem.ACTIONS (s) do\ns ′← problem.RESULT (s, action)\ncost← node.PATH-C OST + problem.ACTION -C OST (s, action, s ′)\nyield NODE (STATE=s ′, PARENT =node, A CTION =action, PATH-C OST =cost)\nFigure 3.7 The best-first search algorithm, and the function for expand ing a node. The data\nstructures used here are described in Section ??. See Appendix B for yield.",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Search algorithms",
+      "pdf_page": 4,
+      "pdf_pages": [
+        4,
+        4
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "a95a377d30956de255daa7fe89ba6fedb49cba2d0c0c4638f6dab7c690595e6f",
+      "lectures": [
+        "search",
+        "ucs_astar"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p4-160",
+      "kind": "external",
+      "text": "are described in Section ??. See Appendix B for yield.",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Search algorithms",
+      "pdf_page": 4,
+      "pdf_pages": [
+        4,
+        4
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "d9d44e9f5cd094c0fbf539f1658bdd706a657c197bdc8bf5f8e662d0b5a464e4",
+      "lectures": [
+        "search",
+        "ucs_astar"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p5-0",
+      "kind": "external",
+      "text": "5\nfunction BREADTH -F IRST -S EARCH ( problem) returns a solution node or failure\nnode← NODE (problem.INITIAL )\nif problem.IS-G OAL(node.STATE) then return node\nfrontier← a FIFO queue, with node as an element\nreached←{ problem.INITIAL}\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif problem.IS-G OAL(s) then return child\nif s is not in reached then\nadd s to reached\nadd child to frontier\nreturn failure\nfunction UNIFORM -C OST-S EARCH ( problem) returns a solution node, or failure\nreturn BEST-F IRST -S EARCH (problem, PATH-C OST )",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Search algorithms",
+      "pdf_page": 5,
+      "pdf_pages": [
+        5,
+        5
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "6ec8a6a47e257c6cd99b45c1a9b3ca9692239456b4e411883aa5a003de4fb7be",
+      "lectures": [
+        "search",
+        "ucs_astar"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p5-80",
+      "kind": "external",
+      "text": "-C OST-S EARCH ( problem) returns a solution node, or failure\nreturn BEST-F IRST -S EARCH (problem, PATH-C OST )\nFigure 3.9 Breadth-first search and uniform-cost search algorithms.\nfunction ITERATIVE -D EEPENING -S EARCH ( problem) returns a solution node or failure\nfor depth = 0 to∞ do\nresult← DEPTH -L IMITED -S EARCH ( problem, depth)\nif result⁄= cutoff then return result\nfunction DEPTH -L IMITED -S EARCH ( problem, l) returns a node or failure or cutoff\nfrontier← a LIFO queue (stack) with N ODE (problem.INITIAL ) as an element\nresult← failure\nwhile not IS-E MPTY (frontier) do",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Search algorithms",
+      "pdf_page": 5,
+      "pdf_pages": [
+        5,
+        5
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "4969b488b452b6b60b48fbab795f1217936e70e592839cc99c137bcf1ba6c594",
+      "lectures": [
+        "search",
+        "ucs_astar"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p5-160",
+      "kind": "external",
+      "text": "a LIFO queue (stack) with N ODE (problem.INITIAL ) as an element\nresult← failure\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nif problem.IS-G OAL(node.STATE) then return node\nif DEPTH (node) > l then\nresult← cutoff\nelse if not IS-C YCLE (node) do\nfor each child in EXPAND (problem, node) do\nadd child to frontier\nreturn result\nFigure 3.12 Iterative deepening and depth-limited tree-like search. I terative deepening re-\npeatedly applies depth-limited search with increasing lim its. It returns one of three different\ntypes of values: either a solution node; or failure, when it has exhausted all nodes and proved",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Search algorithms",
+      "pdf_page": 5,
+      "pdf_pages": [
+        5,
+        5
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "fd40aba98f93c7bbbc16bd4f48288fba48d2635acab9dc4e334260df0215de88",
+      "lectures": [
+        "search",
+        "ucs_astar"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p5-240",
+      "kind": "external",
+      "text": "of three different\ntypes of values: either a solution node; or failure, when it has exhausted all nodes and proved\nthere is no solution at any depth; or cutoff , to mean there might be a solution at a deeper depth\nthan l. This is a tree-like search algorithm that does not keep trac k of reached states, and\nthus uses much less memory than best-first search, but runs th e risk of visiting the same state\nmultiple times on different paths. Also, if the I S-C YCLE check does not check all cycles,\nthen the algorithm may get caught",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Search algorithms",
+      "pdf_page": 5,
+      "pdf_pages": [
+        5,
+        5
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "2610762e16e9201b7c903105eb9554580cfd85c17b5afa6327cc322383dca411",
+      "lectures": [
+        "search",
+        "ucs_astar"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p5-320",
+      "kind": "external",
+      "text": "different paths. Also, if the I S-C YCLE check does not check all cycles,\nthen the algorithm may get caught in a loop.",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Search algorithms",
+      "pdf_page": 5,
+      "pdf_pages": [
+        5,
+        5
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "ba4c048e0440768f3d2a6edb872ae70c951b0524f7a27fd9a8825ca015e9e33a",
+      "lectures": [
+        "search",
+        "ucs_astar"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p6-0",
+      "kind": "external",
+      "text": "6 Chapter 3 Solving Problems by Searching\nfunction BIBF-S EARCH ( problemF , fF , problemB, fB) returns a solution node, or failure\nnodeF← NODE (problemF .INITIAL ) // Node for a start state\nnodeB← NODE (problemB.INITIAL ) // Node for a goal state\nfrontierF← a priority queue ordered by fF , with nodeF as an element\nfrontierB← a priority queue ordered by fB, with nodeB as an element\nreachedF← a lookup table, with one key nodeF .STATE and value nodeF\nreachedB← a lookup table, with one key nodeB.STATE and value nodeB\nsolution← failure\nwhile not TERMINATED (solution, frontierF ,",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Search algorithms",
+      "pdf_page": 6,
+      "pdf_pages": [
+        6,
+        6
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "39ad424eac892272aec9b9a5941cd573e21d6251999b38434bfa65e1c196aed5",
+      "lectures": [
+        "search",
+        "ucs_astar"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p6-80",
+      "kind": "external",
+      "text": "nodeF\nreachedB← a lookup table, with one key nodeB.STATE and value nodeB\nsolution← failure\nwhile not TERMINATED (solution, frontierF , frontierB) do\nif fF (TOP(frontierF )) < fB(TOP(frontierB)) then\nsolution← PROCEED (F , problemF frontierF , reachedF , reachedB, solution)\nelse solution← PROCEED (B , problemB, frontierB, reachedB, reachedF , solution)\nreturn solution\nfunction PROCEED (dir, problem, frontier, reached, reached2, solution) returns a solution\n// Expand node on frontier; check against the other frontier in reached2.\n// The variable “dir” is the direction: either F for forward or B for backward.\nnode← POP(frontier)\nfor each child in EXPAND (problem, node)",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Search algorithms",
+      "pdf_page": 6,
+      "pdf_pages": [
+        6,
+        6
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "e68b1987ea9de571e3186cbde96cc758f1352c878ed66cf7e71730740ce9c83a",
+      "lectures": [
+        "search",
+        "ucs_astar"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p6-160",
+      "kind": "external",
+      "text": "is the direction: either F for forward or B for backward.\nnode← POP(frontier)\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif s not in reached or PATH-C OST (child ) < PATH-C OST (reached[s]) then\nreached[s]← child\nadd child to frontier\nif s is in reached2 then\nsolution 2← JOIN -N ODES (dir , child , reached2[s]))\nif PATH-C OST (solution 2) < PATH-C OST (solution) then\nsolution← solution 2\nreturn solution\nFigure 3.14 Bidirectional best-first search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Search algorithms",
+      "pdf_page": 6,
+      "pdf_pages": [
+        6,
+        6
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "d60d0e4295fc768d1a653821d08dade69a6c73b4fa10d142032fe30a390688e3",
+      "lectures": [
+        "search",
+        "ucs_astar"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p6-240",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Search algorithms",
+      "pdf_page": 6,
+      "pdf_pages": [
+        6,
+        6
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "9cf36b4b4689de1278a3ca82f6eea6db78810ab96cee746b41d744642ef4af0e",
+      "lectures": [
+        "search",
+        "ucs_astar"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p7-0",
+      "kind": "external",
+      "text": "7\nfunction RECURSIVE -B EST-F IRST -S EARCH ( problem) returns a solution or failure\nsolution, fvalue← RBFS( problem, NODE (problem.INITIAL ),∞)\nreturn solution\nfunction RBFS( problem, node, f limit ) returns a solution or failure, and a new f -cost limit\nif problem.IS-G OAL(node.STATE) then return node\nsuccessors← LIST (EXPAND (node))\nif successors is empty then return failure,∞\nfor each s in successors do // update f with value from previous search\ns.f← max(s.PATH-C OST + h(s), node.f ))\nwhile true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure,",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Search algorithms",
+      "pdf_page": 7,
+      "pdf_pages": [
+        7,
+        7
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "345ca7700eafacaca755ebcee410936cc909e40d654c0ccb2299ef8a94e4d89c",
+      "lectures": [
+        "search",
+        "ucs_astar"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p7-80",
+      "kind": "external",
+      "text": "while true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure, best.f\nalternative← the second-lowest f -value among successors\nresult, best.f← RBFS( problem, best, min( f limit, alternative))\nif result⁄= failure then return result, best.f\nFigure 3.22 The algorithm for recursive best-first search.",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Search algorithms",
+      "pdf_page": 7,
+      "pdf_pages": [
+        7,
+        7
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "f382947ebe49d4e3da8ec7c2f18a23c5298b1e022af0fab4a67875517df3c47d",
+      "lectures": [
+        "search",
+        "ucs_astar"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    }
+  ],
+  "artifact_hash": "e928af64f915226565a567975977d4875a3181cfd14d674f11f4574ec0a57719"
+}

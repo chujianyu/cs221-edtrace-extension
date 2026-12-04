@@ -1,0 +1,84 @@
+{
+  "input_hash": "f7d545a95eb541a0b5990a4829060c70ded5fb168d32cab636b62c62d4acb0cf",
+  "units_hash": "4804a3d26cdc61694bf441a3871367c6cb11008df9b8a9f40abad90d9431266c",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The heuristic estimates future cost by solving a relaxed problem where constraints (like ticket limits) are removed. This provides a lower bound for A* by ignoring specific restrictions present in the original state space.",
+      "sources": [
+        "C:557-613",
+        "P:c0638,c0639,c0640,c0641",
+        "P:c0644,c0645,c0646,c0647"
+      ],
+      "generator_heading": "Relaxed Problem Heuristic",
+      "id": "ucs_astar_s14:u5009a64e325e4d0c"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Future costs for the relaxed problem are computed via dynamic programming. This calculates the minimum cost from any state to the goal in the simplified graph, which then serves as the heuristic value for the original search.",
+      "sources": [
+        "C:557-613",
+        "P:c0046,c0047,c0048,c0049"
+      ],
+      "generator_heading": "Dynamic Programming for Heuristics",
+      "id": "ucs_astar_s14:u5bf283836cb5bff1"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* explores fewer states than Uniform Cost Search when using an admissible heuristic derived from a relaxed problem. The heuristic guides the search toward the goal, reducing the number of expanded nodes compared to unguided cost expansion.",
+      "sources": [
+        "C:557-613",
+        "P:c0650,c0651,c0652,c0653"
+      ],
+      "generator_heading": "A* vs. Uniform Cost Search",
+      "id": "ucs_astar_s14:u45a5220911a638db"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Using a relaxed problem heuristic requires solving that simpler problem first. The total computational cost includes both solving the relaxed problem and running the guided search, which must be weighed against the reduction in search states.",
+      "sources": [
+        "C:557-613",
+        "P:c0664,c0665,c0666,c0667"
+      ],
+      "generator_heading": "Heuristic Computation Cost",
+      "id": "ucs_astar_s14:u07c7e92f166ff6a8"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "If the relaxed problem contains cycles, dynamic programming fails. Instead, run Uniform Cost Search on a reversed version of the relaxed problem to compute past costs, which correspond to future costs in the original direction.",
+      "sources": [
+        "C:557-613",
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "generator_heading": "Handling Cycles in Relaxed Problems",
+      "id": "ucs_astar_s14:u76c3e4680a0519a7"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In the limited travel problem, states include location and ticket count. The relaxed problem ignores ticket limits, reducing the state space to just locations. This simplification allows faster computation of the heuristic for the constrained original problem.",
+      "sources": [
+        "C:557-613",
+        "P:c0630,c0631,c0632,c0633"
+      ],
+      "generator_heading": "Limited Travel Problem",
+      "id": "ucs_astar_s14:uc80235b088865925"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Relaxing the 8-puzzle constraint allowing tile overlap breaks the problem into eight independent subproblems. Each tile's distance to its goal can be calculated separately, summing to the total heuristic value without complex pathfinding.",
+      "sources": [
+        "C:557-613",
+        "O:ucs_astar_s14"
+      ],
+      "generator_heading": "8-Puzzle Independent Subproblems",
+      "id": "ucs_astar_s14:u6c9fe63cf8f0f7b9"
+    }
+  ]
+}

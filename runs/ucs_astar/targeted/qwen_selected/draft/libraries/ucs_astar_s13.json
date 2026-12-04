@@ -1,0 +1,63 @@
+{
+  "input_hash": "f4f7e070a463abcefe9fb3c05485382496971139f04742d34856ea519655fcb1",
+  "units_hash": "1f6e95e30a220b8b27aebc2c22bb5c721d5f4e41a97a1d1a8a348faf5738c4a0",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The heuristic removes walls to compute Manhattan distance, favoring states closer to the goal. This closed-form solution estimates future cost without simulating the original grid constraints.",
+      "sources": [
+        "C:513-560",
+        "P:c0602,c0603,c0604,c0605"
+      ],
+      "generator_heading": "Relaxed Problem Heuristic",
+      "id": "ucs_astar_s13:uaffebb5c5e4384e9"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "With a relaxed heuristic, A* explores fewer states than UCS. However, the lecture notes that A* provides no benefit if the heuristic values remain identical across all explored states.",
+      "sources": [
+        "C:513-560",
+        "P:c0650,c0651,c0652,c0653",
+        "L:c0654"
+      ],
+      "generator_heading": "UCS vs A* Performance",
+      "id": "ucs_astar_s13:u0d4f4bbfb9f82d42"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Heuristics derived from relaxed problems are consistent, ensuring admissibility. This property allows the algorithm to avoid re-expanding nodes, though the heuristic remains imperfect due to walls.",
+      "sources": [
+        "C:513-560",
+        "P:c0594,c0595,c0596,c0597",
+        "P:c0614,c0615,c0616,c0617"
+      ],
+      "generator_heading": "Heuristic Consistency",
+      "id": "ucs_astar_s13:u71239bbc1f0dfbee"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "The code defines a grid with start 'S', end 'E', and walls '#'. The relaxed version removes walls to calculate distance, demonstrating how heuristics estimate path costs in constrained environments.",
+      "sources": [
+        "C:513-560",
+        "P:c0204,c0205,c0206,c0207"
+      ],
+      "generator_heading": "Grid Search Setup",
+      "id": "ucs_astar_s13:u3f0062b8744d4206"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The function calculates Manhattan distance using row and column differences. This operation provides a lower bound on remaining steps, guiding the search toward the goal state efficiently.",
+      "sources": [
+        "C:513-560",
+        "L:c0593"
+      ],
+      "generator_heading": "Future Cost Calculation",
+      "id": "ucs_astar_s13:ubd5fc62328c3c003"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "topic": "ucs astar: main, review_search_problem; # Search II: UCS and A* Last unit: - Introduced **search problems** for reasoning",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: main, review_search_problem; # Search II: UCS and A* Last unit: - Introduced **search problems** for reasoning",
+      "text": "1: from edtrace import text, image, video, graph, make_graph\n2: from util import search_graph_stylesheet\n3: from search import SearchProblem, Step, Solution, dynamic_programming, LimitedTravelSearchProblem, TravelSearchProblem, TravelState, CyclicSearchProblem, draw_cyclic_graph, draw_travel_graph, draw_limited_travel_graph\n4: from dataclasses import dataclass\n5: from typing import Any, Callable\n6: import heapq\n7: \n8: Heuristic = Callable[[Any], float]\n9: \n10: def main():\n11:     text(\"# Search II: UCS and A*\")\n12:     text(\"Last unit:\")\n13:     text(\"- Introduced **search problems** for reasoning\")\n14:     text(\"- Exact algorithms: exhaustive search, dynamic programming\")\n15:     text(\"- Approximate algorithms: best-of-n, beam search\")\n16:     text(\"- Assumption: graph has no cycles\")\n17:     graph(draw_travel_graph(TravelSearchProblem(num_locs=10)))\n18: \n19:     text(\"This unit: exact algorithms that allow for cycles\")\n20:     graph(draw_cyclic_graph(CyclicSearchProblem()))  # @stepover\n21:     text(\"- Uniform cost search (UCS)\")\n22:     text(\"- A* search: equivalent to UCS with a heuristic function\")\n23: \n24:     review_search_problem()\n25: \n26:     ucs()\n27:     astar()\n28:     astar_relaxations()\n29: \n30:     text(\"Summary:\")\n31:     text(\"- UCS and A* are two exact algorithms that allow for cycles (but require non-negative costs)\")\n32:     text(\"- Key: order states by increasing past cost\")\n33:     text(\"- Can't do better than UCS in general\")\n34:     text(\"- A* allows you to incorporate domain knowledge via heuristics to speed up search\")\n35:     text(\"- Heuristics: future cost of some relaxed problem (lowering costs in a structured way)\")\n36: \n37:     text(\"Next time: what happens when actions have non-deterministic outcomes (e.g., rolling dice)?\")\n38: \n39: \n40: def review_search_problem():\n41:     text(\"Formal definition of a **search problem**:\")\n42:     text(r\"- $s_\\text{start} \\in \\text{States}$: where we start\")\n43:     text(r\"- $\\text{Actions}(s)$: the actions we can take in state $s$\")\n44:     text(r\"- $\\text{Succ}(s, a)$: the state we end up in if we take action $a$ in state $s$\")\n45:     text(r\"- $\\text{Cost}(s, a)$: the cost of taking action $a$ in state $s$\")\n46:     text(r\"- $\\text{IsEnd}(s)$: whether $s$ is an end state\")\n47:     text(\"Objective: find a solution (sequence of actions) that minimizes the total cost.\")\n48: \n49:     text(\"Example:\")\n50:     problem = TravelSearchProblem(num_locs=10)\n51:     graph(draw_travel_graph(problem))\n52:     state = problem.start_state()  # @inspect state\n53:     successors = problem.successors(state)  # @inspect successors\n54:     is_end = problem.is_end(state)  # @inspect is_end\n55: \n56:     # Solve the search problem\n57:     solution, num_explored, cache = dynamic_programming(problem)\n58:     graph(draw_travel_graph(problem, solution))\n59: \n60: \n61: class DiamondSearchProblem(SearchProblem):"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "CHAPTER 3\nSOLVING PROBLEMS BY SEARCHING\nfunction BEST-F IRST -S EARCH (problem, f ) returns a solution node or failure\nnode← NODE (STATE=problem.INITIAL )\nfrontier← a priority queue ordered by f , with node as an element\nreached← a lookup table, with one entry with key problem.INITIAL and value node\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nif problem.IS-G OAL(node.STATE) then return node\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif s is not in reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND (",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:1: from edtrace import text, image, video, graph, make_graph\nucs_astar.py:2: from util import search_graph_stylesheet\nucs_astar.py:10: def main():\nucs_astar.py:11:     text(\"# Search II: UCS and A*\")\nucs_astar.py:12:     text(\"Last unit:\")\nucs_astar.py:13:     text(\"- Introduced **search problems** for reasoning\")\nucs_astar.py:14:     text(\"- Exact algorithms: exhaustive search, dynamic programming\")\nucs_astar.py:15:     text(\"- Approximate algorithms: best-of-n, beam search\")\nucs_astar.py:40: def review_search_problem():\nucs_astar.py:41:     text(\"Formal definition of a **search problem**:\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 184,
+      "text": "Um, please feel free to ask me any questions or interrupt me during the lecture if anything's confusing. Okay. Awesome. Okay, so for today, um, this will be our second lecture on search. Um, so we'll talk about uniform cost search and a star search. Um, so last unit, um, we kind of defined, um, like, why we need. We kind of thought about, like, why we need search. Um, not just learning."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 463,
+      "text": "Um, so I guess starting with some motivation, um, Well, first try to define like two, sort of like mathematical concepts in search. We've already seen the future cost. So this is the cost of the minimum cost solution. Um from your from a particular state to the end. And then kind of analogously we can define the past cost."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 735,
+      "text": "So the only, um, so Dijkstra's algorithm or uniform cost search are, um, like equivalent. Um, and the key idea here is that we have to operate under the assumption that all costs are negative. So like all costs associated with these like edges are negative or non-negative. Um, and um, so this is an assumption we need to operate under."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue. Um, so this priority for each state in this priority queue in our frontier will represent like so far, what is the minimum cost path we found to get to this state?"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 2399,
+      "text": "Um, these are just, like, clearly suboptimal. If we didn't know, like, kind of what direction we wanted to go in, but for UCS, we don't really have a way to like incorporate any of this, like sort of knowledge or like prior into the search process, but for a star. Um. Okay. But for a star, as an example, um, you'll see that this is actually much more targeted towards our goal state."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4804,
+      "text": "And we can show that this is consistent. Just by like, following through with, like the inequalities, um, and showing. Yeah. I'll skip over this, but yeah, if you can show that you can basically combine heuristics together and that heuristic is still consistent. Okay. Awesome. Um, well, I guess in summary, um, we talked about UCS and Astar in this lecture."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4872,
+      "text": "like what direction we want to go in sort of this domain knowledge via some heuristic to speed up the search algorithm. Um, we talked about heuristics, um, like, uh, like consistency for heuristics. Um, and as well as talking about like some ways to define relaxed problems, which are sort of like guaranteed to give you a, um, consistent heuristic. Um, cool. And then for next lecture, um, I think Percy will talk about we'll start like a unit on MDPs and talk about,"
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 731,
+      "text": "Um, but yeah."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 759,
+      "text": "Um but we are able to handle if there are cycles."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 943,
+      "text": "Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?"
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 980,
+      "text": "And then, um, not only do we need to keep track of that, we also want to keep track of how we got there."
+    }
+  ]
+}

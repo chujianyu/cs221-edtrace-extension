@@ -1,0 +1,87 @@
+{
+  "input_hash": "e745c37cb6f58687159a76f94df87e90bf39b2918905514bd15c7ae36583ef57",
+  "units_hash": "8c0979901645c5745aa644a76b8d9aeb28d2be173a97d6201583791b5dee53c4",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The frontier holds states with known past costs but unknown optimal paths. It uses a priority queue where priority equals the minimum cost found so far to reach that state, guiding exploration order.",
+      "sources": [
+        "C:179-227",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Frontier Definition",
+      "id": "ucs_astar_s04:u72d50ac090b2a18a"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm removes the state with the lowest priority from the frontier. This priority represents the past cost, ensuring the search expands the cheapest known path first to guarantee optimality.",
+      "sources": [
+        "C:179-227",
+        "P:c0156,c0157,c0158,c0159",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "generator_heading": "Priority Selection",
+      "id": "ucs_astar_s04:u5e8a09a0585e7644"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail on graphs with cycles because they may loop indefinitely. UCS handles cycles by re-evaluating states if a cheaper path is found, relying on the assumption that all edge costs are non-negative.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0722,c0723,c0724,c0725",
+        "L:c0088"
+      ],
+      "generator_heading": "Cycle Handling",
+      "id": "ucs_astar_s04:ucf74e18a68f70b83"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "UCS is equivalent to Best-First Search using path cost as the priority function. Unlike Breadth-First Search which uses a FIFO queue, UCS uses a priority queue to order states by accumulated cost rather than depth.",
+      "sources": [
+        "E:aima-p5-0",
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0364,c0365,c0366,c0367"
+      ],
+      "generator_heading": "Relation to BFS",
+      "id": "ucs_astar_s04:u9e11881fe2364124"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "A dictionary maps each state to a backpointer storing the previous state, action, and cost. This structure allows the algorithm to reconstruct the solution path by walking backward from the goal state once found.",
+      "sources": [
+        "C:179-227",
+        "L:c0268"
+      ],
+      "generator_heading": "Backpointer Tracking",
+      "id": "ucs_astar_s04:u57c03df551ee4209"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The algorithm requires all edge costs to be non-negative. If negative costs exist, the priority invariant fails, and the search may not terminate or find the optimal solution.",
+      "sources": [
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0722,c0723,c0724,c0725",
+        "L:c0263"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s04:uf10076933383aed8"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In a diamond graph with costs 1 and 100, UCS explores the low-cost path first. It expands nodes with priority 1 before priority 100, ensuring the minimum cost route to the goal is discovered without unnecessary exploration.",
+      "sources": [
+        "P:c0108,c0109,c0110,c0111",
+        "P:c0176,c0177,c0178,c0179"
+      ],
+      "generator_heading": "Diamond Search",
+      "id": "ucs_astar_s04:ud606d2a42162ab58"
+    }
+  ]
+}

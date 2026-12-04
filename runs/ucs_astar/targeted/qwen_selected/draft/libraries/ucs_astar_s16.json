@@ -1,0 +1,72 @@
+{
+  "input_hash": "93d36f45f8721fc0e013e11cb0908f954ce240fa5fdc5ec8fb7b7b60f8271734",
+  "units_hash": "1d79446d0c9de343a70490a88a1034fa70641bd8ee2803f33727dca335d19a97",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A heuristic h is consistent if it never overestimates the cost of moving to a neighbor plus the neighbor's heuristic value. This property ensures that the estimated total cost f(n) never decreases along any path, guaranteeing optimal pathfinding in A*.",
+      "sources": [
+        "C:660-699",
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "generator_heading": "Consistent Heuristic",
+      "id": "ucs_astar_s16:u4fc39bc5e4a559e4"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "UCS expands nodes in non-decreasing order of their path cost g(n) using a priority queue. It maintains a 'reached' table to store the lowest known cost to each state, ensuring the first time a goal is popped, it is via the minimum cost path.",
+      "sources": [
+        "E:aima-p4-0",
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "generator_heading": "Uniform Cost Search Expansion",
+      "id": "ucs_astar_s16:u617e78f7484f00d9"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Standard search methods fail with cycles because they may loop indefinitely. UCS handles cycles by strictly expanding the lowest-cost frontier node first, preventing infinite loops in graphs with non-negative edge costs, as noted in the lecture.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "L:c0326"
+      ],
+      "generator_heading": "Handling Cycles in Search",
+      "id": "ucs_astar_s16:ue9b18f45118ec70c"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "While UCS uses only past costs (g) for ordering, A* combines past costs with a heuristic estimate (h). UCS is equivalent to Dijkstra's algorithm, whereas A* adds informed guidance to reduce the number of explored states compared to uninformed search.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "generator_heading": "UCS vs. A* Distinction",
+      "id": "ucs_astar_s16:ueba7dce308cabe5a"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The draw_ucs_graph function dispatches to specific renderers based on the problem type (e.g., DiamondSearchProblem). It accepts optional frontier and backpointers to visually distinguish explored, frontier, and unexplored states without altering the underlying search algorithm.",
+      "sources": [
+        "C:660-699",
+        "O:ucs_astar_s16"
+      ],
+      "generator_heading": "Graph Drawing Logic",
+      "id": "ucs_astar_s16:u4149ffba2d29a905"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS guarantees finding the minimum cost solution only if all edge costs are non-negative. If negative costs exist, the priority queue ordering may fail to explore the true optimal path first, violating the algorithm's optimality guarantee.",
+      "sources": [
+        "L:c0326",
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s16:u0da854329cf8290b"
+    }
+  ]
+}

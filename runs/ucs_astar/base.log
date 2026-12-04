@@ -1,0 +1,72 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Plan: 651 visible lines, 34 teaching blocks, methods ['qwen_selected']
+Retrieve then Qwen-select topic ucs_astar_t00
+Retrieve then Qwen-select topic ucs_astar_t01
+Retrieve then Qwen-select topic ucs_astar_t02
+Retrieve then Qwen-select topic ucs_astar_t03
+Retrieve then Qwen-select topic ucs_astar_t04
+Write qwen_selected topic ucs_astar_t00: bind 131 lines
+Write qwen_selected topic ucs_astar_t01: bind 131 lines
+Write qwen_selected topic ucs_astar_t02: bind 131 lines
+Write qwen_selected topic ucs_astar_t03: bind 131 lines
+Validation retry 1: Use a supplied focus key: meaning, mechanism, motivation, comparison, implementation, tradeoff, example
+Validation retry 2: Evidence indices must be integers 0..27; received [0, 584, 596]. Do not use target indices as sources.
+Validation retry 3: Use a supplied focus key: meaning, mechanism, motivation, comparison, implementation, tradeoff, example
+Validation retry 4: Evidence indices must be integers 0..27; received [0, 12, 584]. Do not use target indices as sources.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/local_pipeline.py", line 599, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/local_pipeline.py", line 573, in main
+    (evaluate_existing(args) if args.evaluate_existing else execute(args));return
+                                                            ^^^^^^^^^^^^^
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/local_pipeline.py", line 474, in execute
+    result=run_stages(generate,repair,evaluate,install)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/local_pipeline.py", line 205, in run_stages
+    generate();repair();evaluation=evaluate();installation=install()
+    ^^^^^^^^^^
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/local_pipeline.py", line 412, in generate
+    usage[method+'_generation']=write_arm(method,prepared,groups,contexts,catalog,cores,
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/local_pipeline.py", line 300, in write_arm
+    return write_lecture(method,prepared,groups,contexts,catalog,cores,full_facts,selections,runner,out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/local_lecture_library.py", line 351, in write_lecture
+    units=checked_completion(runner,template,payload,1600,lambda v:decode_library(v,originals,topic))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/local_teaching.py", line 491, in checked_completion
+    raise ValueError(str(attempts)+' generation attempts failed: ' + str(error))
+ValueError: 4 generation attempts failed: Evidence indices must be integers 0..27; received [0, 12, 584]. Do not use target indices as sources.
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Plan: 651 visible lines, 34 teaching blocks, methods ['qwen_selected']
+Retrieve then Qwen-select topic ucs_astar_t00
+Retrieve then Qwen-select topic ucs_astar_t01
+Retrieve then Qwen-select topic ucs_astar_t02
+Retrieve then Qwen-select topic ucs_astar_t03
+Retrieve then Qwen-select topic ucs_astar_t04
+Write qwen_selected topic ucs_astar_t03: bind 131 lines
+Write qwen_selected topic ucs_astar_t04: bind 127 lines
+Validation retry 1: Use a supplied focus key: meaning, mechanism, motivation, comparison, implementation, tradeoff, example
+Repair qwen_selected: 300s maximum
+Evaluation: 2508s remaining, generation/repair already finished
+/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/.cache/metrics-venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+NLI: 3495 unique pairs; 3495 uncached; device=cpu
+NLI 16/3495
+NLI 272/3495
+NLI 528/3495
+NLI 784/3495
+NLI 1040/3495
+NLI 1296/3495
+NLI 1552/3495
+NLI 1808/3495
+NLI 2064/3495
+NLI 2320/3495
+NLI 2576/3495
+NLI 2832/3495
+NLI 3088/3495
+NLI 3344/3495
+Finished: /home/runner/work/_temp/base/ucs_astar/run.json

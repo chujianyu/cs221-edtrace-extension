@@ -1,0 +1,75 @@
+{
+  "topic": "ucs astar: PriorityQueue, __init__, update, remove_min; ",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: PriorityQueue, __init__, update, remove_min; ",
+      "text": "224:             graph(draw_ucs_graph(problem, frontier, backpointers))  # @stepover\n225: \n226: \n227: class PriorityQueue:\n228:     \"\"\"Data structure for supporting uniform cost search.\"\"\"\n229:     def __init__(self):\n230:         self.DONE = -100000\n231:         self.heap = []\n232:         self.priorities = {}  # Map from state to priority\n233: \n234:     def update(self, state: Any, new_priority: float) -> bool:\n235:         \"\"\"\n236:         Insert `state` into the heap with priority `new_priority` if `state`\n237:         isn't in the heap or `new_priority` is smaller than the existing\n238:         priority.  Return whether the priority queue was updated.\n239:         \"\"\"\n240:         old_priority = self.priorities.get(state)\n241:         if old_priority is None or new_priority < old_priority:\n242:             self.priorities[state] = new_priority\n243:             heapq.heappush(self.heap, (new_priority, state))\n244:             return True\n245:         return False\n246: \n247:     def remove_min(self):\n248:         \"\"\"Return (state with minimum priority, priority) or (None, None) if empty.\"\"\"\n249:         while len(self.heap) > 0:\n250:             priority, state = heapq.heappop(self.heap)\n251:             if self.priorities[state] == self.DONE:\n252:                 # Outdated priority, skip\n253:                 continue\n254:             self.priorities[state] = self.DONE\n255:             return state, priority\n256: \n257:         # Nothing left...\n258:         return None, None\n259: \n260:     def asdict(self) -> dict[Any, float]:\n261:         \"\"\"Return the priorities without the DONE ones.\"\"\"\n262:         return dict((state, priority) for state, priority in self.priorities.items() if priority != self.DONE)\n263: \n264: \n265: def ucs_examples():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "-C OST-S EARCH ( problem) returns a solution node, or failure\nreturn BEST-F IRST -S EARCH (problem, PATH-C OST )\nFigure 3.9 Breadth-first search and uniform-cost search algorithms.\nfunction ITERATIVE -D EEPENING -S EARCH ( problem) returns a solution node or failure\nfor depth = 0 to∞ do\nresult← DEPTH -L IMITED -S EARCH ( problem, depth)\nif result⁄= cutoff then return result\nfunction DEPTH -L IMITED -S EARCH ( problem, l) returns a node or failure or cutoff\nfrontier← a LIFO queue (stack) with N ODE (problem.INITIAL ) as an element\nresult← failure\nwhile not IS-E MPTY (frontier) do",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:227: class PriorityQueue:\nucs_astar.py:228:     \"\"\"Data structure for supporting uniform cost search.\"\"\"\nucs_astar.py:229:     def __init__(self):\nucs_astar.py:230:         self.DONE = -100000\nucs_astar.py:234:     def update(self, state: Any, new_priority: float) -> bool:\nucs_astar.py:235:         \"\"\"\nucs_astar.py:247:     def remove_min(self):\nucs_astar.py:248:         \"\"\"Return (state with minimum priority, priority) or (None, None) if empty.\"\"\"\nucs_astar.py:260:     def asdict(self) -> dict[Any, float]:\nucs_astar.py:261:         \"\"\"Return the priorities without the DONE ones.\"\"\""
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue. Um, so this priority for each state in this priority queue in our frontier will represent like so far, what is the minimum cost path we found to get to this state?"
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 1931,
+      "text": "and kind of the sort of thing we want to show is that remember in uniform cost search where like popping like a state from our queue and moving that from the frontier to our explore set, the thing we want to show is that when we do that, when we move that state's from our frontier to the export set, then priority of S is equal to the past cost of S,"
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 943,
+      "text": "Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?"
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 980,
+      "text": "And then, um, not only do we need to keep track of that, we also want to keep track of how we got there."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 1927,
+      "text": "So we'll operate under that assumption. Um,"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 1954,
+      "text": "which means that the priority, um, again, is the minimum cost to that state we found so far is actually the past cost."
+    }
+  ]
+}

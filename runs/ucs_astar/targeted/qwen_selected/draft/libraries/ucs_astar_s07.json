@@ -1,0 +1,75 @@
+{
+  "input_hash": "c567725144f5d8fad28e2871889c70c6947650c32ddf340a2c32891e977f1eff",
+  "units_hash": "7886352673099b1a4c48eb41748f33af0ea4c2ee3ca4c6472ae521ed7787020e",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Past cost represents the minimum cost from the start state to a specific state, analogous to future cost being the minimum cost to the goal. This concept allows UCS to order states by increasing path cost.",
+      "sources": [
+        "P:c0046,c0047,c0048,c0049",
+        "L:c0050"
+      ],
+      "generator_heading": "Past Cost Definition",
+      "id": "ucs_astar_s07:u4d909e9cf5042a1a"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "UCS maintains an invariant where the priority of a state equals its past cost. When a state moves from the frontier to the explored set, its priority is guaranteed to be the minimum cost path found so far.",
+      "sources": [
+        "C:299-330",
+        "P:c0264,c0265,c0266,c0267",
+        "P:c0266,c0267,c0268,c0269"
+      ],
+      "generator_heading": "UCS Priority Invariant",
+      "id": "ucs_astar_s07:ubd1daff58fde5ab7"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "The design assumes all edge costs are non-negative. This constraint is necessary for the proof that the first time a state is moved to the explored set, its priority equals the true minimum past cost.",
+      "sources": [
+        "C:299-330",
+        "P:c0240,c0241,c0242,c0243",
+        "P:c0262,c0263,c0264,c0265"
+      ],
+      "generator_heading": "Non-Negative Cost Requirement",
+      "id": "ucs_astar_s07:u721c0d74d7609cb5"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The frontier is implemented as a priority queue to efficiently retrieve the state with the minimum priority. This structure ensures states are expanded in non-decreasing order of their path costs from the start.",
+      "sources": [
+        "P:c0096,c0097,c0098,c0099",
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "generator_heading": "Frontier Data Structure",
+      "id": "ucs_astar_s07:u53d8f10796f0dd06"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While UCS guarantees finding the minimum cost solution, it does not assume faster convergence or superior performance compared to other methods. It prioritizes correctness over speed by exploring all paths in order of cost.",
+      "sources": [
+        "C:299-330",
+        "P:c0350,c0351,c0352,c0353"
+      ],
+      "generator_heading": "Optimality vs. Efficiency",
+      "id": "ucs_astar_s07:u00e7fbcd12f3cc1a"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "UCS is a specific instance of best-first search where the priority is strictly the path cost. Unlike general best-first search, UCS guarantees optimality under non-negative costs by ordering solely on past cost.",
+      "sources": [
+        "E:aima-p4-80",
+        "P:c0350,c0351,c0352,c0353"
+      ],
+      "generator_heading": "Relation to Best-First Search",
+      "id": "ucs_astar_s07:uace20c15dacb343d"
+    }
+  ]
+}

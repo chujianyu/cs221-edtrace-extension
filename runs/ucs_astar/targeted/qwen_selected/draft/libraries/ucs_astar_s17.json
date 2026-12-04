@@ -1,0 +1,83 @@
+{
+  "input_hash": "071099e17de32c6693c0c85c816009ad329bc445e40d4482d8e244755116f7e7",
+  "units_hash": "d565ce4ea64ad88962731593e809eef6b78e2a69a256a39de3c490dc12c0c1de",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "UCS expands nodes by past cost using a priority queue, processing states in non-decreasing order to guarantee finding the minimum cost solution if edge costs are non-negative.",
+      "sources": [
+        "E:aima-p5-0",
+        "P:c0322,c0323,c0324,c0325",
+        "L:c0326"
+      ],
+      "generator_heading": "Uniform Cost Search Expansion",
+      "id": "ucs_astar_s17:uaf8a597d1e784dba"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A* modifies the expansion order by using past cost plus a heuristic estimate, effectively treating it as UCS with altered costs to guide search toward the goal.",
+      "sources": [
+        "P:c0364,c0365,c0366,c0367",
+        "L:c0363",
+        "L:c0368"
+      ],
+      "generator_heading": "A* Modified Cost Function",
+      "id": "ucs_astar_s17:u73c48d2636c6f144"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail to handle cycles effectively; UCS and A* address this by exploring paths in non-decreasing cost order, ensuring termination and optimality.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "L:c0326"
+      ],
+      "generator_heading": "Cycle Handling in Search",
+      "id": "ucs_astar_s17:u6a7f626e94f18ad5"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The draw_grid_graph function constructs a visual representation where valid cells are nodes and right/down moves form edges, using spacing to map grid coordinates to visual positions.",
+      "sources": [
+        "C:696-748"
+      ],
+      "generator_heading": "Grid Graph Visualization",
+      "id": "ucs_astar_s17:ufd77c08a50a5e54b"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The draw_line_graph function maps linear states to a row of nodes, creating undirected edges between neighbors to the right, with costs labeled on the connecting edges.",
+      "sources": [
+        "C:696-748"
+      ],
+      "generator_heading": "Line Graph Visualization",
+      "id": "ucs_astar_s17:u0cb96406930c0e2a"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The guarantee of finding the minimum cost solution relies on the assumption that all edge costs are non-negative, a requirement for the priority queue ordering to work.",
+      "sources": [
+        "P:c0322,c0323,c0324,c0325",
+        "L:c0326"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s17:ud9287466578cc95f"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "While BFS uses a FIFO queue for unweighted graphs, UCS uses a priority queue ordered by path cost, making it equivalent to Dijkstra's algorithm for weighted graphs.",
+      "sources": [
+        "E:aima-p5-0",
+        "P:c0020,c0021,c0022,c0023"
+      ],
+      "generator_heading": "UCS vs. Breadth-First Search",
+      "id": "ucs_astar_s17:u29fbf56b72487fc8"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "topic": "ucs astar: ucs_correctness; We now prove that UCS is guaranteed to compute the minimum cost solution. Recall that UCS updates priorities for each state. What do these have to do with past cost?",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: ucs_correctness; We now prove that UCS is guaranteed to compute the minimum cost solution. Recall that UCS updates priorities for each state. What do these have to do with past cost?",
+      "text": "299:     video(\"images/ucs-pathfinding.mp4\", width=640)  # Video by TheSuboptimalGuy (used with permission)\n300: \n301: \n302: def ucs_correctness():\n303:     text(\"We now prove that UCS is guaranteed to compute the minimum cost solution.\")\n304:     text(\"Recall that UCS updates priorities for each state.\")\n305:     text(\"What do these have to do with past cost?\")\n306: \n307:     image(\"images/ucs-strategy.svg\", width=420)\n308:     text(\"**Theorem:**\")\n309:     text(\"- Assume all costs are non-negative.\")\n310:     text(r\"- Suppose UCS moves a state $s$ from the frontier to the explored set.\")\n311:     text(r\"- Then $\\text{priority}(s) = \\text{PastCost}(s)$.\")\n312: \n313:     text(\"**Proof:**\")\n314:     text(\"Let's prove by induction.\")\n315:     text(r\"Base case: $\\text{priority}(s_\\text{start}) = \\text{PastCost}(s_\\text{start}) = 0$.\")\n316: \n317:     image(\"images/ucs-proof.svg\", width=420)\n318:     text(r\"Inductive case: assume $\\text{priority}(s') = \\text{PastCost}(s')$ for all states $s'$ in the explored set.\")\n319:     text(r\"  * Suppose we remove $s$ from the frontier, corresponding to the blue path.\")\n320:     text(r\"  * Consider any alternative red path to $s$ that goes through $t$ (explored) and $u$ (frontier).\")\n321:     text(r\"  * Want to show $\\text{cost}(\\text{red}) \\ge \\text{cost}(\\text{blue})$.\")\n322:     text(r\"$\\qquad \\text{cost}(\\text{red})$\")\n323:     text(r\"$\\qquad \\rlap{\\ge \\text{PastCost}(t) + \\text{Cost}(t, u)}\\hspace{14em}$($\\text{PastCost}(t)$ is the minimum cost to $t$; the cost from $u$ to $s$ is non-negative)\")\n324:     text(r\"$\\qquad \\rlap{= \\text{priority}(t) + \\text{Cost}(t, u)}\\hspace{14em}$(inductive hypothesis)\")\n325:     text(r\"$\\qquad \\rlap{\\ge \\text{priority}(u)}\\hspace{14em}$($t$ is explored, and was used to update $\\text{priority}(u)$)\")\n326:     text(r\"$\\qquad \\rlap{\\ge \\text{priority}(s)}\\hspace{14em}$($s$ has the minimum priority in the frontier)\")\n327:     text(r\"$\\qquad \\rlap{= \\text{cost}(\\text{blue})}\\hspace{14em}$(by definition)\")\n328: \n329: \n330: def astar():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND ( problem, node) yields nodes\ns← node.STATE\nfor each action in problem.ACTIONS (s) do\ns ′← problem.RESULT (s, action)\ncost← node.PATH-C OST + problem.ACTION -C OST (s, action, s ′)\nyield NODE (STATE=s ′, PARENT =node, A CTION =action, PATH-C OST =cost)\nFigure 3.7 The best-first search algorithm, and the function for expand ing a node. The data\nstructures used here are described in Section ??. See Appendix B for yield.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:302: def ucs_correctness():\nucs_astar.py:303:     text(\"We now prove that UCS is guaranteed to compute the minimum cost solution.\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 463,
+      "text": "Um, so I guess starting with some motivation, um, Well, first try to define like two, sort of like mathematical concepts in search. We've already seen the future cost. So this is the cost of the minimum cost solution. Um from your from a particular state to the end. And then kind of analogously we can define the past cost."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 824,
+      "text": "Okay. Um, so kind of like, if we want to compute the past cost for each state, we, um, essentially bucket, um, like our states that we've seen and or not seen into, like three separate buckets. So the first is a set of explored states, which are states that we've already found the minimum cost path to. So we've already computed the past cost, um, to everything we've already explored."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue. Um, so this priority for each state in this priority queue in our frontier will represent like so far, what is the minimum cost path we found to get to this state?"
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 1743,
+      "text": "Um, and, um, so the next thing we want to show is basically like, we want to prove that UX is guaranteed to actually find the minimum cost solution. So the best path from your start to your end state. Okay. Um, so recall that UX, um, we will update our priorities, which is um, again, like the priority is like sort of the minimum cost path to each state we've found so far."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 1787,
+      "text": "We have this explored set, um, where we have already basically guaranteed that we found. Um, so basically we found in our exports that we found the minimum cost path to that. So we've already had the past cost and this frontier that of like states that we've seen, but we haven't necessarily found the minimum cost path to. Okay. So how do we prove this? Um, first we'll operate again under the assumption that all costs are non-negative."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 1919,
+      "text": "Um, so, right for this theorem to hold true for UX to be correct, we do require that all the costs are non-negative. So we'll operate under that assumption. Um, and kind of the sort of thing we want to show is that remember in uniform cost search where like popping like a state from our queue and moving that from the frontier to our explore set,"
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 1931,
+      "text": "and kind of the sort of thing we want to show is that remember in uniform cost search where like popping like a state from our queue and moving that from the frontier to our explore set, the thing we want to show is that when we do that, when we move that state's from our frontier to the export set, then priority of S is equal to the past cost of S,"
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 1943,
+      "text": "the thing we want to show is that when we do that, when we move that state's from our frontier to the export set, then priority of S is equal to the past cost of S, which means that the priority, um, again, is the minimum cost to that state we found so far is actually the past cost. So that is actually the minimum cost path."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 2281,
+      "text": "Um, so S has to be the minimum priority in our frontier so far. Um, and this shows kind of like the cost of the blue line. Um, which is like, yeah, the priority of s, um, going back to the priority of S is equal to the past cost of S, because this is we've kind of considered all alternative paths to get to S, and we've already found the minimum."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 2323,
+      "text": "Um, cool. So just a summary of uniform cost search. Um, sort of like the goal is to compute the past costs from each state. And we do this in non-decreasing order. Um, and we use a Q to efficiently find the state with the lowest priority. Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 2504,
+      "text": "then, um, a star will actually guarantee, um, that you will find that minimum cost path. Um, and then we'll talk about like some nice ways that you could define this heuristic. Um, cool. Okay. Um, so yeah, as a reminder, UCS kind of like we're ordering states by increasing pass costs."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 460,
+      "text": "And then today we'll talk about UX."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 489,
+      "text": "So this is the cost of the minimum cost solution from the start state to some state's."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 813,
+      "text": "Um, we'll kind of go over like the high level, like strategy or like intuition, um, for UX first."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 852,
+      "text": "And then the idea is like, we can expand from this set of explored states and expand into, like this frontier, um, using in our search algorithm."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 943,
+      "text": "Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?"
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 980,
+      "text": "And then, um, not only do we need to keep track of that, we also want to keep track of how we got there."
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 2498,
+      "text": "So this heuristic will talk about like certain properties that will if this heuristic adheres to certain properties,"
+    },
+    {
+      "index": "S22",
+      "kind": "lecture",
+      "t": 2525,
+      "text": "So like kind of the closest ones will like in this example will like search kind of like expand from that and build our frontier from those first."
+    }
+  ]
+}

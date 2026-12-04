@@ -1,0 +1,75 @@
+{
+  "input_hash": "fa84251f34ccd9a13b8758b3f7554e5ddc539b1b152a2b29b63141c549797c99",
+  "units_hash": "554df96b0a55fd667e7012046d257319182fc084b9d9e80eb8807fb52ff01391",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "UCS expands nodes by lowest path cost g(n), using a priority queue. It guarantees minimum cost solutions if edge costs are non-negative, solving cycle handling issues of prior methods.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0114,c0115,c0116,c0117",
+        "L:c0325"
+      ],
+      "generator_heading": "Uniform Cost Search",
+      "id": "ucs_astar_s06:u58c4f25cf1981d79"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The frontier acts as a priority queue storing states and their minimum known path costs. The algorithm repeatedly extracts the state with the lowest cost to expand next.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "C:262-302"
+      ],
+      "generator_heading": "Priority Queue Frontier",
+      "id": "ucs_astar_s06:uaca6d96d6fbdb1c5"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail with cycles because they may loop indefinitely. UCS handles cycles by tracking path costs, ensuring termination and optimality when costs are non-negative.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "L:c0088"
+      ],
+      "generator_heading": "Cycle Handling",
+      "id": "ucs_astar_s06:ue03db2c5965d3969"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "UCS is equivalent to Dijkstra's algorithm for graphs with non-negative edge costs. Both prioritize expansion by the lowest accumulated cost from the start node.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "generator_heading": "Relation to Dijkstra",
+      "id": "ucs_astar_s06:u4f46f4f4187909f0"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS requires non-negative edge costs to guarantee optimality. If negative costs exist, the algorithm may fail to find the true minimum or terminate incorrectly.",
+      "sources": [
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0326,c0327,c0328,c0329"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s06:uf577ec2c1112d8bc"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In the diamond graph, UCS explores states A, B, and C before reaching D, avoiding high-cost edges initially. It expands 17 states in the grid example to find the optimal path.",
+      "sources": [
+        "C:262-302",
+        "P:c0108,c0109,c0110,c0111",
+        "P:c0220,c0221,c0222,c0223"
+      ],
+      "generator_heading": "Diamond Graph Execution",
+      "id": "ucs_astar_s06:u4ce2f6ab95d5e9b3"
+    }
+  ]
+}

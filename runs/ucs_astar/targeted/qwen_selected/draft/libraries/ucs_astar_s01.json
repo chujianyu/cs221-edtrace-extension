@@ -1,0 +1,70 @@
+{
+  "input_hash": "3d1bfa6689274f66b41ba3afd6e0c89dd15fee2de8dfcb51df47b08514544841",
+  "units_hash": "49c15031c1f938f0e533350c086e260efe6b804bfc24742c3731a6eabcee5d9b",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The DiamondSearchProblem defines a graph where states A, B, C, and D connect with specific costs. It initializes start state 'A' and goal 'D', using a dictionary to map state transitions to their associated costs.",
+      "sources": [
+        "C:58-85"
+      ],
+      "generator_heading": "DiamondSearchProblem Structure",
+      "id": "ucs_astar_s01:udac2e2dc787c5b49"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The successors method iterates over a state's dictionary items, constructing Step objects containing the new state, action, and cost. This creates a list of possible next moves for the search algorithm to evaluate.",
+      "sources": [
+        "C:58-85",
+        "O:ucs_astar_s01"
+      ],
+      "generator_heading": "Successor Generation",
+      "id": "ucs_astar_s01:u5a6d586bbaded66f"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail to handle cycles effectively. The lecture introduces Uniform Cost Search as an exact algorithm equivalent to Dijkstra's, designed to correctly navigate graphs containing cycles by prioritizing path cost.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023"
+      ],
+      "generator_heading": "Cycle Handling Necessity",
+      "id": "ucs_astar_s01:u6d3bef8dc317201f"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The frontier acts as a priority queue storing states seen but not finalized. Each entry's priority represents the minimum cost path found so far to reach that specific state, guiding the search toward the goal.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "L:c0113"
+      ],
+      "generator_heading": "Frontier Priority Queue",
+      "id": "ucs_astar_s01:u9cb5598ae62b605e"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS and A* are exact algorithms guaranteeing optimal solutions but may explore more nodes than heuristic-guided methods. They handle cycles by tracking minimum path costs, preventing infinite loops in cyclic graphs.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Exactness vs. Efficiency",
+      "id": "ucs_astar_s01:uba7a46680b9c0b5e"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The is_end method checks if the current state equals 'D'. This boolean check terminates the search once the destination is reached, relying on the specific state definition provided in the problem class.",
+      "sources": [
+        "C:58-85",
+        "O:ucs_astar_s01"
+      ],
+      "generator_heading": "Goal State Identification",
+      "id": "ucs_astar_s01:u680f846f76d8e8c8"
+    }
+  ]
+}

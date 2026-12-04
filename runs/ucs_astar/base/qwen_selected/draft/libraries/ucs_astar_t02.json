@@ -1,0 +1,76 @@
+{
+  "input_hash": "070ba3d4eda1b5fdcd5c23069e383123c49b6af3327ccd29fe725f9864b6702e",
+  "units_hash": "4f9a8cb09c74ae9151e40c19e10187b5d9de15caa240289c2506780fa2956e85",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A* is an exact search algorithm using a heuristic h(s) to approximate future cost. It modifies edge costs to guide exploration toward the goal, combining past cost with heuristic estimates.",
+      "sources": [
+        "C:323-490"
+      ],
+      "generator_heading": "A* Algorithm Definition",
+      "id": "ucs_astar_t02:ua578cc0758b1dd42"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A* redefines edge costs as Cost(s,a) + h(Succ(s,a)) - h(s). This telescoping sum ensures the total modified path cost equals the original path cost plus a constant, preserving optimality while guiding search.",
+      "sources": [
+        "C:323-490"
+      ],
+      "generator_heading": "Modified Edge Costs",
+      "id": "ucs_astar_t02:u49eb5681e3a12677"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Uniform Cost Search orders states by past cost alone, ignoring the goal. A* introduces a heuristic to approximate future cost, enabling targeted exploration without knowing the exact remaining distance.",
+      "sources": [
+        "C:323-490"
+      ],
+      "generator_heading": "Heuristic Necessity",
+      "id": "ucs_astar_t02:ud990a27cbb595689"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is essentially UCS with modified costs. When h(s)=0, A* reduces to UCS. The distinction lies in the heuristic's ability to prioritize states closer to the goal based on estimated future costs.",
+      "sources": [
+        "C:323-490"
+      ],
+      "generator_heading": "A* vs. UCS",
+      "id": "ucs_astar_t02:u3d9022bcddf55a10"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The ModifiedSearchProblem class wraps the original problem, overriding the successors method to calculate modified costs using the heuristic. This allows uniform_cost_search to operate on the adjusted cost structure.",
+      "sources": [
+        "C:323-490"
+      ],
+      "generator_heading": "ModifiedSearchProblem Class",
+      "id": "ucs_astar_t02:u0524ffc6279f6f6c"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Consistency requires h(s_end)=0 and non-negative modified edge costs. Without this, negative modified costs can occur, breaking the assumption that UCS finds the minimum cost solution.",
+      "sources": [
+        "C:323-490"
+      ],
+      "generator_heading": "Consistency Requirement",
+      "id": "ucs_astar_t02:ub2eef2ad19455a26"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In the LineSearchProblem, h(s) = 2 - s approximates distance to the end state at s=2. This heuristic biases the search toward increasing state values, favoring moves to the right.",
+      "sources": [
+        "C:323-490"
+      ],
+      "generator_heading": "Line Search Heuristic",
+      "id": "ucs_astar_t02:u7fc01537b1b41abd"
+    }
+  ]
+}

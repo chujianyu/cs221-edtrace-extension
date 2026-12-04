@@ -1,0 +1,117 @@
+{
+  "topic": "ucs astar: astar, line_heuristic; Let us define A*, which is an exact search algorithm that uses prior knowledge in the form of a heuristic. To get intuition, watch the two videos in parallel: Recall that UCS orders states by increasing past cost (which has no knowledge of the end state).",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: astar, line_heuristic; Let us define A*, which is an exact search algorithm that uses prior knowledge in the form of a heuristic. To get intuition, watch the two videos in parallel: Recall that UCS orders states by increasing past cost (which has no knowledge of the end state).",
+      "text": "327:     text(r\"$\\qquad \\rlap{= \\text{cost}(\\text{blue})}\\hspace{14em}$(by definition)\")\n328: \n329: \n330: def astar():\n331:     text(\"Let us define A*, which is an exact search algorithm that uses prior knowledge in the form of a heuristic.\")\n332: \n333:     text(\"To get intuition, watch the two videos in parallel:\")\n334:     # UCS\n335:     video(\"images/ucs-pathfinding.mp4\", width=640)\n336:     # A*\n337:     video(\"images/astar-pathfinding.mp4\", width=640)\n338: \n339:     text(\"Recall that UCS orders states by increasing past cost (which has no knowledge of the end state).\")\n340:     text(\"We would also like to consider the cost from a state to an end state.\")\n341: \n342:     text(r\"Ideal: explore in order of $\\text{PastCost}(s) + \\text{FutureCost}(s)$\")\n343:     text(r\"But we can't easily compute $\\text{FutureCost}(s)$.\")\n344:     text(r\"So we define a **heuristic** $h(s)$ that approximates $\\text{FutureCost}(s)$.\")\n345:     text(r\"Then we'll see how A* explores in order of $\\text{PastCost}(s) + h(s)$.\")\n346: \n347:     text(\"**A* algorithm** [Hart/Nilsson/Raphael 1968]: run UCS with modified costs:\")\n348:     text(r\"Define modified costs $\\text{Cost}'(s, a) = \\text{Cost}(s, a) + [h(\\text{Succ}(s, a)) - h(s)]$\")\n349:     text(\"Intuition: add a penalty for how much an action takes us away from the end state.\")\n350: \n351:     text(\"Let's consider a simple example:\")\n352:     problem = LineSearchProblem()\n353:     image(\"images/line-problem.svg\", width=560)\n354:     state = problem.start_state()  # @inspect state @stepover\n355:     successors = problem.successors(state)  # @inspect successors @stepover\n356:     is_end = problem.is_end(state)  # @inspect is_end @stepover\n357: \n358:     text(\"Let's run UCS on this example.\")  # @clear state successors is_end\n359:     solution, num_explored = uniform_cost_search(problem)  # @inspect solution num_explored @stepover @animate\n360: \n361:     text(\"Let's run A* on this example.\")\n362:     text(\"First, let's define a heuristic, which approximates the future cost.\")\n363:     text(\"Let $h(s) = 2 - s$, which is larger the farther we are from the end state ($s = 2$).\")\n364:     image(\"images/line-problem-heuristic.svg\", width=560)\n365:     def line_heuristic(state: int) -> float:\n366:         return 2 - state\n367: \n368:     text(\"We define a **modified search problem**, which is the same except for the edge costs:\")"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "of three different\ntypes of values: either a solution node; or failure, when it has exhausted all nodes and proved\nthere is no solution at any depth; or cutoff , to mean there might be a solution at a deeper depth\nthan l. This is a tree-like search algorithm that does not keep trac k of reached states, and\nthus uses much less memory than best-first search, but runs th e risk of visiting the same state\nmultiple times on different paths. Also, if the I S-C YCLE check does not check all cycles,\nthen the algorithm may get caught",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:330: def astar():\nucs_astar.py:331:     text(\"Let us define A*, which is an exact search algorithm that uses prior knowledge in the form of a heuristic.\")\nucs_astar.py:365:     def line_heuristic(state: int) -> float:"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 1531,
+      "text": "Okay. So, yeah, we found, um, like, this minimum cost path, um, successfully using UCS. Um, and I guess we can go over, like, another problem. Um, so for this problem, it'll also show up later when we talk about Astar. But this will be just like a simple grid search problem. Um, where, let's say, like, you have a start."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 1931,
+      "text": "and kind of the sort of thing we want to show is that remember in uniform cost search where like popping like a state from our queue and moving that from the frontier to our explore set, the thing we want to show is that when we do that, when we move that state's from our frontier to the export set, then priority of S is equal to the past cost of S,"
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 2323,
+      "text": "Um, cool. So just a summary of uniform cost search. Um, sort of like the goal is to compute the past costs from each state. And we do this in non-decreasing order. Um, and we use a Q to efficiently find the state with the lowest priority. Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 2333,
+      "text": "And we do this in non-decreasing order. Um, and we use a Q to efficiently find the state with the lowest priority. Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution. Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles. Okay. Okay. Awesome. Um, and then, um, we'll talk about Astar."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 2347,
+      "text": "Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles. Okay. Okay. Awesome. Um, and then, um, we'll talk about Astar. So, um, just to get some intuition of Astar. So this is essentially UCS."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 2515,
+      "text": "Um, cool. Okay. Um, so yeah, as a reminder, UCS kind of like we're ordering states by increasing pass costs. So like kind of the closest ones will like in this example will like search kind of like expand from that and build our frontier from those first. But we have no knowledge or information about the end state for our search."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 2585,
+      "text": "Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s, we'll explore, um, uh, like in order of past cost plus sort of this heuristic. Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 2714,
+      "text": "So this problem is we're just starting from, like, um, like it's just like a number line. Um, and we want to go from 0 to 2 currently. Um, the cost, let's say, is just one to go from 0 to 1 or 0 to -1. Um, and we have no knowledge of the end state when we run UX."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 1927,
+      "text": "So we'll operate under that assumption. Um,"
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 1954,
+      "text": "which means that the priority, um, again, is the minimum cost to that state we found so far is actually the past cost."
+    }
+  ]
+}

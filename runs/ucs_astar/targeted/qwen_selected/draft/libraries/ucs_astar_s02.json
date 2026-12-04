@@ -1,0 +1,87 @@
+{
+  "input_hash": "63b378110b827dc85fcb0e94e415e543358a499ae32791f9635fe04b3e439523",
+  "units_hash": "10f55edd2b8a3353b7ec696a32b5b661067bef57b9478f084505eeb5985456c7",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Past cost is the minimum cost from a start state to a specific state. UCS computes these costs in non-decreasing order to guarantee finding the optimal path first.",
+      "sources": [
+        "P:c0046,c0047,c0048,c0049",
+        "P:c0264,c0265,c0266,c0267",
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "generator_heading": "Past Cost Definition",
+      "id": "ucs_astar_s02:u91174c12ea6a60ff"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "UCS maintains a frontier as a priority queue ordered by current path cost. It efficiently extracts the state with the lowest priority, ensuring exploration follows the cheapest known paths.",
+      "sources": [
+        "C:82-143",
+        "P:c0112,c0113,c0114,c0115",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Priority Queue Frontier",
+      "id": "ucs_astar_s02:u8338f23f6f0125c1"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The is_valid method checks row/column bounds and obstacle characters. This ensures successors only include valid grid positions, preventing invalid state transitions during search.",
+      "sources": [
+        "C:82-143",
+        "O:ucs_astar_s02"
+      ],
+      "generator_heading": "GridSearchProblem Validation",
+      "id": "ucs_astar_s02:u0ccb214072e11739"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "UCS guarantees the minimum cost solution if edge costs are non-negative. This design solves the problem of finding optimal paths in graphs with cycles where greedy methods fail.",
+      "sources": [
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0324,c0325,c0326,c0327",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "generator_heading": "Optimality Guarantee",
+      "id": "ucs_astar_s02:u6082eeeedfcece10"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is essentially UCS enhanced with heuristics. Both are exact algorithms for minimum cost paths, but A* uses estimated future costs to guide search more efficiently than UCS.",
+      "sources": [
+        "P:c0326,c0327,c0328,c0329",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "generator_heading": "Relation to A*",
+      "id": "ucs_astar_s02:u5c01add971132a48"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS requires all edge costs to be non-negative to guarantee optimality. Violating this assumption breaks the proof that the first extracted path is the minimum cost solution.",
+      "sources": [
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0324,c0325,c0326,c0327",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s02:u78d6cf72950912e4"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "The GridSearchProblem initializes with rows, removing spaces for readability. It locates the start state 'S' and defines successors as adjacent non-obstacle cells with uniform cost.",
+      "sources": [
+        "C:82-143",
+        "O:ucs_astar_s02"
+      ],
+      "generator_heading": "Grid Search Setup",
+      "id": "ucs_astar_s02:u3b8f2db93fc317a2"
+    }
+  ]
+}

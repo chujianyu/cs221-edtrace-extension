@@ -1,0 +1,43 @@
+{
+  "protocol": "sentence_nli_v2",
+  "targets": 651,
+  "methods": {
+    "qwen_selected": {
+      "Added value": {
+        "sum": 25876.757081636082,
+        "denominator": 37244.0,
+        "value": 0.6947899549359919,
+        "sentence_occurrences": 3177,
+        "restatement_fraction": 0.10674795238996684,
+        "source_supported_novelty": null
+      },
+      "Essential-fact recall": {
+        "sum": 144.39651299251273,
+        "denominator": 978,
+        "value": 0.1476446963113627
+      },
+      "Evidence availability": {
+        "sum": 977.0,
+        "denominator": 978,
+        "value": 0.9989775051124744
+      },
+      "Restatement diagnostic": {
+        "value": 0.10674795238996684,
+        "denominator": 37244.0
+      },
+      "End-to-end tokens per target": {
+        "value": 236.21505376344086,
+        "denominator": 651,
+        "total_tokens": 153776,
+        "complete": true
+      }
+    }
+  },
+  "limits": [
+    "Uncalibrated natural-language NLI; code interpretation can be unreliable.",
+    "Novelty does not establish correctness; references are frozen source-only model extractions.",
+    "Reference coverage is limited to positively bound fact/target associations; evidence availability requires full provenance.",
+    "Token totals are saved separately by explicit method/stage ownership; evaluation is excluded."
+  ],
+  "token_accounting_protocol": "explicit_call_ownership_v1"
+}
