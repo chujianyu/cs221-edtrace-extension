@@ -1,0 +1,84 @@
+{
+  "input_hash": "d7ac039d7dbdc10050fa03a22d66b87a1bbd697ac90ad5c4779432244f551198",
+  "units_hash": "b39edb7f117110f1aefca20e4d0e49b5185a1071cf004296007bca2f1bb81584",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Relaxation defines a modified problem where action costs are reduced (e.g., removing walls or freeing trams). This yields a consistent heuristic equal to the relaxed problem's future cost, guiding A* without inventing outcomes.",
+      "sources": [
+        "C:485-659",
+        "P:c0684,c0685,c0686,c0687",
+        "L:c0688"
+      ],
+      "generator_heading": "Relaxation Principle",
+      "id": "ucs_astar_t03:u5a4f7747fb409d97"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The heuristic $h(s)$ equals the future cost of a relaxed problem. For grids, this is Manhattan distance; for travel, it uses dynamic programming on a relaxed graph where constraints like ticket limits are removed.",
+      "sources": [
+        "C:485-659",
+        "P:c0590,c0591,c0592,c0593"
+      ],
+      "generator_heading": "Heuristic Computation",
+      "id": "ucs_astar_t03:u1948848561a6d416"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Code computes `modified_cost` by adding the successor's cost and the difference between current and successor heuristics. This adjusts the path cost to account for the heuristic's optimistic estimate of remaining distance.",
+      "sources": [
+        "C:485-659",
+        "O:ucs_astar_t03"
+      ],
+      "generator_heading": "Modified Successor Cost",
+      "id": "ucs_astar_t03:u451df8cf708c36d5"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While relaxed problems are easier to solve (fewer states or closed forms), the total cost includes solving the relaxed problem itself. Dynamic programming on relaxed problems cannot handle cycles without reversal.",
+      "sources": [
+        "C:485-659",
+        "E:aima-p7-0"
+      ],
+      "generator_heading": "Relaxed Problem Cost",
+      "id": "ucs_astar_t03:u193a28daa1014541"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Multiple consistent heuristics derived from different relaxations can be combined using the maximum function. The resulting heuristic remains consistent, allowing domain knowledge to be aggregated without losing optimality guarantees.",
+      "sources": [
+        "C:485-659",
+        "O:ucs_astar_t03"
+      ],
+      "generator_heading": "Combining Heuristics",
+      "id": "ucs_astar_t03:ue9ad4691a7f912e4"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In a grid search, the relaxed problem removes all walls. The future cost becomes the Manhattan distance to the goal, providing a consistent heuristic that favors states geometrically closer to the destination.",
+      "sources": [
+        "C:485-659",
+        "O:ucs_astar_t03"
+      ],
+      "generator_heading": "Grid Wall Removal",
+      "id": "ucs_astar_t03:uc7b1d5f1d6363208"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Original problems may have infinite costs for forbidden actions (like overlapping tiles). Relaxation reduces these to finite values, breaking independent subproblems or enabling closed-form solutions that the original constraints prevent.",
+      "sources": [
+        "C:485-659",
+        "O:ucs_astar_t03"
+      ],
+      "generator_heading": "Original vs. Relaxed",
+      "id": "ucs_astar_t03:u1e8a3f1b0c6392f9"
+    }
+  ]
+}

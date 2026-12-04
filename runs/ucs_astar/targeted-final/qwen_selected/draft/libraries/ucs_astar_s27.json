@@ -1,0 +1,77 @@
+{
+  "input_hash": "b5d7b475dc210e2da4489354749b804b045b6cdfb1a3be338ca29c4fdfc66288",
+  "units_hash": "1da4f1cfb779bad9e29cd7978db45d8957ccb575041d11f48e19f6417dec040b",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A* modifies Uniform Cost Search by adding a heuristic estimate to the path cost. This guides exploration toward the goal while maintaining optimality if the heuristic is admissible.",
+      "sources": [
+        "P:c0326,c0327,c0328,c0329",
+        "P:c0366,c0367,c0368,c0369"
+      ],
+      "id": "ucs_astar_s27:u85b4b5a6155c460b"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm prioritizes nodes by f(n) = g(n) + h(n), where g is the actual path cost and h is the estimated cost to the goal. This recurrence balances explored distance with estimated remaining distance.",
+      "sources": [
+        "P:c0366,c0367,c0368,c0369",
+        "P:c0644,c0645,c0646,c0647"
+      ],
+      "id": "ucs_astar_s27:u6e6dabc0e9195a4d"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Standard search methods struggle with cycles or large state spaces. A* and UCS handle cycles with non-negative costs, ensuring termination and optimality where simpler methods might loop indefinitely.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "generator_heading": "Motivation",
+      "id": "ucs_astar_s27:ubc1ce46d5128ee5a"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* explores fewer states than UCS by using heuristic guidance. However, this efficiency gain requires the upfront cost of solving a relaxed problem to generate the heuristic values.",
+      "sources": [
+        "C:577-601",
+        "P:c0652,c0653,c0654,c0655"
+      ],
+      "id": "ucs_astar_s27:ufeb60c1aa1e5a07f"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While A* reduces the number of explored states compared to UCS, it incurs the computational overhead of pre-computing or dynamically calculating the heuristic function for the relaxed problem.",
+      "sources": [
+        "C:577-601",
+        "P:c0654,c0655,c0656,c0657"
+      ],
+      "id": "ucs_astar_s27:ud0e287d0cdeecdca"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The frontier is a priority queue ordered by f(n). Nodes are popped based on this score, ensuring the most promising path is expanded first while maintaining the invariant of optimality.",
+      "sources": [
+        "E:aima-p4-0",
+        "P:c0326,c0327,c0328,c0329"
+      ],
+      "id": "ucs_astar_s27:ud39816389548fe9f"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In a specific problem, UCS explores 23 states while A* explores only 8. The total cost for A* includes the 10 states needed to solve the relaxed problem, totaling 18 states explored.",
+      "sources": [
+        "P:c0650,c0651,c0652,c0653",
+        "P:c0652,c0653,c0654,c0655"
+      ],
+      "id": "ucs_astar_s27:u92f7c6eacc668d3d"
+    }
+  ]
+}

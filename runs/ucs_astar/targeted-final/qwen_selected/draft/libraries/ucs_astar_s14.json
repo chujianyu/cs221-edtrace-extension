@@ -1,0 +1,66 @@
+{
+  "input_hash": "7a1e8f7b57c1b20951bfa79b02afe83b3f11af3351af03ce2fece3687172c386",
+  "units_hash": "a67a12cab43630c5fb24d02fac1a04bc6fee3b7de79cdc405efa960ec3f0b204",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "When UCS moves state s from frontier to explored, priority(s) equals PastCost(s). This invariant ensures the popped state represents the minimum cost path found so far, proven by induction on non-negative costs.",
+      "sources": [
+        "C:299-330",
+        "P:c0264,c0265,c0266,c0267",
+        "P:c0266,c0267,c0268,c0269"
+      ],
+      "generator_heading": "Priority Invariant",
+      "id": "ucs_astar_s14:u50e3a252540bd46e"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "The algorithm separates states into explored (minimum cost guaranteed) and frontier (best known path pending). This distinction allows the proof that the first time a state enters explored, its priority is the true minimum cost.",
+      "sources": [
+        "P:c0096,c0097,c0098,c0099",
+        "P:c0240,c0241,c0242,c0243",
+        "P:c0262,c0263,c0264,c0265"
+      ],
+      "generator_heading": "Frontier vs. Explored",
+      "id": "ucs_astar_s14:uf025ad816dcbe362"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* explores in order of PastCost plus a heuristic, whereas UCS explores strictly by PastCost. A* can be viewed as UCS with modified costs, extending the same correctness logic to heuristic-guided search.",
+      "sources": [
+        "P:c0322,c0323,c0324,c0325",
+        "P:c0364,c0365,c0366,c0367",
+        "L:c0363"
+      ],
+      "generator_heading": "Relation to A*",
+      "id": "ucs_astar_s14:uca878e2a8cc007a7"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The correctness proof assumes all edge costs are non-negative. If negative costs exist, the priority of a state might decrease after it is moved to the explored set, breaking the guarantee that priority equals PastCost.",
+      "sources": [
+        "C:299-330",
+        "P:c0262,c0263,c0264,c0265",
+        "P:c0240,c0241,c0242,c0243"
+      ],
+      "generator_heading": "Non-Negative Cost Requirement",
+      "id": "ucs_astar_s14:ufc9645f6c9abb81c"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The frontier acts as a priority queue where priority represents the minimum cost path found to reach that state. This structure allows efficient retrieval of the state with the lowest known cost for expansion.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0322,c0323,c0324,c0325",
+        "L:c0113"
+      ],
+      "generator_heading": "Priority Queue Usage",
+      "id": "ucs_astar_s14:u6aa524ef938cb962"
+    }
+  ]
+}

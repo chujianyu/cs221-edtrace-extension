@@ -1,0 +1,86 @@
+{
+  "input_hash": "d2c062ba2c81ac60aba056090ca065eef2346fc65d377865bd0ea7fcee417b9f",
+  "units_hash": "869dc8b7f6e98bfb11d4409ba057ac1ff6f8887dc197b64273eedaba5cc5be87",
+  "units": [
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "UCS computes minimum past costs instead of future costs because cycles prevent natural topological ordering. This design handles cycles by expanding from the start outward rather than backward from the goal.",
+      "sources": [
+        "C:162-328",
+        "P:c0090,c0091,c0092,c0093",
+        "P:c0092,c0093,c0094,c0095"
+      ],
+      "generator_heading": "Past Cost vs Future Cost",
+      "id": "ucs_astar_t01:u2c4dc94118b63061"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm processes states in increasing order of past cost using a priority queue. This invariant ensures that when a state is removed from the frontier, its priority equals its minimum past cost.",
+      "sources": [
+        "C:162-328",
+        "P:c0112,c0113,c0114,c0115",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "generator_heading": "Priority Queue Ordering",
+      "id": "ucs_astar_t01:uf1ee28ad9c758024"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "A Backpointer dataclass records the previous state, action, and cost for each visited state. The solution is reconstructed by walking backward through these pointers once the goal state is reached.",
+      "sources": [
+        "C:162-328",
+        "O:ucs_astar_t01"
+      ],
+      "generator_heading": "Backpointer Reconstruction",
+      "id": "ucs_astar_t01:u7e51cf18dcd82951"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The update method inserts a state into the heap only if it is unseen or a lower cost path is found. This mechanism maintains the frontier as states where the best path is still being determined.",
+      "sources": [
+        "C:162-328",
+        "O:ucs_astar_t01"
+      ],
+      "generator_heading": "Frontier Update Logic",
+      "id": "ucs_astar_t01:ueaeca0fd654dbb0a"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS guarantees optimality only if all action costs are non-negative. If negative costs exist, the priority ordering may fail to find the true minimum cost path.",
+      "sources": [
+        "C:162-328",
+        "P:c0326,c0327,c0328,c0329"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_t01:uc6027035766d1717"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is effectively UCS with modified costs that include a heuristic estimate of future cost. Both algorithms use priority queues but differ in the specific cost function used for ordering.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0326,c0327,c0328,c0329",
+        "P:c0364,c0365,c0366,c0367"
+      ],
+      "generator_heading": "Relation to A*",
+      "id": "ucs_astar_t01:ufda9cedd52dc689d"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In a grid search problem, UCS expands states by moving up, down, left, or right. The algorithm finds the shortest path by exploring states with the lowest accumulated cost first.",
+      "sources": [
+        "C:162-328",
+        "P:c0202,c0203,c0204,c0205"
+      ],
+      "generator_heading": "Grid Search Application",
+      "id": "ucs_astar_t01:u28d192e6cbd4699c"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "topic": "ucs astar: draw_line_graph, ucs_status; ",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: draw_line_graph, ucs_status; ",
+      "text": "726:     return make_graph(nodes, edges, stylesheet=stylesheet, width=spacing * problem.num_cols + 40, height=spacing * problem.num_rows + 40)\n727: \n728: \n729: def draw_line_graph(problem: LineSearchProblem, frontier: \"PriorityQueue | None\" = None,\n730:                     backpointers: \"dict[Any, Backpointer] | None\" = None, solution: Solution | None = None) -> dict:\n731:     \"\"\"Return the graph of the line problem: states in a row, with (undirected) edges between neighbors (options as in `draw_ucs_graph`).\"\"\"\n732:     spacing = 70\n733:     states = range(-3, 4)\n734:     path = solution_edges(problem, solution)\n735:     nodes, edges = [], []\n736:     for state in states:\n737:         x = spacing * (state + 3)\n738:         nodes.append({\"id\": state, \"x\": x, \"y\": 0, \"classes\": ucs_classes(problem, state, frontier)})\n739:         nodes.extend(past_cost_annotation(state, x, 0, frontier, backpointers))\n740:         # Each move is listed in both directions, so draw it once (to the right)\n741:         for step in problem.successors(state):\n742:             if step.action == \"right\":\n743:                 edges.append({\"source\": state, \"target\": step.state, \"label\": step.cost,\n744:                               \"classes\": \"path\" if frozenset((state, step.state)) in path else \"\"})\n745:     return make_graph(nodes, edges, stylesheet=ucs_stylesheet(), width=spacing * (len(states) - 1) + 80, height=110)\n746: \n747: \n748: def ucs_status(state: Any, frontier: \"PriorityQueue | None\") -> str:\n749:     \"\"\"Return whether `state` is explored, on the frontier, or unexplored (\"\" if not in the middle of UCS).\"\"\"\n750:     if frontier is None:\n751:         return \"\"\n752:     if state not in frontier.priorities:\n753:         return \"unexplored\"\n754:     return \"explored\" if frontier.priorities[state] == frontier.DONE else \"frontier\"\n755: \n756: \n757: def ucs_classes(problem: SearchProblem, state: Any, frontier: \"PriorityQueue | None\") -> str:"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "5\nfunction BREADTH -F IRST -S EARCH ( problem) returns a solution node or failure\nnode← NODE (problem.INITIAL )\nif problem.IS-G OAL(node.STATE) then return node\nfrontier← a FIFO queue, with node as an element\nreached←{ problem.INITIAL}\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif problem.IS-G OAL(s) then return child\nif s is not in reached then\nadd s to reached\nadd child to frontier\nreturn failure\nfunction UNIFORM -C OST-S EARCH ( problem) returns a solution node, or failure\nreturn BEST-F IRST -S EARCH (problem, PATH-C OST )",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:729: def draw_line_graph(problem: LineSearchProblem, frontier: \"PriorityQueue | None\" = None,\nucs_astar.py:730:                     backpointers: \"dict[Any, Backpointer] | None\" = None, solution: Solution | None = None) -> dict:\nucs_astar.py:748: def ucs_status(state: Any, frontier: \"PriorityQueue | None\") -> str:\nucs_astar.py:749:     \"\"\"Return whether `state` is explored, on the frontier, or unexplored (\"\" if not in the middle of UCS).\"\"\""
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 2323,
+      "text": "Um, cool. So just a summary of uniform cost search. Um, sort of like the goal is to compute the past costs from each state. And we do this in non-decreasing order. Um, and we use a Q to efficiently find the state with the lowest priority. Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 2318,
+      "text": "Okay. Awesome."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 2347,
+      "text": "Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles."
+    }
+  ]
+}

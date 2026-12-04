@@ -1,0 +1,71 @@
+{
+  "input_hash": "82f28c6464687aca7cab5ed63e259819117b4b79dacdaf0e2a1fed2d88492f3c",
+  "units_hash": "385718ddf1c4628997df2165713f1e1e63c20af2e87808be6264a750005ef6e1",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "An admissible heuristic h(s) never overestimates the true future cost, ensuring A* remains optimal. This lower bound allows the algorithm to prioritize promising paths without assuming exact cost estimates.",
+      "sources": [
+        "C:415-437"
+      ],
+      "generator_heading": "Admissible Heuristic",
+      "id": "ucs_astar_s19:u3938aed367df44e4"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A* expands states by increasing modified cost f(s) = PastCost(s) + h(s). The algorithm only visits states where f(s) ≤ f(end), pruning branches that cannot yield a better solution than the current best path.",
+      "sources": [
+        "C:415-437",
+        "P:c0572,c0573,c0574,c0575"
+      ],
+      "generator_heading": "Modified Cost Expansion",
+      "id": "ucs_astar_s19:udf8ce37cb5e1d1cb"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Uniform Cost Search explores uniformly, which is inefficient. A* modifies costs to guide search toward the goal, exploring fewer states when the heuristic is large, as proven by the efficiency proposition.",
+      "sources": [
+        "C:415-437",
+        "P:c0570,c0571,c0572,c0573"
+      ],
+      "generator_heading": "Targeted Search Efficiency",
+      "id": "ucs_astar_s19:ub74268016fcfbc6b"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "If the heuristic h(s) is zero, A* reduces exactly to Uniform Cost Search. Conversely, a perfect heuristic estimates future cost exactly, causing A* to explore only states on the minimum cost path.",
+      "sources": [
+        "C:415-437",
+        "P:c0576,c0577,c0578,c0579"
+      ],
+      "generator_heading": "Relation to UCS",
+      "id": "ucs_astar_s19:ue1ffc98f41df42eb"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "A larger heuristic value h(s) reduces the number of explored states, improving efficiency. However, if h(s) is poor or inconsistent, the algorithm explores more states, potentially losing the pruning benefits of a good estimate.",
+      "sources": [
+        "C:415-437",
+        "P:c0574,c0575,c0576,c0577"
+      ],
+      "generator_heading": "Heuristic Quality Impact",
+      "id": "ucs_astar_s19:ufff84fc259cd0535"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The frontier is a priority queue ordered by modified cost f(s). This data structure allows the algorithm to efficiently retrieve the state with the minimum estimated total cost for expansion at each step.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0366,c0367,c0368,c0369"
+      ],
+      "generator_heading": "Priority Queue Frontier",
+      "id": "ucs_astar_s19:ue93d8e226e8eee49"
+    }
+  ]
+}

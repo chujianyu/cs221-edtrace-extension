@@ -1,0 +1,111 @@
+{
+  "topic": "ucs astar: astar; Consistency ensures that the modified edge costs are non-negative ...which means UCS will find the minimum cost solution. graph(draw_line_graph(problem))",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: astar; Consistency ensures that the modified edge costs are non-negative ...which means UCS will find the minimum cost solution. graph(draw_line_graph(problem))",
+      "text": "393:     text(r\"- $\\text{Cost}(s, a) + h(\\text{Succ}(s, a)) - h(s) \\ge 0$ (these are the modified costs!)\")\n394:     text(\"...which can be depicted like a triangle inequality:\")\n395:     image(\"images/consistency.svg\", width=480)\n396:     text(\"Intuitively, going from $s$ to an end state is no more expensive than first going to $s'$ and then to the end state.\")\n397:     text(\"Consistency ensures that the modified edge costs are non-negative\")\n398:     text(\"...which means UCS will find the minimum cost solution.\")\n399: \n400:     graph(draw_line_graph(problem))  # @stepover\n401: \n402:     text(r\"**Proposition (correctness)**: A* is correct if $h$ is consistent.\")\n403:     text(\"Proof:\")\n404:     text(r\"- Consider any path from the start state to the end state (e.g., $0 \\to 1 \\to 2$).\")\n405:     text(r\"- Let's compute the sum of the original edge costs (e.g., $\\text{Cost}(0, 1) + \\text{Cost}(1, 2)$).\")\n406:     text(r\"- Let's compute the sum of the modified edge costs (e.g., $(\\text{Cost}(0, 1) + h(1) - h(0)) + (\\text{Cost}(1, 2) + h(2) - h(1))$).\")\n407:     text(r\"- Note the $h$ terms form a telescoping sum.\")\n408:     text(r\"- The sum of the modified costs is the sum of the original costs plus $h(s_\\text{end}) - h(s_\\text{start}) = -h(s_\\text{start})$.\")\n409:     text(r\"- Example: $\\text{Cost}(0, 1) + \\text{Cost}(1, 2) - h(0)$\")\n410:     text(r\"- Note that $h(s_\\text{start})$ (e.g., $h(0)$) does not depend on the solution.\")\n411:     text(r\"- Therefore, minimizing using the original edge costs is equivalent to minimizing using the modified edge costs.\")\n412: \n413:     text(\"How much faster is A* than UCS?\")\n414:     text(\"Recall that UCS explores states in increasing order of past cost.\")\n415:     text(r\"So UCS explores all states $s$ such that $\\text{PastCost}(s) \\le \\text{PastCost}(s_\\text{end})$.\")\n416: \n417:     text(\"**Proposition (efficiency)**: A* explores all states satisfying\")\n418:     text(r\"$\\text{PastCost}(s) \\le \\text{PastCost}(s_\\text{end}) - h(s)$.\")\n419:     text(\"We explore fewer states, and the larger $h(s)$ is, the fewer states we explore.\")\n420:     text(r\"Proof:\")"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "CHAPTER 3\nSOLVING PROBLEMS BY SEARCHING\nfunction BEST-F IRST -S EARCH (problem, f ) returns a solution node or failure\nnode← NODE (STATE=problem.INITIAL )\nfrontier← a priority queue ordered by f , with node as an element\nreached← a lookup table, with one entry with key problem.INITIAL and value node\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nif problem.IS-G OAL(node.STATE) then return node\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif s is not in reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND (",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:396:     text(\"Intuitively, going from $s$ to an end state is no more expensive than first going to $s'$ and then to the end state.\")\nucs_astar.py:397:     text(\"Consistency ensures that the modified edge costs are non-negative\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 2602,
+      "text": "Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs. So the modified cost is equal to the original cost plus. Um, let's say you're going from like some state's to a successor state."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 3388,
+      "text": "Um, cool. So what does consistency say? Um, consistency says that there's two properties that need to be true. First is that the heuristic evaluated at your end state is zero. This is usually just like trivially true. Like your future cost, if you're already at your end state should be zero and that your modified costs everywhere, um, also have to be non-negative."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3439,
+      "text": "And then the heuristic, um, evaluated from that different state to the end. So kind of like, uh, what this means is that, like our heuristic must satisfy sort of this triangle inequality, and this will ensure that the modified edge costs are non-negative. That means that we can use UCS to find the minimum cost solution of this modified search problem."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3668,
+      "text": "So what do we need to show? Um, if we wanted to prove that a star is correct by correct means that, like, we are finding the minimum cost solution. Um, so consider like any path from, like, the start state to the end state so we can go from zero, 1 or 2. Um, just like stepping through this really quickly. Um, basically like you can kind of compute the modified edge costs. Um, basically the cost from 0 to 1 modified is like the cost. The original cost plus h of one minus h of zero."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 3719,
+      "text": "Plus, um, h, uh, evaluated at your end state, which is zero minus h of your your heuristic at your start state. Um, so what this means is that from every, uh, path, from your start to the end state, you're kind of shifting both, um, in your modified graph, both are like, so all of them are shifted, like the cost of that is shifted down by like, the heuristic evaluated at your start state. So this means that like if you're running, Um, like UCS on this modified edge, like modified graph."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 3777,
+      "text": "Where do you actually use the assumption that H is consistent? Because you always get the big thing by definition no matter what. So even if H is not consistent, minimizing using your original cost is always equivalent to minimizing modified edges. Um, yes, that's inconsistent only because you still get non-negative edges. So you can use GCS. Um, things are always the same, right?"
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3876,
+      "text": "Um, and if you're heuristics, maybe it's like not very good. You can't like prune like as many out of this and you have to explore more. So in the two extreme cases, I think I'll skip over this proof. Um, basically, in the two extreme cases, if you're heuristic, if you don't have a heuristic, H of S is zero, then we have UCS. But if your heuristic is perfect at estimating the future cost, then you're just directly traversing the minimum cost path."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4707,
+      "text": "And if you remember like the definition of consistency this is exactly the equation for our modified edge costs. So you can like kind of if you imagine moving like h of S and subtracting it here, this is the modified edge cost. And that is greater than zero. So that means that uh our heuristic is consistent. And and by that it's like again, like the modified edge costs of this problem are, uh, non-negative."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 2593,
+      "text": "we'll explore, um, uh, like in order of past cost plus sort of this heuristic."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 2623,
+      "text": "Plus the difference between the heuristics of the two, uh, the heuristic evaluated at that successor state minus the heuristic at your current state."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 4699,
+      "text": "definition like you'll see that like h of S is less than or equal to like um like this cost plus the evaluate a successor state."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 4735,
+      "text": "Okay. Um. Okay."
+    }
+  ]
+}

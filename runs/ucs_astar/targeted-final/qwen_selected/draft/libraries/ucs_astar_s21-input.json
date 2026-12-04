@@ -1,0 +1,135 @@
+{
+  "topic": "ucs astar: astar_search; ",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: astar_search; ",
+      "text": "450:         return state == 2\n451: \n452: \n453: def astar_search(problem: SearchProblem, heuristic: Heuristic) -> tuple[Solution | None, int]:\n454:     \"\"\"Just wrap the problem and return the solution.\"\"\"\n455:     modified_problem = ModifiedSearchProblem(problem, heuristic)  # @stepover\n456:     modified_solution, num_explored = uniform_cost_search(modified_problem)  # @inspect modified_solution num_explored\n457: \n458:     # The actions are correct but the costs are still the modified costs!\n459:     # Need to get the original costs from the modified solution.\n460:     state = problem.start_state()  # @inspect state @stepover\n461:     steps = []  # @inspect steps\n462:     for step in modified_solution.steps:  # step: state ----> step.state @inspect step\n463:         modified_cost = step.cost  # @inspect modified_cost\n464:         # Recall: modified_cost = original_cost + heuristic(step.state) - heuristic(state)\n465:         original_cost = modified_cost - heuristic(step.state) + heuristic(state)  # @inspect original_cost @stepover\n466:         steps.append(Step(step.action, original_cost, step.state))  # @inspect steps\n467:         state = step.state\n468:     solution = Solution(steps=steps)\n469:     return solution, num_explored\n470: \n471: \n472: class ModifiedSearchProblem(SearchProblem):"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "5\nfunction BREADTH -F IRST -S EARCH ( problem) returns a solution node or failure\nnode← NODE (problem.INITIAL )\nif problem.IS-G OAL(node.STATE) then return node\nfrontier← a FIFO queue, with node as an element\nreached←{ problem.INITIAL}\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif problem.IS-G OAL(s) then return child\nif s is not in reached then\nadd s to reached\nadd child to frontier\nreturn failure\nfunction UNIFORM -C OST-S EARCH ( problem) returns a solution node, or failure\nreturn BEST-F IRST -S EARCH (problem, PATH-C OST )",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:453: def astar_search(problem: SearchProblem, heuristic: Heuristic) -> tuple[Solution | None, int]:\nucs_astar.py:454:     \"\"\"Just wrap the problem and return the solution.\"\"\""
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 463,
+      "text": "Um, so I guess starting with some motivation, um, Well, first try to define like two, sort of like mathematical concepts in search. We've already seen the future cost. So this is the cost of the minimum cost solution. Um from your from a particular state to the end. And then kind of analogously we can define the past cost."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 1531,
+      "text": "Okay. So, yeah, we found, um, like, this minimum cost path, um, successfully using UCS. Um, and I guess we can go over, like, another problem. Um, so for this problem, it'll also show up later when we talk about Astar. But this will be just like a simple grid search problem. Um, where, let's say, like, you have a start."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 1542,
+      "text": "Um, so for this problem, it'll also show up later when we talk about Astar. But this will be just like a simple grid search problem. Um, where, let's say, like, you have a start. Um, you have a start state here, and you want to get to the end state. So it's, um, but you have like, like these, like, walls, um, on your graph or on your grid."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 1555,
+      "text": "Um, you have a start state here, and you want to get to the end state. So it's, um, but you have like, like these, like, walls, um, on your graph or on your grid. So you actually can't go from, like, this state to this state. You have to go around. Um, so what would this look like? Um, so you can sort of follow the same procedure."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 2585,
+      "text": "Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s, we'll explore, um, uh, like in order of past cost plus sort of this heuristic. Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3019,
+      "text": "Oh, um, if you just substitute that. So that's kind of like what our graph would look like. And the idea is we can just run, uh, like a star search is just taking this modified search problem that we've already modified, um, and running UCS on this. So if you run UCS on this, um, I think I'll just."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 3086,
+      "text": "So our actual like calculation for like the cost of each path is different because we're using these modified costs. Um, so you kind of just need to like reverse this um, equation. So like, you already know, like the heuristic value. So you can just kind of walk through in your solution and recompute the original cost from the modified cost."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 3189,
+      "text": "um, to like this sort of triangle inequality to show that, like when a heuristic will actually be correct. Yeah. Um, yes. But just, like, make sure I have my intuition right here. Is that right? Like, for example, there's an edge from -1 to 2 that cost like 0.1. Um, is it right that a star will just miss that solution?"
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 3237,
+      "text": "Um, yeah. I think we'll talk about like, kind of what your heuristic needs to satisfy. Um, and kind of like the way, like, if your heuristic is consistent, we'll introduce what consistency means. But this case will, like, kind of not exist because this would. Essentially what happens at some point your your cost of traveling that far will be outweighed by the cost of just exploring the next node."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 460,
+      "text": "And then today we'll talk about UX."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 489,
+      "text": "So this is the cost of the minimum cost solution from the start state to some state's."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 2578,
+      "text": "Um, so we want to try to accurately estimate like the future cost from that state."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 2612,
+      "text": "So the modified cost is equal to the original cost plus."
+    }
+  ]
+}

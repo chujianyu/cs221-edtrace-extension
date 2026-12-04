@@ -1,0 +1,74 @@
+{
+  "input_hash": "d828007bf4a7afd2bf3d10f430fc64c826710bdef5ad669a6da3a95ad331114b",
+  "units_hash": "8893bdd5a33fc3fcd1fd598b2b3b8492686c2dd421250647c6266890940757f9",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Astar modifies search costs by adding heuristic differences: modified_cost = original_cost + h(next) - h(current). This allows UCS to prioritize paths while preserving optimality, with costs reversed post-search.",
+      "sources": [
+        "C:450-472",
+        "P:c0364,c0365,c0366,c0367",
+        "L:c0368"
+      ],
+      "generator_heading": "Modified Cost Transformation",
+      "id": "ucs_astar_s21:u4998c7d6156d485c"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail on graphs with cycles. UCS and Astar address this by treating edge weights as non-negative costs, ensuring the algorithm explores paths in order of increasing total cost.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0046,c0047,c0048,c0049"
+      ],
+      "generator_heading": "Cycle Handling in Search",
+      "id": "ucs_astar_s21:uabffe5f72035a884"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The astar_search function reconstructs the original solution by iterating through steps, subtracting the heuristic difference from the modified cost to recover true path expenses before returning.",
+      "sources": [
+        "C:450-472",
+        "P:c0446,c0447,c0448,c0449"
+      ],
+      "generator_heading": "Solution Cost Correction",
+      "id": "ucs_astar_s21:u57070c661b4e15c2"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Astar is functionally equivalent to UCS but operates on a modified problem where edge costs include heuristic estimates. It explores based on past cost plus heuristic rather than past cost alone.",
+      "sources": [
+        "P:c0364,c0365,c0366,c0367",
+        "P:c0434,c0435,c0436,c0437"
+      ],
+      "generator_heading": "Astar vs. Uniform Cost Search",
+      "id": "ucs_astar_s21:u009f1ee58e7b44b8"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "If a heuristic violates consistency (triangle inequality), Astar may miss optimal solutions or explore inefficiently. The algorithm assumes heuristics accurately bound future costs without overestimating.",
+      "sources": [
+        "P:c0464,c0465,c0466,c0467",
+        "P:c0472,c0473,c0474,c0475"
+      ],
+      "generator_heading": "Heuristic Consistency Requirement",
+      "id": "ucs_astar_s21:ub9886d43a4bdcb10"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In a grid with walls, Astar guides the agent around obstacles by estimating distance to the goal. The modified costs ensure the search expands nodes closest to the solution first.",
+      "sources": [
+        "P:c0202,c0203,c0204,c0205",
+        "P:c0204,c0205,c0206,c0207",
+        "P:c0206,c0207,c0208,c0209"
+      ],
+      "generator_heading": "Grid Search Application",
+      "id": "ucs_astar_s21:ud05e003d6707c3bc"
+    }
+  ]
+}

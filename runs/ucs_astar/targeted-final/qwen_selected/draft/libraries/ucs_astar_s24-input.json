@@ -1,0 +1,165 @@
+{
+  "topic": "ucs astar: closed_form_solution; Recall the grid problem of going from S to E without going through walls (#). In the relaxed problem, just remove all the walls!",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: closed_form_solution; Recall the grid problem of going from S to E without going through walls (#). In the relaxed problem, just remove all the walls!",
+      "text": "513:     combining_heuristics()\n514: \n515: \n516: def closed_form_solution():\n517:     text(\"Recall the grid problem of going from S to E without going through walls (#).\")\n518: \n519:     problem = GridSearchProblem(  # @stepover\n520:         # 0 1 2 3 4\n521:         \" S . . . .\", # 0\n522:         \" # # # . #\", # 1\n523:         \" . . . . .\", # 2\n524:         \" . # # # #\", # 3\n525:         \" . . . . E\", # 4\n526:     )\n527: \n528:     text(\"In the relaxed problem, just remove all the walls!\")\n529:     relaxed_problem = GridSearchProblem(  # @stepover\n530:         # 0 1 2 3 4\n531:         \" S . . . .\", # 0\n532:         \" . . . . .\", # 1\n533:         \" . . . . .\", # 2\n534:         \" . . . . .\", # 3\n535:         \" . . . . E\", # 4\n536:     )\n537:     text(r\"The future cost of a state $(r, c)$ under the relaxed problem has a closed form solution.\")\n538: \n539:     def future_cost_relaxed(state: tuple[int, int]) -> float:"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "5\nfunction BREADTH -F IRST -S EARCH ( problem) returns a solution node or failure\nnode← NODE (problem.INITIAL )\nif problem.IS-G OAL(node.STATE) then return node\nfrontier← a FIFO queue, with node as an element\nreached←{ problem.INITIAL}\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif problem.IS-G OAL(s) then return child\nif s is not in reached then\nadd s to reached\nadd child to frontier\nreturn failure\nfunction UNIFORM -C OST-S EARCH ( problem) returns a solution node, or failure\nreturn BEST-F IRST -S EARCH (problem, PATH-C OST )",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "while true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure, best.f\nalternative← the second-lowest f -value among successors\nresult, best.f← RBFS( problem, best, min( f limit, alternative))\nif result⁄= failure then return result, best.f\nFigure 3.22 The algorithm for recursive best-first search.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:516: def closed_form_solution():\nucs_astar.py:517:     text(\"Recall the grid problem of going from S to E without going through walls (#).\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 1542,
+      "text": "Um, so for this problem, it'll also show up later when we talk about Astar. But this will be just like a simple grid search problem. Um, where, let's say, like, you have a start. Um, you have a start state here, and you want to get to the end state. So it's, um, but you have like, like these, like, walls, um, on your graph or on your grid."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 1590,
+      "text": "Um, and where can you go? You can only go to the right. So, um, like each action is kind of like constrained in this one. And your end state, the goal is to get to the end here. And if you run UCS on this example, um, oh, okay. Um, you can run UCS on this example in the same way. So you kind of like start from your start state. Um, and then you can basically go to your next one and then update like sort of like the path,"
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 2602,
+      "text": "Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs. So the modified cost is equal to the original cost plus. Um, let's say you're going from like some state's to a successor state."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 3964,
+      "text": "maybe like three examples of this to kind of understand what, like, like a relaxed problem really means. Um, but the idea is we'll define a relaxed problem of our original problem that's sort of like easier to solve. Um, and we make it easier by, let's say, like getting rid of some constraints that we care about. So like this is like a much easier problem. Um, and we compute the future cost of this relaxed problem."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 3976,
+      "text": "Um, and we make it easier by, let's say, like getting rid of some constraints that we care about. So like this is like a much easier problem. Um, and we compute the future cost of this relaxed problem. So the future cost can be like we can use whatever algorithm we want to compute the future cost of this relaxed problem. And the idea is that this is much easier to compute than like the future cost in our original problem."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3989,
+      "text": "So the future cost can be like we can use whatever algorithm we want to compute the future cost of this relaxed problem. And the idea is that this is much easier to compute than like the future cost in our original problem. Yes. Is it if you have a relaxed problem? The original relaxed problem is also useful and it's consistent in everything. Will your heuristic automatically be consistent? Um, so the question is, um, if you define, um,"
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4004,
+      "text": "Yes. Is it if you have a relaxed problem? The original relaxed problem is also useful and it's consistent in everything. Will your heuristic automatically be consistent? Um, so the question is, um, if you define, um, like I guess if your heuristic is like the future cost of your relaxed problem, then is it automatically consistent? Yeah. Yes. And we have a proof in this. Oh, I get it."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 4056,
+      "text": "So remember the grid problem, um, where we have these walls. Like what if like in a relaxed problem, we just remove all of the walls, then we have a closed form solution. We know, like we want to get to s the start state to the end state. Um, and we can just directly compute like how many steps we need to get there."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 4121,
+      "text": "So you actually need to go around so your heuristic won't be perfect. Um, but the intuition is this heuristic will allow you to favor exploring paths that are closer to your end state. Cool. Okay. Um, yeah. So just to walk through what UCS looks like. Um, for this example, like we'll explore all the states and these are like the costs associated, um,"
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 4283,
+      "text": "And we can solve this using dynamic programing by just like going through all the state's computing. Um, and like, yeah, computing this with dynamic programing because that computes our future costs. And the idea is our heuristic at each state will, let's say our heuristic at location four and tickets three will be the future cost of this relaxed problem that we've already solved."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 4750,
+      "text": "In our relaxed problems by like. Some ways to do this are like reducing the number of states, getting like a closed form solution. So like, um, like that grid problem where we're able to estimate distance using just like a formula. Um, and also thinking about how you can break like a harder problem into independent subproblems, as in like the eight puzzle example. Okay. Awesome. Um, maybe I'll just go through this really quick."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 2593,
+      "text": "we'll explore, um, uh, like in order of past cost plus sort of this heuristic."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 2623,
+      "text": "Plus the difference between the heuristics of the two, uh, the heuristic evaluated at that successor state minus the heuristic at your current state."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 3958,
+      "text": "Um, so what we do here is, uh, and we'll walk through, like,"
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 4279,
+      "text": "Right. So we kind of want to compute the future cost of this relaxed problem as our heuristic."
+    },
+    {
+      "index": "S22",
+      "kind": "lecture",
+      "t": 4311,
+      "text": "And the cost here if it computes, um."
+    },
+    {
+      "index": "S23",
+      "kind": "lecture",
+      "t": 4740,
+      "text": "Yeah. I guess, like just a reminder that, like, um, we kind of thought about, like, ways to reduce costs, Like in a structured way."
+    },
+    {
+      "index": "S24",
+      "kind": "lecture",
+      "t": 4781,
+      "text": "Maybe not the proof, but the idea is like we can come up with like a bunch of different, like, relaxations."
+    }
+  ]
+}

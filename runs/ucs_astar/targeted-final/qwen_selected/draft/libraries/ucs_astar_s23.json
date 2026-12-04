@@ -1,0 +1,73 @@
+{
+  "input_hash": "22b2459e6ee1c27eafa9de144e9316bffec589cecdec7b1b803d4f6ea14af585",
+  "units_hash": "14d6eec97f7c2a414b7782719307b30d18bcd15277e35b9f42da21bb61af296d",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Relaxation defines an easier problem by removing constraints to compute a heuristic. This future cost serves as a lower bound, guiding A* without solving the original hard problem directly.",
+      "sources": [
+        "C:491-516",
+        "P:c0584,c0585,c0586,c0587",
+        "P:c0590,c0591,c0592,c0593"
+      ],
+      "generator_heading": "Relaxation Principle",
+      "id": "ucs_astar_s23:u0e3de2702559cea7"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm computes FutureCost under a relaxed problem definition. This value becomes h(s), allowing A* to prioritize states based on estimated remaining cost rather than exact unknowns.",
+      "sources": [
+        "C:491-516",
+        "P:c0590,c0591,c0592,c0593"
+      ],
+      "generator_heading": "Heuristic Construction",
+      "id": "ucs_astar_s23:ub6dcfbc99a81d751"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Exact future costs are as hard as solving the problem. Relaxation solves this by getting rid of specific constraints, creating a simpler subproblem whose solution estimates the original cost.",
+      "sources": [
+        "C:491-516",
+        "P:c0664,c0665,c0666,c0667"
+      ],
+      "generator_heading": "Constraint Removal",
+      "id": "ucs_astar_s23:udaa71ea158e7a4ca"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* modifies Uniform Cost Search by adding a heuristic h(s). If h is zero, A* behaves like UCS; a perfect heuristic reduces search to direct traversal of the minimum cost path.",
+      "sources": [
+        "C:491-516",
+        "P:c0578,c0579,c0580,c0581"
+      ],
+      "generator_heading": "UCS vs. A*",
+      "id": "ucs_astar_s23:u455df2abca6b61cd"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "For A* correctness, the heuristic must be consistent. Relaxation provides a principled way to ensure this property, though the specific relaxed problem must be chosen carefully to maintain validity.",
+      "sources": [
+        "C:491-516",
+        "P:c0678,c0679,c0680,c0681"
+      ],
+      "generator_heading": "Consistency Requirement",
+      "id": "ucs_astar_s23:u8a858d190f4c0963"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Relaxation allows computing future costs faster than the original problem. This efficiency gain guides the search, potentially traversing fewer states while maintaining optimality guarantees.",
+      "sources": [
+        "C:491-516",
+        "P:c0664,c0665,c0666,c0667"
+      ],
+      "generator_heading": "Search Efficiency",
+      "id": "ucs_astar_s23:u87a058726795c720"
+    }
+  ]
+}

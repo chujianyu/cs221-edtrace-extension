@@ -1,0 +1,135 @@
+{
+  "topic": "ucs astar: ucs; Summary of uniform cost search (UCS): - Computes past costs for each state in non-decreasing order. - Uses a priority queue to efficiently find the state with the lowest priority.",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: ucs; Summary of uniform cost search (UCS): - Computes past costs for each state in non-decreasing order. - Uses a priority queue to efficiently find the state with the lowest priority.",
+      "text": "129:         return len(self.rows[0])\n130: \n131: \n132: def ucs():\n133:     ucs_motivation()\n134:     ucs_examples()\n135:     ucs_correctness()\n136: \n137:     text(\"Summary of uniform cost search (UCS):\")\n138:     text(\"- Computes past costs for each state in non-decreasing order.\")\n139:     text(\"- Uses a priority queue to efficiently find the state with the lowest priority.\")\n140:     text(\"- Guaranteed to compute the minimum cost solution if costs are non-negative.\")\n141: \n142: \n143: def ucs_motivation():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "6 Chapter 3 Solving Problems by Searching\nfunction BIBF-S EARCH ( problemF , fF , problemB, fB) returns a solution node, or failure\nnodeF← NODE (problemF .INITIAL ) // Node for a start state\nnodeB← NODE (problemB.INITIAL ) // Node for a goal state\nfrontierF← a priority queue ordered by fF , with nodeF as an element\nfrontierB← a priority queue ordered by fB, with nodeB as an element\nreachedF← a lookup table, with one key nodeF .STATE and value nodeF\nreachedB← a lookup table, with one key nodeB.STATE and value nodeB\nsolution← failure\nwhile not TERMINATED (solution, frontierF ,",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:132: def ucs():\nucs_astar.py:133:     ucs_motivation()"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 463,
+      "text": "Um, so I guess starting with some motivation, um, Well, first try to define like two, sort of like mathematical concepts in search. We've already seen the future cost. So this is the cost of the minimum cost solution. Um from your from a particular state to the end. And then kind of analogously we can define the past cost."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 735,
+      "text": "So the only, um, so Dijkstra's algorithm or uniform cost search are, um, like equivalent. Um, and the key idea here is that we have to operate under the assumption that all costs are negative. So like all costs associated with these like edges are negative or non-negative. Um, and um, so this is an assumption we need to operate under."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 927,
+      "text": "Um, so these are like cost one edges and the other two are cost 100. So how would you see us work. We'll start from a and the goal is to get to D. Um. Well, okay. Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?"
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 938,
+      "text": "Um. Well, okay. Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right? So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue. Um, so this priority for each state in this priority queue in our frontier will represent like so far, what is the minimum cost path we found to get to this state?"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 1763,
+      "text": "Okay. Um, so recall that UX, um, we will update our priorities, which is um, again, like the priority is like sort of the minimum cost path to each state we've found so far. Um, and what does this have to do with past costs or finding the minimum cost? So again, we have these like so like three, um, like buckets of states."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 2270,
+      "text": "So both you and S are in our frontier, but we're popping from our queue or popping s first. So, um, like, if u was the priority of U was less than, then we would be popping you. Um, so S has to be the minimum priority in our frontier so far. Um, and this shows kind of like the cost of the blue line."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 2323,
+      "text": "Um, cool. So just a summary of uniform cost search. Um, sort of like the goal is to compute the past costs from each state. And we do this in non-decreasing order. Um, and we use a Q to efficiently find the state with the lowest priority. Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 2333,
+      "text": "And we do this in non-decreasing order. Um, and we use a Q to efficiently find the state with the lowest priority. Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution. Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles. Okay. Okay. Awesome. Um, and then, um, we'll talk about Astar."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 2347,
+      "text": "Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles. Okay. Okay. Awesome. Um, and then, um, we'll talk about Astar. So, um, just to get some intuition of Astar. So this is essentially UCS."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 4814,
+      "text": "Yeah. I'll skip over this, but yeah, if you can show that you can basically combine heuristics together and that heuristic is still consistent. Okay. Awesome. Um, well, I guess in summary, um, we talked about UCS and Astar in this lecture. These are like two exact algorithms that we can solve, or we can use, um, to find the minimum cost, even if our graph has cycles. But we do require that, um, every edge has a non-negative cost."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 731,
+      "text": "Um, but yeah."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 759,
+      "text": "Um but we are able to handle if there are cycles."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 980,
+      "text": "And then, um, not only do we need to keep track of that, we also want to keep track of how we got there."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 4808,
+      "text": "Just by like, following through with, like the inequalities, um, and showing."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 4848,
+      "text": "Um, and yeah, UX, we talked about how we are ordering states and kind of, uh,"
+    }
+  ]
+}

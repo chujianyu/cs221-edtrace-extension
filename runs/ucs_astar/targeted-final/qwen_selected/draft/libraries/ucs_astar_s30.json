@@ -1,0 +1,61 @@
+{
+  "input_hash": "79a86cb8802f2564873711fef085cc762678a16f3ee62082ae3abbf717ee9b4e",
+  "units_hash": "b3ccd497f01687869f982c4534dec297f3e3ed52805684df576336c6dfdae01e",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Multiple relaxations can be combined by taking the maximum of consistent heuristics. This creates a stronger heuristic without losing consistency, allowing domain knowledge to be aggregated effectively.",
+      "sources": [
+        "C:639-663",
+        "P:c0716,c0717,c0718,c0719"
+      ],
+      "generator_heading": "Combining Heuristics",
+      "id": "ucs_astar_s30:ubf432c961b04ad4e"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The max of consistent heuristics $h(s) = \\max(h_1(s), h_2(s))$ remains consistent because the triangle inequality holds for the larger value, ensuring $h(s) \\le \\text{Cost}(s, a) + h(\\text{Succ}(s, a))$.",
+      "sources": [
+        "C:639-663",
+        "P:c0542,c0543,c0544,c0545"
+      ],
+      "generator_heading": "Consistency Proof",
+      "id": "ucs_astar_s30:u45d7d1605446a595"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Exact algorithms like UCS and A* handle cycles by exploring states in order of increasing path cost, unlike methods that might loop infinitely without cycle checks or cost ordering.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "generator_heading": "Handling Cycles",
+      "id": "ucs_astar_s30:ud4ed01c3cb5140cd"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* explores states by past cost plus heuristic, whereas UCS explores by past cost alone. A* acts like UCS with modified costs, incorporating domain knowledge to guide search.",
+      "sources": [
+        "P:c0364,c0365,c0366,c0367",
+        "P:c0726,c0727,c0728,c0729"
+      ],
+      "generator_heading": "A* vs UCS",
+      "id": "ucs_astar_s30:ue7fabe55c84718af"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Both UCS and A* require every edge to have a non-negative cost. If negative costs exist, these exact algorithms may fail to find the minimum cost solution or terminate correctly.",
+      "sources": [
+        "P:c0722,c0723,c0724,c0725",
+        "P:c0724,c0725,c0726,c0727"
+      ],
+      "generator_heading": "Non-negative Costs",
+      "id": "ucs_astar_s30:uae30edf8272503e2"
+    }
+  ]
+}

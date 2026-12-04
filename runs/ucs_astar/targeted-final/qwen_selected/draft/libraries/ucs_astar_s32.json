@@ -1,0 +1,68 @@
+{
+  "input_hash": "f745fedbdd12b3d26c9069f5ec61cfc6282387ee24e2c939a338ad96453a581d",
+  "units_hash": "0c69b8b70a5451bde513cc8180b950280dc75d9694a432f0f80736941bf4df5e",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The function constructs an undirected graph where nodes represent states and edges represent transition costs. It uses a specific coordinate mapping for states A, B, C, and D to visualize the search space structure.",
+      "sources": [
+        "C:681-699"
+      ],
+      "generator_heading": "Diamond Graph Visualization",
+      "id": "ucs_astar_s32:u8a7c0c2eacf149f2"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "BEST-FIRST-SEARCH maintains a frontier ordered by function f, which combines path cost and heuristic estimates. This mechanism ensures nodes are expanded based on estimated total cost rather than just past cost.",
+      "sources": [
+        "E:aima-p4-0",
+        "P:c0364,c0365,c0366,c0367"
+      ],
+      "generator_heading": "Priority Queue Ordering",
+      "id": "ucs_astar_s32:u1e64138be2c8f257"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail to handle cycles effectively. The lecture introduces Uniform Cost Search (equivalent to Dijkstra's) to address this, ensuring paths are explored in order of increasing path cost to avoid infinite loops.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023"
+      ],
+      "generator_heading": "Handling Cycles in Search",
+      "id": "ucs_astar_s32:u207ba168ace57b32"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* modifies the cost function used in UCS by adding a heuristic estimate. While UCS explores by past cost alone, A* explores by past cost plus heuristic, allowing it to guide search toward the goal more efficiently.",
+      "sources": [
+        "P:c0364,c0365,c0366,c0367",
+        "L:c0368"
+      ],
+      "generator_heading": "A* vs. Standard UCS",
+      "id": "ucs_astar_s32:uf2a373a4632f6a38"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The algorithm relies on accurately estimating future costs from a state. If the heuristic is not accurate, the search may not find the optimal solution or may explore unnecessary states, impacting efficiency.",
+      "sources": [
+        "L:c0363"
+      ],
+      "generator_heading": "Heuristic Accuracy Requirement",
+      "id": "ucs_astar_s32:ueabce2a943229d3e"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The code lists each edge in both directions but draws it once without arrows. This implementation detail ensures the graph representation remains undirected while preserving the cost information for each transition.",
+      "sources": [
+        "C:681-699"
+      ],
+      "generator_heading": "Edge Direction Handling",
+      "id": "ucs_astar_s32:ub2cc522ecb59b217"
+    }
+  ]
+}

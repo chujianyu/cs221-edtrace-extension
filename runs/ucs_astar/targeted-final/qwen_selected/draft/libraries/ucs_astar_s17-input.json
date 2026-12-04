@@ -1,0 +1,117 @@
+{
+  "topic": "ucs astar: astar; Intuition: the modified edge cost adds a penalty for going farther away from an end state. In this case, the heuristic makes us favor going to the right. Now let us run A* with this heuristic.",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: astar; Intuition: the modified edge cost adds a penalty for going farther away from an end state. In this case, the heuristic makes us favor going to the right. Now let us run A* with this heuristic.",
+      "text": "371:     text(r\"- $\\text{Succ}'(s, a) = \\text{Succ}(s, a)$\")\n372:     text(r\"- $\\text{Cost}'(s, a) = \\text{Cost}(s, a) + h(\\text{Succ}(s, a)) - h(s)$\")\n373:     text(r\"- $\\text{IsEnd}'(s) = \\text{IsEnd}(s)$\")\n374:     text(\"Intuition: the modified edge cost adds a penalty for going farther away from an end state.\")\n375:     modified_problem = ModifiedSearchProblem(problem, heuristic=line_heuristic)  # @stepover\n376:     successors = modified_problem.successors(0)  # @inspect successors\n377:     text(\"In this case, the heuristic makes us favor going to the right.\")\n378: \n379:     text(\"Now let us run A* with this heuristic.\")\n380:     solution, num_explored = astar_search(problem, heuristic=line_heuristic)  # @inspect solution num_explored\n381:     graph(draw_line_graph(problem, solution=solution))  # @stepover\n382: \n383:     text(\"Will any heuristic $h$ work?\")\n384:     text(\"No.\")\n385:     text(\"Here's a counterexample:\")\n386:     image(\"images/astar-counterexample.svg\", width=500)\n387:     text(\"We have a negative modified edge cost ($-999$), which means we can't use UCS.\")\n388: \n389:     text(\"How do we tell if a heuristic is good or not?\")\n390: \n391:     text(r\"**Consistency**: a heuristic $h$ is consistent when\")\n392:     text(r\"- $h(s_\\text{end}) = 0$\")\n393:     text(r\"- $\\text{Cost}(s, a) + h(\\text{Succ}(s, a)) - h(s) \\ge 0$ (these are the modified costs!)\")\n394:     text(\"...which can be depicted like a triangle inequality:\")\n395:     image(\"images/consistency.svg\", width=480)\n396:     text(\"Intuitively, going from $s$ to an end state is no more expensive than first going to $s'$ and then to the end state.\")\n397:     text(\"Consistency ensures that the modified edge costs are non-negative\")\n398:     text(\"...which means UCS will find the minimum cost solution.\")"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "7\nfunction RECURSIVE -B EST-F IRST -S EARCH ( problem) returns a solution or failure\nsolution, fvalue← RBFS( problem, NODE (problem.INITIAL ),∞)\nreturn solution\nfunction RBFS( problem, node, f limit ) returns a solution or failure, and a new f -cost limit\nif problem.IS-G OAL(node.STATE) then return node\nsuccessors← LIST (EXPAND (node))\nif successors is empty then return failure,∞\nfor each s in successors do // update f with value from previous search\ns.f← max(s.PATH-C OST + h(s), node.f ))\nwhile true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure,",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "while true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure, best.f\nalternative← the second-lowest f -value among successors\nresult, best.f← RBFS( problem, best, min( f limit, alternative))\nif result⁄= failure then return result, best.f\nFigure 3.22 The algorithm for recursive best-first search.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:374:     text(\"Intuition: the modified edge cost adds a penalty for going farther away from an end state.\")\nucs_astar.py:375:     modified_problem = ModifiedSearchProblem(problem, heuristic=line_heuristic)  # @stepover"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 2602,
+      "text": "Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs. So the modified cost is equal to the original cost plus. Um, let's say you're going from like some state's to a successor state."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 2899,
+      "text": "So that's the only thing that's modified in your, um, that you need to modify in your search problem. Okay. So yeah, so intuitively we want to like have this sort of modified like edge cost like penalize if you're going away from your end state, like if your heuristic is good and like yeah, basically adding a penalty if you're going away from the end state. So like your heuristic is uh, like penalizing if you're going to the negative numbers in this case."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 2957,
+      "text": "Um, and then we can do this. Um, yeah. For each one. And then um, yeah. Again we'll see that this heuristic makes us favor going to the right. Um, cool. And then if you run a star with this heuristic."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 2964,
+      "text": "Again we'll see that this heuristic makes us favor going to the right. Um, cool. And then if you run a star with this heuristic. Um, actually, just to be more concrete, maybe, um, this is sort of like, uh, like if you have like zero, 1 or 2, um, negative one, negative two, um, Before."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 2973,
+      "text": "Um, actually, just to be more concrete, maybe, um, this is sort of like, uh, like if you have like zero, 1 or 2, um, negative one, negative two, um, Before. Like, the cost of each move is one. Um, and if you do like the difference in the heuristics, you'll see that like going to the right, well modified cost, um, going to the, uh."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 3189,
+      "text": "um, to like this sort of triangle inequality to show that, like when a heuristic will actually be correct. Yeah. Um, yes. But just, like, make sure I have my intuition right here. Is that right? Like, for example, there's an edge from -1 to 2 that cost like 0.1. Um, is it right that a star will just miss that solution?"
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3335,
+      "text": "And we gave this a modified edge, like a modified like a heuristic of being in like Stacy is like super, super high. So, like, the cost is like a thousand. Um, this would mean that, um, your modified edge cost to go from D to C is super negative, right? Like -999. And again we're running UCS. So um, this means that we actually can't run UCS on this because we can't support negative uh, like edge weights."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 3388,
+      "text": "Um, cool. So what does consistency say? Um, consistency says that there's two properties that need to be true. First is that the heuristic evaluated at your end state is zero. This is usually just like trivially true. Like your future cost, if you're already at your end state should be zero and that your modified costs everywhere, um, also have to be non-negative."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 3439,
+      "text": "And then the heuristic, um, evaluated from that different state to the end. So kind of like, uh, what this means is that, like our heuristic must satisfy sort of this triangle inequality, and this will ensure that the modified edge costs are non-negative. That means that we can use UCS to find the minimum cost solution of this modified search problem."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 2593,
+      "text": "we'll explore, um, uh, like in order of past cost plus sort of this heuristic."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 2623,
+      "text": "Plus the difference between the heuristics of the two, uh, the heuristic evaluated at that successor state minus the heuristic at your current state."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 3383,
+      "text": "Uh, yes. Yes, exactly."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 3415,
+      "text": "Um, so, uh, so this is the definition of how we're modifying our costs."
+    }
+  ]
+}

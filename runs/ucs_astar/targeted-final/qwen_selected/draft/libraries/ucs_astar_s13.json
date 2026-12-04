@@ -1,0 +1,89 @@
+{
+  "input_hash": "6f901ead16923712c5efe878aae0e73550b00505103ce2dd915c853a2ad9c2e4",
+  "units_hash": "ca71c97acc194820fc88c7282e3f04979f9e148fe68f1bbbcc69c82230b2c774",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "UCS maintains a priority queue where each state's priority equals its current path cost from the start. This structure ensures the algorithm always expands the lowest-cost path available, guaranteeing optimality when edge costs are non-negative.",
+      "sources": [
+        "C:262-302",
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "generator_heading": "Frontier Priority Queue",
+      "id": "ucs_astar_s13:u2194dd0c1c3b6d2a"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Standard search methods fail on graphs with cycles because they may loop indefinitely. UCS resolves this by treating edge costs as non-negative, ensuring that revisiting a state with a higher or equal cost is never optimal, thus preventing infinite loops.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0326,c0327,c0328,c0329"
+      ],
+      "generator_heading": "Cycle Handling",
+      "id": "ucs_astar_s13:uf8bfcc8ba1089e20"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In the diamond graph example, UCS expands nodes based on cumulative cost. It prioritizes the low-cost path through B and C over high-cost alternatives, demonstrating how the algorithm navigates a graph where edge weights vary significantly.",
+      "sources": [
+        "C:262-302",
+        "P:c0108,c0109,c0110,c0111"
+      ],
+      "generator_heading": "Diamond Graph Execution",
+      "id": "ucs_astar_s13:u03c0cfdc7b39abdf"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Uniform Cost Search is functionally equivalent to Dijkstra's algorithm. Both operate under the assumption of non-negative edge costs to ensure that the first time a goal state is popped from the frontier, the optimal path has been found.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0326,c0327,c0328,c0329"
+      ],
+      "generator_heading": "Relation to Dijkstra",
+      "id": "ucs_astar_s13:u2504ff4791a450a5"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS guarantees optimality only if all edge costs are non-negative. If negative costs exist, the algorithm may fail to find a solution or loop indefinitely, as the priority queue ordering no longer reflects the true minimum path cost.",
+      "sources": [
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0264,c0265,c0266,c0267",
+        "L:c0263"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s13:u47875482bab5c59c"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The code iterates through successors of the current state, calculating new path costs. These costs determine the insertion order into the priority queue, ensuring that the state with the absolute lowest accumulated cost is processed next.",
+      "sources": [
+        "C:262-302",
+        "P:c0212,c0213,c0214,c0215",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "generator_heading": "State Expansion Logic",
+      "id": "ucs_astar_s13:ud5d1d60fa492f0aa"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Applied to a grid with obstacles, UCS explores states by moving up, down, left, or right. It successfully navigates around walls to reach the goal, expanding exactly 17 states in the provided example to find the shortest path.",
+      "sources": [
+        "C:262-302",
+        "P:c0202,c0203,c0204,c0205",
+        "P:c0220,c0221,c0222,c0223"
+      ],
+      "generator_heading": "Grid Search Application",
+      "id": "ucs_astar_s13:u518decaeea21a95b"
+    }
+  ]
+}

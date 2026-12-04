@@ -1,0 +1,78 @@
+{
+  "input_hash": "90609256a7777916e90f945506b4d093857b36492e315c5db6f17a403140f7f3",
+  "units_hash": "7e0c02cdc3c77a249d19008e171c8332f0575feb6e60edb11b034c7ab4885ae7",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Relaxing the 8-puzzle constraint allows tiles to overlap, breaking the problem into eight independent subproblems solvable in closed form. This relaxation provides a heuristic estimate of future cost without violating original constraints.",
+      "sources": [
+        "C:598-613",
+        "P:c0670,c0671,c0672,c0673",
+        "P:c0672,c0673,c0674,c0675"
+      ],
+      "generator_heading": "Independent Subproblems",
+      "id": "ucs_astar_s28:u4c0ee3ea4c21f035"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm computes future cost by solving a relaxed version where constraints like non-overlapping tiles are removed. This yields a lower bound on path cost, enabling A* to prioritize states more efficiently than standard UCS.",
+      "sources": [
+        "P:c0592,c0593,c0594,c0595",
+        "L:c0591",
+        "L:c0596"
+      ],
+      "generator_heading": "Relaxed Problem Heuristic",
+      "id": "ucs_astar_s28:u513403a4150a7ade"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Original problems with strict constraints, like non-overlapping tiles, are hard to solve directly. Relaxing these constraints simplifies the state space, allowing faster computation of heuristics to guide search toward the goal.",
+      "sources": [
+        "C:598-613",
+        "P:c0668,c0669,c0670,c0671",
+        "P:c0680,c0681,c0682,c0683"
+      ],
+      "generator_heading": "Constraint Relaxation",
+      "id": "ucs_astar_s28:u4b34d4f3edad7570"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is essentially Uniform Cost Search (UCS) with modified costs combining path cost and heuristic estimates. While UCS explores uniformly by cost, A* uses heuristics to focus exploration on promising paths, reducing the number of explored states.",
+      "sources": [
+        "P:c0326,c0327,c0328,c0329",
+        "P:c0366,c0367,c0368,c0369",
+        "P:c0650,c0651,c0652,c0653"
+      ],
+      "generator_heading": "UCS vs. A*",
+      "id": "ucs_astar_s28:u343caa66fa6891c8"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Heuristics derived from relaxed problems are often consistent, ensuring optimal paths. However, this assumes the relaxed problem's solution cost is a valid lower bound; if the relaxation is too loose, the heuristic may lack precision.",
+      "sources": [
+        "P:c0592,c0593,c0594,c0595",
+        "P:c0680,c0681,c0682,c0683",
+        "L:c0596"
+      ],
+      "generator_heading": "Heuristic Consistency",
+      "id": "ucs_astar_s28:ua9facec5d6e4ef38"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In the 8-puzzle, the heuristic sums distances each tile must move to its goal position, ignoring overlap constraints. For instance, if tile 8 is three steps away, it contributes 3 to the total estimated future cost.",
+      "sources": [
+        "C:598-613",
+        "P:c0672,c0673,c0674,c0675",
+        "P:c0674,c0675,c0676,c0677"
+      ],
+      "generator_heading": "8-Puzzle Heuristic Calculation",
+      "id": "ucs_astar_s28:ue3157a86596e9eef"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "topic": "ucs astar: astar_relaxations; Key principle: **relaxation** So let's relax the problem to make it easier. Winning recipe:",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: astar_relaxations; Key principle: **relaxation** So let's relax the problem to make it easier. Winning recipe:",
+      "text": "491:         return self.problem.is_end(state)\n492: \n493: \n494: def astar_relaxations():\n495:     text(r\"So far: A* = UCS with a modified cost based on a heuristic function $h$\")\n496:     text(r\"$h$ needs to be consistent for A* to be correct\")\n497:     text(r\"How do we choose $h$?\")\n498: \n499:     text(\"Key principle: **relaxation**\")\n500:     text(r\"Ideally, $h(s) = \\text{FutureCost}(s)$, but that's just as hard as solving the original problem.\")\n501:     text(\"So let's relax the problem to make it easier.\")\n502: \n503:     text(\"Winning recipe:\")\n504:     text(\"- Define a **relaxed problem** by getting rid of some constraints.\")\n505:     text(r\"- Compute $\\text{FutureCost}_\\text{relaxed}(s)$, the future cost of state $s$ under the relaxed problem.\")\n506:     text(r\"- Run A* using the heuristic $h(s) = \\text{FutureCost}_\\text{relaxed}(s)$.\")\n507: \n508:     text(\"Here are some ways in which the relaxed problem is easier.\")\n509:     closed_form_solution()\n510:     search_fewer_states()\n511:     independent_subproblems()\n512:     unifying_principle()\n513:     combining_heuristics()\n514: \n515: \n516: def closed_form_solution():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "CHAPTER 3\nSOLVING PROBLEMS BY SEARCHING\nfunction BEST-F IRST -S EARCH (problem, f ) returns a solution node or failure\nnode← NODE (STATE=problem.INITIAL )\nfrontier← a priority queue ordered by f , with node as an element\nreached← a lookup table, with one entry with key problem.INITIAL and value node\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nif problem.IS-G OAL(node.STATE) then return node\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif s is not in reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND (",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:494: def astar_relaxations():\nucs_astar.py:495:     text(r\"So far: A* = UCS with a modified cost based on a heuristic function $h$\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 735,
+      "text": "So the only, um, so Dijkstra's algorithm or uniform cost search are, um, like equivalent. Um, and the key idea here is that we have to operate under the assumption that all costs are negative. So like all costs associated with these like edges are negative or non-negative. Um, and um, so this is an assumption we need to operate under."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue. Um, so this priority for each state in this priority queue in our frontier will represent like so far, what is the minimum cost path we found to get to this state?"
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3889,
+      "text": "Um, basically, in the two extreme cases, if you're heuristic, if you don't have a heuristic, H of S is zero, then we have UCS. But if your heuristic is perfect at estimating the future cost, then you're just directly traversing the minimum cost path. Um, and the idea is that you're somewhere usually in between. So you're getting some efficiency gain hopefully by, um, defining a good heuristic. Okay. Um, I'll skip this, um, to talk about sort of like, uh, yeah."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3935,
+      "text": "And how do we choose this heuristic? Um, and the idea is, um, we'll introduce like sort of this like concept of relaxation. Um, and sort of what this means is, um, like a principled way to kind of like get a good heuristic is like thinking about ways to make the problem easier. Um, so what we do here is, uh, and we'll walk through, like,"
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 3976,
+      "text": "Um, and we make it easier by, let's say, like getting rid of some constraints that we care about. So like this is like a much easier problem. Um, and we compute the future cost of this relaxed problem. So the future cost can be like we can use whatever algorithm we want to compute the future cost of this relaxed problem. And the idea is that this is much easier to compute than like the future cost in our original problem."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 4439,
+      "text": "So this is UCS. So you can run UCS instead of like dynamic programing if you have cycles. Okay. So as a summary here, um, we kind of thought about like ways to get rid of constraints um, or like decrease the number of states. So this turns into a much easier problem. Um, and that they're like ideally much faster to solve than the original problem. And we can use this as the heuristic to guide a star search. Okay."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4530,
+      "text": "Awesome. Um, cool. And then, um, yeah. So we've seen some examples of like how you would like, relax. Um, like basically convert like a problem into, like an easier relaxed form. Um, and I guess, like the unifying sort of principle and like, we'll show that like relaxation allows you to define like a consistent heuristic. Um, is that like, we're kind of removing these constraints, right?"
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4804,
+      "text": "And we can show that this is consistent. Just by like, following through with, like the inequalities, um, and showing. Yeah. I'll skip over this, but yeah, if you can show that you can basically combine heuristics together and that heuristic is still consistent. Okay. Awesome. Um, well, I guess in summary, um, we talked about UCS and Astar in this lecture."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 731,
+      "text": "Um, but yeah."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 759,
+      "text": "Um but we are able to handle if there are cycles."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 943,
+      "text": "Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?"
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 980,
+      "text": "And then, um, not only do we need to keep track of that, we also want to keep track of how we got there."
+    }
+  ]
+}

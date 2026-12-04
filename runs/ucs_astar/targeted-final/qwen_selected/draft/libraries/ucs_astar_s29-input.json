@@ -1,0 +1,159 @@
+{
+  "topic": "ucs astar: unifying_principle; Examples of relaxed problems so far: - Knock down walls - Free tram",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: unifying_principle; Examples of relaxed problems so far: - Knock down walls - Free tram",
+      "text": "610:     heuristic_value = 1 + 1 + 3 + 1 + 1 + 1 + 1 + 3  # how far it has to move @inspect heuristic_value\n611: \n612: \n613: def unifying_principle():\n614:     text(\"Examples of relaxed problems so far:\")\n615:     text(\"- Knock down walls\")\n616:     text(\"- Free tram\")\n617:     text(\"- Tiles can overlap\")\n618: \n619:     text(\"These are all examples of removing constraints from the original problem.\")\n620:     text(r\"Removing constraints means reducing the cost of actions from $\\infty$ to a finite value.\")\n621: \n622:     text(\"A more general principle: **reducing costs**\")\n623: \n624:     text(\"Definition: A **relaxation** of a search problem is a modified problem where\")\n625:     text(r\"- $s_\\text{start}$, $\\text{Actions}(s)$, $\\text{Succ}(s, a)$, and $\\text{IsEnd}(s)$ are the same\")\n626:     text(r\"- $\\text{Cost}_\\text{relaxed}(s, a) \\le \\text{Cost}(s, a)$ for all $s, a$\")\n627: \n628:     text(r\"Theorem: Let $h(s) = \\text{FutureCost}_\\text{relaxed}(s)$ be the future cost of a relaxed problem. Then $h$ is a consistent heuristic.\")\n629:     text(\"Proof:\")\n630:     text(r\"$\\qquad h(s)$\")\n631:     text(r\"$\\qquad \\rlap{\\le \\text{Cost}_\\text{relaxed}(s, a) + h(\\text{Succ}(s, a))}\\hspace{17em}$($h$ is the minimum future cost in the relaxed problem)\")\n632:     text(r\"$\\qquad \\rlap{\\le \\text{Cost}(s, a) + h(\\text{Succ}(s, a))}\\hspace{17em}$(definition of relaxation)\")\n633: \n634:     text(\"Of course, a relaxed problem isn't automatically easier to solve!\")\n635: \n636:     text(\"Costs are reduced in a **structured** way so that we can then:\")\n637:     text(\"- Reduce the number of states\")\n638:     text(\"- Get closed form solutions\")\n639:     text(\"- Break up into independent subproblems\")\n640: \n641: \n642: def combining_heuristics():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "CHAPTER 3\nSOLVING PROBLEMS BY SEARCHING\nfunction BEST-F IRST -S EARCH (problem, f ) returns a solution node or failure\nnode← NODE (STATE=problem.INITIAL )\nfrontier← a priority queue ordered by f , with node as an element\nreached← a lookup table, with one entry with key problem.INITIAL and value node\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nif problem.IS-G OAL(node.STATE) then return node\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif s is not in reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND (",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:613: def unifying_principle():\nucs_astar.py:614:     text(\"Examples of relaxed problems so far:\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 463,
+      "text": "Um, so I guess starting with some motivation, um, Well, first try to define like two, sort of like mathematical concepts in search. We've already seen the future cost. So this is the cost of the minimum cost solution. Um from your from a particular state to the end. And then kind of analogously we can define the past cost."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 2585,
+      "text": "Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s, we'll explore, um, uh, like in order of past cost plus sort of this heuristic. Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3659,
+      "text": "Um, so we kind of wanted to prove like, uh, given like this, like, consistency definition. Um, we want to prove that, um, a star is correct. So what do we need to show? Um, if we wanted to prove that a star is correct by correct means that, like, we are finding the minimum cost solution. Um, so consider like any path from, like, the start state to the end state so we can go from zero, 1 or 2."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 4043,
+      "text": "And then a star will be correct. Okay, cool. So walking through kind of like what I mean by like relaxation and getting rid of constraints. So remember the grid problem, um, where we have these walls. Like what if like in a relaxed problem, we just remove all of the walls, then we have a closed form solution."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 4589,
+      "text": "So your cost of your relaxed problem is always for every edge is less than or equal to the original cost. And then see if I have a little bit of time to go through this. Um, the we have a theorem like the theorem to show is that this heuristic, which is equal to the future cost of we're computing. The future cost of this relaxed problem is a consistent heuristic."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4621,
+      "text": "This is just like a systematic way you can think about defining, um, a heuristic that will work for a star. Cool. Um, so the proof is just like, pretty short. Um, so, uh, the sea. Okay. Um, so HMS is equal, like to the future cost of, um, you have a relaxed problem."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4750,
+      "text": "In our relaxed problems by like. Some ways to do this are like reducing the number of states, getting like a closed form solution. So like, um, like that grid problem where we're able to estimate distance using just like a formula. Um, and also thinking about how you can break like a harder problem into independent subproblems, as in like the eight puzzle example. Okay. Awesome. Um, maybe I'll just go through this really quick."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 4765,
+      "text": "Um, and also thinking about how you can break like a harder problem into independent subproblems, as in like the eight puzzle example. Okay. Awesome. Um, maybe I'll just go through this really quick. Maybe not the proof, but the idea is like we can come up with like a bunch of different, like, relaxations. There are different ways we can, like, um, like, remove constraints from our problem."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 4781,
+      "text": "Maybe not the proof, but the idea is like we can come up with like a bunch of different, like, relaxations. There are different ways we can, like, um, like, remove constraints from our problem. Um, and like the idea is that you can actually, like, combine these together. So if you have two consistent heuristics, then your you can define a heuristic that is just the max of the two of them."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 4791,
+      "text": "Um, and like the idea is that you can actually, like, combine these together. So if you have two consistent heuristics, then your you can define a heuristic that is just the max of the two of them. And we can show that this is consistent. Just by like, following through with, like the inequalities, um, and showing."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 4804,
+      "text": "And we can show that this is consistent. Just by like, following through with, like the inequalities, um, and showing. Yeah. I'll skip over this, but yeah, if you can show that you can basically combine heuristics together and that heuristic is still consistent. Okay. Awesome. Um, well, I guess in summary, um, we talked about UCS and Astar in this lecture."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 460,
+      "text": "And then today we'll talk about UX."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 489,
+      "text": "So this is the cost of the minimum cost solution from the start state to some state's."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 2578,
+      "text": "Um, so we want to try to accurately estimate like the future cost from that state."
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 2612,
+      "text": "So the modified cost is equal to the original cost plus."
+    },
+    {
+      "index": "S22",
+      "kind": "lecture",
+      "t": 4039,
+      "text": "This way we'll lead to a consistent. Um, yeah, it will be consistent."
+    },
+    {
+      "index": "S23",
+      "kind": "lecture",
+      "t": 4069,
+      "text": "We know, like we want to get to s the start state to the end state."
+    }
+  ]
+}

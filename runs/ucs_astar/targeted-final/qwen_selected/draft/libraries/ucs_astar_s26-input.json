@@ -1,0 +1,177 @@
+{
+  "topic": "ucs astar: search_fewer_states, heuristic; Recall the limited travel problem: - Can take the tram only a limited number of times (`starting_tickets`) graph(draw_limited_travel_graph(problem))",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: search_fewer_states, heuristic; Recall the limited travel problem: - Can take the tram only a limited number of times (`starting_tickets`) graph(draw_limited_travel_graph(problem))",
+      "text": "557:     text(\"Note that A* does not provide a benefit in this case.\")\n558: \n559: \n560: def search_fewer_states():\n561:     text(\"Recall the limited travel problem:\")\n562:     text(r\"- Travel from $1$ to $n$ via walking ($i \\to i+1$) or tram ($i \\to 2i$)\")\n563:     text(\"- Can take the tram only a limited number of times (`starting_tickets`)\")\n564:     problem = LimitedTravelSearchProblem(num_locs=10, starting_tickets=3)  # @stepover\n565:     graph(draw_limited_travel_graph(problem))  # @stepover\n566: \n567:     text(\"Relaxed problem: tram is free again!\")\n568:     relaxed_problem = TravelSearchProblem(num_locs=10)  # @stepover\n569:     graph(draw_travel_graph(relaxed_problem))  # @stepover\n570: \n571:     text(\"To define the heuristic, we need to compute future costs of the relaxed problem.\")\n572:     _, num_explored_relaxed, future_costs_relaxed = dynamic_programming(relaxed_problem)  # @stepover @inspect num_explored_relaxed future_costs_relaxed\n573:     def heuristic(state: TravelState) -> float:\n574:         # Note: problem states are (loc, tickets) but relaxed problem states are just loc\n575:         state_relaxed = state.loc\n576:         return future_costs_relaxed[state_relaxed].cost\n577: \n578:     cost = heuristic(TravelState(loc=4, tickets=3))  # @inspect cost\n579: \n580:     text(\"Let's compare UCS and A*:\")\n581:     solution, num_explored = uniform_cost_search(problem)  # @inspect solution num_explored @stepover"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "a LIFO queue (stack) with N ODE (problem.INITIAL ) as an element\nresult← failure\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nif problem.IS-G OAL(node.STATE) then return node\nif DEPTH (node) > l then\nresult← cutoff\nelse if not IS-C YCLE (node) do\nfor each child in EXPAND (problem, node) do\nadd child to frontier\nreturn result\nFigure 3.12 Iterative deepening and depth-limited tree-like search. I terative deepening re-\npeatedly applies depth-limited search with increasing lim its. It returns one of three different\ntypes of values: either a solution node; or failure, when it has exhausted all nodes and proved",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "while true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure, best.f\nalternative← the second-lowest f -value among successors\nresult, best.f← RBFS( problem, best, min( f limit, alternative))\nif result⁄= failure then return result, best.f\nFigure 3.22 The algorithm for recursive best-first search.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:560: def search_fewer_states():\nucs_astar.py:561:     text(\"Recall the limited travel problem:\")\nucs_astar.py:573:     def heuristic(state: TravelState) -> float:\nucs_astar.py:574:         # Note: problem states are (loc, tickets) but relaxed problem states are just loc"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 463,
+      "text": "Um, so I guess starting with some motivation, um, Well, first try to define like two, sort of like mathematical concepts in search. We've already seen the future cost. So this is the cost of the minimum cost solution. Um from your from a particular state to the end. And then kind of analogously we can define the past cost."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 735,
+      "text": "So the only, um, so Dijkstra's algorithm or uniform cost search are, um, like equivalent. Um, and the key idea here is that we have to operate under the assumption that all costs are negative. So like all costs associated with these like edges are negative or non-negative. Um, and um, so this is an assumption we need to operate under."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 2585,
+      "text": "Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s, we'll explore, um, uh, like in order of past cost plus sort of this heuristic. Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 4213,
+      "text": "but going through, um, some other problems where we can hopefully see some benefits. We can go back to like this travel problem where we have basically like ten locations. And also we have this in our state. We also keep track of the number of tickets. So our whole graph gets a bit complicated because this is equal or like kind of like"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 4229,
+      "text": "And also we have this in our state. We also keep track of the number of tickets. So our whole graph gets a bit complicated because this is equal or like kind of like scales based on the number of locations times the number of tickets that you have. Um, and a way to relax. This is consider if we just got rid of like the tickets as a state."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4242,
+      "text": "scales based on the number of locations times the number of tickets that you have. Um, and a way to relax. This is consider if we just got rid of like the tickets as a state. Um, exactly. Everything is free. Um, so. Well, our graph will just look like this now. So we have gotten rid of, like, in the previous one."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4253,
+      "text": "Um, exactly. Everything is free. Um, so. Well, our graph will just look like this now. So we have gotten rid of, like, in the previous one. It'll be like this. This row is like three tickets. Two tickets, one ticket, zero ticket. Now we can take the tram as many times as we want. Um, and then we can solve this easier problem a lot faster because there's only ten states."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 4261,
+      "text": "It'll be like this. This row is like three tickets. Two tickets, one ticket, zero ticket. Now we can take the tram as many times as we want. Um, and then we can solve this easier problem a lot faster because there's only ten states. Um, and the way that we already know how to do this. Right. So we kind of want to compute the future cost of this relaxed problem as our heuristic."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 4296,
+      "text": "And the idea is our heuristic at each state will, let's say our heuristic at location four and tickets three will be the future cost of this relaxed problem that we've already solved. And the cost here if it computes, um. Is three okay. And what that means is and if we go back to our original thing, we'll have like you can imagine,"
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 4334,
+      "text": "because we can kind of just like we got rid of the tickets When solving this original problem or when solving the relaxed problem okay. And then comparing UCS and a star. If you run. UX on this, we'll explore 23 states. And then if we run a star with this heuristic that we already got from solving the dynamic programing problem,"
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 4439,
+      "text": "So this is UCS. So you can run UCS instead of like dynamic programing if you have cycles. Okay. So as a summary here, um, we kind of thought about like ways to get rid of constraints um, or like decrease the number of states. So this turns into a much easier problem. Um, and that they're like ideally much faster to solve than the original problem. And we can use this as the heuristic to guide a star search. Okay."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 460,
+      "text": "And then today we'll talk about UX."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 489,
+      "text": "So this is the cost of the minimum cost solution from the start state to some state's."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 731,
+      "text": "Um, but yeah."
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 759,
+      "text": "Um but we are able to handle if there are cycles."
+    },
+    {
+      "index": "S22",
+      "kind": "lecture",
+      "t": 2578,
+      "text": "Um, so we want to try to accurately estimate like the future cost from that state."
+    },
+    {
+      "index": "S23",
+      "kind": "lecture",
+      "t": 2612,
+      "text": "So the modified cost is equal to the original cost plus."
+    },
+    {
+      "index": "S24",
+      "kind": "lecture",
+      "t": 4399,
+      "text": "Because we want to compute the future cost of this relaxed problem. But what can we do if we have cycles."
+    },
+    {
+      "index": "S25",
+      "kind": "lecture",
+      "t": 4429,
+      "text": "So you can just like literally invert your graph. Um, and then um, we know we have an algorithm already that computes past costs already."
+    },
+    {
+      "index": "S26",
+      "kind": "lecture",
+      "t": 4470,
+      "text": "Awesome. Um, and then last motivating example, um, is sort of like,"
+    }
+  ]
+}

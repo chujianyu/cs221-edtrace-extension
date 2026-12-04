@@ -1,0 +1,75 @@
+{
+  "topic": "ucs astar: draw_diamond_graph; ",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: draw_diamond_graph; ",
+      "text": "681:     return None\n682: \n683: \n684: def draw_diamond_graph(problem: DiamondSearchProblem, frontier: \"PriorityQueue | None\" = None,\n685:                        backpointers: \"dict[Any, Backpointer] | None\" = None, solution: Solution | None = None) -> dict:\n686:     \"\"\"Return the graph of the diamond problem: undirected edges labeled with their costs (options as in `draw_ucs_graph`).\"\"\"\n687:     positions = {\"A\": (0, 70), \"B\": (110, 0), \"C\": (110, 140), \"D\": (220, 70)}\n688:     nodes = []\n689:     for state, (x, y) in positions.items():\n690:         nodes.append({\"id\": state, \"x\": x, \"y\": y, \"classes\": ucs_classes(problem, state, frontier)})\n691:         nodes.extend(past_cost_annotation(state, x, y, frontier, backpointers))\n692:     path = solution_edges(problem, solution)\n693:     # Each edge is listed in both directions, so draw it once (without arrows)\n694:     edges = [{\"source\": a, \"target\": b, \"label\": cost, \"classes\": \"path\" if frozenset((a, b)) in path else \"\"}\n695:              for a, neighbors in problem.graph.items() for b, cost in neighbors.items() if a < b]\n696:     return make_graph(nodes, edges, stylesheet=ucs_stylesheet(), width=320, height=220)\n697: \n698: \n699: def draw_grid_graph(problem: GridSearchProblem, frontier: \"PriorityQueue | None\" = None,"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "CHAPTER 3\nSOLVING PROBLEMS BY SEARCHING\nfunction BEST-F IRST -S EARCH (problem, f ) returns a solution node or failure\nnode← NODE (STATE=problem.INITIAL )\nfrontier← a priority queue ordered by f , with node as an element\nreached← a lookup table, with one entry with key problem.INITIAL and value node\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nif problem.IS-G OAL(node.STATE) then return node\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif s is not in reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND (",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:684: def draw_diamond_graph(problem: DiamondSearchProblem, frontier: \"PriorityQueue | None\" = None,\nucs_astar.py:685:                        backpointers: \"dict[Any, Backpointer] | None\" = None, solution: Solution | None = None) -> dict:"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 2585,
+      "text": "Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s, we'll explore, um, uh, like in order of past cost plus sort of this heuristic. Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 2578,
+      "text": "Um, so we want to try to accurately estimate like the future cost from that state."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 2612,
+      "text": "So the modified cost is equal to the original cost plus."
+    }
+  ]
+}

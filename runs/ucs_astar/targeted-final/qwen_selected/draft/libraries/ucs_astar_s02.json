@@ -1,0 +1,88 @@
+{
+  "input_hash": "c63a26036d62c83d33ccdb77c489b61401f72a8fbc8f9127a853f63f90f233c4",
+  "units_hash": "b4d83a1a8ee51daaceec8f6862f4d4af7c75cfe15f8ed3cbca1282ff09040291",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A search problem defines a start state, actions, successors, costs, and an end condition. The objective is finding an action sequence minimizing total cost from start to end.",
+      "sources": [
+        "C:37-61",
+        "P:c0026,c0027,c0028,c0029",
+        "P:c0032,c0033,c0034,c0035"
+      ],
+      "generator_heading": "Search Problem Definition",
+      "id": "ucs_astar_s02:u77601fa6a481bf4a"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Uniform Cost Search uses a priority queue frontier ordered by minimum path cost. It expands the lowest-cost node first, ensuring exploration proceeds by increasing total cost.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0264,c0265,c0266,c0267",
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "generator_heading": "UCS Frontier Mechanism",
+      "id": "ucs_astar_s02:uf629750a2d6c3667"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail with cycles; UCS handles them by operating under the assumption of non-negative costs, guaranteeing termination and optimal path discovery.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087",
+        "L:c0326"
+      ],
+      "generator_heading": "Cycle Handling Motivation",
+      "id": "ucs_astar_s02:uf2e93a0fd9c455c7"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Uniform Cost Search is equivalent to Dijkstra's algorithm. Both compute past costs in non-decreasing order using a priority queue to find the minimum cost solution.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "generator_heading": "UCS vs Dijkstra",
+      "id": "ucs_astar_s02:uf7478e9f01c09159"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS requires non-negative edge costs to guarantee optimality. Violating this assumption breaks the proof that the priority equals the true past cost.",
+      "sources": [
+        "P:c0084,c0085,c0086,c0087",
+        "L:c0326"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s02:ub7de6e07b505d1b3"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The EXPAND function generates child nodes by applying actions to a state, calculating new path costs, and yielding nodes for the frontier to process.",
+      "sources": [
+        "E:aima-p4-80",
+        "L:c0118"
+      ],
+      "generator_heading": "State Expansion Operation",
+      "id": "ucs_astar_s02:u3c3fd4d3a7bc1469"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In the travel example, a start state has successors via 'walk' (cost 1) and 'tram' (cost 2). The algorithm evaluates these to find the minimum cost path.",
+      "sources": [
+        "C:37-61",
+        "P:c0034,c0035,c0036,c0037",
+        "P:c0036,c0037,c0038,c0039"
+      ],
+      "generator_heading": "Travel Problem Example",
+      "id": "ucs_astar_s02:ua99a449e12bba9db"
+    }
+  ]
+}

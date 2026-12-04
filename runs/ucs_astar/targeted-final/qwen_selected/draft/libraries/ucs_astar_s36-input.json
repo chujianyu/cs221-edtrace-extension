@@ -1,0 +1,75 @@
+{
+  "topic": "ucs astar: solution_edges, ucs_stylesheet; ",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: solution_edges, ucs_stylesheet; ",
+      "text": "778:     return [{\"id\": f\"{state}-cost\", \"label\": f\"{cost:g}\", \"x\": x + 22, \"y\": y - 22, \"classes\": \"annotation past-cost\"}]\n779: \n780: \n781: def solution_edges(problem: SearchProblem, solution: Solution | None) -> set[frozenset]:\n782:     \"\"\"Return the edges along the path of `solution` (in either direction, since edges are undirected).\"\"\"\n783:     edges = set()\n784:     if solution is not None:\n785:         state = problem.start_state()\n786:         for step in solution.steps:\n787:             edges.add(frozenset((state, step.state)))\n788:             state = step.state\n789:     return edges\n790: \n791: \n792: def ucs_stylesheet() -> list[dict]:\n793:     \"\"\"Styles for undirected search graphs, with explored states shaded, unexplored states gray, and past costs in teal.\"\"\"\n794:     return search_graph_stylesheet() + [\n795:         {\"selector\": \"edge\", \"style\": {\"target-arrow-shape\": \"none\"}},\n796:         {\"selector\": \"node.explored\", \"style\": {\"background-color\": \"#2a9d8f\", \"background-opacity\": 0.35}},  # Shaded\n797:         {\"selector\": \"node.unexplored\", \"style\": {\"border-color\": \"#bbb\", \"color\": \"#aaa\"}},  # Gray\n798:         {\"selector\": \"node.past-cost\", \"style\": {\"color\": \"#2a9d8f\"}},  # Past costs in teal\n799:     ]\n800: \n801: if __name__ == \"__main__\":\n802:     main()"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "is the direction: either F for forward or B for backward.\nnode← POP(frontier)\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif s not in reached or PATH-C OST (child ) < PATH-C OST (reached[s]) then\nreached[s]← child\nadd child to frontier\nif s is in reached2 then\nsolution 2← JOIN -N ODES (dir , child , reached2[s]))\nif PATH-C OST (solution 2) < PATH-C OST (solution) then\nsolution← solution 2\nreturn solution\nFigure 3.14 Bidirectional best-first search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:781: def solution_edges(problem: SearchProblem, solution: Solution | None) -> set[frozenset]:\nucs_astar.py:782:     \"\"\"Return the edges along the path of `solution` (in either direction, since edges are undirected).\"\"\"\nucs_astar.py:792: def ucs_stylesheet() -> list[dict]:\nucs_astar.py:793:     \"\"\"Styles for undirected search graphs, with explored states shaded, unexplored states gray, and past costs in teal.\"\"\"\nucs_astar.py:801: if __name__ == \"__main__\":\nucs_astar.py:802:     main()"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 2323,
+      "text": "Um, cool. So just a summary of uniform cost search. Um, sort of like the goal is to compute the past costs from each state. And we do this in non-decreasing order. Um, and we use a Q to efficiently find the state with the lowest priority. Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 2318,
+      "text": "Okay. Awesome."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 2347,
+      "text": "Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles."
+    }
+  ]
+}

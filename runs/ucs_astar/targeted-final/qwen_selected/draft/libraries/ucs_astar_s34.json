@@ -1,0 +1,81 @@
+{
+  "input_hash": "f9e970e17c76a96f822bd22caea310ddfb099e285c6fd0912c828c846e575723",
+  "units_hash": "e6fb04837330977b79ac426ba7948db0de733599edb4022cb35d94d45292d558",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "UCS expands states in non-decreasing order of path cost using a priority queue, ensuring the first solution found has minimum cost provided edge costs are non-negative [S5, S9].",
+      "sources": [
+        "P:c0322,c0323,c0324,c0325",
+        "L:c0326"
+      ],
+      "generator_heading": "Uniform Cost Search Mechanism",
+      "id": "ucs_astar_s34:u8625ca76d248be98"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The ucs_status function categorizes states as 'explored', 'frontier', or 'unexplored' by checking if a state exists in the priority queue and whether its priority equals the DONE marker [S0, S3].",
+      "sources": [
+        "C:726-757",
+        "O:ucs_astar_s34"
+      ],
+      "generator_heading": "Frontier Status Classification",
+      "id": "ucs_astar_s34:u28d4fe6e85636073"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail to handle cycles effectively; UCS addresses this by systematically exploring paths in cost order, guaranteeing termination and optimality even when cycles exist [S4, S9].",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "L:c0326"
+      ],
+      "generator_heading": "Cycle Handling Motivation",
+      "id": "ucs_astar_s34:u03822b6c36cadea1"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "While BFS uses a FIFO queue to explore by depth, UCS employs a priority queue ordered by path cost, making it equivalent to Dijkstra's algorithm for finding minimum cost paths [S1, S4].",
+      "sources": [
+        "E:aima-p5-0",
+        "P:c0020,c0021,c0022,c0023"
+      ],
+      "generator_heading": "UCS vs Breadth-First Search",
+      "id": "ucs_astar_s34:u40b2b613344b0282"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS guarantees optimality only under the assumption that all edge costs are non-negative; violating this assumption invalidates the proof of finding the minimum cost solution [S5, S9].",
+      "sources": [
+        "P:c0322,c0323,c0324,c0325",
+        "L:c0326"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s34:u77ae254aa9739a42"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The draw_line_graph function constructs an undirected graph where each move is listed in both directions but drawn once to the right, maintaining symmetry for neighbor visualization [S0].",
+      "sources": [
+        "C:726-757"
+      ],
+      "generator_heading": "Graph Drawing Invariant",
+      "id": "ucs_astar_s34:uc4eca9bc34ae4823"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "UCS computes past costs from the initial state to each node, expanding the lowest cost path first to ensure the global minimum is discovered before any higher cost alternatives [S5].",
+      "sources": [
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "generator_heading": "Path Cost Accumulation",
+      "id": "ucs_astar_s34:u6b4ba965c0d9fd0c"
+    }
+  ]
+}

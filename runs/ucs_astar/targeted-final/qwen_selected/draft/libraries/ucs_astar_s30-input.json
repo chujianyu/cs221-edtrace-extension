@@ -1,0 +1,117 @@
+{
+  "topic": "ucs astar: combining_heuristics; We can use domain knowledge to come up with different relaxations: Which one do you pick? Answer: you don't have to—you can use all of them!",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: combining_heuristics; We can use domain knowledge to come up with different relaxations: Which one do you pick? Answer: you don't have to—you can use all of them!",
+      "text": "639:     text(\"- Break up into independent subproblems\")\n640: \n641: \n642: def combining_heuristics():\n643:     text(\"We can use domain knowledge to come up with different relaxations:\")\n644:     text(r\"- $h_1(s)$: future cost if we knock down walls\")\n645:     text(r\"- $h_2(s)$: future cost if we can ride a free tram\")\n646: \n647:     text(\"Which one do you pick?\")\n648:     text(\"Answer: you don't have to—you can use all of them!\")\n649: \n650:     text(\"Theorem:\")\n651:     text(r\"- Suppose $h_1$ and $h_2$ are two consistent heuristics.\")\n652:     text(r\"- Then $h(s) = \\max(h_1(s), h_2(s))$ is a consistent heuristic.\")\n653: \n654:     text(\"Proof:\")\n655:     text(r\"$h(s)$\")\n656:     text(r\"$= \\max(h_1(s), h_2(s))$ (definition of $h$)\")\n657:     text(r\"$\\le \\max(\\text{Cost}(s, a) + h_1(\\text{Succ}(s, a)), \\text{Cost}(s, a) + h_2(\\text{Succ}(s, a)))$ ($h_1$ and $h_2$ are consistent)\")\n658:     text(r\"$= \\text{Cost}(s, a) + \\max(h_1(\\text{Succ}(s, a)), h_2(\\text{Succ}(s, a)))$ (pull out the common term)\")\n659:     text(r\"$= \\text{Cost}(s, a) + h(\\text{Succ}(s, a))$ (definition of $h$)\")\n660:     text(r\"Therefore, $h$ is consistent.\")\n661: \n662: \n663: def draw_ucs_graph(problem: SearchProblem, frontier: \"PriorityQueue | None\" = None,"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "-C OST-S EARCH ( problem) returns a solution node, or failure\nreturn BEST-F IRST -S EARCH (problem, PATH-C OST )\nFigure 3.9 Breadth-first search and uniform-cost search algorithms.\nfunction ITERATIVE -D EEPENING -S EARCH ( problem) returns a solution node or failure\nfor depth = 0 to∞ do\nresult← DEPTH -L IMITED -S EARCH ( problem, depth)\nif result⁄= cutoff then return result\nfunction DEPTH -L IMITED -S EARCH ( problem, l) returns a node or failure or cutoff\nfrontier← a LIFO queue (stack) with N ODE (problem.INITIAL ) as an element\nresult← failure\nwhile not IS-E MPTY (frontier) do",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "different paths. Also, if the I S-C YCLE check does not check all cycles,\nthen the algorithm may get caught in a loop.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:642: def combining_heuristics():\nucs_astar.py:643:     text(\"We can use domain knowledge to come up with different relaxations:\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 2585,
+      "text": "Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s, we'll explore, um, uh, like in order of past cost plus sort of this heuristic. Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3659,
+      "text": "Um, so we kind of wanted to prove like, uh, given like this, like, consistency definition. Um, we want to prove that, um, a star is correct. So what do we need to show? Um, if we wanted to prove that a star is correct by correct means that, like, we are finding the minimum cost solution. Um, so consider like any path from, like, the start state to the end state so we can go from zero, 1 or 2."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3708,
+      "text": "like h of one cancels out with like this H of one. And if you keep going like h of two will cancel out. And what you're left with at the end is like just the sum of your original costs. Plus, um, h, uh, evaluated at your end state, which is zero minus h of your your heuristic at your start state. Um, so what this means is that from every, uh, path, from your start to the end state, you're kind of shifting both, um, in your modified graph,"
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 4781,
+      "text": "Maybe not the proof, but the idea is like we can come up with like a bunch of different, like, relaxations. There are different ways we can, like, um, like, remove constraints from our problem. Um, and like the idea is that you can actually, like, combine these together. So if you have two consistent heuristics, then your you can define a heuristic that is just the max of the two of them."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 4814,
+      "text": "Yeah. I'll skip over this, but yeah, if you can show that you can basically combine heuristics together and that heuristic is still consistent. Okay. Awesome. Um, well, I guess in summary, um, we talked about UCS and Astar in this lecture. These are like two exact algorithms that we can solve, or we can use, um, to find the minimum cost, even if our graph has cycles. But we do require that, um, every edge has a non-negative cost."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4833,
+      "text": "These are like two exact algorithms that we can solve, or we can use, um, to find the minimum cost, even if our graph has cycles. But we do require that, um, every edge has a non-negative cost. Um, and yeah, UX, we talked about how we are ordering states and kind of, uh, exploring them in order of increasing past cost and in like the general sense,"
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4848,
+      "text": "Um, and yeah, UX, we talked about how we are ordering states and kind of, uh, exploring them in order of increasing past cost and in like the general sense, you can't really do better than UX if you don't have any sort of like heuristic or prior. and then a star. We kind of talked about how we're able to incorporate, um, sort of like knowledge of like art and state,"
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 2578,
+      "text": "Um, so we want to try to accurately estimate like the future cost from that state."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 2612,
+      "text": "So the modified cost is equal to the original cost plus."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 3739,
+      "text": "both are like, so all of them are shifted, like the cost of that is shifted down by like, the heuristic evaluated at your start state."
+    }
+  ]
+}

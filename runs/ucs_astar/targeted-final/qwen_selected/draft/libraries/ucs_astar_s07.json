@@ -1,0 +1,78 @@
+{
+  "input_hash": "fc2085ea6c614de913c538a1d840754b030faf01048b16f43a9a084cf03c3ce1",
+  "units_hash": "bfc3f6a188b7f1777ae9e4d3cd14a1c8172119cf8920ddca5ba166dab7374e87",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "PastCost(s) is the minimum cost from start to s; FutureCost(s) is the minimum cost from s to an end state. Both represent costs of partial solutions in search.",
+      "sources": [
+        "C:140-174",
+        "P:c0046,c0047,c0048,c0049",
+        "P:c0052,c0053,c0054,c0055"
+      ],
+      "generator_heading": "Past and Future Costs",
+      "id": "ucs_astar_s07:uafd7944ade99a992"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "UCS computes past costs and processes states in order of increasing past cost using a priority queue, unlike dynamic programming which uses topological order for future costs.",
+      "sources": [
+        "C:140-174",
+        "P:c0090,c0091,c0092,c0093",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "generator_heading": "UCS Processing Order",
+      "id": "ucs_astar_s07:u14d1fa83081812f2"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Dynamic programming fails with cycles due to undefined processing order. UCS avoids this by expanding states based on accumulated cost rather than topological sequence.",
+      "sources": [
+        "C:140-174",
+        "P:c0090,c0091,c0092,c0093",
+        "P:c0106,c0107,c0108,c0109"
+      ],
+      "generator_heading": "Handling Cycles",
+      "id": "ucs_astar_s07:u08d39a1f3e7bf6c7"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The frontier is a priority queue ordered by fF, storing nodes and their minimum known path costs. This structure allows efficient retrieval of the lowest-cost state.",
+      "sources": [
+        "E:aima-p6-0",
+        "P:c0114,c0115,c0116,c0117",
+        "L:c0324"
+      ],
+      "generator_heading": "Frontier Data Structure",
+      "id": "ucs_astar_s07:uc4d06abb206140d9"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS guarantees optimality only if all edge costs are non-negative. Negative costs violate the assumption that processing by increasing past cost yields the minimum solution.",
+      "sources": [
+        "C:140-174",
+        "P:c0084,c0085,c0086,c0087",
+        "L:c0263"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s07:uc5dc0723ad1efcb0"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "DP computes future costs from end to start assuming no cycles. UCS computes past costs from start to end, handling graphs with cycles via cost-based ordering.",
+      "sources": [
+        "C:140-174",
+        "P:c0090,c0091,c0092,c0093",
+        "P:c0320,c0321,c0322,c0323"
+      ],
+      "generator_heading": "UCS vs Dynamic Programming",
+      "id": "ucs_astar_s07:u698ff621276a0ea8"
+    }
+  ]
+}

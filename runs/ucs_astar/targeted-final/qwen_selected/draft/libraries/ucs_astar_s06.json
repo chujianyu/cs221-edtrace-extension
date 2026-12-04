@@ -1,0 +1,88 @@
+{
+  "input_hash": "67176dd64cc482f685f4fb143644fa84f4103fd058b9736a0b26c2e4cb85ac28",
+  "units_hash": "9a42b7e3a2a63baf6777bd0dc056998865861fc9ebc0bfb7e875c86c1710ed7d",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Past cost is the minimum cost path from a start state to a specific state. UCS computes these costs in non-decreasing order to guarantee finding the optimal solution path.",
+      "sources": [
+        "C:129-143",
+        "P:c0046,c0047,c0048,c0049",
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "generator_heading": "Past Cost Definition",
+      "id": "ucs_astar_s06:u256ea1634ebd35f6"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm maintains a frontier as a priority queue ordered by path cost. This structure allows efficient retrieval of the state with the lowest accumulated cost for expansion.",
+      "sources": [
+        "C:129-143",
+        "P:c0112,c0113,c0114,c0115",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Priority Queue Frontier",
+      "id": "ucs_astar_s06:uc7b244f88d3049da"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Design ensures the minimum cost solution is found by expanding states in order of their path cost. This prevents suboptimal paths from being explored before better ones.",
+      "sources": [
+        "C:129-143",
+        "P:c0322,c0323,c0324,c0325",
+        "P:c0324,c0325,c0326,c0327"
+      ],
+      "generator_heading": "Optimality Requirement",
+      "id": "ucs_astar_s06:ue292501aac69147f"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is essentially UCS augmented with a heuristic. Both are exact algorithms for minimum cost search, but A* uses future estimates to guide the search more efficiently.",
+      "sources": [
+        "P:c0326,c0327,c0328,c0329",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "generator_heading": "Relation to A*",
+      "id": "ucs_astar_s06:u51250c17c30a3e8f"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Correctness relies on the assumption that all edge costs are non-negative. If negative costs exist, the guarantee of finding the minimum cost solution fails.",
+      "sources": [
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0324,c0325,c0326,c0327",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s06:u37b9c29f18c8914b"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The algorithm can handle cycles without infinite loops because it expands states by increasing path cost, eventually exhausting all reachable states in the graph.",
+      "sources": [
+        "P:c0324,c0325,c0326,c0327",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "generator_heading": "Cycle Handling",
+      "id": "ucs_astar_s06:udab183a094ed40b4"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Execution starts by defining a frontier containing the initial state. The algorithm pops the state with the lowest priority, expands it, and updates the frontier with new states.",
+      "sources": [
+        "P:c0110,c0111,c0112,c0113",
+        "P:c0112,c0113,c0114,c0115",
+        "P:c0314,c0315,c0316,c0317"
+      ],
+      "generator_heading": "Step-by-Step Execution",
+      "id": "ucs_astar_s06:u3b94dc1b5c798041"
+    }
+  ]
+}

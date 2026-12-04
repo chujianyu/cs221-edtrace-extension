@@ -1,0 +1,88 @@
+{
+  "input_hash": "51809fca2884f9fdcaa4d3144541631bd2ad006279b1521d147a7175bef6e372",
+  "units_hash": "c6b32c848b5fdd08074a8a5968810aeadb60404e9a3caedd92aafd431ba19320",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "ModifiedSearchProblem wraps a SearchProblem to alter edge costs using a heuristic difference. It reuses the original problem's start state and successors but adjusts costs to guide search toward the goal.",
+      "sources": [
+        "C:469-494",
+        "O:ucs_astar_s22"
+      ],
+      "generator_heading": "ModifiedSearchProblem",
+      "id": "ucs_astar_s22:ud92d965de1428a76"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm modifies successor costs by adding the heuristic of the successor state and subtracting the heuristic of the current state. This formula penalizes moves away from the goal while rewarding progress.",
+      "sources": [
+        "C:469-494",
+        "P:c0420,c0421,c0422,c0423",
+        "L:c0415"
+      ],
+      "generator_heading": "Heuristic Cost Adjustment",
+      "id": "ucs_astar_s22:u94b08f794def98ae"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods struggle with cycles because they explore based solely on past cost. A* modifies costs to handle cycles by effectively penalizing paths that move away from the destination, preventing infinite loops.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0364,c0365,c0366,c0367",
+        "P:c0416,c0417,c0418,c0419"
+      ],
+      "generator_heading": "Cycle Handling in UCS",
+      "id": "ucs_astar_s22:u2e7a0169108c3cc8"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is equivalent to Uniform Cost Search but operates on modified costs. Instead of exploring by past cost alone, it explores by past cost plus a heuristic, effectively reweighting edges to favor goal-directed paths.",
+      "sources": [
+        "P:c0364,c0365,c0366,c0367",
+        "P:c0418,c0419,c0420,c0421",
+        "P:c0424,c0425,c0426,c0427"
+      ],
+      "generator_heading": "A* vs. Standard UCS",
+      "id": "ucs_astar_s22:ua1abbe81afdd1869"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The successors method iterates through original successors, calculates a new cost using the heuristic difference, and appends a Step object. This operation transforms the search problem without changing the underlying graph structure.",
+      "sources": [
+        "C:469-494",
+        "O:ucs_astar_s22",
+        "P:c0422,c0423,c0424,c0425"
+      ],
+      "generator_heading": "Successor Cost Recalculation",
+      "id": "ucs_astar_s22:u37e7e18c276f1a0b"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In a numeric example, moving right yields a modified cost of zero, while moving toward negative numbers incurs a negative cost. This demonstrates how the heuristic difference alters the effective cost of traversing edges.",
+      "sources": [
+        "P:c0428,c0429,c0430,c0431",
+        "P:c0430,c0431,c0432,c0433",
+        "P:c0432,c0433,c0434,c0435"
+      ],
+      "generator_heading": "Numerical Heuristic Effect",
+      "id": "ucs_astar_s22:u16cad0e16baec88a"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The design assumes the heuristic provides meaningful directional information. If the heuristic is poor or inconsistent, the modified costs may mislead the search, potentially causing inefficiency or failure to find optimal paths.",
+      "sources": [
+        "P:c0416,c0417,c0418,c0419",
+        "L:c0363"
+      ],
+      "generator_heading": "Heuristic Dependency",
+      "id": "ucs_astar_s22:ua372dea3dd7fd8d9"
+    }
+  ]
+}

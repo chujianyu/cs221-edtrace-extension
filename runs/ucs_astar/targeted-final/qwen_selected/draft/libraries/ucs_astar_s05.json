@@ -1,0 +1,60 @@
+{
+  "input_hash": "20bd593444bd036863979b9d1fe21439c3f918ee1a79b320a72c6fba78b8731c",
+  "units_hash": "3b4c6db826d08794b2982f6877c3be7aded27526bf6293e882d0bfd7182afd55",
+  "units": [
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The GridSearchProblem generates successors by checking validity of adjacent coordinates (up, down, left, right) using is_valid, appending Step objects with cost=1 to the list.",
+      "sources": [
+        "C:105-132",
+        "O:ucs_astar_s05"
+      ],
+      "generator_heading": "Successor Generation",
+      "id": "ucs_astar_s05:ua3c3d54c5272aaf9"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The is_end method determines termination by checking if the current grid cell value equals 'E' at the specific row and column indices provided in the state tuple.",
+      "sources": [
+        "C:105-132",
+        "O:ucs_astar_s05"
+      ],
+      "generator_heading": "End State Detection",
+      "id": "ucs_astar_s05:u56a34df5f57f595e"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail to handle cycles effectively; UCS and A* are introduced as exact algorithms capable of managing cyclic paths in the search space.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "L:c0088"
+      ],
+      "generator_heading": "Cycle Handling",
+      "id": "ucs_astar_s05:ucdd43f42c7c16fe5"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS and Dijkstra's algorithm operate under the strict assumption that all edge costs are non-negative, a requirement for their equivalence and correctness.",
+      "sources": [
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "generator_heading": "Non-negative Cost Assumption",
+      "id": "ucs_astar_s05:u27afe338bd3fe135"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Uniform Cost Search is equivalent to Dijkstra's algorithm, both functioning as exact search methods that rely on the assumption of non-negative edge costs.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "generator_heading": "UCS vs Dijkstra",
+      "id": "ucs_astar_s05:u795e85045d0f3837"
+    }
+  ]
+}

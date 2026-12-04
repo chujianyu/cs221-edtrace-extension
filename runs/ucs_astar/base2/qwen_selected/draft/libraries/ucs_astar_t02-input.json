@@ -1,0 +1,117 @@
+{
+  "topic": "ucs astar: ucs_correctness, astar, line_heuristic, LineSearchProblem; Let us define A*, which is an exact search algorithm that uses prior knowledge in the form of a heuristic. To get intuition, watch the two videos in parallel: Recall that UCS orders states by increasing past cost (which has no knowledge of the end state).",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: ucs_correctness, astar, line_heuristic, LineSearchProblem; Let us define A*, which is an exact search algorithm that uses prior knowledge in the form of a heuristic. To get intuition, watch the two videos in parallel: Recall that UCS orders states by increasing past cost (which has no knowledge of the end state).",
+      "text": "323:     text(r\"$\\qquad \\rlap{\\ge \\text{PastCost}(t) + \\text{Cost}(t, u)}\\hspace{14em}$($\\text{PastCost}(t)$ is the minimum cost to $t$; the cost from $u$ to $s$ is non-negative)\")\n324:     text(r\"$\\qquad \\rlap{= \\text{priority}(t) + \\text{Cost}(t, u)}\\hspace{14em}$(inductive hypothesis)\")\n325:     text(r\"$\\qquad \\rlap{\\ge \\text{priority}(u)}\\hspace{14em}$($t$ is explored, and was used to update $\\text{priority}(u)$)\")\n326:     text(r\"$\\qquad \\rlap{\\ge \\text{priority}(s)}\\hspace{14em}$($s$ has the minimum priority in the frontier)\")\n327:     text(r\"$\\qquad \\rlap{= \\text{cost}(\\text{blue})}\\hspace{14em}$(by definition)\")\n328: \n329: \n330: def astar():\n331:     text(\"Let us define A*, which is an exact search algorithm that uses prior knowledge in the form of a heuristic.\")\n332: \n333:     text(\"To get intuition, watch the two videos in parallel:\")\n334:     # UCS\n335:     video(\"images/ucs-pathfinding.mp4\", width=640)\n336:     # A*\n337:     video(\"images/astar-pathfinding.mp4\", width=640)\n338: \n339:     text(\"Recall that UCS orders states by increasing past cost (which has no knowledge of the end state).\")\n340:     text(\"We would also like to consider the cost from a state to an end state.\")\n341: \n342:     text(r\"Ideal: explore in order of $\\text{PastCost}(s) + \\text{FutureCost}(s)$\")\n343:     text(r\"But we can't easily compute $\\text{FutureCost}(s)$.\")\n344:     text(r\"So we define a **heuristic** $h(s)$ that approximates $\\text{FutureCost}(s)$.\")\n345:     text(r\"Then we'll see how A* explores in order of $\\text{PastCost}(s) + h(s)$.\")\n346: \n347:     text(\"**A* algorithm** [Hart/Nilsson/Raphael 1968]: run UCS with modified costs:\")\n348:     text(r\"Define modified costs $\\text{Cost}'(s, a) = \\text{Cost}(s, a) + [h(\\text{Succ}(s, a)) - h(s)]$\")\n349:     text(\"Intuition: add a penalty for how much an action takes us away from the end state.\")\n350: \n351:     text(\"Let's consider a simple example:\")\n352:     problem = LineSearchProblem()\n353:     image(\"images/line-problem.svg\", width=560)\n354:     state = problem.start_state()  # @inspect state @stepover\n355:     successors = problem.successors(state)  # @inspect successors @stepover\n356:     is_end = problem.is_end(state)  # @inspect is_end @stepover\n357: \n358:     text(\"Let's run UCS on this example.\")  # @clear state successors is_end\n359:     solution, num_explored = uniform_cost_search(problem)  # @inspect solution num_explored @stepover @animate\n360: \n361:     text(\"Let's run A* on this example.\")\n362:     text(\"First, let's define a heuristic, which approximates the future cost.\")\n363:     text(\"Let $h(s) = 2 - s$, which is larger the farther we are from the end state ($s = 2$).\")\n364:     image(\"images/line-problem-heuristic.svg\", width=560)\n365:     def line_heuristic(state: int) -> float:\n366:         return 2 - state\n367: \n368:     text(\"We define a **modified search problem**, which is the same except for the edge costs:\")\n369:     text(r\"- $s^\\prime_\\text{start} = s_\\text{start}$\")\n370:     text(r\"- $\\text{Actions}'(s) = \\text{Actions}(s)$\")\n371:     text(r\"- $\\text{Succ}'(s, a) = \\text{Succ}(s, a)$\")\n372:     text(r\"- $\\text{Cost}'(s, a) = \\text{Cost}(s, a) + h(\\text{Succ}(s, a)) - h(s)$\")\n373:     text(r\"- $\\text{IsEnd}'(s) = \\text{IsEnd}(s)$\")\n374:     text(\"Intuition: the modified edge cost adds a penalty for going farther away from an end state.\")\n375:     modified_problem = ModifiedSearchProblem(problem, heuristic=line_heuristic)  # @stepover\n376:     successors = modified_problem.successors(0)  # @inspect successors\n377:     text(\"In this case, the heuristic makes us favor going to the right.\")\n378: \n379:     text(\"Now let us run A* with this heuristic.\")\n380:     solution, num_explored = astar_search(problem, heuristic=line_heuristic)  # @inspect solution num_explored\n381:     graph(draw_line_graph(problem, solution=solution))  # @stepover\n382: \n383:     text(\"Will any heuristic $h$ work?\")\n384:     text(\"No.\")\n385:     text(\"Here's a counterexample:\")\n386:     image(\"images/astar-counterexample.svg\", width=500)\n387:     text(\"We have a negative modified edge cost ($-999$), which means we can't use UCS.\")\n388: \n389:     text(\"How do we tell if a heuristic is good or not?\")\n390: \n391:     text(r\"**Consistency**: a heuristic $h$ is consistent when\")\n392:     text(r\"- $h(s_\\text{end}) = 0$\")\n393:     text(r\"- $\\text{Cost}(s, a) + h(\\text{Succ}(s, a)) - h(s) \\ge 0$ (these are the modified costs!)\")\n394:     text(\"...which can be depicted like a triangle inequality:\")\n395:     image(\"images/consistency.svg\", width=480)\n396:     text(\"Intuitively, going from $s$ to an end state is no more expensive than first going to $s'$ and then to the end state.\")\n397:     text(\"Consistency ensures that the modified edge costs are non-negative\")\n398:     text(\"...which means UCS will find the minimum cost solution.\")\n399: \n400:     graph(draw_line_graph(problem))  # @stepover\n401: \n402:     text(r\"**Proposition (correctness)**: A* is correct if $h$ is consistent.\")\n403:     text(\"Proof:\")\n404:     text(r\"- Consider any path from the start state to the end state (e.g., $0 \\to 1 \\to 2$).\")\n405:     text(r\"- Let's compute the sum of the original edge costs (e.g., $\\text{Cost}(0, 1) + \\text{Cost}(1, 2)$).\")\n406:     text(r\"- Let's compute the sum of the modified edge costs (e.g., $(\\text{Cost}(0, 1) + h(1) - h(0)) + (\\text{Cost}(1, 2) + h(2) - h(1))$).\")\n407:     text(r\"- Note the $h$ terms form a telescoping sum.\")\n408:     text(r\"- The sum of the modified costs is the sum of the original costs plus $h(s_\\text{end}) - h(s_\\text{start}) = -h(s_\\text{start})$.\")\n409:     text(r\"- Example: $\\text{Cost}(0, 1) + \\text{Cost}(1, 2) - h(0)$\")\n410:     text(r\"- Note that $h(s_\\text{start})$ (e.g., $h(0)$) does not depend on the solution.\")\n411:     text(r\"- Therefore, minimizing using the original edge costs is equivalent to minimizing using the modified edge costs.\")\n412: \n413:     text(\"How much faster is A* than UCS?\")\n414:     text(\"Recall that UCS explores states in increasing order of past cost.\")\n415:     text(r\"So UCS explores all states $s$ such that $\\text{PastCost}(s) \\le \\text{PastCost}(s_\\text{end})$.\")\n416: \n417:     text(\"**Proposition (efficiency)**: A* explores all states satisfying\")\n418:     text(r\"$\\text{PastCost}(s) \\le \\text{PastCost}(s_\\text{end}) - h(s)$.\")\n419:     text(\"We explore fewer states, and the larger $h(s)$ is, the fewer states we explore.\")\n420:     text(r\"Proof:\")\n421:     text(r\"- The modified cost from the start state to a state $s$ is $\\text{PastCost}(s) + h(s) - h(s_\\text{start})$.\")\n422:     text(r\"- The modified cost from the start state to an end state is $\\text{PastCost}(s_\\text{end}) + h(s_\\text{end}) - h(s_\\text{start})$.\")\n423:     text(r\"- A* explores paths in order of increasing modified cost.\")\n424:     text(r\"- Therefore, it only visits $s$ for which $\\text{PastCost}(s) + h(s) - h(s_\\text{start}) \\le \\text{PastCost}(s_\\text{end}) + h(s_\\text{end}) - h(s_\\text{start})$.\")\n425:     text(r\"- Recall that $h(s_\\text{end}) = 0$, cancel the $h(s_\\text{start})$, and the result follows.\")\n426: \n427:     text(\"Notes:\")\n428:     text(r\"- If $h(s) = 0$, then A* = UCS.\")\n429:     text(r\"- If $h(s) = \\text{FutureCost}(s)$, then A* explores only the states on a minimum cost path.\")\n430:     text(r\"- Usually $h(s)$ is somewhere in between.\")\n431: \n432:     text(r\"**Definition (admissibility)**: $h$ is admissible when $h(s) \\le \\text{FutureCost}(s)$ for all $s$.\")\n433:     text(r\"In other words: $h$ never overestimates the future cost.\")\n434:     text(\"Consistency implies admissibility.\")\n435: \n436: \n437: class LineSearchProblem(SearchProblem):\n438:     def start_state(self) -> int:\n439:         return 0\n440: \n441:     def successors(self, state: int) -> list[Step]:\n442:         successors = []\n443:         if state >= -2:\n444:             successors.append(Step(action=\"left\", cost=1, state=state - 1))\n445:         if state <= 2:\n446:             successors.append(Step(action=\"right\", cost=1, state=state + 1))\n447:         return successors\n448: \n449:     def is_end(self, state: int) -> bool:\n450:         return state == 2\n451: \n452: \n453: def astar_search(problem: SearchProblem, heuristic: Heuristic) -> tuple[Solution | None, int]:\n454:     \"\"\"Just wrap the problem and return the solution.\"\"\"\n455:     modified_problem = ModifiedSearchProblem(problem, heuristic)  # @stepover\n456:     modified_solution, num_explored = uniform_cost_search(modified_problem)  # @inspect modified_solution num_explored\n457: \n458:     # The actions are correct but the costs are still the modified costs!\n459:     # Need to get the original costs from the modified solution.\n460:     state = problem.start_state()  # @inspect state @stepover\n461:     steps = []  # @inspect steps\n462:     for step in modified_solution.steps:  # step: state ----> step.state @inspect step\n463:         modified_cost = step.cost  # @inspect modified_cost\n464:         # Recall: modified_cost = original_cost + heuristic(step.state) - heuristic(state)\n465:         original_cost = modified_cost - heuristic(step.state) + heuristic(state)  # @inspect original_cost @stepover\n466:         steps.append(Step(step.action, original_cost, step.state))  # @inspect steps\n467:         state = step.state\n468:     solution = Solution(steps=steps)\n469:     return solution, num_explored\n470: \n471: \n472: class ModifiedSearchProblem(SearchProblem):\n473:     \"\"\"A modified search problem where the costs are based on the `heuristic`.\"\"\"\n474:     def __init__(self, problem: SearchProblem, heuristic: Heuristic):\n475:         self.problem = problem\n476:         self.heuristic = heuristic\n477: \n478:     def start_state(self) -> Any:\n479:         return self.problem.start_state()\n480: \n481:     def successors(self, state: Any) -> list[Step]:\n482:         \"\"\"Return the successors of `state`.\"\"\"\n483:         successors = []\n484:         for successor in self.problem.successors(state):  # @inspect successor @stepover\n485:             # Modify the cost using the heuristic\n486:             modified_cost = successor.cost + self.heuristic(successor.state) - self.heuristic(state)  # @inspect modified_cost @stepover\n487:             successors.append(Step(successor.action, modified_cost, successor.state))\n488:         return successors\n489: \n490:     def is_end(self, state: Any) -> bool:"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "of three different\ntypes of values: either a solution node; or failure, when it has exhausted all nodes and proved\nthere is no solution at any depth; or cutoff , to mean there might be a solution at a deeper depth\nthan l. This is a tree-like search algorithm that does not keep trac k of reached states, and\nthus uses much less memory than best-first search, but runs th e risk of visiting the same state\nmultiple times on different paths. Also, if the I S-C YCLE check does not check all cycles,\nthen the algorithm may get caught",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:326:     text(r\"$\\qquad \\rlap{\\ge \\text{priority}(s)}\\hspace{14em}$($s$ has the minimum priority in the frontier)\")\nucs_astar.py:327:     text(r\"$\\qquad \\rlap{= \\text{cost}(\\text{blue})}\\hspace{14em}$(by definition)\")\nucs_astar.py:330: def astar():\nucs_astar.py:331:     text(\"Let us define A*, which is an exact search algorithm that uses prior knowledge in the form of a heuristic.\")\nucs_astar.py:365:     def line_heuristic(state: int) -> float:\nucs_astar.py:366:         return 2 - state\nucs_astar.py:437: class LineSearchProblem(SearchProblem):\nucs_astar.py:438:     def start_state(self) -> int:\nucs_astar.py:439:         return 0\nucs_astar.py:441:     def successors(self, state: int) -> list[Step]:\nucs_astar.py:442:         successors = []\nucs_astar.py:449:     def is_end(self, state: int) -> bool:\nucs_astar.py:450:         return state == 2\nucs_astar.py:453: def astar_search(problem: SearchProblem, heuristic: Heuristic) -> tuple[Solution | None, int]:\nucs_astar.py:454:     \"\"\"Just wrap the problem and return the solution.\"\"\"\nucs_astar.py:472: class ModifiedSearchProblem(SearchProblem):\nucs_astar.py:473:     \"\"\"A modified search problem where the costs are based on the `heuristic`.\"\"\"\nucs_astar.py:474:     def __init__(self, problem: SearchProblem, heuristic: Heuristic):\nucs_astar.py:475:         self.problem = problem\nucs_astar.py:478:     def start_state(self) -> Any:\nucs_astar.py:479:         return self.problem.start_state()\nucs_astar.py:481:     def successors(self, state: Any) -> list[Step]:\nucs_astar.py:482:         \"\"\"Return the successors of `state`.\"\"\""
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 735,
+      "text": "So the only, um, so Dijkstra's algorithm or uniform cost search are, um, like equivalent. Um, and the key idea here is that we have to operate under the assumption that all costs are negative. So like all costs associated with these like edges are negative or non-negative. Um, and um, so this is an assumption we need to operate under."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 1931,
+      "text": "and kind of the sort of thing we want to show is that remember in uniform cost search where like popping like a state from our queue and moving that from the frontier to our explore set, the thing we want to show is that when we do that, when we move that state's from our frontier to the export set, then priority of S is equal to the past cost of S,"
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 2323,
+      "text": "Um, cool. So just a summary of uniform cost search. Um, sort of like the goal is to compute the past costs from each state. And we do this in non-decreasing order. Um, and we use a Q to efficiently find the state with the lowest priority. Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 2333,
+      "text": "And we do this in non-decreasing order. Um, and we use a Q to efficiently find the state with the lowest priority. Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution. Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles. Okay. Okay. Awesome. Um, and then, um, we'll talk about Astar."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 2347,
+      "text": "Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles. Okay. Okay. Awesome. Um, and then, um, we'll talk about Astar. So, um, just to get some intuition of Astar. So this is essentially UCS."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 2515,
+      "text": "Um, cool. Okay. Um, so yeah, as a reminder, UCS kind of like we're ordering states by increasing pass costs. So like kind of the closest ones will like in this example will like search kind of like expand from that and build our frontier from those first. But we have no knowledge or information about the end state for our search."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 2585,
+      "text": "Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s, we'll explore, um, uh, like in order of past cost plus sort of this heuristic. Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 2714,
+      "text": "So this problem is we're just starting from, like, um, like it's just like a number line. Um, and we want to go from 0 to 2 currently. Um, the cost, let's say, is just one to go from 0 to 1 or 0 to -1. Um, and we have no knowledge of the end state when we run UX."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 3844,
+      "text": "Like how we don't want to just, like, explore, like, uniformly and like, um, we want to, like, more targeted search. And what a star says is that, like, we'll actually explore all states satisfying this equation. So the path cost of s, uh, will explore a state's if it's less than or equal to the past cost, um, of your end state minus this heuristic. So the idea is that like if you're heuristic is like. Like large, then you can kind of prove or like you're exploring less states."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 731,
+      "text": "Um, but yeah."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 759,
+      "text": "Um but we are able to handle if there are cycles."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 1927,
+      "text": "So we'll operate under that assumption. Um,"
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 1954,
+      "text": "which means that the priority, um, again, is the minimum cost to that state we found so far is actually the past cost."
+    }
+  ]
+}

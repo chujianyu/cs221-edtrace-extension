@@ -1,0 +1,75 @@
+{
+  "topic": "ucs astar: ucs_classes, past_cost_annotation; ",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: ucs_classes, past_cost_annotation; ",
+      "text": "754:     return \"explored\" if frontier.priorities[state] == frontier.DONE else \"frontier\"\n755: \n756: \n757: def ucs_classes(problem: SearchProblem, state: Any, frontier: \"PriorityQueue | None\") -> str:\n758:     \"\"\"Return the classes of the node for `state`: whether it's an end state and its UCS status.\"\"\"\n759:     return \" \".join(c for c in [\"end\" if problem.is_end(state) else \"\", ucs_status(state, frontier)] if c)\n760: \n761: \n762: def past_cost_annotation(state: Any, x: float, y: float, frontier: \"PriorityQueue | None\",\n763:                          backpointers: \"dict[Any, Backpointer] | None\") -> list[dict]:\n764:     \"\"\"\n765:     Return a label (as a list of 0 or 1 nodes) with the current past cost of `state` (if explored or on the frontier):\n766:     the priority for frontier states, and the sum of the backpointer costs for explored states.\n767:     \"\"\"\n768:     status = ucs_status(state, frontier)\n769:     if status == \"frontier\":\n770:         cost = frontier.priorities[state]\n771:     elif status == \"explored\":\n772:         cost, s = 0, state\n773:         while s in backpointers:\n774:             cost += backpointers[s].cost\n775:             s = backpointers[s].prev_state\n776:     else:\n777:         return []\n778:     return [{\"id\": f\"{state}-cost\", \"label\": f\"{cost:g}\", \"x\": x + 22, \"y\": y - 22, \"classes\": \"annotation past-cost\"}]\n779: \n780: \n781: def solution_edges(problem: SearchProblem, solution: Solution | None) -> set[frozenset]:"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "CHAPTER 3\nSOLVING PROBLEMS BY SEARCHING\nfunction BEST-F IRST -S EARCH (problem, f ) returns a solution node or failure\nnode← NODE (STATE=problem.INITIAL )\nfrontier← a priority queue ordered by f , with node as an element\nreached← a lookup table, with one entry with key problem.INITIAL and value node\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nif problem.IS-G OAL(node.STATE) then return node\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif s is not in reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND (",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:757: def ucs_classes(problem: SearchProblem, state: Any, frontier: \"PriorityQueue | None\") -> str:\nucs_astar.py:758:     \"\"\"Return the classes of the node for `state`: whether it's an end state and its UCS status.\"\"\"\nucs_astar.py:762: def past_cost_annotation(state: Any, x: float, y: float, frontier: \"PriorityQueue | None\",\nucs_astar.py:763:                          backpointers: \"dict[Any, Backpointer] | None\") -> list[dict]:"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue. Um, so this priority for each state in this priority queue in our frontier will represent like so far, what is the minimum cost path we found to get to this state?"
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 1931,
+      "text": "and kind of the sort of thing we want to show is that remember in uniform cost search where like popping like a state from our queue and moving that from the frontier to our explore set, the thing we want to show is that when we do that, when we move that state's from our frontier to the export set, then priority of S is equal to the past cost of S,"
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 943,
+      "text": "Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?"
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 980,
+      "text": "And then, um, not only do we need to keep track of that, we also want to keep track of how we got there."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 1927,
+      "text": "So we'll operate under that assumption. Um,"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 1954,
+      "text": "which means that the priority, um, again, is the minimum cost to that state we found so far is actually the past cost."
+    }
+  ]
+}

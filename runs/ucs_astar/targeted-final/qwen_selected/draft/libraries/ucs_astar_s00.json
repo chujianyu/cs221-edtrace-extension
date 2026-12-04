@@ -1,0 +1,62 @@
+{
+  "input_hash": "6f141c512b05991f0edad4867b64ff9f642e9f574b9cb8d24fd9407665d3d4f1",
+  "units_hash": "47f3c7ae8d6072822857ef1ef2d7222da968986570032f1dadeaecb96f2d079a",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The frontier is a priority queue ordered by f, storing nodes to explore. It maintains the minimum cost path found so far for each state, ensuring the next popped node represents the cheapest known path.",
+      "sources": [
+        "C:1-11",
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "generator_heading": "Priority Queue Frontier",
+      "id": "ucs_astar_s00:ubc37afc800a24a66"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A lookup table tracks reached states and their path costs. If a new path to a state is cheaper than the recorded cost, the table updates, and the child is added to the frontier for re-evaluation.",
+      "sources": [
+        "C:1-11",
+        "E:aima-p4-0"
+      ],
+      "generator_heading": "State Reachability Table",
+      "id": "ucs_astar_s00:ue5495432d93295e6"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "The design ensures that when a state moves from the frontier to the explored set, its priority equals its past cost. This guarantees the algorithm expands nodes in order of increasing path cost.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0264,c0265,c0266,c0267",
+        "L:c0268"
+      ],
+      "generator_heading": "Optimal Path Discovery",
+      "id": "ucs_astar_s00:u3c00ea60740e0fc4"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The code defines Heuristic as a callable taking any state and returning a float. This abstracts the cost estimation logic, allowing the search to integrate domain-specific distance metrics without hardcoding them.",
+      "sources": [
+        "C:1-11"
+      ],
+      "generator_heading": "Heuristic Function Type",
+      "id": "ucs_astar_s00:u4d4e3f06c6a2ec3d"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The algorithm maintains a frontier of states with tentative costs. While this ensures optimality by exploring cheapest paths first, it requires storing multiple path instances to a state if a cheaper one is found later.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "generator_heading": "Frontier Memory Usage",
+      "id": "ucs_astar_s00:u33cd8efc3fc683a2"
+    }
+  ]
+}

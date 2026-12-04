@@ -1,0 +1,702 @@
+{
+  "status": "complete",
+  "evaluation": {
+    "coverage": {
+      "evaluation": {
+        "judged": 651,
+        "total": 651
+      }
+    },
+    "status": "complete",
+    "results": "/home/runner/work/_temp/base2/ucs_astar/metrics/metrics.json"
+  },
+  "installation": {
+    "status": "not_requested"
+  },
+  "wall_seconds": 450.22675333200004,
+  "api_cost_usd": 0,
+  "usage": {
+    "preparation": {
+      "fully_uncached": true,
+      "fresh_tokens": {
+        "input_tokens": 14500,
+        "output_tokens": 71
+      },
+      "reused_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "fresh_call_seconds": 3.077811299999894
+    },
+    "qwen_selected_generation": {
+      "fully_uncached": true,
+      "fresh_tokens": {
+        "input_tokens": 51494,
+        "output_tokens": 4787
+      },
+      "reused_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "fresh_call_seconds": 41.654764942999975
+    },
+    "qwen_selected_repair": {
+      "source": "/home/runner/work/_temp/base2/ucs_astar/qwen_selected/draft",
+      "source_artifact_hash": "cb8c2d9e17633d0ea3c69eb282fb4260449ee7e2442570b17f341227365e0329",
+      "budget_seconds": 300.0,
+      "api_cost_usd": 0,
+      "timed_out": false,
+      "errors": [
+        {
+          "phase": "repair_validation",
+          "unit": 4,
+          "error": "Cannot delete shared insight without an equivalent retained note on every binding"
+        },
+        {
+          "phase": "repair_validation",
+          "unit": 33,
+          "error": "Cannot delete shared insight without an equivalent retained note on every binding"
+        }
+      ],
+      "applied_unit_ids": [
+        "ucs_astar_t00:u2f6fa3813a7859e6",
+        "ucs_astar_t04:ue138a2e79965bc85"
+      ],
+      "changes": [
+        {
+          "unit_id": "ucs_astar_t00:u2f6fa3813a7859e6",
+          "action": "replace",
+          "before": {
+            "focus": "mechanism",
+            "label": "Mechanism",
+            "text": "UCS computes past costs for states in non-decreasing order using a priority queue. It expands the state with the lowest accumulated cost first, ensuring optimal paths are found before suboptimal ones.",
+            "sources": [
+              "C:1-167",
+              "P:c0322,c0323,c0324,c0325"
+            ],
+            "generator_heading": "Uniform Cost Search Strategy",
+            "id": "ucs_astar_t00:u2f6fa3813a7859e6"
+          },
+          "after": {
+            "focus": "mechanism",
+            "label": "Mechanism",
+            "text": "UCS expands states in non-decreasing order of their current minimum path cost using a priority queue. This ensures optimal paths are found before suboptimal ones.",
+            "sources": [
+              "C:1-167",
+              "P:c0322,c0323,c0324,c0325"
+            ],
+            "generator_heading": "Uniform Cost Search Strategy",
+            "id": "ucs_astar_t00:u2f6fa3813a7859e6"
+          }
+        },
+        {
+          "unit_id": "ucs_astar_t04:ue138a2e79965bc85",
+          "action": "replace",
+          "before": {
+            "focus": "mechanism",
+            "label": "Mechanism",
+            "text": "The proof shows h(s) ≤ Cost(s,a) + h(Succ(s,a)) by factoring out the common edge cost from the max of two consistent heuristics. This inequality ensures the heuristic never overestimates the true path cost.",
+            "sources": [
+              "C:654-802",
+              "P:c0718,c0719,c0720,c0721"
+            ],
+            "generator_heading": "Consistency Proof",
+            "id": "ucs_astar_t04:ue138a2e79965bc85"
+          },
+          "after": {
+            "focus": "mechanism",
+            "label": "Mechanism",
+            "text": "The proof shows h(s) ≤ Cost(s,a) + h(Succ(s,a)) by factoring the common edge cost from the max of two consistent heuristics. This inequality ensures the combined heuristic never overestimates the true path cost.",
+            "sources": [
+              "C:654-802",
+              "P:c0718,c0719,c0720,c0721"
+            ],
+            "generator_heading": "Consistency Proof",
+            "id": "ucs_astar_t04:ue138a2e79965bc85"
+          }
+        }
+      ],
+      "verification": [
+        {
+          "unit": 1,
+          "supported": true,
+          "resolved": true,
+          "reason": "Edit correctly changes 'non-decreasing' to 'non-decreasing' (fixing typo) and clarifies 'current minimum path cost'."
+        },
+        {
+          "unit": 30,
+          "supported": true,
+          "resolved": true,
+          "reason": "Edit clarifies inequality is for consistency proof, not definition, resolving the flagged issue."
+        }
+      ],
+      "source_checked_core_unit_ids": [],
+      "target_review_scope": "Model packets show representative target examples; unit checks do not certify relevance for every binding.",
+      "repair_implementation": "21012ecc1fc5891a870cc6ce57fe7e483ff8706e142395bbf20a38a02faeb238",
+      "limit": "Model review is an automatic proxy, not a proof of semantic correctness.",
+      "model_reviewed_unit_ids": [
+        "ucs_astar_t00:ua0999d569cbae84f",
+        "ucs_astar_t00:u2f6fa3813a7859e6",
+        "ucs_astar_t00:uc9ad0992421fc0da",
+        "ucs_astar_t00:u5739a44bd7d98b51",
+        "ucs_astar_t00:u49391f36efef54a4",
+        "ucs_astar_t00:u15f26b9934ae58b1",
+        "ucs_astar_t00:u7bc7bd84c281ae30",
+        "ucs_astar_t01:u2c4dc94118b63061",
+        "ucs_astar_t01:uf1ee28ad9c758024",
+        "ucs_astar_t01:u7e51cf18dcd82951",
+        "ucs_astar_t01:ueaeca0fd654dbb0a",
+        "ucs_astar_t01:uc6027035766d1717",
+        "ucs_astar_t01:ufda9cedd52dc689d",
+        "ucs_astar_t01:u28d192e6cbd4699c",
+        "ucs_astar_t02:u656257d0a4d51f31",
+        "ucs_astar_t02:u05a31dd0aa6cfa84",
+        "ucs_astar_t02:u168eca15c382108a",
+        "ucs_astar_t02:u4fff6c386d01af80",
+        "ucs_astar_t02:u369c1327e6edfa99",
+        "ucs_astar_t02:u03887393e3c404ea",
+        "ucs_astar_t02:u2ff00ca43aafeb24",
+        "ucs_astar_t02:uabf8718a85d06255",
+        "ucs_astar_t03:u5a4f7747fb409d97",
+        "ucs_astar_t03:u1948848561a6d416",
+        "ucs_astar_t03:u451df8cf708c36d5",
+        "ucs_astar_t03:u193a28daa1014541",
+        "ucs_astar_t03:ue9ad4691a7f912e4",
+        "ucs_astar_t03:uc7b1d5f1d6363208",
+        "ucs_astar_t03:u1e8a3f1b0c6392f9",
+        "ucs_astar_t04:u8a2f5d4c7c373584",
+        "ucs_astar_t04:ue138a2e79965bc85",
+        "ucs_astar_t04:u86244e2a67723b93",
+        "ucs_astar_t04:u69ca4da85e23c737",
+        "ucs_astar_t04:ufca03c4db72c7676",
+        "ucs_astar_t04:ubd757ce79fdc9413"
+      ],
+      "findings": [
+        {
+          "unit": 4,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Claim 'maintaining the invariant of increasing past cost' is imprecise; the priority queue orders by current minimum path cost, not strictly increasing past cost.",
+          "sources": [
+            0,
+            7
+          ],
+          "unit_id": "ucs_astar_t00:u49391f36efef54a4",
+          "source_ids": [
+            "C:1-167",
+            "P:c0114,c0115,c0116,c0117"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 1,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "States are expanded in non-decreasing order of past cost, not strictly increasing order.",
+          "sources": [
+            0,
+            8
+          ],
+          "unit_id": "ucs_astar_t00:u2f6fa3813a7859e6",
+          "source_ids": [
+            "C:1-167",
+            "P:c0322,c0323,c0324,c0325"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 2,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "UCS handles cycles by ordering expansion by past cost, not topological order, but this does not inherently allow revisits without explicit state tracking.",
+          "sources": [
+            0,
+            4
+          ],
+          "unit_id": "ucs_astar_t00:uc9ad0992421fc0da",
+          "source_ids": [
+            "C:1-167",
+            "P:c0020,c0021,c0022,c0023"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 30,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Proof text claims h(s) ≤ ... but code at 657 shows h(s) = max(h1, h2). Inequality is for consistency proof, not definition.",
+          "sources": [
+            5,
+            9
+          ],
+          "unit_id": "ucs_astar_t04:ue138a2e79965bc85",
+          "source_ids": [
+            "C:654-802",
+            "P:c0718,c0719,c0720,c0721"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 33,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Text says 'sums backpointer costs' but code 772-775 sums costs from start to current state, not total path sum.",
+          "sources": [
+            7
+          ],
+          "unit_id": "ucs_astar_t04:ufca03c4db72c7676",
+          "source_ids": [
+            "O:ucs_astar_t04"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 34,
+          "category": "unsupported",
+          "severity": "low",
+          "reason": "Text claims non-negative costs are necessary for optimality; code 664 allows None backpointers without explicit cost check.",
+          "sources": [
+            10,
+            3,
+            4
+          ],
+          "unit_id": "ucs_astar_t04:ubd757ce79fdc9413",
+          "source_ids": [
+            "P:c0722,c0723,c0724,c0725",
+            "L:c0326",
+            "L:c0368"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 29,
+          "category": "repetition",
+          "severity": "low",
+          "reason": "Unit 3 repeats the consistency proof logic already covered in Unit 0 with identical code references.",
+          "sources": [
+            5,
+            8,
+            9
+          ],
+          "unit_id": "ucs_astar_t04:u8a2f5d4c7c373584",
+          "source_ids": [
+            "C:654-802",
+            "P:c0716,c0717,c0718,c0719",
+            "P:c0718,c0719,c0720,c0721"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 31,
+          "category": "correctness",
+          "severity": "medium",
+          "reason": "Text claims existing methods fail on cycles due to edge costs; code 663 shows no cycle detection logic in draw_ucs_graph.",
+          "sources": [
+            1,
+            10,
+            3
+          ],
+          "unit_id": "ucs_astar_t04:u86244e2a67723b93",
+          "source_ids": [
+            "P:c0020,c0021,c0022,c0023",
+            "P:c0722,c0723,c0724,c0725",
+            "L:c0326"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 32,
+          "category": "precision",
+          "severity": "low",
+          "reason": "Text says A* explores by 'past cost plus heuristic'; code 657 shows max of two heuristics, not simple addition.",
+          "sources": [
+            2,
+            11
+          ],
+          "unit_id": "ucs_astar_t04:u69ca4da85e23c737",
+          "source_ids": [
+            "P:c0364,c0365,c0366,c0367",
+            "P:c0726,c0727,c0728,c0729"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "open_findings": [
+        {
+          "unit": 4,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Claim 'maintaining the invariant of increasing past cost' is imprecise; the priority queue orders by current minimum path cost, not strictly increasing past cost.",
+          "sources": [
+            0,
+            7
+          ],
+          "unit_id": "ucs_astar_t00:u49391f36efef54a4",
+          "source_ids": [
+            "C:1-167",
+            "P:c0114,c0115,c0116,c0117"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 2,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "UCS handles cycles by ordering expansion by past cost, not topological order, but this does not inherently allow revisits without explicit state tracking.",
+          "sources": [
+            0,
+            4
+          ],
+          "unit_id": "ucs_astar_t00:uc9ad0992421fc0da",
+          "source_ids": [
+            "C:1-167",
+            "P:c0020,c0021,c0022,c0023"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 33,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Text says 'sums backpointer costs' but code 772-775 sums costs from start to current state, not total path sum.",
+          "sources": [
+            7
+          ],
+          "unit_id": "ucs_astar_t04:ufca03c4db72c7676",
+          "source_ids": [
+            "O:ucs_astar_t04"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 34,
+          "category": "unsupported",
+          "severity": "low",
+          "reason": "Text claims non-negative costs are necessary for optimality; code 664 allows None backpointers without explicit cost check.",
+          "sources": [
+            10,
+            3,
+            4
+          ],
+          "unit_id": "ucs_astar_t04:ubd757ce79fdc9413",
+          "source_ids": [
+            "P:c0722,c0723,c0724,c0725",
+            "L:c0326",
+            "L:c0368"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 29,
+          "category": "repetition",
+          "severity": "low",
+          "reason": "Unit 3 repeats the consistency proof logic already covered in Unit 0 with identical code references.",
+          "sources": [
+            5,
+            8,
+            9
+          ],
+          "unit_id": "ucs_astar_t04:u8a2f5d4c7c373584",
+          "source_ids": [
+            "C:654-802",
+            "P:c0716,c0717,c0718,c0719",
+            "P:c0718,c0719,c0720,c0721"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 31,
+          "category": "correctness",
+          "severity": "medium",
+          "reason": "Text claims existing methods fail on cycles due to edge costs; code 663 shows no cycle detection logic in draw_ucs_graph.",
+          "sources": [
+            1,
+            10,
+            3
+          ],
+          "unit_id": "ucs_astar_t04:u86244e2a67723b93",
+          "source_ids": [
+            "P:c0020,c0021,c0022,c0023",
+            "P:c0722,c0723,c0724,c0725",
+            "L:c0326"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 32,
+          "category": "precision",
+          "severity": "low",
+          "reason": "Text says A* explores by 'past cost plus heuristic'; code 657 shows max of two heuristics, not simple addition.",
+          "sources": [
+            2,
+            11
+          ],
+          "unit_id": "ucs_astar_t04:u69ca4da85e23c737",
+          "source_ids": [
+            "P:c0364,c0365,c0366,c0367",
+            "P:c0726,c0727,c0728,c0729"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "reviewed_unit_ids": [
+        "ucs_astar_t00:ua0999d569cbae84f",
+        "ucs_astar_t00:u2f6fa3813a7859e6",
+        "ucs_astar_t00:uc9ad0992421fc0da",
+        "ucs_astar_t00:u5739a44bd7d98b51",
+        "ucs_astar_t00:u49391f36efef54a4",
+        "ucs_astar_t00:u15f26b9934ae58b1",
+        "ucs_astar_t00:u7bc7bd84c281ae30",
+        "ucs_astar_t01:u2c4dc94118b63061",
+        "ucs_astar_t01:uf1ee28ad9c758024",
+        "ucs_astar_t01:u7e51cf18dcd82951",
+        "ucs_astar_t01:ueaeca0fd654dbb0a",
+        "ucs_astar_t01:uc6027035766d1717",
+        "ucs_astar_t01:ufda9cedd52dc689d",
+        "ucs_astar_t01:u28d192e6cbd4699c",
+        "ucs_astar_t02:u656257d0a4d51f31",
+        "ucs_astar_t02:u05a31dd0aa6cfa84",
+        "ucs_astar_t02:u168eca15c382108a",
+        "ucs_astar_t02:u4fff6c386d01af80",
+        "ucs_astar_t02:u369c1327e6edfa99",
+        "ucs_astar_t02:u03887393e3c404ea",
+        "ucs_astar_t02:u2ff00ca43aafeb24",
+        "ucs_astar_t02:uabf8718a85d06255",
+        "ucs_astar_t03:u5a4f7747fb409d97",
+        "ucs_astar_t03:u1948848561a6d416",
+        "ucs_astar_t03:u451df8cf708c36d5",
+        "ucs_astar_t03:u193a28daa1014541",
+        "ucs_astar_t03:ue9ad4691a7f912e4",
+        "ucs_astar_t03:uc7b1d5f1d6363208",
+        "ucs_astar_t03:u1e8a3f1b0c6392f9",
+        "ucs_astar_t04:u8a2f5d4c7c373584",
+        "ucs_astar_t04:ue138a2e79965bc85",
+        "ucs_astar_t04:u86244e2a67723b93",
+        "ucs_astar_t04:u69ca4da85e23c737",
+        "ucs_astar_t04:ufca03c4db72c7676",
+        "ucs_astar_t04:ubd757ce79fdc9413"
+      ],
+      "unreviewed_unit_ids": [],
+      "model": {
+        "backend": "endpoint",
+        "model_path": "Qwen/Qwen3.5-9B",
+        "revision": "Qwen/Qwen3.5-9B",
+        "host": "cs221-proxy-stanford.northcentralus.cloudapp.azure.com",
+        "role": "writer",
+        "tokenizer": "8b2b98c00a6b4d291155e4890773ca8f769aee53",
+        "thinking": false,
+        "temperature": 0.3,
+        "top_p": 0.9,
+        "implementation": "8ae79125d5a669b678cee6a6a426de346174760cb700d33ee4fa54d075ba3b2b"
+      },
+      "usage": {
+        "fully_uncached": true,
+        "fresh_tokens": {
+          "input_tokens": 90342,
+          "output_tokens": 1036
+        },
+        "reused_tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "fresh_call_seconds": 15.293135291000056
+      },
+      "token_accounting_complete": true,
+      "trusted_correction_count": 0,
+      "model_hypotheses": [
+        {
+          "unit": 4,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Claim 'maintaining the invariant of increasing past cost' is imprecise; the priority queue orders by current minimum path cost, not strictly increasing past cost.",
+          "sources": [
+            0,
+            7
+          ],
+          "unit_id": "ucs_astar_t00:u49391f36efef54a4",
+          "source_ids": [
+            "C:1-167",
+            "P:c0114,c0115,c0116,c0117"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 1,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "States are expanded in non-decreasing order of past cost, not strictly increasing order.",
+          "sources": [
+            0,
+            8
+          ],
+          "unit_id": "ucs_astar_t00:u2f6fa3813a7859e6",
+          "source_ids": [
+            "C:1-167",
+            "P:c0322,c0323,c0324,c0325"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 2,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "UCS handles cycles by ordering expansion by past cost, not topological order, but this does not inherently allow revisits without explicit state tracking.",
+          "sources": [
+            0,
+            4
+          ],
+          "unit_id": "ucs_astar_t00:uc9ad0992421fc0da",
+          "source_ids": [
+            "C:1-167",
+            "P:c0020,c0021,c0022,c0023"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 30,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Proof text claims h(s) ≤ ... but code at 657 shows h(s) = max(h1, h2). Inequality is for consistency proof, not definition.",
+          "sources": [
+            5,
+            9
+          ],
+          "unit_id": "ucs_astar_t04:ue138a2e79965bc85",
+          "source_ids": [
+            "C:654-802",
+            "P:c0718,c0719,c0720,c0721"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 33,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Text says 'sums backpointer costs' but code 772-775 sums costs from start to current state, not total path sum.",
+          "sources": [
+            7
+          ],
+          "unit_id": "ucs_astar_t04:ufca03c4db72c7676",
+          "source_ids": [
+            "O:ucs_astar_t04"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 34,
+          "category": "unsupported",
+          "severity": "low",
+          "reason": "Text claims non-negative costs are necessary for optimality; code 664 allows None backpointers without explicit cost check.",
+          "sources": [
+            10,
+            3,
+            4
+          ],
+          "unit_id": "ucs_astar_t04:ubd757ce79fdc9413",
+          "source_ids": [
+            "P:c0722,c0723,c0724,c0725",
+            "L:c0326",
+            "L:c0368"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 29,
+          "category": "repetition",
+          "severity": "low",
+          "reason": "Unit 3 repeats the consistency proof logic already covered in Unit 0 with identical code references.",
+          "sources": [
+            5,
+            8,
+            9
+          ],
+          "unit_id": "ucs_astar_t04:u8a2f5d4c7c373584",
+          "source_ids": [
+            "C:654-802",
+            "P:c0716,c0717,c0718,c0719",
+            "P:c0718,c0719,c0720,c0721"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 31,
+          "category": "correctness",
+          "severity": "medium",
+          "reason": "Text claims existing methods fail on cycles due to edge costs; code 663 shows no cycle detection logic in draw_ucs_graph.",
+          "sources": [
+            1,
+            10,
+            3
+          ],
+          "unit_id": "ucs_astar_t04:u86244e2a67723b93",
+          "source_ids": [
+            "P:c0020,c0021,c0022,c0023",
+            "P:c0722,c0723,c0724,c0725",
+            "L:c0326"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 32,
+          "category": "precision",
+          "severity": "low",
+          "reason": "Text says A* explores by 'past cost plus heuristic'; code 657 shows max of two heuristics, not simple addition.",
+          "sources": [
+            2,
+            11
+          ],
+          "unit_id": "ucs_astar_t04:u69ca4da85e23c737",
+          "source_ids": [
+            "P:c0364,c0365,c0366,c0367",
+            "P:c0726,c0727,c0728,c0729"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "status": "needs_review",
+      "wall_seconds": 18.035092780000014,
+      "result_units_hash": "f6f8ccdfd7dbcf253540862b258ad47119dd748bb972eb58208ebe01a70b82d3",
+      "budget_overrun_seconds": 0,
+      "worker_reported_seconds": 17.716788658999974,
+      "worker_wall_seconds": 17.90904817500001,
+      "worker_finalization_grace_seconds": 20.0,
+      "hard_timeout": false,
+      "supervision": "Fresh Python process; terminate/kill before deadline with reserved finalization time",
+      "worker_exit_code": 0
+    }
+  },
+  "targets": 651,
+  "methods": [
+    "qwen_selected"
+  ],
+  "full_lecture": true,
+  "resumed": false,
+  "timing_scope": "this invocation; cached work is not a fresh benchmark",
+  "quality_status": "unreviewed_automatic_proxies_only",
+  "evaluation_complete": true
+}

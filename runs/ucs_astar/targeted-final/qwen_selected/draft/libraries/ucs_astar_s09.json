@@ -1,0 +1,76 @@
+{
+  "input_hash": "779d09bc03e0b9b28635f5b92ce1578e5f04af942b097ce0e4d14fe88142f55a",
+  "units_hash": "7f28966a70e7079db17c17866c8c874557823cbc79c9616f1639d13cdb4339fb",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The frontier uses a priority queue where priority equals past_cost. This ensures the algorithm expands the lowest-cost path first, maintaining the invariant that the minimum cost to reach any state is known when it is removed.",
+      "sources": [
+        "C:179-206",
+        "P:c0112,c0113,c0114,c0115",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Frontier Priority Queue",
+      "id": "ucs_astar_s09:ua4f464fe4625ad33"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A dictionary maps each state to a Backpointer indicating how it was reached. This structure allows the algorithm to reconstruct the solution path by tracing predecessors after the search terminates.",
+      "sources": [
+        "C:179-206",
+        "P:c0122,c0123,c0124,c0125"
+      ],
+      "generator_heading": "Backpointer Reconstruction",
+      "id": "ucs_astar_s09:ua51b761d31833e4d"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Unlike breadth-first search, Uniform Cost Search handles cycles by prioritizing paths based on accumulated cost rather than depth. This prevents infinite loops in graphs where revisiting nodes might be necessary.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0722,c0723,c0724,c0725",
+        "L:c0088"
+      ],
+      "generator_heading": "Cycle Handling",
+      "id": "ucs_astar_s09:u8f27efb0406cf5dd"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The algorithm requires all edge costs to be non-negative. If negative costs exist, the priority ordering fails, and the algorithm cannot guarantee finding the optimal path or terminating correctly.",
+      "sources": [
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0490,c0491,c0492,c0493",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "generator_heading": "Non-negative Cost Assumption",
+      "id": "ucs_astar_s09:u1833bc9bbee7f92d"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Uniform Cost Search is equivalent to Dijkstra's algorithm. Both operate under the assumption of non-negative edge weights to ensure that the first time a goal is expanded, the optimal path has been found.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "generator_heading": "Relation to Dijkstra's",
+      "id": "ucs_astar_s09:u1869557e0ce3e6d0"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Starting from A, the algorithm expands B (cost 1) before C (cost 100). This demonstrates that states are processed strictly in increasing order of their accumulated path cost from the start node.",
+      "sources": [
+        "P:c0110,c0111,c0112,c0113",
+        "P:c0154,c0155,c0156,c0157"
+      ],
+      "generator_heading": "State Expansion Order",
+      "id": "ucs_astar_s09:udd10297732479f8f"
+    }
+  ]
+}

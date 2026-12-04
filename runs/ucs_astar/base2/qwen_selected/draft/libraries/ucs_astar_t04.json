@@ -1,0 +1,75 @@
+{
+  "input_hash": "092d8ecb3dcb7cb52386e0179d4503b6c6cbcc2a30370cb5684dc728fcef0591",
+  "units_hash": "5808d870b2686e81ef633f773cc9daadf577f6e24047e6d62cfa13993a9dcbe6",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "If h1 and h2 are consistent, h = max(h1, h2) is also consistent. This allows merging multiple relaxed problem solutions into a single, stronger admissible heuristic without losing optimality guarantees.",
+      "sources": [
+        "C:654-802",
+        "P:c0716,c0717,c0718,c0719",
+        "P:c0718,c0719,c0720,c0721"
+      ],
+      "generator_heading": "Combining Heuristics",
+      "id": "ucs_astar_t04:u8a2f5d4c7c373584"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The proof shows h(s) ≤ Cost(s,a) + h(Succ(s,a)) by factoring out the common edge cost from the max of two consistent heuristics. This inequality ensures the heuristic never overestimates the true path cost.",
+      "sources": [
+        "C:654-802",
+        "P:c0718,c0719,c0720,c0721"
+      ],
+      "generator_heading": "Consistency Proof",
+      "id": "ucs_astar_t04:ue138a2e79965bc85"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail on graphs with cycles because they do not account for edge costs strictly. UCS and A* solve this by exploring states in non-decreasing order of path cost, guaranteeing a minimum-cost solution even with cycles.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0722,c0723,c0724,c0725",
+        "L:c0326"
+      ],
+      "generator_heading": "Handling Cycles",
+      "id": "ucs_astar_t04:u86244e2a67723b93"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* explores states by past cost plus heuristic, whereas UCS explores by past cost alone. A* can be viewed as UCS with modified costs, incorporating domain knowledge to guide the search more efficiently.",
+      "sources": [
+        "P:c0364,c0365,c0366,c0367",
+        "P:c0726,c0727,c0728,c0729"
+      ],
+      "generator_heading": "A* vs UCS",
+      "id": "ucs_astar_t04:u69ca4da85e23c737"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The past_cost_annotation function calculates the priority for frontier states or sums backpointer costs for explored states. This data structure tracks the current path cost to visualize the search progress accurately.",
+      "sources": [
+        "C:654-802",
+        "O:ucs_astar_t04"
+      ],
+      "generator_heading": "Past Cost Annotation",
+      "id": "ucs_astar_t04:ufca03c4db72c7676"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Both UCS and A* require every edge to have a non-negative cost. This assumption is necessary to guarantee that exploring in non-decreasing order of cost yields the optimal solution.",
+      "sources": [
+        "P:c0722,c0723,c0724,c0725",
+        "L:c0326",
+        "L:c0368"
+      ],
+      "generator_heading": "Non-Negative Costs",
+      "id": "ucs_astar_t04:ubd757ce79fdc9413"
+    }
+  ]
+}

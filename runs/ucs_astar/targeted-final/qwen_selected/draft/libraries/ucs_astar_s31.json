@@ -1,0 +1,75 @@
+{
+  "input_hash": "ae84b2ac487ed9eb89267d2af5d58070662ae6c8818261a79dc77f1cb310d0e2",
+  "units_hash": "dc288d604403c447058ae128e6157bde292fc77cbb2fd03b1f9949c18743123f",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The frontier acts as a priority queue ordered by f, ensuring the node with the minimum path cost is expanded next. This mechanism guarantees that when a state is moved from the frontier to the explored set, its priority equals its past cost.",
+      "sources": [
+        "E:aima-p4-0",
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "generator_heading": "Frontier Priority Invariant",
+      "id": "ucs_astar_s31:uf14a556d1d57e26c"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail to handle cycles effectively. UCS and A* are designed as exact algorithms to resolve this, operating under the assumption that all edge costs are non-negative to prevent infinite loops in cyclic graphs.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087",
+        "L:c0088"
+      ],
+      "generator_heading": "Cycle Handling Requirement",
+      "id": "ucs_astar_s31:uf9bec44803d5263a"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* explores states in order of past cost plus a heuristic, whereas standard UCS explores strictly by past cost. A* can be viewed as UCS with modified costs, allowing it to incorporate heuristic estimates into the search priority.",
+      "sources": [
+        "P:c0364,c0365,c0366,c0367",
+        "L:c0368"
+      ],
+      "generator_heading": "A* as Modified UCS",
+      "id": "ucs_astar_s31:u4f01ebeda2c70570"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While UCS is equivalent to Dijkstra's algorithm, it cannot support negative edge weights. If a heuristic implies a cost reduction (e.g., -999), the algorithm fails because it cannot handle negative costs, requiring consistency checks.",
+      "sources": [
+        "P:c0490,c0491,c0492,c0493",
+        "L:c0489",
+        "L:c0494"
+      ],
+      "generator_heading": "Negative Cost Limitation",
+      "id": "ucs_astar_s31:ub1e0698f4668ff72"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The draw_ucs_graph function uses isinstance checks to route rendering to specific problem types like GridSearchProblem or DiamondSearchProblem. It returns None if the problem type is unsupported, preventing errors when the graph cannot be visualized.",
+      "sources": [
+        "C:660-684",
+        "O:ucs_astar_s31"
+      ],
+      "generator_heading": "Graph Drawing Dispatcher",
+      "id": "ucs_astar_s31:uac09eab77ec41e6f"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm maintains a 'reached' lookup table to store the best known path cost for each state. When expanding children, it updates this table only if a new path to a state has a lower cost than previously recorded paths.",
+      "sources": [
+        "E:aima-p4-0",
+        "L:c0118"
+      ],
+      "generator_heading": "State Reachability Tracking",
+      "id": "ucs_astar_s31:uddf2e078fb2f716c"
+    }
+  ]
+}

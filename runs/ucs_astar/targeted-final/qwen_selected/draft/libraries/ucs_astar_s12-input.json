@@ -1,0 +1,75 @@
+{
+  "topic": "ucs astar: PriorityQueue, update, remove_min, asdict; ",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: PriorityQueue, update, remove_min, asdict; ",
+      "text": "241:         if old_priority is None or new_priority < old_priority:\n242:             self.priorities[state] = new_priority\n243:             heapq.heappush(self.heap, (new_priority, state))\n244:             return True\n245:         return False\n246: \n247:     def remove_min(self):\n248:         \"\"\"Return (state with minimum priority, priority) or (None, None) if empty.\"\"\"\n249:         while len(self.heap) > 0:\n250:             priority, state = heapq.heappop(self.heap)\n251:             if self.priorities[state] == self.DONE:\n252:                 # Outdated priority, skip\n253:                 continue\n254:             self.priorities[state] = self.DONE\n255:             return state, priority\n256: \n257:         # Nothing left...\n258:         return None, None\n259: \n260:     def asdict(self) -> dict[Any, float]:\n261:         \"\"\"Return the priorities without the DONE ones.\"\"\"\n262:         return dict((state, priority) for state, priority in self.priorities.items() if priority != self.DONE)\n263: \n264: \n265: def ucs_examples():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "CHAPTER 3\nSOLVING PROBLEMS BY SEARCHING\nfunction BEST-F IRST -S EARCH (problem, f ) returns a solution node or failure\nnode← NODE (STATE=problem.INITIAL )\nfrontier← a priority queue ordered by f , with node as an element\nreached← a lookup table, with one entry with key problem.INITIAL and value node\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nif problem.IS-G OAL(node.STATE) then return node\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif s is not in reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND (",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "while true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure, best.f\nalternative← the second-lowest f -value among successors\nresult, best.f← RBFS( problem, best, min( f limit, alternative))\nif result⁄= failure then return result, best.f\nFigure 3.22 The algorithm for recursive best-first search.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:244:             return True\nucs_astar.py:245:         return False\nucs_astar.py:247:     def remove_min(self):\nucs_astar.py:248:         \"\"\"Return (state with minimum priority, priority) or (None, None) if empty.\"\"\"\nucs_astar.py:260:     def asdict(self) -> dict[Any, float]:\nucs_astar.py:261:         \"\"\"Return the priorities without the DONE ones.\"\"\""
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue. Um, so this priority for each state in this priority queue in our frontier will represent like so far, what is the minimum cost path we found to get to this state?"
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 1363,
+      "text": "Okay. Um, and then next we'll go to C, because C again is, um, the minimum priority in our queue right now. Um, so we'll go from C. And then this is not an end state again. Um, and where can we go from C. Right. So C connects to A and B. But because those have been explored already we don't need to update anything like there we there is no path that would go back to A or B."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 943,
+      "text": "Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?"
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 980,
+      "text": "And then, um, not only do we need to keep track of that, we also want to keep track of how we got there."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 1357,
+      "text": "but we're uh, for C and D, we haven't fully explored them yet, so they're still in our frontier."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 1389,
+      "text": "Um and. Um okay okay."
+    }
+  ]
+}

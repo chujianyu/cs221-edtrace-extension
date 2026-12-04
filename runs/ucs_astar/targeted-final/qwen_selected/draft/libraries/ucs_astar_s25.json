@@ -1,0 +1,71 @@
+{
+  "input_hash": "d2f388eed80ad2d3e7e5f021ddd5abf3d4ab1bc63b833df770c5a6a2c4ec45ab",
+  "units_hash": "282eee0b47ae556ccf4b80fa56a28a58dc8fa225571c1b34c9ad3056f9635a67",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The future cost under a relaxed problem uses Manhattan distance, ignoring walls. This closed-form solution favors states closer to the goal by estimating minimum steps without constraints.",
+      "sources": [
+        "C:534-560",
+        "P:c0600,c0601,c0602,c0603"
+      ],
+      "generator_heading": "Relaxed Future Cost",
+      "id": "ucs_astar_s25:uc4b581ab993e2788"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A* modifies search by ordering nodes on past cost plus a heuristic estimate. This combines actual path cost with an admissible lower bound to guide exploration toward the goal.",
+      "sources": [
+        "P:c0364,c0365,c0366,c0367",
+        "L:c0368"
+      ],
+      "generator_heading": "A* Cost Modification",
+      "id": "ucs_astar_s25:u6686b0a1e8b6d90b"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail with cycles; UCS and A* address this by exploring states in order of increasing path cost, ensuring termination and optimality even when revisiting states is possible.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023"
+      ],
+      "generator_heading": "Handling Cycles",
+      "id": "ucs_astar_s25:u6fc5d9249f4bac05"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* explores by past cost plus heuristic, while UCS uses only past cost. In grid problems with perfect heuristics, A* offers no benefit over UCS as both yield identical paths.",
+      "sources": [
+        "C:534-560",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "generator_heading": "UCS vs A* Benefit",
+      "id": "ucs_astar_s25:ub6ab7bbb2caf41a5"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "If walls exist, the relaxed Manhattan distance heuristic is imperfect. While it guides search toward the goal, it does not guarantee the absolute shortest path in constrained environments.",
+      "sources": [
+        "C:534-560",
+        "P:c0614,c0615,c0616,c0617"
+      ],
+      "generator_heading": "Heuristic Imperfection",
+      "id": "ucs_astar_s25:uf1b79f6cbedffea3"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The frontier is a priority queue ordered by f(n). This data structure ensures nodes with lower estimated total costs are expanded first, maintaining the algorithm's optimality guarantees.",
+      "sources": [
+        "E:aima-p4-0",
+        "P:c0364,c0365,c0366,c0367"
+      ],
+      "generator_heading": "Priority Queue Frontier",
+      "id": "ucs_astar_s25:u4e3a9baba2b1e772"
+    }
+  ]
+}

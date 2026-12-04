@@ -1,0 +1,83 @@
+{
+  "input_hash": "8b319e71cf6103ded4027ef87b6daa357640318e60a7111afcca69d156327ffa",
+  "units_hash": "0cb6c5eb34e32faf943f895ca4fc417944c0202a8e492a9745c63c828e99fb7c",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A search problem defines reasoning tasks requiring pathfinding from an initial state to a goal, distinguishing exact algorithms like UCS from approximate methods like beam search.",
+      "sources": [
+        "C:7-40",
+        "P:c0024,c0025,c0026,c0027"
+      ],
+      "generator_heading": "Search Problem Definition",
+      "id": "ucs_astar_s01:u0c3765b7ad050286"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "UCS maintains a priority queue frontier ordered by non-decreasing past cost, ensuring the algorithm expands the lowest-cost path first to guarantee optimality.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "generator_heading": "Uniform Cost Search Frontier",
+      "id": "ucs_astar_s01:u19e4db21a095613a"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail on graphs with cycles; UCS and A* are exact algorithms designed to handle cycles while requiring non-negative edge costs.",
+      "sources": [
+        "C:7-40",
+        "L:c0088"
+      ],
+      "generator_heading": "Handling Cyclic Graphs",
+      "id": "ucs_astar_s01:u567a217474dde1c2"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is equivalent to UCS but modifies the priority metric by adding a heuristic estimate of future cost to guide the search direction.",
+      "sources": [
+        "C:7-40",
+        "P:c0326,c0327,c0328,c0329"
+      ],
+      "generator_heading": "A* vs. Uniform Cost Search",
+      "id": "ucs_astar_s01:u1e37834d6800ceae"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Both UCS and A* require non-negative costs to guarantee finding the minimum cost solution; negative costs violate the algorithm's fundamental assumptions.",
+      "sources": [
+        "C:7-40",
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "generator_heading": "Non-Negative Cost Assumption",
+      "id": "ucs_astar_s01:u447f1514fe399e53"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The frontier uses a priority queue to efficiently retrieve the state with the minimum accumulated cost, enabling the expansion of the most promising path.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0324,c0325,c0326,c0327"
+      ],
+      "generator_heading": "Priority Queue Data Structure",
+      "id": "ucs_astar_s01:ueca47b34661a4804"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A heuristic function estimates the future cost of a relaxed problem, allowing A* to incorporate domain knowledge to speed up the search process.",
+      "sources": [
+        "C:7-40",
+        "L:c0363"
+      ],
+      "generator_heading": "Heuristic Function Role",
+      "id": "ucs_astar_s01:uea2f08426f29d940"
+    }
+  ]
+}

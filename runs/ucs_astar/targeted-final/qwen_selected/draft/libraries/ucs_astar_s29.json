@@ -1,0 +1,85 @@
+{
+  "input_hash": "95266bad066af5aeabf9d26a53714ee9fa2b69ec8fe1b92480282cdbfe1cb5ac",
+  "units_hash": "abe7cf09a0e447d8d3cd8ade6719b9debb86ca870e85240ac687f2b0f6e1b869",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Relaxation modifies a problem by reducing action costs from infinity to finite values, such as removing walls. This creates a simpler problem where the optimal solution cost serves as a consistent heuristic for the original.",
+      "sources": [
+        "C:610-642",
+        "P:c0600,c0601,c0602,c0603",
+        "P:c0686,c0687,c0688,c0689"
+      ],
+      "generator_heading": "Relaxation Principle",
+      "id": "ucs_astar_s29:u51fb8556127af008"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The theorem proves that the future cost of a relaxed problem, h(s), satisfies h(s) ≤ Cost(s,a) + h(Succ(s,a)). This inequality ensures the heuristic is consistent, allowing A* to find optimal paths without re-expanding nodes.",
+      "sources": [
+        "C:610-642",
+        "P:c0686,c0687,c0688,c0689"
+      ],
+      "generator_heading": "Heuristic Consistency Proof",
+      "id": "ucs_astar_s29:u9e1c0fcb79cd25ab"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail to handle cycles effectively. Introducing Uniform Cost Search (UCS) and A* provides exact algorithms capable of managing cycles by exploring paths in order of accumulated cost rather than depth.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0364,c0365,c0366,c0367"
+      ],
+      "generator_heading": "Cycle Handling Motivation",
+      "id": "ucs_astar_s29:ubcfae90c0769a837"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is functionally equivalent to UCS but uses modified costs. Instead of exploring by past cost alone, A* explores by past cost plus a heuristic, effectively guiding the search toward the goal more efficiently.",
+      "sources": [
+        "P:c0364,c0365,c0366,c0367",
+        "L:c0368"
+      ],
+      "generator_heading": "A* vs UCS Relationship",
+      "id": "ucs_astar_s29:u20b4030ed1b9e41e"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The algorithm maintains a priority queue ordered by f(n) = g(n) + h(n). Nodes are popped based on this score, ensuring the most promising path is expanded next while maintaining the frontier's optimality guarantee.",
+      "sources": [
+        "E:aima-p4-0",
+        "P:c0364,c0365,c0366,c0367"
+      ],
+      "generator_heading": "Priority Queue Frontier",
+      "id": "ucs_astar_s29:uded9612acb2e7bc2"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While relaxing constraints reduces state space and enables closed-form solutions, a relaxed problem is not automatically easier to solve. Costs must be reduced in a structured way to ensure the resulting heuristic remains admissible and consistent.",
+      "sources": [
+        "C:610-642",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "generator_heading": "Relaxation Complexity Trade-off",
+      "id": "ucs_astar_s29:u101fd0394825e24d"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In the grid problem, removing all walls creates a relaxed version with a closed-form distance solution. This specific relaxation allows the algorithm to estimate future costs using simple formulas instead of complex pathfinding.",
+      "sources": [
+        "C:610-642",
+        "P:c0600,c0601,c0602,c0603",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "generator_heading": "Grid Wall Removal Example",
+      "id": "ucs_astar_s29:u8daa80531826c6a1"
+    }
+  ]
+}

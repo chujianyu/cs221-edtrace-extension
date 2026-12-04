@@ -1,0 +1,75 @@
+{
+  "input_hash": "ba45dfb0a1511f11a0c245c90b391c88ebe1091f5bcf899317661d04d6b9f141",
+  "units_hash": "605f129f62a5cf5c375ac395fef28afec8275978df8576414e68b82db3ced1e7",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The heuristic computes the future cost of a relaxed problem where ticket constraints are removed, solved via dynamic programming. This lower bound guides A* by ignoring the ticket limit, simplifying the state space to just locations.",
+      "sources": [
+        "C:557-581",
+        "P:c0638,c0639,c0640,c0641",
+        "P:c0644,c0645,c0646,c0647"
+      ],
+      "generator_heading": "Relaxed Problem Heuristic",
+      "id": "ucs_astar_s26:u80fee1d1fcf76873"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Including ticket counts in the state scales complexity by the number of tickets. Relaxing the constraint reduces states to just locations, trading constraint accuracy for significantly faster relaxed problem solving.",
+      "sources": [
+        "P:c0630,c0631,c0632,c0633",
+        "P:c0632,c0633,c0634,c0635",
+        "P:c0636,c0637,c0638,c0639"
+      ],
+      "generator_heading": "State Space Complexity",
+      "id": "ucs_astar_s26:ud293c0d48fdac47f"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "On the limited travel problem, UCS explores 23 states. A* using the relaxed heuristic explores fewer states by prioritizing paths with lower estimated total costs, avoiding exhaustive uniform cost exploration.",
+      "sources": [
+        "C:557-581",
+        "P:c0650,c0651,c0652,c0653"
+      ],
+      "generator_heading": "UCS vs. A* Efficiency",
+      "id": "ucs_astar_s26:u4aa451b925a6c8e2"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The heuristic maps a full state (location, tickets) to the cost of the relaxed state (location only). It retrieves precomputed future costs from the relaxed problem, assuming non-negative edge costs as required by Dijkstra's logic.",
+      "sources": [
+        "C:557-581",
+        "P:c0046,c0047,c0048,c0049",
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "generator_heading": "Heuristic Definition",
+      "id": "ucs_astar_s26:u943dd39358611002"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Exact algorithms like UCS struggle with complex state spaces involving constraints like limited tickets. Relaxing these constraints creates an easier subproblem whose solution provides an admissible estimate to guide the search.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0664,c0665,c0666,c0667"
+      ],
+      "generator_heading": "Handling Constraints",
+      "id": "ucs_astar_s26:u11474db4fcccd1f0"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "The graph includes states for locations 1 to 10 and ticket counts 0 to 3. Transitions allow walking (i to i+1) or taking a tram (i to 2i) only if tickets remain, creating a layered structure.",
+      "sources": [
+        "C:557-581",
+        "P:c0630,c0631,c0632,c0633"
+      ],
+      "generator_heading": "Limited Travel Graph",
+      "id": "ucs_astar_s26:u49abf66c1b1492d1"
+    }
+  ]
+}

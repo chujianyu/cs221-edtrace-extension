@@ -1,0 +1,71 @@
+{
+  "input_hash": "b9bbbfacf5ac9fa784b1cd53b6e3acd379bc98ecd5c78be0cf415c783666261b",
+  "units_hash": "142711a9e74bf724375e0d1efdba3cd10cb10a2013ee2c88586be9e685824ae3",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "This function extracts undirected edges from a solution path by iterating steps and adding frozensets of state pairs. It ensures edge direction independence, supporting bidirectional joins where paths meet at shared states.",
+      "sources": [
+        "C:778-802",
+        "E:aima-p6-240"
+      ],
+      "generator_heading": "solution_edges",
+      "id": "ucs_astar_s36:u7accc57f50fde3b0"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "This function defines CSS selectors to visually distinguish explored nodes, unexplored nodes, and past costs. It uses specific hex codes to shade explored states teal and gray out unexplored ones, aiding visual tracking of search progress.",
+      "sources": [
+        "C:778-802"
+      ],
+      "generator_heading": "ucs_stylesheet",
+      "id": "ucs_astar_s36:u654d83ee93417e30"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing search methods fail with cycles because they may loop indefinitely. UCS and A* are introduced as exact algorithms capable of handling cycles by systematically exploring states in non-decreasing order of path cost.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "L:c0326"
+      ],
+      "generator_heading": "cycle handling",
+      "id": "ucs_astar_s36:u1e5ed38f13b77fb8"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "UCS computes past costs from each state in non-decreasing order using a priority queue. This mechanism guarantees finding the minimum cost solution, provided all edge costs are non-negative.",
+      "sources": [
+        "P:c0322,c0323,c0324,c0325",
+        "L:c0326"
+      ],
+      "generator_heading": "uniform cost search",
+      "id": "ucs_astar_s36:u5d4af04aaf744d6c"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The guarantee of finding the minimum cost solution relies on the assumption that edge costs are non-negative. If negative costs exist, the algorithm's optimality proof fails, potentially missing the true shortest path.",
+      "sources": [
+        "P:c0322,c0323,c0324,c0325",
+        "L:c0326"
+      ],
+      "generator_heading": "non-negative costs",
+      "id": "ucs_astar_s36:u05576672b2314c5d"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Bidirectional search maintains two frontiers and reached tables to meet in the middle. Unlike standard UCS, it joins paths when one frontier reaches a state already reached by the other, potentially reducing search space.",
+      "sources": [
+        "E:aima-p6-160",
+        "E:aima-p6-240"
+      ],
+      "generator_heading": "bidirectional search",
+      "id": "ucs_astar_s36:ud75b286a5da2776f"
+    }
+  ]
+}

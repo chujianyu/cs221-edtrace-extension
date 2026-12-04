@@ -1,0 +1,147 @@
+{
+  "topic": "ucs astar: ucs_examples; Consider the following simple search problem. graph(draw_diamond_graph(problem)) Let's run UCS on this example.",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: ucs_examples; Consider the following simple search problem. graph(draw_diamond_graph(problem)) Let's run UCS on this example.",
+      "text": "262:         return dict((state, priority) for state, priority in self.priorities.items() if priority != self.DONE)\n263: \n264: \n265: def ucs_examples():\n266:     text(\"Consider the following simple search problem.\")\n267:     problem = DiamondSearchProblem()  # @stepover\n268:     graph(draw_diamond_graph(problem))  # @stepover\n269: \n270:     successors = problem.successors(\"A\")  # @inspect successors @stepover\n271: \n272:     text(\"Let's run UCS on this example.\")  # @clear successors\n273:     solution, num_explored = uniform_cost_search(problem)  # @inspect solution num_explored\n274:     graph(draw_diamond_graph(problem, solution=solution))  # @stepover\n275: \n276:     text(\"Let's consider another search problem:\")  # @clear solution\n277:     text(\"- States are points on a grid (start at S, end at E)\")\n278:     text(\"- Actions: up, down, left, right\")\n279:     text(\"- Cost: 1 for each action\")\n280:     problem = GridSearchProblem(  # @stepover\n281:         # 0 1 2 3 4\n282:         \" S . . . .\", # 0\n283:         \" # # # . #\", # 1\n284:         \" . . . . .\", # 2\n285:         \" . # # # #\", # 3\n286:         \" . . . . E\", # 4\n287:     )\n288:     graph(draw_grid_graph(problem))  # @stepover\n289: \n290:     state = problem.start_state()  # @inspect state @stepover\n291:     successors = problem.successors(state)  # @inspect successors @stepover\n292:     is_end = problem.is_end(state)  # @inspect is_end @stepover\n293: \n294:     text(\"Let's run UCS on this example.\")  # @clear state successors is_end\n295:     solution, num_explored = uniform_cost_search(problem)  # @inspect solution num_explored\n296:     graph(draw_grid_graph(problem, solution=solution))  # @stepover\n297: \n298:     text(\"Here is a much larger example where each pixel is a state:\")\n299:     video(\"images/ucs-pathfinding.mp4\", width=640)  # Video by TheSuboptimalGuy (used with permission)\n300: \n301: \n302: def ucs_correctness():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "7\nfunction RECURSIVE -B EST-F IRST -S EARCH ( problem) returns a solution or failure\nsolution, fvalue← RBFS( problem, NODE (problem.INITIAL ),∞)\nreturn solution\nfunction RBFS( problem, node, f limit ) returns a solution or failure, and a new f -cost limit\nif problem.IS-G OAL(node.STATE) then return node\nsuccessors← LIST (EXPAND (node))\nif successors is empty then return failure,∞\nfor each s in successors do // update f with value from previous search\ns.f← max(s.PATH-C OST + h(s), node.f ))\nwhile true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure,",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "while true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure, best.f\nalternative← the second-lowest f -value among successors\nresult, best.f← RBFS( problem, best, min( f limit, alternative))\nif result⁄= failure then return result, best.f\nFigure 3.22 The algorithm for recursive best-first search.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:265: def ucs_examples():\nucs_astar.py:266:     text(\"Consider the following simple search problem.\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 735,
+      "text": "So the only, um, so Dijkstra's algorithm or uniform cost search are, um, like equivalent. Um, and the key idea here is that we have to operate under the assumption that all costs are negative. So like all costs associated with these like edges are negative or non-negative. Um, and um, so this is an assumption we need to operate under."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 912,
+      "text": "I think it's easier to understand with like a more concrete example. Um, so we'll go back to this sort of diamond search problem. Um, I guess looking at the graph, it's like pretty obvious that you want to go from A to B to C to D. Um, so these are like cost one edges and the other two are cost 100. So how would you see us work. We'll start from a and the goal is to get to D."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue. Um, so this priority for each state in this priority queue in our frontier will represent like so far, what is the minimum cost path we found to get to this state?"
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 1531,
+      "text": "Okay. So, yeah, we found, um, like, this minimum cost path, um, successfully using UCS. Um, and I guess we can go over, like, another problem. Um, so for this problem, it'll also show up later when we talk about Astar. But this will be just like a simple grid search problem. Um, where, let's say, like, you have a start."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 1590,
+      "text": "Um, and where can you go? You can only go to the right. So, um, like each action is kind of like constrained in this one. And your end state, the goal is to get to the end here. And if you run UCS on this example, um, oh, okay. Um, you can run UCS on this example in the same way. So you kind of like start from your start state. Um, and then you can basically go to your next one and then update like sort of like the path,"
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 1657,
+      "text": "Okay. Um, yes. And you'll see that UX has explored, like, 17 states to get there. So that's, I think, all of them. Um, cool. And then a much larger example, sort of like of a grid search problem. Um, to visualize sort of how UX is running. Um, you can this is like basically starting from your start state at the bottom here."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 1931,
+      "text": "and kind of the sort of thing we want to show is that remember in uniform cost search where like popping like a state from our queue and moving that from the frontier to our explore set, the thing we want to show is that when we do that, when we move that state's from our frontier to the export set, then priority of S is equal to the past cost of S,"
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 2347,
+      "text": "Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles. Okay. Okay. Awesome. Um, and then, um, we'll talk about Astar. So, um, just to get some intuition of Astar. So this is essentially UCS."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 731,
+      "text": "Um, but yeah."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 759,
+      "text": "Um but we are able to handle if there are cycles."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 1007,
+      "text": "rather than just like getting the total cost at the end of your algorithm, which might not be as informative because you want the actual path."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 1927,
+      "text": "So we'll operate under that assumption. Um,"
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 1954,
+      "text": "which means that the priority, um, again, is the minimum cost to that state we found so far is actually the past cost."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 2341,
+      "text": "Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution."
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 2373,
+      "text": "Um, but we're trying to incorporate like as we discussed, like already there might be like we're kind of uniformly expanding from our initial state."
+    }
+  ]
+}

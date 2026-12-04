@@ -1,0 +1,141 @@
+{
+  "topic": "ucs astar: combining_heuristics, draw_ucs_graph, draw_diamond_graph, draw_grid_graph; ",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: combining_heuristics, draw_ucs_graph, draw_diamond_graph, draw_grid_graph; ",
+      "text": "654:     text(\"Proof:\")\n655:     text(r\"$h(s)$\")\n656:     text(r\"$= \\max(h_1(s), h_2(s))$ (definition of $h$)\")\n657:     text(r\"$\\le \\max(\\text{Cost}(s, a) + h_1(\\text{Succ}(s, a)), \\text{Cost}(s, a) + h_2(\\text{Succ}(s, a)))$ ($h_1$ and $h_2$ are consistent)\")\n658:     text(r\"$= \\text{Cost}(s, a) + \\max(h_1(\\text{Succ}(s, a)), h_2(\\text{Succ}(s, a)))$ (pull out the common term)\")\n659:     text(r\"$= \\text{Cost}(s, a) + h(\\text{Succ}(s, a))$ (definition of $h$)\")\n660:     text(r\"Therefore, $h$ is consistent.\")\n661: \n662: \n663: def draw_ucs_graph(problem: SearchProblem, frontier: \"PriorityQueue | None\" = None,\n664:                    backpointers: \"dict[Any, Backpointer] | None\" = None, solution: Solution | None = None) -> dict | None:\n665:     \"\"\"\n666:     Return the graph of `problem` (to show with `graph`), using the drawing function for its type.\n667:     If `frontier` and `backpointers` are given (in the middle of UCS), show which states are explored (shaded),\n668:     on the frontier (plain), or unexplored (gray), and the current past cost of the explored and frontier states.\n669:     If `solution` is given, highlight its path (in orange).\n670:     Return None if we don't know how to draw `problem` (which `graph` shows as nothing).\n671:     \"\"\"\n672:     if isinstance(problem, ModifiedSearchProblem):\n673:         # A*: draw the underlying problem (states and actions are the same; past costs are the modified ones)\n674:         return draw_ucs_graph(problem.problem, frontier, backpointers, solution)\n675:     if isinstance(problem, DiamondSearchProblem):\n676:         return draw_diamond_graph(problem, frontier, backpointers, solution)\n677:     if isinstance(problem, GridSearchProblem):\n678:         return draw_grid_graph(problem, frontier, backpointers, solution)\n679:     if isinstance(problem, LineSearchProblem):\n680:         return draw_line_graph(problem, frontier, backpointers, solution)\n681:     return None\n682: \n683: \n684: def draw_diamond_graph(problem: DiamondSearchProblem, frontier: \"PriorityQueue | None\" = None,\n685:                        backpointers: \"dict[Any, Backpointer] | None\" = None, solution: Solution | None = None) -> dict:\n686:     \"\"\"Return the graph of the diamond problem: undirected edges labeled with their costs (options as in `draw_ucs_graph`).\"\"\"\n687:     positions = {\"A\": (0, 70), \"B\": (110, 0), \"C\": (110, 140), \"D\": (220, 70)}\n688:     nodes = []\n689:     for state, (x, y) in positions.items():\n690:         nodes.append({\"id\": state, \"x\": x, \"y\": y, \"classes\": ucs_classes(problem, state, frontier)})\n691:         nodes.extend(past_cost_annotation(state, x, y, frontier, backpointers))\n692:     path = solution_edges(problem, solution)\n693:     # Each edge is listed in both directions, so draw it once (without arrows)\n694:     edges = [{\"source\": a, \"target\": b, \"label\": cost, \"classes\": \"path\" if frozenset((a, b)) in path else \"\"}\n695:              for a, neighbors in problem.graph.items() for b, cost in neighbors.items() if a < b]\n696:     return make_graph(nodes, edges, stylesheet=ucs_stylesheet(), width=320, height=220)\n697: \n698: \n699: def draw_grid_graph(problem: GridSearchProblem, frontier: \"PriorityQueue | None\" = None,\n700:                     backpointers: \"dict[Any, Backpointer] | None\" = None, solution: Solution | None = None) -> dict:\n701:     \"\"\"\n702:     Return the graph of a grid problem: a node for each open cell (S and E labeled), walls (#) as dark squares,\n703:     and an (undirected) edge between neighboring open cells (all costs are 1) (options as in `draw_ucs_graph`).\n704:     \"\"\"\n705:     spacing = 60\n706:     path = solution_edges(problem, solution)\n707:     nodes, edges = [], []\n708:     for r in range(problem.num_rows):\n709:         for c in range(problem.num_cols):\n710:             x, y = spacing * c, spacing * r\n711:             if not problem.is_valid((r, c)):\n712:                 nodes.append({\"id\": f\"wall-{r}-{c}\", \"label\": \"\", \"x\": x, \"y\": y, \"classes\": \"wall\"})\n713:                 continue\n714:             cell = problem.rows[r][c]\n715:             nodes.append({\"id\": (r, c), \"label\": cell if cell in \"SE\" else \"\", \"x\": x, \"y\": y, \"classes\": ucs_classes(problem, (r, c), frontier)})\n716:             nodes.extend(past_cost_annotation((r, c), x, y, frontier, backpointers))\n717:             # Each move is listed in both directions, so draw it once (to the right and down)\n718:             for step in problem.successors((r, c)):\n719:                 if step.action in (\"right\", \"down\"):\n720:                     edges.append({\"source\": (r, c), \"target\": step.state, \"classes\": \"path\" if frozenset(((r, c), step.state)) in path else \"\"})\n721:     stylesheet = ucs_stylesheet() + [\n722:         {\"selector\": \"node\", \"style\": {\"width\": 26, \"height\": 26}},\n723:         {\"selector\": \"node.annotation\", \"style\": {\"width\": 1, \"height\": 1}},\n724:         {\"selector\": \"node.wall\", \"style\": {\"shape\": \"rectangle\", \"width\": 40, \"height\": 40, \"background-color\": \"#666\", \"border-width\": 0, \"events\": \"no\"}},\n725:     ]\n726:     return make_graph(nodes, edges, stylesheet=stylesheet, width=spacing * problem.num_cols + 40, height=spacing * problem.num_rows + 40)\n727: \n728: \n729: def draw_line_graph(problem: LineSearchProblem, frontier: \"PriorityQueue | None\" = None,\n730:                     backpointers: \"dict[Any, Backpointer] | None\" = None, solution: Solution | None = None) -> dict:\n731:     \"\"\"Return the graph of the line problem: states in a row, with (undirected) edges between neighbors (options as in `draw_ucs_graph`).\"\"\"\n732:     spacing = 70\n733:     states = range(-3, 4)\n734:     path = solution_edges(problem, solution)\n735:     nodes, edges = [], []\n736:     for state in states:\n737:         x = spacing * (state + 3)\n738:         nodes.append({\"id\": state, \"x\": x, \"y\": 0, \"classes\": ucs_classes(problem, state, frontier)})\n739:         nodes.extend(past_cost_annotation(state, x, 0, frontier, backpointers))\n740:         # Each move is listed in both directions, so draw it once (to the right)\n741:         for step in problem.successors(state):\n742:             if step.action == \"right\":\n743:                 edges.append({\"source\": state, \"target\": step.state, \"label\": step.cost,\n744:                               \"classes\": \"path\" if frozenset((state, step.state)) in path else \"\"})\n745:     return make_graph(nodes, edges, stylesheet=ucs_stylesheet(), width=spacing * (len(states) - 1) + 80, height=110)\n746: \n747: \n748: def ucs_status(state: Any, frontier: \"PriorityQueue | None\") -> str:\n749:     \"\"\"Return whether `state` is explored, on the frontier, or unexplored (\"\" if not in the middle of UCS).\"\"\"\n750:     if frontier is None:\n751:         return \"\"\n752:     if state not in frontier.priorities:\n753:         return \"unexplored\"\n754:     return \"explored\" if frontier.priorities[state] == frontier.DONE else \"frontier\"\n755: \n756: \n757: def ucs_classes(problem: SearchProblem, state: Any, frontier: \"PriorityQueue | None\") -> str:\n758:     \"\"\"Return the classes of the node for `state`: whether it's an end state and its UCS status.\"\"\"\n759:     return \" \".join(c for c in [\"end\" if problem.is_end(state) else \"\", ucs_status(state, frontier)] if c)\n760: \n761: \n762: def past_cost_annotation(state: Any, x: float, y: float, frontier: \"PriorityQueue | None\",\n763:                          backpointers: \"dict[Any, Backpointer] | None\") -> list[dict]:\n764:     \"\"\"\n765:     Return a label (as a list of 0 or 1 nodes) with the current past cost of `state` (if explored or on the frontier):\n766:     the priority for frontier states, and the sum of the backpointer costs for explored states.\n767:     \"\"\"\n768:     status = ucs_status(state, frontier)\n769:     if status == \"frontier\":\n770:         cost = frontier.priorities[state]\n771:     elif status == \"explored\":\n772:         cost, s = 0, state\n773:         while s in backpointers:\n774:             cost += backpointers[s].cost\n775:             s = backpointers[s].prev_state\n776:     else:\n777:         return []\n778:     return [{\"id\": f\"{state}-cost\", \"label\": f\"{cost:g}\", \"x\": x + 22, \"y\": y - 22, \"classes\": \"annotation past-cost\"}]\n779: \n780: \n781: def solution_edges(problem: SearchProblem, solution: Solution | None) -> set[frozenset]:\n782:     \"\"\"Return the edges along the path of `solution` (in either direction, since edges are undirected).\"\"\"\n783:     edges = set()\n784:     if solution is not None:\n785:         state = problem.start_state()\n786:         for step in solution.steps:\n787:             edges.add(frozenset((state, step.state)))\n788:             state = step.state\n789:     return edges\n790: \n791: \n792: def ucs_stylesheet() -> list[dict]:\n793:     \"\"\"Styles for undirected search graphs, with explored states shaded, unexplored states gray, and past costs in teal.\"\"\"\n794:     return search_graph_stylesheet() + [\n795:         {\"selector\": \"edge\", \"style\": {\"target-arrow-shape\": \"none\"}},\n796:         {\"selector\": \"node.explored\", \"style\": {\"background-color\": \"#2a9d8f\", \"background-opacity\": 0.35}},  # Shaded\n797:         {\"selector\": \"node.unexplored\", \"style\": {\"border-color\": \"#bbb\", \"color\": \"#aaa\"}},  # Gray\n798:         {\"selector\": \"node.past-cost\", \"style\": {\"color\": \"#2a9d8f\"}},  # Past costs in teal\n799:     ]\n800: \n801: if __name__ == \"__main__\":\n802:     main()"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "-C OST-S EARCH ( problem) returns a solution node, or failure\nreturn BEST-F IRST -S EARCH (problem, PATH-C OST )\nFigure 3.9 Breadth-first search and uniform-cost search algorithms.\nfunction ITERATIVE -D EEPENING -S EARCH ( problem) returns a solution node or failure\nfor depth = 0 to∞ do\nresult← DEPTH -L IMITED -S EARCH ( problem, depth)\nif result⁄= cutoff then return result\nfunction DEPTH -L IMITED -S EARCH ( problem, l) returns a node or failure or cutoff\nfrontier← a LIFO queue (stack) with N ODE (problem.INITIAL ) as an element\nresult← failure\nwhile not IS-E MPTY (frontier) do",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:657:     text(r\"$\\le \\max(\\text{Cost}(s, a) + h_1(\\text{Succ}(s, a)), \\text{Cost}(s, a) + h_2(\\text{Succ}(s, a)))$ ($h_1$ and $h_2$ are consistent)\")\nucs_astar.py:658:     text(r\"$= \\text{Cost}(s, a) + \\max(h_1(\\text{Succ}(s, a)), h_2(\\text{Succ}(s, a)))$ (pull out the common term)\")\nucs_astar.py:663: def draw_ucs_graph(problem: SearchProblem, frontier: \"PriorityQueue | None\" = None,\nucs_astar.py:664:                    backpointers: \"dict[Any, Backpointer] | None\" = None, solution: Solution | None = None) -> dict | None:\nucs_astar.py:684: def draw_diamond_graph(problem: DiamondSearchProblem, frontier: \"PriorityQueue | None\" = None,\nucs_astar.py:685:                        backpointers: \"dict[Any, Backpointer] | None\" = None, solution: Solution | None = None) -> dict:\nucs_astar.py:699: def draw_grid_graph(problem: GridSearchProblem, frontier: \"PriorityQueue | None\" = None,\nucs_astar.py:700:                     backpointers: \"dict[Any, Backpointer] | None\" = None, solution: Solution | None = None) -> dict:\nucs_astar.py:729: def draw_line_graph(problem: LineSearchProblem, frontier: \"PriorityQueue | None\" = None,\nucs_astar.py:730:                     backpointers: \"dict[Any, Backpointer] | None\" = None, solution: Solution | None = None) -> dict:\nucs_astar.py:748: def ucs_status(state: Any, frontier: \"PriorityQueue | None\") -> str:\nucs_astar.py:749:     \"\"\"Return whether `state` is explored, on the frontier, or unexplored (\"\" if not in the middle of UCS).\"\"\"\nucs_astar.py:757: def ucs_classes(problem: SearchProblem, state: Any, frontier: \"PriorityQueue | None\") -> str:\nucs_astar.py:758:     \"\"\"Return the classes of the node for `state`: whether it's an end state and its UCS status.\"\"\"\nucs_astar.py:762: def past_cost_annotation(state: Any, x: float, y: float, frontier: \"PriorityQueue | None\",\nucs_astar.py:763:                          backpointers: \"dict[Any, Backpointer] | None\") -> list[dict]:\nucs_astar.py:781: def solution_edges(problem: SearchProblem, solution: Solution | None) -> set[frozenset]:\nucs_astar.py:782:     \"\"\"Return the edges along the path of `solution` (in either direction, since edges are undirected).\"\"\"\nucs_astar.py:792: def ucs_stylesheet() -> list[dict]:\nucs_astar.py:793:     \"\"\"Styles for undirected search graphs, with explored states shaded, unexplored states gray, and past costs in teal.\"\"\"\nucs_astar.py:801: if __name__ == \"__main__\":\nucs_astar.py:802:     main()"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 2323,
+      "text": "Um, cool. So just a summary of uniform cost search. Um, sort of like the goal is to compute the past costs from each state. And we do this in non-decreasing order. Um, and we use a Q to efficiently find the state with the lowest priority. Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 2585,
+      "text": "Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s, we'll explore, um, uh, like in order of past cost plus sort of this heuristic. Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 4750,
+      "text": "In our relaxed problems by like. Some ways to do this are like reducing the number of states, getting like a closed form solution. So like, um, like that grid problem where we're able to estimate distance using just like a formula. Um, and also thinking about how you can break like a harder problem into independent subproblems, as in like the eight puzzle example. Okay. Awesome. Um, maybe I'll just go through this really quick."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 4765,
+      "text": "Um, and also thinking about how you can break like a harder problem into independent subproblems, as in like the eight puzzle example. Okay. Awesome. Um, maybe I'll just go through this really quick. Maybe not the proof, but the idea is like we can come up with like a bunch of different, like, relaxations. There are different ways we can, like, um, like, remove constraints from our problem."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 4781,
+      "text": "Maybe not the proof, but the idea is like we can come up with like a bunch of different, like, relaxations. There are different ways we can, like, um, like, remove constraints from our problem. Um, and like the idea is that you can actually, like, combine these together. So if you have two consistent heuristics, then your you can define a heuristic that is just the max of the two of them."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4791,
+      "text": "Um, and like the idea is that you can actually, like, combine these together. So if you have two consistent heuristics, then your you can define a heuristic that is just the max of the two of them. And we can show that this is consistent. Just by like, following through with, like the inequalities, um, and showing."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4804,
+      "text": "And we can show that this is consistent. Just by like, following through with, like the inequalities, um, and showing. Yeah. I'll skip over this, but yeah, if you can show that you can basically combine heuristics together and that heuristic is still consistent. Okay. Awesome. Um, well, I guess in summary, um, we talked about UCS and Astar in this lecture."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 4814,
+      "text": "Yeah. I'll skip over this, but yeah, if you can show that you can basically combine heuristics together and that heuristic is still consistent. Okay. Awesome. Um, well, I guess in summary, um, we talked about UCS and Astar in this lecture. These are like two exact algorithms that we can solve, or we can use, um, to find the minimum cost, even if our graph has cycles. But we do require that, um, every edge has a non-negative cost."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 4833,
+      "text": "These are like two exact algorithms that we can solve, or we can use, um, to find the minimum cost, even if our graph has cycles. But we do require that, um, every edge has a non-negative cost. Um, and yeah, UX, we talked about how we are ordering states and kind of, uh, exploring them in order of increasing past cost and in like the general sense,"
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 4848,
+      "text": "Um, and yeah, UX, we talked about how we are ordering states and kind of, uh, exploring them in order of increasing past cost and in like the general sense, you can't really do better than UX if you don't have any sort of like heuristic or prior. and then a star. We kind of talked about how we're able to incorporate, um, sort of like knowledge of like art and state,"
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 2318,
+      "text": "Okay. Awesome."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 2347,
+      "text": "Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 2578,
+      "text": "Um, so we want to try to accurately estimate like the future cost from that state."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 2612,
+      "text": "So the modified cost is equal to the original cost plus."
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "topic": "ucs astar: astar; Proof: - A* explores paths in order of increasing modified cost. Notes:",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: astar; Proof: - A* explores paths in order of increasing modified cost. Notes:",
+      "text": "415:     text(r\"So UCS explores all states $s$ such that $\\text{PastCost}(s) \\le \\text{PastCost}(s_\\text{end})$.\")\n416: \n417:     text(\"**Proposition (efficiency)**: A* explores all states satisfying\")\n418:     text(r\"$\\text{PastCost}(s) \\le \\text{PastCost}(s_\\text{end}) - h(s)$.\")\n419:     text(\"We explore fewer states, and the larger $h(s)$ is, the fewer states we explore.\")\n420:     text(r\"Proof:\")\n421:     text(r\"- The modified cost from the start state to a state $s$ is $\\text{PastCost}(s) + h(s) - h(s_\\text{start})$.\")\n422:     text(r\"- The modified cost from the start state to an end state is $\\text{PastCost}(s_\\text{end}) + h(s_\\text{end}) - h(s_\\text{start})$.\")\n423:     text(r\"- A* explores paths in order of increasing modified cost.\")\n424:     text(r\"- Therefore, it only visits $s$ for which $\\text{PastCost}(s) + h(s) - h(s_\\text{start}) \\le \\text{PastCost}(s_\\text{end}) + h(s_\\text{end}) - h(s_\\text{start})$.\")\n425:     text(r\"- Recall that $h(s_\\text{end}) = 0$, cancel the $h(s_\\text{start})$, and the result follows.\")\n426: \n427:     text(\"Notes:\")\n428:     text(r\"- If $h(s) = 0$, then A* = UCS.\")\n429:     text(r\"- If $h(s) = \\text{FutureCost}(s)$, then A* explores only the states on a minimum cost path.\")\n430:     text(r\"- Usually $h(s)$ is somewhere in between.\")\n431: \n432:     text(r\"**Definition (admissibility)**: $h$ is admissible when $h(s) \\le \\text{FutureCost}(s)$ for all $s$.\")\n433:     text(r\"In other words: $h$ never overestimates the future cost.\")\n434:     text(\"Consistency implies admissibility.\")\n435: \n436: \n437: class LineSearchProblem(SearchProblem):"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "6 Chapter 3 Solving Problems by Searching\nfunction BIBF-S EARCH ( problemF , fF , problemB, fB) returns a solution node, or failure\nnodeF← NODE (problemF .INITIAL ) // Node for a start state\nnodeB← NODE (problemB.INITIAL ) // Node for a goal state\nfrontierF← a priority queue ordered by fF , with nodeF as an element\nfrontierB← a priority queue ordered by fB, with nodeB as an element\nreachedF← a lookup table, with one key nodeF .STATE and value nodeF\nreachedB← a lookup table, with one key nodeB.STATE and value nodeB\nsolution← failure\nwhile not TERMINATED (solution, frontierF ,",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:418:     text(r\"$\\text{PastCost}(s) \\le \\text{PastCost}(s_\\text{end}) - h(s)$.\")\nucs_astar.py:419:     text(\"We explore fewer states, and the larger $h(s)$ is, the fewer states we explore.\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue. Um, so this priority for each state in this priority queue in our frontier will represent like so far, what is the minimum cost path we found to get to this state?"
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 2602,
+      "text": "Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs. So the modified cost is equal to the original cost plus. Um, let's say you're going from like some state's to a successor state."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3824,
+      "text": "Yes. Therefore it is okay. Yes, exactly. Um, okay. Cool. Um, so yes, I guess I'll try to go a little bit faster. Um, through some of this proof, I might just kind of skip this, like actual proof, but, um, basically we wanted to just, like, talk about, like, efficiency, right?"
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3836,
+      "text": "Um, through some of this proof, I might just kind of skip this, like actual proof, but, um, basically we wanted to just, like, talk about, like, efficiency, right? Like how we don't want to just, like, explore, like, uniformly and like, um, we want to, like, more targeted search. And what a star says is that, like, we'll actually explore all states satisfying this equation."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 3844,
+      "text": "Like how we don't want to just, like, explore, like, uniformly and like, um, we want to, like, more targeted search. And what a star says is that, like, we'll actually explore all states satisfying this equation. So the path cost of s, uh, will explore a state's if it's less than or equal to the past cost, um, of your end state minus this heuristic. So the idea is that like if you're heuristic is like. Like large, then you can kind of prove or like you're exploring less states."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 3858,
+      "text": "So the path cost of s, uh, will explore a state's if it's less than or equal to the past cost, um, of your end state minus this heuristic. So the idea is that like if you're heuristic is like. Like large, then you can kind of prove or like you're exploring less states. Um, and if you're heuristics, maybe it's like not very good. You can't like prune like as many out of this and you have to explore more. So in the two extreme cases, I think I'll skip over this proof."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3876,
+      "text": "Um, and if you're heuristics, maybe it's like not very good. You can't like prune like as many out of this and you have to explore more. So in the two extreme cases, I think I'll skip over this proof. Um, basically, in the two extreme cases, if you're heuristic, if you don't have a heuristic, H of S is zero, then we have UCS. But if your heuristic is perfect at estimating the future cost, then you're just directly traversing the minimum cost path."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 3920,
+      "text": "Just talk about, like, how can you define, like a good heuristic? So so far, um. We've defined that we want our heuristic to be consistent for a star to be correct. And how do we choose this heuristic? Um, and the idea is, um, we'll introduce like sort of this like concept of relaxation. Um, and sort of what this means is, um,"
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 3964,
+      "text": "maybe like three examples of this to kind of understand what, like, like a relaxed problem really means. Um, but the idea is we'll define a relaxed problem of our original problem that's sort of like easier to solve. Um, and we make it easier by, let's say, like getting rid of some constraints that we care about. So like this is like a much easier problem. Um, and we compute the future cost of this relaxed problem."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 943,
+      "text": "Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?"
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 980,
+      "text": "And then, um, not only do we need to keep track of that, we also want to keep track of how we got there."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 2593,
+      "text": "we'll explore, um, uh, like in order of past cost plus sort of this heuristic."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 2623,
+      "text": "Plus the difference between the heuristics of the two, uh, the heuristic evaluated at that successor state minus the heuristic at your current state."
+    }
+  ]
+}

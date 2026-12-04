@@ -1,0 +1,75 @@
+{
+  "topic": "ucs astar: draw_grid_graph; ",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: draw_grid_graph; ",
+      "text": "696:     return make_graph(nodes, edges, stylesheet=ucs_stylesheet(), width=320, height=220)\n697: \n698: \n699: def draw_grid_graph(problem: GridSearchProblem, frontier: \"PriorityQueue | None\" = None,\n700:                     backpointers: \"dict[Any, Backpointer] | None\" = None, solution: Solution | None = None) -> dict:\n701:     \"\"\"\n702:     Return the graph of a grid problem: a node for each open cell (S and E labeled), walls (#) as dark squares,\n703:     and an (undirected) edge between neighboring open cells (all costs are 1) (options as in `draw_ucs_graph`).\n704:     \"\"\"\n705:     spacing = 60\n706:     path = solution_edges(problem, solution)\n707:     nodes, edges = [], []\n708:     for r in range(problem.num_rows):\n709:         for c in range(problem.num_cols):\n710:             x, y = spacing * c, spacing * r\n711:             if not problem.is_valid((r, c)):\n712:                 nodes.append({\"id\": f\"wall-{r}-{c}\", \"label\": \"\", \"x\": x, \"y\": y, \"classes\": \"wall\"})\n713:                 continue\n714:             cell = problem.rows[r][c]\n715:             nodes.append({\"id\": (r, c), \"label\": cell if cell in \"SE\" else \"\", \"x\": x, \"y\": y, \"classes\": ucs_classes(problem, (r, c), frontier)})\n716:             nodes.extend(past_cost_annotation((r, c), x, y, frontier, backpointers))\n717:             # Each move is listed in both directions, so draw it once (to the right and down)\n718:             for step in problem.successors((r, c)):\n719:                 if step.action in (\"right\", \"down\"):\n720:                     edges.append({\"source\": (r, c), \"target\": step.state, \"classes\": \"path\" if frozenset(((r, c), step.state)) in path else \"\"})\n721:     stylesheet = ucs_stylesheet() + [\n722:         {\"selector\": \"node\", \"style\": {\"width\": 26, \"height\": 26}},\n723:         {\"selector\": \"node.annotation\", \"style\": {\"width\": 1, \"height\": 1}},\n724:         {\"selector\": \"node.wall\", \"style\": {\"shape\": \"rectangle\", \"width\": 40, \"height\": 40, \"background-color\": \"#666\", \"border-width\": 0, \"events\": \"no\"}},\n725:     ]\n726:     return make_graph(nodes, edges, stylesheet=stylesheet, width=spacing * problem.num_cols + 40, height=spacing * problem.num_rows + 40)\n727: \n728: \n729: def draw_line_graph(problem: LineSearchProblem, frontier: \"PriorityQueue | None\" = None,"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "5\nfunction BREADTH -F IRST -S EARCH ( problem) returns a solution node or failure\nnode← NODE (problem.INITIAL )\nif problem.IS-G OAL(node.STATE) then return node\nfrontier← a FIFO queue, with node as an element\nreached←{ problem.INITIAL}\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif problem.IS-G OAL(s) then return child\nif s is not in reached then\nadd s to reached\nadd child to frontier\nreturn failure\nfunction UNIFORM -C OST-S EARCH ( problem) returns a solution node, or failure\nreturn BEST-F IRST -S EARCH (problem, PATH-C OST )",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:699: def draw_grid_graph(problem: GridSearchProblem, frontier: \"PriorityQueue | None\" = None,\nucs_astar.py:700:                     backpointers: \"dict[Any, Backpointer] | None\" = None, solution: Solution | None = None) -> dict:"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 2585,
+      "text": "Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s, we'll explore, um, uh, like in order of past cost plus sort of this heuristic. Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 2578,
+      "text": "Um, so we want to try to accurately estimate like the future cost from that state."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 2612,
+      "text": "So the modified cost is equal to the original cost plus."
+    }
+  ]
+}

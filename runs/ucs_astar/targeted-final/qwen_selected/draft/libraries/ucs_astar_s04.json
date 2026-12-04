@@ -1,0 +1,75 @@
+{
+  "input_hash": "714f602551ebc1ef7d3dd65c7b818ae2a30ae97e872a2446f11a34601275dd4f",
+  "units_hash": "de22df588b5a20021457d5a752a5c1533d599dc206bf5f25de1ca036e3eb6ac0",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "GridSearchProblem defines grid navigation by parsing rows into a matrix, locating the start state 'S', and validating coordinates against walls '#'. It encapsulates the problem structure for search algorithms.",
+      "sources": [
+        "C:82-110",
+        "O:ucs_astar_s04"
+      ],
+      "generator_heading": "GridSearchProblem",
+      "id": "ucs_astar_s04:u6ed83242e3d2c4a4"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The is_valid method checks if a coordinate tuple lies within grid bounds and avoids obstacles marked '#'. This invariant ensures the search algorithm only expands states representing physically possible locations.",
+      "sources": [
+        "C:82-110",
+        "O:ucs_astar_s04"
+      ],
+      "generator_heading": "is_valid",
+      "id": "ucs_astar_s04:u22df0e892f82f9a3"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail on graphs with cycles. UCS and A* solve this by operating under the assumption that all edge costs are non-negative, preventing infinite loops while finding optimal paths.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087",
+        "L:c0088"
+      ],
+      "generator_heading": "Cycle Handling",
+      "id": "ucs_astar_s04:u546f68a052a2a3e7"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* modifies UCS by adding a heuristic estimate to the path cost. While UCS explores strictly by past cost, A* explores by past cost plus heuristic, guiding the search toward the goal more efficiently.",
+      "sources": [
+        "P:c0364,c0365,c0366,c0367",
+        "L:c0363",
+        "L:c0368"
+      ],
+      "generator_heading": "A* vs UCS",
+      "id": "ucs_astar_s04:u4d599e2766431007"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS requires non-negative edge costs to guarantee correctness. If costs were negative, the algorithm could loop infinitely or fail, as it cannot support negative weights in its priority queue ordering.",
+      "sources": [
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0490,c0491,c0492,c0493",
+        "L:c0489"
+      ],
+      "generator_heading": "Non-negative Costs",
+      "id": "ucs_astar_s04:u5bcf989a68ad8f23"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The successors method generates valid moves (up, down, left, right) by checking is_valid for each neighbor. It constructs a list of Step objects containing the action, cost, and resulting state tuple.",
+      "sources": [
+        "C:82-110",
+        "O:ucs_astar_s04"
+      ],
+      "generator_heading": "Successor Generation",
+      "id": "ucs_astar_s04:uaa8440a5cf3a4f70"
+    }
+  ]
+}

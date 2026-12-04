@@ -1,0 +1,2087 @@
+{
+  "source": "/home/runner/work/_temp/explanations/ucs_astar/ucs_astar/qwen_selected/draft",
+  "source_artifact_hash": "c7e034c58bfa6e2fdb3aa7a3ea31e5fdf85e6fc238fe5178368f33179c5bff8e",
+  "budget_seconds": 300.0,
+  "api_cost_usd": 0,
+  "timed_out": false,
+  "errors": [
+    {
+      "phase": "repair_or_verify",
+      "error": "Verification must explicitly support AND resolve every proposed edit"
+    },
+    {
+      "phase": "repair_validation",
+      "unit": 91,
+      "error": "A no-op replacement cannot resolve a finding"
+    },
+    {
+      "phase": "repair_validation",
+      "unit": 171,
+      "error": "A no-op replacement cannot resolve a finding"
+    }
+  ],
+  "applied_unit_ids": [
+    "ucs_astar_s03:u4d1d5ea0b20bfb18"
+  ],
+  "changes": [
+    {
+      "unit_id": "ucs_astar_s03:u4d1d5ea0b20bfb18",
+      "action": "replace",
+      "before": {
+        "focus": "implementation",
+        "label": "Mechanism",
+        "text": "The __init__ method defines a state-to-state cost map where 'A' connects to 'B' (cost 1) and 'C' (cost 100). This asymmetric graph structure creates a diamond topology to test pathfinding efficiency.",
+        "sources": [
+          "C:58-85"
+        ],
+        "generator_heading": "DiamondSearchProblem Graph Structure",
+        "id": "ucs_astar_s03:u4d1d5ea0b20bfb18"
+      },
+      "after": {
+        "focus": "implementation",
+        "label": "Mechanism",
+        "text": "The __init__ method defines a symmetric cost map where 'A' connects to 'B' (cost 1) and 'C' (cost 100). This structure creates a diamond topology to test pathfinding efficiency.",
+        "sources": [
+          "C:58-85"
+        ],
+        "generator_heading": "DiamondSearchProblem Graph Structure",
+        "id": "ucs_astar_s03:u4d1d5ea0b20bfb18"
+      }
+    }
+  ],
+  "verification": [
+    {
+      "unit": 15,
+      "supported": true,
+      "resolved": true,
+      "reason": "Edit correctly aligns text with symmetric code (A->B=1, B->A=1) and fixes precision error."
+    },
+    {
+      "unit": 25,
+      "supported": false,
+      "resolved": false,
+      "reason": "Edit fails to correct 'negative' to 'non-negative' and does not fix missing 'down' direction."
+    }
+  ],
+  "source_checked_core_unit_ids": [],
+  "target_review_scope": "Model packets show representative target examples; unit checks do not certify relevance for every binding.",
+  "repair_implementation": "21012ecc1fc5891a870cc6ce57fe7e483ff8706e142395bbf20a38a02faeb238",
+  "limit": "Model review is an automatic proxy, not a proof of semantic correctness.",
+  "audit_retries": [
+    {
+      "error": "Audit must explicitly check exactly the requested units",
+      "units": 1
+    }
+  ],
+  "model_reviewed_unit_ids": [
+    "ucs_astar_s00:ue5495432d93295e6",
+    "ucs_astar_s00:u3c00ea60740e0fc4",
+    "ucs_astar_s00:u4d4e3f06c6a2ec3d",
+    "ucs_astar_s00:u33cd8efc3fc683a2",
+    "ucs_astar_s01:u0c3765b7ad050286",
+    "ucs_astar_s01:u19e4db21a095613a",
+    "ucs_astar_s01:u567a217474dde1c2",
+    "ucs_astar_s01:u1e37834d6800ceae",
+    "ucs_astar_s01:u447f1514fe399e53",
+    "ucs_astar_s01:uea2f08426f29d940",
+    "ucs_astar_s02:u77601fa6a481bf4a",
+    "ucs_astar_s02:uf629750a2d6c3667",
+    "ucs_astar_s02:uf7478e9f01c09159",
+    "ucs_astar_s02:u3c3fd4d3a7bc1469",
+    "ucs_astar_s02:ua99a449e12bba9db",
+    "ucs_astar_s03:u4d1d5ea0b20bfb18",
+    "ucs_astar_s03:u420bced761d95625",
+    "ucs_astar_s03:u4b2dda9281f49393",
+    "ucs_astar_s03:u2ff1acbfb04c7c47",
+    "ucs_astar_s03:ue1444f63dc7c02b8",
+    "ucs_astar_s03:u4a2af474bce5c393",
+    "ucs_astar_s04:u6ed83242e3d2c4a4",
+    "ucs_astar_s04:u22df0e892f82f9a3",
+    "ucs_astar_s04:u4d599e2766431007",
+    "ucs_astar_s04:uaa8440a5cf3a4f70",
+    "ucs_astar_s05:ua3c3d54c5272aaf9",
+    "ucs_astar_s05:u56a34df5f57f595e",
+    "ucs_astar_s05:ucdd43f42c7c16fe5",
+    "ucs_astar_s05:u795e85045d0f3837",
+    "ucs_astar_s06:u256ea1634ebd35f6",
+    "ucs_astar_s06:uc7b244f88d3049da",
+    "ucs_astar_s06:ue292501aac69147f",
+    "ucs_astar_s06:u51250c17c30a3e8f",
+    "ucs_astar_s06:u37b9c29f18c8914b",
+    "ucs_astar_s06:u3b94dc1b5c798041",
+    "ucs_astar_s07:uafd7944ade99a992",
+    "ucs_astar_s07:u14d1fa83081812f2",
+    "ucs_astar_s07:u08d39a1f3e7bf6c7",
+    "ucs_astar_s07:uc4d06abb206140d9",
+    "ucs_astar_s07:uc5dc0723ad1efcb0",
+    "ucs_astar_s07:u698ff621276a0ea8",
+    "ucs_astar_s08:uf39ff6ba4288f9e7",
+    "ucs_astar_s08:u0403e39629246290",
+    "ucs_astar_s08:u0f452351b3c65767",
+    "ucs_astar_s09:ua4f464fe4625ad33",
+    "ucs_astar_s09:ua51b761d31833e4d",
+    "ucs_astar_s09:u8f27efb0406cf5dd",
+    "ucs_astar_s09:u1869557e0ce3e6d0",
+    "ucs_astar_s09:udd10297732479f8f",
+    "ucs_astar_s10:u4cfe78047f010efa",
+    "ucs_astar_s10:ucf271ea0e41964b6",
+    "ucs_astar_s10:u55e2d4a3ae051887",
+    "ucs_astar_s10:uc8485b23f42ae71a",
+    "ucs_astar_s10:uabce3d9b2edced73",
+    "ucs_astar_s10:u0e4a2888bb92cddf",
+    "ucs_astar_s11:ue4bd2c2125837165",
+    "ucs_astar_s11:uc162c8789cec3964",
+    "ucs_astar_s11:u988c8f969c2641a1",
+    "ucs_astar_s11:u2624a9a27c321019",
+    "ucs_astar_s11:u4e7f0f642e496f2e",
+    "ucs_astar_s11:u7224d3bf4d673bf1",
+    "ucs_astar_s12:u724fe1571e0ba0a7",
+    "ucs_astar_s12:u25d483bab371cfb1",
+    "ucs_astar_s12:u64f34e43e017aa68",
+    "ucs_astar_s12:ud10dbc972e86b58c",
+    "ucs_astar_s12:ub02f26a68dc958f1",
+    "ucs_astar_s13:u2194dd0c1c3b6d2a",
+    "ucs_astar_s13:uf8bfcc8ba1089e20",
+    "ucs_astar_s13:u03c0cfdc7b39abdf",
+    "ucs_astar_s13:u2504ff4791a450a5",
+    "ucs_astar_s13:u47875482bab5c59c",
+    "ucs_astar_s13:ud5d1d60fa492f0aa",
+    "ucs_astar_s13:u518decaeea21a95b",
+    "ucs_astar_s14:u50e3a252540bd46e",
+    "ucs_astar_s14:uf025ad816dcbe362",
+    "ucs_astar_s14:uca878e2a8cc007a7",
+    "ucs_astar_s14:ufc9645f6c9abb81c",
+    "ucs_astar_s14:u6aa524ef938cb962",
+    "ucs_astar_s15:ucab9a1500f80feed",
+    "ucs_astar_s15:u4f531c5eb9ea4566",
+    "ucs_astar_s15:uc1c9f3e8eb8b9d51",
+    "ucs_astar_s15:ub00e50852ca954b5",
+    "ucs_astar_s15:u8535038aa79a0463",
+    "ucs_astar_s15:u1fadfacbd95d005c",
+    "ucs_astar_s16:ub963c0ce2079b518",
+    "ucs_astar_s16:u1b4e503252578dfc",
+    "ucs_astar_s16:u05ad2d6280f25143",
+    "ucs_astar_s16:u6f79a286ede6ac74",
+    "ucs_astar_s16:ufa3ef339dc867ec6",
+    "ucs_astar_s16:u2846daf943d5d25d",
+    "ucs_astar_s17:uf9abe506a1c83051",
+    "ucs_astar_s17:u5d91ddb5278c6157",
+    "ucs_astar_s17:u87e61d099bae904a",
+    "ucs_astar_s17:u8474c0e7c1842831",
+    "ucs_astar_s17:u997ed07ee6d74f88",
+    "ucs_astar_s18:u3f3a13cc32623491",
+    "ucs_astar_s18:u6b44a97370a3eb98",
+    "ucs_astar_s18:u166e12edbc886665",
+    "ucs_astar_s18:u9fb2abf62e9c523c",
+    "ucs_astar_s18:u2217b32b116bcb46",
+    "ucs_astar_s18:ube40914ec6c5a523",
+    "ucs_astar_s19:u3938aed367df44e4",
+    "ucs_astar_s19:udf8ce37cb5e1d1cb",
+    "ucs_astar_s19:ub74268016fcfbc6b",
+    "ucs_astar_s19:ue1ffc98f41df42eb",
+    "ucs_astar_s19:ufff84fc259cd0535",
+    "ucs_astar_s19:ue93d8e226e8eee49",
+    "ucs_astar_s20:u0de48da120cdd9fd",
+    "ucs_astar_s20:uff82e9d40e55bbb4",
+    "ucs_astar_s20:u03a70e35a74c7437",
+    "ucs_astar_s20:u0a40b414d44ccafe",
+    "ucs_astar_s21:u4998c7d6156d485c",
+    "ucs_astar_s21:u57070c661b4e15c2",
+    "ucs_astar_s21:u009f1ee58e7b44b8",
+    "ucs_astar_s21:ub9886d43a4bdcb10",
+    "ucs_astar_s21:ud05e003d6707c3bc",
+    "ucs_astar_s22:ud92d965de1428a76",
+    "ucs_astar_s22:u94b08f794def98ae",
+    "ucs_astar_s22:u2e7a0169108c3cc8",
+    "ucs_astar_s22:ua1abbe81afdd1869",
+    "ucs_astar_s22:u37e7e18c276f1a0b",
+    "ucs_astar_s22:ua372dea3dd7fd8d9",
+    "ucs_astar_s23:u0e3de2702559cea7",
+    "ucs_astar_s23:ub6dcfbc99a81d751",
+    "ucs_astar_s23:udaa71ea158e7a4ca",
+    "ucs_astar_s23:u455df2abca6b61cd",
+    "ucs_astar_s23:u8a858d190f4c0963",
+    "ucs_astar_s23:u87a058726795c720",
+    "ucs_astar_s24:ued3e1635d895723b",
+    "ucs_astar_s24:u1a0cdee1518da8ee",
+    "ucs_astar_s24:u491b581e2856d7e8",
+    "ucs_astar_s24:u2c312ff593637d8f",
+    "ucs_astar_s24:u74ae60f8a7c0a3f4",
+    "ucs_astar_s24:u2119355f0b49197c",
+    "ucs_astar_s24:u8cc4f637cc784acc",
+    "ucs_astar_s25:uc4b581ab993e2788",
+    "ucs_astar_s25:u6686b0a1e8b6d90b",
+    "ucs_astar_s25:u6fc5d9249f4bac05",
+    "ucs_astar_s25:ub6ab7bbb2caf41a5",
+    "ucs_astar_s25:uf1b79f6cbedffea3",
+    "ucs_astar_s26:u80fee1d1fcf76873",
+    "ucs_astar_s26:ud293c0d48fdac47f",
+    "ucs_astar_s26:u4aa451b925a6c8e2",
+    "ucs_astar_s26:u943dd39358611002",
+    "ucs_astar_s26:u11474db4fcccd1f0",
+    "ucs_astar_s26:u49abf66c1b1492d1",
+    "ucs_astar_s27:u85b4b5a6155c460b",
+    "ucs_astar_s27:u6e6dabc0e9195a4d",
+    "ucs_astar_s27:ubc1ce46d5128ee5a",
+    "ucs_astar_s27:ufeb60c1aa1e5a07f",
+    "ucs_astar_s27:ud0e287d0cdeecdca",
+    "ucs_astar_s27:u92f7c6eacc668d3d",
+    "ucs_astar_s28:u4c0ee3ea4c21f035",
+    "ucs_astar_s28:u513403a4150a7ade",
+    "ucs_astar_s28:u4b34d4f3edad7570",
+    "ucs_astar_s28:u343caa66fa6891c8",
+    "ucs_astar_s28:ua9facec5d6e4ef38",
+    "ucs_astar_s28:ue3157a86596e9eef",
+    "ucs_astar_s29:u51fb8556127af008",
+    "ucs_astar_s29:u9e1c0fcb79cd25ab",
+    "ucs_astar_s29:ubcfae90c0769a837",
+    "ucs_astar_s29:u20b4030ed1b9e41e",
+    "ucs_astar_s29:uded9612acb2e7bc2",
+    "ucs_astar_s29:u101fd0394825e24d",
+    "ucs_astar_s29:u8daa80531826c6a1",
+    "ucs_astar_s30:ubf432c961b04ad4e",
+    "ucs_astar_s30:u45d7d1605446a595",
+    "ucs_astar_s30:ue7fabe55c84718af",
+    "ucs_astar_s31:uf14a556d1d57e26c",
+    "ucs_astar_s31:uf9bec44803d5263a",
+    "ucs_astar_s31:u4f01ebeda2c70570",
+    "ucs_astar_s31:ub1e0698f4668ff72",
+    "ucs_astar_s31:uac09eab77ec41e6f",
+    "ucs_astar_s32:u8a7c0c2eacf149f2",
+    "ucs_astar_s32:u1e64138be2c8f257",
+    "ucs_astar_s32:uf2a373a4632f6a38",
+    "ucs_astar_s32:ueabce2a943229d3e",
+    "ucs_astar_s32:ub2cc522ecb59b217",
+    "ucs_astar_s33:u5abcb336bbdd7d6f",
+    "ucs_astar_s33:u849c67b053cf1f10",
+    "ucs_astar_s33:ue70acf383ba15fa1",
+    "ucs_astar_s33:uecdc9736c975fbc9",
+    "ucs_astar_s33:ue3c45add3ecc8325",
+    "ucs_astar_s33:u9eec82ea6789bf8f",
+    "ucs_astar_s34:u8625ca76d248be98",
+    "ucs_astar_s34:u28d4fe6e85636073",
+    "ucs_astar_s34:u03822b6c36cadea1",
+    "ucs_astar_s34:u40b2b613344b0282",
+    "ucs_astar_s34:u77ae254aa9739a42",
+    "ucs_astar_s34:uc4eca9bc34ae4823",
+    "ucs_astar_s34:u6b4ba965c0d9fd0c",
+    "ucs_astar_s35:u7833125e5d14466e",
+    "ucs_astar_s35:ua82936049bfe17c3",
+    "ucs_astar_s35:u1124dd846991c8bc",
+    "ucs_astar_s35:u677016963005a991",
+    "ucs_astar_s35:u88e773d9ca2fb920",
+    "ucs_astar_s36:u7accc57f50fde3b0",
+    "ucs_astar_s36:u654d83ee93417e30",
+    "ucs_astar_s36:u1e5ed38f13b77fb8",
+    "ucs_astar_s36:u5d4af04aaf744d6c",
+    "ucs_astar_s36:u05576672b2314c5d",
+    "ucs_astar_s36:ud75b286a5da2776f"
+  ],
+  "findings": [
+    {
+      "unit": 15,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Unit claims asymmetric graph creates diamond topology, but source code shows symmetric costs (A->B=1, B->A=1).",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s03:u4d1d5ea0b20bfb18",
+      "source_ids": [
+        "C:58-85"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 15,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit states 'A' connects to 'B' (cost 1) and 'C' (cost 100), but source code shows 'A' connects to 'C' (cost 100) and 'B' (cost 1).",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s03:u4d1d5ea0b20bfb18",
+      "source_ids": [
+        "C:58-85"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 18,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims A* explores by 'past cost plus heuristic', but source code for DiamondSearchProblem lacks a heuristic function.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s03:u2ff1acbfb04c7c47",
+      "source_ids": [
+        "C:58-85"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 25,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Source text claims 'all costs are negative', but code (lines 109,111,113,115) explicitly uses cost=1 (positive).",
+      "sources": [
+        1
+      ],
+      "unit_id": "ucs_astar_s05:ua3c3d54c5272aaf9",
+      "source_ids": [
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 25,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit text lists 'up, down, left, right' but code (lines 108-115) only checks down, up, right, left in that order; 'down' is missing from unit text.",
+      "sources": [
+        1
+      ],
+      "unit_id": "ucs_astar_s05:ua3c3d54c5272aaf9",
+      "source_ids": [
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 27,
+      "category": "unsupported",
+      "severity": "medium",
+      "reason": "Claims existing methods fail to handle cycles without evidence in source code or lecture transcript provided.",
+      "sources": [
+        0,
+        2
+      ],
+      "unit_id": "ucs_astar_s05:ucdd43f42c7c16fe5",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "L:c0088"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 28,
+      "category": "unsupported",
+      "severity": "medium",
+      "reason": "States UCS is equivalent to Dijkstra's algorithm without citing the specific equivalence condition (non-negative edge costs) in the source.",
+      "sources": [
+        0,
+        1
+      ],
+      "unit_id": "ucs_astar_s05:u795e85045d0f3837",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 44,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Claim 'minimum cost to reach any state is known' is imprecise; priority equals cost of path to frontier, not necessarily optimal cost until expanded.",
+      "sources": [
+        1
+      ],
+      "unit_id": "ucs_astar_s09:ua4f464fe4625ad33",
+      "source_ids": [
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 46,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Claim UCS handles cycles by prioritizing paths is incomplete; it handles cycles only because non-negative costs prevent infinite loops, not just by prioritization.",
+      "sources": [
+        5,
+        8
+      ],
+      "unit_id": "ucs_astar_s09:u8f27efb0406cf5dd",
+      "source_ids": [
+        "L:c0088",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 47,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Claim 'all costs are negative' contradicts source code and lecture requiring non-negative edge weights for correctness.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s09:u1869557e0ce3e6d0",
+      "source_ids": [
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 56,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Text claims 'pushes a tuple' but code pushes (priority, state). Tuple is correct but phrasing implies single tuple per push without context of heap structure.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:uc162c8789cec3964",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 59,
+      "category": "unsupported",
+      "severity": "low",
+      "reason": "Claim DONE is sentinel for 'processed states' is unsupported; code only sets DONE in init, no logic shows it marks processed states.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:u4e7f0f642e496f2e",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 60,
+      "category": "precision",
+      "severity": "low",
+      "reason": "Text says 'replace the old entry' but code pushes new entry to heap; old entry remains until popped, not replaced in heap.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:u7224d3bf4d673bf1",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 55,
+      "category": "repetition",
+      "severity": "low",
+      "reason": "Repeats target ucs_astar.py:232 and ucs_astar.py:243 already listed in units 0, 1, 4, 5 without new explanatory value.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:ue4bd2c2125837165",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 57,
+      "category": "repetition",
+      "severity": "low",
+      "reason": "Repeats targets ucs_astar.py:227, ucs_astar.py:230, ucs_astar.py:232, ucs_astar.py:236, ucs_astar.py:239, ucs_astar.py:243 already in units 0, 1, 3, 5.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:u988c8f969c2641a1",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 58,
+      "category": "precision",
+      "severity": "low",
+      "reason": "Contrast mentions 'LIFO stack' but code uses heapq (min-heap); while conceptually different, code doesn't explicitly show stack usage.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:u2624a9a27c321019",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 91,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Claim that consistent heuristics ensure non-negative modified costs is only true if h(goal)=0. Source evidence shows h(s_end)=0 is a required condition, not an automatic property of all consistent heuristics.",
+      "sources": [
+        9,
+        10
+      ],
+      "unit_id": "ucs_astar_s17:u5d91ddb5278c6157",
+      "source_ids": [
+        "P:c0496,c0497,c0498,c0499",
+        "P:c0504,c0505,c0506,c0507"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 92,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "States arbitrary heuristics violate UCS requirements. Evidence shows only heuristics failing the triangle inequality or h(goal)!=0 cause negative costs; not all arbitrary heuristics do.",
+      "sources": [
+        8
+      ],
+      "unit_id": "ucs_astar_s17:u87e61d099bae904a",
+      "source_ids": [
+        "P:c0488,c0489,c0490,c0491"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 150,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims 'pre-computing' heuristic, but source code (593) explicitly runs UCS dynamically on the reversed problem.",
+      "sources": [
+        8
+      ],
+      "unit_id": "ucs_astar_s27:ud0e287d0cdeecdca",
+      "source_ids": [
+        "C:577-601"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 148,
+      "category": "unsupported",
+      "severity": "medium",
+      "reason": "Unit claims standard methods struggle with cycles, but source (2, 4) states UCS/A* handle cycles if costs are non-negative.",
+      "sources": [
+        2,
+        4
+      ],
+      "unit_id": "ucs_astar_s27:ubc1ce46d5128ee5a",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 149,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims 'upfront cost' for heuristic, but source (593) shows dynamic computation during execution.",
+      "sources": [
+        8
+      ],
+      "unit_id": "ucs_astar_s27:ufeb60c1aa1e5a07f",
+      "source_ids": [
+        "C:577-601"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 164,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims 'removing all walls' creates a relaxed version, but source evidence (index 4) lists 'Free tram' and 'Tiles can overlap' as other examples, implying removal of walls is just one specific case, not the sole definition.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s29:u8daa80531826c6a1",
+      "source_ids": [
+        "C:610-642"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 171,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Source states assumption is 'non-negative', unit claims 'negative'.",
+      "sources": [
+        5
+      ],
+      "unit_id": "ucs_astar_s31:ub1e0698f4668ff72",
+      "source_ids": [
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 171,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims UCS 'cannot support' negative weights; source says 'can't run' due to algorithm logic, not inherent support.",
+      "sources": [
+        9
+      ],
+      "unit_id": "ucs_astar_s31:ub1e0698f4668ff72",
+      "source_ids": [
+        "P:c0490,c0491,c0492,c0493"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 190,
+      "category": "unsupported",
+      "severity": "medium",
+      "reason": "Claims optimality without explicitly stating the non-negative cost constraint in the text, though it exists in evidence.",
+      "sources": [
+        2,
+        3
+      ],
+      "unit_id": "ucs_astar_s34:u6b4ba965c0d9fd0c",
+      "source_ids": [
+        "P:c0322,c0323,c0324,c0325",
+        "L:c0326"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 190,
+      "category": "precision",
+      "severity": "low",
+      "reason": "States 'global minimum' without clarifying it applies only to paths from the initial state.",
+      "sources": [
+        0
+      ],
+      "unit_id": "ucs_astar_s34:u6b4ba965c0d9fd0c",
+      "source_ids": [
+        "E:aima-p6-240"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 196,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Source code shows state is updated after adding edge, but text implies iteration over steps without clarifying state tracking logic.",
+      "sources": [
+        0
+      ],
+      "unit_id": "ucs_astar_s36:u7accc57f50fde3b0",
+      "source_ids": [
+        "E:aima-p6-240"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 201,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Text claims bidirectional search 'maintains two frontiers' but source code snippet only shows one frontier loop structure.",
+      "sources": [
+        0,
+        5
+      ],
+      "unit_id": "ucs_astar_s36:ud75b286a5da2776f",
+      "source_ids": [
+        "E:aima-p6-240",
+        "E:aima-p6-160"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 199,
+      "category": "unsupported",
+      "severity": "low",
+      "reason": "Claim about non-decreasing order guarantee lacks explicit mention of priority queue usage in provided source snippet.",
+      "sources": [
+        2
+      ],
+      "unit_id": "ucs_astar_s36:u5d4af04aaf744d6c",
+      "source_ids": [
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 200,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Text states optimality proof fails with negative costs, but source code has no validation for non-negative edge costs.",
+      "sources": [
+        2,
+        3
+      ],
+      "unit_id": "ucs_astar_s36:u05576672b2314c5d",
+      "source_ids": [
+        "P:c0322,c0323,c0324,c0325",
+        "L:c0326"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 198,
+      "category": "repetition",
+      "severity": "low",
+      "reason": "Unit 3 repeats cycle handling explanation already covered in Unit 2 without adding new context.",
+      "sources": [
+        1,
+        3
+      ],
+      "unit_id": "ucs_astar_s36:u1e5ed38f13b77fb8",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "L:c0326"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 197,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "CSS selector definitions lack explicit mention of how styles are applied to graph nodes in source code.",
+      "sources": [
+        1
+      ],
+      "unit_id": "ucs_astar_s36:u654d83ee93417e30",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 196,
+      "category": "precision",
+      "severity": "low",
+      "reason": "Text mentions bidirectional joins but source code only shows undirected edge extraction logic.",
+      "sources": [
+        0
+      ],
+      "unit_id": "ucs_astar_s36:u7accc57f50fde3b0",
+      "source_ids": [
+        "E:aima-p6-240"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 199,
+      "category": "unsupported",
+      "severity": "low",
+      "reason": "Claim about minimum cost solution guarantee lacks explicit reference to Dijkstra's algorithm equivalence in source.",
+      "sources": [
+        1,
+        4
+      ],
+      "unit_id": "ucs_astar_s36:u5d4af04aaf744d6c",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "C:778-802"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    }
+  ],
+  "open_findings": [
+    {
+      "unit": 18,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims A* explores by 'past cost plus heuristic', but source code for DiamondSearchProblem lacks a heuristic function.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s03:u2ff1acbfb04c7c47",
+      "source_ids": [
+        "C:58-85"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 25,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Source text claims 'all costs are negative', but code (lines 109,111,113,115) explicitly uses cost=1 (positive).",
+      "sources": [
+        1
+      ],
+      "unit_id": "ucs_astar_s05:ua3c3d54c5272aaf9",
+      "source_ids": [
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 25,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit text lists 'up, down, left, right' but code (lines 108-115) only checks down, up, right, left in that order; 'down' is missing from unit text.",
+      "sources": [
+        1
+      ],
+      "unit_id": "ucs_astar_s05:ua3c3d54c5272aaf9",
+      "source_ids": [
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 27,
+      "category": "unsupported",
+      "severity": "medium",
+      "reason": "Claims existing methods fail to handle cycles without evidence in source code or lecture transcript provided.",
+      "sources": [
+        0,
+        2
+      ],
+      "unit_id": "ucs_astar_s05:ucdd43f42c7c16fe5",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "L:c0088"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 28,
+      "category": "unsupported",
+      "severity": "medium",
+      "reason": "States UCS is equivalent to Dijkstra's algorithm without citing the specific equivalence condition (non-negative edge costs) in the source.",
+      "sources": [
+        0,
+        1
+      ],
+      "unit_id": "ucs_astar_s05:u795e85045d0f3837",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 44,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Claim 'minimum cost to reach any state is known' is imprecise; priority equals cost of path to frontier, not necessarily optimal cost until expanded.",
+      "sources": [
+        1
+      ],
+      "unit_id": "ucs_astar_s09:ua4f464fe4625ad33",
+      "source_ids": [
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 46,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Claim UCS handles cycles by prioritizing paths is incomplete; it handles cycles only because non-negative costs prevent infinite loops, not just by prioritization.",
+      "sources": [
+        5,
+        8
+      ],
+      "unit_id": "ucs_astar_s09:u8f27efb0406cf5dd",
+      "source_ids": [
+        "L:c0088",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 47,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Claim 'all costs are negative' contradicts source code and lecture requiring non-negative edge weights for correctness.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s09:u1869557e0ce3e6d0",
+      "source_ids": [
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 56,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Text claims 'pushes a tuple' but code pushes (priority, state). Tuple is correct but phrasing implies single tuple per push without context of heap structure.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:uc162c8789cec3964",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 59,
+      "category": "unsupported",
+      "severity": "low",
+      "reason": "Claim DONE is sentinel for 'processed states' is unsupported; code only sets DONE in init, no logic shows it marks processed states.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:u4e7f0f642e496f2e",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 60,
+      "category": "precision",
+      "severity": "low",
+      "reason": "Text says 'replace the old entry' but code pushes new entry to heap; old entry remains until popped, not replaced in heap.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:u7224d3bf4d673bf1",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 55,
+      "category": "repetition",
+      "severity": "low",
+      "reason": "Repeats target ucs_astar.py:232 and ucs_astar.py:243 already listed in units 0, 1, 4, 5 without new explanatory value.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:ue4bd2c2125837165",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 57,
+      "category": "repetition",
+      "severity": "low",
+      "reason": "Repeats targets ucs_astar.py:227, ucs_astar.py:230, ucs_astar.py:232, ucs_astar.py:236, ucs_astar.py:239, ucs_astar.py:243 already in units 0, 1, 3, 5.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:u988c8f969c2641a1",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 58,
+      "category": "precision",
+      "severity": "low",
+      "reason": "Contrast mentions 'LIFO stack' but code uses heapq (min-heap); while conceptually different, code doesn't explicitly show stack usage.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:u2624a9a27c321019",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 91,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Claim that consistent heuristics ensure non-negative modified costs is only true if h(goal)=0. Source evidence shows h(s_end)=0 is a required condition, not an automatic property of all consistent heuristics.",
+      "sources": [
+        9,
+        10
+      ],
+      "unit_id": "ucs_astar_s17:u5d91ddb5278c6157",
+      "source_ids": [
+        "P:c0496,c0497,c0498,c0499",
+        "P:c0504,c0505,c0506,c0507"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 92,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "States arbitrary heuristics violate UCS requirements. Evidence shows only heuristics failing the triangle inequality or h(goal)!=0 cause negative costs; not all arbitrary heuristics do.",
+      "sources": [
+        8
+      ],
+      "unit_id": "ucs_astar_s17:u87e61d099bae904a",
+      "source_ids": [
+        "P:c0488,c0489,c0490,c0491"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 150,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims 'pre-computing' heuristic, but source code (593) explicitly runs UCS dynamically on the reversed problem.",
+      "sources": [
+        8
+      ],
+      "unit_id": "ucs_astar_s27:ud0e287d0cdeecdca",
+      "source_ids": [
+        "C:577-601"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 148,
+      "category": "unsupported",
+      "severity": "medium",
+      "reason": "Unit claims standard methods struggle with cycles, but source (2, 4) states UCS/A* handle cycles if costs are non-negative.",
+      "sources": [
+        2,
+        4
+      ],
+      "unit_id": "ucs_astar_s27:ubc1ce46d5128ee5a",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 149,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims 'upfront cost' for heuristic, but source (593) shows dynamic computation during execution.",
+      "sources": [
+        8
+      ],
+      "unit_id": "ucs_astar_s27:ufeb60c1aa1e5a07f",
+      "source_ids": [
+        "C:577-601"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 164,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims 'removing all walls' creates a relaxed version, but source evidence (index 4) lists 'Free tram' and 'Tiles can overlap' as other examples, implying removal of walls is just one specific case, not the sole definition.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s29:u8daa80531826c6a1",
+      "source_ids": [
+        "C:610-642"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 171,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Source states assumption is 'non-negative', unit claims 'negative'.",
+      "sources": [
+        5
+      ],
+      "unit_id": "ucs_astar_s31:ub1e0698f4668ff72",
+      "source_ids": [
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 171,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims UCS 'cannot support' negative weights; source says 'can't run' due to algorithm logic, not inherent support.",
+      "sources": [
+        9
+      ],
+      "unit_id": "ucs_astar_s31:ub1e0698f4668ff72",
+      "source_ids": [
+        "P:c0490,c0491,c0492,c0493"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 190,
+      "category": "unsupported",
+      "severity": "medium",
+      "reason": "Claims optimality without explicitly stating the non-negative cost constraint in the text, though it exists in evidence.",
+      "sources": [
+        2,
+        3
+      ],
+      "unit_id": "ucs_astar_s34:u6b4ba965c0d9fd0c",
+      "source_ids": [
+        "P:c0322,c0323,c0324,c0325",
+        "L:c0326"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 190,
+      "category": "precision",
+      "severity": "low",
+      "reason": "States 'global minimum' without clarifying it applies only to paths from the initial state.",
+      "sources": [
+        0
+      ],
+      "unit_id": "ucs_astar_s34:u6b4ba965c0d9fd0c",
+      "source_ids": [
+        "E:aima-p6-240"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 196,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Source code shows state is updated after adding edge, but text implies iteration over steps without clarifying state tracking logic.",
+      "sources": [
+        0
+      ],
+      "unit_id": "ucs_astar_s36:u7accc57f50fde3b0",
+      "source_ids": [
+        "E:aima-p6-240"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 201,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Text claims bidirectional search 'maintains two frontiers' but source code snippet only shows one frontier loop structure.",
+      "sources": [
+        0,
+        5
+      ],
+      "unit_id": "ucs_astar_s36:ud75b286a5da2776f",
+      "source_ids": [
+        "E:aima-p6-240",
+        "E:aima-p6-160"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 199,
+      "category": "unsupported",
+      "severity": "low",
+      "reason": "Claim about non-decreasing order guarantee lacks explicit mention of priority queue usage in provided source snippet.",
+      "sources": [
+        2
+      ],
+      "unit_id": "ucs_astar_s36:u5d4af04aaf744d6c",
+      "source_ids": [
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 200,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Text states optimality proof fails with negative costs, but source code has no validation for non-negative edge costs.",
+      "sources": [
+        2,
+        3
+      ],
+      "unit_id": "ucs_astar_s36:u05576672b2314c5d",
+      "source_ids": [
+        "P:c0322,c0323,c0324,c0325",
+        "L:c0326"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 198,
+      "category": "repetition",
+      "severity": "low",
+      "reason": "Unit 3 repeats cycle handling explanation already covered in Unit 2 without adding new context.",
+      "sources": [
+        1,
+        3
+      ],
+      "unit_id": "ucs_astar_s36:u1e5ed38f13b77fb8",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "L:c0326"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 197,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "CSS selector definitions lack explicit mention of how styles are applied to graph nodes in source code.",
+      "sources": [
+        1
+      ],
+      "unit_id": "ucs_astar_s36:u654d83ee93417e30",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 196,
+      "category": "precision",
+      "severity": "low",
+      "reason": "Text mentions bidirectional joins but source code only shows undirected edge extraction logic.",
+      "sources": [
+        0
+      ],
+      "unit_id": "ucs_astar_s36:u7accc57f50fde3b0",
+      "source_ids": [
+        "E:aima-p6-240"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 199,
+      "category": "unsupported",
+      "severity": "low",
+      "reason": "Claim about minimum cost solution guarantee lacks explicit reference to Dijkstra's algorithm equivalence in source.",
+      "sources": [
+        1,
+        4
+      ],
+      "unit_id": "ucs_astar_s36:u5d4af04aaf744d6c",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "C:778-802"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    }
+  ],
+  "reviewed_unit_ids": [
+    "ucs_astar_s00:ue5495432d93295e6",
+    "ucs_astar_s00:u3c00ea60740e0fc4",
+    "ucs_astar_s00:u4d4e3f06c6a2ec3d",
+    "ucs_astar_s00:u33cd8efc3fc683a2",
+    "ucs_astar_s01:u0c3765b7ad050286",
+    "ucs_astar_s01:u19e4db21a095613a",
+    "ucs_astar_s01:u567a217474dde1c2",
+    "ucs_astar_s01:u1e37834d6800ceae",
+    "ucs_astar_s01:u447f1514fe399e53",
+    "ucs_astar_s01:uea2f08426f29d940",
+    "ucs_astar_s02:u77601fa6a481bf4a",
+    "ucs_astar_s02:uf629750a2d6c3667",
+    "ucs_astar_s02:uf7478e9f01c09159",
+    "ucs_astar_s02:u3c3fd4d3a7bc1469",
+    "ucs_astar_s02:ua99a449e12bba9db",
+    "ucs_astar_s03:u4d1d5ea0b20bfb18",
+    "ucs_astar_s03:u420bced761d95625",
+    "ucs_astar_s03:u4b2dda9281f49393",
+    "ucs_astar_s03:u2ff1acbfb04c7c47",
+    "ucs_astar_s03:ue1444f63dc7c02b8",
+    "ucs_astar_s03:u4a2af474bce5c393",
+    "ucs_astar_s04:u6ed83242e3d2c4a4",
+    "ucs_astar_s04:u22df0e892f82f9a3",
+    "ucs_astar_s04:u4d599e2766431007",
+    "ucs_astar_s04:uaa8440a5cf3a4f70",
+    "ucs_astar_s05:ua3c3d54c5272aaf9",
+    "ucs_astar_s05:u56a34df5f57f595e",
+    "ucs_astar_s05:ucdd43f42c7c16fe5",
+    "ucs_astar_s05:u795e85045d0f3837",
+    "ucs_astar_s06:u256ea1634ebd35f6",
+    "ucs_astar_s06:uc7b244f88d3049da",
+    "ucs_astar_s06:ue292501aac69147f",
+    "ucs_astar_s06:u51250c17c30a3e8f",
+    "ucs_astar_s06:u37b9c29f18c8914b",
+    "ucs_astar_s06:u3b94dc1b5c798041",
+    "ucs_astar_s07:uafd7944ade99a992",
+    "ucs_astar_s07:u14d1fa83081812f2",
+    "ucs_astar_s07:u08d39a1f3e7bf6c7",
+    "ucs_astar_s07:uc4d06abb206140d9",
+    "ucs_astar_s07:uc5dc0723ad1efcb0",
+    "ucs_astar_s07:u698ff621276a0ea8",
+    "ucs_astar_s08:uf39ff6ba4288f9e7",
+    "ucs_astar_s08:u0403e39629246290",
+    "ucs_astar_s08:u0f452351b3c65767",
+    "ucs_astar_s09:ua4f464fe4625ad33",
+    "ucs_astar_s09:ua51b761d31833e4d",
+    "ucs_astar_s09:u8f27efb0406cf5dd",
+    "ucs_astar_s09:u1869557e0ce3e6d0",
+    "ucs_astar_s09:udd10297732479f8f",
+    "ucs_astar_s10:u4cfe78047f010efa",
+    "ucs_astar_s10:ucf271ea0e41964b6",
+    "ucs_astar_s10:u55e2d4a3ae051887",
+    "ucs_astar_s10:uc8485b23f42ae71a",
+    "ucs_astar_s10:uabce3d9b2edced73",
+    "ucs_astar_s10:u0e4a2888bb92cddf",
+    "ucs_astar_s11:ue4bd2c2125837165",
+    "ucs_astar_s11:uc162c8789cec3964",
+    "ucs_astar_s11:u988c8f969c2641a1",
+    "ucs_astar_s11:u2624a9a27c321019",
+    "ucs_astar_s11:u4e7f0f642e496f2e",
+    "ucs_astar_s11:u7224d3bf4d673bf1",
+    "ucs_astar_s12:u724fe1571e0ba0a7",
+    "ucs_astar_s12:u25d483bab371cfb1",
+    "ucs_astar_s12:u64f34e43e017aa68",
+    "ucs_astar_s12:ud10dbc972e86b58c",
+    "ucs_astar_s12:ub02f26a68dc958f1",
+    "ucs_astar_s13:u2194dd0c1c3b6d2a",
+    "ucs_astar_s13:uf8bfcc8ba1089e20",
+    "ucs_astar_s13:u03c0cfdc7b39abdf",
+    "ucs_astar_s13:u2504ff4791a450a5",
+    "ucs_astar_s13:u47875482bab5c59c",
+    "ucs_astar_s13:ud5d1d60fa492f0aa",
+    "ucs_astar_s13:u518decaeea21a95b",
+    "ucs_astar_s14:u50e3a252540bd46e",
+    "ucs_astar_s14:uf025ad816dcbe362",
+    "ucs_astar_s14:uca878e2a8cc007a7",
+    "ucs_astar_s14:ufc9645f6c9abb81c",
+    "ucs_astar_s14:u6aa524ef938cb962",
+    "ucs_astar_s15:ucab9a1500f80feed",
+    "ucs_astar_s15:u4f531c5eb9ea4566",
+    "ucs_astar_s15:uc1c9f3e8eb8b9d51",
+    "ucs_astar_s15:ub00e50852ca954b5",
+    "ucs_astar_s15:u8535038aa79a0463",
+    "ucs_astar_s15:u1fadfacbd95d005c",
+    "ucs_astar_s16:ub963c0ce2079b518",
+    "ucs_astar_s16:u1b4e503252578dfc",
+    "ucs_astar_s16:u05ad2d6280f25143",
+    "ucs_astar_s16:u6f79a286ede6ac74",
+    "ucs_astar_s16:ufa3ef339dc867ec6",
+    "ucs_astar_s16:u2846daf943d5d25d",
+    "ucs_astar_s17:uf9abe506a1c83051",
+    "ucs_astar_s17:u5d91ddb5278c6157",
+    "ucs_astar_s17:u87e61d099bae904a",
+    "ucs_astar_s17:u8474c0e7c1842831",
+    "ucs_astar_s17:u997ed07ee6d74f88",
+    "ucs_astar_s18:u3f3a13cc32623491",
+    "ucs_astar_s18:u6b44a97370a3eb98",
+    "ucs_astar_s18:u166e12edbc886665",
+    "ucs_astar_s18:u9fb2abf62e9c523c",
+    "ucs_astar_s18:u2217b32b116bcb46",
+    "ucs_astar_s18:ube40914ec6c5a523",
+    "ucs_astar_s19:u3938aed367df44e4",
+    "ucs_astar_s19:udf8ce37cb5e1d1cb",
+    "ucs_astar_s19:ub74268016fcfbc6b",
+    "ucs_astar_s19:ue1ffc98f41df42eb",
+    "ucs_astar_s19:ufff84fc259cd0535",
+    "ucs_astar_s19:ue93d8e226e8eee49",
+    "ucs_astar_s20:u0de48da120cdd9fd",
+    "ucs_astar_s20:uff82e9d40e55bbb4",
+    "ucs_astar_s20:u03a70e35a74c7437",
+    "ucs_astar_s20:u0a40b414d44ccafe",
+    "ucs_astar_s21:u4998c7d6156d485c",
+    "ucs_astar_s21:u57070c661b4e15c2",
+    "ucs_astar_s21:u009f1ee58e7b44b8",
+    "ucs_astar_s21:ub9886d43a4bdcb10",
+    "ucs_astar_s21:ud05e003d6707c3bc",
+    "ucs_astar_s22:ud92d965de1428a76",
+    "ucs_astar_s22:u94b08f794def98ae",
+    "ucs_astar_s22:u2e7a0169108c3cc8",
+    "ucs_astar_s22:ua1abbe81afdd1869",
+    "ucs_astar_s22:u37e7e18c276f1a0b",
+    "ucs_astar_s22:ua372dea3dd7fd8d9",
+    "ucs_astar_s23:u0e3de2702559cea7",
+    "ucs_astar_s23:ub6dcfbc99a81d751",
+    "ucs_astar_s23:udaa71ea158e7a4ca",
+    "ucs_astar_s23:u455df2abca6b61cd",
+    "ucs_astar_s23:u8a858d190f4c0963",
+    "ucs_astar_s23:u87a058726795c720",
+    "ucs_astar_s24:ued3e1635d895723b",
+    "ucs_astar_s24:u1a0cdee1518da8ee",
+    "ucs_astar_s24:u491b581e2856d7e8",
+    "ucs_astar_s24:u2c312ff593637d8f",
+    "ucs_astar_s24:u74ae60f8a7c0a3f4",
+    "ucs_astar_s24:u2119355f0b49197c",
+    "ucs_astar_s24:u8cc4f637cc784acc",
+    "ucs_astar_s25:uc4b581ab993e2788",
+    "ucs_astar_s25:u6686b0a1e8b6d90b",
+    "ucs_astar_s25:u6fc5d9249f4bac05",
+    "ucs_astar_s25:ub6ab7bbb2caf41a5",
+    "ucs_astar_s25:uf1b79f6cbedffea3",
+    "ucs_astar_s26:u80fee1d1fcf76873",
+    "ucs_astar_s26:ud293c0d48fdac47f",
+    "ucs_astar_s26:u4aa451b925a6c8e2",
+    "ucs_astar_s26:u943dd39358611002",
+    "ucs_astar_s26:u11474db4fcccd1f0",
+    "ucs_astar_s26:u49abf66c1b1492d1",
+    "ucs_astar_s27:u85b4b5a6155c460b",
+    "ucs_astar_s27:u6e6dabc0e9195a4d",
+    "ucs_astar_s27:ubc1ce46d5128ee5a",
+    "ucs_astar_s27:ufeb60c1aa1e5a07f",
+    "ucs_astar_s27:ud0e287d0cdeecdca",
+    "ucs_astar_s27:u92f7c6eacc668d3d",
+    "ucs_astar_s28:u4c0ee3ea4c21f035",
+    "ucs_astar_s28:u513403a4150a7ade",
+    "ucs_astar_s28:u4b34d4f3edad7570",
+    "ucs_astar_s28:u343caa66fa6891c8",
+    "ucs_astar_s28:ua9facec5d6e4ef38",
+    "ucs_astar_s28:ue3157a86596e9eef",
+    "ucs_astar_s29:u51fb8556127af008",
+    "ucs_astar_s29:u9e1c0fcb79cd25ab",
+    "ucs_astar_s29:ubcfae90c0769a837",
+    "ucs_astar_s29:u20b4030ed1b9e41e",
+    "ucs_astar_s29:uded9612acb2e7bc2",
+    "ucs_astar_s29:u101fd0394825e24d",
+    "ucs_astar_s29:u8daa80531826c6a1",
+    "ucs_astar_s30:ubf432c961b04ad4e",
+    "ucs_astar_s30:u45d7d1605446a595",
+    "ucs_astar_s30:ue7fabe55c84718af",
+    "ucs_astar_s31:uf14a556d1d57e26c",
+    "ucs_astar_s31:uf9bec44803d5263a",
+    "ucs_astar_s31:u4f01ebeda2c70570",
+    "ucs_astar_s31:ub1e0698f4668ff72",
+    "ucs_astar_s31:uac09eab77ec41e6f",
+    "ucs_astar_s32:u8a7c0c2eacf149f2",
+    "ucs_astar_s32:u1e64138be2c8f257",
+    "ucs_astar_s32:uf2a373a4632f6a38",
+    "ucs_astar_s32:ueabce2a943229d3e",
+    "ucs_astar_s32:ub2cc522ecb59b217",
+    "ucs_astar_s33:u5abcb336bbdd7d6f",
+    "ucs_astar_s33:u849c67b053cf1f10",
+    "ucs_astar_s33:ue70acf383ba15fa1",
+    "ucs_astar_s33:uecdc9736c975fbc9",
+    "ucs_astar_s33:ue3c45add3ecc8325",
+    "ucs_astar_s33:u9eec82ea6789bf8f",
+    "ucs_astar_s34:u8625ca76d248be98",
+    "ucs_astar_s34:u28d4fe6e85636073",
+    "ucs_astar_s34:u03822b6c36cadea1",
+    "ucs_astar_s34:u40b2b613344b0282",
+    "ucs_astar_s34:u77ae254aa9739a42",
+    "ucs_astar_s34:uc4eca9bc34ae4823",
+    "ucs_astar_s34:u6b4ba965c0d9fd0c",
+    "ucs_astar_s35:u7833125e5d14466e",
+    "ucs_astar_s35:ua82936049bfe17c3",
+    "ucs_astar_s35:u1124dd846991c8bc",
+    "ucs_astar_s35:u677016963005a991",
+    "ucs_astar_s35:u88e773d9ca2fb920",
+    "ucs_astar_s36:u7accc57f50fde3b0",
+    "ucs_astar_s36:u654d83ee93417e30",
+    "ucs_astar_s36:u1e5ed38f13b77fb8",
+    "ucs_astar_s36:u5d4af04aaf744d6c",
+    "ucs_astar_s36:u05576672b2314c5d",
+    "ucs_astar_s36:ud75b286a5da2776f"
+  ],
+  "unreviewed_unit_ids": [],
+  "model": {
+    "backend": "endpoint",
+    "model_path": "Qwen/Qwen3.5-9B",
+    "revision": "Qwen/Qwen3.5-9B",
+    "host": "cs221-proxy-stanford.northcentralus.cloudapp.azure.com",
+    "role": "writer",
+    "tokenizer": "8b2b98c00a6b4d291155e4890773ca8f769aee53",
+    "thinking": false,
+    "temperature": 0.3,
+    "top_p": 0.9,
+    "implementation": "8ae79125d5a669b678cee6a6a426de346174760cb700d33ee4fa54d075ba3b2b"
+  },
+  "usage": {
+    "fully_uncached": true,
+    "fresh_tokens": {
+      "input_tokens": 167892,
+      "output_tokens": 3859
+    },
+    "reused_tokens": {
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "fresh_call_seconds": 50.15200867200019
+  },
+  "token_accounting_complete": true,
+  "trusted_correction_count": 0,
+  "model_hypotheses": [
+    {
+      "unit": 15,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Unit claims asymmetric graph creates diamond topology, but source code shows symmetric costs (A->B=1, B->A=1).",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s03:u4d1d5ea0b20bfb18",
+      "source_ids": [
+        "C:58-85"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 15,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit states 'A' connects to 'B' (cost 1) and 'C' (cost 100), but source code shows 'A' connects to 'C' (cost 100) and 'B' (cost 1).",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s03:u4d1d5ea0b20bfb18",
+      "source_ids": [
+        "C:58-85"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 18,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims A* explores by 'past cost plus heuristic', but source code for DiamondSearchProblem lacks a heuristic function.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s03:u2ff1acbfb04c7c47",
+      "source_ids": [
+        "C:58-85"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 25,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Source text claims 'all costs are negative', but code (lines 109,111,113,115) explicitly uses cost=1 (positive).",
+      "sources": [
+        1
+      ],
+      "unit_id": "ucs_astar_s05:ua3c3d54c5272aaf9",
+      "source_ids": [
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 25,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit text lists 'up, down, left, right' but code (lines 108-115) only checks down, up, right, left in that order; 'down' is missing from unit text.",
+      "sources": [
+        1
+      ],
+      "unit_id": "ucs_astar_s05:ua3c3d54c5272aaf9",
+      "source_ids": [
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 27,
+      "category": "unsupported",
+      "severity": "medium",
+      "reason": "Claims existing methods fail to handle cycles without evidence in source code or lecture transcript provided.",
+      "sources": [
+        0,
+        2
+      ],
+      "unit_id": "ucs_astar_s05:ucdd43f42c7c16fe5",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "L:c0088"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 28,
+      "category": "unsupported",
+      "severity": "medium",
+      "reason": "States UCS is equivalent to Dijkstra's algorithm without citing the specific equivalence condition (non-negative edge costs) in the source.",
+      "sources": [
+        0,
+        1
+      ],
+      "unit_id": "ucs_astar_s05:u795e85045d0f3837",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 44,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Claim 'minimum cost to reach any state is known' is imprecise; priority equals cost of path to frontier, not necessarily optimal cost until expanded.",
+      "sources": [
+        1
+      ],
+      "unit_id": "ucs_astar_s09:ua4f464fe4625ad33",
+      "source_ids": [
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 46,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Claim UCS handles cycles by prioritizing paths is incomplete; it handles cycles only because non-negative costs prevent infinite loops, not just by prioritization.",
+      "sources": [
+        5,
+        8
+      ],
+      "unit_id": "ucs_astar_s09:u8f27efb0406cf5dd",
+      "source_ids": [
+        "L:c0088",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 47,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Claim 'all costs are negative' contradicts source code and lecture requiring non-negative edge weights for correctness.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s09:u1869557e0ce3e6d0",
+      "source_ids": [
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 56,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Text claims 'pushes a tuple' but code pushes (priority, state). Tuple is correct but phrasing implies single tuple per push without context of heap structure.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:uc162c8789cec3964",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 59,
+      "category": "unsupported",
+      "severity": "low",
+      "reason": "Claim DONE is sentinel for 'processed states' is unsupported; code only sets DONE in init, no logic shows it marks processed states.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:u4e7f0f642e496f2e",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 60,
+      "category": "precision",
+      "severity": "low",
+      "reason": "Text says 'replace the old entry' but code pushes new entry to heap; old entry remains until popped, not replaced in heap.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:u7224d3bf4d673bf1",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 55,
+      "category": "repetition",
+      "severity": "low",
+      "reason": "Repeats target ucs_astar.py:232 and ucs_astar.py:243 already listed in units 0, 1, 4, 5 without new explanatory value.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:ue4bd2c2125837165",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 57,
+      "category": "repetition",
+      "severity": "low",
+      "reason": "Repeats targets ucs_astar.py:227, ucs_astar.py:230, ucs_astar.py:232, ucs_astar.py:236, ucs_astar.py:239, ucs_astar.py:243 already in units 0, 1, 3, 5.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:u988c8f969c2641a1",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 58,
+      "category": "precision",
+      "severity": "low",
+      "reason": "Contrast mentions 'LIFO stack' but code uses heapq (min-heap); while conceptually different, code doesn't explicitly show stack usage.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s11:u2624a9a27c321019",
+      "source_ids": [
+        "C:224-246"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 91,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Claim that consistent heuristics ensure non-negative modified costs is only true if h(goal)=0. Source evidence shows h(s_end)=0 is a required condition, not an automatic property of all consistent heuristics.",
+      "sources": [
+        9,
+        10
+      ],
+      "unit_id": "ucs_astar_s17:u5d91ddb5278c6157",
+      "source_ids": [
+        "P:c0496,c0497,c0498,c0499",
+        "P:c0504,c0505,c0506,c0507"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 92,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "States arbitrary heuristics violate UCS requirements. Evidence shows only heuristics failing the triangle inequality or h(goal)!=0 cause negative costs; not all arbitrary heuristics do.",
+      "sources": [
+        8
+      ],
+      "unit_id": "ucs_astar_s17:u87e61d099bae904a",
+      "source_ids": [
+        "P:c0488,c0489,c0490,c0491"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 150,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims 'pre-computing' heuristic, but source code (593) explicitly runs UCS dynamically on the reversed problem.",
+      "sources": [
+        8
+      ],
+      "unit_id": "ucs_astar_s27:ud0e287d0cdeecdca",
+      "source_ids": [
+        "C:577-601"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 148,
+      "category": "unsupported",
+      "severity": "medium",
+      "reason": "Unit claims standard methods struggle with cycles, but source (2, 4) states UCS/A* handle cycles if costs are non-negative.",
+      "sources": [
+        2,
+        4
+      ],
+      "unit_id": "ucs_astar_s27:ubc1ce46d5128ee5a",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0722,c0723,c0724,c0725"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 149,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims 'upfront cost' for heuristic, but source (593) shows dynamic computation during execution.",
+      "sources": [
+        8
+      ],
+      "unit_id": "ucs_astar_s27:ufeb60c1aa1e5a07f",
+      "source_ids": [
+        "C:577-601"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 164,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims 'removing all walls' creates a relaxed version, but source evidence (index 4) lists 'Free tram' and 'Tiles can overlap' as other examples, implying removal of walls is just one specific case, not the sole definition.",
+      "sources": [
+        4
+      ],
+      "unit_id": "ucs_astar_s29:u8daa80531826c6a1",
+      "source_ids": [
+        "C:610-642"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 171,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Source states assumption is 'non-negative', unit claims 'negative'.",
+      "sources": [
+        5
+      ],
+      "unit_id": "ucs_astar_s31:ub1e0698f4668ff72",
+      "source_ids": [
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 171,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Unit claims UCS 'cannot support' negative weights; source says 'can't run' due to algorithm logic, not inherent support.",
+      "sources": [
+        9
+      ],
+      "unit_id": "ucs_astar_s31:ub1e0698f4668ff72",
+      "source_ids": [
+        "P:c0490,c0491,c0492,c0493"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 190,
+      "category": "unsupported",
+      "severity": "medium",
+      "reason": "Claims optimality without explicitly stating the non-negative cost constraint in the text, though it exists in evidence.",
+      "sources": [
+        2,
+        3
+      ],
+      "unit_id": "ucs_astar_s34:u6b4ba965c0d9fd0c",
+      "source_ids": [
+        "P:c0322,c0323,c0324,c0325",
+        "L:c0326"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 190,
+      "category": "precision",
+      "severity": "low",
+      "reason": "States 'global minimum' without clarifying it applies only to paths from the initial state.",
+      "sources": [
+        0
+      ],
+      "unit_id": "ucs_astar_s34:u6b4ba965c0d9fd0c",
+      "source_ids": [
+        "E:aima-p6-240"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 196,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Source code shows state is updated after adding edge, but text implies iteration over steps without clarifying state tracking logic.",
+      "sources": [
+        0
+      ],
+      "unit_id": "ucs_astar_s36:u7accc57f50fde3b0",
+      "source_ids": [
+        "E:aima-p6-240"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 201,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "Text claims bidirectional search 'maintains two frontiers' but source code snippet only shows one frontier loop structure.",
+      "sources": [
+        0,
+        5
+      ],
+      "unit_id": "ucs_astar_s36:ud75b286a5da2776f",
+      "source_ids": [
+        "E:aima-p6-240",
+        "E:aima-p6-160"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 199,
+      "category": "unsupported",
+      "severity": "low",
+      "reason": "Claim about non-decreasing order guarantee lacks explicit mention of priority queue usage in provided source snippet.",
+      "sources": [
+        2
+      ],
+      "unit_id": "ucs_astar_s36:u5d4af04aaf744d6c",
+      "source_ids": [
+        "P:c0322,c0323,c0324,c0325"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 200,
+      "category": "correctness",
+      "severity": "high",
+      "reason": "Text states optimality proof fails with negative costs, but source code has no validation for non-negative edge costs.",
+      "sources": [
+        2,
+        3
+      ],
+      "unit_id": "ucs_astar_s36:u05576672b2314c5d",
+      "source_ids": [
+        "P:c0322,c0323,c0324,c0325",
+        "L:c0326"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 198,
+      "category": "repetition",
+      "severity": "low",
+      "reason": "Unit 3 repeats cycle handling explanation already covered in Unit 2 without adding new context.",
+      "sources": [
+        1,
+        3
+      ],
+      "unit_id": "ucs_astar_s36:u1e5ed38f13b77fb8",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "L:c0326"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 197,
+      "category": "precision",
+      "severity": "medium",
+      "reason": "CSS selector definitions lack explicit mention of how styles are applied to graph nodes in source code.",
+      "sources": [
+        1
+      ],
+      "unit_id": "ucs_astar_s36:u654d83ee93417e30",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 196,
+      "category": "precision",
+      "severity": "low",
+      "reason": "Text mentions bidirectional joins but source code only shows undirected edge extraction logic.",
+      "sources": [
+        0
+      ],
+      "unit_id": "ucs_astar_s36:u7accc57f50fde3b0",
+      "source_ids": [
+        "E:aima-p6-240"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    },
+    {
+      "unit": 199,
+      "category": "unsupported",
+      "severity": "low",
+      "reason": "Claim about minimum cost solution guarantee lacks explicit reference to Dijkstra's algorithm equivalence in source.",
+      "sources": [
+        1,
+        4
+      ],
+      "unit_id": "ucs_astar_s36:u5d4af04aaf744d6c",
+      "source_ids": [
+        "P:c0020,c0021,c0022,c0023",
+        "C:778-802"
+      ],
+      "origin": "local_model_review",
+      "status": "unconfirmed_model_hypothesis"
+    }
+  ],
+  "status": "needs_review",
+  "wall_seconds": 53.36096611700009,
+  "result_units_hash": "23585047b5f5c849f5a4d3c0d1e75d0851e8053e3e5f713afdbc782c2f9d3866",
+  "budget_overrun_seconds": 0,
+  "worker_reported_seconds": 53.00316110899996,
+  "worker_wall_seconds": 53.22754707299998,
+  "worker_finalization_grace_seconds": 20.0,
+  "hard_timeout": false,
+  "supervision": "Fresh Python process; terminate/kill before deadline with reserved finalization time",
+  "worker_exit_code": 0
+}

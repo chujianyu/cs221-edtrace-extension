@@ -1,0 +1,76 @@
+{
+  "input_hash": "e0783eaa0cd743d9827faafc10227bea6fa131eb25cd808f6891d38d31bb704c",
+  "units_hash": "20604578878f16d07c73f9770c9b7ca5df80deb2b35ef4dee20af1e3e6d71d08",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The frontier is a priority queue where each state's priority equals its past_cost. This ensures the algorithm always expands the lowest-cost path discovered so far, prioritizing exploration of cheaper routes before expensive ones.",
+      "sources": [
+        "C:201-227",
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0264,c0265,c0266,c0267",
+        "L:c0268"
+      ],
+      "generator_heading": "Frontier Priority Invariant",
+      "id": "ucs_astar_s10:u4cfe78047f010efa"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm removes the minimum priority state, checks for goals, then iterates successors. It updates the frontier with new states if a lower cost path is found, simultaneously refreshing backpointers to reconstruct the solution path later.",
+      "sources": [
+        "C:201-227",
+        "P:c0132,c0133,c0134,c0135",
+        "P:c0134,c0135,c0136,c0137"
+      ],
+      "generator_heading": "State Expansion and Update",
+      "id": "ucs_astar_s10:ucf271ea0e41964b6"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Uniform Cost Search addresses scenarios requiring the absolute lowest-cost solution. By strictly expanding the cheapest available path first, it guarantees finding the optimal route without needing heuristic estimates, unlike greedy approaches.",
+      "sources": [
+        "E:aima-p5-0",
+        "P:c0202,c0203,c0204,c0205"
+      ],
+      "generator_heading": "Optimality Requirement",
+      "id": "ucs_astar_s10:u55e2d4a3ae051887"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "While Breadth-First Search uses a FIFO queue to find shallowest solutions, Uniform Cost Search employs a priority queue ordered by path cost. This distinction allows UCS to handle weighted edges and find minimum-cost paths rather than just shortest-hop paths.",
+      "sources": [
+        "E:aima-p5-0",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Relation to Breadth-First Search",
+      "id": "ucs_astar_s10:uc8485b23f42ae71a"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Upon reaching a goal state, the algorithm traces back through stored backpointers from the current state to the start. It prepends actions to a steps list, effectively reversing the path history to form the final solution sequence.",
+      "sources": [
+        "C:201-227",
+        "L:c0118"
+      ],
+      "generator_heading": "Backpointer Reconstruction",
+      "id": "ucs_astar_s10:uabce3d9b2edced73"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "UCS maintains a frontier of all discovered states to ensure optimality. This requires storing every visited state and its cost, which can consume significant memory in large graphs, though it guarantees finding a solution if one exists.",
+      "sources": [
+        "C:201-227",
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0176,c0177,c0178,c0179"
+      ],
+      "generator_heading": "Memory and Completeness",
+      "id": "ucs_astar_s10:u0e4a2888bb92cddf"
+    }
+  ]
+}

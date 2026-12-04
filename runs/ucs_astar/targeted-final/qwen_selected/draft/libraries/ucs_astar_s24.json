@@ -1,0 +1,85 @@
+{
+  "input_hash": "ddf38cde65724065af3b574bd69253d889b5aa074832a7162583214fc87037bb",
+  "units_hash": "805be662d258ce5ed3c421777f42ac8a06974b264587babb4458929f7957832d",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The heuristic is the future cost of a relaxed problem where walls are removed. This closed-form solution estimates distance without solving the constrained grid, allowing A* to prioritize paths closer to the goal efficiently.",
+      "sources": [
+        "C:513-539",
+        "P:c0588,c0589,c0590,c0591",
+        "P:c0602,c0603,c0604,c0605"
+      ],
+      "generator_heading": "Relaxed Problem Heuristic",
+      "id": "ucs_astar_s24:ued3e1635d895723b"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail to handle cycles effectively. UCS and A* are introduced as exact algorithms to manage state spaces where revisiting nodes might occur, ensuring optimal pathfinding despite these structural complexities.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0204,c0205,c0206,c0207"
+      ],
+      "generator_heading": "Handling Cycles in Search",
+      "id": "ucs_astar_s24:u1a0cdee1518da8ee"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* functions as Uniform Cost Search with modified costs. The cost becomes the original path cost plus a heuristic estimate, effectively guiding the search toward the goal while retaining UCS's optimality guarantees.",
+      "sources": [
+        "P:c0366,c0367,c0368,c0369",
+        "L:c0365"
+      ],
+      "generator_heading": "A* as Modified UCS",
+      "id": "ucs_astar_s24:u491b581e2856d7e8"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Using the relaxed problem's future cost as a heuristic guarantees consistency. This property ensures the heuristic is admissible and consistent, preventing suboptimal expansions during the search process.",
+      "sources": [
+        "P:c0592,c0593,c0594,c0595",
+        "P:c0594,c0595,c0596,c0597"
+      ],
+      "generator_heading": "Heuristic Consistency",
+      "id": "ucs_astar_s24:u2c312ff593637d8f"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "The grid problem involves moving from S to E avoiding walls. In the relaxed version, walls are removed, allowing a direct calculation of steps needed, which serves as the heuristic for the original constrained problem.",
+      "sources": [
+        "C:513-539",
+        "P:c0204,c0205,c0206,c0207",
+        "P:c0614,c0615,c0616,c0617"
+      ],
+      "generator_heading": "Grid Search Problem",
+      "id": "ucs_astar_s24:u74ae60f8a7c0a3f4"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "For the relaxed grid problem, the future cost has a closed-form solution. This allows direct computation of remaining steps without iterative search, significantly reducing the cost of evaluating the heuristic function.",
+      "sources": [
+        "C:513-539",
+        "P:c0642,c0643,c0644,c0645"
+      ],
+      "generator_heading": "Closed Form Solution",
+      "id": "ucs_astar_s24:u2119355f0b49197c"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The code constructs a GridSearchProblem with specific grid strings representing walls and open spaces. This data structure defines the state space constraints that the search algorithm must navigate to find the goal.",
+      "sources": [
+        "C:513-539",
+        "O:ucs_astar_s24"
+      ],
+      "generator_heading": "GridSearchProblem Construction",
+      "id": "ucs_astar_s24:u8cc4f637cc784acc"
+    }
+  ]
+}

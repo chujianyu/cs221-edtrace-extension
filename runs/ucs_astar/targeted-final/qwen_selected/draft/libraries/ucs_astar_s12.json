@@ -1,0 +1,72 @@
+{
+  "input_hash": "95ed8e6781fc7e29d7c7d4ba691348e848755ff33c809bb5fbaffd2e61035acf",
+  "units_hash": "7b3804127746407495ed455a9658167c2501104e0152b722b952456fe2a18c55",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The update operation compares new and old priorities. If the new priority is lower, it pushes the state to the heap. This ensures the frontier always holds the lowest-cost path found so far for each state.",
+      "sources": [
+        "C:241-265",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Priority Queue Update",
+      "id": "ucs_astar_s12:u724fe1571e0ba0a7"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "remove_min extracts the lowest priority item but skips entries marked DONE. This invariant prevents processing stale path costs, ensuring only the current best path for a state is expanded.",
+      "sources": [
+        "C:241-265",
+        "P:c0178,c0179,c0180,c0181"
+      ],
+      "generator_heading": "Remove Minimum Logic",
+      "id": "ucs_astar_s12:u25d483bab371cfb1"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The frontier is implemented as a priority queue ordered by f-values. This structure allows the algorithm to efficiently retrieve the node with the minimum estimated cost for expansion.",
+      "sources": [
+        "E:aima-p4-0",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Frontier Data Structure",
+      "id": "ucs_astar_s12:u64f34e43e017aa68"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "The frontier tracks states where the best path is still being determined. Unlike a simple visited set, it maintains potential paths, allowing updates if a cheaper route to an already-seen state is discovered.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "L:c0177"
+      ],
+      "generator_heading": "Frontier State Tracking",
+      "id": "ucs_astar_s12:uc5b3e94b2afd6ce5"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The algorithm allows multiple entries per state in the heap to handle priority updates. The trade-off is increased memory usage and processing time due to skipping outdated entries marked DONE during removal.",
+      "sources": [
+        "C:241-265",
+        "P:c0178,c0179,c0180,c0181"
+      ],
+      "generator_heading": "Stale Entry Handling",
+      "id": "ucs_astar_s12:ud10dbc972e86b58c"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "UCS uses an explicit priority queue to store all frontier nodes simultaneously. In contrast, Recursive Best-First Search uses a stack and a limit, discarding nodes that exceed the current best alternative cost.",
+      "sources": [
+        "E:aima-p4-0",
+        "E:aima-p7-80"
+      ],
+      "generator_heading": "UCS vs. RBFS",
+      "id": "ucs_astar_s12:ub02f26a68dc958f1"
+    }
+  ]
+}

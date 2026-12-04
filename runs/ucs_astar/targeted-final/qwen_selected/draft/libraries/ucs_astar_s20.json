@@ -1,0 +1,83 @@
+{
+  "input_hash": "427e8fc19a92ed08ac8913084647ab55425ff8c70ce6c2801c9463941af0e4b0",
+  "units_hash": "5f4a6dd18c59a181af154d03f1eab960be7544f73762e4f6e75fef9c0cb76de7",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "LineSearchProblem defines a search space where start_state is 0, is_end checks for state 2, and successors allow moving left or right with cost 1. This structure models a linear path for testing search algorithms.",
+      "sources": [
+        "C:434-453",
+        "O:ucs_astar_s20"
+      ],
+      "generator_heading": "LineSearchProblem Definition",
+      "id": "ucs_astar_s20:u0de48da120cdd9fd"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The frontier acts as a priority queue storing states and their minimum path costs. It enables the algorithm to easily select the next state to expand based on the lowest accumulated cost found so far.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "L:c0113"
+      ],
+      "generator_heading": "Frontier Priority Queue",
+      "id": "ucs_astar_s20:ufd5480670f32d0db"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail to handle cycles effectively. UCS and A* are introduced as exact algorithms designed to navigate state spaces containing cycles while guaranteeing an optimal solution path to the destination.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "L:c0019"
+      ],
+      "generator_heading": "Cycle Handling Requirement",
+      "id": "ucs_astar_s20:ue228e3f434c67ccb"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The successors method generates valid moves by checking bounds: state >= -2 allows moving left, and state <= 2 allows moving right. Each move creates a Step object with an action, cost of 1, and the new state.",
+      "sources": [
+        "C:434-453",
+        "O:ucs_astar_s20"
+      ],
+      "generator_heading": "Successor Generation Logic",
+      "id": "ucs_astar_s20:uff82e9d40e55bbb4"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While UCS and A* guarantee exact optimal solutions, they require maintaining a frontier of all explored states. This ensures correctness but may incur higher memory usage compared to non-exact heuristic methods.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Exactness vs. Efficiency",
+      "id": "ucs_astar_s20:u03a70e35a74c7437"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "UCS is functionally equivalent to Dijkstra's algorithm for finding shortest paths. Both utilize a priority queue to expand the node with the lowest known cost, ensuring optimality in graphs with non-negative edge weights.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Relation to Dijkstra's",
+      "id": "ucs_astar_s20:u6fdb8d1c513c02c7"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In the LineSearchProblem, reaching state 2 from state 0 requires two steps. The algorithm accumulates costs via the Step objects, ensuring the total path cost reflects the sum of individual edge costs.",
+      "sources": [
+        "C:434-453",
+        "O:ucs_astar_s20"
+      ],
+      "generator_heading": "Path Cost Accumulation",
+      "id": "ucs_astar_s20:u0a40b414d44ccafe"
+    }
+  ]
+}

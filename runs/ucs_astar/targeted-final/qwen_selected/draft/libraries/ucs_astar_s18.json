@@ -1,0 +1,77 @@
+{
+  "input_hash": "9adab09e2d154053fba9daf670b161c5ccf9332846c0fcc3c0bad4c24a1f78af",
+  "units_hash": "68273f95e8c14cef67ffe3e09ec1d27ee5a0ad5df51a6ccc7b7acbd79d0d74ad",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Consistency requires modified edge costs to be non-negative, satisfying a triangle inequality where direct paths are no more expensive than indirect ones via successors.",
+      "sources": [
+        "C:393-420",
+        "P:c0496,c0497,c0498,c0499",
+        "P:c0504,c0505,c0506,c0507"
+      ],
+      "generator_heading": "Consistency",
+      "id": "ucs_astar_s18:u3f3a13cc32623491"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A* treats edge costs as original costs plus heuristic differences. This telescoping sum shifts total path costs by a constant, making minimization equivalent to the original problem.",
+      "sources": [
+        "C:393-420",
+        "P:c0544,c0545,c0546,c0547",
+        "P:c0552,c0553,c0554,c0555"
+      ],
+      "generator_heading": "Modified Costs",
+      "id": "ucs_astar_s18:u6b44a97370a3eb98"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Consistency ensures modified costs remain non-negative, allowing Uniform Cost Search to correctly find the minimum cost solution for the transformed graph.",
+      "sources": [
+        "C:393-420",
+        "O:ucs_astar_s18",
+        "P:c0706,c0707,c0708,c0709"
+      ],
+      "generator_heading": "Non-Negative Edges",
+      "id": "ucs_astar_s18:u166e12edbc886665"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "While A* is essentially UCS with modified costs, it explores fewer states by prioritizing nodes where past cost plus heuristic is minimal.",
+      "sources": [
+        "P:c0366,c0367,c0368,c0369",
+        "P:c0576,c0577,c0578,c0579",
+        "L:c0365"
+      ],
+      "generator_heading": "A* vs UCS",
+      "id": "ucs_astar_s18:u9fb2abf62e9c523c"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "If the heuristic is poor or zero, A* degrades to standard UCS, exploring many states. Better heuristics prune the search space more effectively.",
+      "sources": [
+        "P:c0576,c0577,c0578,c0579",
+        "L:c0365"
+      ],
+      "generator_heading": "Heuristic Quality",
+      "id": "ucs_astar_s18:u2217b32b116bcb46"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "For a path 0 to 1 to 2, modified costs sum to original costs plus h(end) minus h(start). Since h(end) is zero, the total shift depends only on the start state.",
+      "sources": [
+        "C:393-420",
+        "P:c0544,c0545,c0546,c0547",
+        "P:c0552,c0553,c0554,c0555"
+      ],
+      "generator_heading": "Path Calculation",
+      "id": "ucs_astar_s18:ube40914ec6c5a523"
+    }
+  ]
+}

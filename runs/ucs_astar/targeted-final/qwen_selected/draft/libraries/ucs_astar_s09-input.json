@@ -1,0 +1,177 @@
+{
+  "topic": "ucs astar: uniform_cost_search; graph(draw_ucs_graph(problem, frontier, backpointers))",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: uniform_cost_search; graph(draw_ucs_graph(problem, frontier, backpointers))",
+      "text": "179:     cost: float       # Cost of that action\n180: \n181: \n182: def uniform_cost_search(problem: SearchProblem) -> tuple[Solution | None, int]:\n183:     \"\"\"\n184:     Run Uniform Cost Search (UCS) on the specified search `problem`.\n185:     Return the solution (sequence of steps) and the number of states explored.\n186:     \"\"\"\n187:     # Frontier: states we've seen, still trying to figure out the best way to get there\n188:     # Priority represents the minimum cost to get there\n189:     frontier = PriorityQueue()  # @stepover @inspect frontier\n190: \n191:     # For each state we've reached, backpointer tells us how we got there\n192:     backpointers: dict[Any, Backpointer] = {}  # @inspect backpointers\n193:     num_explored = 0  # @inspect num_explored\n194: \n195:     # Add the start state\n196:     start_state = problem.start_state()  # @stepover\n197:     frontier.update(start_state, 0.0)  # @stepover @inspect frontier\n198:     graph(draw_ucs_graph(problem, frontier, backpointers))  # @stepover\n199: \n200:     while True:\n201:         # Remove the state from the frontier with the lowest priority (theorem: priority = past_cost).\n202:         state, past_cost = frontier.remove_min()  # @inspect state past_cost frontier @stepover\n203:         if state is None and past_cost is None:\n204:             return None, num_explored  # Found no solution\n205:         graph(draw_ucs_graph(problem, frontier, backpointers))  # @stepover\n206: "
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "-C OST-S EARCH ( problem) returns a solution node, or failure\nreturn BEST-F IRST -S EARCH (problem, PATH-C OST )\nFigure 3.9 Breadth-first search and uniform-cost search algorithms.\nfunction ITERATIVE -D EEPENING -S EARCH ( problem) returns a solution node or failure\nfor depth = 0 to∞ do\nresult← DEPTH -L IMITED -S EARCH ( problem, depth)\nif result⁄= cutoff then return result\nfunction DEPTH -L IMITED -S EARCH ( problem, l) returns a node or failure or cutoff\nfrontier← a LIFO queue (stack) with N ODE (problem.INITIAL ) as an element\nresult← failure\nwhile not IS-E MPTY (frontier) do",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:182: def uniform_cost_search(problem: SearchProblem) -> tuple[Solution | None, int]:\nucs_astar.py:183:     \"\"\""
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 735,
+      "text": "So the only, um, so Dijkstra's algorithm or uniform cost search are, um, like equivalent. Um, and the key idea here is that we have to operate under the assumption that all costs are negative. So like all costs associated with these like edges are negative or non-negative. Um, and um, so this is an assumption we need to operate under."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 927,
+      "text": "Um, so these are like cost one edges and the other two are cost 100. So how would you see us work. We'll start from a and the goal is to get to D. Um. Well, okay. Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?"
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 938,
+      "text": "Um. Well, okay. Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right? So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue. Um, so this priority for each state in this priority queue in our frontier will represent like so far, what is the minimum cost path we found to get to this state?"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 1007,
+      "text": "rather than just like getting the total cost at the end of your algorithm, which might not be as informative because you want the actual path. Okay, um, and then so far we've explored zero states. So we'll initialize num explored to be zero. Um, and we'll start from our starting state and add this to our frontier. So a with a zero."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 1074,
+      "text": "Um, so we're starting from a um, and we can increment like saying that we're explored a because we've removed this from our frontier and we check that it's an N state and this is not. So what do we do? Um, okay. So from a the idea is that we'll basically look at all the places we can go from each state and update,"
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 1085,
+      "text": "So what do we do? Um, okay. So from a the idea is that we'll basically look at all the places we can go from each state and update, like keep track of like the minimum cost path to get to all of these other states. Um, so for example, for a we can get to a B so we can go from A to B."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 1098,
+      "text": "like keep track of like the minimum cost path to get to all of these other states. Um, so for example, for a we can get to a B so we can go from A to B. Um, so our successors are like B and C, but we'll like do this for both. So starting with B, um, the cost to get to B is equal to the past cost."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 1211,
+      "text": "So we're returning back to the top. Um, we'll essentially visit. So A is already visited and we'll pick um the next. So as like where our queue, we'll pick the next, um, state from our frontier with the lowest priority so far. So, uh, B has a priority of one, and C has a priority of 100 right now."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 2585,
+      "text": "Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s, we'll explore, um, uh, like in order of past cost plus sort of this heuristic. Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 3353,
+      "text": "Like -999. And again we're running UCS. So um, this means that we actually can't run UCS on this because we can't support negative uh, like edge weights. So how can we tell if like, a heuristic is good or not. And we'll show. Um, so sort of like this, um, concept of consistency."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 4814,
+      "text": "Yeah. I'll skip over this, but yeah, if you can show that you can basically combine heuristics together and that heuristic is still consistent. Okay. Awesome. Um, well, I guess in summary, um, we talked about UCS and Astar in this lecture. These are like two exact algorithms that we can solve, or we can use, um, to find the minimum cost, even if our graph has cycles. But we do require that, um, every edge has a non-negative cost."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 731,
+      "text": "Um, but yeah."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 759,
+      "text": "Um but we are able to handle if there are cycles."
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 2578,
+      "text": "Um, so we want to try to accurately estimate like the future cost from that state."
+    },
+    {
+      "index": "S22",
+      "kind": "lecture",
+      "t": 2612,
+      "text": "So the modified cost is equal to the original cost plus."
+    },
+    {
+      "index": "S23",
+      "kind": "lecture",
+      "t": 3343,
+      "text": "So, like, the cost is like a thousand. Um, this would mean that, um, your modified edge cost to go from D to C is super negative, right?"
+    },
+    {
+      "index": "S24",
+      "kind": "lecture",
+      "t": 3379,
+      "text": "Um, and we'll actually show that this will guarantee the correctness of your algorithm."
+    },
+    {
+      "index": "S25",
+      "kind": "lecture",
+      "t": 4808,
+      "text": "Just by like, following through with, like the inequalities, um, and showing."
+    },
+    {
+      "index": "S26",
+      "kind": "lecture",
+      "t": 4848,
+      "text": "Um, and yeah, UX, we talked about how we are ordering states and kind of, uh,"
+    }
+  ]
+}

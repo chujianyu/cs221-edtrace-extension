@@ -1,0 +1,61 @@
+{
+  "input_hash": "817c4e6f3982c4d8246c2e7a9c577b9be5402e6c51548c0e4d8087969a88813a",
+  "units_hash": "aa2da33e51be9c5d97f199df3b91febb84c0424a4f956c33f67b988e0161a140",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The Backpointer class records the previous state, action, and cost to reconstruct a path. It ensures we can trace the solution history without re-evaluating the route.",
+      "sources": [
+        "C:171-182",
+        "O:ucs_astar_s08"
+      ],
+      "generator_heading": "Backpointer Data Structure",
+      "id": "ucs_astar_s08:uf39ff6ba4288f9e7"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Expansion yields new nodes by calculating the sum of the current path cost and the action cost. This mechanism updates the frontier with potential new paths to states.",
+      "sources": [
+        "C:171-182",
+        "E:aima-p4-80"
+      ],
+      "generator_heading": "Frontier Expansion Logic",
+      "id": "ucs_astar_s08:u0403e39629246290"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail to handle cycles effectively. UCS is introduced as an exact algorithm equivalent to Dijkstra's to correctly manage state exploration in cyclic graphs.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Cycle Handling Requirement",
+      "id": "ucs_astar_s08:u5198fd1db5ad8101"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Beyond maintaining the frontier of unseen states, the algorithm must track how states were reached. This distinction separates simple exploration from solution reconstruction.",
+      "sources": [
+        "C:171-182",
+        "L:c0118"
+      ],
+      "generator_heading": "Path Tracking Necessity",
+      "id": "ucs_astar_s08:u0f452351b3c65767"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "As an exact algorithm, UCS guarantees optimal paths but may explore more states than heuristic-guided searches. It avoids inventing outcomes by strictly following cost accumulation.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Exactness vs. Efficiency",
+      "id": "ucs_astar_s08:ue0f7c06fa657efdf"
+    }
+  ]
+}

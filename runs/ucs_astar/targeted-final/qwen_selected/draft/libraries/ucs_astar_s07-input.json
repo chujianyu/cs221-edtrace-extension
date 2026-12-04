@@ -1,0 +1,129 @@
+{
+  "topic": "ucs astar: ucs_motivation; First, define two key concepts in search: Both are costs of partial solutions: from the start state, or to an end state. images/past-future.svg",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: ucs_motivation; First, define two key concepts in search: Both are costs of partial solutions: from the start state, or to an end state. images/past-future.svg",
+      "text": "140:     text(\"- Guaranteed to compute the minimum cost solution if costs are non-negative.\")\n141: \n142: \n143: def ucs_motivation():\n144:     text(\"First, define two key concepts in search:\")\n145:     text(r\"- $\\text{FutureCost}(s)$: cost of the minimum cost solution from state $s$ to an end state.\")\n146:     text(r\"- $\\text{PastCost}(s)$: cost of the minimum cost solution from the start state to state $s$.\")\n147:     text(\"Both are costs of partial solutions: from the start state, or to an end state.\")\n148:     image(\"images/past-future.svg\", width=640)\n149: \n150:     text(\"In dynamic programming, we compute the future cost for each state.\")\n151:     text(r\"Note $\\text{FutureCost}(s)$ depends on $\\text{FutureCost}(s')$ for each successor $s'$, and thus must be computed after it.\")\n152:     text(r\"So $\\text{FutureCost}$ is computed from the end states to the start state (like in backpropagation).\")\n153:     text(\"Assumption: there are **no cycles**.\")\n154: \n155:     text(\"Now suppose that there are cycles (special case: undirected edges).\")\n156:     graph(draw_diamond_graph(DiamondSearchProblem()))  # @stepover\n157:     text(\"Start state: A, end state: D\")\n158:     text(\"Which do we compute first, B or C?\")\n159:     text(\"In general, in what order do we process the states?\")\n160: \n161:     text(\"**Uniform Cost Search (UCS)** [Dijkstra, 1956]\")\n162:     text(\"Assumption: all costs are non-negative.\")\n163:     text(\"Two differences from dynamic programming:\")\n164:     text(\"- Compute **past costs** for each state (instead of future costs).\")\n165:     text(\"- Process states **in order of increasing past cost** (instead of topological order).\")\n166: \n167:     text(\"High-level strategy:\")\n168:     image(\"images/ucs-strategy.svg\", width=560)\n169:     text(\"- **Explored**: states we've found the minimum cost path to\")\n170:     text(\"- **Frontier**: states we've seen, still trying to figure out the best way to get there\")\n171:     text(\"- **Unexplored**: states we haven't seen yet\")\n172: \n173: \n174: @dataclass(frozen=True)"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "6 Chapter 3 Solving Problems by Searching\nfunction BIBF-S EARCH ( problemF , fF , problemB, fB) returns a solution node, or failure\nnodeF← NODE (problemF .INITIAL ) // Node for a start state\nnodeB← NODE (problemB.INITIAL ) // Node for a goal state\nfrontierF← a priority queue ordered by fF , with nodeF as an element\nfrontierB← a priority queue ordered by fB, with nodeB as an element\nreachedF← a lookup table, with one key nodeF .STATE and value nodeF\nreachedB← a lookup table, with one key nodeB.STATE and value nodeB\nsolution← failure\nwhile not TERMINATED (solution, frontierF ,",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:143: def ucs_motivation():\nucs_astar.py:144:     text(\"First, define two key concepts in search:\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 463,
+      "text": "Um, so I guess starting with some motivation, um, Well, first try to define like two, sort of like mathematical concepts in search. We've already seen the future cost. So this is the cost of the minimum cost solution. Um from your from a particular state to the end. And then kind of analogously we can define the past cost."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 501,
+      "text": "Um but these are like the two like partial solutions from like a defined like state's. So in this like figure let's say your state's then the past cost is like the best way you can get from the starting state to your current state. And the future cost is how do you go from the minimum cost to go from this state to the end? Um, cool. Um, okay."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 735,
+      "text": "So the only, um, so Dijkstra's algorithm or uniform cost search are, um, like equivalent. Um, and the key idea here is that we have to operate under the assumption that all costs are negative. So like all costs associated with these like edges are negative or non-negative. Um, and um, so this is an assumption we need to operate under."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 776,
+      "text": "um, we're actually computing the past cost for each state. So again, the past cost is like what is the minimum cost path so far that like the minimum cost path to reach each state, and we're keeping track of that rather than, um, given a state, what is the minimum cost path from that state to the end, which is the future cost? And the intuition here is that we need like instead of, um, we don't have like a natural topological ordering with cycles."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 891,
+      "text": "And we can keep expanding this until we reach an end state, in which case we're done. Okay, awesome. Um, so I'll kind of go over. I think it's easier to understand with like a more concrete example. Um, so we'll go back to this sort of diamond search problem. Um, I guess looking at the graph, it's like pretty obvious that you want to go from A to B to C to D."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue. Um, so this priority for each state in this priority queue in our frontier will represent like so far, what is the minimum cost path we found to get to this state?"
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 1931,
+      "text": "and kind of the sort of thing we want to show is that remember in uniform cost search where like popping like a state from our queue and moving that from the frontier to our explore set, the thing we want to show is that when we do that, when we move that state's from our frontier to the export set, then priority of S is equal to the past cost of S,"
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 2308,
+      "text": "Okay. Um, we all pause there. Does anyone have any questions? Okay. Awesome. Um, cool. So just a summary of uniform cost search. Um, sort of like the goal is to compute the past costs from each state."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 412,
+      "text": "and we can also take the tram, which will in this case get used still to stay two, but this will cost two."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 943,
+      "text": "Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?"
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 980,
+      "text": "And then, um, not only do we need to keep track of that, we also want to keep track of how we got there."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 1927,
+      "text": "So we'll operate under that assumption. Um,"
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 1954,
+      "text": "which means that the priority, um, again, is the minimum cost to that state we found so far is actually the past cost."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 2299,
+      "text": "because this is we've kind of considered all alternative paths to get to S, and we've already found the minimum."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 2333,
+      "text": "And we do this in non-decreasing order. Um, and we use a Q to efficiently find the state with the lowest priority."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "input_hash": "be2629686e2bacc10268af66664506bfb197ea1ea64f59302181c3dbecd9a281",
+  "units_hash": "9f231f7293c59c6f5951386e3d4d5f7d8829ab6fff89635fcaf46b95396f803a",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm redefines edge costs as original cost plus the heuristic difference between successor and current states. This penalizes moves increasing distance from the goal, guiding search via UCS on a transformed problem.",
+      "sources": [
+        "C:371-398",
+        "P:c0366,c0367,c0368,c0369",
+        "P:c0416,c0417,c0418,c0419"
+      ],
+      "generator_heading": "Modified Edge Cost",
+      "id": "ucs_astar_s17:uf9abe506a1c83051"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "A heuristic is consistent if it satisfies the triangle inequality and equals zero at the goal. This ensures modified edge costs remain non-negative, allowing UCS to find the optimal solution without negative weights.",
+      "sources": [
+        "C:371-398",
+        "P:c0496,c0497,c0498,c0499",
+        "P:c0504,c0505,c0506,c0507"
+      ],
+      "generator_heading": "Consistency Requirement",
+      "id": "ucs_astar_s17:u5d91ddb5278c6157"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Arbitrary heuristics can produce negative modified edge costs, violating UCS requirements. A counterexample shows a cost of -999, proving that not all heuristics guarantee valid search paths or optimal solutions.",
+      "sources": [
+        "C:371-398",
+        "P:c0488,c0489,c0490,c0491"
+      ],
+      "generator_heading": "Heuristic Failure Case",
+      "id": "ucs_astar_s17:u87e61d099bae904a"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is functionally equivalent to Uniform Cost Search but operates on a modified search problem. The only change is the edge cost definition, which incorporates the heuristic to bias exploration toward the goal.",
+      "sources": [
+        "P:c0366,c0367,c0368,c0369",
+        "L:c0500"
+      ],
+      "generator_heading": "A* as UCS Variant",
+      "id": "ucs_astar_s17:u8474c0e7c1842831"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Using a line heuristic on a numeric grid favors movement toward higher values. The modified cost calculation penalizes steps moving away from the target, causing the search to prefer rightward transitions.",
+      "sources": [
+        "C:371-398",
+        "P:c0426,c0427,c0428,c0429",
+        "P:c0428,c0429,c0430,c0431"
+      ],
+      "generator_heading": "Line Heuristic Behavior",
+      "id": "ucs_astar_s17:u997ed07ee6d74f88"
+    }
+  ]
+}

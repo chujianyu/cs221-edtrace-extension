@@ -1,0 +1,75 @@
+{
+  "topic": "ucs astar: GridSearchProblem, successors, is_end, num_rows; ",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: GridSearchProblem, successors, is_end, num_rows; ",
+      "text": "105:         \"\"\"Return the successors of a state (up, down, left, right).\"\"\"\n106:         r, c = state\n107:         successors = []\n108:         if self.is_valid((r + 1, c)):\n109:             successors.append(Step(action=\"down\", cost=1, state=(r + 1, c)))\n110:         if self.is_valid((r - 1, c)):\n111:             successors.append(Step(action=\"up\", cost=1, state=(r - 1, c)))\n112:         if self.is_valid((r, c + 1)):\n113:             successors.append(Step(action=\"right\", cost=1, state=(r, c + 1)))\n114:         if self.is_valid((r, c - 1)):\n115:             successors.append(Step(action=\"left\", cost=1, state=(r, c - 1)))\n116:         return successors\n117: \n118:     def is_end(self, state: tuple[int, int]) -> bool:\n119:         \"\"\"Check if a state is an end state.\"\"\"\n120:         r, c = state\n121:         return self.rows[r][c] == \"E\"\n122: \n123:     @property\n124:     def num_rows(self) -> int:\n125:         return len(self.rows)\n126: \n127:     @property\n128:     def num_cols(self) -> int:\n129:         return len(self.rows[0])\n130: \n131: \n132: def ucs():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND ( problem, node) yields nodes\ns← node.STATE\nfor each action in problem.ACTIONS (s) do\ns ′← problem.RESULT (s, action)\ncost← node.PATH-C OST + problem.ACTION -C OST (s, action, s ′)\nyield NODE (STATE=s ′, PARENT =node, A CTION =action, PATH-C OST =cost)\nFigure 3.7 The best-first search algorithm, and the function for expand ing a node. The data\nstructures used here are described in Section ??. See Appendix B for yield.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "while true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure, best.f\nalternative← the second-lowest f -value among successors\nresult, best.f← RBFS( problem, best, min( f limit, alternative))\nif result⁄= failure then return result, best.f\nFigure 3.22 The algorithm for recursive best-first search.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:108:         if self.is_valid((r + 1, c)):\nucs_astar.py:109:             successors.append(Step(action=\"down\", cost=1, state=(r + 1, c)))\nucs_astar.py:118:     def is_end(self, state: tuple[int, int]) -> bool:\nucs_astar.py:119:         \"\"\"Check if a state is an end state.\"\"\"\nucs_astar.py:123:     @property\nucs_astar.py:124:     def num_rows(self) -> int:\nucs_astar.py:125:         return len(self.rows)\nucs_astar.py:127:     @property\nucs_astar.py:128:     def num_cols(self) -> int:\nucs_astar.py:129:         return len(self.rows[0])"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 735,
+      "text": "So the only, um, so Dijkstra's algorithm or uniform cost search are, um, like equivalent. Um, and the key idea here is that we have to operate under the assumption that all costs are negative. So like all costs associated with these like edges are negative or non-negative. Um, and um, so this is an assumption we need to operate under."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 731,
+      "text": "Um, but yeah."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 759,
+      "text": "Um but we are able to handle if there are cycles."
+    }
+  ]
+}

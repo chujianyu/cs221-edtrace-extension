@@ -1,0 +1,69 @@
+{
+  "input_hash": "cc9658bf8c0576db4bc91fcf0f8e31999db140f08d89b95124c046a344993873",
+  "units_hash": "011ca004f7274ea5c69baeeab7406e8be644344a0e0076084d6571660fe97dd2",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A* modifies path cost by adding a heuristic estimate to the original cost, prioritizing nodes by this sum rather than past cost alone. This allows exploration of promising paths while maintaining optimality guarantees under specific conditions.",
+      "sources": [
+        "P:c0364,c0365,c0366,c0367",
+        "L:c0368"
+      ],
+      "generator_heading": "Modified Path Cost",
+      "id": "ucs_astar_s33:u5abcb336bbdd7d6f"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Existing methods fail to handle cycles effectively. UCS and A* address this by exploring states in order of accumulated cost, ensuring that loops do not prevent finding a solution or cause infinite expansion.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023"
+      ],
+      "generator_heading": "Cycle Handling",
+      "id": "ucs_astar_s33:u849c67b053cf1f10"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is equivalent to UCS but with modified costs incorporating a heuristic. While UCS explores strictly by past cost, A* uses estimated total cost to guide search more efficiently toward the goal.",
+      "sources": [
+        "P:c0364,c0365,c0366,c0367",
+        "L:c0363"
+      ],
+      "generator_heading": "A* vs. UCS",
+      "id": "ucs_astar_s33:ue70acf383ba15fa1"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The draw_grid_graph function constructs a graph where valid cells are nodes and edges connect neighbors. It specifically adds edges only for 'right' and 'down' moves to avoid redundancy, as each move is listed in both directions.",
+      "sources": [
+        "C:696-729"
+      ],
+      "generator_heading": "Grid Graph Construction",
+      "id": "ucs_astar_s33:uecdc9736c975fbc9"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The heuristic must accurately estimate future cost to guide search effectively. If the estimate is too low, search efficiency drops; if too high, optimality may be compromised, though the provided text does not specify the exact failure mode.",
+      "sources": [
+        "L:c0363",
+        "L:c0368"
+      ],
+      "generator_heading": "Heuristic Accuracy",
+      "id": "ucs_astar_s33:ue3c45add3ecc8325"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In the grid graph, nodes labeled 'S' and 'E' represent the start and end states. Other valid cells have empty labels unless annotated with cost information derived from the frontier and backpointers.",
+      "sources": [
+        "C:696-729"
+      ],
+      "generator_heading": "Node Labeling",
+      "id": "ucs_astar_s33:u9eec82ea6789bf8f"
+    }
+  ]
+}

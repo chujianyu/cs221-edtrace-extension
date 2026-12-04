@@ -1,0 +1,111 @@
+{
+  "topic": "ucs astar: closed_form_solution, future_cost_relaxed; Intuition: favor states that are closer to E. Note that A* does not provide a benefit in this case.",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: closed_form_solution, future_cost_relaxed; Intuition: favor states that are closer to E. Note that A* does not provide a benefit in this case.",
+      "text": "534:         \" . . . . .\", # 3\n535:         \" . . . . E\", # 4\n536:     )\n537:     text(r\"The future cost of a state $(r, c)$ under the relaxed problem has a closed form solution.\")\n538: \n539:     def future_cost_relaxed(state: tuple[int, int]) -> float:\n540:         end_r = relaxed_problem.num_rows - 1  # @stepover  @inspect end_r\n541:         end_c = relaxed_problem.num_cols - 1  # @stepover  @inspect end_c\n542:         # Manhattan distance between (r, c) and (end_r, end_c)\n543:         r, c = state  # @inspect r c\n544:         dist = abs(end_r - r) + abs(end_c - c)  # @inspect dist\n545:         return dist\n546: \n547:     cost = future_cost_relaxed(state=(0, 0))  # @inspect cost\n548:     cost = future_cost_relaxed(state=(0, 1))  # Closer @inspect cost @stepover\n549:     cost = future_cost_relaxed(state=(2, 4))  # Seems so close! @inspect cost @stepover\n550:     cost = future_cost_relaxed(state=(3, 0))  # Seems farther (heuristic is imperfect)! @inspect cost @stepover\n551:     text(\"Intuition: favor states that are closer to E.\")\n552: \n553:     # Run UCS\n554:     solution, num_explored = uniform_cost_search(problem)  # @inspect solution num_explored @stepover @animate\n555:     # Run A*\n556:     solution, num_explored = astar_search(problem, heuristic=future_cost_relaxed)  # @inspect solution num_explored @stepover @animate\n557:     text(\"Note that A* does not provide a benefit in this case.\")\n558: \n559: \n560: def search_fewer_states():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "CHAPTER 3\nSOLVING PROBLEMS BY SEARCHING\nfunction BEST-F IRST -S EARCH (problem, f ) returns a solution node or failure\nnode← NODE (STATE=problem.INITIAL )\nfrontier← a priority queue ordered by f , with node as an element\nreached← a lookup table, with one entry with key problem.INITIAL and value node\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nif problem.IS-G OAL(node.STATE) then return node\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif s is not in reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND (",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:537:     text(r\"The future cost of a state $(r, c)$ under the relaxed problem has a closed form solution.\")\nucs_astar.py:539:     def future_cost_relaxed(state: tuple[int, int]) -> float:\nucs_astar.py:540:         end_r = relaxed_problem.num_rows - 1  # @stepover  @inspect end_r\nucs_astar.py:547:     cost = future_cost_relaxed(state=(0, 0))  # @inspect cost"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 2585,
+      "text": "Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s, we'll explore, um, uh, like in order of past cost plus sort of this heuristic. Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 2747,
+      "text": "Um, and then one again and then negative two and then two. So this is really wasteful because we kind of know that we want to get to two like imagine in this problem. We want to. We know that we want to get to two. So we shouldn't really bother exploring negative numbers. And the idea is that our heuristic would kind of like, um,"
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 2780,
+      "text": "I'm not sure if my like, consultation stuff is working or working with you, but is it enough if the research underestimates the cost? Following. Um, yeah. Great question. Um, we'll talk about that a little bit. So it's actually, uh, so the question was, is it enough if your heuristic just underestimates, um, yeah. Underestimates the future cost. Right. Um, yes."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 2819,
+      "text": "Yeah. Yeah. Exactly. Okay. Um, okay. Awesome. So, um, let's just start running a star on this example. Um, so first, to run a star, we need to define a heuristic, right? So we know we want to get to two. So we can just define a really simple heuristic for this example."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 4043,
+      "text": "And then a star will be correct. Okay, cool. So walking through kind of like what I mean by like relaxation and getting rid of constraints. So remember the grid problem, um, where we have these walls. Like what if like in a relaxed problem, we just remove all of the walls, then we have a closed form solution."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4121,
+      "text": "So you actually need to go around so your heuristic won't be perfect. Um, but the intuition is this heuristic will allow you to favor exploring paths that are closer to your end state. Cool. Okay. Um, yeah. So just to walk through what UCS looks like. Um, for this example, like we'll explore all the states and these are like the costs associated, um,"
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4198,
+      "text": "So there are plus two instead of plus one, but eventually you also are able to run this algorithm and get to the end. Um, but yeah. So in this case, because it's like basically just one path to get there, we don't really get any benefit from a star, but going through, um, some other problems where we can hopefully see some benefits. We can go back to like this travel problem where we have basically like ten locations."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 2578,
+      "text": "Um, so we want to try to accurately estimate like the future cost from that state."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 2612,
+      "text": "So the modified cost is equal to the original cost plus."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "input_hash": "af55a8a9ded48aa1b50bfa4eca1b58e28b49ad7a10106fa38eef8b2dbb3018ac",
+  "units_hash": "31377a7c383653eceec525cd69b1fb6411843198faa268a01862c8c8f411734a",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A* is an exact search algorithm that uses a heuristic to approximate future cost, modifying edge costs to guide exploration toward the goal while maintaining optimality guarantees under specific conditions.",
+      "sources": [
+        "C:323-490",
+        "P:c0326,c0327,c0328,c0329",
+        "P:c0364,c0365,c0366,c0367"
+      ],
+      "generator_heading": "A* Algorithm Definition",
+      "id": "ucs_astar_t02:u656257d0a4d51f31"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm defines modified costs as original costs plus the difference in heuristic values between successor and current states, effectively adding a penalty for moving away from the goal state.",
+      "sources": [
+        "C:323-490",
+        "O:ucs_astar_t02"
+      ],
+      "generator_heading": "Modified Edge Costs",
+      "id": "ucs_astar_t02:u05a31dd0aa6cfa84"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Uniform Cost Search orders states by past cost alone, lacking knowledge of the end state. A* introduces a heuristic to approximate future cost, allowing the algorithm to prioritize paths that appear closer to the goal.",
+      "sources": [
+        "C:323-490",
+        "P:c0352,c0353,c0354,c0355",
+        "P:c0384,c0385,c0386,c0387"
+      ],
+      "generator_heading": "Heuristic Necessity",
+      "id": "ucs_astar_t02:u168eca15c382108a"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* can be viewed as Uniform Cost Search running on a modified problem where edge costs are adjusted by the heuristic, inheriting UCS's optimality properties when the heuristic satisfies consistency.",
+      "sources": [
+        "C:323-490",
+        "P:c0364,c0365,c0366,c0367",
+        "O:ucs_astar_t02"
+      ],
+      "generator_heading": "Relation to UCS",
+      "id": "ucs_astar_t02:u4fff6c386d01af80"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The ModifiedSearchProblem class wraps the original problem, overriding the successors method to calculate modified costs using the heuristic function before passing them to the standard uniform cost search routine.",
+      "sources": [
+        "C:323-490",
+        "O:ucs_astar_t02"
+      ],
+      "generator_heading": "ModifiedSearchProblem Class",
+      "id": "ucs_astar_t02:u369c1327e6edfa99"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Correctness relies on the heuristic being consistent, ensuring non-negative modified edge costs. If modified costs become negative, the algorithm cannot guarantee finding the minimum cost solution via standard UCS.",
+      "sources": [
+        "C:323-490",
+        "P:c0084,c0085,c0086,c0087"
+      ],
+      "generator_heading": "Consistency Requirement",
+      "id": "ucs_astar_t02:u03887393e3c404ea"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In the LineSearchProblem, the heuristic h(s) = 2 - s approximates the distance to the end state at s=2. This specific function guides the search toward the right, favoring states closer to the goal.",
+      "sources": [
+        "C:323-490",
+        "O:ucs_astar_t02"
+      ],
+      "generator_heading": "Line Search Heuristic",
+      "id": "ucs_astar_t02:u2ff00ca43aafeb24"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "A* explores fewer states than UCS by prioritizing paths with lower estimated total cost. The number of explored states decreases as the heuristic value increases, provided the heuristic remains consistent.",
+      "sources": [
+        "C:323-490",
+        "P:c0572,c0573,c0574,c0575"
+      ],
+      "generator_heading": "Efficiency Gain",
+      "id": "ucs_astar_t02:uabf8718a85d06255"
+    }
+  ]
+}

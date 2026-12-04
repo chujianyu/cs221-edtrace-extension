@@ -1,0 +1,147 @@
+{
+  "topic": "ucs astar: search_fewer_states; Let's compare UCS and A*: For accounting purposes, we need to include the cost of solving the relaxed problem! A* explores fewer states than UCS!",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: search_fewer_states; Let's compare UCS and A*: For accounting purposes, we need to include the cost of solving the relaxed problem! A* explores fewer states than UCS!",
+      "text": "577: \n578:     cost = heuristic(TravelState(loc=4, tickets=3))  # @inspect cost\n579: \n580:     text(\"Let's compare UCS and A*:\")\n581:     solution, num_explored = uniform_cost_search(problem)  # @inspect solution num_explored @stepover\n582:     solution, num_explored = astar_search(problem, heuristic=heuristic)  # @inspect solution num_explored @stepover\n583: \n584:     text(\"For accounting purposes, we need to include the cost of solving the relaxed problem!\")\n585:     num_explored += num_explored_relaxed  # @inspect num_explored\n586:     text(\"A* explores fewer states than UCS!\")\n587: \n588:     text(\"Note: dynamic programming cannot deal with cycles.\")\n589:     text(\"If we have cycles, what do we do?\")\n590:     text(\"Solution:\")\n591:     text(r\"- Define a reversed relaxed problem ($A \\to B$ becomes $B \\to A$)\")\n592:     text(\"- Past costs in the reversed relaxed problem = future costs in the relaxed problem\")\n593:     text(\"- Run UCS on the reversed relaxed problem to compute future costs in the relaxed problem\")\n594: \n595:     text(\"Summary:\")\n596:     text(\"- Still have to run search on the relaxed problems\")\n597:     text(\"- But the relaxed problems have fewer constraints and therefore fewer states\")\n598:     text(\"- Thus they are faster to solve than the original problem\")\n599: \n600: \n601: def independent_subproblems():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "CHAPTER 3\nSOLVING PROBLEMS BY SEARCHING\nfunction BEST-F IRST -S EARCH (problem, f ) returns a solution node or failure\nnode← NODE (STATE=problem.INITIAL )\nfrontier← a priority queue ordered by f , with node as an element\nreached← a lookup table, with one entry with key problem.INITIAL and value node\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nif problem.IS-G OAL(node.STATE) then return node\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif s is not in reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND (",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:580:     text(\"Let's compare UCS and A*:\")\nucs_astar.py:581:     solution, num_explored = uniform_cost_search(problem)  # @inspect solution num_explored @stepover"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 2347,
+      "text": "Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles. Okay. Okay. Awesome. Um, and then, um, we'll talk about Astar. So, um, just to get some intuition of Astar. So this is essentially UCS."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 2602,
+      "text": "Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs. So the modified cost is equal to the original cost plus. Um, let's say you're going from like some state's to a successor state."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 4296,
+      "text": "And the idea is our heuristic at each state will, let's say our heuristic at location four and tickets three will be the future cost of this relaxed problem that we've already solved. And the cost here if it computes, um. Is three okay. And what that means is and if we go back to our original thing, we'll have like you can imagine,"
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 4311,
+      "text": "And the cost here if it computes, um. Is three okay. And what that means is and if we go back to our original thing, we'll have like you can imagine, you're at state four with three tickets, two tickets or one ticket. The heuristic will evaluate to the same value for all of them,"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 4328,
+      "text": "you're at state four with three tickets, two tickets or one ticket. The heuristic will evaluate to the same value for all of them, because we can kind of just like we got rid of the tickets When solving this original problem or when solving the relaxed problem okay. And then comparing UCS and a star."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4334,
+      "text": "because we can kind of just like we got rid of the tickets When solving this original problem or when solving the relaxed problem okay. And then comparing UCS and a star. If you run. UX on this, we'll explore 23 states. And then if we run a star with this heuristic that we already got from solving the dynamic programing problem,"
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4349,
+      "text": "If you run. UX on this, we'll explore 23 states. And then if we run a star with this heuristic that we already got from solving the dynamic programing problem, we'll actually be able to only like we actually only need to explore eight states. But this is a sort of like we also need to include sort of the cost of solving the relaxed problem,"
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 4364,
+      "text": "we'll actually be able to only like we actually only need to explore eight states. But this is a sort of like we also need to include sort of the cost of solving the relaxed problem, which we needed to explore ten states in the relaxed problem. So a star in total would explore 18 states so slightly less than UX. Okay. And as a side note, um, if we um, so this is like kind of like defining a relaxed problem solving it with dynamic programing."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 4376,
+      "text": "which we needed to explore ten states in the relaxed problem. So a star in total would explore 18 states so slightly less than UX. Okay. And as a side note, um, if we um, so this is like kind of like defining a relaxed problem solving it with dynamic programing. Because we want to compute the future cost of this relaxed problem. But what can we do if we have cycles. Just like as kind of a side note, what you can do is sort of like you can reverse your problem."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 4425,
+      "text": "reverse relaxed problem is equal to the future cost in your original problem. So you can just like literally invert your graph. Um, and then um, we know we have an algorithm already that computes past costs already. So this is UCS. So you can run UCS instead of like dynamic programing if you have cycles. Okay. So as a summary here, um, we kind of thought about like ways to get rid of constraints um, or like decrease the number of states."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 4814,
+      "text": "Yeah. I'll skip over this, but yeah, if you can show that you can basically combine heuristics together and that heuristic is still consistent. Okay. Awesome. Um, well, I guess in summary, um, we talked about UCS and Astar in this lecture. These are like two exact algorithms that we can solve, or we can use, um, to find the minimum cost, even if our graph has cycles. But we do require that, um, every edge has a non-negative cost."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 2341,
+      "text": "Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 2373,
+      "text": "Um, but we're trying to incorporate like as we discussed, like already there might be like we're kind of uniformly expanding from our initial state."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 2593,
+      "text": "we'll explore, um, uh, like in order of past cost plus sort of this heuristic."
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 2623,
+      "text": "Plus the difference between the heuristics of the two, uh, the heuristic evaluated at that successor state minus the heuristic at your current state."
+    }
+  ]
+}

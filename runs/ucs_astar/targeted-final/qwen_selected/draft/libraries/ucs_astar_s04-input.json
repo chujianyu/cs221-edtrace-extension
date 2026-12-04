@@ -1,0 +1,111 @@
+{
+  "topic": "ucs astar: GridSearchProblem, __init__, start_state, is_valid; ",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: GridSearchProblem, __init__, start_state, is_valid; ",
+      "text": "82:         return state == \"D\"\n83: \n84: \n85: class GridSearchProblem(SearchProblem):\n86:     def __init__(self, *rows: str):\n87:         # Remove spaces (which are just for readability)\n88:         self.rows = [row.replace(\" \", \"\") for row in rows]\n89: \n90:     def start_state(self) -> tuple[int, int]:\n91:         for r in range(self.num_rows):\n92:             for c in range(self.num_cols):\n93:                 if self.rows[r][c] == \"S\":\n94:                     return (r, c)\n95:         raise ValueError(\"No start state found\")\n96: \n97:     def is_valid(self, state: tuple[int, int]) -> bool:\n98:         \"\"\"Check if a state is valid.\"\"\"\n99:         r, c = state\n100:         return 0 <= r < self.num_rows and \\\n101:                0 <= c < self.num_cols and \\\n102:                self.rows[r][c] != \"#\"\n103: \n104:     def successors(self, state: tuple[int, int]) -> list[Step]:\n105:         \"\"\"Return the successors of a state (up, down, left, right).\"\"\"\n106:         r, c = state\n107:         successors = []\n108:         if self.is_valid((r + 1, c)):\n109:             successors.append(Step(action=\"down\", cost=1, state=(r + 1, c)))\n110:         if self.is_valid((r - 1, c)):"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "CHAPTER 3\nSOLVING PROBLEMS BY SEARCHING\nfunction BEST-F IRST -S EARCH (problem, f ) returns a solution node or failure\nnode← NODE (STATE=problem.INITIAL )\nfrontier← a priority queue ordered by f , with node as an element\nreached← a lookup table, with one entry with key problem.INITIAL and value node\nwhile not IS-E MPTY (frontier) do\nnode← POP(frontier)\nif problem.IS-G OAL(node.STATE) then return node\nfor each child in EXPAND (problem, node) do\ns← child .STATE\nif s is not in reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND (",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "while true do\nbest← the node in successors with lowest f -value\nif best.f > f limit then return failure, best.f\nalternative← the second-lowest f -value among successors\nresult, best.f← RBFS( problem, best, min( f limit, alternative))\nif result⁄= failure then return result, best.f\nFigure 3.22 The algorithm for recursive best-first search.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:85: class GridSearchProblem(SearchProblem):\nucs_astar.py:86:     def __init__(self, *rows: str):\nucs_astar.py:87:         # Remove spaces (which are just for readability)\nucs_astar.py:90:     def start_state(self) -> tuple[int, int]:\nucs_astar.py:91:         for r in range(self.num_rows):\nucs_astar.py:97:     def is_valid(self, state: tuple[int, int]) -> bool:\nucs_astar.py:98:         \"\"\"Check if a state is valid.\"\"\"\nucs_astar.py:104:     def successors(self, state: tuple[int, int]) -> list[Step]:\nucs_astar.py:105:         \"\"\"Return the successors of a state (up, down, left, right).\"\"\""
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 735,
+      "text": "So the only, um, so Dijkstra's algorithm or uniform cost search are, um, like equivalent. Um, and the key idea here is that we have to operate under the assumption that all costs are negative. So like all costs associated with these like edges are negative or non-negative. Um, and um, so this is an assumption we need to operate under."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 2585,
+      "text": "Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s, we'll explore, um, uh, like in order of past cost plus sort of this heuristic. Okay. So the Astar algorithm is actually just UCS. You can think about this as just UCS with modified costs. And how do we modify these costs."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3353,
+      "text": "Like -999. And again we're running UCS. So um, this means that we actually can't run UCS on this because we can't support negative uh, like edge weights. So how can we tell if like, a heuristic is good or not. And we'll show. Um, so sort of like this, um, concept of consistency."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 324,
+      "text": "And we'll go over Astar. Okay. Awesome."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 731,
+      "text": "Um, but yeah."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 759,
+      "text": "Um but we are able to handle if there are cycles."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 2578,
+      "text": "Um, so we want to try to accurately estimate like the future cost from that state."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 2612,
+      "text": "So the modified cost is equal to the original cost plus."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 3343,
+      "text": "So, like, the cost is like a thousand. Um, this would mean that, um, your modified edge cost to go from D to C is super negative, right?"
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 3379,
+      "text": "Um, and we'll actually show that this will guarantee the correctness of your algorithm."
+    }
+  ]
+}

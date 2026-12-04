@@ -1,0 +1,159 @@
+{
+  "topic": "ucs astar: review_search_problem; Formal definition of a **search problem**: Objective: find a solution (sequence of actions) that minimizes the total cost. Example:",
+  "questions": {
+    "meaning": "Define the important ucs astar concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "ucs astar: review_search_problem; Formal definition of a **search problem**: Objective: find a solution (sequence of actions) that minimizes the total cost. Example:",
+      "text": "37:     text(\"Next time: what happens when actions have non-deterministic outcomes (e.g., rolling dice)?\")\n38: \n39: \n40: def review_search_problem():\n41:     text(\"Formal definition of a **search problem**:\")\n42:     text(r\"- $s_\\text{start} \\in \\text{States}$: where we start\")\n43:     text(r\"- $\\text{Actions}(s)$: the actions we can take in state $s$\")\n44:     text(r\"- $\\text{Succ}(s, a)$: the state we end up in if we take action $a$ in state $s$\")\n45:     text(r\"- $\\text{Cost}(s, a)$: the cost of taking action $a$ in state $s$\")\n46:     text(r\"- $\\text{IsEnd}(s)$: whether $s$ is an end state\")\n47:     text(\"Objective: find a solution (sequence of actions) that minimizes the total cost.\")\n48: \n49:     text(\"Example:\")\n50:     problem = TravelSearchProblem(num_locs=10)\n51:     graph(draw_travel_graph(problem))\n52:     state = problem.start_state()  # @inspect state\n53:     successors = problem.successors(state)  # @inspect successors\n54:     is_end = problem.is_end(state)  # @inspect is_end\n55: \n56:     # Solve the search problem\n57:     solution, num_explored, cache = dynamic_programming(problem)\n58:     graph(draw_travel_graph(problem, solution))\n59: \n60: \n61: class DiamondSearchProblem(SearchProblem):"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "reached or child .PATH-C OST < reached[s].PATH-C OST then\nreached[s]← child\nadd child to frontier\nreturn failure\nfunction EXPAND ( problem, node) yields nodes\ns← node.STATE\nfor each action in problem.ACTIONS (s) do\ns ′← problem.RESULT (s, action)\ncost← node.PATH-C OST + problem.ACTION -C OST (s, action, s ′)\nyield NODE (STATE=s ′, PARENT =node, A CTION =action, PATH-C OST =cost)\nFigure 3.7 The best-first search algorithm, and the function for expand ing a node. The data\nstructures used here are described in Section ??. See Appendix B for yield.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "search keeps two frontiers and two tables of reached\nstates. When a path in one frontier reaches a state that was al so reached in the other half of\nthe search, the two paths are joined (by the function J OIN -N ODES ) to form a solution. The\nfirst solution we get is not guaranteed to be the best; the func tion T ERMINATED determines\nwhen to stop looking for new solutions.",
+      "section": "Search algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "ucs_astar.py:40: def review_search_problem():\nucs_astar.py:41:     text(\"Formal definition of a **search problem**:\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles. Um, so. Yes. So, um, the idea is, yeah, we'll kind of explain, like why, um, like, our existing methods don't handle cycles. We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 333,
+      "text": "Just wanted to go over sort of like the formal definition of search of like of a search problem. So for a search problem, we have a starting state. And we also for each state have a set of actions. So this is a set of actions that we can take from state's um. And each action will lead us to a successor state."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 369,
+      "text": "So we want to find a solution. Um, basically the search problem, uh, the objective is that we want to find a solution or a sequence of actions that minimizes the total cost. Going from your start state to your end state or to a end state. Okay. And then going back to sort of this travel search problem."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 379,
+      "text": "Going from your start state to your end state or to a end state. Okay. And then going back to sort of this travel search problem. Um, just as a review, um, our problem start state, um, is like the first state here. Um, and the successors from here are we can take an action of walk to get to two."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 391,
+      "text": "Um, just as a review, um, our problem start state, um, is like the first state here. Um, and the successors from here are we can take an action of walk to get to two. Um, and this action will take you to state two associated with a cost of one, and we can also take the tram, which will in this case get used still to stay two, but this will cost two."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 438,
+      "text": "of like traverse this like basically graph and like compute like the effect of like cost, the future cost each state essentially like how from this state what is the minimum cost and method we should do, we should take to get to our end state. Um, okay. And then today we'll talk about UX."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 453,
+      "text": "we should take to get to our end state. Um, okay. And then today we'll talk about UX. Um, so I guess starting with some motivation, um, Well, first try to define like two, sort of like mathematical concepts in search. We've already seen the future cost. So this is the cost of the minimum cost solution."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 463,
+      "text": "Um, so I guess starting with some motivation, um, Well, first try to define like two, sort of like mathematical concepts in search. We've already seen the future cost. So this is the cost of the minimum cost solution. Um from your from a particular state to the end. And then kind of analogously we can define the past cost."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 735,
+      "text": "So the only, um, so Dijkstra's algorithm or uniform cost search are, um, like equivalent. Um, and the key idea here is that we have to operate under the assumption that all costs are negative. So like all costs associated with these like edges are negative or non-negative. Um, and um, so this is an assumption we need to operate under."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state. So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue. Um, so this priority for each state in this priority queue in our frontier will represent like so far, what is the minimum cost path we found to get to this state?"
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 1931,
+      "text": "and kind of the sort of thing we want to show is that remember in uniform cost search where like popping like a state from our queue and moving that from the frontier to our explore set, the thing we want to show is that when we do that, when we move that state's from our frontier to the export set, then priority of S is equal to the past cost of S,"
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 2323,
+      "text": "Um, cool. So just a summary of uniform cost search. Um, sort of like the goal is to compute the past costs from each state. And we do this in non-decreasing order. Um, and we use a Q to efficiently find the state with the lowest priority. Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 731,
+      "text": "Um, but yeah."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 759,
+      "text": "Um but we are able to handle if there are cycles."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 943,
+      "text": "Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?"
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 980,
+      "text": "And then, um, not only do we need to keep track of that, we also want to keep track of how we got there."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 1927,
+      "text": "So we'll operate under that assumption. Um,"
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 1954,
+      "text": "which means that the priority, um, again, is the minimum cost to that state we found so far is actually the past cost."
+    },
+    {
+      "index": "S22",
+      "kind": "lecture",
+      "t": 2318,
+      "text": "Okay. Awesome."
+    },
+    {
+      "index": "S23",
+      "kind": "lecture",
+      "t": 2347,
+      "text": "Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles."
+    }
+  ]
+}

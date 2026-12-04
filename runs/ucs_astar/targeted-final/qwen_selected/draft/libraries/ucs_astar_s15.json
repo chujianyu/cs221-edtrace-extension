@@ -1,0 +1,77 @@
+{
+  "input_hash": "556a9690915208bf1c9edbaffe316b27d55d8ae3fe5133e9cffe2b8e30d743ba",
+  "units_hash": "57d8af0e0e6084055a117b56fc4e53e6ae558f2beb4d54c8a6e349cd4c737eef",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A* is an exact search algorithm using prior knowledge via a heuristic h(s) to approximate FutureCost(s). It modifies costs to guide exploration toward the goal, unlike UCS which ignores end-state knowledge.",
+      "sources": [
+        "C:327-355",
+        "P:c0046,c0047,c0048,c0049",
+        "P:c0326,c0327,c0328,c0329"
+      ],
+      "generator_heading": "A* Definition",
+      "id": "ucs_astar_s15:ucab9a1500f80feed"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A* defines modified costs Cost'(s,a) = Cost(s,a) + [h(Succ(s,a)) - h(s)]. This adds a penalty for moving away from the end state, biasing the search direction without changing the underlying UCS ordering logic.",
+      "sources": [
+        "C:327-355",
+        "P:c0364,c0365,c0366,c0367"
+      ],
+      "generator_heading": "Cost Modification",
+      "id": "ucs_astar_s15:u4f531c5eb9ea4566"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "UCS orders states by past cost alone, lacking knowledge of the end state. A* addresses this failure by incorporating a heuristic h(s) to approximate FutureCost(s), enabling targeted exploration of promising paths.",
+      "sources": [
+        "C:327-355",
+        "P:c0334,c0335,c0336,c0337",
+        "P:c0352,c0353,c0354,c0355"
+      ],
+      "generator_heading": "Heuristic Necessity",
+      "id": "ucs_astar_s15:uc1c9f3e8eb8b9d51"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is essentially UCS with modified costs. While UCS expands by increasing past cost, A* explores by past cost plus heuristic, making it more goal-directed while retaining exactness under non-negative cost assumptions.",
+      "sources": [
+        "P:c0326,c0327,c0328,c0329",
+        "P:c0352,c0353,c0354,c0355",
+        "P:c0364,c0365,c0366,c0367"
+      ],
+      "generator_heading": "A* vs UCS",
+      "id": "ucs_astar_s15:ub00e50852ca954b5"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "A* relies on the assumption that all edge costs are non-negative. If costs are negative, the algorithm's guarantee of finding the minimum cost path fails, as the modified cost logic depends on this constraint.",
+      "sources": [
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0326,c0327,c0328,c0329",
+        "L:c0263"
+      ],
+      "generator_heading": "Non-Negative Costs",
+      "id": "ucs_astar_s15:u8535038aa79a0463"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In a line search from 0 to 2 with unit costs, UCS lacks direction. A* uses a heuristic to push the search toward the target state, demonstrating how prior knowledge targets the goal more efficiently than blind expansion.",
+      "sources": [
+        "C:327-355",
+        "P:c0382,c0383,c0384,c0385",
+        "P:c0384,c0385,c0386,c0387"
+      ],
+      "generator_heading": "Line Search Problem",
+      "id": "ucs_astar_s15:u1fadfacbd95d005c"
+    }
+  ]
+}

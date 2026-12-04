@@ -1,0 +1,72 @@
+{
+  "input_hash": "c5692adb9408201be49149906f801bd32810bfcdccdb01bd1597892d49450afb",
+  "units_hash": "01394c74ad84c64198458f6422b526bad1e4d8a12937d66cd2328a59117b38b1",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The PriorityQueue stores states with their minimum known path costs. It acts as the frontier for Uniform Cost Search, ensuring the algorithm always expands the lowest-cost path discovered so far.",
+      "sources": [
+        "C:224-246",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "PriorityQueue Definition",
+      "id": "ucs_astar_s11:ue4bd2c2125837165"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The update method checks if a state exists. If the new priority is lower than the stored one, it updates the dictionary and pushes a tuple to the heap. This maintains the invariant that the heap reflects current best costs.",
+      "sources": [
+        "C:224-246",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "generator_heading": "update Operation",
+      "id": "ucs_astar_s11:uc162c8789cec3964"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "UCS requires tracking multiple paths to a state to find the optimal one. The priority queue distinguishes between seen states and their best known costs, allowing the search to ignore suboptimal paths to the same state.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "generator_heading": "Frontier Management",
+      "id": "ucs_astar_s11:u988c8f969c2641a1"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike Depth-Limited Search which uses a LIFO stack, UCS employs a priority queue. This structural difference ensures that states are expanded based on path cost rather than depth or arrival order.",
+      "sources": [
+        "E:aima-p5-80",
+        "P:c0114,c0115,c0116,c0117"
+      ],
+      "generator_heading": "Frontier Structure",
+      "id": "ucs_astar_s11:u2624a9a27c321019"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The implementation uses a dictionary to map states to priorities and a heap for efficient retrieval. The DONE constant (-100000) likely serves as a sentinel value to distinguish processed states from active ones in the frontier.",
+      "sources": [
+        "C:224-246",
+        "O:ucs_astar_s11"
+      ],
+      "generator_heading": "Data Structure Invariant",
+      "id": "ucs_astar_s11:u4e7f0f642e496f2e"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The algorithm assumes the priority represents the minimum cost path found so far. If a better path is discovered later, the update mechanism must successfully replace the old entry to maintain optimality guarantees.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "generator_heading": "Cost Tracking Limitation",
+      "id": "ucs_astar_s11:u7224d3bf4d673bf1"
+    }
+  ]
+}

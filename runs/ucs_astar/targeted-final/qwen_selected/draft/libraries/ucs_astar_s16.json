@@ -1,0 +1,74 @@
+{
+  "input_hash": "70ac6465742afe1eecb2e43c3f668158c28856b9d539d32c0e873dc67b41420d",
+  "units_hash": "9073f4f96a81675c66e005650a8effe903d27064b12ee6be2aa0dffacfc28737",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The line heuristic $h(s) = 2 - s$ approximates future cost by measuring distance to the goal state $s=2$. It assigns higher values to states farther from the target, guiding search toward the end.",
+      "sources": [
+        "C:350-376",
+        "P:c0382,c0383,c0384,c0385"
+      ],
+      "generator_heading": "Line Heuristic Definition",
+      "id": "ucs_astar_s16:ub963c0ce2079b518"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A* modifies edge costs by adding $h(succ) - h(curr)$. This adjustment biases the search toward the goal by effectively reducing costs for moves that decrease the heuristic value.",
+      "sources": [
+        "C:350-376",
+        "P:c0366,c0367,c0368,c0369"
+      ],
+      "generator_heading": "Modified Edge Costs",
+      "id": "ucs_astar_s16:u1b4e503252578dfc"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "UCS and A* are designed to handle cycles by operating under the assumption that all edge costs are non-negative. This prevents infinite loops while guaranteeing a minimum cost solution.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0084,c0085,c0086,c0087",
+        "P:c0326,c0327,c0328,c0329"
+      ],
+      "generator_heading": "Handling Cycles",
+      "id": "ucs_astar_s16:u05ad2d6280f25143"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* is conceptually equivalent to UCS but uses modified costs. While UCS explores uniformly by past cost, A* biases expansion using $f = g + h$, potentially exploring fewer states like the eight-state example.",
+      "sources": [
+        "P:c0326,c0327,c0328,c0329",
+        "P:c0380,c0381,c0382,c0383",
+        "L:c0654"
+      ],
+      "generator_heading": "A* vs UCS",
+      "id": "ucs_astar_s16:u6f79a286ede6ac74"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The code defines a `ModifiedSearchProblem` class that inherits the original problem but recalculates edge costs using the heuristic. This structure allows standard search algorithms to run with biased costs.",
+      "sources": [
+        "C:350-376",
+        "O:ucs_astar_s16"
+      ],
+      "generator_heading": "Modified Search Problem",
+      "id": "ucs_astar_s16:ufa3ef339dc867ec6"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Using a heuristic derived from a relaxed problem (like dynamic programming) reduces state exploration. However, this relies on the heuristic being admissible to maintain optimality guarantees.",
+      "sources": [
+        "P:c0650,c0651,c0652,c0653",
+        "L:c0649"
+      ],
+      "generator_heading": "Heuristic Accuracy",
+      "id": "ucs_astar_s16:u2846daf943d5d25d"
+    }
+  ]
+}

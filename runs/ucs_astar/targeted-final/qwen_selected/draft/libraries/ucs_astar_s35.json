@@ -1,0 +1,64 @@
+{
+  "input_hash": "41cc327e3c4389fe3a2dfaad2b46411725a6a6e703199eeead965096fb99689e",
+  "units_hash": "bb759b631509025692faaa98c6b1db8abdb1cd388daefc6a4874171c251225b2",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The function ucs_classes categorizes a state as either 'explored' or 'frontier' based on its presence in the priority queue. This distinction tracks whether the minimum cost path to the state is finalized or still being evaluated.",
+      "sources": [
+        "C:754-781",
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "generator_heading": "UCS Node Classification",
+      "id": "ucs_astar_s35:u7833125e5d14466e"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The past_cost_annotation function calculates a state's cost by summing backpointer costs for explored states or retrieving the priority for frontier states. This mechanism ensures the displayed cost reflects the current best-known path length.",
+      "sources": [
+        "C:754-781",
+        "P:c0264,c0265,c0266,c0267",
+        "L:c0268"
+      ],
+      "generator_heading": "Past Cost Annotation",
+      "id": "ucs_astar_s35:ua82936049bfe17c3"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "UCS maintains a priority queue where each state's priority represents the minimum cost path found so far. This design allows the algorithm to efficiently select the most promising partial path for expansion next.",
+      "sources": [
+        "P:c0114,c0115,c0116,c0117",
+        "P:c0264,c0265,c0266,c0267",
+        "L:c0268"
+      ],
+      "generator_heading": "Frontier Priority Definition",
+      "id": "ucs_astar_s35:u1124dd846991c8bc"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "For explored states, the algorithm iterates through backpointers to sum individual edge costs. This recursive traversal reconstructs the total path cost from the current state back to the start node.",
+      "sources": [
+        "C:754-781",
+        "L:c0118"
+      ],
+      "generator_heading": "Backpointer Cost Accumulation",
+      "id": "ucs_astar_s35:u677016963005a991"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "A state remains in the frontier until its priority equals its finalized past cost. Until this invariant holds, the algorithm cannot confirm the optimal path, requiring continued search to resolve potential lower-cost alternatives.",
+      "sources": [
+        "C:754-781",
+        "P:c0264,c0265,c0266,c0267"
+      ],
+      "generator_heading": "Frontier vs Explored Status",
+      "id": "ucs_astar_s35:u88e773d9ca2fb920"
+    }
+  ]
+}

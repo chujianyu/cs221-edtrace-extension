@@ -1,0 +1,70 @@
+{
+  "input_hash": "485bf43b69afd45aba734b3f7649924f4e21712e058f3a351633f076a9fbeade",
+  "units_hash": "0430f9cf324c139276a1d9007a93de90a51c24025e082758637c73afd12fe24f",
+  "units": [
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The __init__ method defines a state-to-state cost map where 'A' connects to 'B' (cost 1) and 'C' (cost 100). This asymmetric graph structure creates a diamond topology to test pathfinding efficiency.",
+      "sources": [
+        "C:58-85"
+      ],
+      "generator_heading": "DiamondSearchProblem Graph Structure",
+      "id": "ucs_astar_s03:u4d1d5ea0b20bfb18"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The successors method iterates over the graph dictionary for a given state, constructing Step objects with actions, costs, and new states. This converts the static map into a dynamic search frontier.",
+      "sources": [
+        "C:58-85"
+      ],
+      "generator_heading": "Successor Generation Logic",
+      "id": "ucs_astar_s03:u420bced761d95625"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Lecture notes indicate existing methods fail to handle cycles effectively. UCS and A* are introduced as exact algorithms designed to navigate graphs with loops without infinite recursion.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023"
+      ],
+      "generator_heading": "Handling Cycles in Search",
+      "id": "ucs_astar_s03:u4b2dda9281f49393"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A* explores nodes by past cost plus a heuristic estimate, whereas UCS explores solely by past cost. A* can be viewed as UCS with modified edge costs incorporating heuristic estimates.",
+      "sources": [
+        "P:c0364,c0365,c0366,c0367",
+        "L:c0368"
+      ],
+      "generator_heading": "A* as Modified UCS",
+      "id": "ucs_astar_s03:u2ff1acbfb04c7c47"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The modified cost equals the original path cost plus an estimated future cost. This mechanism prioritizes paths that appear promising based on the heuristic while maintaining optimality guarantees.",
+      "sources": [
+        "P:c0364,c0365,c0366,c0367",
+        "L:c0363",
+        "L:c0368"
+      ],
+      "generator_heading": "Heuristic Cost Modification",
+      "id": "ucs_astar_s03:ue1444f63dc7c02b8"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While UCS and A* guarantee finding the optimal solution, they may explore more nodes than heuristic-guided methods that do not guarantee optimality, trading speed for correctness.",
+      "sources": [
+        "P:c0020,c0021,c0022,c0023",
+        "P:c0364,c0365,c0366,c0367"
+      ],
+      "generator_heading": "Exactness vs. Efficiency",
+      "id": "ucs_astar_s03:u4a2af474bce5c393"
+    }
+  ]
+}
