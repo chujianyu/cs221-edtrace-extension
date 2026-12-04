@@ -1,0 +1,73 @@
+{
+  "protocol": "sentence_nli_v2",
+  "targets": 170,
+  "methods": {
+    "qwen_selected": {
+      "Added value": {
+        "sum": 7868.552782791317,
+        "denominator": 9424.0,
+        "value": 0.834948300381082,
+        "sentence_occurrences": 669,
+        "restatement_fraction": 0.05722436961791465,
+        "source_supported_novelty": null
+      },
+      "Essential-fact recall": {
+        "sum": 68.85878254465206,
+        "denominator": 217,
+        "value": 0.31732157854678367
+      },
+      "Evidence availability": {
+        "sum": 215.0,
+        "denominator": 217,
+        "value": 0.9907834101382489
+      },
+      "Restatement diagnostic": {
+        "value": 0.05722436961791465,
+        "denominator": 9424.0
+      },
+      "End-to-end tokens per target": {
+        "value": 235.27058823529413,
+        "denominator": 170,
+        "total_tokens": 39996,
+        "complete": true
+      }
+    },
+    "qwen_selected+targeted": {
+      "Added value": {
+        "sum": 1690.5082024042495,
+        "denominator": 2191.0,
+        "value": 0.7715692388882928,
+        "sentence_occurrences": 159,
+        "restatement_fraction": 0.1496296597364594,
+        "source_supported_novelty": null
+      },
+      "Essential-fact recall": {
+        "sum": 28.609542726863765,
+        "denominator": 217,
+        "value": 0.1318412107228745
+      },
+      "Evidence availability": {
+        "sum": 215.0,
+        "denominator": 217,
+        "value": 0.9907834101382489
+      },
+      "Restatement diagnostic": {
+        "value": 0.1496296597364594,
+        "denominator": 2191.0
+      },
+      "End-to-end tokens per target": {
+        "value": 235.27058823529413,
+        "denominator": 170,
+        "total_tokens": 39996,
+        "complete": true
+      }
+    }
+  },
+  "limits": [
+    "Uncalibrated natural-language NLI; code interpretation can be unreliable.",
+    "Novelty does not establish correctness; references are frozen source-only model extractions.",
+    "Reference coverage is limited to positively bound fact/target associations; evidence availability requires full provenance.",
+    "Token totals are saved separately by explicit method/stage ownership; evaluation is excluded."
+  ],
+  "token_accounting_protocol": "explicit_call_ownership_v1"
+}
