@@ -13,8 +13,8 @@ UNITS = [
      'whether a use is transformative.', 'sources': ['P:c2']},
     {'id': 't0:reward', 'label': 'Mechanism', 'text': 'Reward hacking: an agent maximizes a proxy reward that misses '
      'the designer intent.', 'sources': ['P:c1']},
-    {'id': 't0:gov', 'label': 'Contrast', 'text': 'Governance asks who decides model behavior and how decisions are '
-     'audited.', 'sources': ['P:c3']},
+    {'id': 't0:gov', 'label': 'Contrast', 'text': 'Governance asks who decides model behavior, through which '
+     'institutions, and how those decisions are audited and enforced.', 'sources': ['P:c3']},
 ]
 EVIDENCE = {'P:c1': {'kind': 'lecture', 'caption_ids': ['c1'], 't': 100, 'text': 'reward hacking'},
             'P:c2': {'kind': 'lecture', 'caption_ids': ['c2'], 't': 900, 'text': 'copyright'},
@@ -53,7 +53,7 @@ class BindingTests(unittest.TestCase):
         for n in range(20, 30):   # ten more lines about reward hacking, the closest ones first
             contexts[f's.py:{n}'] = ctx('- Reward hacking: a proxy misses intent' if n < 23 else '- Reward hacking quiz trivia lecture slide', ['c1'])
             notes['lines'][f's.py:{n}'] = {'unit_ids': ['t0:reward'], 'teaching_topic': 't0'}
-        out, _, _ = target(notes, contexts, EVIDENCE, per_note=4)
+        out, _, _ = target(notes, contexts, EVIDENCE, per_note=4, cover=False, fresh=False)
         shown = [k for k, r in out['lines'].items() if 't0:reward' in r['unit_ids']]
         self.assertEqual(len(shown), 4)
         self.assertTrue({'s.py:20', 's.py:21', 's.py:22'} <= set(shown))   # the three closest matches
@@ -63,8 +63,8 @@ class BindingTests(unittest.TestCase):
         for n in range(20, 30):
             contexts[f's.py:{n}'] = ctx('- Reward hacking: a proxy misses intent', ['c1'])
             notes['lines'][f's.py:{n}'] = {'unit_ids': ['t0:reward'], 'teaching_topic': 't0'}
-        capped, _, _ = target(notes, contexts, EVIDENCE, per_note=2)
-        covered, _, _ = target(notes, contexts, EVIDENCE, per_note=2, cover=True)
+        capped, _, _ = target(notes, contexts, EVIDENCE, per_note=2, cover=False, fresh=False)
+        covered, _, _ = target(notes, contexts, EVIDENCE, per_note=2, cover=True, fresh=False)
         self.assertEqual(sum(bool(r['unit_ids']) for r in capped['lines'].values()), 4)   # copy, gov, 2 x reward
         self.assertEqual(sum(bool(r['unit_ids']) for r in covered['lines'].values()), 13)   # all but the import
         self.assertEqual(covered['lines']['s.py:12']['unit_ids'], [])
@@ -74,8 +74,8 @@ class BindingTests(unittest.TestCase):
         notes['units'].append({'id': 't0:echo', 'label': 'Concept', 'sources': ['P:c2'],
                                'text': 'Copyright lasts 70 years after the author dies.'})
         notes['lines']['s.py:10']['unit_ids'].append('t0:echo')
-        plain, _, _ = target(notes, contexts, EVIDENCE)
-        fresh, _, _ = target(notes, contexts, EVIDENCE, fresh=True)
+        plain, _, _ = target(notes, contexts, EVIDENCE, fresh=False)
+        fresh, _, _ = target(notes, contexts, EVIDENCE)   # the default
         self.assertIn('t0:echo', plain['lines']['s.py:10']['unit_ids'])
         self.assertNotIn('t0:echo', fresh['lines']['s.py:10']['unit_ids'])
         self.assertIn('t0:copy', fresh['lines']['s.py:10']['unit_ids'])
@@ -104,7 +104,7 @@ class BindingTests(unittest.TestCase):
         for row in notes['lines'].values():
             row['unit_ids'] = ['a', 'b']
         contexts['s.py:11']['maximum_notes'] = 1
-        out, _, _ = target(notes, contexts, EVIDENCE)
+        out, _, _ = target(notes, contexts, EVIDENCE, fresh=False)
         self.assertEqual(out['lines']['s.py:11']['unit_ids'], ['b'])
 
     def test_protected_code_facts_stay_on_their_line(self):

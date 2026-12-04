@@ -5,15 +5,16 @@ per section, and binds every line in a section to up to three of its notes. So a
 the same note appears on dozens of lines. With the flag, two things change; her prompts, checks, repair, evaluation
 and every default stay as they are:
 
-1. Smaller sections (`section_topics`): about SECTION_LINES visible lines each, split at top-level function
+1. Smaller sections (`section_topics`): about SECTION_LINES (20) visible lines each, split at top-level function
    boundaries, so her generator writes its notes for a smaller part of the lecture. Same topic format and questions
    as her `lecture_catalog.assign_topics`; only the split differs. (The RL lecture keeps its hand-written topics.)
 2. Binding (`target`, after her repair): every (line, note) pair from the line's section gets a match score: TF-IDF
    cosine of the note against the line's displayed text, plus a smaller weight on the enclosing function's name,
    plus a bonus when the note cites what was said while the line was on screen (anchor -45 s to +60 s) or a small
-   code range around the line. Pairs are assigned best-first: a line takes at most her per-line maximum, and a note
-   is shown on at most PER_NOTE lines. A line that no note matches at all (an import, a closing bracket) keeps
-   none. Note text is never changed, and her protected code facts (RL lecture) always stay on their line.
+   code range around the line. Every line that some note matches first gets its best note; then the remaining
+   places are filled best-first, at most her per-line maximum per line and PER_NOTE lines per note. A note that
+   mostly repeats its line's own words is not shown there. A line that no note matches at all (an import, a
+   closing bracket) keeps none. Note text is never changed; her protected code facts (RL lecture) stay on their line.
 
 `repetition` adds measures of our own next to her five: lines with notes, distinct notes, placements per note (how
 many lines show each note) and the adjacent repeat share (lines with notes that repeat a note shown on the previous
@@ -36,8 +37,8 @@ from pathlib import Path
 from .store import read_json, write_json, fingerprint
 
 VERSION = 'targeted_v2'
-SECTION_LINES = int(os.environ.get('EDTRACE_SECTION_LINES', 40))   # visible lines per generation section (hers: ~150)
-PER_NOTE = 6            # most lines one note is shown on
+SECTION_LINES = int(os.environ.get('EDTRACE_SECTION_LINES', 20))   # visible lines per generation section (hers: ~150)
+PER_NOTE = 10           # most lines one note is shown on (after every matched line has its best note)
 SCOPE_WEIGHT = 0.5      # the enclosing function's name counts half as much as the line's own text
 NEAR_BONUS = 0.1        # the note cites the line's moment in the lecture or a small code range around it
 RESTATES = 0.5          # fresh=True: skip a note on a line when this share of its words is already on the line
@@ -146,7 +147,7 @@ def restates(display, text):
     return sum(w * containment(display, x) for w, x in zip(weights, parts)) / sum(weights) if parts else 0.0
 
 
-def target(notes, contexts, evidence, per_note=PER_NOTE, cover=False, fresh=False):
+def target(notes, contexts, evidence, per_note=PER_NOTE, cover=True, fresh=True):
     """Assign each line the notes from its section that fit it best, each note on at most `per_note` lines.
     cover=True first gives every line that some note matches its single best note, whatever the cap (so no matched
     line goes unexplained), then fills the remaining places under the cap. fresh=True never shows a note on a line
@@ -247,32 +248,34 @@ def _stage(run, method):
     return base if (base / 'units.json').exists() else Path(run) / method / 'draft'
 
 
-def compare(run, method='qwen_selected', baseline=None, sweep=()):
+def compare(run, method='qwen_selected', baseline=None, sweep=(), extra=None):
     """Her five metrics plus ours for: her pipeline (the baseline run, if given), this run with her binding, and
     this run targeted; all scored against the same frozen references: the baseline run's, and again this run's.
 
     Evidence availability is only meaningful against the run's own references: it asks whether each reference
     fact's exact source spans were in the writer's packet, and the two runs split the lecture differently."""
-    out = _compare(Path(run), method, baseline, sweep, Path(baseline) if baseline else Path(run), 'metrics-targeted')
+    out = _compare(Path(run), method, baseline, sweep, Path(baseline) if baseline else Path(run), 'metrics-targeted', extra)
     if baseline:
-        own = _compare(Path(run), method, baseline, sweep, Path(run), 'metrics-targeted-own-references')
+        own = _compare(Path(run), method, baseline, sweep, Path(run), 'metrics-targeted-own-references', extra)
         (out / 'table.md').write_text((out / 'table.md').read_text() + '\n## Against this run\'s own references\n\n'
                                       + (own / 'table.md').read_text().replace('# Complete-lecture comparison', ''))
     return out
 
 
-def _compare(run, method, baseline, sweep, refs_run, name):
+def _compare(run, method, baseline, sweep, refs_run, name, extra=None):
     from .lecture_metrics import score
     out = run / name
     out.mkdir(parents=True, exist_ok=True)
     shutil.copy(refs_run / 'metrics' / 'references.json', out / 'references.json')
-    for r in {refs_run, run}:   # reuse NLI pairs already scored
+    for r in {refs_run, run, *map(Path, (extra or {}).values())}:   # reuse NLI pairs already scored
         if (r / 'metrics' / 'nli-pairs.json').exists():
             cache = read_json(out / 'nli-pairs.json') if (out / 'nli-pairs.json').exists() else {}
             write_json(out / 'nli-pairs.json', {**read_json(r / 'metrics' / 'nli-pairs.json'), **cache})
     finals = {}
     if baseline:
         finals['her pipeline'] = str(_stage(baseline, method))
+    for label, other in (extra or {}).items():   # e.g. her pipeline run again, to see run-to-run noise
+        finals[label] = str(_stage(other, method))
     finals['smaller sections, her binding' if baseline else 'her binding'] = str(_stage(run, method))
     targeted = run / method / 'targeted'
     if not (targeted / 'units.json').exists():
@@ -305,10 +308,12 @@ def main():
     p.add_argument('--method', default='qwen_selected')
     p.add_argument('--compare', action='store_true', help='score with her metrics and ours')
     p.add_argument('--baseline', type=Path, help='a run of her pipeline (without the flag) on the same lecture')
+    p.add_argument('--extra', action='append', default=[], metavar='LABEL=RUN_DIR', help='another run to score too')
     p.add_argument('--sweep', default='', help='extra bindings to score, e.g. "10,6c,6cf" (number: lines per note; c: cover first; f: fresh)')
     a = p.parse_args()
     if a.compare:
-        out = compare(a.run, a.method, a.baseline, [x for x in a.sweep.split(',') if x])
+        out = compare(a.run, a.method, a.baseline, [x for x in a.sweep.split(',') if x],
+                      dict(x.split('=', 1) for x in a.extra))
         print((out / 'table.md').read_text())
     else:
         _, report = build(_stage(a.run, a.method), a.run / a.method / 'targeted')
