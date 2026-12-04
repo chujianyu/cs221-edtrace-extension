@@ -1,0 +1,73 @@
+{
+  "input_hash": "b25f63e11ffde567ec5396a71a9ae11384f1c55933d66b63c215f150a8778e1c",
+  "units_hash": "0ea898382cfd1ac03c8d3e8a15e4a278784e529035dd7c8683fa8e4abf1f2bbf",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Extracting tensor parts via indexing or transposition creates views, not copies. Modifying the original tensor automatically updates these views, as operations share underlying data memory.",
+      "sources": [
+        "C:122-145",
+        "P:c0562,c0563,c0564,c0565",
+        "P:c0564,c0565,c0566,c0567"
+      ],
+      "generator_heading": "Tensor Views",
+      "id": "tensors_s05:u6a3632ce086bb43f"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Using colons (e.g., x[:, 1]) selects all rows for a specific column. These slicing operations return views that reference the original tensor's memory layout without duplicating data.",
+      "sources": [
+        "C:122-145",
+        "P:c0560,c0561,c0562,c0563"
+      ],
+      "generator_heading": "Indexing Operations",
+      "id": "tensors_s05:ub6018f15460b2d61"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Because views share memory, mutating the original tensor alters all derived views. This design prevents accidental data isolation but requires caution to avoid unintended side effects during computation.",
+      "sources": [
+        "C:122-145",
+        "P:c0564,c0565,c0566,c0567"
+      ],
+      "generator_heading": "Mutation Risk",
+      "id": "tensors_s05:u9e1d83fef20e1b69"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Setting x[0][0] to 100 immediately reflects in the view y if y was derived from x. This demonstrates that view operations do not create independent copies of the tensor data.",
+      "sources": [
+        "C:122-145",
+        "P:c0564,c0565,c0566,c0567"
+      ],
+      "generator_heading": "View Mutation",
+      "id": "tensors_s05:u0e7bcc49999517e3"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Tensor views facilitate efficient matrix multiplications by allowing reshaping without copying data. Operations like rearranging dimensions prepare tensors for linear algebra computations while preserving memory efficiency.",
+      "sources": [
+        "P:c0712,c0713,c0714,c0715",
+        "L:c0574"
+      ],
+      "generator_heading": "Matrix Multiplication",
+      "id": "tensors_s05:uf11c86fd746b16b1"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike copying, which duplicates data, tensor views reference the original memory. This distinction ensures that transformations like transposition or slicing do not incur unnecessary memory overhead.",
+      "sources": [
+        "C:122-145",
+        "P:c0562,c0563,c0564,c0565"
+      ],
+      "generator_heading": "View vs Copy",
+      "id": "tensors_s05:u8ae76efab04a7c5a"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "input_hash": "a67606668b21b65921d76ba3b681e55675d09045b98b8aae36700cfaf1ca7c9c",
+  "units_hash": "dd8162073a83e55fada36bed49f0d00166985845fc262defe5adaf0eefe1e412",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Einops manipulates tensors where dimensions are explicitly named rather than indexed by integers. This design solves the problem of tracking complex shapes like batch, sequence, and hidden states without relying on negative indices like -2 or -1.",
+      "sources": [
+        "C:200-223",
+        "P:c0626,c0627,c0628,c0629",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "generator_heading": "Named Dimensions",
+      "id": "tensors_s08:ufee0e36149203485"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The library implements generalized matrix multiplication by listing dimension names for input tensors. Dimensions appearing in inputs but absent in the output specification are automatically summed over during the operation.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0636,c0637,c0638,c0639",
+        "P:c0664,c0665,c0666,c0667"
+      ],
+      "generator_heading": "Generalized Multiplication",
+      "id": "tensors_s08:u8b4d6f0272fb1c96"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Traditional PyTorch code using negative indices (e.g., -2, -1) is prone to errors and difficult to maintain. Einops motivates a library where named dimensions prevent users from easily messing up tensor shapes during operations.",
+      "sources": [
+        "C:200-223",
+        "P:c0624,c0625,c0626,c0627",
+        "P:c0626,c0627,c0628,c0629"
+      ],
+      "generator_heading": "Dimensional Clarity",
+      "id": "tensors_s08:u9106174d13169c5b"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Users specify operations by writing the names of dimensions for the first tensor, followed by the second. This structure dictates which axes combine and which are preserved, replacing manual transpose and dot product calls.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0636,c0637,c0638,c0639"
+      ],
+      "generator_heading": "Axis Specification",
+      "id": "tensors_s08:ua1a6e5baaf9725e8"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While named dimensions improve readability, the library requires users to learn a new syntax for specifying axes. This adds initial cognitive load compared to standard PyTorch indexing, though it reduces long-term debugging time.",
+      "sources": [
+        "C:200-223",
+        "P:c0626,c0627,c0628,c0629"
+      ],
+      "generator_heading": "Learning Curve",
+      "id": "tensors_s08:u7dfda8e448e6ae09"
+    }
+  ]
+}

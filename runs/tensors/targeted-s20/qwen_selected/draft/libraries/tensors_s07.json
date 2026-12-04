@@ -1,0 +1,89 @@
+{
+  "input_hash": "12df3be01b9c19ebb89718ede6b8762a26bd29eff65ffb0fd58217521ec5996e",
+  "units_hash": "869f727de4761827eb332f4ecf7ccea2d01f53581b8f83bcdea18efba670f117",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensor operations express computation as unified array manipulations rather than nested loops. This terminology treats weights as broadcasted slices, enabling efficient hardware utilization for neural network transformations.",
+      "sources": [
+        "C:175-204",
+        "P:c0596,c0597,c0598,c0599",
+        "L:c0554"
+      ],
+      "generator_heading": "Tensor Operations",
+      "id": "tensors_s07:ud4a8ba97dc76ef85"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The slow_matmul function initializes a zero matrix and iterates through three nested loops to accumulate products. This explicit recurrence manually computes each element, avoiding vectorized optimizations inherent in tensor libraries.",
+      "sources": [
+        "C:175-204",
+        "O:tensors_s07",
+        "P:c0602,c0603,c0604,c0605"
+      ],
+      "generator_heading": "Slow Matrix Multiplication",
+      "id": "tensors_s07:u29c253ed8ad583b3"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Nested Python loops are slow due to interpreter overhead. Expressing computation as single tensor operations, like NumPy's matrix multiplication, leverages optimized C implementations to drastically reduce execution time.",
+      "sources": [
+        "C:175-204",
+        "P:c0600,c0601,c0602,c0603",
+        "P:c0604,c0605,c0606,c0607"
+      ],
+      "generator_heading": "Efficiency via Vectorization",
+      "id": "tensors_s07:u5ff124a9b5aaf4be"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Manual loop implementations contrast with NumPy's `@` operator. While Python code explicitly defines the mathematical recurrence, NumPy delegates the calculation to specialized libraries, yielding significant speedups without changing the result.",
+      "sources": [
+        "C:175-204",
+        "P:c0604,c0605,c0606,c0607",
+        "L:c0578"
+      ],
+      "generator_heading": "Python vs NumPy",
+      "id": "tensors_s07:u7ef9c304c9730ee8"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "In tensor operations, a weight matrix is conceptually replicated or broadcasted to match the data matrix dimensions. This allows a single operation to apply weights across multiple data slices simultaneously.",
+      "sources": [
+        "C:175-204",
+        "P:c0596,c0597,c0598,c0599",
+        "P:c0598,c0599,c0600,c0601"
+      ],
+      "generator_heading": "Broadcasting Terminology",
+      "id": "tensors_s07:u7c2b824e8f5ab8be"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "General-purpose CPUs execute loops slowly, whereas GPUs and TPUs contain specialized units dedicated solely to matrix multiplication. Using tensor operations aligns software with this hardware architecture for maximum throughput.",
+      "sources": [
+        "C:175-204",
+        "P:c0574,c0575,c0576,c0577",
+        "L:c0618"
+      ],
+      "generator_heading": "Hardware Specialization",
+      "id": "tensors_s07:u53a08df41ee1e407"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A manual matrix multiplication of 16x16 matrices takes approximately half a second in Python, while the equivalent NumPy operation completes in 0.002 seconds. This demonstrates the magnitude of performance gains from vectorization.",
+      "sources": [
+        "C:175-204",
+        "P:c0604,c0605,c0606,c0607"
+      ],
+      "generator_heading": "Numerical Speedup",
+      "id": "tensors_s07:uf2e21d2481c2013c"
+    }
+  ]
+}

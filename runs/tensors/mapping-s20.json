@@ -1,0 +1,1785 @@
+{
+ "format": 1,
+ "lecture": "tensors",
+ "file": "tensors.py",
+ "recordings": [
+  {
+   "term": "Autumn 2026",
+   "date": "2026-09-22",
+   "panopto": {
+    "host": "https://stanford-pilot.hosted.panopto.com",
+    "session": "c8409e3c-c3ad-4d72-97cb-b4c20169e7f5"
+   },
+   "notes_commit": "648e07cc0a2b0f0bf1b98e43c298158f922c78af",
+   "aligner": "hmm (no descriptions)",
+   "lines": [
+    {
+     "code": "def main():",
+     "t": 3239
+    },
+    {
+     "code": "text(\"# Tensors\")",
+     "t": 3273
+    },
+    {
+     "code": "image(\"images/tensor.jpg\", width=200), note(\"This is probably what you think of when you hear the word \\\"tensor\\\".\")",
+     "t": 3290
+    },
+    {
+     "code": "text(\"**Tensors** are the atoms of modern machine learning.\")",
+     "t": 3365
+    },
+    {
+     "code": "text(\"They are used to represent data, model parameters, gradients, intermediate computations (activations), etc.\")",
+     "t": 3368
+    },
+    {
+     "code": "text(\"Tensors show up elsewhere in science and engineering, so they're generally useful to learn.\")",
+     "t": 3378
+    },
+    {
+     "code": "text(\"We'll introduce the core ideas through NumPy examples.\")",
+     "t": 3389
+    },
+    {
+     "code": "creating_tensors()",
+     "t": 3398
+    },
+    {
+     "code": "tensor_examples()",
+     "t": 3601
+    },
+    {
+     "code": "viewing_tensors()",
+     "t": 3842
+    },
+    {
+     "code": "elementwise_operations()",
+     "t": 3931
+    },
+    {
+     "code": "matrix_multiplication()",
+     "t": 3969
+    },
+    {
+     "code": "efficiency()",
+     "t": 4174
+    },
+    {
+     "code": "einops()",
+     "t": 4269
+    },
+    {
+     "code": "text(\"Summary\")",
+     "t": 5074
+    },
+    {
+     "code": "text(\"- Use tensors to represent everything\")",
+     "t": 5080
+    },
+    {
+     "code": "text(\"- Express computations using a few tensor operations for efficiency (a puzzle!)\")",
+     "t": 5087
+    },
+    {
+     "code": "text(\"- Use einops to make computations more legible\")",
+     "t": 5105
+    },
+    {
+     "code": "text(\"- Practice (it's like learning a new language)!\")",
+     "t": 5105
+    },
+    {
+     "code": "def creating_tensors():",
+     "t": 3398
+    },
+    {
+     "code": "text(\"Tensors are represented by multi-dimensional arrays (generalizing vectors and matrices).\")",
+     "t": 3398
+    },
+    {
+     "code": "text(\"The simplest tensor is simply a **scalar** (rank 0 tensor).\")",
+     "t": 3409
+    },
+    {
+     "code": "x = np.array(42)  # @inspect x",
+     "t": 3415
+    },
+    {
+     "code": "s = x.shape  # @inspect s",
+     "t": 3421
+    },
+    {
+     "code": "text(\"A **vector** is a rank 1 tensor.\")  # @clear x s",
+     "t": 3429
+    },
+    {
+     "code": "x = np.array([1, 2, 3])  # @inspect x",
+     "t": 3437
+    },
+    {
+     "code": "s = x.shape  # @inspect s",
+     "t": 3437,
+     "copy": 1
+    },
+    {
+     "code": "text(\"A **matrix** is a rank 2 tensor.\")  # @clear x s",
+     "t": 3447
+    },
+    {
+     "code": "x = np.array([  # @inspect x",
+     "t": 3452
+    },
+    {
+     "code": "[1, 2, 3],",
+     "t": 3452
+    },
+    {
+     "code": "[4, 5, 6],",
+     "t": 3452
+    },
+    {
+     "code": "s = x.shape  # @inspect s",
+     "t": 3452,
+     "copy": 2
+    },
+    {
+     "code": "text(\"In general, a **tensor** can be any rank.  Here's a rank 3 tensor.\")  # @clear x s",
+     "t": 3463
+    },
+    {
+     "code": "x = np.array([  # @inspect x",
+     "t": 3476,
+     "copy": 1
+    },
+    {
+     "code": "[",
+     "t": 3476
+    },
+    {
+     "code": "[1, 2, 3],",
+     "t": 3476,
+     "copy": 1
+    },
+    {
+     "code": "[4, 5, 6],",
+     "t": 3476,
+     "copy": 1
+    },
+    {
+     "code": "[",
+     "t": 3481,
+     "copy": 1
+    },
+    {
+     "code": "[7, 8, 9],",
+     "t": 3481
+    },
+    {
+     "code": "[10, 11, 12],",
+     "t": 3481
+    },
+    {
+     "code": "s = x.shape  # @inspect s",
+     "t": 3481,
+     "copy": 3
+    },
+    {
+     "code": "text(\"You can extract slices from this tensor:\")  # @clear s",
+     "t": 3504
+    },
+    {
+     "code": "y = x[1]  # @inspect y",
+     "t": 3512
+    },
+    {
+     "code": "y = x[1][0]  # @inspect y",
+     "t": 3522
+    },
+    {
+     "code": "y = x[1][0][2]  # @inspect y",
+     "t": 3542
+    },
+    {
+     "code": "text(\"You usually don't create tensors by writing down all the entries.\")  # @clear x y",
+     "t": 3546
+    },
+    {
+     "code": "text(\"You can use special commands to create structured tensors.\")",
+     "t": 3551
+    },
+    {
+     "code": "x = np.zeros((2, 3))  # @inspect x",
+     "t": 3556
+    },
+    {
+     "code": "x = np.ones((2, 3))  # @inspect x",
+     "t": 3561
+    },
+    {
+     "code": "x = np.random.randn(2, 3)  # @inspect x",
+     "t": 3561
+    },
+    {
+     "code": "x = np.eye(3)  # @inspect x",
+     "t": 3571
+    },
+    {
+     "code": "x = np.diag([1, 2, 3])  # @inspect x",
+     "t": 3571
+    },
+    {
+     "code": "text(\"Or you can read / write them from disk\")",
+     "t": 3576
+    },
+    {
+     "code": "np.save(\"var/x.npy\", x)",
+     "t": 3576
+    },
+    {
+     "code": "new_x = np.load(\"var/x.npy\")  # @inspect new_x",
+     "t": 3581
+    },
+    {
+     "code": "def tensor_examples():",
+     "t": 3601
+    },
+    {
+     "code": "text(\"Here are some typical tensors that show up in machine learning.\")",
+     "t": 3601
+    },
+    {
+     "code": "D = 2  # Number of dimensions",
+     "t": 3618
+    },
+    {
+     "code": "x = np.ones(D)  # @inspect x",
+     "t": 3624
+    },
+    {
+     "code": "text(\"Here, `np.ones` is arbitrary; we're just trying to get a tensor of the right shape.\")",
+     "t": 3624
+    },
+    {
+     "code": "text(\"We often batch examples together (for efficiency).\")  # @clear x",
+     "t": 3632
+    },
+    {
+     "code": "N = 3  # Number of examples",
+     "t": 3640
+    },
+    {
+     "code": "x = np.ones((N, D))  # @inspect x",
+     "t": 3660
+    },
+    {
+     "code": "text(\"In language modeling, each example is a whole sequence of length.\")  # @clear x",
+     "t": 3666
+    },
+    {
+     "code": "L = 4  # Length of sequence",
+     "t": 3680
+    },
+    {
+     "code": "x = np.ones((N, L, D))  # @inspect x",
+     "t": 3709
+    },
+    {
+     "code": "text(\"In vision, images have\")  # @clear x",
+     "t": 3714
+    },
+    {
+     "code": "H = 2  # A height",
+     "t": 3714
+    },
+    {
+     "code": "W = 2  # A width",
+     "t": 3721
+    },
+    {
+     "code": "C = 3  # A number of channels (red, green, blue)",
+     "t": 3721
+    },
+    {
+     "code": "x = np.ones((N, H, W, C))",
+     "t": 3760
+    },
+    {
+     "code": "text(\"In a neural network, we have a weight matrix that transforms a\")  # @clear x",
+     "t": 3773
+    },
+    {
+     "code": "Din = 3  # ...a Din-dimensional input",
+     "t": 3806
+    },
+    {
+     "code": "Dout = 2  # ...to a Dout-dimensional output",
+     "t": 3806
+    },
+    {
+     "code": "w = np.ones((Din, Dout))  # @inspect w",
+     "t": 3806
+    },
+    {
+     "code": "text(\"In general, the parameters of a neural network model are a collection of tensors.\")",
+     "t": 3806
+    },
+    {
+     "code": "text(\"For example, here are the parameters of the DeepSeek v3 model \"), link(\"https://arxiv.org/abs/2412.19437\")",
+     "t": 3829
+    },
+    {
+     "code": "link(\"https://huggingface.co/deepseek-ai/DeepSeek-V3?show_file_info=model.safetensors.index.json\", title=\"DeepSeek-V3 on Hugging Face\")",
+     "t": 3842
+    },
+    {
+     "code": "def viewing_tensors():",
+     "t": 3851
+    },
+    {
+     "code": "text(\"Given a tensor, you can extract parts of it.\")",
+     "t": 3854
+    },
+    {
+     "code": "x = np.random.randn(2, 3)  # @inspect x",
+     "t": 3880,
+     "copy": 1
+    },
+    {
+     "code": "y = x[0]  # @inspect y",
+     "t": 3880
+    },
+    {
+     "code": "y = x[:, 1]  # @inspect y",
+     "t": 3890
+    },
+    {
+     "code": "y = x.transpose(1, 0)  # @inspect y",
+     "t": 3890
+    },
+    {
+     "code": "text(\"Note that these operations do not make a copy of the tensor.\")",
+     "t": 3898
+    },
+    {
+     "code": "text(\"...so if you modify the tensor, you modify the view.\")",
+     "t": 3905
+    },
+    {
+     "code": "text(\"Check that mutating x also mutates y.\")",
+     "t": 3911
+    },
+    {
+     "code": "x[0][0] = 100  # @inspect x y",
+     "t": 3911
+    },
+    {
+     "code": "text(\"Generally, be careful and don't mutate tensors if you don't need to!\")",
+     "t": 3917
+    },
+    {
+     "code": "def elementwise_operations():",
+     "t": 3939
+    },
+    {
+     "code": "text(\"These operations apply some operation to each element of the tensor\")",
+     "t": 3948
+    },
+    {
+     "code": "text(\"...and return a (new) tensor of the same shape.\")",
+     "t": 3955
+    },
+    {
+     "code": "x = np.array([1, 4, 9])  # @inspect x",
+     "t": 3955
+    },
+    {
+     "code": "y = np.power(x, 2)  # @inspect y",
+     "t": 3955
+    },
+    {
+     "code": "y = np.sqrt(x)  # @inspect y",
+     "t": 3955
+    },
+    {
+     "code": "y = x + x  # @inspect y",
+     "t": 3955
+    },
+    {
+     "code": "y = x * 3  # @inspect y",
+     "t": 3955
+    },
+    {
+     "code": "y = x / 2  # @inspect y",
+     "t": 3955
+    },
+    {
+     "code": "text(\"You can create zeros and ones with the same shape as another tensor:\")",
+     "t": 3955
+    },
+    {
+     "code": "y = np.zeros_like(x)  # @inspect y",
+     "t": 3969
+    },
+    {
+     "code": "y = np.ones_like(x)  # @inspect y",
+     "t": 3969
+    },
+    {
+     "code": "def matrix_multiplication():",
+     "t": 3979
+    },
+    {
+     "code": "text(\"Finally, the bread and butter of deep learning: matrix multiplication.\")",
+     "t": 3979
+    },
+    {
+     "code": "x = np.ones((4, 6))  # @inspect x",
+     "t": 3992
+    },
+    {
+     "code": "w = np.ones((6, 3))  # @inspect w",
+     "t": 4000
+    },
+    {
+     "code": "y = x @ w  # @inspect y",
+     "t": 4012
+    },
+    {
+     "code": "assert y.shape == (4, 3)",
+     "t": 4025
+    },
+    {
+     "code": "text(\"We can batch multiple matrix operations:\")  # @clear y",
+     "t": 4045
+    },
+    {
+     "code": "x = np.ones((2, 4, 6))  # @inspect x",
+     "t": 4077
+    },
+    {
+     "code": "w = np.ones((6, 3))  # @inspect w",
+     "t": 4086,
+     "copy": 1
+    },
+    {
+     "code": "y = x @ w  # @inspect y",
+     "t": 4086,
+     "copy": 1
+    },
+    {
+     "code": "assert y.shape == (2, 4, 3)",
+     "t": 4092
+    },
+    {
+     "code": "text(\"In this case, for each slice x[0], x[1], ..., we multiply by `w`.\")",
+     "t": 4097
+    },
+    {
+     "code": "text(\"Terminology: w is **broadcasted** to each slice of x.\")",
+     "t": 4145
+    },
+    {
+     "code": "def efficiency():",
+     "t": 4180
+    },
+    {
+     "code": "text(\"There are often multiple ways to compute the same result.\")",
+     "t": 4202
+    },
+    {
+     "code": "text(\"Whenever possible, try to express computation as tensor operations.\")",
+     "t": 4202
+    },
+    {
+     "code": "N = 16",
+     "t": 4210
+    },
+    {
+     "code": "x = np.ones((N, N))",
+     "t": 4210
+    },
+    {
+     "code": "w = np.ones((N, N))",
+     "t": 4210
+    },
+    {
+     "code": "text(\"Let's compute a matrix multiplication in Python.\")",
+     "t": 4216
+    },
+    {
+     "code": "def slow_matmul() -> np.ndarray:",
+     "t": 4216
+    },
+    {
+     "code": "python_time = timeit.timeit(slow_matmul, number=1)  # @inspect python_time @stepover",
+     "t": 4216
+    },
+    {
+     "code": "text(\"Let's now do it in NumPy.\")",
+     "t": 4231
+    },
+    {
+     "code": "numpy_time = timeit.timeit(lambda: x @ w, number=1)  # @inspect numpy_time @stepover",
+     "t": 4236
+    },
+    {
+     "code": "speedup = python_time / numpy_time  # @inspect speedup",
+     "t": 4241
+    },
+    {
+     "code": "text(\"Matrix multiplication is even faster on GPUs (for large matrices)!\")",
+     "t": 4257
+    },
+    {
+     "code": "def einops():",
+     "t": 4274
+    },
+    {
+     "code": "einops_motivation()",
+     "t": 4278
+    },
+    {
+     "code": "text(\"Einops is a library for manipulating tensors where dimensions are named.\")",
+     "t": 4398
+    },
+    {
+     "code": "text(\"It is inspired by Einstein summation notation (Einstein, 1916).\")",
+     "t": 4408
+    },
+    {
+     "code": "link(title=\"[Einops tutorial]\", url=\"https://einops.rocks/1-einops-basics/\")",
+     "t": 4415
+    },
+    {
+     "code": "einops_einsum()",
+     "t": 4415
+    },
+    {
+     "code": "einops_reduce()",
+     "t": 4788
+    },
+    {
+     "code": "einops_rearrange()",
+     "t": 4891
+    },
+    {
+     "code": "def einops_motivation():",
+     "t": 4300
+    },
+    {
+     "code": "text(\"Traditional PyTorch code:\")",
+     "t": 4305
+    },
+    {
+     "code": "x = torch.ones(2, 2, 3)      # batch seq hidden  @inspect x",
+     "t": 4313
+    },
+    {
+     "code": "y = torch.ones(2, 2, 3)      # batch seq hidden  @inspect y",
+     "t": 4332
+    },
+    {
+     "code": "z = x @ y.transpose(-2, -1)  # batch seq seq  @inspect z",
+     "t": 4357
+    },
+    {
+     "code": "text(\"Easy to mess up the dimensions (what is -2, -1?)...\")",
+     "t": 4394
+    },
+    {
+     "code": "def einops_einsum():",
+     "t": 4415
+    },
+    {
+     "code": "text(\"Einsum is generalized matrix multiplication with good bookkeeping.\")",
+     "t": 4415
+    },
+    {
+     "code": "x = torch.ones(3, 4)  # seq1 hidden @inspect x",
+     "t": 4422
+    },
+    {
+     "code": "y = torch.ones(4, 3)  # hidden seq2 @inspect y",
+     "t": 4426
+    },
+    {
+     "code": "z = x @ y   # seq1 seq2  @inspect z",
+     "t": 4426
+    },
+    {
+     "code": "z = einsum(x, y, \"seq1 hidden, hidden seq2 -> seq1 seq2\")  # @inspect z",
+     "t": 4432
+    },
+    {
+     "code": "text(\"Let's try a more complex example...\")  # @clear x y z",
+     "t": 4534
+    },
+    {
+     "code": "x = torch.ones(2, 3, 4)  # batch seq1 hidden @inspect x",
+     "t": 4555
+    },
+    {
+     "code": "y = torch.ones(2, 3, 4)  # batch seq2 hidden @inspect y",
+     "t": 4585
+    },
+    {
+     "code": "z = x @ y.transpose(-2, -1)  # batch seq1 seq2  @inspect z",
+     "t": 4637
+    },
+    {
+     "code": "z = einsum(x, y, \"batch seq1 hidden, batch seq2 hidden -> batch seq1 seq2\")  # @inspect z",
+     "t": 4675
+    },
+    {
+     "code": "text(\"Dimensions that are not named in the output are summed over.\")",
+     "t": 4696
+    },
+    {
+     "code": "text(\"We can use `...` to represent broadcasting over any number of dimensions (instead of writing `batch`):\")",
+     "t": 4756
+    },
+    {
+     "code": "z = einsum(x, y, \"... seq1 hidden, ... seq2 hidden -> ... seq1 seq2\")  # @inspect z",
+     "t": 4788
+    },
+    {
+     "code": "def einops_reduce():",
+     "t": 4788
+    },
+    {
+     "code": "text(\"You can reduce a single tensor via some operation (e.g., sum, mean, max, min).\")",
+     "t": 4792
+    },
+    {
+     "code": "x = torch.ones(2, 3, 4)  # batch seq hidden @inspect x",
+     "t": 4842
+    },
+    {
+     "code": "y = x.sum(dim=-1)  # @inspect y",
+     "t": 4850
+    },
+    {
+     "code": "y = reduce(x, \"... hidden -> ...\", \"sum\")  # @inspect y",
+     "t": 4877
+    },
+    {
+     "code": "def einops_rearrange():",
+     "t": 4907
+    },
+    {
+     "code": "text(\"Sometimes, a dimension represents two dimensions\")",
+     "t": 4918
+    },
+    {
+     "code": "text(\"...and you want to operate on one of them.\")",
+     "t": 4931
+    },
+    {
+     "code": "x = torch.ones(3, 8)  # seq total_hidden @inspect x",
+     "t": 4940
+    },
+    {
+     "code": "text(\"...where `total_hidden` is a flattened representation of `heads * hidden1`\")",
+     "t": 4940
+    },
+    {
+     "code": "w = torch.ones(4, 4)  # hidden1 hidden2 @inspect w",
+     "t": 4945
+    },
+    {
+     "code": "text(\"Break up `total_hidden` into two dimensions (`heads` and `hidden1`):\")",
+     "t": 4994
+    },
+    {
+     "code": "x = rearrange(x, \"... (heads hidden1) -> ... heads hidden1\", heads=2)  # @inspect x",
+     "t": 5019
+    },
+    {
+     "code": "text(\"Perform the transformation by `w`:\")",
+     "t": 5026
+    },
+    {
+     "code": "x = einsum(x, w, \"... hidden1, hidden1 hidden2 -> ... hidden2\")  # @inspect x",
+     "t": 5045
+    },
+    {
+     "code": "text(\"Combine `heads` and `hidden2` back together:\")",
+     "t": 5051
+    },
+    {
+     "code": "x = rearrange(x, \"... heads hidden2 -> ... (heads hidden2)\")  # @inspect x",
+     "t": 5065
+    }
+   ]
+  }
+ ],
+ "explanations": [
+  {
+   "code": "from einops import einsum, reduce, rearrange",
+   "notes": [
+    "Mechanism: The einops library manipulates tensors using named dimensions, generalizing Einstein summation notation. It provides functions like rearrange and reduce to make complex tensor operations more legible and less error-prone."
+   ]
+  },
+  {
+   "code": "text(\"# Tensors\")",
+   "notes": [
+    "Mechanism: Tensors support elementwise operations like squaring or adding constants to every entry simultaneously. These operations apply uniformly across all dimensions without explicit loops, enabling efficient vectorized computation.",
+    "Concept: Tensors are the fundamental data structures representing data, parameters, and gradients in machine learning. They generalize scalars, vectors, and matrices to arbitrary ranks, serving as the primary atoms for computation.",
+    "Mechanism: The einops library manipulates tensors using named dimensions, generalizing Einstein summation notation. It provides functions like rearrange and reduce to make complex tensor operations more legible and less error-prone."
+   ]
+  },
+  {
+   "code": "image(\"images/tensor.jpg\", width=200), note(\"This is probably what you think of when you hear the word \\\"tensor\\\".\")",
+   "notes": [
+    "Mechanism: Matrix multiplication is the core operation in deep learning, often implemented directly in hardware. It combines rows of one tensor with columns of another to produce a new tensor representing linear transformations.",
+    "Mechanism: A tensor's rank defines its dimensionality: rank zero is a scalar, rank one a vector, and rank two a matrix. The shape is represented as a list of sizes, such as [2, 3] for a two-by-three matrix.",
+    "Mechanism: Operations like transpose or reshaping often create views rather than copying data. This means modifying a view can alter the original tensor, requiring caution to avoid subtle bugs from unintended mutations."
+   ]
+  },
+  {
+   "code": "text(\"**Tensors** are the atoms of modern machine learning.\")",
+   "notes": [
+    "Concept: Tensors are the fundamental data structures representing data, parameters, and gradients in machine learning. They generalize scalars, vectors, and matrices to arbitrary ranks, serving as the primary atoms for computation.",
+    "Mechanism: Matrix multiplication is the core operation in deep learning, often implemented directly in hardware. It combines rows of one tensor with columns of another to produce a new tensor representing linear transformations."
+   ]
+  },
+  {
+   "code": "text(\"They are used to represent data, model parameters, gradients, intermediate computations (activations), etc.\")",
+   "notes": [
+    "Concept: Tensors are the fundamental data structures representing data, parameters, and gradients in machine learning. They generalize scalars, vectors, and matrices to arbitrary ranks, serving as the primary atoms for computation.",
+    "Trade-off: While views improve memory efficiency by avoiding data copies, they introduce the risk of mutating shared underlying data. Users must be careful not to modify tensors unless explicitly intended to prevent unexpected side effects.",
+    "Mechanism: Operations like transpose or reshaping often create views rather than copying data. This means modifying a view can alter the original tensor, requiring caution to avoid subtle bugs from unintended mutations."
+   ]
+  },
+  {
+   "code": "text(\"Tensors show up elsewhere in science and engineering, so they're generally useful to learn.\")",
+   "notes": [
+    "Concept: Tensors are the fundamental data structures representing data, parameters, and gradients in machine learning. They generalize scalars, vectors, and matrices to arbitrary ranks, serving as the primary atoms for computation."
+   ]
+  },
+  {
+   "code": "text(\"We'll introduce the core ideas through NumPy examples.\")",
+   "notes": [
+    "Mechanism: Matrix multiplication is the core operation in deep learning, often implemented directly in hardware. It combines rows of one tensor with columns of another to produce a new tensor representing linear transformations.",
+    "Trade-off: While views improve memory efficiency by avoiding data copies, they introduce the risk of mutating shared underlying data. Users must be careful not to modify tensors unless explicitly intended to prevent unexpected side effects."
+   ]
+  },
+  {
+   "code": "creating_tensors()",
+   "notes": [
+    "Concept: Tensors are the fundamental data structures representing data, parameters, and gradients in machine learning. They generalize scalars, vectors, and matrices to arbitrary ranks, serving as the primary atoms for computation.",
+    "Mechanism: Tensors support elementwise operations like squaring or adding constants to every entry simultaneously. These operations apply uniformly across all dimensions without explicit loops, enabling efficient vectorized computation.",
+    "Trade-off: While views improve memory efficiency by avoiding data copies, they introduce the risk of mutating shared underlying data. Users must be careful not to modify tensors unless explicitly intended to prevent unexpected side effects."
+   ]
+  },
+  {
+   "code": "tensor_examples()",
+   "notes": [
+    "Mechanism: Matrix multiplication is the core operation in deep learning, often implemented directly in hardware. It combines rows of one tensor with columns of another to produce a new tensor representing linear transformations.",
+    "Mechanism: A tensor's rank defines its dimensionality: rank zero is a scalar, rank one a vector, and rank two a matrix. The shape is represented as a list of sizes, such as [2, 3] for a two-by-three matrix.",
+    "Mechanism: Operations like transpose or reshaping often create views rather than copying data. This means modifying a view can alter the original tensor, requiring caution to avoid subtle bugs from unintended mutations."
+   ]
+  },
+  {
+   "code": "viewing_tensors()",
+   "notes": [
+    "Mechanism: Tensors support elementwise operations like squaring or adding constants to every entry simultaneously. These operations apply uniformly across all dimensions without explicit loops, enabling efficient vectorized computation."
+   ]
+  },
+  {
+   "code": "elementwise_operations()",
+   "notes": [
+    "Mechanism: Tensors support elementwise operations like squaring or adding constants to every entry simultaneously. These operations apply uniformly across all dimensions without explicit loops, enabling efficient vectorized computation.",
+    "Mechanism: Operations like transpose or reshaping often create views rather than copying data. This means modifying a view can alter the original tensor, requiring caution to avoid subtle bugs from unintended mutations."
+   ]
+  },
+  {
+   "code": "matrix_multiplication()",
+   "notes": [
+    "Mechanism: Matrix multiplication is the core operation in deep learning, often implemented directly in hardware. It combines rows of one tensor with columns of another to produce a new tensor representing linear transformations.",
+    "Mechanism: A tensor's rank defines its dimensionality: rank zero is a scalar, rank one a vector, and rank two a matrix. The shape is represented as a list of sizes, such as [2, 3] for a two-by-three matrix."
+   ]
+  },
+  {
+   "code": "efficiency()",
+   "notes": [
+    "Trade-off: While views improve memory efficiency by avoiding data copies, they introduce the risk of mutating shared underlying data. Users must be careful not to modify tensors unless explicitly intended to prevent unexpected side effects."
+   ]
+  },
+  {
+   "code": "einops()",
+   "notes": [
+    "Mechanism: The einops library manipulates tensors using named dimensions, generalizing Einstein summation notation. It provides functions like rearrange and reduce to make complex tensor operations more legible and less error-prone."
+   ]
+  },
+  {
+   "code": "text(\"- Use tensors to represent everything\")",
+   "notes": [
+    "Mechanism: The einops library manipulates tensors using named dimensions, generalizing Einstein summation notation. It provides functions like rearrange and reduce to make complex tensor operations more legible and less error-prone.",
+    "Trade-off: While views improve memory efficiency by avoiding data copies, they introduce the risk of mutating shared underlying data. Users must be careful not to modify tensors unless explicitly intended to prevent unexpected side effects.",
+    "Mechanism: Tensors support elementwise operations like squaring or adding constants to every entry simultaneously. These operations apply uniformly across all dimensions without explicit loops, enabling efficient vectorized computation."
+   ]
+  },
+  {
+   "code": "text(\"- Express computations using a few tensor operations for efficiency (a puzzle!)\")",
+   "notes": [
+    "Mechanism: The einops library manipulates tensors using named dimensions, generalizing Einstein summation notation. It provides functions like rearrange and reduce to make complex tensor operations more legible and less error-prone.",
+    "Mechanism: Operations like transpose or reshaping often create views rather than copying data. This means modifying a view can alter the original tensor, requiring caution to avoid subtle bugs from unintended mutations.",
+    "Trade-off: While views improve memory efficiency by avoiding data copies, they introduce the risk of mutating shared underlying data. Users must be careful not to modify tensors unless explicitly intended to prevent unexpected side effects."
+   ]
+  },
+  {
+   "code": "text(\"- Use einops to make computations more legible\")",
+   "notes": [
+    "Mechanism: The einops library manipulates tensors using named dimensions, generalizing Einstein summation notation. It provides functions like rearrange and reduce to make complex tensor operations more legible and less error-prone."
+   ]
+  },
+  {
+   "code": "text(\"- Practice (it's like learning a new language)!\")",
+   "notes": [
+    "Mechanism: Matrix multiplication is the core operation in deep learning, often implemented directly in hardware. It combines rows of one tensor with columns of another to produce a new tensor representing linear transformations.",
+    "Concept: Tensors are the fundamental data structures representing data, parameters, and gradients in machine learning. They generalize scalars, vectors, and matrices to arbitrary ranks, serving as the primary atoms for computation.",
+    "Mechanism: Tensors support elementwise operations like squaring or adding constants to every entry simultaneously. These operations apply uniformly across all dimensions without explicit loops, enabling efficient vectorized computation."
+   ]
+  },
+  {
+   "code": "def creating_tensors():",
+   "notes": [
+    "Concept: Tensors generalize vectors and matrices into multi-dimensional arrays. A scalar is rank 0, a vector is rank 1, and a matrix is rank 2. Higher ranks extend these structures to represent complex data.",
+    "Contrast: While scalars, vectors, and matrices are specific cases, tensors generalize these concepts to any rank. This distinction allows handling data with arbitrary dimensionality without changing the underlying data structure.",
+    "Connection: Tensors serve as the fundamental atoms for modern machine learning, representing data, model parameters, gradients, and activations. This unified structure simplifies the representation of diverse computational elements."
+   ]
+  },
+  {
+   "code": "text(\"Tensors are represented by multi-dimensional arrays (generalizing vectors and matrices).\")",
+   "notes": [
+    "Concept: Tensors generalize vectors and matrices into multi-dimensional arrays. A scalar is rank 0, a vector is rank 1, and a matrix is rank 2. Higher ranks extend these structures to represent complex data.",
+    "Mechanism: NumPy arrays implement tensors as multi-dimensional structures. Operations like indexing (e.g., x[1][0]) extract specific elements or slices, enabling efficient manipulation of high-dimensional data structures.",
+    "Contrast: While scalars, vectors, and matrices are specific cases, tensors generalize these concepts to any rank. This distinction allows handling data with arbitrary dimensionality without changing the underlying data structure."
+   ]
+  },
+  {
+   "code": "text(\"The simplest tensor is simply a **scalar** (rank 0 tensor).\")",
+   "notes": [
+    "Concept: Tensors generalize vectors and matrices into multi-dimensional arrays. A scalar is rank 0, a vector is rank 1, and a matrix is rank 2. Higher ranks extend these structures to represent complex data.",
+    "Contrast: While scalars, vectors, and matrices are specific cases, tensors generalize these concepts to any rank. This distinction allows handling data with arbitrary dimensionality without changing the underlying data structure.",
+    "Trade-off: The jump to higher-dimensional tensors can be confusing for learners accustomed to lower dimensions. The increased complexity in indexing and visualization presents a cognitive barrier to adoption."
+   ]
+  },
+  {
+   "code": "x = np.array(42)  # @inspect x",
+   "notes": [
+    "Trade-off: The jump to higher-dimensional tensors can be confusing for learners accustomed to lower dimensions. The increased complexity in indexing and visualization presents a cognitive barrier to adoption.",
+    "Connection: Tensors serve as the fundamental atoms for modern machine learning, representing data, model parameters, gradients, and activations. This unified structure simplifies the representation of diverse computational elements.",
+    "Mechanism: NumPy arrays implement tensors as multi-dimensional structures. Operations like indexing (e.g., x[1][0]) extract specific elements or slices, enabling efficient manipulation of high-dimensional data structures."
+   ]
+  },
+  {
+   "code": "s = x.shape  # @inspect s",
+   "notes": [
+    "Mechanism: The shape attribute defines the tensor's dimensions as a list. Each element in the shape list represents the size along a specific axis, allowing systematic extraction of slices like rows or matrices.",
+    "Trade-off: The jump to higher-dimensional tensors can be confusing for learners accustomed to lower dimensions. The increased complexity in indexing and visualization presents a cognitive barrier to adoption.",
+    "Connection: Tensors serve as the fundamental atoms for modern machine learning, representing data, model parameters, gradients, and activations. This unified structure simplifies the representation of diverse computational elements."
+   ]
+  },
+  {
+   "code": "text(\"A **vector** is a rank 1 tensor.\")  # @clear x s",
+   "notes": [
+    "Concept: Tensors generalize vectors and matrices into multi-dimensional arrays. A scalar is rank 0, a vector is rank 1, and a matrix is rank 2. Higher ranks extend these structures to represent complex data.",
+    "Contrast: While scalars, vectors, and matrices are specific cases, tensors generalize these concepts to any rank. This distinction allows handling data with arbitrary dimensionality without changing the underlying data structure.",
+    "Mechanism: The shape attribute defines the tensor's dimensions as a list. Each element in the shape list represents the size along a specific axis, allowing systematic extraction of slices like rows or matrices."
+   ]
+  },
+  {
+   "code": "x = np.array([1, 2, 3])  # @inspect x",
+   "notes": [
+    "Trade-off: The jump to higher-dimensional tensors can be confusing for learners accustomed to lower dimensions. The increased complexity in indexing and visualization presents a cognitive barrier to adoption.",
+    "Connection: Tensors serve as the fundamental atoms for modern machine learning, representing data, model parameters, gradients, and activations. This unified structure simplifies the representation of diverse computational elements.",
+    "Mechanism: NumPy arrays implement tensors as multi-dimensional structures. Operations like indexing (e.g., x[1][0]) extract specific elements or slices, enabling efficient manipulation of high-dimensional data structures."
+   ]
+  },
+  {
+   "code": "s = x.shape  # @inspect s",
+   "notes": [
+    "Mechanism: The shape attribute defines the tensor's dimensions as a list. Each element in the shape list represents the size along a specific axis, allowing systematic extraction of slices like rows or matrices.",
+    "Trade-off: The jump to higher-dimensional tensors can be confusing for learners accustomed to lower dimensions. The increased complexity in indexing and visualization presents a cognitive barrier to adoption.",
+    "Connection: Tensors serve as the fundamental atoms for modern machine learning, representing data, model parameters, gradients, and activations. This unified structure simplifies the representation of diverse computational elements."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "text(\"A **matrix** is a rank 2 tensor.\")  # @clear x s",
+   "notes": [
+    "Concept: Tensors generalize vectors and matrices into multi-dimensional arrays. A scalar is rank 0, a vector is rank 1, and a matrix is rank 2. Higher ranks extend these structures to represent complex data.",
+    "Contrast: While scalars, vectors, and matrices are specific cases, tensors generalize these concepts to any rank. This distinction allows handling data with arbitrary dimensionality without changing the underlying data structure.",
+    "Mechanism: The shape attribute defines the tensor's dimensions as a list. Each element in the shape list represents the size along a specific axis, allowing systematic extraction of slices like rows or matrices."
+   ]
+  },
+  {
+   "code": "x = np.array([  # @inspect x",
+   "notes": [
+    "Trade-off: The jump to higher-dimensional tensors can be confusing for learners accustomed to lower dimensions. The increased complexity in indexing and visualization presents a cognitive barrier to adoption.",
+    "Connection: Tensors serve as the fundamental atoms for modern machine learning, representing data, model parameters, gradients, and activations. This unified structure simplifies the representation of diverse computational elements.",
+    "Mechanism: NumPy arrays implement tensors as multi-dimensional structures. Operations like indexing (e.g., x[1][0]) extract specific elements or slices, enabling efficient manipulation of high-dimensional data structures."
+   ]
+  },
+  {
+   "code": "[1, 2, 3],",
+   "notes": [
+    "Mechanism: NumPy arrays implement tensors as multi-dimensional structures. Operations like indexing (e.g., x[1][0]) extract specific elements or slices, enabling efficient manipulation of high-dimensional data structures."
+   ]
+  },
+  {
+   "code": "[4, 5, 6],",
+   "notes": [
+    "Mechanism: NumPy arrays implement tensors as multi-dimensional structures. Operations like indexing (e.g., x[1][0]) extract specific elements or slices, enabling efficient manipulation of high-dimensional data structures."
+   ]
+  },
+  {
+   "code": "s = x.shape  # @inspect s",
+   "notes": [
+    "Mechanism: The shape attribute defines the tensor's dimensions as a list. Each element in the shape list represents the size along a specific axis, allowing systematic extraction of slices like rows or matrices."
+   ],
+   "copy": 2
+  },
+  {
+   "code": "text(\"In general, a **tensor** can be any rank.  Here's a rank 3 tensor.\")  # @clear x s",
+   "notes": [
+    "Concept: Tensors generalize vectors and matrices into multi-dimensional arrays. A scalar is rank 0, a vector is rank 1, and a matrix is rank 2. Higher ranks extend these structures to represent complex data.",
+    "Contrast: While scalars, vectors, and matrices are specific cases, tensors generalize these concepts to any rank. This distinction allows handling data with arbitrary dimensionality without changing the underlying data structure.",
+    "Mechanism: The shape attribute defines the tensor's dimensions as a list. Each element in the shape list represents the size along a specific axis, allowing systematic extraction of slices like rows or matrices."
+   ]
+  },
+  {
+   "code": "x = np.array([  # @inspect x",
+   "notes": [
+    "Mechanism: Slicing extracts sub-tensors via indexing (e.g., x[1][0][2]). These operations create views that reference underlying data without copying, meaning modifications to the view affect the original tensor."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "[",
+   "notes": [
+    "Mechanism: Tensors are typically generated via commands like creating zero-filled arrays rather than manually writing entries. This supports efficient handling of large models with billions of parameters, such as the Deep V3 model.",
+    "Mechanism: Slicing extracts sub-tensors via indexing (e.g., x[1][0][2]). These operations create views that reference underlying data without copying, meaning modifications to the view affect the original tensor."
+   ]
+  },
+  {
+   "code": "[1, 2, 3],",
+   "notes": [
+    "Mechanism: Slicing extracts sub-tensors via indexing (e.g., x[1][0][2]). These operations create views that reference underlying data without copying, meaning modifications to the view affect the original tensor."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "[4, 5, 6],",
+   "notes": [
+    "Mechanism: Slicing extracts sub-tensors via indexing (e.g., x[1][0][2]). These operations create views that reference underlying data without copying, meaning modifications to the view affect the original tensor."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "[",
+   "notes": [
+    "Mechanism: Tensors are typically generated via commands like creating zero-filled arrays rather than manually writing entries. This supports efficient handling of large models with billions of parameters, such as the Deep V3 model.",
+    "Mechanism: Slicing extracts sub-tensors via indexing (e.g., x[1][0][2]). These operations create views that reference underlying data without copying, meaning modifications to the view affect the original tensor."
+   ],
+   "copy": 1
+  },
+  {
+   "code": "[7, 8, 9],",
+   "notes": [
+    "Mechanism: Tensors are typically generated via commands like creating zero-filled arrays rather than manually writing entries. This supports efficient handling of large models with billions of parameters, such as the Deep V3 model."
+   ]
+  },
+  {
+   "code": "[10, 11, 12],",
+   "notes": [
+    "Mechanism: Tensors are typically generated via commands like creating zero-filled arrays rather than manually writing entries. This supports efficient handling of large models with billions of parameters, such as the Deep V3 model."
+   ]
+  },
+  {
+   "code": "s = x.shape  # @inspect s",
+   "notes": [
+    "Example: A rank-3 tensor has a shape list of length three, where each element specifies the dimension size along that axis. For instance, a 2x3x4 tensor has two dimensions along the first axis, three along the second, and four along the third.",
+    "Concept: A tensor is a data structure of any rank, where the shape is a list defining dimensions along each axis. Rank 1 is a vector, rank 2 is a matrix, and higher ranks represent multi-dimensional arrays."
+   ],
+   "copy": 3
+  },
+  {
+   "code": "text(\"You can extract slices from this tensor:\")  # @clear s",
+   "notes": [
+    "Mechanism: Tensors are typically generated via commands like creating zero-filled arrays rather than manually writing entries. This supports efficient handling of large models with billions of parameters, such as the Deep V3 model.",
+    "Mechanism: Slicing extracts sub-tensors via indexing (e.g., x[1][0][2]). These operations create views that reference underlying data without copying, meaning modifications to the view affect the original tensor.",
+    "Example: A rank-3 tensor has a shape list of length three, where each element specifies the dimension size along that axis. For instance, a 2x3x4 tensor has two dimensions along the first axis, three along the second, and four along the third."
+   ]
+  },
+  {
+   "code": "y = x[1]  # @inspect y",
+   "notes": [
+    "Mechanism: Tensors are typically generated via commands like creating zero-filled arrays rather than manually writing entries. This supports efficient handling of large models with billions of parameters, such as the Deep V3 model."
+   ]
+  },
+  {
+   "code": "text(\"You usually don't create tensors by writing down all the entries.\")  # @clear x y",
+   "notes": [
+    "Concept: Tensors are rarely created by manual entry. Instead, special commands like np.zeros or np.eye generate structured arrays efficiently, avoiding the error-prone task of writing individual entries."
+   ]
+  },
+  {
+   "code": "text(\"You can use special commands to create structured tensors.\")",
+   "notes": [
+    "Concept: Tensors are rarely created by manual entry. Instead, special commands like np.zeros or np.eye generate structured arrays efficiently, avoiding the error-prone task of writing individual entries.",
+    "Example: Special commands generate specific structures like identity matrices via np.eye or diagonal matrices via np.diag. These create tensors with precise patterns without manual entry of every element."
+   ]
+  },
+  {
+   "code": "# Create a 2x3 array of zeros",
+   "notes": [
+    "Contrast: A rank-one tensor is a vector, while a rank-two tensor is a matrix. The shape is defined as a list of dimensions, such as [2, 3] for a 2x3 matrix, generalizing to any rank."
+   ]
+  },
+  {
+   "code": "x = np.zeros((2, 3))  # @inspect x",
+   "notes": [
+    "Concept: Tensors are rarely created by manual entry. Instead, special commands like np.zeros or np.eye generate structured arrays efficiently, avoiding the error-prone task of writing individual entries.",
+    "Mechanism: The np.save and np.load functions implement disk persistence, allowing tensors to be written to .npy files and reloaded later without reconstructing data from scratch in memory."
+   ]
+  },
+  {
+   "code": "# Create a 2x3 array of ones",
+   "notes": [
+    "Contrast: A rank-one tensor is a vector, while a rank-two tensor is a matrix. The shape is defined as a list of dimensions, such as [2, 3] for a 2x3 matrix, generalizing to any rank."
+   ]
+  },
+  {
+   "code": "x = np.ones((2, 3))  # @inspect x",
+   "notes": [
+    "Example: Special commands generate specific structures like identity matrices via np.eye or diagonal matrices via np.diag. These create tensors with precise patterns without manual entry of every element.",
+    "Mechanism: The np.save and np.load functions implement disk persistence, allowing tensors to be written to .npy files and reloaded later without reconstructing data from scratch in memory.",
+    "Concept: Tensors are rarely created by manual entry. Instead, special commands like np.zeros or np.eye generate structured arrays efficiently, avoiding the error-prone task of writing individual entries."
+   ]
+  },
+  {
+   "code": "# Create a 2x3 array filled with random numbers from a normal distribution",
+   "notes": [
+    "Contrast: A rank-one tensor is a vector, while a rank-two tensor is a matrix. The shape is defined as a list of dimensions, such as [2, 3] for a 2x3 matrix, generalizing to any rank."
+   ]
+  },
+  {
+   "code": "# Create a 3x3 identity matrix",
+   "notes": [
+    "Example: Special commands generate specific structures like identity matrices via np.eye or diagonal matrices via np.diag. These create tensors with precise patterns without manual entry of every element.",
+    "Contrast: A rank-one tensor is a vector, while a rank-two tensor is a matrix. The shape is defined as a list of dimensions, such as [2, 3] for a 2x3 matrix, generalizing to any rank.",
+    "Trade-off: GPUs and TPUs contain specialized units dedicated solely to matrix multiplication. This hardware focus optimizes performance for tensor operations but limits flexibility for non-matrix tasks."
+   ]
+  },
+  {
+   "code": "x = np.eye(3)  # @inspect x",
+   "notes": [
+    "Example: Special commands generate specific structures like identity matrices via np.eye or diagonal matrices via np.diag. These create tensors with precise patterns without manual entry of every element.",
+    "Concept: Tensors are rarely created by manual entry. Instead, special commands like np.zeros or np.eye generate structured arrays efficiently, avoiding the error-prone task of writing individual entries.",
+    "Mechanism: The np.save and np.load functions implement disk persistence, allowing tensors to be written to .npy files and reloaded later without reconstructing data from scratch in memory."
+   ]
+  },
+  {
+   "code": "# Create a matrix where the diagonal is a vector",
+   "notes": [
+    "Example: Special commands generate specific structures like identity matrices via np.eye or diagonal matrices via np.diag. These create tensors with precise patterns without manual entry of every element.",
+    "Contrast: A rank-one tensor is a vector, while a rank-two tensor is a matrix. The shape is defined as a list of dimensions, such as [2, 3] for a 2x3 matrix, generalizing to any rank.",
+    "Trade-off: GPUs and TPUs contain specialized units dedicated solely to matrix multiplication. This hardware focus optimizes performance for tensor operations but limits flexibility for non-matrix tasks."
+   ]
+  },
+  {
+   "code": "x = np.diag([1, 2, 3])  # @inspect x",
+   "notes": [
+    "Example: Special commands generate specific structures like identity matrices via np.eye or diagonal matrices via np.diag. These create tensors with precise patterns without manual entry of every element.",
+    "Concept: Tensors are rarely created by manual entry. Instead, special commands like np.zeros or np.eye generate structured arrays efficiently, avoiding the error-prone task of writing individual entries."
+   ]
+  },
+  {
+   "code": "text(\"Or you can read / write them from disk\")",
+   "notes": [
+    "Mechanism: The np.save and np.load functions implement disk persistence, allowing tensors to be written to .npy files and reloaded later without reconstructing data from scratch in memory."
+   ]
+  },
+  {
+   "code": "np.save(\"var/x.npy\", x)",
+   "notes": [
+    "Mechanism: The np.save and np.load functions implement disk persistence, allowing tensors to be written to .npy files and reloaded later without reconstructing data from scratch in memory."
+   ]
+  },
+  {
+   "code": "new_x = np.load(\"var/x.npy\")  # @inspect new_x",
+   "notes": [
+    "Mechanism: The np.save and np.load functions implement disk persistence, allowing tensors to be written to .npy files and reloaded later without reconstructing data from scratch in memory."
+   ]
+  },
+  {
+   "code": "def tensor_examples():",
+   "notes": [
+    "Example: Language modeling uses N-by-L-by-D tensors. Here, N is examples, L is sequence length, and D is feature dimension. Each position holds a D-dimensional vector representing a token within the sequence.",
+    "Mechanism: Data points are stacked into an N-by-D matrix where N is examples and D is dimensions. This batching mechanism allows simultaneous processing of multiple inputs, optimizing computational efficiency over sequential handling."
+   ]
+  },
+  {
+   "code": "text(\"Here are some typical tensors that show up in machine learning.\")",
+   "notes": [
+    "Mechanism: Data points are stacked into an N-by-D matrix where N is examples and D is dimensions. This batching mechanism allows simultaneous processing of multiple inputs, optimizing computational efficiency over sequential handling.",
+    "Concept: Tensors generalize scalars, vectors, and matrices via rank. Rank 0 is a scalar; rank 1 is a vector; rank 2 is a matrix. Shape is a list of dimension sizes, defining the data structure's layout.",
+    "Contrast: Tensors unify scalars, vectors, and matrices under a single multidimensional array framework. This allows consistent mathematical operations across different data types, from single numbers to complex image batches."
+   ]
+  },
+  {
+   "code": "# A D-dimensional data point",
+   "notes": [
+    "Trade-off: Using `np.ones` creates tensors of the correct shape but assigns arbitrary values. This initialization is a placeholder for efficiency in shape verification, not a valid starting point for model training or inference.",
+    "Concept: Tensors generalize scalars, vectors, and matrices via rank. Rank 0 is a scalar; rank 1 is a vector; rank 2 is a matrix. Shape is a list of dimension sizes, defining the data structure's layout.",
+    "Contrast: Tensors unify scalars, vectors, and matrices under a single multidimensional array framework. This allows consistent mathematical operations across different data types, from single numbers to complex image batches."
+   ]
+  },
+  {
+   "code": "D = 2  # Number of dimensions",
+   "notes": [
+    "Mechanism: Data points are stacked into an N-by-D matrix where N is examples and D is dimensions. This batching mechanism allows simultaneous processing of multiple inputs, optimizing computational efficiency over sequential handling.",
+    "Example: Images are represented as N-by-H-by-W-by-C tensors. Dimensions correspond to batch size, height, width, and color channels. This structure captures spatial and channel information for each image in the batch."
+   ]
+  },
+  {
+   "code": "x = np.ones(D)  # @inspect x",
+   "notes": [
+    "Trade-off: Using `np.ones` creates tensors of the correct shape but assigns arbitrary values. This initialization is a placeholder for efficiency in shape verification, not a valid starting point for model training or inference.",
+    "Mechanism: Data points are stacked into an N-by-D matrix where N is examples and D is dimensions. This batching mechanism allows simultaneous processing of multiple inputs, optimizing computational efficiency over sequential handling."
+   ]
+  },
+  {
+   "code": "text(\"Here, `np.ones` is arbitrary; we're just trying to get a tensor of the right shape.\")",
+   "notes": [
+    "Trade-off: Using `np.ones` creates tensors of the correct shape but assigns arbitrary values. This initialization is a placeholder for efficiency in shape verification, not a valid starting point for model training or inference.",
+    "Concept: Tensors generalize scalars, vectors, and matrices via rank. Rank 0 is a scalar; rank 1 is a vector; rank 2 is a matrix. Shape is a list of dimension sizes, defining the data structure's layout."
+   ]
+  },
+  {
+   "code": "text(\"We often batch examples together (for efficiency).\")  # @clear x",
+   "notes": [
+    "Mechanism: Data points are stacked into an N-by-D matrix where N is examples and D is dimensions. This batching mechanism allows simultaneous processing of multiple inputs, optimizing computational efficiency over sequential handling.",
+    "Example: Language modeling uses N-by-L-by-D tensors. Here, N is examples, L is sequence length, and D is feature dimension. Each position holds a D-dimensional vector representing a token within the sequence.",
+    "Example: Images are represented as N-by-H-by-W-by-C tensors. Dimensions correspond to batch size, height, width, and color channels. This structure captures spatial and channel information for each image in the batch."
+   ]
+  },
+  {
+   "code": "N = 3  # Number of examples",
+   "notes": [
+    "Example: Language modeling uses N-by-L-by-D tensors. Here, N is examples, L is sequence length, and D is feature dimension. Each position holds a D-dimensional vector representing a token within the sequence.",
+    "Mechanism: Data points are stacked into an N-by-D matrix where N is examples and D is dimensions. This batching mechanism allows simultaneous processing of multiple inputs, optimizing computational efficiency over sequential handling."
+   ]
+  },
+  {
+   "code": "x = np.ones((N, D))  # @inspect x",
+   "notes": [
+    "Trade-off: Using `np.ones` creates tensors of the correct shape but assigns arbitrary values. This initialization is a placeholder for efficiency in shape verification, not a valid starting point for model training or inference."
+   ]
+  },
+  {
+   "code": "text(\"In language modeling, each example is a whole sequence of length.\")  # @clear x",
+   "notes": [
+    "Example: Language modeling uses N-by-L-by-D tensors. Here, N is examples, L is sequence length, and D is feature dimension. Each position holds a D-dimensional vector representing a token within the sequence."
+   ]
+  },
+  {
+   "code": "L = 4  # Length of sequence",
+   "notes": [
+    "Example: Language modeling uses N-by-L-by-D tensors. Here, N is examples, L is sequence length, and D is feature dimension. Each position holds a D-dimensional vector representing a token within the sequence."
+   ]
+  },
+  {
+   "code": "# A dataset of N examples, each length L, each position is D-dimensional",
+   "notes": [
+    "Example: Language modeling uses N-by-L-by-D tensors. Here, N is examples, L is sequence length, and D is feature dimension. Each position holds a D-dimensional vector representing a token within the sequence."
+   ]
+  },
+  {
+   "code": "x = np.ones((N, L, D))  # @inspect x",
+   "notes": [
+    "Trade-off: Using `np.ones` creates tensors of the correct shape but assigns arbitrary values. This initialization is a placeholder for efficiency in shape verification, not a valid starting point for model training or inference."
+   ]
+  },
+  {
+   "code": "text(\"In vision, images have\")  # @clear x",
+   "notes": [
+    "Example: Images are represented as N-by-H-by-W-by-C tensors. Dimensions correspond to batch size, height, width, and color channels. This structure captures spatial and channel information for each image in the batch."
+   ]
+  },
+  {
+   "code": "H = 2  # A height",
+   "notes": [
+    "Example: Images are represented as N-by-H-by-W-by-C tensors. Dimensions correspond to batch size, height, width, and color channels. This structure captures spatial and channel information for each image in the batch."
+   ]
+  },
+  {
+   "code": "W = 2  # A width",
+   "notes": [
+    "Example: Images are represented as N-by-H-by-W-by-C tensors. Dimensions correspond to batch size, height, width, and color channels. This structure captures spatial and channel information for each image in the batch."
+   ]
+  },
+  {
+   "code": "C = 3  # A number of channels (red, green, blue)",
+   "notes": [
+    "Example: Images are represented as N-by-H-by-W-by-C tensors. Dimensions correspond to batch size, height, width, and color channels. This structure captures spatial and channel information for each image in the batch."
+   ]
+  },
+  {
+   "code": "x = np.ones((N, H, W, C))",
+   "notes": [
+    "Mechanism: Neural network parameters use weight matrices transforming Din inputs to Dout outputs. Code initializes these as Din-by-Dout arrays, often using `np.ones` to establish correct shape before filling with learned values.",
+    "Trade-off: Using `np.ones` creates tensors of the correct shape but assigns arbitrary values. This initialization is a placeholder for efficiency in shape verification, not a valid starting point for model training or inference."
+   ]
+  },
+  {
+   "code": "text(\"In a neural network, we have a weight matrix that transforms a\")  # @clear x",
+   "notes": [
+    "Mechanism: Neural network parameters use weight matrices transforming Din inputs to Dout outputs. Code initializes these as Din-by-Dout arrays, often using `np.ones` to establish correct shape before filling with learned values.",
+    "Concept: Tensors generalize scalars, vectors, and matrices via rank. Rank 0 is a scalar; rank 1 is a vector; rank 2 is a matrix. Shape is a list of dimension sizes, defining the data structure's layout."
+   ]
+  },
+  {
+   "code": "Din = 3  # ...a Din-dimensional input",
+   "notes": [
+    "Mechanism: Neural network parameters use weight matrices transforming Din inputs to Dout outputs. Code initializes these as Din-by-Dout arrays, often using `np.ones` to establish correct shape before filling with learned values."
+   ]
+  },
+  {
+   "code": "Dout = 2  # ...to a Dout-dimensional output",
+   "notes": [
+    "Mechanism: Neural network parameters use weight matrices transforming Din inputs to Dout outputs. Code initializes these as Din-by-Dout arrays, often using `np.ones` to establish correct shape before filling with learned values."
+   ]
+  },
+  {
+   "code": "w = np.ones((Din, Dout))  # @inspect w",
+   "notes": [
+    "Mechanism: Neural network parameters use weight matrices transforming Din inputs to Dout outputs. Code initializes these as Din-by-Dout arrays, often using `np.ones` to establish correct shape before filling with learned values."
+   ]
+  },
+  {
+   "code": "text(\"In general, the parameters of a neural network model are a collection of tensors.\")",
+   "notes": [
+    "Mechanism: Neural network parameters use weight matrices transforming Din inputs to Dout outputs. Code initializes these as Din-by-Dout arrays, often using `np.ones` to establish correct shape before filling with learned values.",
+    "Concept: Tensors generalize scalars, vectors, and matrices via rank. Rank 0 is a scalar; rank 1 is a vector; rank 2 is a matrix. Shape is a list of dimension sizes, defining the data structure's layout.",
+    "Contrast: Tensors unify scalars, vectors, and matrices under a single multidimensional array framework. This allows consistent mathematical operations across different data types, from single numbers to complex image batches."
+   ]
+  },
+  {
+   "code": "text(\"Given a tensor, you can extract parts of it.\")",
+   "notes": [
+    "Concept: Extracting tensor parts via indexing or transposition creates views, not copies. Modifying the original tensor automatically updates these views, as operations share underlying data memory.",
+    "Example: Setting x[0][0] to 100 immediately reflects in the view y if y was derived from x. This demonstrates that view operations do not create independent copies of the tensor data.",
+    "Mechanism: Using colons (e.g., x[:, 1]) selects all rows for a specific column. These slicing operations return views that reference the original tensor's memory layout without duplicating data."
+   ]
+  },
+  {
+   "code": "# Get column 1",
+   "notes": [
+    "Mechanism: Using colons (e.g., x[:, 1]) selects all rows for a specific column. These slicing operations return views that reference the original tensor's memory layout without duplicating data."
+   ]
+  },
+  {
+   "code": "text(\"Note that these operations do not make a copy of the tensor.\")",
+   "notes": [
+    "Concept: Extracting tensor parts via indexing or transposition creates views, not copies. Modifying the original tensor automatically updates these views, as operations share underlying data memory.",
+    "Example: Setting x[0][0] to 100 immediately reflects in the view y if y was derived from x. This demonstrates that view operations do not create independent copies of the tensor data.",
+    "Mechanism: Using colons (e.g., x[:, 1]) selects all rows for a specific column. These slicing operations return views that reference the original tensor's memory layout without duplicating data."
+   ]
+  },
+  {
+   "code": "text(\"...so if you modify the tensor, you modify the view.\")",
+   "notes": [
+    "Example: Setting x[0][0] to 100 immediately reflects in the view y if y was derived from x. This demonstrates that view operations do not create independent copies of the tensor data.",
+    "Concept: Extracting tensor parts via indexing or transposition creates views, not copies. Modifying the original tensor automatically updates these views, as operations share underlying data memory.",
+    "Mechanism: Using colons (e.g., x[:, 1]) selects all rows for a specific column. These slicing operations return views that reference the original tensor's memory layout without duplicating data."
+   ]
+  },
+  {
+   "code": "text(\"Check that mutating x also mutates y.\")",
+   "notes": [
+    "Trade-off: Because views share memory, mutating the original tensor alters all derived views. This design prevents accidental data isolation but requires caution to avoid unintended side effects during computation."
+   ]
+  },
+  {
+   "code": "x[0][0] = 100  # @inspect x y",
+   "notes": [
+    "Example: Setting x[0][0] to 100 immediately reflects in the view y if y was derived from x. This demonstrates that view operations do not create independent copies of the tensor data."
+   ]
+  },
+  {
+   "code": "def elementwise_operations():",
+   "notes": [
+    "Example: Elementwise operations like addition or multiplication by a scalar preserve the input tensor's shape. For instance, adding a vector to itself yields a vector of the same length, ensuring dimensional consistency.",
+    "Concept: These operations apply a function to every element, returning a new tensor of identical shape. Code examples include squaring, square roots, and scaling. This design avoids mutating original data, preventing subtle bugs from shared views."
+   ]
+  },
+  {
+   "code": "text(\"These operations apply some operation to each element of the tensor\")",
+   "notes": [
+    "Concept: These operations apply a function to every element, returning a new tensor of identical shape. Code examples include squaring, square roots, and scaling. This design avoids mutating original data, preventing subtle bugs from shared views.",
+    "Example: Elementwise operations like addition or multiplication by a scalar preserve the input tensor's shape. For instance, adding a vector to itself yields a vector of the same length, ensuring dimensional consistency.",
+    "Mechanism: This operation multiplies two matrices, producing a result where dimensions align (rows of first match columns of second). It is the fundamental building block of deep learning, often implemented via specialized hardware units in GPUs and TPUs."
+   ]
+  },
+  {
+   "code": "text(\"...and return a (new) tensor of the same shape.\")",
+   "notes": [
+    "Example: Elementwise operations like addition or multiplication by a scalar preserve the input tensor's shape. For instance, adding a vector to itself yields a vector of the same length, ensuring dimensional consistency.",
+    "Concept: These operations apply a function to every element, returning a new tensor of identical shape. Code examples include squaring, square roots, and scaling. This design avoids mutating original data, preventing subtle bugs from shared views."
+   ]
+  },
+  {
+   "code": "x = np.array([1, 4, 9])  # @inspect x",
+   "notes": [
+    "Concept: These operations apply a function to every element, returning a new tensor of identical shape. Code examples include squaring, square roots, and scaling. This design avoids mutating original data, preventing subtle bugs from shared views."
+   ]
+  },
+  {
+   "code": "y = np.power(x, 2)  # @inspect y",
+   "notes": [
+    "Concept: These operations apply a function to every element, returning a new tensor of identical shape. Code examples include squaring, square roots, and scaling. This design avoids mutating original data, preventing subtle bugs from shared views."
+   ]
+  },
+  {
+   "code": "text(\"You can create zeros and ones with the same shape as another tensor:\")",
+   "notes": [
+    "Example: Elementwise operations like addition or multiplication by a scalar preserve the input tensor's shape. For instance, adding a vector to itself yields a vector of the same length, ensuring dimensional consistency.",
+    "Concept: These operations apply a function to every element, returning a new tensor of identical shape. Code examples include squaring, square roots, and scaling. This design avoids mutating original data, preventing subtle bugs from shared views."
+   ]
+  },
+  {
+   "code": "y = np.zeros_like(x)  # @inspect y",
+   "notes": [
+    "Example: Elementwise operations like addition or multiplication by a scalar preserve the input tensor's shape. For instance, adding a vector to itself yields a vector of the same length, ensuring dimensional consistency."
+   ]
+  },
+  {
+   "code": "y = np.ones_like(x)  # @inspect y",
+   "notes": [
+    "Example: Elementwise operations like addition or multiplication by a scalar preserve the input tensor's shape. For instance, adding a vector to itself yields a vector of the same length, ensuring dimensional consistency.",
+    "Contrast: Unlike general-purpose CPUs, modern accelerators like GPUs and TPUs contain dedicated units for matrix multiplication. This hardware focus makes matrix operations the 'bread and butter' of efficient deep learning computation."
+   ]
+  },
+  {
+   "code": "def matrix_multiplication():",
+   "notes": [
+    "Contrast: Unlike general-purpose CPUs, modern accelerators like GPUs and TPUs contain dedicated units for matrix multiplication. This hardware focus makes matrix operations the 'bread and butter' of efficient deep learning computation.",
+    "Mechanism: When multiplying a batched tensor by a smaller matrix, the smaller matrix is applied to every slice of the batch. This generalizes standard matrix multiplication to handle multiple examples simultaneously without explicit loops.",
+    "Contrast: Matrix multiplication extends to batches by treating the first dimension as a collection of independent matrices. Each slice of the input batch is multiplied by the same weight matrix, generalizing the operation."
+   ]
+  },
+  {
+   "code": "text(\"Finally, the bread and butter of deep learning: matrix multiplication.\")",
+   "notes": [
+    "Contrast: Unlike general-purpose CPUs, modern accelerators like GPUs and TPUs contain dedicated units for matrix multiplication. This hardware focus makes matrix operations the 'bread and butter' of efficient deep learning computation.",
+    "Mechanism: When multiplying a batched tensor by a smaller matrix, the smaller matrix is applied to every slice of the batch. This generalizes standard matrix multiplication to handle multiple examples simultaneously without explicit loops.",
+    "Contrast: Matrix multiplication extends to batches by treating the first dimension as a collection of independent matrices. Each slice of the input batch is multiplied by the same weight matrix, generalizing the operation."
+   ]
+  },
+  {
+   "code": "x = np.ones((4, 6))  # @inspect x",
+   "notes": [
+    "Contrast: Unlike general-purpose CPUs, modern accelerators like GPUs and TPUs contain dedicated units for matrix multiplication. This hardware focus makes matrix operations the 'bread and butter' of efficient deep learning computation."
+   ]
+  },
+  {
+   "code": "w = np.ones((6, 3))  # @inspect w",
+   "notes": [
+    "Contrast: Unlike general-purpose CPUs, modern accelerators like GPUs and TPUs contain dedicated units for matrix multiplication. This hardware focus makes matrix operations the 'bread and butter' of efficient deep learning computation."
+   ]
+  },
+  {
+   "code": "text(\"We can batch multiple matrix operations:\")  # @clear y",
+   "notes": [
+    "Mechanism: When multiplying a batched tensor by a smaller matrix, the smaller matrix is applied to every slice of the batch. This generalizes standard matrix multiplication to handle multiple examples simultaneously without explicit loops.",
+    "Contrast: Matrix multiplication extends to batches by treating the first dimension as a collection of independent matrices. Each slice of the input batch is multiplied by the same weight matrix, generalizing the operation.",
+    "Contrast: Unlike general-purpose CPUs, modern accelerators like GPUs and TPUs contain dedicated units for matrix multiplication. This hardware focus makes matrix operations the 'bread and butter' of efficient deep learning computation."
+   ]
+  },
+  {
+   "code": "x = np.ones((2, 4, 6))  # @inspect x",
+   "notes": [
+    "Mechanism: When multiplying a batched tensor by a smaller matrix, the smaller matrix is applied to every slice of the batch. This generalizes standard matrix multiplication to handle multiple examples simultaneously without explicit loops.",
+    "Contrast: Matrix multiplication extends to batches by treating the first dimension as a collection of independent matrices. Each slice of the input batch is multiplied by the same weight matrix, generalizing the operation."
+   ]
+  },
+  {
+   "code": "text(\"In this case, for each slice x[0], x[1], ..., we multiply by `w`.\")",
+   "notes": [
+    "Contrast: Matrix multiplication extends to batches by treating the first dimension as a collection of independent matrices. Each slice of the input batch is multiplied by the same weight matrix, generalizing the operation.",
+    "Mechanism: When multiplying a batched tensor by a smaller matrix, the smaller matrix is applied to every slice of the batch. This generalizes standard matrix multiplication to handle multiple examples simultaneously without explicit loops."
+   ]
+  },
+  {
+   "code": "text(\"Terminology: w is **broadcasted** to each slice of x.\")",
+   "notes": [
+    "Contrast: Matrix multiplication extends to batches by treating the first dimension as a collection of independent matrices. Each slice of the input batch is multiplied by the same weight matrix, generalizing the operation.",
+    "Mechanism: When multiplying a batched tensor by a smaller matrix, the smaller matrix is applied to every slice of the batch. This generalizes standard matrix multiplication to handle multiple examples simultaneously without explicit loops."
+   ]
+  },
+  {
+   "code": "text(\"There are often multiple ways to compute the same result.\")",
+   "notes": [
+    "Mechanism: In tensor operations, a weight matrix is conceptually replicated or broadcasted to match the data matrix dimensions. This allows a single operation to apply weights across multiple data slices simultaneously.",
+    "Contrast: Manual loop implementations contrast with NumPy's `@` operator. While Python code explicitly defines the mathematical recurrence, NumPy delegates the calculation to specialized libraries, yielding significant speedups without changing the result."
+   ]
+  },
+  {
+   "code": "text(\"Whenever possible, try to express computation as tensor operations.\")",
+   "notes": [
+    "Concept: Tensor operations express computation as unified array manipulations rather than nested loops. This terminology treats weights as broadcasted slices, enabling efficient hardware utilization for neural network transformations.",
+    "Connection: Nested Python loops are slow due to interpreter overhead. Expressing computation as single tensor operations, like NumPy's matrix multiplication, leverages optimized C implementations to drastically reduce execution time.",
+    "Mechanism: In tensor operations, a weight matrix is conceptually replicated or broadcasted to match the data matrix dimensions. This allows a single operation to apply weights across multiple data slices simultaneously."
+   ]
+  },
+  {
+   "code": "text(\"Let's compute a matrix multiplication in Python.\")",
+   "notes": [
+    "Connection: Nested Python loops are slow due to interpreter overhead. Expressing computation as single tensor operations, like NumPy's matrix multiplication, leverages optimized C implementations to drastically reduce execution time.",
+    "Example: A manual matrix multiplication of 16x16 matrices takes approximately half a second in Python, while the equivalent NumPy operation completes in 0.002 seconds. This demonstrates the magnitude of performance gains from vectorization.",
+    "Contrast: Manual loop implementations contrast with NumPy's `@` operator. While Python code explicitly defines the mathematical recurrence, NumPy delegates the calculation to specialized libraries, yielding significant speedups without changing the result."
+   ]
+  },
+  {
+   "code": "def slow_matmul() -> np.ndarray:",
+   "notes": [
+    "Mechanism: The slow_matmul function initializes a zero matrix and iterates through three nested loops to accumulate products. This explicit recurrence manually computes each element, avoiding vectorized optimizations inherent in tensor libraries."
+   ]
+  },
+  {
+   "code": "y = np.zeros((N, N))",
+   "notes": [
+    "Mechanism: The slow_matmul function initializes a zero matrix and iterates through three nested loops to accumulate products. This explicit recurrence manually computes each element, avoiding vectorized optimizations inherent in tensor libraries."
+   ]
+  },
+  {
+   "code": "for i in range(N):",
+   "notes": [
+    "Mechanism: The slow_matmul function initializes a zero matrix and iterates through three nested loops to accumulate products. This explicit recurrence manually computes each element, avoiding vectorized optimizations inherent in tensor libraries."
+   ]
+  },
+  {
+   "code": "for j in range(N):",
+   "notes": [
+    "Mechanism: The slow_matmul function initializes a zero matrix and iterates through three nested loops to accumulate products. This explicit recurrence manually computes each element, avoiding vectorized optimizations inherent in tensor libraries."
+   ]
+  },
+  {
+   "code": "python_time = timeit.timeit(slow_matmul, number=1)  # @inspect python_time @stepover",
+   "notes": [
+    "Connection: Nested Python loops are slow due to interpreter overhead. Expressing computation as single tensor operations, like NumPy's matrix multiplication, leverages optimized C implementations to drastically reduce execution time.",
+    "Mechanism: The slow_matmul function initializes a zero matrix and iterates through three nested loops to accumulate products. This explicit recurrence manually computes each element, avoiding vectorized optimizations inherent in tensor libraries.",
+    "Example: A manual matrix multiplication of 16x16 matrices takes approximately half a second in Python, while the equivalent NumPy operation completes in 0.002 seconds. This demonstrates the magnitude of performance gains from vectorization."
+   ]
+  },
+  {
+   "code": "text(\"Let's now do it in NumPy.\")",
+   "notes": [
+    "Contrast: Manual loop implementations contrast with NumPy's `@` operator. While Python code explicitly defines the mathematical recurrence, NumPy delegates the calculation to specialized libraries, yielding significant speedups without changing the result.",
+    "Connection: Nested Python loops are slow due to interpreter overhead. Expressing computation as single tensor operations, like NumPy's matrix multiplication, leverages optimized C implementations to drastically reduce execution time.",
+    "Example: A manual matrix multiplication of 16x16 matrices takes approximately half a second in Python, while the equivalent NumPy operation completes in 0.002 seconds. This demonstrates the magnitude of performance gains from vectorization."
+   ]
+  },
+  {
+   "code": "# How much faster is NumPy than Python?",
+   "notes": [
+    "Contrast: Manual loop implementations contrast with NumPy's `@` operator. While Python code explicitly defines the mathematical recurrence, NumPy delegates the calculation to specialized libraries, yielding significant speedups without changing the result.",
+    "Connection: Nested Python loops are slow due to interpreter overhead. Expressing computation as single tensor operations, like NumPy's matrix multiplication, leverages optimized C implementations to drastically reduce execution time.",
+    "Example: A manual matrix multiplication of 16x16 matrices takes approximately half a second in Python, while the equivalent NumPy operation completes in 0.002 seconds. This demonstrates the magnitude of performance gains from vectorization."
+   ]
+  },
+  {
+   "code": "speedup = python_time / numpy_time  # @inspect speedup",
+   "notes": [
+    "Connection: Nested Python loops are slow due to interpreter overhead. Expressing computation as single tensor operations, like NumPy's matrix multiplication, leverages optimized C implementations to drastically reduce execution time.",
+    "Example: A manual matrix multiplication of 16x16 matrices takes approximately half a second in Python, while the equivalent NumPy operation completes in 0.002 seconds. This demonstrates the magnitude of performance gains from vectorization.",
+    "Contrast: Manual loop implementations contrast with NumPy's `@` operator. While Python code explicitly defines the mathematical recurrence, NumPy delegates the calculation to specialized libraries, yielding significant speedups without changing the result."
+   ]
+  },
+  {
+   "code": "text(\"Matrix multiplication is even faster on GPUs (for large matrices)!\")",
+   "notes": [
+    "Trade-off: General-purpose CPUs execute loops slowly, whereas GPUs and TPUs contain specialized units dedicated solely to matrix multiplication. Using tensor operations aligns software with this hardware architecture for maximum throughput.",
+    "Example: A manual matrix multiplication of 16x16 matrices takes approximately half a second in Python, while the equivalent NumPy operation completes in 0.002 seconds. This demonstrates the magnitude of performance gains from vectorization.",
+    "Mechanism: The slow_matmul function initializes a zero matrix and iterates through three nested loops to accumulate products. This explicit recurrence manually computes each element, avoiding vectorized optimizations inherent in tensor libraries."
+   ]
+  },
+  {
+   "code": "text(\"Einops is a library for manipulating tensors where dimensions are named.\")",
+   "notes": [
+    "Connection: Traditional PyTorch code using negative indices (e.g., -2, -1) is prone to errors and difficult to maintain. Einops motivates a library where named dimensions prevent users from easily messing up tensor shapes during operations.",
+    "Concept: Einops manipulates tensors where dimensions are explicitly named rather than indexed by integers. This design solves the problem of tracking complex shapes like batch, sequence, and hidden states without relying on negative indices like -2 or -1.",
+    "Trade-off: While named dimensions improve readability, the library requires users to learn a new syntax for specifying axes. This adds initial cognitive load compared to standard PyTorch indexing, though it reduces long-term debugging time."
+   ]
+  },
+  {
+   "code": "einops_einsum()",
+   "notes": [
+    "Connection: Traditional PyTorch code using negative indices (e.g., -2, -1) is prone to errors and difficult to maintain. Einops motivates a library where named dimensions prevent users from easily messing up tensor shapes during operations.",
+    "Concept: Einops manipulates tensors where dimensions are explicitly named rather than indexed by integers. This design solves the problem of tracking complex shapes like batch, sequence, and hidden states without relying on negative indices like -2 or -1."
+   ]
+  },
+  {
+   "code": "text(\"Traditional PyTorch code:\")",
+   "notes": [
+    "Connection: Traditional PyTorch code using negative indices (e.g., -2, -1) is prone to errors and difficult to maintain. Einops motivates a library where named dimensions prevent users from easily messing up tensor shapes during operations.",
+    "Trade-off: While named dimensions improve readability, the library requires users to learn a new syntax for specifying axes. This adds initial cognitive load compared to standard PyTorch indexing, though it reduces long-term debugging time."
+   ]
+  },
+  {
+   "code": "x = torch.ones(2, 2, 3)      # batch seq hidden  @inspect x",
+   "notes": [
+    "Connection: Traditional PyTorch code using negative indices (e.g., -2, -1) is prone to errors and difficult to maintain. Einops motivates a library where named dimensions prevent users from easily messing up tensor shapes during operations.",
+    "Concept: Einops manipulates tensors where dimensions are explicitly named rather than indexed by integers. This design solves the problem of tracking complex shapes like batch, sequence, and hidden states without relying on negative indices like -2 or -1.",
+    "Trade-off: While named dimensions improve readability, the library requires users to learn a new syntax for specifying axes. This adds initial cognitive load compared to standard PyTorch indexing, though it reduces long-term debugging time."
+   ]
+  },
+  {
+   "code": "y = torch.ones(2, 2, 3)      # batch seq hidden  @inspect y",
+   "notes": [
+    "Concept: Einops manipulates tensors where dimensions are explicitly named rather than indexed by integers. This design solves the problem of tracking complex shapes like batch, sequence, and hidden states without relying on negative indices like -2 or -1.",
+    "Connection: Traditional PyTorch code using negative indices (e.g., -2, -1) is prone to errors and difficult to maintain. Einops motivates a library where named dimensions prevent users from easily messing up tensor shapes during operations.",
+    "Trade-off: While named dimensions improve readability, the library requires users to learn a new syntax for specifying axes. This adds initial cognitive load compared to standard PyTorch indexing, though it reduces long-term debugging time."
+   ]
+  },
+  {
+   "code": "z = x @ y.transpose(-2, -1)  # batch seq seq  @inspect z",
+   "notes": [
+    "Mechanism: Users specify operations by writing the names of dimensions for the first tensor, followed by the second. This structure dictates which axes combine and which are preserved, replacing manual transpose and dot product calls.",
+    "Concept: Einops manipulates tensors where dimensions are explicitly named rather than indexed by integers. This design solves the problem of tracking complex shapes like batch, sequence, and hidden states without relying on negative indices like -2 or -1."
+   ]
+  },
+  {
+   "code": "text(\"Easy to mess up the dimensions (what is -2, -1?)...\")",
+   "notes": [
+    "Connection: Traditional PyTorch code using negative indices (e.g., -2, -1) is prone to errors and difficult to maintain. Einops motivates a library where named dimensions prevent users from easily messing up tensor shapes during operations.",
+    "Concept: Einops manipulates tensors where dimensions are explicitly named rather than indexed by integers. This design solves the problem of tracking complex shapes like batch, sequence, and hidden states without relying on negative indices like -2 or -1.",
+    "Mechanism: The library implements generalized matrix multiplication by listing dimension names for input tensors. Dimensions appearing in inputs but absent in the output specification are automatically summed over during the operation."
+   ]
+  },
+  {
+   "code": "def einops_einsum():",
+   "notes": [
+    "Concept: Einsum generalizes matrix multiplication by explicitly naming dimensions, preventing errors like ambiguous negative indices. Dimensions absent from the output string are summed over, ensuring correct accumulation."
+   ]
+  },
+  {
+   "code": "text(\"Einsum is generalized matrix multiplication with good bookkeeping.\")",
+   "notes": [
+    "Concept: Einsum generalizes matrix multiplication by explicitly naming dimensions, preventing errors like ambiguous negative indices. Dimensions absent from the output string are summed over, ensuring correct accumulation.",
+    "Contrast: Traditional tensor multiplication relies on positional indices (e.g., -1, -2), which are easy to misinterpret. Named dimensions provide explicit bookkeeping, solving the problem of 'hiding' transformation logic in complex batch operations."
+   ]
+  },
+  {
+   "code": "z = einsum(x, y, \"seq1 hidden, hidden seq2 -> seq1 seq2\")  # @inspect z",
+   "notes": [
+    "Example: Using 'batch seq1 hidden, batch seq2 hidden -> batch seq1 seq2' explicitly defines the contraction axis ('hidden'). The 'hidden' dimension is summed, while 'batch', 'seq1', and 'seq2' are preserved in the result structure.",
+    "Concept: Einsum generalizes matrix multiplication by explicitly naming dimensions, preventing errors like ambiguous negative indices. Dimensions absent from the output string are summed over, ensuring correct accumulation."
+   ]
+  },
+  {
+   "code": "text(\"Let's try a more complex example...\")  # @clear x y z",
+   "notes": [
+    "Contrast: Traditional tensor multiplication relies on positional indices (e.g., -1, -2), which are easy to misinterpret. Named dimensions provide explicit bookkeeping, solving the problem of 'hiding' transformation logic in complex batch operations."
+   ]
+  },
+  {
+   "code": "x = torch.ones(2, 3, 4)  # batch seq1 hidden @inspect x",
+   "notes": [
+    "Example: Using 'batch seq1 hidden, batch seq2 hidden -> batch seq1 seq2' explicitly defines the contraction axis ('hidden'). The 'hidden' dimension is summed, while 'batch', 'seq1', and 'seq2' are preserved in the result structure.",
+    "Contrast: Traditional tensor multiplication relies on positional indices (e.g., -1, -2), which are easy to misinterpret. Named dimensions provide explicit bookkeeping, solving the problem of 'hiding' transformation logic in complex batch operations."
+   ]
+  },
+  {
+   "code": "y = torch.ones(2, 3, 4)  # batch seq2 hidden @inspect y",
+   "notes": [
+    "Example: Using 'batch seq1 hidden, batch seq2 hidden -> batch seq1 seq2' explicitly defines the contraction axis ('hidden'). The 'hidden' dimension is summed, while 'batch', 'seq1', and 'seq2' are preserved in the result structure.",
+    "Contrast: Traditional tensor multiplication relies on positional indices (e.g., -1, -2), which are easy to misinterpret. Named dimensions provide explicit bookkeeping, solving the problem of 'hiding' transformation logic in complex batch operations."
+   ]
+  },
+  {
+   "code": "z = x @ y.transpose(-2, -1)  # batch seq1 seq2  @inspect z",
+   "notes": [
+    "Example: Using 'batch seq1 hidden, batch seq2 hidden -> batch seq1 seq2' explicitly defines the contraction axis ('hidden'). The 'hidden' dimension is summed, while 'batch', 'seq1', and 'seq2' are preserved in the result structure."
+   ]
+  },
+  {
+   "code": "z = einsum(x, y, \"batch seq1 hidden, batch seq2 hidden -> batch seq1 seq2\")  # @inspect z",
+   "notes": [
+    "Example: Using 'batch seq1 hidden, batch seq2 hidden -> batch seq1 seq2' explicitly defines the contraction axis ('hidden'). The 'hidden' dimension is summed, while 'batch', 'seq1', and 'seq2' are preserved in the result structure.",
+    "Concept: Einsum generalizes matrix multiplication by explicitly naming dimensions, preventing errors like ambiguous negative indices. Dimensions absent from the output string are summed over, ensuring correct accumulation.",
+    "Contrast: Traditional tensor multiplication relies on positional indices (e.g., -1, -2), which are easy to misinterpret. Named dimensions provide explicit bookkeeping, solving the problem of 'hiding' transformation logic in complex batch operations."
+   ]
+  },
+  {
+   "code": "text(\"Dimensions that are not named in the output are summed over.\")",
+   "notes": [
+    "Concept: Einsum generalizes matrix multiplication by explicitly naming dimensions, preventing errors like ambiguous negative indices. Dimensions absent from the output string are summed over, ensuring correct accumulation.",
+    "Mechanism: The operation loops over all dimension names listed in the input strings. Any name appearing in inputs but missing from the output string triggers an accumulation (sum) over that specific dimension.",
+    "Mechanism: The reduce function takes a tensor and a string pattern. Dimensions present in the input pattern but absent in the output pattern are the axes over which the specified operation (e.g., 'sum') is applied."
+   ]
+  },
+  {
+   "code": "text(\"We can use `...` to represent broadcasting over any number of dimensions (instead of writing `batch`):\")",
+   "notes": [
+    "Concept: Einsum generalizes matrix multiplication by explicitly naming dimensions, preventing errors like ambiguous negative indices. Dimensions absent from the output string are summed over, ensuring correct accumulation.",
+    "Concept: Einops reduce applies a single operation (sum, mean, max) to a tensor along specified dimensions. It generalizes standard reduction calls like x.sum(dim=-1) by allowing explicit naming of axes to be collapsed.",
+    "Contrast: Traditional tensor multiplication relies on positional indices (e.g., -1, -2), which are easy to misinterpret. Named dimensions provide explicit bookkeeping, solving the problem of 'hiding' transformation logic in complex batch operations."
+   ]
+  },
+  {
+   "code": "z = einsum(x, y, \"... seq1 hidden, ... seq2 hidden -> ... seq1 seq2\")  # @inspect z",
+   "notes": [
+    "Example: Using 'batch seq1 hidden, batch seq2 hidden -> batch seq1 seq2' explicitly defines the contraction axis ('hidden'). The 'hidden' dimension is summed, while 'batch', 'seq1', and 'seq2' are preserved in the result structure."
+   ]
+  },
+  {
+   "code": "def einops_reduce():",
+   "notes": [
+    "Concept: Einops reduce applies a single operation (sum, mean, max) to a tensor along specified dimensions. It generalizes standard reduction calls like x.sum(dim=-1) by allowing explicit naming of axes to be collapsed.",
+    "Mechanism: The reduce function takes a tensor and a string pattern. Dimensions present in the input pattern but absent in the output pattern are the axes over which the specified operation (e.g., 'sum') is applied.",
+    "Trade-off: While named dimensions improve readability and reduce indexing errors, they require the user to explicitly specify the contraction logic. This adds a cognitive step compared to implicit positional arithmetic in standard libraries."
+   ]
+  },
+  {
+   "code": "text(\"You can reduce a single tensor via some operation (e.g., sum, mean, max, min).\")",
+   "notes": [
+    "Concept: Einops reduce applies a single operation (sum, mean, max) to a tensor along specified dimensions. It generalizes standard reduction calls like x.sum(dim=-1) by allowing explicit naming of axes to be collapsed.",
+    "Mechanism: The reduce function takes a tensor and a string pattern. Dimensions present in the input pattern but absent in the output pattern are the axes over which the specified operation (e.g., 'sum') is applied.",
+    "Mechanism: The operation loops over all dimension names listed in the input strings. Any name appearing in inputs but missing from the output string triggers an accumulation (sum) over that specific dimension."
+   ]
+  },
+  {
+   "code": "x = torch.ones(2, 3, 4)  # batch seq hidden @inspect x",
+   "notes": [
+    "Concept: Einops reduce applies a single operation (sum, mean, max) to a tensor along specified dimensions. It generalizes standard reduction calls like x.sum(dim=-1) by allowing explicit naming of axes to be collapsed.",
+    "Mechanism: The reduce function takes a tensor and a string pattern. Dimensions present in the input pattern but absent in the output pattern are the axes over which the specified operation (e.g., 'sum') is applied.",
+    "Trade-off: While named dimensions improve readability and reduce indexing errors, they require the user to explicitly specify the contraction logic. This adds a cognitive step compared to implicit positional arithmetic in standard libraries."
+   ]
+  },
+  {
+   "code": "# Old way",
+   "notes": [
+    "Trade-off: While named dimensions improve readability and reduce indexing errors, they require the user to explicitly specify the contraction logic. This adds a cognitive step compared to implicit positional arithmetic in standard libraries."
+   ],
+   "copy": 2
+  },
+  {
+   "code": "y = x.sum(dim=-1)  # @inspect y",
+   "notes": [
+    "Concept: Einops reduce applies a single operation (sum, mean, max) to a tensor along specified dimensions. It generalizes standard reduction calls like x.sum(dim=-1) by allowing explicit naming of axes to be collapsed.",
+    "Mechanism: The reduce function takes a tensor and a string pattern. Dimensions present in the input pattern but absent in the output pattern are the axes over which the specified operation (e.g., 'sum') is applied.",
+    "Mechanism: The operation loops over all dimension names listed in the input strings. Any name appearing in inputs but missing from the output string triggers an accumulation (sum) over that specific dimension."
+   ]
+  },
+  {
+   "code": "# New (einops) way",
+   "notes": [
+    "Trade-off: While named dimensions improve readability and reduce indexing errors, they require the user to explicitly specify the contraction logic. This adds a cognitive step compared to implicit positional arithmetic in standard libraries."
+   ],
+   "copy": 2
+  },
+  {
+   "code": "y = reduce(x, \"... hidden -> ...\", \"sum\")  # @inspect y",
+   "notes": [
+    "Concept: Einops reduce applies a single operation (sum, mean, max) to a tensor along specified dimensions. It generalizes standard reduction calls like x.sum(dim=-1) by allowing explicit naming of axes to be collapsed.",
+    "Mechanism: The reduce function takes a tensor and a string pattern. Dimensions present in the input pattern but absent in the output pattern are the axes over which the specified operation (e.g., 'sum') is applied.",
+    "Trade-off: While named dimensions improve readability and reduce indexing errors, they require the user to explicitly specify the contraction logic. This adds a cognitive step compared to implicit positional arithmetic in standard libraries."
+   ]
+  },
+  {
+   "code": "def einops_rearrange():",
+   "notes": [
+    "Trade-off: While rearrange is efficient as a view, it requires explicit knowledge of dimension splits (e.g., 8 must be 2x4). Incorrect split assumptions lead to logical errors, though the underlying memory remains unchanged."
+   ]
+  },
+  {
+   "code": "text(\"Sometimes, a dimension represents two dimensions\")",
+   "notes": [
+    "Connection: Standard tensor operations fail when a single dimension implicitly represents a composite structure like `heads * hidden1`. Named dimensions prevent errors by explicitly defining how to split and operate on these logical sub-dimensions.",
+    "Concept: Einops rearrange interprets a single flattened dimension as multiple logical dimensions (e.g., heads and hidden1). This allows operations on specific sub-dimensions without altering the underlying data storage layout.",
+    "Example: A 3x8 tensor is split into 3x2x4. A weight matrix of shape 4x4 transforms the `hidden1` dimension. The result is flattened back to 3x8, demonstrating how operations target specific logical components within a flat vector."
+   ]
+  },
+  {
+   "code": "text(\"...and you want to operate on one of them.\")",
+   "notes": [
+    "Connection: Standard tensor operations fail when a single dimension implicitly represents a composite structure like `heads * hidden1`. Named dimensions prevent errors by explicitly defining how to split and operate on these logical sub-dimensions."
+   ]
+  },
+  {
+   "code": "x = torch.ones(3, 8)  # seq total_hidden @inspect x",
+   "notes": [
+    "Trade-off: While rearrange is efficient as a view, it requires explicit knowledge of dimension splits (e.g., 8 must be 2x4). Incorrect split assumptions lead to logical errors, though the underlying memory remains unchanged."
+   ]
+  },
+  {
+   "code": "text(\"...where `total_hidden` is a flattened representation of `heads * hidden1`\")",
+   "notes": [
+    "Mechanism: Code uses `rearrange(x, \"... (heads hidden1) -> ... heads hidden1\", heads=2)` to split a flattened dimension. The parameter `heads=2` explicitly defines the split size, enabling targeted linear transformations via `einsum`.",
+    "Concept: Einops rearrange interprets a single flattened dimension as multiple logical dimensions (e.g., heads and hidden1). This allows operations on specific sub-dimensions without altering the underlying data storage layout.",
+    "Example: A 3x8 tensor is split into 3x2x4. A weight matrix of shape 4x4 transforms the `hidden1` dimension. The result is flattened back to 3x8, demonstrating how operations target specific logical components within a flat vector."
+   ]
+  },
+  {
+   "code": "w = torch.ones(4, 4)  # hidden1 hidden2 @inspect w",
+   "notes": [
+    "Connection: Standard tensor operations fail when a single dimension implicitly represents a composite structure like `heads * hidden1`. Named dimensions prevent errors by explicitly defining how to split and operate on these logical sub-dimensions.",
+    "Example: A 3x8 tensor is split into 3x2x4. A weight matrix of shape 4x4 transforms the `hidden1` dimension. The result is flattened back to 3x8, demonstrating how operations target specific logical components within a flat vector.",
+    "Trade-off: While rearrange is efficient as a view, it requires explicit knowledge of dimension splits (e.g., 8 must be 2x4). Incorrect split assumptions lead to logical errors, though the underlying memory remains unchanged."
+   ]
+  },
+  {
+   "code": "text(\"Break up `total_hidden` into two dimensions (`heads` and `hidden1`):\")",
+   "notes": [
+    "Mechanism: Code uses `rearrange(x, \"... (heads hidden1) -> ... heads hidden1\", heads=2)` to split a flattened dimension. The parameter `heads=2` explicitly defines the split size, enabling targeted linear transformations via `einsum`.",
+    "Concept: Einops rearrange interprets a single flattened dimension as multiple logical dimensions (e.g., heads and hidden1). This allows operations on specific sub-dimensions without altering the underlying data storage layout.",
+    "Connection: Standard tensor operations fail when a single dimension implicitly represents a composite structure like `heads * hidden1`. Named dimensions prevent errors by explicitly defining how to split and operate on these logical sub-dimensions."
+   ]
+  },
+  {
+   "code": "x = rearrange(x, \"... (heads hidden1) -> ... heads hidden1\", heads=2)  # @inspect x",
+   "notes": [
+    "Mechanism: Code uses `rearrange(x, \"... (heads hidden1) -> ... heads hidden1\", heads=2)` to split a flattened dimension. The parameter `heads=2` explicitly defines the split size, enabling targeted linear transformations via `einsum`.",
+    "Concept: Einops rearrange interprets a single flattened dimension as multiple logical dimensions (e.g., heads and hidden1). This allows operations on specific sub-dimensions without altering the underlying data storage layout.",
+    "Connection: Standard tensor operations fail when a single dimension implicitly represents a composite structure like `heads * hidden1`. Named dimensions prevent errors by explicitly defining how to split and operate on these logical sub-dimensions."
+   ]
+  },
+  {
+   "code": "text(\"Perform the transformation by `w`:\")",
+   "notes": [
+    "Trade-off: While rearrange is efficient as a view, it requires explicit knowledge of dimension splits (e.g., 8 must be 2x4). Incorrect split assumptions lead to logical errors, though the underlying memory remains unchanged."
+   ]
+  },
+  {
+   "code": "x = einsum(x, w, \"... hidden1, hidden1 hidden2 -> ... hidden2\")  # @inspect x",
+   "notes": [
+    "Mechanism: Code uses `rearrange(x, \"... (heads hidden1) -> ... heads hidden1\", heads=2)` to split a flattened dimension. The parameter `heads=2` explicitly defines the split size, enabling targeted linear transformations via `einsum`.",
+    "Concept: Einops rearrange interprets a single flattened dimension as multiple logical dimensions (e.g., heads and hidden1). This allows operations on specific sub-dimensions without altering the underlying data storage layout.",
+    "Example: A 3x8 tensor is split into 3x2x4. A weight matrix of shape 4x4 transforms the `hidden1` dimension. The result is flattened back to 3x8, demonstrating how operations target specific logical components within a flat vector."
+   ]
+  },
+  {
+   "code": "text(\"Combine `heads` and `hidden2` back together:\")",
+   "notes": [
+    "Mechanism: Code uses `rearrange(x, \"... (heads hidden1) -> ... heads hidden1\", heads=2)` to split a flattened dimension. The parameter `heads=2` explicitly defines the split size, enabling targeted linear transformations via `einsum`.",
+    "Trade-off: While rearrange is efficient as a view, it requires explicit knowledge of dimension splits (e.g., 8 must be 2x4). Incorrect split assumptions lead to logical errors, though the underlying memory remains unchanged.",
+    "Connection: Standard tensor operations fail when a single dimension implicitly represents a composite structure like `heads * hidden1`. Named dimensions prevent errors by explicitly defining how to split and operate on these logical sub-dimensions."
+   ]
+  },
+  {
+   "code": "x = rearrange(x, \"... heads hidden2 -> ... (heads hidden2)\")  # @inspect x",
+   "notes": [
+    "Mechanism: Code uses `rearrange(x, \"... (heads hidden1) -> ... heads hidden1\", heads=2)` to split a flattened dimension. The parameter `heads=2` explicitly defines the split size, enabling targeted linear transformations via `einsum`.",
+    "Concept: Einops rearrange interprets a single flattened dimension as multiple logical dimensions (e.g., heads and hidden1). This allows operations on specific sub-dimensions without altering the underlying data storage layout.",
+    "Trade-off: While rearrange is efficient as a view, it requires explicit knowledge of dimension splits (e.g., 8 must be 2x4). Incorrect split assumptions lead to logical errors, though the underlying memory remains unchanged."
+   ]
+  }
+ ],
+ "explanations_version": "qwen_selected (targeted_v2), Qwen3.5-9B, unreviewed, notes 909710a"
+}

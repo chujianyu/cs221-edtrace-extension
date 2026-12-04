@@ -1,0 +1,88 @@
+{
+  "input_hash": "2340d915a96f5e7389ec6838a6d2597cb0d2bbc82444fce96c7892c4a829dc69",
+  "units_hash": "d54cb3c83cf4a267b62464740b845a96e3e44710f94caa0e427baeb76b7488a4",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensors are the fundamental data structures representing data, parameters, and gradients in machine learning. They generalize scalars, vectors, and matrices to arbitrary ranks, serving as the primary atoms for computation.",
+      "sources": [
+        "C:1-31",
+        "P:c0490,c0491,c0492,c0493",
+        "P:c0498,c0499,c0500,c0501"
+      ],
+      "generator_heading": "Tensor Definition",
+      "id": "tensors_s00:u1db926010ea3f7e1"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A tensor's rank defines its dimensionality: rank zero is a scalar, rank one a vector, and rank two a matrix. The shape is represented as a list of sizes, such as [2, 3] for a two-by-three matrix.",
+      "sources": [
+        "P:c0498,c0499,c0500,c0501",
+        "P:c0500,c0501,c0502,c0503",
+        "P:c0502,c0503,c0504,c0505"
+      ],
+      "generator_heading": "Rank and Shape",
+      "id": "tensors_s00:u05b1b397fe3bb1a4"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Tensors support elementwise operations like squaring or adding constants to every entry simultaneously. These operations apply uniformly across all dimensions without explicit loops, enabling efficient vectorized computation.",
+      "sources": [
+        "P:c0568,c0569,c0570,c0571",
+        "P:c0570,c0571,c0572,c0573"
+      ],
+      "generator_heading": "Elementwise Operations",
+      "id": "tensors_s00:u3b189d2bc5e23204"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Matrix multiplication is the core operation in deep learning, often implemented directly in hardware. It combines rows of one tensor with columns of another to produce a new tensor representing linear transformations.",
+      "sources": [
+        "P:c0570,c0571,c0572,c0573",
+        "P:c0572,c0573,c0574,c0575",
+        "L:c0551"
+      ],
+      "generator_heading": "Matrix Multiplication",
+      "id": "tensors_s00:u4c8f74eff77e3c7c"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The einops library manipulates tensors using named dimensions, generalizing Einstein summation notation. It provides functions like rearrange and reduce to make complex tensor operations more legible and less error-prone.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0680,c0681,c0682,c0683",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "generator_heading": "Einops Library",
+      "id": "tensors_s00:u655b43ff4a699a89"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Operations like transpose or reshaping often create views rather than copying data. This means modifying a view can alter the original tensor, requiring caution to avoid subtle bugs from unintended mutations.",
+      "sources": [
+        "P:c0712,c0713,c0714,c0715",
+        "L:c0567"
+      ],
+      "generator_heading": "Tensor Views",
+      "id": "tensors_s00:uf23417827f04e2cf"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While views improve memory efficiency by avoiding data copies, they introduce the risk of mutating shared underlying data. Users must be careful not to modify tensors unless explicitly intended to prevent unexpected side effects.",
+      "sources": [
+        "P:c0568,c0569,c0570,c0571",
+        "P:c0712,c0713,c0714,c0715",
+        "L:c0567"
+      ],
+      "generator_heading": "Mutation Risk",
+      "id": "tensors_s00:u05b393c199937017"
+    }
+  ]
+}

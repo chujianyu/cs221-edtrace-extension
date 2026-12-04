@@ -1,0 +1,123 @@
+{
+  "topic": "tensors: efficiency, slow_matmul; There are often multiple ways to compute the same result. Whenever possible, try to express computation as tensor operations. Let's compute a matrix multiplication in Python.",
+  "questions": {
+    "meaning": "Define the important tensors concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "tensors: efficiency, slow_matmul; There are often multiple ways to compute the same result. Whenever possible, try to express computation as tensor operations. Let's compute a matrix multiplication in Python.",
+      "text": "175:     text(\"Terminology: w is **broadcasted** to each slice of x.\")\n176: \n177: \n178: def efficiency():\n179:     text(\"There are often multiple ways to compute the same result.\")\n180:     text(\"Whenever possible, try to express computation as tensor operations.\")\n181:     N = 16\n182:     x = np.ones((N, N))\n183:     w = np.ones((N, N))\n184: \n185:     text(\"Let's compute a matrix multiplication in Python.\")\n186:     def slow_matmul() -> np.ndarray:\n187:         y = np.zeros((N, N))\n188:         for i in range(N):\n189:             for j in range(N):\n190:                 for k in range(N):\n191:                     y[i, j] += x[i, k] * w[k, j]\n192:         return y\n193:     python_time = timeit.timeit(slow_matmul, number=1)  # @inspect python_time @stepover\n194: \n195:     text(\"Let's now do it in NumPy.\")\n196:     numpy_time = timeit.timeit(lambda: x @ w, number=1)  # @inspect numpy_time @stepover\n197: \n198:     # How much faster is NumPy than Python?\n199:     speedup = python_time / numpy_time  # @inspect speedup\n200: \n201:     text(\"Matrix multiplication is even faster on GPUs (for large matrices)!\")\n202: \n203: def einops():\n204:     einops_motivation()"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "47\nfunction ADABOOST (examples, L, K ) returns a hypothesis\ninputs: examples, set of N labeled examples (x1, y1), . . . ,(xN , yN )\nL, a learning algorithm\nK , the number of hypotheses in the ensemble\nlocal variables: w, a vector of N example weights, initially all 1/N\nh, a vector of K hypotheses\nz, a vector of K hypothesis weights\nǫ← a small positive number, used to avoid division by zero\nfor k = 1 to K do\nh[k ]← L(examples, w)\nerror← 0\nfor j = 1 to N do // Compute the total error",
+      "section": "Learning algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "tensors.py:178: def efficiency():\ntensors.py:179:     text(\"There are often multiple ways to compute the same result.\")\ntensors.py:186:     def slow_matmul() -> np.ndarray:\ntensors.py:187:         y = np.zeros((N, N))"
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 3785,
+      "text": "So a neural network, we have these weight matrices, which I'll talk about later, that transforms an d dimensional input into a d dimensional output. And by simply a matrix multiplication. So this would be done by d out matrix. Okay. So in general Um, the parameters of a neural network are just a collection of tensors."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 3979,
+      "text": "And this is really the bread and butter of deep learning matrix multiplication. So um, and it's been so, I think, you know, bread and butter that it's this is actually what's kind of built in the hardware. Like if you think about GPUs and TPUs that have specialized units just to do nothing else but, you know, matrix multiplication. Okay. So let's start with, uh, two matrices."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 4144,
+      "text": "Okay. So this is a really kind of a powerful operation that does a lot of, um, you know, it's it's it's sort of like generalized matrix multiplication. Okay. And in the terminology for this is that we say that w is broadcasted to X, right. So this is you can think about W as kind of replicated. And one replica goes here and and does a mammal here."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 4160,
+      "text": "Okay. And in the terminology for this is that we say that w is broadcasted to X, right. So this is you can think about W as kind of replicated. And one replica goes here and and does a mammal here. And the other goes up here and does a map out there. Okay. Any questions about this. Okay."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 4174,
+      "text": "And the other goes up here and does a map out there. Okay. Any questions about this. Okay. So let's talk a little bit about efficiency. Um in general there's many ways to compute the same result. Um, but in general you should try to express your computation as like single tensor operations if you can."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 4193,
+      "text": "So let's talk a little bit about efficiency. Um in general there's many ways to compute the same result. Um, but in general you should try to express your computation as like single tensor operations if you can. Um, and the reason for this is that, um, it's much faster that way. So imagine you want to multiply these two matrices, we could just write the definition of MathML in Python."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 4210,
+      "text": "Um, and the reason for this is that, um, it's much faster that way. So imagine you want to multiply these two matrices, we could just write the definition of MathML in Python. And if you run this this code, it takes about half a second. And if you do a numpy it's 0.002 seconds."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4257,
+      "text": "Um, so if your code is running slowly, um, then you search for the keyword for and you try to get rid of it. Okay. Um, now I'm going to talk about, uh, in ops. So, um, how many of you have heard of ISAM? Um. I'm sign the notation. Okay, so I think this is, um, hope hopefully we'll be new and interesting to some of you."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4274,
+      "text": "So, um, how many of you have heard of ISAM? Um. I'm sign the notation. Okay, so I think this is, um, hope hopefully we'll be new and interesting to some of you. So as a motivational example okay, suppose we have these two tensors two, two by two by 3 to 2 by two by three. They're illustrated here. And I want to do this."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 4289,
+      "text": "So as a motivational example okay, suppose we have these two tensors two, two by two by 3 to 2 by two by three. They're illustrated here. And I want to do this. Okay. One, one note here is that I'm going to use comments to help us remember what each dimension represents. So sometimes a matrix will be like the example by the sequence or the sequence by the hidden dimension."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 3783,
+      "text": "Um, okay, so here's another example."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 3818,
+      "text": "So even the biggest language model, um, is just a bunch of tensors, right?"
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 3969,
+      "text": "Okay. Um, more interestingly, when you do, what you can do with a tensor is, um, you know, matrix multiplications."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 4004,
+      "text": "Uh, they're, you know, suggestively named X and W, which are sometimes conventions for like a data matrix and the weight matrix."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 4323,
+      "text": "And this will in this case the each of these tensors is a batch by seek by hidden."
+    }
+  ]
+}

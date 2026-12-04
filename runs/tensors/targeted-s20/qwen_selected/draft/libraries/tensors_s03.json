@@ -1,0 +1,87 @@
+{
+  "input_hash": "135d1096c4737fe8d6cdc72a2987f9304b68efa4bbc32ea92e26ec8fe0019991",
+  "units_hash": "549764b1b68af62d524b16337bf490d57e96e2e691be0e64d88dcdf1fbc5de3c",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensors are rarely created by manual entry. Instead, special commands like np.zeros or np.eye generate structured arrays efficiently, avoiding the error-prone task of writing individual entries.",
+      "sources": [
+        "C:64-91",
+        "P:c0514,c0515,c0516,c0517",
+        "P:c0516,c0517,c0518,c0519"
+      ],
+      "generator_heading": "Structured Tensor Creation",
+      "id": "tensors_s03:uf7fc0c4380b969f6"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Accessing tensor elements uses nested indexing where x[1][0] retrieves a specific scalar. This mechanism allows extracting rows or matrices by varying the number of indices provided.",
+      "sources": [
+        "C:64-91",
+        "P:c0510,c0511,c0512,c0513",
+        "P:c0512,c0513,c0514,c0515"
+      ],
+      "generator_heading": "Tensor Indexing and Slicing",
+      "id": "tensors_s03:u8b7c9f8e72bffe48"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The np.save and np.load functions implement disk persistence, allowing tensors to be written to .npy files and reloaded later without reconstructing data from scratch in memory.",
+      "sources": [
+        "C:64-91",
+        "P:c0518,c0519,c0520,c0521"
+      ],
+      "generator_heading": "Disk Persistence for Tensors",
+      "id": "tensors_s03:u28d7cf446e70dd3e"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "A rank-one tensor is a vector, while a rank-two tensor is a matrix. The shape is defined as a list of dimensions, such as [2, 3] for a 2x3 matrix, generalizing to any rank.",
+      "sources": [
+        "P:c0502,c0503,c0504,c0505",
+        "L:c0501",
+        "L:c0506"
+      ],
+      "generator_heading": "Tensor Ranks and Shapes",
+      "id": "tensors_s03:ude042c388898139c"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Deep learning processes data in batches to leverage hardware efficiency. This design creates a 2D matrix where the first dimension represents the number of examples, grouping d-dimensional vectors.",
+      "sources": [
+        "P:c0522,c0523,c0524,c0525",
+        "P:c0528,c0529,c0530,c0531",
+        "L:c0575"
+      ],
+      "generator_heading": "Batching in Deep Learning",
+      "id": "tensors_s03:u0ef43cea485da9b7"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "GPUs and TPUs contain specialized units dedicated solely to matrix multiplication. This hardware focus optimizes performance for tensor operations but limits flexibility for non-matrix tasks.",
+      "sources": [
+        "P:c0576,c0577,c0578,c0579",
+        "L:c0575"
+      ],
+      "generator_heading": "Hardware Specialization",
+      "id": "tensors_s03:u03bdfbed454c74b2"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Special commands generate specific structures like identity matrices via np.eye or diagonal matrices via np.diag. These create tensors with precise patterns without manual entry of every element.",
+      "sources": [
+        "C:64-91",
+        "P:c0516,c0517,c0518,c0519"
+      ],
+      "generator_heading": "Identity and Diagonal Matrices",
+      "id": "tensors_s03:u902571edf167bd0a"
+    }
+  ]
+}

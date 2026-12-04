@@ -1,0 +1,117 @@
+{
+  "topic": "tensors: creating_tensors; You usually don't create tensors by writing down all the entries. You can use special commands to create structured tensors. Or you can read / write them from disk",
+  "questions": {
+    "meaning": "Define the important tensors concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "tensors: creating_tensors; You usually don't create tensors by writing down all the entries. You can use special commands to create structured tensors. Or you can read / write them from disk",
+      "text": "64:     y = x[1][0]  # @inspect y\n65:     y = x[1][0][2]  # @inspect y\n66: \n67:     text(\"You usually don't create tensors by writing down all the entries.\")  # @clear x y\n68: \n69:     text(\"You can use special commands to create structured tensors.\")\n70: \n71:     # Create a 2x3 array of zeros\n72:     x = np.zeros((2, 3))  # @inspect x\n73: \n74:     # Create a 2x3 array of ones\n75:     x = np.ones((2, 3))  # @inspect x\n76: \n77:     # Create a 2x3 array filled with random numbers from a normal distribution\n78:     x = np.random.randn(2, 3)  # @inspect x\n79: \n80:     # Create a 3x3 identity matrix\n81:     x = np.eye(3)  # @inspect x\n82: \n83:     # Create a matrix where the diagonal is a vector\n84:     x = np.diag([1, 2, 3])  # @inspect x\n85: \n86:     text(\"Or you can read / write them from disk\")\n87:     np.save(\"var/x.npy\", x)\n88:     new_x = np.load(\"var/x.npy\")  # @inspect new_x\n89: \n90: \n91: def tensor_examples():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "written as [(X1 +\nX2)2 −(X1 −X2)2]/4, and higher-order products can be represented simi-\nlarly.\nIn fact, ifM is taken arbitrarily large, for appropriate choice ofgm the\nPPR model can approximate any continuous function in IRp arbitrarily\nwell. Such a class of models is called auniversal approximator. However\nthis generality comes at a price. Interpretation of the fitted model is usually\ndifficult, because each input enters into the model in a complex and multi-\nfaceted way. As a result, the PPR model is most useful for prediction, and\nnot very useful for producing an understandable model for the data. The",
+      "section": "Chapter 11, public two-page preview"
+    },
+    {
+      "index": "S2",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "tensors.py:67:     text(\"You usually don't create tensors by writing down all the entries.\")  # @clear x y\ntensors.py:69:     text(\"You can use special commands to create structured tensors.\")"
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 3437,
+      "text": "Its shape is a list of basically the size um, which is three because it has three elements in it. Okay. Here is a rank two tensor, also known as a matrix. Um, and this is a two by three matrix. And its shape is written as a list containing two and three. Because it's two by three, and in general, a tensor can be any rank."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 3496,
+      "text": "So the first axis is there's two dimensions, this upper one and this lower one. Um, and uh, so you can, for example, start extracting slices of this tensor. So um x of one will give you This matrix X of zero will give you this matrix. Um x1 zero gives you um, the, the the first row of this, this matrix and x1 zero two will give you the, this element two which would be nine."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 3512,
+      "text": "So um x of one will give you This matrix X of zero will give you this matrix. Um x1 zero gives you um, the, the the first row of this, this matrix and x1 zero two will give you the, this element two which would be nine. Okay. So okay. So that's some examples of tensors. Um, you usually don't rate tensors by writing down on the entries."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3542,
+      "text": "Okay. So okay. So that's some examples of tensors. Um, you usually don't rate tensors by writing down on the entries. You use special commands to generate tensors. For example you can generate a two by three um tensor of all zeros."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3551,
+      "text": "You use special commands to generate tensors. For example you can generate a two by three um tensor of all zeros. You can generate a two by three of all ones. You can generate from kind of random, uh, normal distributed variables. You can create an identity, um, a diagonal matrix."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 3561,
+      "text": "You can generate a two by three of all ones. You can generate from kind of random, uh, normal distributed variables. You can create an identity, um, a diagonal matrix. You can save and you can load tensors. Okay. So hopefully this is, uh, you know, fairly straightforward."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 3576,
+      "text": "You can save and you can load tensors. Okay. So hopefully this is, uh, you know, fairly straightforward. Um, now let's do some, you know, try to see how tensors might be applied just to get some intuition because, I mean, this is kind of abstract so far. So remember that tensors generally show up all over the place in machine learning."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3588,
+      "text": "Um, now let's do some, you know, try to see how tensors might be applied just to get some intuition because, I mean, this is kind of abstract so far. So remember that tensors generally show up all over the place in machine learning. So one type of tensor, um, that you'll see a lot is a data point. And machine learning is generally a d dimensional vector where it's a vector."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 3628,
+      "text": "I'm not going to really pay it too much attention to the entries here. Um, one thing that you'll typically see in deep learning is that you batch examples up together. So you could have a list of these d dimensional vectors, but it's typically um. Typically you would basically create a two dimensional tensor aka a matrix where the first dimension is n the number of examples, and the second is d."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 3992,
+      "text": "Like if you think about GPUs and TPUs that have specialized units just to do nothing else but, you know, matrix multiplication. Okay. So let's start with, uh, two matrices. Uh, they're, you know, suggestively named X and W, which are sometimes conventions for like a data matrix and the weight matrix. So x is four by six. So four rows, six columns and w is six by three okay."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 3429,
+      "text": "Okay, so here's a slightly more interesting tensor. It's a rank one tensor, also known as a vector, um, and is a vector one, two, three."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 3468,
+      "text": "It can be rank three. It can be rank 100. Here is a bigger tensor."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 3983,
+      "text": "So um, and it's been so, I think, you know, bread and butter that it's this is actually what's kind of built in the hardware."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 4021,
+      "text": "And remember if you remember your linear algebra,"
+    }
+  ]
+}

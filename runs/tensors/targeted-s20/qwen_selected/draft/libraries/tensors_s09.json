@@ -1,0 +1,80 @@
+{
+  "input_hash": "4ad0ba51695763b9fea982252df8c67a781be7f8b7eeff1c4eba68d4393cf04a",
+  "units_hash": "7df83ecea883ed7425d4f1c516a34a950435ad7d651c4c3aee55d441c0e4b154",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Einsum generalizes matrix multiplication by explicitly naming dimensions, preventing errors like ambiguous negative indices. Dimensions absent from the output string are summed over, ensuring correct accumulation.",
+      "sources": [
+        "C:220-262",
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0664,c0665,c0666,c0667"
+      ],
+      "id": "tensors_s09:u763a3d79e296f0c6"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The operation loops over all dimension names listed in the input strings. Any name appearing in inputs but missing from the output string triggers an accumulation (sum) over that specific dimension.",
+      "sources": [
+        "C:220-262",
+        "P:c0664,c0665,c0666,c0667",
+        "P:c0666,c0667,c0668,c0669"
+      ],
+      "id": "tensors_s09:u9e8e6066bc221515"
+    },
+    {
+      "focus": "motivation",
+      "label": "Contrast",
+      "text": "Traditional tensor multiplication relies on positional indices (e.g., -1, -2), which are easy to misinterpret. Named dimensions provide explicit bookkeeping, solving the problem of 'hiding' transformation logic in complex batch operations.",
+      "sources": [
+        "C:220-262",
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0646,c0647,c0648,c0649"
+      ],
+      "id": "tensors_s09:u2935a2d54ec363e2"
+    },
+    {
+      "focus": "implementation",
+      "label": "Example",
+      "text": "Using 'batch seq1 hidden, batch seq2 hidden -> batch seq1 seq2' explicitly defines the contraction axis ('hidden'). The 'hidden' dimension is summed, while 'batch', 'seq1', and 'seq2' are preserved in the result structure.",
+      "sources": [
+        "C:220-262",
+        "P:c0646,c0647,c0648,c0649",
+        "P:c0648,c0649,c0650,c0651"
+      ],
+      "id": "tensors_s09:u8430bcac14217f6b"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While named dimensions improve readability and reduce indexing errors, they require the user to explicitly specify the contraction logic. This adds a cognitive step compared to implicit positional arithmetic in standard libraries.",
+      "sources": [
+        "C:220-262",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "id": "tensors_s09:uc37d0da68b9227ab"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Einops reduce applies a single operation (sum, mean, max) to a tensor along specified dimensions. It generalizes standard reduction calls like x.sum(dim=-1) by allowing explicit naming of axes to be collapsed.",
+      "sources": [
+        "C:220-262",
+        "P:c0680,c0681,c0682,c0683"
+      ],
+      "id": "tensors_s09:u229373c13500ff78"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The reduce function takes a tensor and a string pattern. Dimensions present in the input pattern but absent in the output pattern are the axes over which the specified operation (e.g., 'sum') is applied.",
+      "sources": [
+        "C:220-262",
+        "P:c0680,c0681,c0682,c0683"
+      ],
+      "id": "tensors_s09:u46acaaf20ae46d8e"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "input_hash": "f1461ecb05c94d262cd0d9e6e681ce1482037da11be1f5f12991292a9a428c0e",
+  "units_hash": "0c1d4e5e783acdd9ec17d7dd548dba219e5b153f0004bfc1e230340dd4feac69",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Einops rearrange interprets a single flattened dimension as multiple logical dimensions (e.g., heads and hidden1). This allows operations on specific sub-dimensions without altering the underlying data storage layout.",
+      "sources": [
+        "C:259-281",
+        "P:c0706,c0707,c0708,c0709",
+        "P:c0710,c0711,c0712,c0713"
+      ],
+      "id": "tensors_s10:uce64abce59928a2f"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The operation acts as a view, changing tensor shape interpretation without copying data. It enables subsequent matrix multiplications by aligning logical dimensions like `hidden1` with weight matrices before flattening results back.",
+      "sources": [
+        "C:259-281",
+        "P:c0712,c0713,c0714,c0715",
+        "P:c0714,c0715,c0716,c0717"
+      ],
+      "id": "tensors_s10:u9f6590c72b2ca8ae"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Standard tensor operations fail when a single dimension implicitly represents a composite structure like `heads * hidden1`. Named dimensions prevent errors by explicitly defining how to split and operate on these logical sub-dimensions.",
+      "sources": [
+        "C:259-281",
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0698,c0699,c0700,c0701"
+      ],
+      "generator_heading": "Motivation",
+      "id": "tensors_s10:uf942cce64067a45c"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Code uses `rearrange(x, \"... (heads hidden1) -> ... heads hidden1\", heads=2)` to split a flattened dimension. The parameter `heads=2` explicitly defines the split size, enabling targeted linear transformations via `einsum`.",
+      "sources": [
+        "C:259-281",
+        "P:c0708,c0709,c0710,c0711"
+      ],
+      "id": "tensors_s10:ua7975b93c5347518"
+    },
+    {
+      "focus": "comparison",
+      "label": "Connection",
+      "text": "This approach generalizes Einstein summation notation by allowing named dimensions. Unlike raw matrix multiplication, it provides bookkeeping for complex tensor shapes where dimensions represent grouped logical entities.",
+      "sources": [
+        "C:259-281",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "id": "tensors_s10:ubd41c17e30c42a83"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While rearrange is efficient as a view, it requires explicit knowledge of dimension splits (e.g., 8 must be 2x4). Incorrect split assumptions lead to logical errors, though the underlying memory remains unchanged.",
+      "sources": [
+        "C:259-281",
+        "P:c0708,c0709,c0710,c0711",
+        "P:c0710,c0711,c0712,c0713"
+      ],
+      "id": "tensors_s10:uf2b8700d21b5fb1a"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A 3x8 tensor is split into 3x2x4. A weight matrix of shape 4x4 transforms the `hidden1` dimension. The result is flattened back to 3x8, demonstrating how operations target specific logical components within a flat vector.",
+      "sources": [
+        "C:259-281",
+        "P:c0698,c0699,c0700,c0701",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "id": "tensors_s10:u7a31e0e1c316e74e"
+    }
+  ]
+}

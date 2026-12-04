@@ -1,0 +1,64 @@
+{
+  "input_hash": "d5a41a8a5248186ab00af3f0a30bdb3c98ac0c54ca181a87c7ff9abf9096b170",
+  "units_hash": "da3b883b53d1c8a463e81954c335e32574a7113e9b576d5e72f6497d2ef8222f",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A tensor is a data structure of any rank, where the shape is a list defining dimensions along each axis. Rank 1 is a vector, rank 2 is a matrix, and higher ranks represent multi-dimensional arrays.",
+      "sources": [
+        "C:47-68",
+        "P:c0500,c0501,c0502,c0503",
+        "P:c0502,c0503,c0504,c0505",
+        "P:c0506,c0507,c0508,c0509"
+      ],
+      "id": "tensors_s02:u18807f245ae3c790"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Slicing extracts sub-tensors via indexing (e.g., x[1][0][2]). These operations create views that reference underlying data without copying, meaning modifications to the view affect the original tensor.",
+      "sources": [
+        "C:47-68",
+        "P:c0508,c0509,c0510,c0511",
+        "P:c0712,c0713,c0714,c0715",
+        "L:c0567"
+      ],
+      "id": "tensors_s02:u2a6a846586674eef"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Tensors are typically generated via commands like creating zero-filled arrays rather than manually writing entries. This supports efficient handling of large models with billions of parameters, such as the Deep V3 model.",
+      "sources": [
+        "C:47-68",
+        "P:c0514,c0515,c0516,c0517",
+        "L:c0557",
+        "L:c0572"
+      ],
+      "id": "tensors_s02:u8a1043e07d6972e3"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Using views for slicing avoids data duplication but introduces a risk: mutating a slice inadvertently alters the original tensor, potentially causing subtle bugs if the user does not expect shared memory.",
+      "sources": [
+        "C:47-68",
+        "P:c0712,c0713,c0714,c0715",
+        "L:c0567"
+      ],
+      "id": "tensors_s02:u9ed6104064c28042"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A rank-3 tensor has a shape list of length three, where each element specifies the dimension size along that axis. For instance, a 2x3x4 tensor has two dimensions along the first axis, three along the second, and four along the third.",
+      "sources": [
+        "C:47-68",
+        "P:c0506,c0507,c0508,c0509",
+        "P:c0680,c0681,c0682,c0683"
+      ],
+      "id": "tensors_s02:u86f2c54e907ff32f"
+    }
+  ]
+}

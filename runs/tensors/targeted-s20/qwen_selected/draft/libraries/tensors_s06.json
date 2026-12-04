@@ -1,0 +1,86 @@
+{
+  "input_hash": "fafe7982cd3f8b68044daed8240e7dfeb6e1a37a8ca997f196a34d205242931c",
+  "units_hash": "1d1efa6b80989272ddc33c5078e3722fa14234914672877eeb177f92af785795",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "These operations apply a function to every element, returning a new tensor of identical shape. Code examples include squaring, square roots, and scaling. This design avoids mutating original data, preventing subtle bugs from shared views.",
+      "sources": [
+        "C:142-178",
+        "P:c0566,c0567,c0568,c0569",
+        "P:c0568,c0569,c0570,c0571"
+      ],
+      "generator_heading": "Elementwise Operations",
+      "id": "tensors_s06:u4c759e6ab6cf20d4"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "This operation multiplies two matrices, producing a result where dimensions align (rows of first match columns of second). It is the fundamental building block of deep learning, often implemented via specialized hardware units in GPUs and TPUs.",
+      "sources": [
+        "C:142-178",
+        "P:c0572,c0573,c0574,c0575",
+        "P:c0574,c0575,c0576,c0577"
+      ],
+      "generator_heading": "Matrix Multiplication",
+      "id": "tensors_s06:u840aff43e660f173"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "When multiplying a batched tensor by a smaller matrix, the smaller matrix is applied to every slice of the batch. This generalizes standard matrix multiplication to handle multiple examples simultaneously without explicit loops.",
+      "sources": [
+        "C:142-178",
+        "P:c0588,c0589,c0590,c0591",
+        "P:c0594,c0595,c0596,c0597"
+      ],
+      "generator_heading": "Broadcasting",
+      "id": "tensors_s06:u46b1a2f3fcb709b2"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Tensors often create views of original data; modifying one modifies the other. The design requires caution against mutation unless necessary to avoid unintended side effects and subtle debugging difficulties.",
+      "sources": [
+        "C:142-178",
+        "P:c0566,c0567,c0568,c0569"
+      ],
+      "generator_heading": "Tensor Mutability",
+      "id": "tensors_s06:u31c97dfb95c1a89c"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Matrix multiplication extends to batches by treating the first dimension as a collection of independent matrices. Each slice of the input batch is multiplied by the same weight matrix, generalizing the operation.",
+      "sources": [
+        "C:142-178",
+        "P:c0588,c0589,c0590,c0591"
+      ],
+      "generator_heading": "Batched Operations",
+      "id": "tensors_s06:udc650bd0991be24f"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Elementwise operations like addition or multiplication by a scalar preserve the input tensor's shape. For instance, adding a vector to itself yields a vector of the same length, ensuring dimensional consistency.",
+      "sources": [
+        "C:142-178",
+        "P:c0568,c0569,c0570,c0571"
+      ],
+      "generator_heading": "Shape Invariance",
+      "id": "tensors_s06:u299cd2e0a97bff22"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike general-purpose CPUs, modern accelerators like GPUs and TPUs contain dedicated units for matrix multiplication. This hardware focus makes matrix operations the 'bread and butter' of efficient deep learning computation.",
+      "sources": [
+        "P:c0572,c0573,c0574,c0575",
+        "P:c0574,c0575,c0576,c0577"
+      ],
+      "generator_heading": "Hardware Specialization",
+      "id": "tensors_s06:u06ab3fd454140db1"
+    }
+  ]
+}
