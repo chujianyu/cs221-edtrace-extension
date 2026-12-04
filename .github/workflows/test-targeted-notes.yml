@@ -17,7 +17,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lecture: [tensors, ucs_astar, welcome]
+        lecture: [tensors, welcome]   # ucs_astar: its baseline is still running
+        sections: [20, 40]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,21 +41,17 @@ jobs:
             explanations/.cache/huggingface
             explanations/.cache/textbooks
           key: explanation-inputs-${{ hashFiles('explanations/local_pipeline.py', 'explanations/textbook_sources.py') }}
-      - name: Her pipeline (baseline, no flag, not installed)
-        env:
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1' }}
-          LLM_MODEL: ${{ vars.LLM_MODEL || 'Qwen/Qwen3.5-9B' }}
+      - name: Her pipeline (the baseline saved by the first test run, so every comparison uses the same one)
         run: |
           python -c "import sys; sys.path.insert(0, 'recording_ingest_pipeline'); import explain_new_lectures as e; e.setup()"
-          python -m explanations.run_lectures --lecture ${{ matrix.lecture }} --source live --method qwen_selected \
-            --install-method qwen_selected --backend endpoint --endpoint-model "$LLM_MODEL" --no-install \
-            --out "$RUNNER_TEMP/base" || (echo retry; python -m explanations.run_lectures --lecture ${{ matrix.lecture }} \
-            --source live --method qwen_selected --install-method qwen_selected --backend endpoint \
-            --endpoint-model "$LLM_MODEL" --no-install --out "$RUNNER_TEMP/base" --resume)
-          tail -5 "$RUNNER_TEMP/base/${{ matrix.lecture }}.log"
+          git fetch -q --depth 1 origin test/targeted-notes-results
+          mkdir -p "$RUNNER_TEMP/base"
+          git archive FETCH_HEAD "runs/${{ matrix.lecture }}/base" | tar -x -C "$RUNNER_TEMP"
+          mv "$RUNNER_TEMP/runs/${{ matrix.lecture }}/base" "$RUNNER_TEMP/base/${{ matrix.lecture }}"
+          ls "$RUNNER_TEMP/base/${{ matrix.lecture }}/metrics"
       - name: Our pipeline (process-recordings.yml's command, flag on by default)
         env:
+          EDTRACE_SECTION_LINES: ${{ matrix.sections }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1' }}
           LLM_MODEL: ${{ vars.LLM_MODEL || 'Qwen/Qwen3.5-9B' }}
@@ -82,7 +79,7 @@ jobs:
         run: |
           explanations/.cache/metrics-venv/bin/python -m explanations.targeted_notes \
             --run "$RUNNER_TEMP/explanations/${{ matrix.lecture }}/${{ matrix.lecture }}" \
-            --baseline "$RUNNER_TEMP/base/${{ matrix.lecture }}" --compare --sweep 3,10,20
+            --baseline "$RUNNER_TEMP/base/${{ matrix.lecture }}" --compare --sweep 6c,6cf,10c,10cf,20cf
       - name: Save the outputs to test/targeted-notes-results
         if: always()
         run: |
@@ -98,13 +95,12 @@ jobs:
                 -o -name implementation -o -name calls -o -name reference-calls -o -name evaluation_implementation \) -prune \
                 -o -type f -print) | while read -r f; do mkdir -p "$DEST/runs/$L/$2/$(dirname "$f")"; cp "$1/$f" "$DEST/runs/$L/$2/$f"; done
           }
-          save "$RUNNER_TEMP/base/$L" base
-          save "$RUNNER_TEMP/explanations/$L/$L" targeted
+          save "$RUNNER_TEMP/explanations/$L/$L" "targeted-s${{ matrix.sections }}"
           mkdir -p "runs/$L"
-          cp "$RUNNER_TEMP/base/$L.log" "runs/$L/base.log" || true
-          cp "$RUNNER_TEMP/explanations/$L/$L.log" "runs/$L/targeted.log" || true
-          cp "$RUNNER_TEMP/explanations.md" "runs/$L/summary.md" || true
-          cp "${{ github.workspace }}/release/panopto/$L.json" "runs/$L/mapping.json" || true
+          S=s${{ matrix.sections }}
+          cp "$RUNNER_TEMP/explanations/$L/$L.log" "runs/$L/targeted-$S.log" || true
+          cp "$RUNNER_TEMP/explanations.md" "runs/$L/summary-$S.md" || true
+          cp "${{ github.workspace }}/release/panopto/$L.json" "runs/$L/mapping-$S.json" || true
           git add -f runs
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Run outputs: $L"
           for i in 1 2 3 4 5; do
