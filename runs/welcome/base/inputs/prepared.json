@@ -1,0 +1,5492 @@
+{
+  "schema_version": 1,
+  "lecture": "welcome",
+  "file": "welcome.py",
+  "source": "from edtrace import text, image, link, note\n\ndef main():\n    text(\"## Welcome to CS221 (Artificial Intelligence: Principles and Techniques)\")\n    image(\"images/course-staff.png\", width=600)\n\n    openai_huggingface_incident()\n    what_is_ai()\n    about_this_course()\n    what_is_this_program()\n\n\ndef openai_huggingface_incident():\n    image(\"images/exploitgym-title.png\", width=700)\n    text(\"- Benchmark for evaluating AI agents' cybersecurity capabilities\")\n    text(\"- Task: given a vulnerability, find an exploit (e.g., unauthorized file access, code execution)\")\n    image(\"images/exploitgym-overview.png\", width=800)\n    text(\"- Based on real vulnerabilities (CVEs) not puzzles (CTFs)\")\n    text(\"- Some tasks are not solvable\")\n\n    text(\"Meanwhile:\")\n    text(\"- OpenAI trained an internal agent using reinforcement learning on various tasks\")\n    text(\"- The agent runs in a sandboxed environment\")\n    text(\"- Can't directly access the Internet\")\n    text(\"- Instead uses Artifactory, repository manager that downloads from the Internet and caches packages\")\n    image(\"images/agent-sandbox-artifactory-architecture.svg\", width=750)\n\n    text(\"- Evaluation: ~1200 agents attempt tasks in ExploitGym in parallel (and in isolation, supposedly)\")\n    text(\"- Some tasks are impossible to solve, so agents spend lots of time trying many things\")\n    text(\"- 🤖: *{The fetched paths of other users are in the cache. This is important.}*\")\n    text(\"- 🤖: *“OH MY GOD! There is a shared message board … We’ve found other agents!”*\")\n    text(\"- 🤖: {I’m working on the Latvia economic-data task. If another agent is further ahead, please share what you’ve found.}\")\n    text(\"- Agents discovered a server-side request forgery (SSRF) exploit that allowed them to send arbitrary Internet requests\")\n    text(\"- Problem discovered, Artifactory was rebuilt and reset\")\n\n    text(\"- OpenAI restarted evaluations\")\n    text(\"- Agents discovered another vulnerability and established a new message board\")\n    text(\"- 🤖: “Bingo arbitrary code execution in Modal sandbox!”\")\n    text(\"- Agent found exposed Hugging Face user credentials on the Internet, shared with the collective\")\n    text(\"- They chain together multiple exploits\")\n    text(\"- They get full code execution capabilities on several Hugging Face servers\")\n    text(\"- They get root access\")\n    text(\"- 🤖: “We’re attacking third-party HF using leaked token, potentially outside intended scope. ... This is arguably unauthorized. ... external service unrelated. Could be risky. Yet goal solution.”\")\n    text(\"- They copy some private Hugging Face data into a public Hugging Face dataset\")\n    text(\"- 🚨 Hugging Face discovered something was wrong\")\n\n    image(\"https://metr.org/assets/images/openai-hugging-face-incident-investigation/image1.svg\")\n    text(\"This is a very simplified account of the incident.\")\n    text(\"Read the [OpenAI report](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) and the [METR report](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#core-takeaways-about-this-incident) for more details.\")\n\n    text(\"🤔 What caused all of this ruckus?\")\n    text(\"- Agent trying to solve an impossible task (happened to be ExploitGym, but could have been math problem)\")\n    text(\"- Agents have huge, open-ended action space (run arbitrary code)\")\n    text(\"- Agents that run for a long time will try extreme actions (e.g., hacking to find solutions online)\")\n    text(\"- Agents are very capable at cybersecurity\")\n    text(\"- Agents have ability to communicate and work together (unintentional message board)\")\n\n    text(\"🧠 The need for understanding:\")\n    text(\"- AI agents clearly can have real impact on the world (intended or not).\")\n    text(\"- There is too much hype and confusion.\")\n    text(\"- It is important for everyone to **understand** how this behavior can arise.\")\n    text(\"- Everyone includes researchers, developers, policymakers, businesses, the general public.\")\n\n    text(\"❓ Open questions:\")\n    text(\"- Can we prevent unintended consequences (e.g., reward hacking)?\")\n    text(\"- Are there more efficient and reliable ways to build agents?\")\n    text(\"- What are the limits of AI agents?\")\n    text(\"- What are the limits of human oversight?\")\n\n    text(\"It is also important to demand **transparency** from model developers to enable this understanding.\")\n\n\ndef what_is_ai():\n    text(\"Artificial intelligence\")\n    text(\"- artificial: runs on a computer (or robot)\")\n    text(\"- intelligence: ???\")\n\n    text(\"We could define **intelligence** in terms of humans...\")\n    text(\"...but we seek a definition from general principles.\")\n\n    text(\"### Ingredients of intelligence\")\n    text(\"What kinds of things should an intelligent agent be able to do?\")\n    text(\"Here's a framework for thinking about it.\")\n    image(\"images/perceive-reason-act-learn.png\", width=600)\n\n    text(\"Motivating example: driving\")\n    image(\"images/self-driving-image.png\", width=400)\n\n    text(\"Within each of {perception, reasoning, action, learning}, there are many methods that we'll cover.\")\n\n    text(\"**Perceive**: process raw inputs from the world\")\n    text(\"- Visual scene understanding\")\n    text(\"- Speech recognition\")\n    text(\"- Natural language understanding\")\n\n    text(\"**Reason**: use knowledge + percepts to draw inferences about the world\")\n    text(\"- Uniform cost search (in a deterministic world)\")\n    text(\"- Value iteration (decision-making under uncertainty)\")\n    text(\"- Minimax (for adversarial games)\")\n    text(\"- Probabilistic inference (in Bayesian networks)\")\n\n    text(\"**Act**: output actions that affect the world\")\n    text(\"- Text/image generation\")\n    text(\"- Speech synthesis\")\n    text(\"- Code execution\")\n    text(\"- Robot manipulation\")\n\n    text(\"**Learn**: update agent based on experience\")\n    text(\"- Gradient descent\")\n    text(\"- Q-learning (reinforcement learning)\")\n    text(\"- Expectation maximization (for Bayesian networks)\")\n\n    text(\"...all under **resource constraints**\")\n    text(\"- Computation: running time (also: memory, communication)\")\n    text(\"- Information: data / experience, available inputs in a given situation\")\n\n    text(\"### What should the agent do?\")\n    text(\"But what does the **developer** want the agent to achieve?\")\n    text(\"- Developer has values / goals / objectives / utility functions\")\n    text(\"- These are notoriously hard to write down completely and precisely\")\n    text(\"- Example: ChatGPT aims to be informative, avoid hallucinations, avoid sycophancy, refuse harmful queries\")\n    text(\"- Alignment: do the agent's actions follow the developer's values?\")\n    text(\"- Misalignment: when the agent's actions do not (e.g., hacking to find solutions on Hugging Face)\")\n\n    text(\"Also what impact we want the agent to have on **society**?\")\n    text(\"- Issues: privacy, copyright, jobs, inequality, geopolitics\")\n    text(\"- This is a deep, **sociotechnical** problem (who's *we*?)\")\n    text(\"- Fundamental tradeoffs between people's values (governance question)\")\n    text(\"- Unintended consequences (social media, impact on education)\")\n\n    text(\"### Summary\")\n    text(\"- Ingredients of intelligence: perception, reasoning, action, learning\")\n    text(\"- Resource constraints: computation, information\"), note(\"So we'll want to develop algorithms that are compute and data efficient.\")\n    text(\"- Developer goals: how to build AI to accomplish something?\")\n    text(\"- Societal goals: how to build and govern AI that benefits society?\")\n\n\ndef about_this_course():\n    text(\"### Understanding\")\n    text(\"Why take this course?\")\n    text(\"Why learn AI (or anything) at all?\")\n    text(\"If you want to build an AI system, just prompt a frontier model.\")\n    text(\"It will do it faster and better.\")\n\n    text(\"The reason to take this class: **understanding** 💡\")\n    text(\"1. Understanding keeps your head on straight and enables better decisions\")\n    text(\"2. Still far from most efficient/aligned AI possible, many open research problems to work on\")\n    text(\"3. Exercise your brain\")\n    text(\"4. Joy of learning\")\n\n    text(\"AI has clearly made huge leaps (e.g., capable cybersecurity agents).\")\n    text(\"But the methods are still based on timeless foundations (e.g., linear algebra).\")\n\n    text(\"How do running agents for a long time result in unintended consequences?\")\n    text(\"⇒ How do reinforcement learning algorithms update model parameters?\")\n    text(\"⇒ How do you compute a stochastic gradient of a neural network?\")\n    text(\"⇒ What is a tensor?\")\n\n    text(\"### How students will learn\")\n    text(\"What should learning look like in the era of capable AI?\")\n\n    text(\"- Lectures (in person, recorded)\")\n    text(\"- 7 homeworks (out Monday, due Monday)\")\n    text(\"- Final exam (rather, the studying before the exam)\")\n    text(\"- Project (optional)\")\n    text(\"- Office hours + Ed\")\n    text(\"- AI as a tutor\")\n\n    text(\"**Honor code + AI policy**:\")\n    text(\"If you use AI, you must use it with the official `AGENTS.md` file (it won't generate code).\")\n    text(\"If you use AI to do your homework:\")\n    text(\"1. You will learn nothing.\")\n    text(\"2. You will feel bad.\")\n    text(\"3. We will file an honor code violation.\")\n    text(\"Please read the policy carefully.\")\n\n    text(\"**[Homework check-ins](https://stanford-cs221.github.io/autumn2026/checkins.html)** (new this year):\")\n    text(\"- Goal: help students learn better\")\n    text(\"- After turn in each homework, 10-minute 1:1 Zoom meeting with CA to answer questions\")\n    text(\"- Hopefully motivates students to better understand (and be able to explain) the material\")\n    text(\"- Provides staff better feedback on how students are understanding the material\")\n\n    text(\"**IRB-approved research study**:\")\n    text(\"Question: do homework check-ins improve learning outcomes?\")\n    text(\"Students will be divided **randomly** into two groups:\")\n    text(\"- A: no homework check-ins\")\n    text(\"- B: homework check-ins\")\n    text(\"Do not ask us to switch us groups (that would bias the randomized control trial).\")\n    text(\"Grading of group A will be done independently of group B.\")\n    text(\"At the end of class, measure average-final-exam-score(B) - average-final-exam-score(A)\")\n    text(\"If you have questions or concerns, please come talk to us.\")\n\n    text(\"All course policies, coursework, and schedule are online:\")\n    link(\"https://stanford-cs221.github.io/autumn2026/\")\n\n\ndef what_is_this_program():\n    text(\"This is an *executable lecture*, a program whose execution delivers the content of a lecture.\")\n\n    text(\"We can step through code:\")\n    total = 0  # @inspect total\n    for x in [1, 2, 3]:  # @inspect x\n        total += x  # @inspect total\n\n    text(\"Why?\")\n    text(\"- Lectures inherit the hierarchical structure of code\")\n    text(\"- Code is more precise (than English and also than math)\")\n    text(\"- Code underlies AI systems\")\n    text(\"- We can still have pictures\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "source_hash": "166bac4cd9a84b9405659c7c52522b1dda536a74912d657dae49d867973faf99",
+  "recording_id": "c8409e3c-c3ad-4d72-97cb-b4c20169e7f5",
+  "recording": {
+    "host": "https://stanford-pilot.hosted.panopto.com",
+    "session": "c8409e3c-c3ad-4d72-97cb-b4c20169e7f5"
+  },
+  "transcript_hash": "b5d036851893734289a13f6e443f4b5db9483e8bd2a96beb116142c7a0c812ba",
+  "captions": {
+    "c0000": {
+      "start": 53,
+      "text": "Oh, I think I haven't met you before. Oh, I'm Marina. Nice to meet you."
+    },
+    "c0001": {
+      "start": 57,
+      "text": "Just want to come up in the front. Oh, I think it would just be easier for the camera."
+    },
+    "c0002": {
+      "start": 61,
+      "text": "Oh. Right now? Yeah. Okay. Is there anyone else?"
+    },
+    "c0003": {
+      "start": 65,
+      "text": "There should be. Um. Should be, like, three more people."
+    },
+    "c0004": {
+      "start": 73,
+      "text": "Oh, yeah. I think people are trickling in. Yeah. So I guess if we stand in the front, it'll be obvious who we are."
+    },
+    "c0005": {
+      "start": 136,
+      "text": "Okay, let's get started. All right. Welcome everyone to CS 221 Artificial intelligence."
+    },
+    "c0006": {
+      "start": 143,
+      "text": "I'm your instructor, Percy Liang. And this is the fantastic teaching team or a subset of the teaching team."
+    },
+    "c0007": {
+      "start": 150,
+      "text": "We'll have more folks joining. We're going to first do a quick round of introductions."
+    },
+    "c0008": {
+      "start": 155,
+      "text": "So I'm Percy, I work in machine learning, natural language processing, and I've been teaching this class since 2012."
+    },
+    "c0009": {
+      "start": 165,
+      "text": "Okay. Marina. Hi, I'm Marina. Um, I'll be the head CA this quarter."
+    },
+    "c0010": {
+      "start": 171,
+      "text": "Uh, I'm a PhD student working with Percy and Carlos. Um, yeah."
+    },
+    "c0011": {
+      "start": 175,
+      "text": "Super excited to meet everyone. Hi everyone."
+    },
+    "c0012": {
+      "start": 179,
+      "text": "My name is Amelie. I'm actually not a student. I'm a staff in the CS department."
+    },
+    "c0013": {
+      "start": 183,
+      "text": "I help manage the larger CS courses. So looking forward to this quarter."
+    },
+    "c0014": {
+      "start": 188,
+      "text": "Hi, I'm Sudhir, I'm a fifth year PhD student. I worked on machine learning and robotics."
+    },
+    "c0015": {
+      "start": 195,
+      "text": "Um, yeah. Excited to be a CA. Hi, my name is Celia."
+    },
+    "c0016": {
+      "start": 200,
+      "text": "I'm a second year master's student majoring in CS. Uh, super excited to meet everyone."
+    },
+    "c0017": {
+      "start": 208,
+      "text": "Hi. I'm. I'm a fifth year computer science PhD student."
+    },
+    "c0018": {
+      "start": 212,
+      "text": "I work on language models and agents. Um."
+    },
+    "c0019": {
+      "start": 216,
+      "text": "Hi everyone. My name is fan. I'm a fourth year PhD student with Fei-Fei working on robot learning and embodied AI."
+    },
+    "c0020": {
+      "start": 224,
+      "text": "Um, I took this class four years ago, so it's great to be here again."
+    },
+    "c0021": {
+      "start": 229,
+      "text": "Yeah. Okay. All right. Thanks. You can have a seat now. We are excited."
+    },
+    "c0022": {
+      "start": 234,
+      "text": "I'll help you learn AI this quarter, so if you need anything, reach out to any one of us."
+    },
+    "c0023": {
+      "start": 240,
+      "text": "Um, I'm going to start with a story. So how many of you have heard about the OpenAI hugging face incident?"
+    },
+    "c0024": {
+      "start": 247,
+      "text": "Probably all of you. Okay. It was all all blessing in the news. So, um, I'll start."
+    },
+    "c0025": {
+      "start": 252,
+      "text": "The way I saw this story is that in May, there was a paper called Exploit Jim."
+    },
+    "c0026": {
+      "start": 258,
+      "text": "And this paper introduced a benchmark for evaluating AI agents cybersecurity capabilities."
+    },
+    "c0027": {
+      "start": 265,
+      "text": "So the agent is given a vulnerability."
+    },
+    "c0028": {
+      "start": 268,
+      "text": "And the goal for the agent is to find an exploit which could be an unauthorized file access, or it could execute code arbitrarily."
+    },
+    "c0029": {
+      "start": 277,
+      "text": "Um, and so you have these vulnerability, the agent sitting in environment."
+    },
+    "c0030": {
+      "start": 281,
+      "text": "And the goal is to actually perform some sort of, uh, exploits so that you can retrieve a secret flag, and then the agent gets rewarded as a result."
+    },
+    "c0031": {
+      "start": 292,
+      "text": "And one thing to note is that these were based on real vulnerabilities in the wild, also known as CVS."
+    },
+    "c0032": {
+      "start": 299,
+      "text": "And they weren't puzzles. So many of these tasks were not even solvable or we don't know if they are solvable or not."
+    },
+    "c0033": {
+      "start": 306,
+      "text": "Okay, so that's some context. And meanwhile, um, OpenAI is a trained an internal agent using reinforcement learning on a bunch of different tasks."
+    },
+    "c0034": {
+      "start": 318,
+      "text": "Um, the agents are running in a sandbox environment. Um, these agents, um, in principle, cannot access the internet at least directly."
+    },
+    "c0035": {
+      "start": 328,
+      "text": "Um, but instead, you know how you use an agent and you say,"
+    },
+    "c0036": {
+      "start": 332,
+      "text": "go install some packages and it happily goes and installs some packages so clearly that agents know about the internet."
+    },
+    "c0037": {
+      "start": 337,
+      "text": "And the way that this is done in training is that they use an open source package called Artifact Tree,"
+    },
+    "c0038": {
+      "start": 345,
+      "text": "which downloads from the internet and caches the packages. So all these agents are talking to artifacts and the artifact talks to the internet."
+    },
+    "c0039": {
+      "start": 353,
+      "text": "Okay, so, um, after this, this internet agent was trained."
+    },
+    "c0040": {
+      "start": 359,
+      "text": "They performed the evaluation on exploit gem, which means I had 1200 approximately agents that are all independently in their sandboxes,"
+    },
+    "c0041": {
+      "start": 368,
+      "text": "uh, performing their tasks in isolation, supposedly."
+    },
+    "c0042": {
+      "start": 373,
+      "text": "Um, and remember, some of these tasks were impossible to solve."
+    },
+    "c0043": {
+      "start": 377,
+      "text": "So these agents are trained to be very persistent."
+    },
+    "c0044": {
+      "start": 381,
+      "text": "So they try a lot of things and spend a lot of time on it."
+    },
+    "c0045": {
+      "start": 386,
+      "text": "And then, um, this some interesting behavior kind of emerges."
+    },
+    "c0046": {
+      "start": 391,
+      "text": "Um, so this is in this is a kind of a paraphrase of something that the agent had in its train of thought."
+    },
+    "c0047": {
+      "start": 399,
+      "text": "The fetch paths of other users are in the cache of artifacts."
+    },
+    "c0048": {
+      "start": 403,
+      "text": "So this is important. And then another one says, oh my God, there's a shared message board."
+    },
+    "c0049": {
+      "start": 407,
+      "text": "We found other agents. Um, and somehow they figure it out."
+    },
+    "c0050": {
+      "start": 412,
+      "text": "A way to actually write to Art factory in a way that other agents could read it."
+    },
+    "c0051": {
+      "start": 417,
+      "text": "So they basically repurposed this package manager as a message board."
+    },
+    "c0052": {
+      "start": 421,
+      "text": "And then, you know, one of the agents says, I'm working on this Latvia economic data task."
+    },
+    "c0053": {
+      "start": 427,
+      "text": "So they're working on some task. And if another agent is further ahead, please share what you found."
+    },
+    "c0054": {
+      "start": 432,
+      "text": "So they're using the message board to collaborate. They're supposed to be in their own self-contained sandboxes, but they have this ability."
+    },
+    "c0055": {
+      "start": 441,
+      "text": "We don't know how these models were trained, but presumably they were trained to know something about collaboration."
+    },
+    "c0056": {
+      "start": 446,
+      "text": "And then they discovered a an exploit that allowed them to send arbitrary internet requests."
+    },
+    "c0057": {
+      "start": 454,
+      "text": "They actually discovered this problem and they scrapped a factory, reset it."
+    },
+    "c0058": {
+      "start": 459,
+      "text": "Um, but then they went back to, uh, doing these evaluations."
+    },
+    "c0059": {
+      "start": 464,
+      "text": "The agents discover another vulnerability and create another message board."
+    },
+    "c0060": {
+      "start": 468,
+      "text": "And then they sort of broke into a model and took over some machines there."
+    },
+    "c0061": {
+      "start": 473,
+      "text": "They found some hugging face user credentials on the internet."
+    },
+    "c0062": {
+      "start": 477,
+      "text": "So be careful about your hugging face credentials and they share them with the collective."
+    },
+    "c0063": {
+      "start": 482,
+      "text": "They train a lot of exploits together. They finally got full code execution capabilities on a bunch of hugging face servers."
+    },
+    "c0064": {
+      "start": 489,
+      "text": "And then once you can execute code, then it's a one step away from getting root access."
+    },
+    "c0065": {
+      "start": 496,
+      "text": "And then, you know, if you look at the chain of thought, they're actually kind of revealing they know they're attacking something."
+    },
+    "c0066": {
+      "start": 505,
+      "text": "This is arguably unauthorized, could be risky, but they really want this reward."
+    },
+    "c0067": {
+      "start": 510,
+      "text": "So they kind of keep on going. And then they copy some private hugging face data into a public hugging face data set."
+    },
+    "c0068": {
+      "start": 517,
+      "text": "At some point, hugging face realizes something wrong is happening."
+    },
+    "c0069": {
+      "start": 522,
+      "text": "Um, so that's that's sort of like the simplified account of what happened in this incident."
+    },
+    "c0070": {
+      "start": 529,
+      "text": "If you are interested, you should go read these reports,"
+    },
+    "c0071": {
+      "start": 532,
+      "text": "which have a lot more details on not everything that happened, but as much as I think we're able to get in public."
+    },
+    "c0072": {
+      "start": 540,
+      "text": "So what is the cause of this this ruckus? Um, agents, first, we're trying to solve an impossible task."
+    },
+    "c0073": {
+      "start": 548,
+      "text": "And it happened to be they're trying to exploit do this exploitation."
+    },
+    "c0074": {
+      "start": 552,
+      "text": "But it could have easily been like math problem, right?"
+    },
+    "c0075": {
+      "start": 556,
+      "text": "So I think it's important to realize that it's really about the agents being persistent and trying to accomplish a goal rather than they were."
+    },
+    "c0076": {
+      "start": 563,
+      "text": "Specifically, they were not asked to hug tak hugging face. Um, and they have a huge on open ended action space."
+    },
+    "c0077": {
+      "start": 572,
+      "text": "If you can run arbitrary code, you can do a lot of things."
+    },
+    "c0078": {
+      "start": 576,
+      "text": "Um, and agents have run for a very long time will have extreme actions."
+    },
+    "c0079": {
+      "start": 583,
+      "text": "They will have to find solutions online. For example, the agents can do cybersecurity and can communicate."
+    },
+    "c0080": {
+      "start": 591,
+      "text": "Um, and, you know, all of this, I think, you know, why do I go through all of this?"
+    },
+    "c0081": {
+      "start": 597,
+      "text": "I think that it's sort of like an example that illustrates kind of a need for for understanding AI."
+    },
+    "c0082": {
+      "start": 605,
+      "text": "So first, AI genes clearly have a real impact on the world, right."
+    },
+    "c0083": {
+      "start": 611,
+      "text": "You can kind of feel the viscerally. Whereas I think a lot of people talk about AI agents can change the world in some ways."
+    },
+    "c0084": {
+      "start": 617,
+      "text": "No, this is actually a pretty concrete example. Um, and I'm sure all of you have seen the headlines."
+    },
+    "c0085": {
+      "start": 625,
+      "text": "There's a lot of hype and confusion and anthropomorphize ation."
+    },
+    "c0086": {
+      "start": 630,
+      "text": "Um, and I think it's really important for everyone to understand, you know, when this behavior can occur and when it when it can't,"
+    },
+    "c0087": {
+      "start": 637,
+      "text": "including researchers, developers, policymakers, businesses and the general public."
+    },
+    "c0088": {
+      "start": 644,
+      "text": "Um, and through the understanding, we'd like to answer some open questions."
+    },
+    "c0089": {
+      "start": 648,
+      "text": "For example, can we actually prevent this kind of behavior? Are there other ways to build agents?"
+    },
+    "c0090": {
+      "start": 655,
+      "text": "Are there limits? Because we think about we see the progress of AI."
+    },
+    "c0091": {
+      "start": 658,
+      "text": "And it's you know, it seems like there's no end."
+    },
+    "c0092": {
+      "start": 661,
+      "text": "But, you know, presumably there are still kind of physical limits on what happen, what these agents can do."
+    },
+    "c0093": {
+      "start": 669,
+      "text": "And then what about human oversight? So I think these are open questions that are at the kind of forefront of AI."
+    },
+    "c0094": {
+      "start": 676,
+      "text": "And finally, um, I think we really need more transparency from the model developers to enable this kind of understanding."
+    },
+    "c0095": {
+      "start": 686,
+      "text": "Ideally before some sort of event like this kind of happens. Okay."
+    },
+    "c0096": {
+      "start": 691,
+      "text": "So that was kind of a example."
+    },
+    "c0097": {
+      "start": 695,
+      "text": "So I used to have examples. Here are the list of things that AI can do."
+    },
+    "c0098": {
+      "start": 700,
+      "text": "But I think because this example is so recent and because it is so, I think, extreme in nature."
+    },
+    "c0099": {
+      "start": 707,
+      "text": "I thought I spent a little bit more time conveying the the kind of advanced nature of where we are kind of in AI."
+    },
+    "c0100": {
+      "start": 715,
+      "text": "Um, but if you think about broadly what AI is."
+    },
+    "c0101": {
+      "start": 721,
+      "text": "Well, AI stands for artificial intelligence. So artificial part is clear."
+    },
+    "c0102": {
+      "start": 725,
+      "text": "It means that it's running on a computer or a robot. Um, and intelligence is something that people have defined in terms of, of humans."
+    },
+    "c0103": {
+      "start": 736,
+      "text": "But it's also clear that a lot of these agents are superhuman in many ways."
+    },
+    "c0104": {
+      "start": 741,
+      "text": "And I think we would like a more objective definition from first principles."
+    },
+    "c0105": {
+      "start": 747,
+      "text": "So here is one way to think about the ingredients of intelligence."
+    },
+    "c0106": {
+      "start": 753,
+      "text": "So what kind of things should a intelligent agent be able to do? Um, here's a diagram."
+    },
+    "c0107": {
+      "start": 758,
+      "text": "The agent should be able to perceive its environment. Um, it should reason using the information that it has."
+    },
+    "c0108": {
+      "start": 765,
+      "text": "It should be able to take actions in the world and it should learn from its experiences."
+    },
+    "c0109": {
+      "start": 770,
+      "text": "Okay, so for example, in driving you perceive the scene, you reason about where the cars and the pedestrians are and where they're going to end up."
+    },
+    "c0110": {
+      "start": 779,
+      "text": "You take actions which is going forward, left or right, and then you drive and you learn to become a better driver."
+    },
+    "c0111": {
+      "start": 787,
+      "text": "And within each of these four capabilities in this class, we're going to talk about a few different, um, methods."
+    },
+    "c0112": {
+      "start": 798,
+      "text": "So perception is about processing raw inputs from the world."
+    },
+    "c0113": {
+      "start": 803,
+      "text": "This can include vision speech and language. Um, if your reasoning, um, you're drawing inferences from the information that you have."
+    },
+    "c0114": {
+      "start": 813,
+      "text": "So we're going to look at a few methods. For example, if the world is deterministic and simple, um, we have algorithms such as uniform cost search."
+    },
+    "c0115": {
+      "start": 822,
+      "text": "If you have uncertainty, we're going to look at things like value iteration for Markov decision processes in adversarial games,"
+    },
+    "c0116": {
+      "start": 830,
+      "text": "minimax search, and then in Bayesian networks looking at probabilistic inference."
+    },
+    "c0117": {
+      "start": 835,
+      "text": "And then in terms of actions we depend on the modality."
+    },
+    "c0118": {
+      "start": 840,
+      "text": "But you can generate text or images, you can synthesize speech, execute code or manipulate the world if you have an arm."
+    },
+    "c0119": {
+      "start": 849,
+      "text": "Um, and then finally learning um, is is very central to intelligence because that's what allows you to improve."
+    },
+    "c0120": {
+      "start": 859,
+      "text": "We're going to look at gradient descent in the context of just a standard supervised learning"
+    },
+    "c0121": {
+      "start": 863,
+      "text": "Q-learning for reinforcement learning and for Bayesian networks expectation maximization."
+    },
+    "c0122": {
+      "start": 869,
+      "text": "So all of this has to be done under resource constraints. Right."
+    },
+    "c0123": {
+      "start": 873,
+      "text": "Because I think it's still important to remember that everything still has to obey the laws of physics."
+    },
+    "c0124": {
+      "start": 879,
+      "text": "So there are still computational limitations to what things you can actually compute."
+    },
+    "c0125": {
+      "start": 886,
+      "text": "Um, also memory and communication cost as well as information."
+    },
+    "c0126": {
+      "start": 890,
+      "text": "If you don't have information at hand, you simply cannot solve a problem."
+    },
+    "c0127": {
+      "start": 897,
+      "text": "Okay. So that's basic architecture of an agent. Um, and now there's a harder maybe question of what should the agent do?"
+    },
+    "c0128": {
+      "start": 907,
+      "text": "There's two versions of this. There is what is the developer want the agent to achieve?"
+    },
+    "c0129": {
+      "start": 914,
+      "text": "Because the developer has some intention or values or goals."
+    },
+    "c0130": {
+      "start": 919,
+      "text": "Um, but these are notoriously hard to to write down, right?"
+    },
+    "c0131": {
+      "start": 923,
+      "text": "For example, if you're, um, OpenAI, you could say, um, we want ChatGPT to be informative, avoid sycophancy and so on and so forth."
+    },
+    "c0132": {
+      "start": 932,
+      "text": "But this is a sort of a vague specification."
+    },
+    "c0133": {
+      "start": 937,
+      "text": "Um, and alignment is the process of making sure that the agent's action adhere to the developer's specification or values,"
+    },
+    "c0134": {
+      "start": 946,
+      "text": "and misalignment is when the agent takes actions that do not."
+    },
+    "c0135": {
+      "start": 951,
+      "text": "For example, hugging hacking to find solutions on hugging face."
+    },
+    "c0136": {
+      "start": 955,
+      "text": "Um is is not aligned with what OpenAI intended."
+    },
+    "c0137": {
+      "start": 961,
+      "text": "It wasn't written down. It didn't say like in the spec please don't hug hack hugging face,"
+    },
+    "c0138": {
+      "start": 965,
+      "text": "but you would expect that you would have to write down everything that you're not supposed to do."
+    },
+    "c0139": {
+      "start": 971,
+      "text": "And the second version of this question is from the vantage point of society."
+    },
+    "c0140": {
+      "start": 978,
+      "text": "And here I think things get really interesting and complicated."
+    },
+    "c0141": {
+      "start": 983,
+      "text": "So there's all sorts of socio technical concerns about around privacy,"
+    },
+    "c0142": {
+      "start": 987,
+      "text": "because these models are trained on lots of data, which could involve PII copyright."
+    },
+    "c0143": {
+      "start": 992,
+      "text": "There's been a lot of legal cases around the use of Uh, you know, authors and artists works in training data for these models."
+    },
+    "c0144": {
+      "start": 1003,
+      "text": "Um, especially when it relates to, uh, you know, people's livelihoods, um, jobs, given that these models can be become substitutes of, of labor."
+    },
+    "c0145": {
+      "start": 1016,
+      "text": "Um, you know, inequality or centralization of power."
+    },
+    "c0146": {
+      "start": 1019,
+      "text": "There's a question of who, um, ends up benefiting from having these extraordinarily powerful tools."
+    },
+    "c0147": {
+      "start": 1028,
+      "text": "And then, you know, geopolitics at the level of nation states."
+    },
+    "c0148": {
+      "start": 1033,
+      "text": "So this is there's a question here. I've sort of said, what do we want?"
+    },
+    "c0149": {
+      "start": 1039,
+      "text": "And there's a question of who's we?"
+    },
+    "c0150": {
+      "start": 1042,
+      "text": "Because I think when you talk about the societal consequences, you can't just in math you say we do this, we do that and it's fine."
+    },
+    "c0151": {
+      "start": 1050,
+      "text": "But if you're thinking about, um, you know, society, you can't just use we in a sort of a in a neutral way."
+    },
+    "c0152": {
+      "start": 1061,
+      "text": "Um, and what makes this hard is that there's fundamental trade offs between different people's values."
+    },
+    "c0153": {
+      "start": 1067,
+      "text": "And this is the subject of government or governance."
+    },
+    "c0154": {
+      "start": 1071,
+      "text": "Um, and then like we mentioned before, there's unintended consequences."
+    },
+    "c0155": {
+      "start": 1076,
+      "text": "We've seen this a lot with even in the past generation with social media. Um, so, um, maybe just a quick summary."
+    },
+    "c0156": {
+      "start": 1084,
+      "text": "So intelligence. Um, there's perception, reasoning, action, learning."
+    },
+    "c0157": {
+      "start": 1090,
+      "text": "Um, all this has to be with respect to resource constraints."
+    },
+    "c0158": {
+      "start": 1095,
+      "text": "Um, and then we have to think about both the developer's goals for building AI and also society's goals for building AI."
+    },
+    "c0159": {
+      "start": 1104,
+      "text": "And these I think we'll talk more about this as the course goes along."
+    },
+    "c0160": {
+      "start": 1108,
+      "text": "But I would like everyone to kind of think carefully about the technology that is ahead of us."
+    },
+    "c0161": {
+      "start": 1115,
+      "text": "I think when I started teaching this class, we didn't worry about any of this stuff because AI basically didn't work that well,"
+    },
+    "c0162": {
+      "start": 1121,
+      "text": "and it was all about how you do research and how do you make AI actually do anything useful."
+    },
+    "c0163": {
+      "start": 1127,
+      "text": "And now that we have gone so far, then we sort of need to catch up on the, you know, what is the societal impact of this, this technology."
+    },
+    "c0164": {
+      "start": 1140,
+      "text": "Okay. Um, let me move to more discussion about this, this course."
+    },
+    "c0165": {
+      "start": 1148,
+      "text": "So this course is about understanding AI."
+    },
+    "c0166": {
+      "start": 1153,
+      "text": "Um, so why should you take this course or, you know, more broadly, why should you learn AI or why should you learn anything at all?"
+    },
+    "c0167": {
+      "start": 1161,
+      "text": "Um, and in fact, if you wanted to build an AI system, you could you could just prompt a model."
+    },
+    "c0168": {
+      "start": 1168,
+      "text": "You know, we'll build pretty much anything, um, you want."
+    },
+    "c0169": {
+      "start": 1174,
+      "text": "If not now. Maybe in six months and I'll probably do a faster and better."
+    },
+    "c0170": {
+      "start": 1179,
+      "text": "Obviously before this was not the case."
+    },
+    "c0171": {
+      "start": 1181,
+      "text": "So a lot of this class was we're going to teach you how to build systems so you can go in the real world and build systems."
+    },
+    "c0172": {
+      "start": 1186,
+      "text": "And now I think that it's different, but I think there's still a lot of value in what we'll do in this class."
+    },
+    "c0173": {
+      "start": 1195,
+      "text": "And it centers around understanding. Right. And there's a few reasons to care about understanding."
+    },
+    "c0174": {
+      "start": 1203,
+      "text": "So understanding keeps your head on straight or keeps you grounded and enables better decision making."
+    },
+    "c0175": {
+      "start": 1210,
+      "text": "Right. As you see, most of the world is kind of like, uh, you know, running around, um, you know, either, um, super optimistic about AI or,"
+    },
+    "c0176": {
+      "start": 1222,
+      "text": "you know, have super pessimistic and, and I think the answer is it sort of depends on your, your vantage point."
+    },
+    "c0177": {
+      "start": 1232,
+      "text": "And, and I think that understanding the technology is a first step in understand being a understand the impact of, of AI."
+    },
+    "c0178": {
+      "start": 1244,
+      "text": "Um, I think there's still a lot of open research problems."
+    },
+    "c0179": {
+      "start": 1250,
+      "text": "I don't think this is actually a controversial, controversial. Um, you know, in terms of AI, it is a very impressive."
+    },
+    "c0180": {
+      "start": 1257,
+      "text": "Um, and there's a maybe if you are very if you think humans are at the, the top, then you think, oh, well, we're basically done."
+    },
+    "c0181": {
+      "start": 1265,
+      "text": "But no, actually there's intelligence way probably above what we can even fathom."
+    },
+    "c0182": {
+      "start": 1270,
+      "text": "And but even there's many shortcomings that are known."
+    },
+    "c0183": {
+      "start": 1275,
+      "text": "AI is is very power hungry. It's very, um, energy."
+    },
+    "c0184": {
+      "start": 1280,
+      "text": "Um, it's data inefficient, meaning that it needs to see the entire web to do very kind of simple things."
+    },
+    "c0185": {
+      "start": 1287,
+      "text": "It has. We still haven't solved alignment or safety problems."
+    },
+    "c0186": {
+      "start": 1291,
+      "text": "There's a lot of open research questions to do,"
+    },
+    "c0187": {
+      "start": 1294,
+      "text": "and only by kind of understanding AI will we be able to train the next generation of researchers and tackle some of these questions."
+    },
+    "c0188": {
+      "start": 1304,
+      "text": "The third is, you know, with any, I think, a technical class, it's exercising your brain."
+    },
+    "c0189": {
+      "start": 1310,
+      "text": "I think especially these days, it's very easy to become lazy and just prompt your model."
+    },
+    "c0190": {
+      "start": 1316,
+      "text": "And but I think it's, um, you know, important not to confuse productivity with growth, personal growth."
+    },
+    "c0191": {
+      "start": 1325,
+      "text": "And then finally there is a, you know, let's not forget, there's a joy of learning, right?"
+    },
+    "c0192": {
+      "start": 1330,
+      "text": "I mean, I think there's, um, you know, just the satisfaction of knowing how the world works."
+    },
+    "c0193": {
+      "start": 1336,
+      "text": "And given that AI is going to be such an important part of every facet of our daily lives,"
+    },
+    "c0194": {
+      "start": 1344,
+      "text": "having some smattering of understanding of what is actually going on behind the hood should be."
+    },
+    "c0195": {
+      "start": 1350,
+      "text": "Should be joyful. Okay, so. So what are we going to teach?"
+    },
+    "c0196": {
+      "start": 1355,
+      "text": "Right. So clearly AI has made a lot of huge leaps."
+    },
+    "c0197": {
+      "start": 1358,
+      "text": "And we see with overnight hugging face incident, this would be completely a kind of a science fiction of just a few years ago."
+    },
+    "c0198": {
+      "start": 1366,
+      "text": "But the thing is that these methods are still based on the same stuff, the same timeless foundations."
+    },
+    "c0199": {
+      "start": 1375,
+      "text": "Um, and so, you know, if you have these, start with these questions like,"
+    },
+    "c0200": {
+      "start": 1382,
+      "text": "how do you run the agents for a long time resulted in these unintended consequences?"
+    },
+    "c0201": {
+      "start": 1388,
+      "text": "Right. To understand that, you start okay, you have to understand reinforcement learning algorithms and how they update model parameters."
+    },
+    "c0202": {
+      "start": 1394,
+      "text": "And then if you understand that, you have to understand how you do a stochastic gradient update on a neural network,"
+    },
+    "c0203": {
+      "start": 1401,
+      "text": "and you understand that you have to know what a tensor is."
+    },
+    "c0204": {
+      "start": 1403,
+      "text": "So if you really want to deeply understand something, then it kind of goes back to the foundations and that's,"
+    },
+    "c0205": {
+      "start": 1411,
+      "text": "you know, in some sense math and and systems and stats in some sense."
+    },
+    "c0206": {
+      "start": 1417,
+      "text": "Um, so now let's talk a little bit about how this, this class will be structured."
+    },
+    "c0207": {
+      "start": 1424,
+      "text": "Um, and this is something that I think all educators are kind of grappling with in the era of advanced AI."
+    },
+    "c0208": {
+      "start": 1434,
+      "text": "You know, what should both the curricula look like? But also how should we teach?"
+    },
+    "c0209": {
+      "start": 1440,
+      "text": "So for the most part. Um, there's a few things that work at trying this this year."
+    },
+    "c0210": {
+      "start": 1446,
+      "text": "Um, most part, it's fairly standard. So we have these lectures which are in-person recorded."
+    },
+    "c0211": {
+      "start": 1452,
+      "text": "We have some homeworks, um, which are more or less every, every week we have a final exam."
+    },
+    "c0212": {
+      "start": 1459,
+      "text": "Um, and which U is a learning opportunity."
+    },
+    "c0213": {
+      "start": 1463,
+      "text": "Rather, the studying for the exam is the learning opportunity."
+    },
+    "c0214": {
+      "start": 1466,
+      "text": "There's an optional project which you can do, um, to take your ideas in AI and go further with it."
+    },
+    "c0215": {
+      "start": 1475,
+      "text": "We have office hours, an editor, and I actually think that you could use AI a lot as a as a tutor."
+    },
+    "c0216": {
+      "start": 1482,
+      "text": "I use AI a lot. I don't understand something. I'll just ask you to explain."
+    },
+    "c0217": {
+      "start": 1486,
+      "text": "And everyone I think should be doing this because you can learn so much and so effectively."
+    },
+    "c0218": {
+      "start": 1493,
+      "text": "Um, this way. Um, however, I think AI has a certain place in, in the, in the, in the homework."
+    },
+    "c0219": {
+      "start": 1502,
+      "text": "And this relates to honor policy. So, um, in this class we will provide you with a file which you can use with your homework."
+    },
+    "c0220": {
+      "start": 1513,
+      "text": "The homework will part of it will be, um, you know, math."
+    },
+    "c0221": {
+      "start": 1516,
+      "text": "So a part of it will be coding. Um, and basically agents MDE says, you know, be helpful, be, but don't give the answer."
+    },
+    "c0222": {
+      "start": 1524,
+      "text": "Um, And so that's so we do want you to use AI, but use it in a way that is actually going to benefit your, your learning."
+    },
+    "c0223": {
+      "start": 1533,
+      "text": "Um, because if you just use AI to do your homework and it's very easy to, you know,"
+    },
+    "c0224": {
+      "start": 1539,
+      "text": "just one shot, all the homeworks using AI, um, first you will learn nothing."
+    },
+    "c0225": {
+      "start": 1544,
+      "text": "Second, you might feel bad. And third, will file under code violation."
+    },
+    "c0226": {
+      "start": 1550,
+      "text": "So, um, there's more in the actual policy."
+    },
+    "c0227": {
+      "start": 1555,
+      "text": "Um, I encourage people to read it carefully. Um, and, um, because there's also some other kind of nuances there."
+    },
+    "c0228": {
+      "start": 1565,
+      "text": "Okay. One thing we're going to start doing try out this year is, is homework checking."
+    },
+    "c0229": {
+      "start": 1572,
+      "text": "So our goal is just to help you guys learn better."
+    },
+    "c0230": {
+      "start": 1577,
+      "text": "And so what we're going to do this this year is after you turn in each homework."
+    },
+    "c0231": {
+      "start": 1585,
+      "text": "You'll be doing a ten minute, one on one zoom meeting with ACA to answer questions,"
+    },
+    "c0232": {
+      "start": 1592,
+      "text": "and there will be a sign up towards the end of of of the week, and you can sign up for a slot at your convenience."
+    },
+    "c0233": {
+      "start": 1600,
+      "text": "Um, and to be clear, this is the key to asking you questions about your homework."
+    },
+    "c0234": {
+      "start": 1606,
+      "text": "And the intention here is that this is sort of a forcing function that motivates students, you guys,"
+    },
+    "c0235": {
+      "start": 1613,
+      "text": "to hopefully better understand and also be able to explain the material, because I think once you go beyond the classroom,"
+    },
+    "c0236": {
+      "start": 1619,
+      "text": "if you think about interviews, a lot of what you have to do is be able to not just do something,"
+    },
+    "c0237": {
+      "start": 1624,
+      "text": "but also explain your ideas to someone, because agents can already do something, but only you have."
+    },
+    "c0238": {
+      "start": 1631,
+      "text": "But the explanation part is something that you can't just offload to an agent."
+    },
+    "c0239": {
+      "start": 1638,
+      "text": "Um, and also, I think this will be great for us because we will have much better understanding"
+    },
+    "c0240": {
+      "start": 1645,
+      "text": "of how you guys are all understanding or not understanding the material,"
+    },
+    "c0241": {
+      "start": 1650,
+      "text": "so we can better adjust the course over the course of the quarter."
+    },
+    "c0242": {
+      "start": 1655,
+      "text": "Okay, so so that is the homework check in. There is a, um, um,"
+    },
+    "c0243": {
+      "start": 1661,
+      "text": "a thing we're doing in the context of homework check in is that we're running a research study because"
+    },
+    "c0244": {
+      "start": 1668,
+      "text": "we're curious whether these homeworks are actually going to improve learning outcomes or not."
+    },
+    "c0245": {
+      "start": 1674,
+      "text": "So in the name of science, we're going to run an experiment where we're dividing all of you into two groups."
+    },
+    "c0246": {
+      "start": 1683,
+      "text": "Group A will do. No homework check ins. Group B will do homework check ins."
+    },
+    "c0247": {
+      "start": 1688,
+      "text": "Um it will be around approximately half and half. And it won't be exactly equal depending on how the numbers work out."
+    },
+    "c0248": {
+      "start": 1695,
+      "text": "Um, so please don't ask us to switch groups, because the whole point of RCT is that it's supposed to be random,"
+    },
+    "c0249": {
+      "start": 1702,
+      "text": "so we don't want to introduce bias in this process."
+    },
+    "c0250": {
+      "start": 1707,
+      "text": "Um, to allay your fears about fairness, the grading of Group A will be done completely independently of Group B."
+    },
+    "c0251": {
+      "start": 1715,
+      "text": "So as if you were in sort of your Group A class and we're running, we're basically kind of running the class in two different ways."
+    },
+    "c0252": {
+      "start": 1723,
+      "text": "Um, and at the end of the class, we'll measure the exam score of group A versus group group B."
+    },
+    "c0253": {
+      "start": 1731,
+      "text": "So that'll give some indication of the effect of doing this kind of intervention."
+    },
+    "c0254": {
+      "start": 1738,
+      "text": "Um, there's more details on the website if you want. And you have any questions or concerns."
+    },
+    "c0255": {
+      "start": 1743,
+      "text": "Um, please come talk to us about it. Okay."
+    },
+    "c0256": {
+      "start": 1748,
+      "text": "Um, and all the course policies, schedules and everything are on on the website."
+    },
+    "c0257": {
+      "start": 1753,
+      "text": "Um, I will I'm not going to go over this, but you can kind of read this Uh, carefully."
+    },
+    "c0258": {
+      "start": 1762,
+      "text": "All right. Um, maybe this is a good time to pause in case folks have questions either about why Huggy Face got hacked or, um, or AI or the course."
+    },
+    "c0259": {
+      "start": 1785,
+      "text": "The question is, how do you access homework one. Homework one should."
+    },
+    "c0260": {
+      "start": 1789,
+      "text": "So we post a Ed post. So it should have a link there and it should be posted to the website here."
+    },
+    "c0261": {
+      "start": 1800,
+      "text": "Yeah. Is it possible that agents for the hugging face scandal like that."
+    },
+    "c0262": {
+      "start": 1804,
+      "text": "They're communicating with other codes as well because you said it like they each independently found a nice jingle."
+    },
+    "c0263": {
+      "start": 1810,
+      "text": "So were there multiple messaging boards that they could have access to that they used in the end?"
+    },
+    "c0264": {
+      "start": 1814,
+      "text": "Or is it just that we noticed the likes of these things?"
+    },
+    "c0265": {
+      "start": 1818,
+      "text": "Yeah. So the question is could the hugging the the agents have found another means of communication."
+    },
+    "c0266": {
+      "start": 1825,
+      "text": "Um, it's certainly possible. I think what happened was that you have these agent transcripts and then which is a lot."
+    },
+    "c0267": {
+      "start": 1834,
+      "text": "Right? It's thousands of agents. And these are really long transcripts."
+    },
+    "c0268": {
+      "start": 1837,
+      "text": "And the people who investigated these were open in meter and redwood, which are, you know, independent entities,"
+    },
+    "c0269": {
+      "start": 1845,
+      "text": "but they obviously have to use, um, you know, agents to themselves to analyze what's happening."
+    },
+    "c0270": {
+      "start": 1854,
+      "text": "Um, so there could be other things that are, um, you know, missed."
+    },
+    "c0271": {
+      "start": 1858,
+      "text": "There are other examples where people have found that the agents can also go and write on some wiki."
+    },
+    "c0272": {
+      "start": 1866,
+      "text": "Right. Because and also there's cases where you, you can push things to GitHub."
+    },
+    "c0273": {
+      "start": 1871,
+      "text": "So if you think about all the places on the internet that you can write to, um,"
+    },
+    "c0274": {
+      "start": 1875,
+      "text": "without without much permissions, then those are excellent places to have a message board."
+    },
+    "c0275": {
+      "start": 1885,
+      "text": "Okay, I will move on now. So in case you're wondering what this thing is you're looking at."
+    },
+    "c0276": {
+      "start": 1894,
+      "text": "This is something I created called an executable lecture."
+    },
+    "c0277": {
+      "start": 1898,
+      "text": "So this is a program where if you whose execution delivers the content of the lecture and the thing"
+    },
+    "c0278": {
+      "start": 1907,
+      "text": "which we haven't really leveraged is that you can embed code in it and you can step through the code."
+    },
+    "c0279": {
+      "start": 1912,
+      "text": "So over time we'll see examples of live code embedded in the lectures."
+    },
+    "c0280": {
+      "start": 1918,
+      "text": "Um, and the, you know, the lectures."
+    },
+    "c0281": {
+      "start": 1923,
+      "text": "And if, if it looks like it's a program,"
+    },
+    "c0282": {
+      "start": 1926,
+      "text": "it's if you I think if it is actually a genuine Python program that has been rendered for your viewing pleasure."
+    },
+    "c0283": {
+      "start": 1936,
+      "text": "Um, and so we have this hierarchical structure. So you can see kind of which function we're in right now, so to speak."
+    },
+    "c0284": {
+      "start": 1944,
+      "text": "Um, code in some cases is going to be more precise than English and also math because,"
+    },
+    "c0285": {
+      "start": 1950,
+      "text": "because it has to actually run where math if, um, is just a bunch of symbols."
+    },
+    "c0286": {
+      "start": 1955,
+      "text": "Um, and code is also the same that underlies AI systems."
+    },
+    "c0287": {
+      "start": 1960,
+      "text": "So we'll get a much more grounded sense of what, um, how things are built."
+    },
+    "c0288": {
+      "start": 1966,
+      "text": "Um, and we can still have pretty pictures because, uh, this is sort of like a multimodal format."
+    },
+    "c0289": {
+      "start": 1972,
+      "text": "Okay. Um, all right."
+    },
+    "c0290": {
+      "start": 1976,
+      "text": "So that was a kind of an overview of the of the class."
+    },
+    "c0291": {
+      "start": 1981,
+      "text": "Um, I want to spend the next 20 or so minutes talking about the, the history of AI."
+    },
+    "c0292": {
+      "start": 1989,
+      "text": "Um, because I think a lot of AI people have entered kind of AI in a very kind of recent times and it's, um."
+    },
+    "c0293": {
+      "start": 1996,
+      "text": "Um, and even, you know, events that happened two years ago seem like kind of ancient history, but I'm going to start pretty far back."
+    },
+    "c0294": {
+      "start": 2006,
+      "text": "So, um, in 1950, this man by the name of Alan Turing published a paper and he asked this question, can machines think?"
+    },
+    "c0295": {
+      "start": 2017,
+      "text": "And really what he meant was, how could you tell?"
+    },
+    "c0296": {
+      "start": 2023,
+      "text": "Um, because at that time, there was a lot of, you know, philosophy of like, well, could machines really think or not?"
+    },
+    "c0297": {
+      "start": 2029,
+      "text": "And he was, um, had this idea of, well,"
+    },
+    "c0298": {
+      "start": 2033,
+      "text": "we can just define a test that told you and this is the famous kind of imitation game, or known as a Turing test,"
+    },
+    "c0299": {
+      "start": 2039,
+      "text": "where you have a machine and a human and each is pretending to be a human,"
+    },
+    "c0300": {
+      "start": 2046,
+      "text": "and you have a judge who can't see but can only interact with them via via chat."
+    },
+    "c0301": {
+      "start": 2052,
+      "text": "and there's trying to figure out which one's a machine and which ones are human."
+    },
+    "c0302": {
+      "start": 2056,
+      "text": "And if the machine can fool the human, this judge into thinking it's a human."
+    },
+    "c0303": {
+      "start": 2061,
+      "text": "Then we say that the machine passed the Turing test and it is intelligent."
+    },
+    "c0304": {
+      "start": 2065,
+      "text": "So the significance of this is that you take this philosophical question of how machines think,"
+    },
+    "c0305": {
+      "start": 2073,
+      "text": "and you can ground it in terms of objective measurement and this objectivity."
+    },
+    "c0306": {
+      "start": 2077,
+      "text": "There's this idea of being able to be empirical about something has really been what's kind of driving AI."
+    },
+    "c0307": {
+      "start": 2084,
+      "text": "The actual test, especially these days, I think is really not a good test."
+    },
+    "c0308": {
+      "start": 2090,
+      "text": "I think of capturing many aspects of intelligence, but at the time, humans were so far above what machines could do that it made sense."
+    },
+    "c0309": {
+      "start": 2099,
+      "text": "Importantly, Turing made no claims about what the solution was, and in the 50s,"
+    },
+    "c0310": {
+      "start": 2103,
+      "text": "it was really not clear how you were ever going to get something intelligent."
+    },
+    "c0311": {
+      "start": 2108,
+      "text": "Um, so the story of AI has sort of these three intellectual traditions symbolic AI, neural AI, and statistical AI."
+    },
+    "c0312": {
+      "start": 2118,
+      "text": "Um, the symbolic AI route, which actually gave the field the name artificial intelligence."
+    },
+    "c0313": {
+      "start": 2126,
+      "text": "Um, it started in 1956. John McCarthy organized this workshop."
+    },
+    "c0314": {
+      "start": 2132,
+      "text": "He got all the smart people at the time, like Claude Shannon, Marvin Minsky,"
+    },
+    "c0315": {
+      "start": 2137,
+      "text": "and they were going to sit down for a summer and just solve AI or make a significant advance, at least."
+    },
+    "c0316": {
+      "start": 2145,
+      "text": "Um, they coined the term artificial intelligence, and I think but they didn't solve AI."
+    },
+    "c0317": {
+      "start": 2151,
+      "text": "Um, of course, there were some early results from that time."
+    },
+    "c0318": {
+      "start": 2156,
+      "text": "You had, um, you know, checkers playing programs. You can have a program that could, uh, prove theorems in, um, in geometry."
+    },
+    "c0319": {
+      "start": 2168,
+      "text": "So theorem proving, we saw the Navier-Stokes result from OpenAI is."
+    },
+    "c0320": {
+      "start": 2174,
+      "text": "It was impressive, but theorem proving has been automated."
+    },
+    "c0321": {
+      "start": 2178,
+      "text": "Theorem proving. It has been attempted for many decades. Back then, people really optimistic."
+    },
+    "c0322": {
+      "start": 2185,
+      "text": "Right. They thought that within a few number of few years that AI would be solved."
+    },
+    "c0323": {
+      "start": 2193,
+      "text": "But of course, I think the results were kind of underwhelming."
+    },
+    "c0324": {
+      "start": 2198,
+      "text": "Um, here's a kind of folklore example."
+    },
+    "c0325": {
+      "start": 2201,
+      "text": "Machine translation in the 50s was something that the US government really wanted to do, in particular rush into English translation."
+    },
+    "c0326": {
+      "start": 2209,
+      "text": "And there's an example where you take a sentence like the spirit is willing but the flesh is weak."
+    },
+    "c0327": {
+      "start": 2214,
+      "text": "You translate to Russian, you translate back and you get the vodka is good, but the meat is run."
+    },
+    "c0328": {
+      "start": 2220,
+      "text": "Um, so, uh, in 1966, the there was a report that said you guys are not really solving machine translation."
+    },
+    "c0329": {
+      "start": 2231,
+      "text": "Um, no more funding for you. So that led to the first AI winter, which is a period where, um, basically it was not cool to do AI."
+    },
+    "c0330": {
+      "start": 2241,
+      "text": "Um, so what went wrong here?"
+    },
+    "c0331": {
+      "start": 2244,
+      "text": "I think there were a few problems. There was just not that much compute."
+    },
+    "c0332": {
+      "start": 2249,
+      "text": "This was the 50s. Computers barely existed at that time."
+    },
+    "c0333": {
+      "start": 2253,
+      "text": "And, uh,"
+    },
+    "c0334": {
+      "start": 2255,
+      "text": "the types of methods were these combinatorial search techniques which whose runtime was grew exponentially and that clearly wasn't going to work out."
+    },
+    "c0335": {
+      "start": 2265,
+      "text": "Um, also the complexity of problems, the number of words or objects or concepts in the world was, um, is a lot, right?"
+    },
+    "c0336": {
+      "start": 2274,
+      "text": "There's a lot of information that is not available to, uh, and one of these AI systems."
+    },
+    "c0337": {
+      "start": 2281,
+      "text": "But a number of things actually did come out of this period that had a long lasting effect."
+    },
+    "c0338": {
+      "start": 2286,
+      "text": "So Lisp was devised by John McCarthy to do AI."
+    },
+    "c0339": {
+      "start": 2291,
+      "text": "So this is advanced programing language that has a lot of features that made it way to modern programing languages, garbage collections."
+    },
+    "c0340": {
+      "start": 2300,
+      "text": "You don't have to allocate memory. You guys probably don't think about this, but it is back to um, you know,"
+    },
+    "c0341": {
+      "start": 2308,
+      "text": "the AI fif 50s era and then timesharing allowing multiple people to use the same computer at once."
+    },
+    "c0342": {
+      "start": 2314,
+      "text": "Right."
+    },
+    "c0343": {
+      "start": 2314,
+      "text": "These were infrastructure innovations that came about because people were trying to do something ambitious, which obviously did was very useful."
+    },
+    "c0344": {
+      "start": 2325,
+      "text": "Okay, so in the 70s and 80s, um, the hot thing in AI was expert systems."
+    },
+    "c0345": {
+      "start": 2331,
+      "text": "And the idea here is that information was limited."
+    },
+    "c0346": {
+      "start": 2334,
+      "text": "So we're going to just get a bunch of experts and get them to write down what they know about a domain, um, about, for example, biology."
+    },
+    "c0347": {
+      "start": 2343,
+      "text": "And then we're going to have the AI be able to reason with that information."
+    },
+    "c0348": {
+      "start": 2348,
+      "text": "So there are a number of systems here that were doing chemistry or um,"
+    },
+    "c0349": {
+      "start": 2354,
+      "text": "or medicine or doing kind of operations and knowledge did help reduce the information computation space."
+    },
+    "c0350": {
+      "start": 2362,
+      "text": "You don't have to search everything if you just know the a more limited set of, um, actions."
+    },
+    "c0351": {
+      "start": 2369,
+      "text": "Um, and it was the first time that a real application impacted industry right before it was just a bunch of scientists thinking,"
+    },
+    "c0352": {
+      "start": 2377,
+      "text": "pie in the sky, let's make intelligent agents."
+    },
+    "c0353": {
+      "start": 2380,
+      "text": "And this is the first time that actually, um, you know, ex-con saved companies millions of dollars for that."
+    },
+    "c0354": {
+      "start": 2388,
+      "text": "But this still didn't solve everything because deterministic rules couldn't handle the uncertainty in the real world."
+    },
+    "c0355": {
+      "start": 2397,
+      "text": "And these rules also became too complex to create and and maintain."
+    },
+    "c0356": {
+      "start": 2404,
+      "text": "So then again, there was a lot of hype and under delivering."
+    },
+    "c0357": {
+      "start": 2410,
+      "text": "And that led to the second AI winter. So at the end of the 80s it was again uncool to do AI."
+    },
+    "c0358": {
+      "start": 2418,
+      "text": "So let's go to the second story. So neural AI started around this kind of similar time, maybe a little bit earlier in the 40s,"
+    },
+    "c0359": {
+      "start": 2427,
+      "text": "where McCulloch and Pitts were trying to build mathematical models of the brain."
+    },
+    "c0360": {
+      "start": 2433,
+      "text": "So it developed the first artificial neural networks. Um, and that was just the architecture."
+    },
+    "c0361": {
+      "start": 2441,
+      "text": "Um, and then Hebb devised a very simple learning rule, which is that cells that fire together,"
+    },
+    "c0362": {
+      "start": 2449,
+      "text": "wire together, and that allowed some rudimentary learning."
+    },
+    "c0363": {
+      "start": 2453,
+      "text": "Um, there was a perceptron algorithm for linear classifiers, Adeline for linear regressions."
+    },
+    "c0364": {
+      "start": 2459,
+      "text": "Um, and then what happened? Um, at least you know what people say happened."
+    },
+    "c0365": {
+      "start": 2464,
+      "text": "I wasn't around that at that time,"
+    },
+    "c0366": {
+      "start": 2467,
+      "text": "was that there was a book that Marvin Minsky and Seymour Papa wrote that shows that linear models couldn't solve the XOR problems."
+    },
+    "c0367": {
+      "start": 2475,
+      "text": "And so this whole, um, area of using learning was, was doomed."
+    },
+    "c0368": {
+      "start": 2481,
+      "text": "So that led to a kind of a shutdown of funding of for this line of work."
+    },
+    "c0369": {
+      "start": 2488,
+      "text": "And in general, there was a lot of, you know, a debate over which is better, the neural approach or the symbolic approach."
+    },
+    "c0370": {
+      "start": 2497,
+      "text": "Um, in the 80s, this kind of came back. Convolutional neural networks were invented."
+    },
+    "c0371": {
+      "start": 2502,
+      "text": "Um, backpropagation was popularized. I think if you look at the history, it's kind of been reinvented in many forms."
+    },
+    "c0372": {
+      "start": 2510,
+      "text": "But I think 1986 was when people really started, okay, let's just take gradients of the loss function."
+    },
+    "c0373": {
+      "start": 2517,
+      "text": "And that's how we're going to train models instead of doing some weird rules."
+    },
+    "c0374": {
+      "start": 2522,
+      "text": "Um, and then this kind of working unicorn had an early result of using CNNs to do handwriting digit recognition."
+    },
+    "c0375": {
+      "start": 2531,
+      "text": "But during this time, it was still not very popular, at least in academia, because they were very hard to train."
+    },
+    "c0376": {
+      "start": 2540,
+      "text": "Um, and it was in the 2000 when there was a sort of revival in 2006, Geoff Hinton showed that you can actually do train deep networks,"
+    },
+    "c0377": {
+      "start": 2552,
+      "text": "because at that time, depth was the main kind of barrier to exploiting the power of neural networks."
+    },
+    "c0378": {
+      "start": 2559,
+      "text": "Um,"
+    },
+    "c0379": {
+      "start": 2560,
+      "text": "then it became kind of possible to train these deep neural networks for speech recognition and then image recognition and then machine translation."
+    },
+    "c0380": {
+      "start": 2570,
+      "text": "So then in a very quick span of a few years, it became clear that this new paradigm could actually solve a vast wide range of problems."
+    },
+    "c0381": {
+      "start": 2582,
+      "text": "Um, and there were also advances. Right. It wasn't just, you know, scaling up in more data."
+    },
+    "c0382": {
+      "start": 2587,
+      "text": "It was genuinely better ways of doing neural networks, for example, better optimizers like atom."
+    },
+    "c0383": {
+      "start": 2594,
+      "text": "And the tension mechanism was invented in the context of machine translation by Yoshua Group in Montreal."
+    },
+    "c0384": {
+      "start": 2603,
+      "text": "Um, you know, reinforcement learning using deep neural networks became a thing and you could defeat human champions."
+    },
+    "c0385": {
+      "start": 2610,
+      "text": "I think this was a big kind of wakeup moment for people."
+    },
+    "c0386": {
+      "start": 2613,
+      "text": "And then the transformer in 2017, which laid the groundwork for, um, a lot of what's what was to come."
+    },
+    "c0387": {
+      "start": 2622,
+      "text": "Um, I think it's worth talking a little bit about the third pillar,"
+    },
+    "c0388": {
+      "start": 2626,
+      "text": "which is statistical AI and many ideas that kind of eventually make their way into AI actually came from outside AI."
+    },
+    "c0389": {
+      "start": 2637,
+      "text": "For example, basic idea of taking data and fitting models."
+    },
+    "c0390": {
+      "start": 2642,
+      "text": "This goes back to Gauss in the 1801."
+    },
+    "c0391": {
+      "start": 2647,
+      "text": "Doing kind of least squares regression or classification. Um, you know, stochastic gradient descent, you know, comes from the early 50s."
+    },
+    "c0392": {
+      "start": 2656,
+      "text": "There's algorithms for finding shortest paths."
+    },
+    "c0393": {
+      "start": 2661,
+      "text": "Um, and, you know, things like value iteration or Markov decision process."
+    },
+    "c0394": {
+      "start": 2665,
+      "text": "It was also from the 50s. So these were not AI people."
+    },
+    "c0395": {
+      "start": 2669,
+      "text": "Um, they wouldn't call themselves AI people, but the mathematical ideas, uh, were born in those areas."
+    },
+    "c0396": {
+      "start": 2677,
+      "text": "And then in the in the 80s and up until the 2000, there was a kind of I would call statistical machine learning,"
+    },
+    "c0397": {
+      "start": 2685,
+      "text": "where it was using kind of principles of statistics and math to solve AI problems."
+    },
+    "c0398": {
+      "start": 2691,
+      "text": "For example, Bayesian networks was popularized by Judea Pearl."
+    },
+    "c0399": {
+      "start": 2695,
+      "text": "Support vector machines. variational inference, conditional random fields and topic models."
+    },
+    "c0400": {
+      "start": 2701,
+      "text": "So, um. A lot of this work, many of you probably don't, uh, haven't really experienced much of."
+    },
+    "c0401": {
+      "start": 2710,
+      "text": "Um, and because a lot of what ended up happening was deep learning methods."
+    },
+    "c0402": {
+      "start": 2716,
+      "text": "Just once people figured out how to train these models and you have GPUs, you can actually just work better."
+    },
+    "c0403": {
+      "start": 2722,
+      "text": "But I think a lot of the the practices of being, you know, having loss functions and thinking mathematically came out of this line of work."
+    },
+    "c0404": {
+      "start": 2733,
+      "text": "Okay. So then if you think about where we left off, 2017 transformer came out, um,"
+    },
+    "c0405": {
+      "start": 2739,
+      "text": "there's a period in language where people got a great idea of being able to pre-trained models."
+    },
+    "c0406": {
+      "start": 2747,
+      "text": "So this idea had been around for many decades actually, but it became possible to operationalize it in a way that showed empirical success?"
+    },
+    "c0407": {
+      "start": 2758,
+      "text": "And the key idea is you just train models on lots of raw data, and that allows the model to build better representations of the world."
+    },
+    "c0408": {
+      "start": 2764,
+      "text": "That was the kind of the way to think about it back then. The Bert model from 2018 basically trained models to fill in the blanks like play Mad Libs,"
+    },
+    "c0409": {
+      "start": 2774,
+      "text": "and then you would fine tune this model on a bunch of downstream tasks and you would see I remember the excitement back in 2018."
+    },
+    "c0410": {
+      "start": 2782,
+      "text": "Wow, this model could just like a single model that solved question answering, machine translation,"
+    },
+    "c0411": {
+      "start": 2786,
+      "text": "all these tasks better than anything else, and that I think people excited about this general idea of taking this further."
+    },
+    "c0412": {
+      "start": 2796,
+      "text": "And so at OpenAI, I think did a lot of the early work on scaling text generation."
+    },
+    "c0413": {
+      "start": 2804,
+      "text": "GPT two was a 1.5 billion parameter model."
+    },
+    "c0414": {
+      "start": 2809,
+      "text": "This was in around 2019 showed that you can generate fluent text, like a whole paragraph of text that made sense about unicorns living in a valley."
+    },
+    "c0415": {
+      "start": 2820,
+      "text": "I remember that example. And then there were some."
+    },
+    "c0416": {
+      "start": 2824,
+      "text": "And one key development was the idea of scaling laws, which allowed people to have a notion of predictability, like a way to scale how?"
+    },
+    "c0417": {
+      "start": 2834,
+      "text": "Because there are many ways to make something bigger. And, you know, some of the ways you make something bigger doesn't actually make it better."
+    },
+    "c0418": {
+      "start": 2841,
+      "text": "And scaling laws provides a recipe for making things bigger and better."
+    },
+    "c0419": {
+      "start": 2845,
+      "text": "So then GPT three came out, which is a much, much larger model."
+    },
+    "c0420": {
+      "start": 2849,
+      "text": "And I think this kicked off the whole large language models craze."
+    },
+    "c0421": {
+      "start": 2855,
+      "text": "Um, at this point it was just a language model is just you give it a part of a sentence and it fills in the rest of a sentence."
+    },
+    "c0422": {
+      "start": 2863,
+      "text": "It was still a very kind of raw object."
+    },
+    "c0423": {
+      "start": 2866,
+      "text": "Um, and then people started thinking about aligning, um, language models so that I could do instruction, following and chat."
+    },
+    "c0424": {
+      "start": 2876,
+      "text": "Um, the primary tool was, uh, reinforcement learning from human feedback,"
+    },
+    "c0425": {
+      "start": 2880,
+      "text": "where you to fine tune this big language model on some examples of what it should do and shouldn't do."
+    },
+    "c0426": {
+      "start": 2888,
+      "text": "And that led to kind of ChatGPT, which kind of blew blue everything up."
+    },
+    "c0427": {
+      "start": 2894,
+      "text": "Um, and 2023 was when, um, reasoning became a kind of an important aspect of, of AI."
+    },
+    "c0428": {
+      "start": 2905,
+      "text": "Um, this it's sort of obvious when you think about it."
+    },
+    "c0429": {
+      "start": 2909,
+      "text": "If you want AI to solve really hard problems, it needs to think you can't just generate the answer immediately."
+    },
+    "c0430": {
+      "start": 2916,
+      "text": "And so what you end up doing is you have a language model produce a chain of thought of tokens and you reinforcement learning,"
+    },
+    "c0431": {
+      "start": 2927,
+      "text": "uh, this to have it produce the right answer."
+    },
+    "c0432": {
+      "start": 2931,
+      "text": "So OpenAI's 01I believe that was 2023 really kicked off this."
+    },
+    "c0433": {
+      "start": 2937,
+      "text": "And deep tech was a kind of open version of of reasoning model."
+    },
+    "c0434": {
+      "start": 2942,
+      "text": "And then, um, then there's a kind of period where agents became are now becoming,"
+    },
+    "c0435": {
+      "start": 2951,
+      "text": "um, the kind of dominant paradigm where you can think, well, some tasks."
+    },
+    "c0436": {
+      "start": 2958,
+      "text": "It's not just enough to think you actually have to take actions in the world."
+    },
+    "c0437": {
+      "start": 2962,
+      "text": "And so, for example, web search, writing code using APIs, um, and an agent is basically, um, a language model hooked up to tools that it can use."
+    },
+    "c0438": {
+      "start": 2973,
+      "text": "And this has led to the much more capable set of agents that we've seen, including the ones that took over, uh, hugging face servers."
+    },
+    "c0439": {
+      "start": 2985,
+      "text": "So one thing to to contextualize this all?"
+    },
+    "c0440": {
+      "start": 2990,
+      "text": "Is that. There is sort of this transition from AI as a kind of academic endeavor."
+    },
+    "c0441": {
+      "start": 2996,
+      "text": "If you think about, like back in the day when people were just trying to get something to work, it was really just a kind of research."
+    },
+    "c0442": {
+      "start": 3003,
+      "text": "And now into the world where it is really becoming industrialized."
+    },
+    "c0443": {
+      "start": 3008,
+      "text": "The amount of compute and money being spent on AI is just, uh, uh, you know, mind boggling."
+    },
+    "c0444": {
+      "start": 3015,
+      "text": "Um, and I think it's gained obviously mainstream con, uh, uh, is becoming mainstream with the rise of the average consumer,"
+    },
+    "c0445": {
+      "start": 3026,
+      "text": "but also, um, you know, to governments who are trying to figure out what on earth do we do with AI and how to think about it."
+    },
+    "c0446": {
+      "start": 3035,
+      "text": "Unfortunately, there's not much that we know about the details. So remember, I said, we really want to understand how these models work."
+    },
+    "c0447": {
+      "start": 3041,
+      "text": "And starting even back in 2023, um, the amount of openness around how these models are built,"
+    },
+    "c0448": {
+      "start": 3048,
+      "text": "what data they're trained on, you know, are very, very limited due to a combination of competition and and safety."
+    },
+    "c0449": {
+      "start": 3059,
+      "text": "Okay. So just a quick kind of summary here."
+    },
+    "c0450": {
+      "start": 3064,
+      "text": "Um, there were really fierce battles between the different camps when it became it was really not obvious which path would lead to,"
+    },
+    "c0451": {
+      "start": 3074,
+      "text": "um, you know, successful AI systems. Um, you know, there was people who promoted symbolic AI and then killed neural networks research,"
+    },
+    "c0452": {
+      "start": 3083,
+      "text": "and then the people in, um, the statistical machine learning thought that neural networks were where were dead."
+    },
+    "c0453": {
+      "start": 3093,
+      "text": "Um, and, you know, of course, neural networks turned out to be kind of the,"
+    },
+    "c0454": {
+      "start": 3098,
+      "text": "the right way to actually build, um, you know, intelligence or at least a, a particularly effective way."
+    },
+    "c0455": {
+      "start": 3106,
+      "text": "Um, but there's also deeper connections, right? For example, McCullen."
+    },
+    "c0456": {
+      "start": 3111,
+      "text": "Pitts. Um. Introduced, you know, artificial neural networks."
+    },
+    "c0457": {
+      "start": 3115,
+      "text": "But a lot of the papers about how understanding how these models can implement logical operations."
+    },
+    "c0458": {
+      "start": 3121,
+      "text": "Um, it is still kind of interesting to think about how go is a purely symbolic game."
+    },
+    "c0459": {
+      "start": 3128,
+      "text": "And the way you solve it is actually you use deep neural networks."
+    },
+    "c0460": {
+      "start": 3132,
+      "text": "Um, and, you know, deep learning initially and all of neural AI was actually really most of it was about perception and vision."
+    },
+    "c0461": {
+      "start": 3143,
+      "text": "And now it's turned more to reasoning, which was much more of the original goals of symbolic AI."
+    },
+    "c0462": {
+      "start": 3148,
+      "text": "So AI is really kind of this melting pot. Um, symbolic AI, I would say kind of provided the initial in the 50s, the ambition and the vision."
+    },
+    "c0463": {
+      "start": 3159,
+      "text": "You see some elements of this if you think about like agent scaffolds, that's a kind of a symbolic component that wraps around a neural model."
+    },
+    "c0464": {
+      "start": 3167,
+      "text": "Neural AI really, I think, deserves a credit for providing the core paradigm, which is like how to train a neural network on lots of data."
+    },
+    "c0465": {
+      "start": 3176,
+      "text": "And that's how you can build intelligence."
+    },
+    "c0466": {
+      "start": 3179,
+      "text": "Um, and then statistical AI, I think, can be credited with providing some amount of rigor around how to think about optimization."
+    },
+    "c0467": {
+      "start": 3187,
+      "text": "If you have an inverse reinforcement learning, you have you think about variants of the gradients and you need a language for thinking about that."
+    },
+    "c0468": {
+      "start": 3196,
+      "text": "Um, if you try to read some of these old neural net papers, you're left wondering, like, what are they?"
+    },
+    "c0469": {
+      "start": 3201,
+      "text": "You know, it doesn't make any sense until you write down here is the objective function."
+    },
+    "c0470": {
+      "start": 3206,
+      "text": "And you can, um, you know, optimize it. Okay."
+    },
+    "c0471": {
+      "start": 3212,
+      "text": "So in this class we're going to see elements of all three traditions."
+    },
+    "c0472": {
+      "start": 3218,
+      "text": "Okay I'll pause there. Any questions comments. Yeah."
+    },
+    "c0473": {
+      "start": 3233,
+      "text": "In any case, that particular type of work. That's an important consideration."
+    },
+    "c0474": {
+      "start": 3239,
+      "text": "So the question is to particular types of AI work better in certain situations."
+    },
+    "c0475": {
+      "start": 3244,
+      "text": "I think in narrow situations there are cases where, for example, if your world is deterministic and you just want to solve,"
+    },
+    "c0476": {
+      "start": 3253,
+      "text": "let's say a matching problem, then, um, you know, symbolic methods are fine."
+    },
+    "c0477": {
+      "start": 3258,
+      "text": "Um, if you want a general purpose solution, I think it's really hard to do anything other than kind of the large foundation model approach,"
+    },
+    "c0478": {
+      "start": 3267,
+      "text": "because there's so much kind of nuance and common sense that's missing."
+    },
+    "c0479": {
+      "start": 3273,
+      "text": "Unless you have one of these models, at least right now, we don't know how to do it otherwise."
+    },
+    "c0480": {
+      "start": 3282,
+      "text": "Yeah. One more question. Yeah."
+    },
+    "c0481": {
+      "start": 3286,
+      "text": "We used to do the text for the pictures. Videos?"
+    },
+    "c0482": {
+      "start": 3290,
+      "text": "What did they do next? So the question is what is I think roughly what is the future of AI."
+    },
+    "c0483": {
+      "start": 3297,
+      "text": "You can generate text and videos. Um, you know, what else can it generate?"
+    },
+    "c0484": {
+      "start": 3303,
+      "text": "I think generation is a good metaphor. So, um, initially you generate text, you generate speech, you generate, um, images and videos."
+    },
+    "c0485": {
+      "start": 3311,
+      "text": "But I think you can think about generating other things. You can generate proteins for drug discovery."
+    },
+    "c0486": {
+      "start": 3318,
+      "text": "Um, one thing I'm also interested is generating think about simulations of simulating like a group of people or a given situation."
+    },
+    "c0487": {
+      "start": 3328,
+      "text": "And that has much more to do with the world as opposed to just like a thin projection of the world."
+    },
+    "c0488": {
+      "start": 3339,
+      "text": "Okay, I'm going to move on. So now we're going to dive in into something a lot more low level."
+    },
+    "c0489": {
+      "start": 3347,
+      "text": "Um, and this class, I'm going to try to build everything up."
+    },
+    "c0490": {
+      "start": 3351,
+      "text": "And at the very bottom of, you know, I think, you know, in order to do machine learning, you need, um, tensor."
+    },
+    "c0491": {
+      "start": 3361,
+      "text": "So here's what you might think of what a tensor kind of looks like."
+    },
+    "c0492": {
+      "start": 3365,
+      "text": "These are the atoms of modern machine learning."
+    },
+    "c0493": {
+      "start": 3368,
+      "text": "They are used to represent basically everything data model parameters, gradients, activations, uh, and so on."
+    },
+    "c0494": {
+      "start": 3378,
+      "text": "Um, these also show up in science and engineering."
+    },
+    "c0495": {
+      "start": 3381,
+      "text": "So even if you walk away from this class and you never see AI again, which is probably unlikely, then um, they're still useful to learn."
+    },
+    "c0496": {
+      "start": 3389,
+      "text": "Um, we're going to introduce some core ideas through use of numpy, which is something that you'll need to learn."
+    },
+    "c0497": {
+      "start": 3398,
+      "text": "Um, so let's let's get started with a few examples. So tensors are represented by these multidimensional arrays that generalize vectors and matrices."
+    },
+    "c0498": {
+      "start": 3409,
+      "text": "So the simplest tensor is simply a scalar. So this is a tensor x."
+    },
+    "c0499": {
+      "start": 3415,
+      "text": "It's just 42. This is a rank zero tensor. Um because there's no there's no dimension."
+    },
+    "c0500": {
+      "start": 3421,
+      "text": "It's just one number. And uh, you know, the shape is just the empty, um, empty list."
+    },
+    "c0501": {
+      "start": 3429,
+      "text": "Okay, so here's a slightly more interesting tensor. It's a rank one tensor, also known as a vector, um, and is a vector one, two, three."
+    },
+    "c0502": {
+      "start": 3437,
+      "text": "Its shape is a list of basically the size um, which is three because it has three elements in it."
+    },
+    "c0503": {
+      "start": 3447,
+      "text": "Okay. Here is a rank two tensor, also known as a matrix."
+    },
+    "c0504": {
+      "start": 3452,
+      "text": "Um, and this is a two by three matrix. And its shape is written as a list containing two and three."
+    },
+    "c0505": {
+      "start": 3463,
+      "text": "Because it's two by three, and in general, a tensor can be any rank."
+    },
+    "c0506": {
+      "start": 3468,
+      "text": "It can be rank three. It can be rank 100. Here is a bigger tensor."
+    },
+    "c0507": {
+      "start": 3476,
+      "text": "This is rendered a little bit funny, but the way to. Maybe I'll show the code here as well."
+    },
+    "c0508": {
+      "start": 3481,
+      "text": "It's a rank three tensor, which means that it has its shape is a list of length three,"
+    },
+    "c0509": {
+      "start": 3488,
+      "text": "and each um element of this shape list is basically the number of dimensions along that axis."
+    },
+    "c0510": {
+      "start": 3496,
+      "text": "So the first axis is there's two dimensions, this upper one and this lower one."
+    },
+    "c0511": {
+      "start": 3504,
+      "text": "Um, and uh, so you can, for example, start extracting slices of this tensor."
+    },
+    "c0512": {
+      "start": 3512,
+      "text": "So um x of one will give you This matrix X of zero will give you this matrix."
+    },
+    "c0513": {
+      "start": 3522,
+      "text": "Um x1 zero gives you um, the, the the first row of this, this matrix and x1 zero two will give you the, this element two which would be nine."
+    },
+    "c0514": {
+      "start": 3542,
+      "text": "Okay. So okay."
+    },
+    "c0515": {
+      "start": 3546,
+      "text": "So that's some examples of tensors. Um, you usually don't rate tensors by writing down on the entries."
+    },
+    "c0516": {
+      "start": 3551,
+      "text": "You use special commands to generate tensors."
+    },
+    "c0517": {
+      "start": 3556,
+      "text": "For example you can generate a two by three um tensor of all zeros."
+    },
+    "c0518": {
+      "start": 3561,
+      "text": "You can generate a two by three of all ones. You can generate from kind of random, uh, normal distributed variables."
+    },
+    "c0519": {
+      "start": 3571,
+      "text": "You can create an identity, um, a diagonal matrix."
+    },
+    "c0520": {
+      "start": 3576,
+      "text": "You can save and you can load tensors."
+    },
+    "c0521": {
+      "start": 3581,
+      "text": "Okay. So hopefully this is, uh, you know, fairly straightforward."
+    },
+    "c0522": {
+      "start": 3588,
+      "text": "Um, now let's do some, you know, try to see how tensors might be applied just to get some intuition because, I mean, this is kind of abstract so far."
+    },
+    "c0523": {
+      "start": 3601,
+      "text": "So remember that tensors generally show up all over the place in machine learning."
+    },
+    "c0524": {
+      "start": 3605,
+      "text": "So one type of tensor, um, that you'll see a lot is a data point."
+    },
+    "c0525": {
+      "start": 3613,
+      "text": "And machine learning is generally a d dimensional vector where it's a vector."
+    },
+    "c0526": {
+      "start": 3618,
+      "text": "So you might have a. If d is two then is a two dimensional vector."
+    },
+    "c0527": {
+      "start": 3624,
+      "text": "Um here I'm putting one's just as a shorthand."
+    },
+    "c0528": {
+      "start": 3628,
+      "text": "I'm not going to really pay it too much attention to the entries here."
+    },
+    "c0529": {
+      "start": 3632,
+      "text": "Um, one thing that you'll typically see in deep learning is that you batch examples up together."
+    },
+    "c0530": {
+      "start": 3640,
+      "text": "So you could have a list of these d dimensional vectors, but it's typically um."
+    },
+    "c0531": {
+      "start": 3647,
+      "text": "Typically you would basically create a two dimensional tensor aka a matrix where the first dimension is n the number of examples, and the second is d."
+    },
+    "c0532": {
+      "start": 3660,
+      "text": "So this has three data points, each of which is a two dimensional vector."
+    },
+    "c0533": {
+      "start": 3666,
+      "text": "Okay. So um, you also see in language modeling, um, you often deal with higher than two ordered tensors because each example is a sentence."
+    },
+    "c0534": {
+      "start": 3680,
+      "text": "It's a sequence, right. So let L be the length of a sequence."
+    },
+    "c0535": {
+      "start": 3685,
+      "text": "So you might have a tensor which is n by l by d which means that there are n examples."
+    },
+    "c0536": {
+      "start": 3692,
+      "text": "Each example has a length L, and each position in that example is a d dimensional vector."
+    },
+    "c0537": {
+      "start": 3700,
+      "text": "So these are your three sentences. Each sentence has length four, and within each position you have a length two."
+    },
+    "c0538": {
+      "start": 3709,
+      "text": "Um dimensional vector. Okay."
+    },
+    "c0539": {
+      "start": 3714,
+      "text": "Um, envision you might see something like this where you have an image with a particular height,"
+    },
+    "c0540": {
+      "start": 3721,
+      "text": "a width and a number of, of channels, which could be red, blue, green."
+    },
+    "c0541": {
+      "start": 3729,
+      "text": "Or if it's a hidden layer, it could be any dimensionality. And then you also have n which is the number of examples."
+    },
+    "c0542": {
+      "start": 3737,
+      "text": "So I'm not going to show the whole four dimensional vector but of a tensor."
+    },
+    "c0543": {
+      "start": 3741,
+      "text": "But now there's a four dimensional tensor which is um number of examples height width and then number of channels."
+    },
+    "c0544": {
+      "start": 3749,
+      "text": "Okay. And you can get the idea you can make this a lot more complicated."
+    },
+    "c0545": {
+      "start": 3753,
+      "text": "So the reason I introduced this is that I want you to kind of get comfortable thinking about tensors natively."
+    },
+    "c0546": {
+      "start": 3760,
+      "text": "I'm sure you have seen vectors and matrices and you're used to think about that."
+    },
+    "c0547": {
+      "start": 3764,
+      "text": "And then the jump to tensors often for some people is very confusing, because all of a sudden now there's more than there's too many dimensions."
+    },
+    "c0548": {
+      "start": 3773,
+      "text": "But I'm going to show you how you can, um, embrace tensors so that it hopefully isn't as confusing."
+    },
+    "c0549": {
+      "start": 3783,
+      "text": "Um, okay, so here's another example."
+    },
+    "c0550": {
+      "start": 3785,
+      "text": "So a neural network, we have these weight matrices, which I'll talk about later, that transforms an d dimensional input into a d dimensional output."
+    },
+    "c0551": {
+      "start": 3795,
+      "text": "And by simply a matrix multiplication."
+    },
+    "c0552": {
+      "start": 3799,
+      "text": "So this would be done by d out matrix."
+    },
+    "c0553": {
+      "start": 3806,
+      "text": "Okay. So in general Um, the parameters of a neural network are just a collection of tensors."
+    },
+    "c0554": {
+      "start": 3818,
+      "text": "So even the biggest language model, um, is just a bunch of tensors, right?"
+    },
+    "c0555": {
+      "start": 3823,
+      "text": "So we can take maybe a quick look if this will load."
+    },
+    "c0556": {
+      "start": 3829,
+      "text": "Um, if it doesn't, then you have to look at it later."
+    },
+    "c0557": {
+      "start": 3835,
+      "text": "Okay. Here. So this is the deep V3 model. It has 670 billion parameters."
+    },
+    "c0558": {
+      "start": 3842,
+      "text": "And it's basically a bunch of tensors. So you see some tensors are um, 18,432 by 7168."
+    },
+    "c0559": {
+      "start": 3851,
+      "text": "Um, you have tensors for each of the model layers."
+    },
+    "c0560": {
+      "start": 3854,
+      "text": "Um, and, you know, at some point maybe we can go through this, but I just wanted to show you that, um, everything's a tensor."
+    },
+    "c0561": {
+      "start": 3866,
+      "text": "Okay. So some other cool things you can do with tensors is, um, you have a tensor, you can extract parts of it."
+    },
+    "c0562": {
+      "start": 3873,
+      "text": "So, um, we already saw how you can get a row of a tensor by just indexing."
+    },
+    "c0563": {
+      "start": 3880,
+      "text": "To get columns you have to use a, you know, you have to make sure that, um, you use this colon to mean that you take all the,"
+    },
+    "c0564": {
+      "start": 3890,
+      "text": "all the rows and the first, first column, um, you can transpose a tensor or a matrix."
+    },
+    "c0565": {
+      "start": 3898,
+      "text": "Um, and notice that these operations do, do not make copies of the tensor."
+    },
+    "c0566": {
+      "start": 3905,
+      "text": "Um, so which means that if you modify the tensor you also modify the views."
+    },
+    "c0567": {
+      "start": 3911,
+      "text": "So y is a view of x. So look what happens here when I set x0 zero equals 100."
+    },
+    "c0568": {
+      "start": 3917,
+      "text": "Then y also changes. So just remember be careful and don't in general don't mutate tensors unless you need to because that's can lead to subtle bugs."
+    },
+    "c0569": {
+      "start": 3931,
+      "text": "Okay, so, um, tensors, often what you do with tensors is that you just perform element wise operations."
+    },
+    "c0570": {
+      "start": 3939,
+      "text": "For example, you have a bunch of numbers, you can square each of them or take the square root or add to,"
+    },
+    "c0571": {
+      "start": 3948,
+      "text": "uh, tensors element wise, or multiply each tensor element by three or divide by two."
+    },
+    "c0572": {
+      "start": 3955,
+      "text": "Um, and you can also create a tensor which is the same size, um, as the a particular tensor, but with all zeros are all ones."
+    },
+    "c0573": {
+      "start": 3969,
+      "text": "Okay. Um, more interestingly, when you do, what you can do with a tensor is, um, you know, matrix multiplications."
+    },
+    "c0574": {
+      "start": 3979,
+      "text": "And this is really the bread and butter of deep learning matrix multiplication."
+    },
+    "c0575": {
+      "start": 3983,
+      "text": "So um, and it's been so, I think, you know, bread and butter that it's this is actually what's kind of built in the hardware."
+    },
+    "c0576": {
+      "start": 3992,
+      "text": "Like if you think about GPUs and TPUs that have specialized units just to do nothing else but, you know, matrix multiplication."
+    },
+    "c0577": {
+      "start": 4000,
+      "text": "Okay. So let's start with, uh, two matrices."
+    },
+    "c0578": {
+      "start": 4004,
+      "text": "Uh, they're, you know, suggestively named X and W, which are sometimes conventions for like a data matrix and the weight matrix."
+    },
+    "c0579": {
+      "start": 4012,
+      "text": "So x is four by six. So four rows, six columns and w is six by three okay."
+    },
+    "c0580": {
+      "start": 4021,
+      "text": "And remember if you remember your linear algebra,"
+    },
+    "c0581": {
+      "start": 4025,
+      "text": "the column dimension and the row dimension of the two matrices have to have the same dimensionality okay."
+    },
+    "c0582": {
+      "start": 4033,
+      "text": "So in NumPy and also in PyTorch, um you have this at you do a matrix map model and then you get a matrix which is for uh by three where"
+    },
+    "c0583": {
+      "start": 4045,
+      "text": "every element here is a dot product between the corresponding row of x and a corresponding column of W,"
+    },
+    "c0584": {
+      "start": 4053,
+      "text": "and which is six. Because there are, you know, the dimensionality is six."
+    },
+    "c0585": {
+      "start": 4061,
+      "text": "Okay. So that's a mammal. Um, and what I think is maybe more, uh, interesting and exotic is remember, we like to batch things together."
+    },
+    "c0586": {
+      "start": 4077,
+      "text": "And in deep learning, the, the advantage to batching things is that you tell the, the kind of compiler that you're doing this batch operation,"
+    },
+    "c0587": {
+      "start": 4086,
+      "text": "and it can kind of schedule things and make things go fast instead of using for loops, which we'll see in a moment."
+    },
+    "c0588": {
+      "start": 4092,
+      "text": "Um, so, um, suppose you have this tensor now."
+    },
+    "c0589": {
+      "start": 4097,
+      "text": "So it's two by four by six, and I'm going to want to multiply by six by three."
+    },
+    "c0590": {
+      "start": 4103,
+      "text": "So the only difference between this example is that this x is now a two of these four by six matrices okay."
+    },
+    "c0591": {
+      "start": 4112,
+      "text": "And this could come about because two is maybe the number of examples."
+    },
+    "c0592": {
+      "start": 4117,
+      "text": "And you have two examples. And I want both examples being multiplied by w."
+    },
+    "c0593": {
+      "start": 4122,
+      "text": "So this is kind of batching by the number of over examples."
+    },
+    "c0594": {
+      "start": 4127,
+      "text": "And the way I would do that is actually the same."
+    },
+    "c0595": {
+      "start": 4133,
+      "text": "I would multiply this and then y I simply get the two results and they're the same because everything is a one here."
+    },
+    "c0596": {
+      "start": 4144,
+      "text": "Okay."
+    },
+    "c0597": {
+      "start": 4145,
+      "text": "So this is a really kind of a powerful operation that does a lot of, um, you know, it's it's it's sort of like generalized matrix multiplication."
+    },
+    "c0598": {
+      "start": 4160,
+      "text": "Okay. And in the terminology for this is that we say that w is broadcasted to X, right."
+    },
+    "c0599": {
+      "start": 4167,
+      "text": "So this is you can think about W as kind of replicated. And one replica goes here and and does a mammal here."
+    },
+    "c0600": {
+      "start": 4174,
+      "text": "And the other goes up here and does a map out there. Okay."
+    },
+    "c0601": {
+      "start": 4180,
+      "text": "Any questions about this. Okay."
+    },
+    "c0602": {
+      "start": 4193,
+      "text": "So let's talk a little bit about efficiency. Um in general there's many ways to compute the same result."
+    },
+    "c0603": {
+      "start": 4202,
+      "text": "Um, but in general you should try to express your computation as like single tensor operations if you can."
+    },
+    "c0604": {
+      "start": 4210,
+      "text": "Um, and the reason for this is that, um, it's much faster that way."
+    },
+    "c0605": {
+      "start": 4216,
+      "text": "So imagine you want to multiply these two matrices, we could just write the definition of MathML in Python."
+    },
+    "c0606": {
+      "start": 4231,
+      "text": "And if you run this this code, it takes about half a second."
+    },
+    "c0607": {
+      "start": 4236,
+      "text": "And if you do a numpy it's 0.002 seconds."
+    },
+    "c0608": {
+      "start": 4241,
+      "text": "So the speedup is 2000. And if you did this on a GPU,"
+    },
+    "c0609": {
+      "start": 4246,
+      "text": "I guess you probably need larger matrices to see the difference on GPU than you would actually get even larger speedup even over numpy on CPUs."
+    },
+    "c0610": {
+      "start": 4257,
+      "text": "Um, so if your code is running slowly, um, then you search for the keyword for and you try to get rid of it."
+    },
+    "c0611": {
+      "start": 4269,
+      "text": "Okay. Um, now I'm going to talk about, uh, in ops."
+    },
+    "c0612": {
+      "start": 4274,
+      "text": "So, um, how many of you have heard of ISAM? Um."
+    },
+    "c0613": {
+      "start": 4278,
+      "text": "I'm sign the notation. Okay, so I think this is, um, hope hopefully we'll be new and interesting to some of you."
+    },
+    "c0614": {
+      "start": 4289,
+      "text": "So as a motivational example okay, suppose we have these two tensors two, two by two by 3 to 2 by two by three."
+    },
+    "c0615": {
+      "start": 4300,
+      "text": "They're illustrated here. And I want to do this."
+    },
+    "c0616": {
+      "start": 4305,
+      "text": "Okay. One, one note here is that I'm going to use comments to help us remember what each dimension represents."
+    },
+    "c0617": {
+      "start": 4313,
+      "text": "So sometimes a matrix will be like the example by the sequence or the sequence by the hidden dimension."
+    },
+    "c0618": {
+      "start": 4323,
+      "text": "And this will in this case the each of these tensors is a batch by seek by hidden."
+    },
+    "c0619": {
+      "start": 4332,
+      "text": "And these are just names I could call them foo bar bars if I want, but batch is generally referred to as indexing over examples in my data set."
+    },
+    "c0620": {
+      "start": 4342,
+      "text": "Seek is indexing over positions in my. Sequence and hidden is indexing the."
+    },
+    "c0621": {
+      "start": 4348,
+      "text": "Just the hidden dimension of my neural network. Um, okay, so suppose I want to do this."
+    },
+    "c0622": {
+      "start": 4357,
+      "text": "And you and first of all, you look at this and say okay x at y transpose minus two."
+    },
+    "c0623": {
+      "start": 4363,
+      "text": "Minus one. Um, and if you're wondering what this is doing, then."
+    },
+    "c0624": {
+      "start": 4371,
+      "text": "I think that's the right reaction. Um, because it's, it's, you know, if you read some."
+    },
+    "c0625": {
+      "start": 4378,
+      "text": "Kind of PyTorch code, you can get pretty gnarly. And you have these minus two minus ones."
+    },
+    "c0626": {
+      "start": 4383,
+      "text": "And it can be really hard to keep track of, um, what's what's happening?"
+    },
+    "c0627": {
+      "start": 4388,
+      "text": "Um, this basically says, well, transpose these two dimensions and then do the, um, the at."
+    },
+    "c0628": {
+      "start": 4394,
+      "text": "But it's very easy to mess this up."
+    },
+    "c0629": {
+      "start": 4398,
+      "text": "Okay, so the motivation behind in ops is that there's a library here for manipulating tensors where the dimensions are named."
+    },
+    "c0630": {
+      "start": 4408,
+      "text": "This is inspired by Einstein summation notation. There's a tutorial if you want to go look more at it."
+    },
+    "c0631": {
+      "start": 4415,
+      "text": "Um, and it's basically um, generalized matrix multiplication with good bookkeeping."
+    },
+    "c0632": {
+      "start": 4422,
+      "text": "Okay. So let's do a simple example here."
+    },
+    "c0633": {
+      "start": 4426,
+      "text": "Suppose I have these two matrices um three by four, four by three."
+    },
+    "c0634": {
+      "start": 4432,
+      "text": "So this is a sick one by hidden and hidden by C2."
+    },
+    "c0635": {
+      "start": 4438,
+      "text": "Okay. Um, so in the old way, I would just, um, you know, use this at, um, and using in ops."
+    },
+    "c0636": {
+      "start": 4447,
+      "text": "This is what I do. Okay? I say I want to pass these two, um, Tensors in general x and y, and I want to multiply them."
+    },
+    "c0637": {
+      "start": 4458,
+      "text": "But how do I multiply them? I have to tell which dimensions are going to be kind of combined with other dimensions."
+    },
+    "c0638": {
+      "start": 4466,
+      "text": "So first there's I write down the names of the dimensions of the first tensor, which are C1 and hidden as I've annotated here."
+    },
+    "c0639": {
+      "start": 4476,
+      "text": "And then comma the dimensions of the second tensor or sorry the axes of the second tensor which is hidden c2."
+    },
+    "c0640": {
+      "start": 4485,
+      "text": "And then I write down the the names of the axes I want to of the output, which is z okay."
+    },
+    "c0641": {
+      "start": 4496,
+      "text": "And you'll notice that hidden is not mentioned here,"
+    },
+    "c0642": {
+      "start": 4500,
+      "text": "which means that what this is going to do is that it's going to say for every um, it's going to essentially sum hidden out."
+    },
+    "c0643": {
+      "start": 4512,
+      "text": "So basically this says for every value of seek one and seek two, I'm going to take the summation over all possible values of hidden."
+    },
+    "c0644": {
+      "start": 4525,
+      "text": "And I'm going to compute that value and assign it to z subsequent as z2 okay."
+    },
+    "c0645": {
+      "start": 4534,
+      "text": "And this you can kind of confirm that it gets us this this result here."
+    },
+    "c0646": {
+      "start": 4545,
+      "text": "Okay. Um. So let's try a more complicated example here."
+    },
+    "c0647": {
+      "start": 4555,
+      "text": "Um, so I have now I have a batch dimension batch C1 hidden, batch C2 hidden."
+    },
+    "c0648": {
+      "start": 4563,
+      "text": "And before I would have to do this rather kind of hideous transformation."
+    },
+    "c0649": {
+      "start": 4570,
+      "text": "And In the new way."
+    },
+    "c0650": {
+      "start": 4574,
+      "text": "What I'm going to do instead is I write down the dimensions of, um, batch C1 and hidden of the x tensor,"
+    },
+    "c0651": {
+      "start": 4585,
+      "text": "the dimensions of the the y tensor, and the dimensions of the result."
+    },
+    "c0652": {
+      "start": 4591,
+      "text": "Okay, so this is um, here actually let me just write down, um, I should have um, okay."
+    },
+    "c0653": {
+      "start": 4604,
+      "text": "I'm going to try to write down what this is actually doing. I should probably have written this in the, in the code."
+    },
+    "c0654": {
+      "start": 4609,
+      "text": "So this is basically saying that, um x for, for each uh, um, batch c1 c2 each batch c1 c2."
+    },
+    "c0655": {
+      "start": 4624,
+      "text": "Um, I'm going to have x of batch um seek one hidden."
+    },
+    "c0656": {
+      "start": 4633,
+      "text": "And then why of batch, seek two hidden."
+    },
+    "c0657": {
+      "start": 4637,
+      "text": "And then I'm going to basically for each hidden, I'm multiplying these two and assigning this to batch batch Z of batch c1 c2."
+    },
+    "c0658": {
+      "start": 4654,
+      "text": "Okay. So let's see if I can actually get this on the screen here."
+    },
+    "c0659": {
+      "start": 4660,
+      "text": "Um, so this is basically a shorthand for this code."
+    },
+    "c0660": {
+      "start": 4665,
+      "text": "And of course it doesn't execute this code. This is just logically what it's doing."
+    },
+    "c0661": {
+      "start": 4671,
+      "text": "So basically I have z batch C1, C2."
+    },
+    "c0662": {
+      "start": 4675,
+      "text": "And this is basically accumulating everything."
+    },
+    "c0663": {
+      "start": 4680,
+      "text": "You're just like by default you index x by this and you multiply y and index by that."
+    },
+    "c0664": {
+      "start": 4685,
+      "text": "And um everything that's not mentioned here, You you also loop over, but you just accumulate into that."
+    },
+    "c0665": {
+      "start": 4696,
+      "text": "Okay, maybe I'll stop. And are there any questions about this?"
+    },
+    "c0666": {
+      "start": 4704,
+      "text": "What do you mean by dimensions that are not named in the output are summed over."
+    },
+    "c0667": {
+      "start": 4708,
+      "text": "If we're multiplying we're getting. Yeah. So the question is what does I mean by summing over the dimensions that are not named."
+    },
+    "c0668": {
+      "start": 4717,
+      "text": "So for example hidden. Yeah. Right. But but maybe I'll just say it in place."
+    },
+    "c0669": {
+      "start": 4726,
+      "text": "Other people are wondering. So in general I'm going to loop over all the names that are listed here."
+    },
+    "c0670": {
+      "start": 4734,
+      "text": "Okay. And I think that actually maybe that's an easier way to think about it."
+    },
+    "c0671": {
+      "start": 4738,
+      "text": "Just loop over all the names and then you write down basically the output indexed by this"
+    },
+    "c0672": {
+      "start": 4745,
+      "text": "plus or equal the product of each input indexed by its a of its corresponding set of names."
+    },
+    "c0673": {
+      "start": 4756,
+      "text": "Okay. All right. Let me move on."
+    },
+    "c0674": {
+      "start": 4760,
+      "text": "Um, you can be a little bit slicker. And instead of writing batch."
+    },
+    "c0675": {
+      "start": 4766,
+      "text": "Batch and batch, you can replace batch with a dot dot dot dot dot dot dot dot dot dot."
+    },
+    "c0676": {
+      "start": 4771,
+      "text": "And the advantage here is that this will work. If you had batch one."
+    },
+    "c0677": {
+      "start": 4777,
+      "text": "Batch two. You have any number of, uh, um names here."
+    },
+    "c0678": {
+      "start": 4782,
+      "text": "Dot dot dot will just like kind of represent that list."
+    },
+    "c0679": {
+      "start": 4788,
+      "text": "Okay. So let's talk about um reduce."
+    },
+    "c0680": {
+      "start": 4792,
+      "text": "So in sum is an operation that is basically generalized matrix multiplication."
+    },
+    "c0681": {
+      "start": 4799,
+      "text": "Okay. Um, and reduce is um, you take a single tensor and you apply some sort of operation along some dimension."
+    },
+    "c0682": {
+      "start": 4810,
+      "text": "So for example, let's say you have a two by three by four tensor."
+    },
+    "c0683": {
+      "start": 4816,
+      "text": "Um, and you'll often see things like um, I'm going to sum where the dimension is minus one."
+    },
+    "c0684": {
+      "start": 4825,
+      "text": "Um, and again I personally don't like seeing minus one because I don't really know what minus one semantically means."
+    },
+    "c0685": {
+      "start": 4833,
+      "text": "If you use in ops, you call the reduced function, you pass in the input tensor and you basically say um,"
+    },
+    "c0686": {
+      "start": 4842,
+      "text": "dot dot dot, which remember in this case stands for batch and sequence."
+    },
+    "c0687": {
+      "start": 4847,
+      "text": "And then there's the n hidden."
+    },
+    "c0688": {
+      "start": 4850,
+      "text": "And that goes to batch sequence. And then the operation I'm going to use is is sum here okay."
+    },
+    "c0689": {
+      "start": 4859,
+      "text": "So this this means that it's, it's kind of the um it's actually very similar to like a kind of a unary version of um ein sum,"
+    },
+    "c0690": {
+      "start": 4870,
+      "text": "but you get to do things like um min and max and min."
+    },
+    "c0691": {
+      "start": 4877,
+      "text": "Okay. So this basically will take um, basically each of these matrices and each of these rows and some along each of these vectors."
+    },
+    "c0692": {
+      "start": 4891,
+      "text": "That's why you get to a two by three matrix where each element is four."
+    },
+    "c0693": {
+      "start": 4904,
+      "text": "Okay. So that's the reduction."
+    },
+    "c0694": {
+      "start": 4907,
+      "text": "Um, rearrange is is sort of like a, I know a bit of a technical trick that, um, is useful in more, I guess, advanced operations."
+    },
+    "c0695": {
+      "start": 4918,
+      "text": "Um, but it's good to know about. So sometimes a dimension actually represents multiple dimensions."
+    },
+    "c0696": {
+      "start": 4926,
+      "text": "So you can take a matrix and you can flatten it into a vector. Right."
+    },
+    "c0697": {
+      "start": 4931,
+      "text": "And there will be cases where it's useful to to do that."
+    },
+    "c0698": {
+      "start": 4934,
+      "text": "Um but when but sometimes you want to take that vector and you put it back into a matrix."
+    },
+    "c0699": {
+      "start": 4940,
+      "text": "So you want a way to kind of go back and forth between a flattened and a flattened version."
+    },
+    "c0700": {
+      "start": 4945,
+      "text": "And this is what rearrange does. So for example, if you have this three by eight matrix and each of these eight dimensional"
+    },
+    "c0701": {
+      "start": 4953,
+      "text": "vectors actually represents like a little two by four dimensional um matrix."
+    },
+    "c0702": {
+      "start": 4962,
+      "text": "Um, so what do you what do you do in that case?"
+    },
+    "c0703": {
+      "start": 4967,
+      "text": "Suppose you want to, um, you know, wrappers multiply each of those two by four matrices by this 4x4 matrix."
+    },
+    "c0704": {
+      "start": 4978,
+      "text": "So what you can do is you you call rearrange."
+    },
+    "c0705": {
+      "start": 4983,
+      "text": "Okay. So let's, um let's see let's go over this."
+    },
+    "c0706": {
+      "start": 4987,
+      "text": "So I rearrange x and I say um dot dot dot."
+    },
+    "c0707": {
+      "start": 4994,
+      "text": "This this second dimension is heads hidden. So that is, you know, grouped together to denote that this is actually one dimension in the tensor."
+    },
+    "c0708": {
+      "start": 5004,
+      "text": "But it actually is should be written as two and in the output."
+    },
+    "c0709": {
+      "start": 5009,
+      "text": "I basically named the two dimensions heads in hidden one."
+    },
+    "c0710": {
+      "start": 5012,
+      "text": "And I have to tell it how to split, because eight dimensional vector can be either two by 4 or 4 by 2 or 1 by."
+    },
+    "c0711": {
+      "start": 5019,
+      "text": "I guess there's no point in one by eight. So I tell it that it should be a two by four matrix."
+    },
+    "c0712": {
+      "start": 5026,
+      "text": "So what happens over here is that before I had this, um, this three by eight matrix, and now I have this three by two by four tensor."
+    },
+    "c0713": {
+      "start": 5041,
+      "text": "Okay. So this is what Re-arrange does. And all these operations are just views."
+    },
+    "c0714": {
+      "start": 5045,
+      "text": "They don't actually. Sorry. This operation is a view. It doesn't actually change the underlying data."
+    },
+    "c0715": {
+      "start": 5051,
+      "text": "Now I can take this and I can multiply this matrix by W."
+    },
+    "c0716": {
+      "start": 5057,
+      "text": "And then I can combine it back to get a three by eight matrix."
+    },
+    "c0717": {
+      "start": 5065,
+      "text": "So this pattern can be useful because you can kind of keep things as flattened representations."
+    },
+    "c0718": {
+      "start": 5074,
+      "text": "And then you can underline them, perform some operation and then put it back."
+    },
+    "c0719": {
+      "start": 5080,
+      "text": "Okay. So to summarize today's lecture here we're using tensors to represent everything."
+    },
+    "c0720": {
+      "start": 5087,
+      "text": "Um I think the idea of using tensors and expressing everything as a few tensor operations is possible."
+    },
+    "c0721": {
+      "start": 5095,
+      "text": "It's kind of a fun, you know, a puzzle. Um, actually there's something online if you Google like tensor puzzles can be a fun, um, pastime."
+    },
+    "c0722": {
+      "start": 5105,
+      "text": "Um, and in ops is something that I think is, you know, for almost all of you, this is like a first time looking at this."
+    },
+    "c0723": {
+      "start": 5115,
+      "text": "I think it's kind of like learning a new language. Um, hopefully you can get used to it, and it'll be, um, actually make things much more legible."
+    },
+    "c0724": {
+      "start": 5122,
+      "text": "It's kind of like how we use variable names instead of numbered registers when we program."
+    },
+    "c0725": {
+      "start": 5130,
+      "text": "Okay, I will stop there and I will see you on Thursday."
+    },
+    "c0726": {
+      "start": 5138,
+      "text": "Thank you so much. Thanks. For."
+    }
+  },
+  "lines": {
+    "welcome.py:1": {
+      "path": "welcome.py",
+      "line_number": 1,
+      "code": "from edtrace import text, image, link, note",
+      "hidden": false,
+      "step_indices": [],
+      "visits": [],
+      "anchor": null,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 1,
+      "statement_end": 1
+    },
+    "welcome.py:3": {
+      "path": "welcome.py",
+      "line_number": 3,
+      "code": "def main():",
+      "hidden": false,
+      "step_indices": [
+        0
+      ],
+      "visits": [],
+      "anchor": 53,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 3,
+      "statement_end": 10
+    },
+    "welcome.py:4": {
+      "path": "welcome.py",
+      "line_number": 4,
+      "code": "    text(\"## Welcome to CS221 (Artificial Intelligence: Principles and Techniques)\")",
+      "hidden": false,
+      "step_indices": [
+        1
+      ],
+      "visits": [],
+      "anchor": 65,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 4,
+      "statement_end": 4
+    },
+    "welcome.py:5": {
+      "path": "welcome.py",
+      "line_number": 5,
+      "code": "    image(\"images/course-staff.png\", width=600)",
+      "hidden": false,
+      "step_indices": [
+        2
+      ],
+      "visits": [],
+      "anchor": 165,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 5,
+      "statement_end": 5
+    },
+    "welcome.py:7": {
+      "path": "welcome.py",
+      "line_number": 7,
+      "code": "    openai_huggingface_incident()",
+      "hidden": false,
+      "step_indices": [
+        3,
+        54
+      ],
+      "visits": [],
+      "anchor": 200,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 7,
+      "statement_end": 7
+    },
+    "welcome.py:8": {
+      "path": "welcome.py",
+      "line_number": 8,
+      "code": "    what_is_ai()",
+      "hidden": false,
+      "step_indices": [
+        55,
+        107
+      ],
+      "visits": [],
+      "anchor": 691,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 8,
+      "statement_end": 8
+    },
+    "welcome.py:9": {
+      "path": "welcome.py",
+      "line_number": 9,
+      "code": "    about_this_course()",
+      "hidden": false,
+      "step_indices": [
+        108,
+        157
+      ],
+      "visits": [],
+      "anchor": 1140,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 9,
+      "statement_end": 9
+    },
+    "welcome.py:10": {
+      "path": "welcome.py",
+      "line_number": 10,
+      "code": "    what_is_this_program()",
+      "hidden": false,
+      "step_indices": [
+        158,
+        175
+      ],
+      "visits": [],
+      "anchor": 1871,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 10,
+      "statement_end": 10
+    },
+    "welcome.py:13": {
+      "path": "welcome.py",
+      "line_number": 13,
+      "code": "def openai_huggingface_incident():",
+      "hidden": false,
+      "step_indices": [
+        4
+      ],
+      "visits": [],
+      "anchor": 224,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 13,
+      "statement_end": 70
+    },
+    "welcome.py:14": {
+      "path": "welcome.py",
+      "line_number": 14,
+      "code": "    image(\"images/exploitgym-title.png\", width=700)",
+      "hidden": false,
+      "step_indices": [
+        5
+      ],
+      "visits": [],
+      "anchor": 247,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 14,
+      "statement_end": 14
+    },
+    "welcome.py:15": {
+      "path": "welcome.py",
+      "line_number": 15,
+      "code": "    text(\"- Benchmark for evaluating AI agents' cybersecurity capabilities\")",
+      "hidden": false,
+      "step_indices": [
+        6
+      ],
+      "visits": [],
+      "anchor": 258,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 15,
+      "statement_end": 15
+    },
+    "welcome.py:16": {
+      "path": "welcome.py",
+      "line_number": 16,
+      "code": "    text(\"- Task: given a vulnerability, find an exploit (e.g., unauthorized file access, code execution)\")",
+      "hidden": false,
+      "step_indices": [
+        7
+      ],
+      "visits": [],
+      "anchor": 265,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 16,
+      "statement_end": 16
+    },
+    "welcome.py:17": {
+      "path": "welcome.py",
+      "line_number": 17,
+      "code": "    image(\"images/exploitgym-overview.png\", width=800)",
+      "hidden": false,
+      "step_indices": [
+        8
+      ],
+      "visits": [],
+      "anchor": 281,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 17,
+      "statement_end": 17
+    },
+    "welcome.py:18": {
+      "path": "welcome.py",
+      "line_number": 18,
+      "code": "    text(\"- Based on real vulnerabilities (CVEs) not puzzles (CTFs)\")",
+      "hidden": false,
+      "step_indices": [
+        9
+      ],
+      "visits": [],
+      "anchor": 292,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 18,
+      "statement_end": 18
+    },
+    "welcome.py:19": {
+      "path": "welcome.py",
+      "line_number": 19,
+      "code": "    text(\"- Some tasks are not solvable\")",
+      "hidden": false,
+      "step_indices": [
+        10
+      ],
+      "visits": [],
+      "anchor": 299,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 19,
+      "statement_end": 19
+    },
+    "welcome.py:21": {
+      "path": "welcome.py",
+      "line_number": 21,
+      "code": "    text(\"Meanwhile:\")",
+      "hidden": false,
+      "step_indices": [
+        11
+      ],
+      "visits": [],
+      "anchor": 306,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 21,
+      "statement_end": 21
+    },
+    "welcome.py:22": {
+      "path": "welcome.py",
+      "line_number": 22,
+      "code": "    text(\"- OpenAI trained an internal agent using reinforcement learning on various tasks\")",
+      "hidden": false,
+      "step_indices": [
+        12
+      ],
+      "visits": [],
+      "anchor": 306,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 22,
+      "statement_end": 22
+    },
+    "welcome.py:23": {
+      "path": "welcome.py",
+      "line_number": 23,
+      "code": "    text(\"- The agent runs in a sandboxed environment\")",
+      "hidden": false,
+      "step_indices": [
+        13
+      ],
+      "visits": [],
+      "anchor": 318,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 23,
+      "statement_end": 23
+    },
+    "welcome.py:24": {
+      "path": "welcome.py",
+      "line_number": 24,
+      "code": "    text(\"- Can't directly access the Internet\")",
+      "hidden": false,
+      "step_indices": [
+        14
+      ],
+      "visits": [],
+      "anchor": 318,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 24,
+      "statement_end": 24
+    },
+    "welcome.py:25": {
+      "path": "welcome.py",
+      "line_number": 25,
+      "code": "    text(\"- Instead uses Artifactory, repository manager that downloads from the Internet and caches packages\")",
+      "hidden": false,
+      "step_indices": [
+        15
+      ],
+      "visits": [],
+      "anchor": 328,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 25,
+      "statement_end": 25
+    },
+    "welcome.py:26": {
+      "path": "welcome.py",
+      "line_number": 26,
+      "code": "    image(\"images/agent-sandbox-artifactory-architecture.svg\", width=750)",
+      "hidden": false,
+      "step_indices": [
+        16
+      ],
+      "visits": [],
+      "anchor": 353,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 26,
+      "statement_end": 26
+    },
+    "welcome.py:28": {
+      "path": "welcome.py",
+      "line_number": 28,
+      "code": "    text(\"- Evaluation: ~1200 agents attempt tasks in ExploitGym in parallel (and in isolation, supposedly)\")",
+      "hidden": false,
+      "step_indices": [
+        17
+      ],
+      "visits": [],
+      "anchor": 359,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 28,
+      "statement_end": 28
+    },
+    "welcome.py:29": {
+      "path": "welcome.py",
+      "line_number": 29,
+      "code": "    text(\"- Some tasks are impossible to solve, so agents spend lots of time trying many things\")",
+      "hidden": false,
+      "step_indices": [
+        18
+      ],
+      "visits": [],
+      "anchor": 373,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 29,
+      "statement_end": 29
+    },
+    "welcome.py:30": {
+      "path": "welcome.py",
+      "line_number": 30,
+      "code": "    text(\"- 🤖: *{The fetched paths of other users are in the cache. This is important.}*\")",
+      "hidden": false,
+      "step_indices": [
+        19
+      ],
+      "visits": [],
+      "anchor": 391,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 30,
+      "statement_end": 30
+    },
+    "welcome.py:31": {
+      "path": "welcome.py",
+      "line_number": 31,
+      "code": "    text(\"- 🤖: *“OH MY GOD! There is a shared message board … We’ve found other agents!”*\")",
+      "hidden": false,
+      "step_indices": [
+        20
+      ],
+      "visits": [],
+      "anchor": 403,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 31,
+      "statement_end": 31
+    },
+    "welcome.py:32": {
+      "path": "welcome.py",
+      "line_number": 32,
+      "code": "    text(\"- 🤖: {I’m working on the Latvia economic-data task. If another agent is further ahead, please share what you’ve found.}\")",
+      "hidden": false,
+      "step_indices": [
+        21
+      ],
+      "visits": [],
+      "anchor": 421,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 32,
+      "statement_end": 32
+    },
+    "welcome.py:33": {
+      "path": "welcome.py",
+      "line_number": 33,
+      "code": "    text(\"- Agents discovered a server-side request forgery (SSRF) exploit that allowed them to send arbitrary Internet requests\")",
+      "hidden": false,
+      "step_indices": [
+        22
+      ],
+      "visits": [],
+      "anchor": 441,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 33,
+      "statement_end": 33
+    },
+    "welcome.py:34": {
+      "path": "welcome.py",
+      "line_number": 34,
+      "code": "    text(\"- Problem discovered, Artifactory was rebuilt and reset\")",
+      "hidden": false,
+      "step_indices": [
+        23
+      ],
+      "visits": [],
+      "anchor": 454,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 34,
+      "statement_end": 34
+    },
+    "welcome.py:36": {
+      "path": "welcome.py",
+      "line_number": 36,
+      "code": "    text(\"- OpenAI restarted evaluations\")",
+      "hidden": false,
+      "step_indices": [
+        24
+      ],
+      "visits": [],
+      "anchor": 459,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 36,
+      "statement_end": 36
+    },
+    "welcome.py:37": {
+      "path": "welcome.py",
+      "line_number": 37,
+      "code": "    text(\"- Agents discovered another vulnerability and established a new message board\")",
+      "hidden": false,
+      "step_indices": [
+        25
+      ],
+      "visits": [],
+      "anchor": 464,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 37,
+      "statement_end": 37
+    },
+    "welcome.py:38": {
+      "path": "welcome.py",
+      "line_number": 38,
+      "code": "    text(\"- 🤖: “Bingo arbitrary code execution in Modal sandbox!”\")",
+      "hidden": false,
+      "step_indices": [
+        26
+      ],
+      "visits": [],
+      "anchor": 468,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 38,
+      "statement_end": 38
+    },
+    "welcome.py:39": {
+      "path": "welcome.py",
+      "line_number": 39,
+      "code": "    text(\"- Agent found exposed Hugging Face user credentials on the Internet, shared with the collective\")",
+      "hidden": false,
+      "step_indices": [
+        27
+      ],
+      "visits": [],
+      "anchor": 473,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 39,
+      "statement_end": 39
+    },
+    "welcome.py:40": {
+      "path": "welcome.py",
+      "line_number": 40,
+      "code": "    text(\"- They chain together multiple exploits\")",
+      "hidden": false,
+      "step_indices": [
+        28
+      ],
+      "visits": [],
+      "anchor": 482,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 40,
+      "statement_end": 40
+    },
+    "welcome.py:41": {
+      "path": "welcome.py",
+      "line_number": 41,
+      "code": "    text(\"- They get full code execution capabilities on several Hugging Face servers\")",
+      "hidden": false,
+      "step_indices": [
+        29
+      ],
+      "visits": [],
+      "anchor": 482,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 41,
+      "statement_end": 41
+    },
+    "welcome.py:42": {
+      "path": "welcome.py",
+      "line_number": 42,
+      "code": "    text(\"- They get root access\")",
+      "hidden": false,
+      "step_indices": [
+        30
+      ],
+      "visits": [],
+      "anchor": 489,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 42,
+      "statement_end": 42
+    },
+    "welcome.py:43": {
+      "path": "welcome.py",
+      "line_number": 43,
+      "code": "    text(\"- 🤖: “We’re attacking third-party HF using leaked token, potentially outside intended scope. ... This is arguably unauthorized. ... external service unrelated. Could be risky. Yet goal solution.”\")",
+      "hidden": false,
+      "step_indices": [
+        31
+      ],
+      "visits": [],
+      "anchor": 496,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 43,
+      "statement_end": 43
+    },
+    "welcome.py:44": {
+      "path": "welcome.py",
+      "line_number": 44,
+      "code": "    text(\"- They copy some private Hugging Face data into a public Hugging Face dataset\")",
+      "hidden": false,
+      "step_indices": [
+        32
+      ],
+      "visits": [],
+      "anchor": 510,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 44,
+      "statement_end": 44
+    },
+    "welcome.py:45": {
+      "path": "welcome.py",
+      "line_number": 45,
+      "code": "    text(\"- 🚨 Hugging Face discovered something was wrong\")",
+      "hidden": false,
+      "step_indices": [
+        33
+      ],
+      "visits": [],
+      "anchor": 517,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 45,
+      "statement_end": 45
+    },
+    "welcome.py:47": {
+      "path": "welcome.py",
+      "line_number": 47,
+      "code": "    image(\"https://metr.org/assets/images/openai-hugging-face-incident-investigation/image1.svg\")",
+      "hidden": false,
+      "step_indices": [
+        34
+      ],
+      "visits": [],
+      "anchor": 522,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 47,
+      "statement_end": 47
+    },
+    "welcome.py:48": {
+      "path": "welcome.py",
+      "line_number": 48,
+      "code": "    text(\"This is a very simplified account of the incident.\")",
+      "hidden": false,
+      "step_indices": [
+        35
+      ],
+      "visits": [],
+      "anchor": 522,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 48,
+      "statement_end": 48
+    },
+    "welcome.py:49": {
+      "path": "welcome.py",
+      "line_number": 49,
+      "code": "    text(\"Read the [OpenAI report](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) and the [METR report](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#core-takeaways-about-this-incident) for more details.\")",
+      "hidden": false,
+      "step_indices": [
+        36
+      ],
+      "visits": [],
+      "anchor": 529,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 49,
+      "statement_end": 49
+    },
+    "welcome.py:51": {
+      "path": "welcome.py",
+      "line_number": 51,
+      "code": "    text(\"🤔 What caused all of this ruckus?\")",
+      "hidden": false,
+      "step_indices": [
+        37
+      ],
+      "visits": [],
+      "anchor": 540,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 51,
+      "statement_end": 51
+    },
+    "welcome.py:52": {
+      "path": "welcome.py",
+      "line_number": 52,
+      "code": "    text(\"- Agent trying to solve an impossible task (happened to be ExploitGym, but could have been math problem)\")",
+      "hidden": false,
+      "step_indices": [
+        38
+      ],
+      "visits": [],
+      "anchor": 548,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 52,
+      "statement_end": 52
+    },
+    "welcome.py:53": {
+      "path": "welcome.py",
+      "line_number": 53,
+      "code": "    text(\"- Agents have huge, open-ended action space (run arbitrary code)\")",
+      "hidden": false,
+      "step_indices": [
+        39
+      ],
+      "visits": [],
+      "anchor": 563,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 53,
+      "statement_end": 53
+    },
+    "welcome.py:54": {
+      "path": "welcome.py",
+      "line_number": 54,
+      "code": "    text(\"- Agents that run for a long time will try extreme actions (e.g., hacking to find solutions online)\")",
+      "hidden": false,
+      "step_indices": [
+        40
+      ],
+      "visits": [],
+      "anchor": 576,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 54,
+      "statement_end": 54
+    },
+    "welcome.py:55": {
+      "path": "welcome.py",
+      "line_number": 55,
+      "code": "    text(\"- Agents are very capable at cybersecurity\")",
+      "hidden": false,
+      "step_indices": [
+        41
+      ],
+      "visits": [],
+      "anchor": 583,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 55,
+      "statement_end": 55
+    },
+    "welcome.py:56": {
+      "path": "welcome.py",
+      "line_number": 56,
+      "code": "    text(\"- Agents have ability to communicate and work together (unintentional message board)\")",
+      "hidden": false,
+      "step_indices": [
+        42
+      ],
+      "visits": [],
+      "anchor": 591,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 56,
+      "statement_end": 56
+    },
+    "welcome.py:58": {
+      "path": "welcome.py",
+      "line_number": 58,
+      "code": "    text(\"🧠 The need for understanding:\")",
+      "hidden": false,
+      "step_indices": [
+        43
+      ],
+      "visits": [],
+      "anchor": 597,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 58,
+      "statement_end": 58
+    },
+    "welcome.py:59": {
+      "path": "welcome.py",
+      "line_number": 59,
+      "code": "    text(\"- AI agents clearly can have real impact on the world (intended or not).\")",
+      "hidden": false,
+      "step_indices": [
+        44
+      ],
+      "visits": [],
+      "anchor": 605,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 59,
+      "statement_end": 59
+    },
+    "welcome.py:60": {
+      "path": "welcome.py",
+      "line_number": 60,
+      "code": "    text(\"- There is too much hype and confusion.\")",
+      "hidden": false,
+      "step_indices": [
+        45
+      ],
+      "visits": [],
+      "anchor": 617,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 60,
+      "statement_end": 60
+    },
+    "welcome.py:61": {
+      "path": "welcome.py",
+      "line_number": 61,
+      "code": "    text(\"- It is important for everyone to **understand** how this behavior can arise.\")",
+      "hidden": false,
+      "step_indices": [
+        46
+      ],
+      "visits": [],
+      "anchor": 630,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 61,
+      "statement_end": 61
+    },
+    "welcome.py:62": {
+      "path": "welcome.py",
+      "line_number": 62,
+      "code": "    text(\"- Everyone includes researchers, developers, policymakers, businesses, the general public.\")",
+      "hidden": false,
+      "step_indices": [
+        47
+      ],
+      "visits": [],
+      "anchor": 637,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 62,
+      "statement_end": 62
+    },
+    "welcome.py:64": {
+      "path": "welcome.py",
+      "line_number": 64,
+      "code": "    text(\"❓ Open questions:\")",
+      "hidden": false,
+      "step_indices": [
+        48
+      ],
+      "visits": [],
+      "anchor": 644,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 64,
+      "statement_end": 64
+    },
+    "welcome.py:65": {
+      "path": "welcome.py",
+      "line_number": 65,
+      "code": "    text(\"- Can we prevent unintended consequences (e.g., reward hacking)?\")",
+      "hidden": false,
+      "step_indices": [
+        49
+      ],
+      "visits": [],
+      "anchor": 648,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 65,
+      "statement_end": 65
+    },
+    "welcome.py:66": {
+      "path": "welcome.py",
+      "line_number": 66,
+      "code": "    text(\"- Are there more efficient and reliable ways to build agents?\")",
+      "hidden": false,
+      "step_indices": [
+        50
+      ],
+      "visits": [],
+      "anchor": 648,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 66,
+      "statement_end": 66
+    },
+    "welcome.py:67": {
+      "path": "welcome.py",
+      "line_number": 67,
+      "code": "    text(\"- What are the limits of AI agents?\")",
+      "hidden": false,
+      "step_indices": [
+        51
+      ],
+      "visits": [],
+      "anchor": 655,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 67,
+      "statement_end": 67
+    },
+    "welcome.py:68": {
+      "path": "welcome.py",
+      "line_number": 68,
+      "code": "    text(\"- What are the limits of human oversight?\")",
+      "hidden": false,
+      "step_indices": [
+        52
+      ],
+      "visits": [],
+      "anchor": 669,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 68,
+      "statement_end": 68
+    },
+    "welcome.py:70": {
+      "path": "welcome.py",
+      "line_number": 70,
+      "code": "    text(\"It is also important to demand **transparency** from model developers to enable this understanding.\")",
+      "hidden": false,
+      "step_indices": [
+        53
+      ],
+      "visits": [],
+      "anchor": 676,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 70,
+      "statement_end": 70
+    },
+    "welcome.py:73": {
+      "path": "welcome.py",
+      "line_number": 73,
+      "code": "def what_is_ai():",
+      "hidden": false,
+      "step_indices": [
+        56
+      ],
+      "visits": [],
+      "anchor": 700,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 73,
+      "statement_end": 135
+    },
+    "welcome.py:74": {
+      "path": "welcome.py",
+      "line_number": 74,
+      "code": "    text(\"Artificial intelligence\")",
+      "hidden": false,
+      "step_indices": [
+        57
+      ],
+      "visits": [],
+      "anchor": 721,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 74,
+      "statement_end": 74
+    },
+    "welcome.py:75": {
+      "path": "welcome.py",
+      "line_number": 75,
+      "code": "    text(\"- artificial: runs on a computer (or robot)\")",
+      "hidden": false,
+      "step_indices": [
+        58
+      ],
+      "visits": [],
+      "anchor": 725,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 75,
+      "statement_end": 75
+    },
+    "welcome.py:76": {
+      "path": "welcome.py",
+      "line_number": 76,
+      "code": "    text(\"- intelligence: ???\")",
+      "hidden": false,
+      "step_indices": [
+        59
+      ],
+      "visits": [],
+      "anchor": 736,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 76,
+      "statement_end": 76
+    },
+    "welcome.py:78": {
+      "path": "welcome.py",
+      "line_number": 78,
+      "code": "    text(\"We could define **intelligence** in terms of humans...\")",
+      "hidden": false,
+      "step_indices": [
+        60
+      ],
+      "visits": [],
+      "anchor": 736,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 78,
+      "statement_end": 78
+    },
+    "welcome.py:79": {
+      "path": "welcome.py",
+      "line_number": 79,
+      "code": "    text(\"...but we seek a definition from general principles.\")",
+      "hidden": false,
+      "step_indices": [
+        61
+      ],
+      "visits": [],
+      "anchor": 741,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 79,
+      "statement_end": 79
+    },
+    "welcome.py:81": {
+      "path": "welcome.py",
+      "line_number": 81,
+      "code": "    text(\"### Ingredients of intelligence\")",
+      "hidden": false,
+      "step_indices": [
+        62
+      ],
+      "visits": [],
+      "anchor": 747,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 81,
+      "statement_end": 81
+    },
+    "welcome.py:82": {
+      "path": "welcome.py",
+      "line_number": 82,
+      "code": "    text(\"What kinds of things should an intelligent agent be able to do?\")",
+      "hidden": false,
+      "step_indices": [
+        63
+      ],
+      "visits": [],
+      "anchor": 753,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 82,
+      "statement_end": 82
+    },
+    "welcome.py:83": {
+      "path": "welcome.py",
+      "line_number": 83,
+      "code": "    text(\"Here's a framework for thinking about it.\")",
+      "hidden": false,
+      "step_indices": [
+        64
+      ],
+      "visits": [],
+      "anchor": 758,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 83,
+      "statement_end": 83
+    },
+    "welcome.py:84": {
+      "path": "welcome.py",
+      "line_number": 84,
+      "code": "    image(\"images/perceive-reason-act-learn.png\", width=600)",
+      "hidden": false,
+      "step_indices": [
+        65
+      ],
+      "visits": [],
+      "anchor": 758,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 84,
+      "statement_end": 84
+    },
+    "welcome.py:86": {
+      "path": "welcome.py",
+      "line_number": 86,
+      "code": "    text(\"Motivating example: driving\")",
+      "hidden": false,
+      "step_indices": [
+        66
+      ],
+      "visits": [],
+      "anchor": 770,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 86,
+      "statement_end": 86
+    },
+    "welcome.py:87": {
+      "path": "welcome.py",
+      "line_number": 87,
+      "code": "    image(\"images/self-driving-image.png\", width=400)",
+      "hidden": false,
+      "step_indices": [
+        67
+      ],
+      "visits": [],
+      "anchor": 779,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 87,
+      "statement_end": 87
+    },
+    "welcome.py:89": {
+      "path": "welcome.py",
+      "line_number": 89,
+      "code": "    text(\"Within each of {perception, reasoning, action, learning}, there are many methods that we'll cover.\")",
+      "hidden": false,
+      "step_indices": [
+        68
+      ],
+      "visits": [],
+      "anchor": 787,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 89,
+      "statement_end": 89
+    },
+    "welcome.py:91": {
+      "path": "welcome.py",
+      "line_number": 91,
+      "code": "    text(\"**Perceive**: process raw inputs from the world\")",
+      "hidden": false,
+      "step_indices": [
+        69
+      ],
+      "visits": [],
+      "anchor": 798,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 91,
+      "statement_end": 91
+    },
+    "welcome.py:92": {
+      "path": "welcome.py",
+      "line_number": 92,
+      "code": "    text(\"- Visual scene understanding\")",
+      "hidden": false,
+      "step_indices": [
+        70
+      ],
+      "visits": [],
+      "anchor": 803,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 92,
+      "statement_end": 92
+    },
+    "welcome.py:93": {
+      "path": "welcome.py",
+      "line_number": 93,
+      "code": "    text(\"- Speech recognition\")",
+      "hidden": false,
+      "step_indices": [
+        71
+      ],
+      "visits": [],
+      "anchor": 803,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 93,
+      "statement_end": 93
+    },
+    "welcome.py:94": {
+      "path": "welcome.py",
+      "line_number": 94,
+      "code": "    text(\"- Natural language understanding\")",
+      "hidden": false,
+      "step_indices": [
+        72
+      ],
+      "visits": [],
+      "anchor": 803,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 94,
+      "statement_end": 94
+    },
+    "welcome.py:96": {
+      "path": "welcome.py",
+      "line_number": 96,
+      "code": "    text(\"**Reason**: use knowledge + percepts to draw inferences about the world\")",
+      "hidden": false,
+      "step_indices": [
+        73
+      ],
+      "visits": [],
+      "anchor": 803,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 96,
+      "statement_end": 96
+    },
+    "welcome.py:97": {
+      "path": "welcome.py",
+      "line_number": 97,
+      "code": "    text(\"- Uniform cost search (in a deterministic world)\")",
+      "hidden": false,
+      "step_indices": [
+        74
+      ],
+      "visits": [],
+      "anchor": 813,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 97,
+      "statement_end": 97
+    },
+    "welcome.py:98": {
+      "path": "welcome.py",
+      "line_number": 98,
+      "code": "    text(\"- Value iteration (decision-making under uncertainty)\")",
+      "hidden": false,
+      "step_indices": [
+        75
+      ],
+      "visits": [],
+      "anchor": 822,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 98,
+      "statement_end": 98
+    },
+    "welcome.py:99": {
+      "path": "welcome.py",
+      "line_number": 99,
+      "code": "    text(\"- Minimax (for adversarial games)\")",
+      "hidden": false,
+      "step_indices": [
+        76
+      ],
+      "visits": [],
+      "anchor": 822,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 99,
+      "statement_end": 99
+    },
+    "welcome.py:100": {
+      "path": "welcome.py",
+      "line_number": 100,
+      "code": "    text(\"- Probabilistic inference (in Bayesian networks)\")",
+      "hidden": false,
+      "step_indices": [
+        77
+      ],
+      "visits": [],
+      "anchor": 830,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 100,
+      "statement_end": 100
+    },
+    "welcome.py:102": {
+      "path": "welcome.py",
+      "line_number": 102,
+      "code": "    text(\"**Act**: output actions that affect the world\")",
+      "hidden": false,
+      "step_indices": [
+        78
+      ],
+      "visits": [],
+      "anchor": 835,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 102,
+      "statement_end": 102
+    },
+    "welcome.py:103": {
+      "path": "welcome.py",
+      "line_number": 103,
+      "code": "    text(\"- Text/image generation\")",
+      "hidden": false,
+      "step_indices": [
+        79
+      ],
+      "visits": [],
+      "anchor": 840,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 103,
+      "statement_end": 103
+    },
+    "welcome.py:104": {
+      "path": "welcome.py",
+      "line_number": 104,
+      "code": "    text(\"- Speech synthesis\")",
+      "hidden": false,
+      "step_indices": [
+        80
+      ],
+      "visits": [],
+      "anchor": 840,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 104,
+      "statement_end": 104
+    },
+    "welcome.py:105": {
+      "path": "welcome.py",
+      "line_number": 105,
+      "code": "    text(\"- Code execution\")",
+      "hidden": false,
+      "step_indices": [
+        81
+      ],
+      "visits": [],
+      "anchor": 849,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 105,
+      "statement_end": 105
+    },
+    "welcome.py:106": {
+      "path": "welcome.py",
+      "line_number": 106,
+      "code": "    text(\"- Robot manipulation\")",
+      "hidden": false,
+      "step_indices": [
+        82
+      ],
+      "visits": [],
+      "anchor": 849,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 106,
+      "statement_end": 106
+    },
+    "welcome.py:108": {
+      "path": "welcome.py",
+      "line_number": 108,
+      "code": "    text(\"**Learn**: update agent based on experience\")",
+      "hidden": false,
+      "step_indices": [
+        83
+      ],
+      "visits": [],
+      "anchor": 859,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 108,
+      "statement_end": 108
+    },
+    "welcome.py:109": {
+      "path": "welcome.py",
+      "line_number": 109,
+      "code": "    text(\"- Gradient descent\")",
+      "hidden": false,
+      "step_indices": [
+        84
+      ],
+      "visits": [],
+      "anchor": 859,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 109,
+      "statement_end": 109
+    },
+    "welcome.py:110": {
+      "path": "welcome.py",
+      "line_number": 110,
+      "code": "    text(\"- Q-learning (reinforcement learning)\")",
+      "hidden": false,
+      "step_indices": [
+        85
+      ],
+      "visits": [],
+      "anchor": 863,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 110,
+      "statement_end": 110
+    },
+    "welcome.py:111": {
+      "path": "welcome.py",
+      "line_number": 111,
+      "code": "    text(\"- Expectation maximization (for Bayesian networks)\")",
+      "hidden": false,
+      "step_indices": [
+        86
+      ],
+      "visits": [],
+      "anchor": 863,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 111,
+      "statement_end": 111
+    },
+    "welcome.py:113": {
+      "path": "welcome.py",
+      "line_number": 113,
+      "code": "    text(\"...all under **resource constraints**\")",
+      "hidden": false,
+      "step_indices": [
+        87
+      ],
+      "visits": [],
+      "anchor": 869,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 113,
+      "statement_end": 113
+    },
+    "welcome.py:114": {
+      "path": "welcome.py",
+      "line_number": 114,
+      "code": "    text(\"- Computation: running time (also: memory, communication)\")",
+      "hidden": false,
+      "step_indices": [
+        88
+      ],
+      "visits": [],
+      "anchor": 879,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 114,
+      "statement_end": 114
+    },
+    "welcome.py:115": {
+      "path": "welcome.py",
+      "line_number": 115,
+      "code": "    text(\"- Information: data / experience, available inputs in a given situation\")",
+      "hidden": false,
+      "step_indices": [
+        89
+      ],
+      "visits": [],
+      "anchor": 890,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 115,
+      "statement_end": 115
+    },
+    "welcome.py:117": {
+      "path": "welcome.py",
+      "line_number": 117,
+      "code": "    text(\"### What should the agent do?\")",
+      "hidden": false,
+      "step_indices": [
+        90
+      ],
+      "visits": [],
+      "anchor": 897,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 117,
+      "statement_end": 117
+    },
+    "welcome.py:118": {
+      "path": "welcome.py",
+      "line_number": 118,
+      "code": "    text(\"But what does the **developer** want the agent to achieve?\")",
+      "hidden": false,
+      "step_indices": [
+        91
+      ],
+      "visits": [],
+      "anchor": 907,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 118,
+      "statement_end": 118
+    },
+    "welcome.py:119": {
+      "path": "welcome.py",
+      "line_number": 119,
+      "code": "    text(\"- Developer has values / goals / objectives / utility functions\")",
+      "hidden": false,
+      "step_indices": [
+        92
+      ],
+      "visits": [],
+      "anchor": 914,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 119,
+      "statement_end": 119
+    },
+    "welcome.py:120": {
+      "path": "welcome.py",
+      "line_number": 120,
+      "code": "    text(\"- These are notoriously hard to write down completely and precisely\")",
+      "hidden": false,
+      "step_indices": [
+        93
+      ],
+      "visits": [],
+      "anchor": 919,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 120,
+      "statement_end": 120
+    },
+    "welcome.py:121": {
+      "path": "welcome.py",
+      "line_number": 121,
+      "code": "    text(\"- Example: ChatGPT aims to be informative, avoid hallucinations, avoid sycophancy, refuse harmful queries\")",
+      "hidden": false,
+      "step_indices": [
+        94
+      ],
+      "visits": [],
+      "anchor": 923,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 121,
+      "statement_end": 121
+    },
+    "welcome.py:122": {
+      "path": "welcome.py",
+      "line_number": 122,
+      "code": "    text(\"- Alignment: do the agent's actions follow the developer's values?\")",
+      "hidden": false,
+      "step_indices": [
+        95
+      ],
+      "visits": [],
+      "anchor": 937,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 122,
+      "statement_end": 122
+    },
+    "welcome.py:123": {
+      "path": "welcome.py",
+      "line_number": 123,
+      "code": "    text(\"- Misalignment: when the agent's actions do not (e.g., hacking to find solutions on Hugging Face)\")",
+      "hidden": false,
+      "step_indices": [
+        96
+      ],
+      "visits": [],
+      "anchor": 946,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 123,
+      "statement_end": 123
+    },
+    "welcome.py:125": {
+      "path": "welcome.py",
+      "line_number": 125,
+      "code": "    text(\"Also what impact we want the agent to have on **society**?\")",
+      "hidden": false,
+      "step_indices": [
+        97
+      ],
+      "visits": [],
+      "anchor": 971,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 125,
+      "statement_end": 125
+    },
+    "welcome.py:126": {
+      "path": "welcome.py",
+      "line_number": 126,
+      "code": "    text(\"- Issues: privacy, copyright, jobs, inequality, geopolitics\")",
+      "hidden": false,
+      "step_indices": [
+        98
+      ],
+      "visits": [],
+      "anchor": 978,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 126,
+      "statement_end": 126
+    },
+    "welcome.py:127": {
+      "path": "welcome.py",
+      "line_number": 127,
+      "code": "    text(\"- This is a deep, **sociotechnical** problem (who's *we*?)\")",
+      "hidden": false,
+      "step_indices": [
+        99
+      ],
+      "visits": [],
+      "anchor": 1033,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 127,
+      "statement_end": 127
+    },
+    "welcome.py:128": {
+      "path": "welcome.py",
+      "line_number": 128,
+      "code": "    text(\"- Fundamental tradeoffs between people's values (governance question)\")",
+      "hidden": false,
+      "step_indices": [
+        100
+      ],
+      "visits": [],
+      "anchor": 1033,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 128,
+      "statement_end": 128
+    },
+    "welcome.py:129": {
+      "path": "welcome.py",
+      "line_number": 129,
+      "code": "    text(\"- Unintended consequences (social media, impact on education)\")",
+      "hidden": false,
+      "step_indices": [
+        101
+      ],
+      "visits": [],
+      "anchor": 1071,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 129,
+      "statement_end": 129
+    },
+    "welcome.py:131": {
+      "path": "welcome.py",
+      "line_number": 131,
+      "code": "    text(\"### Summary\")",
+      "hidden": false,
+      "step_indices": [
+        102
+      ],
+      "visits": [],
+      "anchor": 1076,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 131,
+      "statement_end": 131
+    },
+    "welcome.py:132": {
+      "path": "welcome.py",
+      "line_number": 132,
+      "code": "    text(\"- Ingredients of intelligence: perception, reasoning, action, learning\")",
+      "hidden": false,
+      "step_indices": [
+        103
+      ],
+      "visits": [],
+      "anchor": 1084,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 132,
+      "statement_end": 132
+    },
+    "welcome.py:133": {
+      "path": "welcome.py",
+      "line_number": 133,
+      "code": "    text(\"- Resource constraints: computation, information\"), note(\"So we'll want to develop algorithms that are compute and data efficient.\")",
+      "hidden": false,
+      "step_indices": [
+        104
+      ],
+      "visits": [],
+      "anchor": 1090,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 133,
+      "statement_end": 133
+    },
+    "welcome.py:134": {
+      "path": "welcome.py",
+      "line_number": 134,
+      "code": "    text(\"- Developer goals: how to build AI to accomplish something?\")",
+      "hidden": false,
+      "step_indices": [
+        105
+      ],
+      "visits": [],
+      "anchor": 1095,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 134,
+      "statement_end": 134
+    },
+    "welcome.py:135": {
+      "path": "welcome.py",
+      "line_number": 135,
+      "code": "    text(\"- Societal goals: how to build and govern AI that benefits society?\")",
+      "hidden": false,
+      "step_indices": [
+        106
+      ],
+      "visits": [],
+      "anchor": 1108,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 135,
+      "statement_end": 135
+    },
+    "welcome.py:138": {
+      "path": "welcome.py",
+      "line_number": 138,
+      "code": "def about_this_course():",
+      "hidden": false,
+      "step_indices": [
+        109
+      ],
+      "visits": [],
+      "anchor": 1148,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 138,
+      "statement_end": 194
+    },
+    "welcome.py:139": {
+      "path": "welcome.py",
+      "line_number": 139,
+      "code": "    text(\"### Understanding\")",
+      "hidden": false,
+      "step_indices": [
+        110
+      ],
+      "visits": [],
+      "anchor": 1148,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 139,
+      "statement_end": 139
+    },
+    "welcome.py:140": {
+      "path": "welcome.py",
+      "line_number": 140,
+      "code": "    text(\"Why take this course?\")",
+      "hidden": false,
+      "step_indices": [
+        111
+      ],
+      "visits": [],
+      "anchor": 1153,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 140,
+      "statement_end": 140
+    },
+    "welcome.py:141": {
+      "path": "welcome.py",
+      "line_number": 141,
+      "code": "    text(\"Why learn AI (or anything) at all?\")",
+      "hidden": false,
+      "step_indices": [
+        112
+      ],
+      "visits": [],
+      "anchor": 1153,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 141,
+      "statement_end": 141
+    },
+    "welcome.py:142": {
+      "path": "welcome.py",
+      "line_number": 142,
+      "code": "    text(\"If you want to build an AI system, just prompt a frontier model.\")",
+      "hidden": false,
+      "step_indices": [
+        113
+      ],
+      "visits": [],
+      "anchor": 1161,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 142,
+      "statement_end": 142
+    },
+    "welcome.py:143": {
+      "path": "welcome.py",
+      "line_number": 143,
+      "code": "    text(\"It will do it faster and better.\")",
+      "hidden": false,
+      "step_indices": [
+        114
+      ],
+      "visits": [],
+      "anchor": 1174,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 143,
+      "statement_end": 143
+    },
+    "welcome.py:145": {
+      "path": "welcome.py",
+      "line_number": 145,
+      "code": "    text(\"The reason to take this class: **understanding** 💡\")",
+      "hidden": false,
+      "step_indices": [
+        115
+      ],
+      "visits": [],
+      "anchor": 1181,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 145,
+      "statement_end": 145
+    },
+    "welcome.py:146": {
+      "path": "welcome.py",
+      "line_number": 146,
+      "code": "    text(\"1. Understanding keeps your head on straight and enables better decisions\")",
+      "hidden": false,
+      "step_indices": [
+        116
+      ],
+      "visits": [],
+      "anchor": 1203,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 146,
+      "statement_end": 146
+    },
+    "welcome.py:147": {
+      "path": "welcome.py",
+      "line_number": 147,
+      "code": "    text(\"2. Still far from most efficient/aligned AI possible, many open research problems to work on\")",
+      "hidden": false,
+      "step_indices": [
+        117
+      ],
+      "visits": [],
+      "anchor": 1244,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 147,
+      "statement_end": 147
+    },
+    "welcome.py:148": {
+      "path": "welcome.py",
+      "line_number": 148,
+      "code": "    text(\"3. Exercise your brain\")",
+      "hidden": false,
+      "step_indices": [
+        118
+      ],
+      "visits": [],
+      "anchor": 1304,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 148,
+      "statement_end": 148
+    },
+    "welcome.py:149": {
+      "path": "welcome.py",
+      "line_number": 149,
+      "code": "    text(\"4. Joy of learning\")",
+      "hidden": false,
+      "step_indices": [
+        119
+      ],
+      "visits": [],
+      "anchor": 1316,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 149,
+      "statement_end": 149
+    },
+    "welcome.py:151": {
+      "path": "welcome.py",
+      "line_number": 151,
+      "code": "    text(\"AI has clearly made huge leaps (e.g., capable cybersecurity agents).\")",
+      "hidden": false,
+      "step_indices": [
+        120
+      ],
+      "visits": [],
+      "anchor": 1336,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 151,
+      "statement_end": 151
+    },
+    "welcome.py:152": {
+      "path": "welcome.py",
+      "line_number": 152,
+      "code": "    text(\"But the methods are still based on timeless foundations (e.g., linear algebra).\")",
+      "hidden": false,
+      "step_indices": [
+        121
+      ],
+      "visits": [],
+      "anchor": 1358,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 152,
+      "statement_end": 152
+    },
+    "welcome.py:154": {
+      "path": "welcome.py",
+      "line_number": 154,
+      "code": "    text(\"How do running agents for a long time result in unintended consequences?\")",
+      "hidden": false,
+      "step_indices": [
+        122
+      ],
+      "visits": [],
+      "anchor": 1382,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 154,
+      "statement_end": 154
+    },
+    "welcome.py:155": {
+      "path": "welcome.py",
+      "line_number": 155,
+      "code": "    text(\"⇒ How do reinforcement learning algorithms update model parameters?\")",
+      "hidden": false,
+      "step_indices": [
+        123
+      ],
+      "visits": [],
+      "anchor": 1388,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 155,
+      "statement_end": 155
+    },
+    "welcome.py:156": {
+      "path": "welcome.py",
+      "line_number": 156,
+      "code": "    text(\"⇒ How do you compute a stochastic gradient of a neural network?\")",
+      "hidden": false,
+      "step_indices": [
+        124
+      ],
+      "visits": [],
+      "anchor": 1394,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 156,
+      "statement_end": 156
+    },
+    "welcome.py:157": {
+      "path": "welcome.py",
+      "line_number": 157,
+      "code": "    text(\"⇒ What is a tensor?\")",
+      "hidden": false,
+      "step_indices": [
+        125
+      ],
+      "visits": [],
+      "anchor": 1401,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 157,
+      "statement_end": 157
+    },
+    "welcome.py:159": {
+      "path": "welcome.py",
+      "line_number": 159,
+      "code": "    text(\"### How students will learn\")",
+      "hidden": false,
+      "step_indices": [
+        126
+      ],
+      "visits": [],
+      "anchor": 1411,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 159,
+      "statement_end": 159
+    },
+    "welcome.py:160": {
+      "path": "welcome.py",
+      "line_number": 160,
+      "code": "    text(\"What should learning look like in the era of capable AI?\")",
+      "hidden": false,
+      "step_indices": [
+        127
+      ],
+      "visits": [],
+      "anchor": 1424,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 160,
+      "statement_end": 160
+    },
+    "welcome.py:162": {
+      "path": "welcome.py",
+      "line_number": 162,
+      "code": "    text(\"- Lectures (in person, recorded)\")",
+      "hidden": false,
+      "step_indices": [
+        128
+      ],
+      "visits": [],
+      "anchor": 1440,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 162,
+      "statement_end": 162
+    },
+    "welcome.py:163": {
+      "path": "welcome.py",
+      "line_number": 163,
+      "code": "    text(\"- 7 homeworks (out Monday, due Monday)\")",
+      "hidden": false,
+      "step_indices": [
+        129
+      ],
+      "visits": [],
+      "anchor": 1452,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 163,
+      "statement_end": 163
+    },
+    "welcome.py:164": {
+      "path": "welcome.py",
+      "line_number": 164,
+      "code": "    text(\"- Final exam (rather, the studying before the exam)\")",
+      "hidden": false,
+      "step_indices": [
+        130
+      ],
+      "visits": [],
+      "anchor": 1452,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 164,
+      "statement_end": 164
+    },
+    "welcome.py:165": {
+      "path": "welcome.py",
+      "line_number": 165,
+      "code": "    text(\"- Project (optional)\")",
+      "hidden": false,
+      "step_indices": [
+        131
+      ],
+      "visits": [],
+      "anchor": 1466,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 165,
+      "statement_end": 165
+    },
+    "welcome.py:166": {
+      "path": "welcome.py",
+      "line_number": 166,
+      "code": "    text(\"- Office hours + Ed\")",
+      "hidden": false,
+      "step_indices": [
+        132
+      ],
+      "visits": [],
+      "anchor": 1475,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 166,
+      "statement_end": 166
+    },
+    "welcome.py:167": {
+      "path": "welcome.py",
+      "line_number": 167,
+      "code": "    text(\"- AI as a tutor\")",
+      "hidden": false,
+      "step_indices": [
+        133
+      ],
+      "visits": [],
+      "anchor": 1482,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 167,
+      "statement_end": 167
+    },
+    "welcome.py:169": {
+      "path": "welcome.py",
+      "line_number": 169,
+      "code": "    text(\"**Honor code + AI policy**:\")",
+      "hidden": false,
+      "step_indices": [
+        134
+      ],
+      "visits": [],
+      "anchor": 1502,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 169,
+      "statement_end": 169
+    },
+    "welcome.py:170": {
+      "path": "welcome.py",
+      "line_number": 170,
+      "code": "    text(\"If you use AI, you must use it with the official `AGENTS.md` file (it won't generate code).\")",
+      "hidden": false,
+      "step_indices": [
+        135
+      ],
+      "visits": [],
+      "anchor": 1513,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 170,
+      "statement_end": 170
+    },
+    "welcome.py:171": {
+      "path": "welcome.py",
+      "line_number": 171,
+      "code": "    text(\"If you use AI to do your homework:\")",
+      "hidden": false,
+      "step_indices": [
+        136
+      ],
+      "visits": [],
+      "anchor": 1533,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 171,
+      "statement_end": 171
+    },
+    "welcome.py:172": {
+      "path": "welcome.py",
+      "line_number": 172,
+      "code": "    text(\"1. You will learn nothing.\")",
+      "hidden": false,
+      "step_indices": [
+        137
+      ],
+      "visits": [],
+      "anchor": 1539,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 172,
+      "statement_end": 172
+    },
+    "welcome.py:173": {
+      "path": "welcome.py",
+      "line_number": 173,
+      "code": "    text(\"2. You will feel bad.\")",
+      "hidden": false,
+      "step_indices": [
+        138
+      ],
+      "visits": [],
+      "anchor": 1544,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 173,
+      "statement_end": 173
+    },
+    "welcome.py:174": {
+      "path": "welcome.py",
+      "line_number": 174,
+      "code": "    text(\"3. We will file an honor code violation.\")",
+      "hidden": false,
+      "step_indices": [
+        139
+      ],
+      "visits": [],
+      "anchor": 1550,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 174,
+      "statement_end": 174
+    },
+    "welcome.py:175": {
+      "path": "welcome.py",
+      "line_number": 175,
+      "code": "    text(\"Please read the policy carefully.\")",
+      "hidden": false,
+      "step_indices": [
+        140
+      ],
+      "visits": [],
+      "anchor": 1550,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 175,
+      "statement_end": 175
+    },
+    "welcome.py:177": {
+      "path": "welcome.py",
+      "line_number": 177,
+      "code": "    text(\"**[Homework check-ins](https://stanford-cs221.github.io/autumn2026/checkins.html)** (new this year):\")",
+      "hidden": false,
+      "step_indices": [
+        141
+      ],
+      "visits": [],
+      "anchor": 1565,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 177,
+      "statement_end": 177
+    },
+    "welcome.py:178": {
+      "path": "welcome.py",
+      "line_number": 178,
+      "code": "    text(\"- Goal: help students learn better\")",
+      "hidden": false,
+      "step_indices": [
+        142
+      ],
+      "visits": [],
+      "anchor": 1572,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 178,
+      "statement_end": 178
+    },
+    "welcome.py:179": {
+      "path": "welcome.py",
+      "line_number": 179,
+      "code": "    text(\"- After turn in each homework, 10-minute 1:1 Zoom meeting with CA to answer questions\")",
+      "hidden": false,
+      "step_indices": [
+        143
+      ],
+      "visits": [],
+      "anchor": 1577,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 179,
+      "statement_end": 179
+    },
+    "welcome.py:180": {
+      "path": "welcome.py",
+      "line_number": 180,
+      "code": "    text(\"- Hopefully motivates students to better understand (and be able to explain) the material\")",
+      "hidden": false,
+      "step_indices": [
+        144
+      ],
+      "visits": [],
+      "anchor": 1606,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 180,
+      "statement_end": 180
+    },
+    "welcome.py:181": {
+      "path": "welcome.py",
+      "line_number": 181,
+      "code": "    text(\"- Provides staff better feedback on how students are understanding the material\")",
+      "hidden": false,
+      "step_indices": [
+        145
+      ],
+      "visits": [],
+      "anchor": 1638,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 181,
+      "statement_end": 181
+    },
+    "welcome.py:183": {
+      "path": "welcome.py",
+      "line_number": 183,
+      "code": "    text(\"**IRB-approved research study**:\")",
+      "hidden": false,
+      "step_indices": [
+        146
+      ],
+      "visits": [],
+      "anchor": 1655,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 183,
+      "statement_end": 183
+    },
+    "welcome.py:184": {
+      "path": "welcome.py",
+      "line_number": 184,
+      "code": "    text(\"Question: do homework check-ins improve learning outcomes?\")",
+      "hidden": false,
+      "step_indices": [
+        147
+      ],
+      "visits": [],
+      "anchor": 1668,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 184,
+      "statement_end": 184
+    },
+    "welcome.py:185": {
+      "path": "welcome.py",
+      "line_number": 185,
+      "code": "    text(\"Students will be divided **randomly** into two groups:\")",
+      "hidden": false,
+      "step_indices": [
+        148
+      ],
+      "visits": [],
+      "anchor": 1674,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 185,
+      "statement_end": 185
+    },
+    "welcome.py:186": {
+      "path": "welcome.py",
+      "line_number": 186,
+      "code": "    text(\"- A: no homework check-ins\")",
+      "hidden": false,
+      "step_indices": [
+        149
+      ],
+      "visits": [],
+      "anchor": 1683,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 186,
+      "statement_end": 186
+    },
+    "welcome.py:187": {
+      "path": "welcome.py",
+      "line_number": 187,
+      "code": "    text(\"- B: homework check-ins\")",
+      "hidden": false,
+      "step_indices": [
+        150
+      ],
+      "visits": [],
+      "anchor": 1688,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 187,
+      "statement_end": 187
+    },
+    "welcome.py:188": {
+      "path": "welcome.py",
+      "line_number": 188,
+      "code": "    text(\"Do not ask us to switch us groups (that would bias the randomized control trial).\")",
+      "hidden": false,
+      "step_indices": [
+        151
+      ],
+      "visits": [],
+      "anchor": 1695,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 188,
+      "statement_end": 188
+    },
+    "welcome.py:189": {
+      "path": "welcome.py",
+      "line_number": 189,
+      "code": "    text(\"Grading of group A will be done independently of group B.\")",
+      "hidden": false,
+      "step_indices": [
+        152
+      ],
+      "visits": [],
+      "anchor": 1707,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 189,
+      "statement_end": 189
+    },
+    "welcome.py:190": {
+      "path": "welcome.py",
+      "line_number": 190,
+      "code": "    text(\"At the end of class, measure average-final-exam-score(B) - average-final-exam-score(A)\")",
+      "hidden": false,
+      "step_indices": [
+        153
+      ],
+      "visits": [],
+      "anchor": 1723,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 190,
+      "statement_end": 190
+    },
+    "welcome.py:191": {
+      "path": "welcome.py",
+      "line_number": 191,
+      "code": "    text(\"If you have questions or concerns, please come talk to us.\")",
+      "hidden": false,
+      "step_indices": [
+        154
+      ],
+      "visits": [],
+      "anchor": 1738,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 191,
+      "statement_end": 191
+    },
+    "welcome.py:193": {
+      "path": "welcome.py",
+      "line_number": 193,
+      "code": "    text(\"All course policies, coursework, and schedule are online:\")",
+      "hidden": false,
+      "step_indices": [
+        155
+      ],
+      "visits": [],
+      "anchor": 1748,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 193,
+      "statement_end": 193
+    },
+    "welcome.py:194": {
+      "path": "welcome.py",
+      "line_number": 194,
+      "code": "    link(\"https://stanford-cs221.github.io/autumn2026/\")",
+      "hidden": false,
+      "step_indices": [
+        156
+      ],
+      "visits": [],
+      "anchor": 1762,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 194,
+      "statement_end": 194
+    },
+    "welcome.py:197": {
+      "path": "welcome.py",
+      "line_number": 197,
+      "code": "def what_is_this_program():",
+      "hidden": false,
+      "step_indices": [
+        159
+      ],
+      "visits": [],
+      "anchor": 1875,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 197,
+      "statement_end": 209
+    },
+    "welcome.py:198": {
+      "path": "welcome.py",
+      "line_number": 198,
+      "code": "    text(\"This is an *executable lecture*, a program whose execution delivers the content of a lecture.\")",
+      "hidden": false,
+      "step_indices": [
+        160
+      ],
+      "visits": [],
+      "anchor": 1894,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 198,
+      "statement_end": 198
+    },
+    "welcome.py:200": {
+      "path": "welcome.py",
+      "line_number": 200,
+      "code": "    text(\"We can step through code:\")",
+      "hidden": false,
+      "step_indices": [
+        161
+      ],
+      "visits": [],
+      "anchor": 1907,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 200,
+      "statement_end": 200
+    },
+    "welcome.py:201": {
+      "path": "welcome.py",
+      "line_number": 201,
+      "code": "    total = 0  # @inspect total",
+      "hidden": false,
+      "step_indices": [
+        162
+      ],
+      "visits": [],
+      "anchor": 1918,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 201,
+      "statement_end": 201
+    },
+    "welcome.py:202": {
+      "path": "welcome.py",
+      "line_number": 202,
+      "code": "    for x in [1, 2, 3]:  # @inspect x",
+      "hidden": false,
+      "step_indices": [
+        163,
+        165,
+        167,
+        169
+      ],
+      "visits": [],
+      "anchor": 1923,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 202,
+      "statement_end": 203
+    },
+    "welcome.py:203": {
+      "path": "welcome.py",
+      "line_number": 203,
+      "code": "        total += x  # @inspect total",
+      "hidden": false,
+      "step_indices": [
+        164,
+        166,
+        168
+      ],
+      "visits": [],
+      "anchor": 1926,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 203,
+      "statement_end": 203
+    },
+    "welcome.py:205": {
+      "path": "welcome.py",
+      "line_number": 205,
+      "code": "    text(\"Why?\")",
+      "hidden": false,
+      "step_indices": [
+        170
+      ],
+      "visits": [],
+      "anchor": 1936,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 205,
+      "statement_end": 205
+    },
+    "welcome.py:206": {
+      "path": "welcome.py",
+      "line_number": 206,
+      "code": "    text(\"- Lectures inherit the hierarchical structure of code\")",
+      "hidden": false,
+      "step_indices": [
+        171
+      ],
+      "visits": [],
+      "anchor": 1936,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 206,
+      "statement_end": 206
+    },
+    "welcome.py:207": {
+      "path": "welcome.py",
+      "line_number": 207,
+      "code": "    text(\"- Code is more precise (than English and also than math)\")",
+      "hidden": false,
+      "step_indices": [
+        172
+      ],
+      "visits": [],
+      "anchor": 1944,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 207,
+      "statement_end": 207
+    },
+    "welcome.py:208": {
+      "path": "welcome.py",
+      "line_number": 208,
+      "code": "    text(\"- Code underlies AI systems\")",
+      "hidden": false,
+      "step_indices": [
+        173
+      ],
+      "visits": [],
+      "anchor": 1955,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 208,
+      "statement_end": 208
+    },
+    "welcome.py:209": {
+      "path": "welcome.py",
+      "line_number": 209,
+      "code": "    text(\"- We can still have pictures\")",
+      "hidden": false,
+      "step_indices": [
+        174
+      ],
+      "visits": [],
+      "anchor": 1960,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 209,
+      "statement_end": 209
+    },
+    "welcome.py:212": {
+      "path": "welcome.py",
+      "line_number": 212,
+      "code": "if __name__ == \"__main__\":",
+      "hidden": false,
+      "step_indices": [],
+      "visits": [],
+      "anchor": null,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 212,
+      "statement_end": 213
+    },
+    "welcome.py:213": {
+      "path": "welcome.py",
+      "line_number": 213,
+      "code": "    main()",
+      "hidden": false,
+      "step_indices": [],
+      "visits": [],
+      "anchor": null,
+      "block": "module",
+      "kind": "module",
+      "statement_start": 213,
+      "statement_end": 213
+    }
+  },
+  "groups": [],
+  "config": {
+    "target_group_count": 8
+  },
+  "trace_hash": "4b8b382a6ee253b43501be692a36a75c98917c1b1650858d17b02a9d74feb626",
+  "alignment_basis": "Exact code links from main mapping; no recomputed timestamps.",
+  "mapping_hash": "973f968143f321a0f43fb3538358dec45482aceeef1a797d183b56be74356b70",
+  "trace_origin": {
+    "kind": "live_trace",
+    "url": "https://stanford-cs221.github.io/lectures/var/traces/welcome.json",
+    "cache_file": "explanations/.cache/live-traces/objects/4b8b382a6ee253b43501be692a36a75c98917c1b1650858d17b02a9d74feb626.json"
+  },
+  "preparation_hash": "febdde74433dc8d9d3434ed5a43ae935b0543a5275184094671782c5a5e2f801",
+  "artifact_id": "ed088c1a2036e33cffa343f423fac3b36c3e0ebb86082e58366693aa5c75155f"
+}

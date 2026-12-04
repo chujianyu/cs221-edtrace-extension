@@ -1,0 +1,37 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+Plan: 170 visible lines, 7 teaching blocks, methods ['qwen_selected']
+Retrieve then Qwen-select topic welcome_s00
+Retrieve then Qwen-select topic welcome_s01
+Retrieve then Qwen-select topic welcome_s02
+Retrieve then Qwen-select topic welcome_s03
+Write qwen_selected topic welcome_s00: bind 8 lines
+Write qwen_selected topic welcome_s01: bind 50 lines
+Write qwen_selected topic welcome_s02: bind 51 lines
+Write qwen_selected topic welcome_s03: bind 61 lines
+Repair qwen_selected: 300s maximum
+Targeted notes qwen_selected: {'before': {'lines': 170, 'lines_with_notes': 170, 'distinct_notes': 27, 'placements': 504, 'placements_per_note': 18.67, 'adjacent_repeat_share': 0.923}, 'after': {'lines': 170, 'lines_with_notes': 91, 'distinct_notes': 26, 'placements': 140, 'placements_per_note': 5.38, 'adjacent_repeat_share': 0.644}}
+Evaluation: 2580s remaining, generation/repair already finished
+Validation retry 1: Evidence indices must be integers 0..5; received [6]. Do not use target indices as sources.
+/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/.cache/metrics-venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+NLI: 877 unique pairs; 877 uncached; device=cpu
+NLI 16/877
+NLI 272/877
+NLI 528/877
+NLI 784/877
+Finished: /home/runner/work/_temp/explanations/welcome/welcome/run.json
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/local_pipeline.py", line 599, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/local_pipeline.py", line 573, in main
+    (evaluate_existing(args) if args.evaluate_existing else execute(args));return
+                                                            ^^^^^^^^^^^^^
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/local_pipeline.py", line 490, in execute
+    finalize_accounting(out,identity['methods'],len(contexts))
+  File "/home/runner/work/cs221-edtrace-extension/cs221-edtrace-extension/explanations/token_accounting.py", line 102, in finalize_accounting
+    values=[result['methods'][m]['tokens_per_target'] for m in report['methods']]
+            ~~~~~~~~~~~~~~~~~^^^
+KeyError: 'qwen_selected+targeted'

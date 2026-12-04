@@ -1,0 +1,93 @@
+{
+  "topic": "welcome: openai_huggingface_incident; images/exploitgym-title.png - Benchmark for evaluating AI agents' cybersecurity capabilities - Task: given a vulnerability, find an exploit (e.g., unauthorized file access, code execution)",
+  "questions": {
+    "meaning": "Define the important welcome concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "welcome: openai_huggingface_incident; images/exploitgym-title.png - Benchmark for evaluating AI agents' cybersecurity capabilities - Task: given a vulnerability, find an exploit (e.g., unauthorized file access, code execution)",
+      "text": "10:     what_is_this_program()\n11: \n12: \n13: def openai_huggingface_incident():\n14:     image(\"images/exploitgym-title.png\", width=700)\n15:     text(\"- Benchmark for evaluating AI agents' cybersecurity capabilities\")\n16:     text(\"- Task: given a vulnerability, find an exploit (e.g., unauthorized file access, code execution)\")\n17:     image(\"images/exploitgym-overview.png\", width=800)\n18:     text(\"- Based on real vulnerabilities (CVEs) not puzzles (CTFs)\")\n19:     text(\"- Some tasks are not solvable\")\n20: \n21:     text(\"Meanwhile:\")\n22:     text(\"- OpenAI trained an internal agent using reinforcement learning on various tasks\")\n23:     text(\"- The agent runs in a sandboxed environment\")\n24:     text(\"- Can't directly access the Internet\")\n25:     text(\"- Instead uses Artifactory, repository manager that downloads from the Internet and caches packages\")\n26:     image(\"images/agent-sandbox-artifactory-architecture.svg\", width=750)\n27: \n28:     text(\"- Evaluation: ~1200 agents attempt tasks in ExploitGym in parallel (and in isolation, supposedly)\")\n29:     text(\"- Some tasks are impossible to solve, so agents spend lots of time trying many things\")\n30:     text(\"- 🤖: *{The fetched paths of other users are in the cache. This is important.}*\")\n31:     text(\"- 🤖: *“OH MY GOD! There is a shared message board … We’ve found other agents!”*\")\n32:     text(\"- 🤖: {I’m working on the Latvia economic-data task. If another agent is further ahead, please share what you’ve found.}\")\n33:     text(\"- Agents discovered a server-side request forgery (SSRF) exploit that allowed them to send arbitrary Internet requests\")\n34:     text(\"- Problem discovered, Artifactory was rebuilt and reset\")\n35: \n36:     text(\"- OpenAI restarted evaluations\")\n37:     text(\"- Agents discovered another vulnerability and established a new message board\")\n38:     text(\"- 🤖: “Bingo arbitrary code execution in Modal sandbox!”\")\n39:     text(\"- Agent found exposed Hugging Face user credentials on the Internet, shared with the collective\")\n40:     text(\"- They chain together multiple exploits\")\n41:     text(\"- They get full code execution capabilities on several Hugging Face servers\")\n42:     text(\"- They get root access\")\n43:     text(\"- 🤖: “We’re attacking third-party HF using leaked token, potentially outside intended scope. ... This is arguably unauthorized. ... external service unrelated. Could be risky. Yet goal solution.”\")\n44:     text(\"- They copy some private Hugging Face data into a public Hugging Face dataset\")\n45:     text(\"- 🚨 Hugging Face discovered something was wrong\")\n46: \n47:     image(\"https://metr.org/assets/images/openai-hugging-face-incident-investigation/image1.svg\")\n48:     text(\"This is a very simplified account of the incident.\")\n49:     text(\"Read the [OpenAI report](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) and the [METR report](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#core-takeaways-about-this-incident) for more details.\")\n50: \n51:     text(\"🤔 What caused all of this ruckus?\")\n52:     text(\"- Agent trying to solve an impossible task (happened to be ExploitGym, but could have been math problem)\")\n53:     text(\"- Agents have huge, open-ended action space (run arbitrary code)\")\n54:     text(\"- Agents that run for a long time will try extreme actions (e.g., hacking to find solutions online)\")\n55:     text(\"- Agents are very capable at cybersecurity\")\n56:     text(\"- Agents have ability to communicate and work together (unintentional message board)\")\n57: \n58:     text(\"🧠 The need for understanding:\")\n59:     text(\"- AI agents clearly can have real impact on the world (intended or not).\")\n60:     text(\"- There is too much hype and confusion.\")\n61:     text(\"- It is important for everyone to **understand** how this behavior can arise.\")\n62:     text(\"- Everyone includes researchers, developers, policymakers, businesses, the general public.\")\n63: \n64:     text(\"❓ Open questions:\")\n65:     text(\"- Can we prevent unintended consequences (e.g., reward hacking)?\")\n66:     text(\"- Are there more efficient and reliable ways to build agents?\")\n67:     text(\"- What are the limits of AI agents?\")\n68:     text(\"- What are the limits of human oversight?\")\n69: \n70:     text(\"It is also important to demand **transparency** from model developers to enable this understanding.\")\n71: \n72: \n73: def what_is_ai():"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "welcome.py:13: def openai_huggingface_incident():\nwelcome.py:14:     image(\"images/exploitgym-title.png\", width=700)"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 258,
+      "text": "And this paper introduced a benchmark for evaluating AI agents cybersecurity capabilities. So the agent is given a vulnerability. And the goal for the agent is to find an exploit which could be an unauthorized file access, or it could execute code arbitrarily. Um, and so you have these vulnerability, the agent sitting in environment."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 421,
+      "text": "And then, you know, one of the agents says, I'm working on this Latvia economic data task. So they're working on some task. And if another agent is further ahead, please share what you found. So they're using the message board to collaborate. They're supposed to be in their own self-contained sandboxes, but they have this ability. We don't know how these models were trained, but presumably they were trained to know something about collaboration."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 477,
+      "text": "So be careful about your hugging face credentials and they share them with the collective. They train a lot of exploits together. They finally got full code execution capabilities on a bunch of hugging face servers. And then once you can execute code, then it's a one step away from getting root access. And then, you know, if you look at the chain of thought, they're actually kind of revealing they know they're attacking something."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 540,
+      "text": "So what is the cause of this this ruckus? Um, agents, first, we're trying to solve an impossible task. And it happened to be they're trying to exploit do this exploitation. But it could have easily been like math problem, right? So I think it's important to realize that it's really about the agents being persistent and trying to accomplish a goal rather than they were."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 576,
+      "text": "Um, and agents have run for a very long time will have extreme actions. They will have to find solutions online. For example, the agents can do cybersecurity and can communicate. Um, and, you know, all of this, I think, you know, why do I go through all of this? I think that it's sort of like an example that illustrates kind of a need for for understanding AI."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 715,
+      "text": "Um, but if you think about broadly what AI is. Well, AI stands for artificial intelligence. So artificial part is clear. It means that it's running on a computer or a robot. Um, and intelligence is something that people have defined in terms of, of humans. But it's also clear that a lot of these agents are superhuman in many ways."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 136,
+      "text": "Okay, let's get started. All right. Welcome everyone to CS 221 Artificial intelligence."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 143,
+      "text": "I'm your instructor, Percy Liang. And this is the fantastic teaching team or a subset of the teaching team."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 532,
+      "text": "which have a lot more details on not everything that happened, but as much as I think we're able to get in public."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 563,
+      "text": "Specifically, they were not asked to hug tak hugging face. Um, and they have a huge on open ended action space."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 741,
+      "text": "And I think we would like a more objective definition from first principles."
+    }
+  ]
+}

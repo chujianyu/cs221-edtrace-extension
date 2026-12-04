@@ -1,0 +1,267 @@
+{
+  "status": "complete",
+  "evaluation": {
+    "coverage": {
+      "evaluation": {
+        "judged": 170,
+        "total": 170
+      }
+    },
+    "status": "complete",
+    "results": "/home/runner/work/_temp/explanations/welcome/welcome/metrics/metrics.json"
+  },
+  "installation": {
+    "status": "installed_unreviewed",
+    "artifact_id": "d9b51ad4f66e2b1fd58f6351f6af8e47c5d9535fa288b8f1808f0727d832dd25",
+    "lines": 170,
+    "zip": "/home/runner/work/_temp/explanations/welcome/welcome/extension.zip"
+  },
+  "wall_seconds": 108.532048291,
+  "api_cost_usd": 0,
+  "usage": {
+    "preparation": {
+      "fully_uncached": true,
+      "fresh_tokens": {
+        "input_tokens": 10716,
+        "output_tokens": 58
+      },
+      "reused_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "fresh_call_seconds": 2.3104858190000073
+    },
+    "qwen_selected_generation": {
+      "fully_uncached": true,
+      "fresh_tokens": {
+        "input_tokens": 12631,
+        "output_tokens": 2214
+      },
+      "reused_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "fresh_call_seconds": 15.723083472000042
+    },
+    "qwen_selected_repair": {
+      "source": "/home/runner/work/_temp/explanations/welcome/welcome/qwen_selected/draft",
+      "source_artifact_hash": "c0ab2829a74368742e109922177d37fe02dd72b50013c96f86ce7e31e56c8817",
+      "budget_seconds": 300.0,
+      "api_cost_usd": 0,
+      "timed_out": false,
+      "errors": [
+        {
+          "phase": "repair_or_verify",
+          "error": "Only explicitly flagged units can be edited, once each"
+        }
+      ],
+      "applied_unit_ids": [],
+      "changes": [],
+      "verification": [],
+      "source_checked_core_unit_ids": [],
+      "target_review_scope": "Model packets show representative target examples; unit checks do not certify relevance for every binding.",
+      "repair_implementation": "21012ecc1fc5891a870cc6ce57fe7e483ff8706e142395bbf20a38a02faeb238",
+      "limit": "Model review is an automatic proxy, not a proof of semantic correctness.",
+      "model_reviewed_unit_ids": [
+        "welcome_s00:uad55604772ff160f",
+        "welcome_s00:u609b4d8760e1f1f7",
+        "welcome_s00:uf679253e7325ea90",
+        "welcome_s00:u0726150759c1d4d6",
+        "welcome_s00:u092d5942d884273a",
+        "welcome_s00:u39c479ace40e1759",
+        "welcome_s01:u5f0b258090bf86ff",
+        "welcome_s01:u9b4e8321fc436d7b",
+        "welcome_s01:uc40c1da7d11f98c0",
+        "welcome_s01:ua25bc4af76fc4bc8",
+        "welcome_s01:u3571cc0767628a8b",
+        "welcome_s01:ue5843b369036d21c",
+        "welcome_s01:ufdbd90c9a654adb6",
+        "welcome_s02:u1e466afb9ee76d46",
+        "welcome_s02:u102701f67b235790",
+        "welcome_s02:u4f734efea821a4a9",
+        "welcome_s02:ufed8dc8b2e3fe550",
+        "welcome_s02:u43f0e2448b212e43",
+        "welcome_s02:u68ab9abea072b0e3",
+        "welcome_s02:u0798c6866cff5863",
+        "welcome_s03:ua298ff99b3938006",
+        "welcome_s03:u84ebf95ff212afaf",
+        "welcome_s03:ue12d320cc20bddf6",
+        "welcome_s03:ucc88ffeb0dbc99a1",
+        "welcome_s03:u8cfec36abe0591bc",
+        "welcome_s03:u95101377222f8604",
+        "welcome_s03:ua97f7cc28be5fe50"
+      ],
+      "findings": [
+        {
+          "unit": 12,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Unit claims agents 'persistently try extreme actions' without specifying the finite-step constraint of the evaluation loop or the specific guard conditions that would trigger such behavior.",
+          "sources": [
+            0
+          ],
+          "unit_id": "welcome_s01:ufdbd90c9a654adb6",
+          "source_ids": [
+            "C:10-73"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 12,
+          "category": "unsupported",
+          "severity": "medium",
+          "reason": "Unit asserts agents 'chain together multiple exploits' as a general capability without evidence from the source that this specific chaining behavior was explicitly programmed or guaranteed in the normal execution path.",
+          "sources": [
+            0
+          ],
+          "unit_id": "welcome_s01:ufdbd90c9a654adb6",
+          "source_ids": [
+            "C:10-73"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "open_findings": [
+        {
+          "unit": 12,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Unit claims agents 'persistently try extreme actions' without specifying the finite-step constraint of the evaluation loop or the specific guard conditions that would trigger such behavior.",
+          "sources": [
+            0
+          ],
+          "unit_id": "welcome_s01:ufdbd90c9a654adb6",
+          "source_ids": [
+            "C:10-73"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 12,
+          "category": "unsupported",
+          "severity": "medium",
+          "reason": "Unit asserts agents 'chain together multiple exploits' as a general capability without evidence from the source that this specific chaining behavior was explicitly programmed or guaranteed in the normal execution path.",
+          "sources": [
+            0
+          ],
+          "unit_id": "welcome_s01:ufdbd90c9a654adb6",
+          "source_ids": [
+            "C:10-73"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "reviewed_unit_ids": [
+        "welcome_s00:uad55604772ff160f",
+        "welcome_s00:u609b4d8760e1f1f7",
+        "welcome_s00:uf679253e7325ea90",
+        "welcome_s00:u0726150759c1d4d6",
+        "welcome_s00:u092d5942d884273a",
+        "welcome_s00:u39c479ace40e1759",
+        "welcome_s01:u5f0b258090bf86ff",
+        "welcome_s01:u9b4e8321fc436d7b",
+        "welcome_s01:uc40c1da7d11f98c0",
+        "welcome_s01:ua25bc4af76fc4bc8",
+        "welcome_s01:u3571cc0767628a8b",
+        "welcome_s01:ue5843b369036d21c",
+        "welcome_s01:ufdbd90c9a654adb6",
+        "welcome_s02:u1e466afb9ee76d46",
+        "welcome_s02:u102701f67b235790",
+        "welcome_s02:u4f734efea821a4a9",
+        "welcome_s02:ufed8dc8b2e3fe550",
+        "welcome_s02:u43f0e2448b212e43",
+        "welcome_s02:u68ab9abea072b0e3",
+        "welcome_s02:u0798c6866cff5863",
+        "welcome_s03:ua298ff99b3938006",
+        "welcome_s03:u84ebf95ff212afaf",
+        "welcome_s03:ue12d320cc20bddf6",
+        "welcome_s03:ucc88ffeb0dbc99a1",
+        "welcome_s03:u8cfec36abe0591bc",
+        "welcome_s03:u95101377222f8604",
+        "welcome_s03:ua97f7cc28be5fe50"
+      ],
+      "unreviewed_unit_ids": [],
+      "model": {
+        "backend": "endpoint",
+        "model_path": "Qwen/Qwen3.5-9B",
+        "revision": "Qwen/Qwen3.5-9B",
+        "host": "cs221-proxy-stanford.northcentralus.cloudapp.azure.com",
+        "role": "writer",
+        "tokenizer": "8b2b98c00a6b4d291155e4890773ca8f769aee53",
+        "thinking": false,
+        "temperature": 0.3,
+        "top_p": 0.9,
+        "implementation": "8ae79125d5a669b678cee6a6a426de346174760cb700d33ee4fa54d075ba3b2b"
+      },
+      "usage": {
+        "fully_uncached": true,
+        "fresh_tokens": {
+          "input_tokens": 29617,
+          "output_tokens": 369
+        },
+        "reused_tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "fresh_call_seconds": 5.8413269049999315
+      },
+      "token_accounting_complete": true,
+      "trusted_correction_count": 0,
+      "model_hypotheses": [
+        {
+          "unit": 12,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Unit claims agents 'persistently try extreme actions' without specifying the finite-step constraint of the evaluation loop or the specific guard conditions that would trigger such behavior.",
+          "sources": [
+            0
+          ],
+          "unit_id": "welcome_s01:ufdbd90c9a654adb6",
+          "source_ids": [
+            "C:10-73"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        },
+        {
+          "unit": 12,
+          "category": "unsupported",
+          "severity": "medium",
+          "reason": "Unit asserts agents 'chain together multiple exploits' as a general capability without evidence from the source that this specific chaining behavior was explicitly programmed or guaranteed in the normal execution path.",
+          "sources": [
+            0
+          ],
+          "unit_id": "welcome_s01:ufdbd90c9a654adb6",
+          "source_ids": [
+            "C:10-73"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "status": "needs_review",
+      "wall_seconds": 7.511470969000015,
+      "result_units_hash": "ef2d5c6b5ca84cfb0e9b82d84eb3f28132c0fdcb281778b39c015f2bcc1ee497",
+      "budget_overrun_seconds": 0,
+      "worker_reported_seconds": 7.317200600000007,
+      "worker_wall_seconds": 7.478086192999996,
+      "worker_finalization_grace_seconds": 20.0,
+      "hard_timeout": false,
+      "supervision": "Fresh Python process; terminate/kill before deadline with reserved finalization time",
+      "worker_exit_code": 0
+    }
+  },
+  "targets": 170,
+  "methods": [
+    "qwen_selected"
+  ],
+  "full_lecture": true,
+  "resumed": false,
+  "timing_scope": "this invocation; cached work is not a fresh benchmark",
+  "quality_status": "unreviewed_automatic_proxies_only",
+  "evaluation_complete": true
+}

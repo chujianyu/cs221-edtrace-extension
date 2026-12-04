@@ -1,0 +1,105 @@
+{
+  "topic": "welcome: what_is_ai, about_this_course, what_is_this_program; **Learn**: update agent based on experience - Gradient descent - Q-learning (reinforcement learning)",
+  "questions": {
+    "meaning": "Define the important welcome concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "welcome: what_is_ai, about_this_course, what_is_this_program; **Learn**: update agent based on experience - Gradient descent - Q-learning (reinforcement learning)",
+      "text": "105:     text(\"- Code execution\")\n106:     text(\"- Robot manipulation\")\n107: \n108:     text(\"**Learn**: update agent based on experience\")\n109:     text(\"- Gradient descent\")\n110:     text(\"- Q-learning (reinforcement learning)\")\n111:     text(\"- Expectation maximization (for Bayesian networks)\")\n112: \n113:     text(\"...all under **resource constraints**\")\n114:     text(\"- Computation: running time (also: memory, communication)\")\n115:     text(\"- Information: data / experience, available inputs in a given situation\")\n116: \n117:     text(\"### What should the agent do?\")\n118:     text(\"But what does the **developer** want the agent to achieve?\")\n119:     text(\"- Developer has values / goals / objectives / utility functions\")\n120:     text(\"- These are notoriously hard to write down completely and precisely\")\n121:     text(\"- Example: ChatGPT aims to be informative, avoid hallucinations, avoid sycophancy, refuse harmful queries\")\n122:     text(\"- Alignment: do the agent's actions follow the developer's values?\")\n123:     text(\"- Misalignment: when the agent's actions do not (e.g., hacking to find solutions on Hugging Face)\")\n124: \n125:     text(\"Also what impact we want the agent to have on **society**?\")\n126:     text(\"- Issues: privacy, copyright, jobs, inequality, geopolitics\")\n127:     text(\"- This is a deep, **sociotechnical** problem (who's *we*?)\")\n128:     text(\"- Fundamental tradeoffs between people's values (governance question)\")\n129:     text(\"- Unintended consequences (social media, impact on education)\")\n130: \n131:     text(\"### Summary\")\n132:     text(\"- Ingredients of intelligence: perception, reasoning, action, learning\")\n133:     text(\"- Resource constraints: computation, information\"), note(\"So we'll want to develop algorithms that are compute and data efficient.\")\n134:     text(\"- Developer goals: how to build AI to accomplish something?\")\n135:     text(\"- Societal goals: how to build and govern AI that benefits society?\")\n136: \n137: \n138: def about_this_course():\n139:     text(\"### Understanding\")\n140:     text(\"Why take this course?\")\n141:     text(\"Why learn AI (or anything) at all?\")\n142:     text(\"If you want to build an AI system, just prompt a frontier model.\")\n143:     text(\"It will do it faster and better.\")\n144: \n145:     text(\"The reason to take this class: **understanding** 💡\")\n146:     text(\"1. Understanding keeps your head on straight and enables better decisions\")\n147:     text(\"2. Still far from most efficient/aligned AI possible, many open research problems to work on\")\n148:     text(\"3. Exercise your brain\")\n149:     text(\"4. Joy of learning\")\n150: \n151:     text(\"AI has clearly made huge leaps (e.g., capable cybersecurity agents).\")\n152:     text(\"But the methods are still based on timeless foundations (e.g., linear algebra).\")\n153: \n154:     text(\"How do running agents for a long time result in unintended consequences?\")\n155:     text(\"⇒ How do reinforcement learning algorithms update model parameters?\")\n156:     text(\"⇒ How do you compute a stochastic gradient of a neural network?\")\n157:     text(\"⇒ What is a tensor?\")\n158: \n159:     text(\"### How students will learn\")\n160:     text(\"What should learning look like in the era of capable AI?\")\n161: \n162:     text(\"- Lectures (in person, recorded)\")\n163:     text(\"- 7 homeworks (out Monday, due Monday)\")\n164:     text(\"- Final exam (rather, the studying before the exam)\")\n165:     text(\"- Project (optional)\")\n166:     text(\"- Office hours + Ed\")\n167:     text(\"- AI as a tutor\")\n168: \n169:     text(\"**Honor code + AI policy**:\")\n170:     text(\"If you use AI, you must use it with the official `AGENTS.md` file (it won't generate code).\")\n171:     text(\"If you use AI to do your homework:\")\n172:     text(\"1. You will learn nothing.\")\n173:     text(\"2. You will feel bad.\")\n174:     text(\"3. We will file an honor code violation.\")\n175:     text(\"Please read the policy carefully.\")\n176: \n177:     text(\"**[Homework check-ins](https://stanford-cs221.github.io/autumn2026/checkins.html)** (new this year):\")\n178:     text(\"- Goal: help students learn better\")\n179:     text(\"- After turn in each homework, 10-minute 1:1 Zoom meeting with CA to answer questions\")\n180:     text(\"- Hopefully motivates students to better understand (and be able to explain) the material\")\n181:     text(\"- Provides staff better feedback on how students are understanding the material\")\n182: \n183:     text(\"**IRB-approved research study**:\")\n184:     text(\"Question: do homework check-ins improve learning outcomes?\")\n185:     text(\"Students will be divided **randomly** into two groups:\")\n186:     text(\"- A: no homework check-ins\")\n187:     text(\"- B: homework check-ins\")\n188:     text(\"Do not ask us to switch us groups (that would bias the randomized control trial).\")\n189:     text(\"Grading of group A will be done independently of group B.\")\n190:     text(\"At the end of class, measure average-final-exam-score(B) - average-final-exam-score(A)\")\n191:     text(\"If you have questions or concerns, please come talk to us.\")\n192: \n193:     text(\"All course policies, coursework, and schedule are online:\")\n194:     link(\"https://stanford-cs221.github.io/autumn2026/\")\n195: \n196: \n197: def what_is_this_program():\n198:     text(\"This is an *executable lecture*, a program whose execution delivers the content of a lecture.\")\n199: \n200:     text(\"We can step through code:\")\n201:     total = 0  # @inspect total\n202:     for x in [1, 2, 3]:  # @inspect x\n203:         total += x  # @inspect total\n204: \n205:     text(\"Why?\")\n206:     text(\"- Lectures inherit the hierarchical structure of code\")\n207:     text(\"- Code is more precise (than English and also than math)\")\n208:     text(\"- Code underlies AI systems\")\n209:     text(\"- We can still have pictures\")\n210: \n211: \n212: if __name__ == \"__main__\":\n213:     main()"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "welcome.py:108:     text(\"**Learn**: update agent based on experience\")\nwelcome.py:109:     text(\"- Gradient descent\")\nwelcome.py:138: def about_this_course():\nwelcome.py:139:     text(\"### Understanding\")\nwelcome.py:197: def what_is_this_program():\nwelcome.py:198:     text(\"This is an *executable lecture*, a program whose execution delivers the content of a lecture.\")\nwelcome.py:212: if __name__ == \"__main__\":\nwelcome.py:213:     main()"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 830,
+      "text": "minimax search, and then in Bayesian networks looking at probabilistic inference. And then in terms of actions we depend on the modality. But you can generate text or images, you can synthesize speech, execute code or manipulate the world if you have an arm. Um, and then finally learning um, is is very central to intelligence because that's what allows you to improve."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 840,
+      "text": "But you can generate text or images, you can synthesize speech, execute code or manipulate the world if you have an arm. Um, and then finally learning um, is is very central to intelligence because that's what allows you to improve. We're going to look at gradient descent in the context of just a standard supervised learning Q-learning for reinforcement learning and for Bayesian networks expectation maximization."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 859,
+      "text": "We're going to look at gradient descent in the context of just a standard supervised learning Q-learning for reinforcement learning and for Bayesian networks expectation maximization. So all of this has to be done under resource constraints. Right. Because I think it's still important to remember that everything still has to obey the laws of physics."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 890,
+      "text": "If you don't have information at hand, you simply cannot solve a problem. Okay. So that's basic architecture of an agent. Um, and now there's a harder maybe question of what should the agent do? There's two versions of this. There is what is the developer want the agent to achieve? Because the developer has some intention or values or goals."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 978,
+      "text": "And here I think things get really interesting and complicated. So there's all sorts of socio technical concerns about around privacy, because these models are trained on lots of data, which could involve PII copyright. There's been a lot of legal cases around the use of Uh, you know, authors and artists works in training data for these models."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 1140,
+      "text": "Okay. Um, let me move to more discussion about this, this course. So this course is about understanding AI. Um, so why should you take this course or, you know, more broadly, why should you learn AI or why should you learn anything at all? Um, and in fact, if you wanted to build an AI system, you could you could just prompt a model."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 1366,
+      "text": "But the thing is that these methods are still based on the same stuff, the same timeless foundations. Um, and so, you know, if you have these, start with these questions like, how do you run the agents for a long time resulted in these unintended consequences? Right. To understand that, you start okay, you have to understand reinforcement learning algorithms and how they update model parameters."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 2626,
+      "text": "which is statistical AI and many ideas that kind of eventually make their way into AI actually came from outside AI. For example, basic idea of taking data and fitting models. This goes back to Gauss in the 1801. Doing kind of least squares regression or classification. Um, you know, stochastic gradient descent, you know, comes from the early 50s."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3167,
+      "text": "Neural AI really, I think, deserves a credit for providing the core paradigm, which is like how to train a neural network on lots of data. And that's how you can build intelligence. Um, and then statistical AI, I think, can be credited with providing some amount of rigor around how to think about optimization. If you have an inverse reinforcement learning, you have you think about variants of the gradients and you need a language for thinking about that."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 2622,
+      "text": "Um, I think it's worth talking a little bit about the third pillar,"
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 2656,
+      "text": "There's algorithms for finding shortest paths."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 3159,
+      "text": "You see some elements of this if you think about like agent scaffolds, that's a kind of a symbolic component that wraps around a neural model."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 3196,
+      "text": "Um, if you try to read some of these old neural net papers, you're left wondering, like, what are they?"
+    }
+  ]
+}

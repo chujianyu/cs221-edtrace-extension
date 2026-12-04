@@ -1,0 +1,67 @@
+{
+  "protocol": "sentence_nli_v2",
+  "targets": 170,
+  "methods": {
+    "qwen_selected": {
+      "Added value": {
+        "sum": 8048.245469667134,
+        "denominator": 9773.0,
+        "value": 0.8235184149869164,
+        "sentence_occurrences": 591,
+        "restatement_fraction": 0.05362767697861349,
+        "source_supported_novelty": null
+      },
+      "Essential-fact recall": {
+        "sum": 49.75889451879084,
+        "denominator": 224,
+        "value": 0.22213792195888768
+      },
+      "Evidence availability": {
+        "sum": 223.0,
+        "denominator": 224,
+        "value": 0.9955357142857143
+      },
+      "Restatement diagnostic": {
+        "value": 0.05362767697861349,
+        "denominator": 9773.0
+      },
+      "End-to-end tokens per target": {
+        "value": 327.0882352941176,
+        "denominator": 170,
+        "total_tokens": 55605,
+        "complete": true
+      }
+    },
+    "qwen_selected+targeted": {
+      "Added value": {
+        "sum": 2206.393115361687,
+        "denominator": 2742.0,
+        "value": 0.8046656146468588,
+        "sentence_occurrences": 166,
+        "restatement_fraction": 0.12185691178322974,
+        "source_supported_novelty": null
+      },
+      "Essential-fact recall": {
+        "sum": 23.071898362420598,
+        "denominator": 224,
+        "value": 0.10299954626080624
+      },
+      "Evidence availability": {
+        "sum": 223.0,
+        "denominator": 224,
+        "value": 0.9955357142857143
+      },
+      "Restatement diagnostic": {
+        "value": 0.12185691178322974,
+        "denominator": 2742.0
+      }
+    }
+  },
+  "limits": [
+    "Uncalibrated natural-language NLI; code interpretation can be unreliable.",
+    "Novelty does not establish correctness; references are frozen source-only model extractions.",
+    "Reference coverage is limited to positively bound fact/target associations; evidence availability requires full provenance.",
+    "Token totals are saved separately by explicit method/stage ownership; evaluation is excluded."
+  ],
+  "token_accounting_protocol": "explicit_call_ownership_v1"
+}

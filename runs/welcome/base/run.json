@@ -1,0 +1,212 @@
+{
+  "status": "complete",
+  "evaluation": {
+    "coverage": {
+      "evaluation": {
+        "judged": 170,
+        "total": 170
+      }
+    },
+    "status": "complete",
+    "results": "/home/runner/work/_temp/base/welcome/metrics/metrics.json"
+  },
+  "installation": {
+    "status": "not_requested"
+  },
+  "wall_seconds": 83.504104528,
+  "api_cost_usd": 0,
+  "usage": {
+    "preparation": {
+      "fully_uncached": true,
+      "fresh_tokens": {
+        "input_tokens": 5446,
+        "output_tokens": 40
+      },
+      "reused_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "fresh_call_seconds": 1.3362848030000123
+    },
+    "qwen_selected_generation": {
+      "fully_uncached": true,
+      "fresh_tokens": {
+        "input_tokens": 8913,
+        "output_tokens": 1161
+      },
+      "reused_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "fresh_call_seconds": 7.563816841000005
+    },
+    "qwen_selected_repair": {
+      "source": "/home/runner/work/_temp/base/welcome/qwen_selected/draft",
+      "source_artifact_hash": "39bbbe2481e10de257759a07bcdb8b3ad98293b2ad7411a71c818b20e8c77e06",
+      "budget_seconds": 300.0,
+      "api_cost_usd": 0,
+      "timed_out": false,
+      "errors": [],
+      "applied_unit_ids": [
+        "welcome_t01:ua1d491a5229c7323"
+      ],
+      "changes": [
+        {
+          "unit_id": "welcome_t01:ua1d491a5229c7323",
+          "action": "replace",
+          "before": {
+            "focus": "comparison",
+            "label": "Contrast",
+            "text": "While frontier models can build systems faster, the course prioritizes understanding underlying mechanisms like reinforcement learning updates to enable better decisions and address unintended consequences.",
+            "sources": [
+              "C:105-213",
+              "P:c0164,c0165,c0166,c0167"
+            ],
+            "generator_heading": "Understanding vs. Prompting",
+            "id": "welcome_t01:ua1d491a5229c7323"
+          },
+          "after": {
+            "focus": "comparison",
+            "label": "Mechanism",
+            "text": "Agents update parameters via specific algorithms like gradient descent or Q-learning, operating strictly under resource constraints of computation and available information.",
+            "sources": [
+              "P:c0164,c0165,c0166,c0167",
+              "P:c0120,c0121,c0122,c0123"
+            ],
+            "generator_heading": "Understanding vs. Prompting",
+            "id": "welcome_t01:ua1d491a5229c7323"
+          }
+        }
+      ],
+      "verification": [
+        {
+          "unit": 13,
+          "supported": true,
+          "resolved": true,
+          "reason": "Edit adds specific algorithms and resource constraints from source, resolving the precision gap."
+        }
+      ],
+      "source_checked_core_unit_ids": [],
+      "target_review_scope": "Model packets show representative target examples; unit checks do not certify relevance for every binding.",
+      "repair_implementation": "21012ecc1fc5891a870cc6ce57fe7e483ff8706e142395bbf20a38a02faeb238",
+      "limit": "Model review is an automatic proxy, not a proof of semantic correctness.",
+      "model_reviewed_unit_ids": [
+        "welcome_t00:u09d43b5481173de2",
+        "welcome_t00:u86d60dd50f26a864",
+        "welcome_t00:ud793a47fab197617",
+        "welcome_t00:u3b72a5bb6431b35d",
+        "welcome_t00:u851e35988ebfa392",
+        "welcome_t00:ub6d921d71e5c561a",
+        "welcome_t00:u8eac7ce4876cd34b",
+        "welcome_t01:u7e952cecf682b513",
+        "welcome_t01:u7d4e5891657a860d",
+        "welcome_t01:ud89a3c9cf40fde95",
+        "welcome_t01:u754c236ba3abc80f",
+        "welcome_t01:ub18860f691b6af02",
+        "welcome_t01:u4b5e26f81006262a",
+        "welcome_t01:ua1d491a5229c7323"
+      ],
+      "findings": [
+        {
+          "unit": 13,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Source lists specific algorithms (gradient descent, Q-learning) under resource constraints; unit generalizes to 'underlying mechanisms' without specifying these constraints.",
+          "sources": [
+            0,
+            3
+          ],
+          "unit_id": "welcome_t01:ua1d491a5229c7323",
+          "source_ids": [
+            "P:c0164,c0165,c0166,c0167",
+            "P:c0120,c0121,c0122,c0123"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "open_findings": [],
+      "reviewed_unit_ids": [
+        "welcome_t00:u09d43b5481173de2",
+        "welcome_t00:u86d60dd50f26a864",
+        "welcome_t00:ud793a47fab197617",
+        "welcome_t00:u3b72a5bb6431b35d",
+        "welcome_t00:u851e35988ebfa392",
+        "welcome_t00:ub6d921d71e5c561a",
+        "welcome_t00:u8eac7ce4876cd34b",
+        "welcome_t01:u7e952cecf682b513",
+        "welcome_t01:u7d4e5891657a860d",
+        "welcome_t01:ud89a3c9cf40fde95",
+        "welcome_t01:u754c236ba3abc80f",
+        "welcome_t01:ub18860f691b6af02",
+        "welcome_t01:u4b5e26f81006262a",
+        "welcome_t01:ua1d491a5229c7323"
+      ],
+      "unreviewed_unit_ids": [],
+      "model": {
+        "backend": "endpoint",
+        "model_path": "Qwen/Qwen3.5-9B",
+        "revision": "Qwen/Qwen3.5-9B",
+        "host": "cs221-proxy-stanford.northcentralus.cloudapp.azure.com",
+        "role": "writer",
+        "tokenizer": "8b2b98c00a6b4d291155e4890773ca8f769aee53",
+        "thinking": false,
+        "temperature": 0.3,
+        "top_p": 0.9,
+        "implementation": "8ae79125d5a669b678cee6a6a426de346174760cb700d33ee4fa54d075ba3b2b"
+      },
+      "usage": {
+        "fully_uncached": true,
+        "fresh_tokens": {
+          "input_tokens": 25763,
+          "output_tokens": 259
+        },
+        "reused_tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "fresh_call_seconds": 4.602614637999949
+      },
+      "token_accounting_complete": true,
+      "trusted_correction_count": 0,
+      "model_hypotheses": [
+        {
+          "unit": 13,
+          "category": "precision",
+          "severity": "medium",
+          "reason": "Source lists specific algorithms (gradient descent, Q-learning) under resource constraints; unit generalizes to 'underlying mechanisms' without specifying these constraints.",
+          "sources": [
+            0,
+            3
+          ],
+          "unit_id": "welcome_t01:ua1d491a5229c7323",
+          "source_ids": [
+            "P:c0164,c0165,c0166,c0167",
+            "P:c0120,c0121,c0122,c0123"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "status": "model_review_complete",
+      "wall_seconds": 6.306576909,
+      "result_units_hash": "1715d29049f0bdf713e8fb1f9a5b47eac029ece24be3f90eaac0dbaeaa1f7d3d",
+      "budget_overrun_seconds": 0,
+      "worker_reported_seconds": 6.0879729169999734,
+      "worker_wall_seconds": 6.275449378000019,
+      "worker_finalization_grace_seconds": 20.0,
+      "hard_timeout": false,
+      "supervision": "Fresh Python process; terminate/kill before deadline with reserved finalization time",
+      "worker_exit_code": 0
+    }
+  },
+  "targets": 170,
+  "methods": [
+    "qwen_selected"
+  ],
+  "full_lecture": true,
+  "resumed": false,
+  "timing_scope": "this invocation; cached work is not a fresh benchmark",
+  "quality_status": "unreviewed_automatic_proxies_only",
+  "evaluation_complete": true
+}
