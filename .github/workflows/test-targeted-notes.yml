@@ -1,0 +1,93 @@
+# TEMPORARY test of --targeted-notes (branch test/targeted-notes only; never merged).
+# Same setup and command as process-recordings.yml for two real lectures on the real course API, then Alisha's
+# metrics for her binding vs targeted (plus a threshold sweep). Saves the run outputs to test/targeted-notes-results.
+name: test-targeted-notes
+on:
+  push:
+    branches: [test/targeted-notes]
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        lecture: [society, first_order_logic]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy scikit-learn
+      - name: Clone the lecture notes (full history, to find lecture-day versions)
+        run: git clone --filter=blob:none https://github.com/stanford-cs221/lectures "$RUNNER_TEMP/lectures"
+      # ---- identical to process-recordings.yml from here ----
+      - name: Set up Alisha's generator (the course API does the generating)
+        run: |
+          pip install -r explanations/requirements-local.txt huggingface-hub
+          python -m venv explanations/.cache/metrics-venv
+          explanations/.cache/metrics-venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+          explanations/.cache/metrics-venv/bin/pip install -r explanations/requirements-metrics.txt
+      - name: Cache tokenizers, the NLI model and the textbook library
+        uses: actions/cache@v4
+        with:
+          path: |
+            explanations/.cache/huggingface
+            explanations/.cache/textbooks
+          key: explanation-inputs-${{ hashFiles('explanations/local_pipeline.py', 'explanations/textbook_sources.py') }}
+      - name: Explanations for ${{ matrix.lecture }}
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'Qwen/Qwen3.5-9B' }}
+        run: |
+          python recording_ingest_pipeline/explain_new_lectures.py --setup \
+            --lectures ${{ matrix.lecture }} --lectures-repo "$RUNNER_TEMP/lectures" \
+            --out "$RUNNER_TEMP/explanations" --summary "$RUNNER_TEMP/explanations.md"
+      # ---- checks ----
+      - name: Check the mapping file
+        run: |
+          cat "$RUNNER_TEMP/explanations.md"
+          python - <<'EOF'
+          import json, sys
+          sys.path.insert(0, "recording_ingest_pipeline")
+          import export_mapping
+          lecture = "${{ matrix.lecture }}"
+          for path in (f"release/panopto/{lecture}.json", f"extension/data/panopto/{lecture}.json"):
+              doc = json.load(open(path))
+              table = doc.get("explanations", [])
+              problems = export_mapping.validate(doc) + export_mapping.validate_explanations(table)
+              print(path, "explained lines:", len(table), "version:", doc.get("explanations_version"), "problems:", problems[:3])
+              assert table and not problems and "targeted" in doc["explanations_version"]
+          EOF
+      - name: Threshold sweep with Alisha's metrics
+        run: |
+          RUN="$RUNNER_TEMP/explanations/${{ matrix.lecture }}/${{ matrix.lecture }}"
+          explanations/.cache/metrics-venv/bin/python -m explanations.targeted_notes --run "$RUN" --compare \
+            --sweep "0.1/0.05,0.15/0.05,0.25/0.05,0.3/0.05,0.2/0,0.2/1"
+          for f in "$RUN"/metrics-targeted/arms/*/summary.json; do echo "$f"; cat "$f"; echo; done
+      - name: Save the outputs to test/targeted-notes-results
+        if: always()
+        run: |
+          RUN="$RUNNER_TEMP/explanations/${{ matrix.lecture }}/${{ matrix.lecture }}"
+          DEST="$RUNNER_TEMP/results"
+          git clone --depth 1 --branch test/targeted-notes "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$DEST"
+          cd "$DEST"
+          git checkout -B test/targeted-notes-results
+          rm -rf .github   # this branch holds data only
+          mkdir -p "runs/${{ matrix.lecture }}"
+          cd "$RUN"
+          find . \( -path ./preparation -o -path ./generation -o -path ./preflight -o -path ./accounting -o -path ./implementation \
+                    -o -name 'calls' -o -name 'reference-calls' -o -name 'evaluation_implementation' \) -prune -o -type f -print \
+            | while read -r f; do mkdir -p "$DEST/runs/${{ matrix.lecture }}/$(dirname "$f")"; cp "$f" "$DEST/runs/${{ matrix.lecture }}/$f"; done
+          cp "$RUNNER_TEMP/explanations/${{ matrix.lecture }}/${{ matrix.lecture }}.log" "$DEST/runs/${{ matrix.lecture }}/" 2>/dev/null || true
+          cp "$RUNNER_TEMP/explanations.md" "$DEST/runs/${{ matrix.lecture }}/summary.md" 2>/dev/null || true
+          cp "${{ github.workspace }}/release/panopto/${{ matrix.lecture }}.json" "$DEST/runs/${{ matrix.lecture }}/mapping.json" 2>/dev/null || true
+          cd "$DEST"
+          git add runs
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Run outputs: ${{ matrix.lecture }}"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin test/targeted-notes-results 2>/dev/null; git push -q origin HEAD:test/targeted-notes-results && break; sleep $((i*5)); done
