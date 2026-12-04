@@ -1,6 +1,7 @@
 # TEMPORARY test of --targeted-notes (branch test/targeted-notes only; never merged).
-# Same setup and command as process-recordings.yml for two real lectures on the real course API, then Alisha's
-# metrics for her binding vs targeted (plus a threshold sweep). Saves the run outputs to test/targeted-notes-results.
+# For two real lectures on the real course API: her pipeline (no flag) and ours (process-recordings.yml's command),
+# then her five metrics + our repetition measures, all against the baseline's references. Outputs saved to
+# test/targeted-notes-results.
 name: test-targeted-notes
 on:
   push:
@@ -12,7 +13,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
@@ -39,16 +40,29 @@ jobs:
             explanations/.cache/huggingface
             explanations/.cache/textbooks
           key: explanation-inputs-${{ hashFiles('explanations/local_pipeline.py', 'explanations/textbook_sources.py') }}
-      - name: Explanations for ${{ matrix.lecture }}
+      - name: Her pipeline (baseline, no flag, not installed)
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1' }}
           LLM_MODEL: ${{ vars.LLM_MODEL || 'Qwen/Qwen3.5-9B' }}
         run: |
-          python recording_ingest_pipeline/explain_new_lectures.py --setup \
+          python -c "import sys; sys.path.insert(0, 'recording_ingest_pipeline'); import explain_new_lectures as e; e.setup()"
+          python -m explanations.run_lectures --lecture ${{ matrix.lecture }} --source live --method qwen_selected \
+            --install-method qwen_selected --backend endpoint --endpoint-model "$LLM_MODEL" --no-install \
+            --out "$RUNNER_TEMP/base" || (echo retry; python -m explanations.run_lectures --lecture ${{ matrix.lecture }} \
+            --source live --method qwen_selected --install-method qwen_selected --backend endpoint \
+            --endpoint-model "$LLM_MODEL" --no-install --out "$RUNNER_TEMP/base" --resume)
+          tail -5 "$RUNNER_TEMP/base/${{ matrix.lecture }}.log"
+      - name: Our pipeline (process-recordings.yml's command, flag on by default)
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'Qwen/Qwen3.5-9B' }}
+        run: |
+          python recording_ingest_pipeline/explain_new_lectures.py \
             --lectures ${{ matrix.lecture }} --lectures-repo "$RUNNER_TEMP/lectures" \
             --out "$RUNNER_TEMP/explanations" --summary "$RUNNER_TEMP/explanations.md"
-      # ---- checks ----
+          grep -E "^Plan|Targeted|Write qwen_selected topic" "$RUNNER_TEMP/explanations/${{ matrix.lecture }}/${{ matrix.lecture }}.log" | head -40
       - name: Check the mapping file
         run: |
           cat "$RUNNER_TEMP/explanations.md"
@@ -62,32 +76,39 @@ jobs:
               table = doc.get("explanations", [])
               problems = export_mapping.validate(doc) + export_mapping.validate_explanations(table)
               print(path, "explained lines:", len(table), "version:", doc.get("explanations_version"), "problems:", problems[:3])
-              assert table and not problems and "targeted" in doc["explanations_version"]
+              assert table and not problems and "targeted_v2" in doc["explanations_version"]
           EOF
-      - name: Threshold sweep with Alisha's metrics
+      - name: Her metrics + ours, against the baseline's references
         run: |
-          RUN="$RUNNER_TEMP/explanations/${{ matrix.lecture }}/${{ matrix.lecture }}"
-          explanations/.cache/metrics-venv/bin/python -m explanations.targeted_notes --run "$RUN" --compare \
-            --sweep "0.1/0.05,0.15/0.05,0.25/0.05,0.3/0.05,0.2/0,0.2/1"
-          for f in "$RUN"/metrics-targeted/arms/*/summary.json; do echo "$f"; cat "$f"; echo; done
+          explanations/.cache/metrics-venv/bin/python -m explanations.targeted_notes \
+            --run "$RUNNER_TEMP/explanations/${{ matrix.lecture }}/${{ matrix.lecture }}" \
+            --baseline "$RUNNER_TEMP/base/${{ matrix.lecture }}" --compare --sweep 3,10,20
       - name: Save the outputs to test/targeted-notes-results
         if: always()
         run: |
-          RUN="$RUNNER_TEMP/explanations/${{ matrix.lecture }}/${{ matrix.lecture }}"
+          set -x
+          L=${{ matrix.lecture }}
           DEST="$RUNNER_TEMP/results"
-          git clone --depth 1 --branch test/targeted-notes "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$DEST"
-          cd "$DEST"
-          git checkout -B test/targeted-notes-results
-          rm -rf .github   # this branch holds data only
-          mkdir -p "runs/${{ matrix.lecture }}"
-          cd "$RUN"
-          find . \( -path ./preparation -o -path ./generation -o -path ./preflight -o -path ./accounting -o -path ./implementation \
-                    -o -name 'calls' -o -name 'reference-calls' -o -name 'evaluation_implementation' \) -prune -o -type f -print \
-            | while read -r f; do mkdir -p "$DEST/runs/${{ matrix.lecture }}/$(dirname "$f")"; cp "$f" "$DEST/runs/${{ matrix.lecture }}/$f"; done
-          cp "$RUNNER_TEMP/explanations/${{ matrix.lecture }}/${{ matrix.lecture }}.log" "$DEST/runs/${{ matrix.lecture }}/" 2>/dev/null || true
-          cp "$RUNNER_TEMP/explanations.md" "$DEST/runs/${{ matrix.lecture }}/summary.md" 2>/dev/null || true
-          cp "${{ github.workspace }}/release/panopto/${{ matrix.lecture }}.json" "$DEST/runs/${{ matrix.lecture }}/mapping.json" 2>/dev/null || true
-          cd "$DEST"
-          git add runs
-          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Run outputs: ${{ matrix.lecture }}"
-          for i in 1 2 3 4 5; do git pull -q --rebase origin test/targeted-notes-results 2>/dev/null; git push -q origin HEAD:test/targeted-notes-results && break; sleep $((i*5)); done
+          git init -q "$DEST" && cd "$DEST"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          if git fetch -q --depth 1 origin test/targeted-notes-results; then git checkout -q -b r FETCH_HEAD; else git checkout -q --orphan r; fi
+          save() {   # save <run dir> <name>
+            [ -d "$1" ] || return 0
+            (cd "$1" && find . \( -name preparation -o -name generation -o -name preflight -o -name accounting \
+                -o -name implementation -o -name calls -o -name reference-calls -o -name evaluation_implementation \) -prune \
+                -o -type f -print) | while read -r f; do mkdir -p "$DEST/runs/$L/$2/$(dirname "$f")"; cp "$1/$f" "$DEST/runs/$L/$2/$f"; done
+          }
+          save "$RUNNER_TEMP/base/$L" base
+          save "$RUNNER_TEMP/explanations/$L/$L" targeted
+          mkdir -p "runs/$L"
+          cp "$RUNNER_TEMP/base/$L.log" "runs/$L/base.log" || true
+          cp "$RUNNER_TEMP/explanations/$L/$L.log" "runs/$L/targeted.log" || true
+          cp "$RUNNER_TEMP/explanations.md" "runs/$L/summary.md" || true
+          cp "${{ github.workspace }}/release/panopto/$L.json" "runs/$L/mapping.json" || true
+          git add -f runs
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Run outputs: $L"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:test/targeted-notes-results && break
+            git fetch -q origin test/targeted-notes-results && git -c user.name=ci -c user.email=ci@users.noreply.github.com rebase -q FETCH_HEAD
+            sleep $((i*5))
+          done
