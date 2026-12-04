@@ -1,0 +1,159 @@
+{
+  "topic": "society: alignment; 🧭 **Alignment**: how do we make AI do what we want it to do? Reinforcement learning recipe: 1. Define a reward function that captures our values",
+  "questions": {
+    "meaning": "Define the important society concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "society: alignment; 🧭 **Alignment**: how do we make AI do what we want it to do? Reinforcement learning recipe: 1. Define a reward function that captures our values",
+      "text": "193:     text(\"💡 Lesson: always monitor multiple metrics (different subpopulations)\")\n194: \n195: \n196: def alignment():\n197:     text(\"🧭 **Alignment**: how do we make AI do what we want it to do?\")\n198: \n199:     text(\"Reinforcement learning recipe:\")\n200:     text(\"1. Define a reward function that captures our values\")\n201:     text(\"2. Train an agent to maximize the expected reward\")\n202: \n203:     text(\"⚠️ What could go wrong?\")\n204: \n205:     text(\"### 🎮 Reward hacking\")\n206:     text(\"Example from OpenAI (2016) \"), link(\"https://openai.com/index/faulty-reward-functions/\", title=\"blog\")\n207:     image(\"images/reward-hacking-boat.gif\", width=400)\n208:     text(\"- CoastRunners: the goal is to race a boat\")\n209:     text(\"- The reward is points (which you can get by hitting things)\")\n210:     text(\"- Learned policy: repeatedly loop around the harbor and never complete the race\")\n211: \n212:     text(\"OpenAI-Hugging Face incident: try to solve unsolvable problem by hacking out of the sandbox\")\n213: \n214:     text(\"**Reward hacking**: the reward function does not capture what we actually want\")\n215:     text(\"*Do what I mean, not what I say*\")\n216:     text(\"- Example: code passes unit tests, but tests are always incomplete\")\n217:     text(\"- Example: code is correct but is insecure \"), link(\"https://arxiv.org/abs/2502.11844\")\n218:     text(\"- Example: code is correct and secure, but has bad style, high complexity, etc.\")\n219:     text(\"It's really hard to get the reward function right...\")\n220:     text(\"...beware of overoptimization!\")\n221: \n222:     text(\"### 🌈 Pluralism\")\n223:     text(\"*Pluralism*: different people have different values \"), link(\"https://arxiv.org/abs/2402.05070\")\n224:     image(\"images/pluralism.svg\", width=400)\n225:     text(\"- Models should represent the diversity of thought (within the Overton window)\")\n226:     text(\"- Models should be personalized (although not sycophantic, avoid echo chambers)\")\n227: \n228:     text(\"### 🔭 Scalable oversight\")\n229:     text(\"- Language models can solve very complex problems\")\n230:     text(\"- Eventually (or already), they can generate solutions that are hard for experts to verify \"), link(\"https://arxiv.org/abs/2508.17580\")\n231:     text(\"- How can we mere mortals even evaluate the output?\")\n232:     text(\"- Idea: break down problem into smaller subproblems\")\n233:     text(\"- Idea: use AI itself (debate two AIs, constitutional AI) \"), link(\"https://arxiv.org/abs/1805.00899\"), text(\" \"), link(\"https://arxiv.org/abs/2212.08073\")\n234:     text(\"- Idea: process-level supervision rather than outcome-level supervision\")\n235: \n236:     text(\"📝 Summary (all the things that can go wrong):\")\n237:     text(\"- Reward function isn't what we want (reward hacking)\")\n238:     text(\"- There is no one reward function (pluralism)\")\n239:     text(\"- It's really hard to write down a reward function (scalable oversight)\")\n240: \n241: \n242: def copyright():"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "society.py:196: def alignment():\nsociety.py:197:     text(\"🧭 **Alignment**: how do we make AI do what we want it to do?\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 646,
+      "text": "I mean, no one's going to say like, I want. I don't care about society. I wanted to go badly. But the real question is, then what? Like, what do you do about it? Um, and you can start with principles. So there are a lot of principles. Um, you know, let's say we want to develop AI in a way that's beneficial for society and doesn't harm society."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 2015,
+      "text": "And, um, you know, messing up on this other completely, um, tractable set of cases. Okay. So moving on. I'll talk a little bit about alignment. Um, here. So, um, these days, I think alignment has been seen as a very kind of important topic. So it's basically the question of how do you make AI do what we want to do?"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 2031,
+      "text": "Um, here. So, um, these days, I think alignment has been seen as a very kind of important topic. So it's basically the question of how do you make AI do what we want to do? Um, and you know, there is and if you read the sort of a language model of literature. A typical way that you do this is using reinforcement learning."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 2046,
+      "text": "Um, and you know, there is and if you read the sort of a language model of literature. A typical way that you do this is using reinforcement learning. You define a reward function that captures your your values, and then you train an agent to maximize the expected reward. And therefore this agent will be aligned with your values."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 2120,
+      "text": "you're actually get a bunch of points. So what happens is that the policy is learning to basically get a bunch of points and never even complete the race. Okay. So this is an example of reward hacking where this is not exactly what you intended, but the algorithm is dutifully optimizing the reward and this is what you get."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 2130,
+      "text": "Okay. So this is an example of reward hacking where this is not exactly what you intended, but the algorithm is dutifully optimizing the reward and this is what you get. Um, and then uh, more recently, this whole AI hugging face incident shows that, um, as we saw on the first day of class, the model or the agent is trying to solve something that's fundamentally impossible to solve."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 2143,
+      "text": "Um, and then uh, more recently, this whole AI hugging face incident shows that, um, as we saw on the first day of class, the model or the agent is trying to solve something that's fundamentally impossible to solve. So then it basically tries all sorts of different things. Um, how how we're creative and it basically hacks out of its kind of, you know, sandbox in order to accomplish this."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 2160,
+      "text": "So then it basically tries all sorts of different things. Um, how how we're creative and it basically hacks out of its kind of, you know, sandbox in order to accomplish this. Another example is basically if going out to hugging face and downloading the solutions instead of actually solving it. So these are examples of reward hacking because this is not good behavior, but it is sort of permissible like the the reward function."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 2174,
+      "text": "Another example is basically if going out to hugging face and downloading the solutions instead of actually solving it. So these are examples of reward hacking because this is not good behavior, but it is sort of permissible like the the reward function. If it is a set up inadequately it will give you reward for these type of behaviors. Okay. So reward hacking is basically when this doesn't happen, you know, and do what I mean not what I say."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 2191,
+      "text": "If it is a set up inadequately it will give you reward for these type of behaviors. Okay. So reward hacking is basically when this doesn't happen, you know, and do what I mean not what I say. Um, the reward function doesn't capture what you actually want. Um, there are many examples of this. For example, if you're building a coding agent, the reward function might be passing all the unit tests."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 2234,
+      "text": "Um, sometimes the code is might be even correct, but it could be insecure. Or maybe it's correct and secure, but it has bad style or it's complex and so on. So the point is that it's really hard to get the reward function correct. It's basically impossible, I think, in any sort of like real world setting to exactly write down the, the reward."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 2308,
+      "text": "Okay. So then we have an issue of pluralism, which means that, um, you know, remember I said aligned to values. So whose values and different people have different values. Um, and so the there is this there's this paper who explores the idea of kind of pluralistic alignment. Um, and the idea is that, you know, models should ideally represent the diversity of thought within some sort of Overton window, right?"
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 2386,
+      "text": "Um, and, you know, eventually or I guess there are genuine solutions that are hard for experts to verify. So this is something that I think, um, is, is we're kind of remaining on and thinking about. So how can people actually even evaluate whether an output is good, right? So if you think about the reward function and the early days of language models where it's like human preferences,"
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 2400,
+      "text": "So how can people actually even evaluate whether an output is good, right? So if you think about the reward function and the early days of language models where it's like human preferences, define the reward function, you give me an output and I tell you is this good output or bad output. And this was fine when humans were still much better than AI systems."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 2412,
+      "text": "define the reward function, you give me an output and I tell you is this good output or bad output. And this was fine when humans were still much better than AI systems. But now if AI systems are super human, at least at some things, then how do we even define kind of the reward? So there's some ideas here. There's breaking a problem into smaller subproblems and verifying the, um,"
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 2469,
+      "text": "But none of these are, you know, I would say panacea or false solutions here. So a lot of things can go wrong with alignment. Um, so the reward function might not be what you want. And this happens when you if this happens then you can get reward hacking. And there is no one reward function. Um, because of a pluralism and and also it's just hard to write down a reward function."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 641,
+      "text": "So then what you should do, and I think most people kind of fit into this bucket."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 671,
+      "text": "No one's going to disagree with that. Um, and there's a number of declarations that exist."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 2114,
+      "text": "But in fact, it's actually a great policy because it turns out that if you're going around the harbor and you're knocking into things,"
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 2226,
+      "text": "So maybe you sort of exploited something or you hardcoded a bunch of, um, you know, situations to pass the unit test."
+    },
+    {
+      "index": "S22",
+      "kind": "lecture",
+      "t": 2258,
+      "text": "Um, um, and even even in math."
+    },
+    {
+      "index": "S23",
+      "kind": "lecture",
+      "t": 2378,
+      "text": "Right. So language models by now are clearly solving kind of superhuman problems, and at least in coding and in math."
+    }
+  ]
+}

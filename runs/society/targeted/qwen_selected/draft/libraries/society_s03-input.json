@@ -1,0 +1,135 @@
+{
+  "topic": "society: ecosystem_view, inequality; How do we understand the impact of AI? Where do we intervene to make this impact more positive? We often think about the AI system and its behavior, but that is insufficient.",
+  "questions": {
+    "meaning": "Define the important society concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "society: ecosystem_view, inequality; How do we understand the impact of AI? Where do we intervene to make this impact more positive? We often think about the AI system and its behavior, but that is insufficient.",
+      "text": "140:     text(\"- Accidents: developers should take more care (better testing, better precautions)\")\n141: \n142: \n143: def ecosystem_view():\n144:     text(\"How do we understand the impact of AI?\")\n145:     text(\"Where do we intervene to make this impact more positive?\")\n146: \n147:     text(\"We often think about the AI system and its behavior, but that is insufficient.\")\n148:     text(\"We need to take an ecosystem view of AI which captures how AI interacts with society.\")\n149:     image(\"images/upstream-downstream.png\", width=400)\n150: \n151:     text(\"⬆️ **Upstream**\")\n152:     text(\"AI models are created from data and compute.\")\n153:     text(\"Data comes from people.\")\n154:     text(\"Compute comes from resource extraction from the environment (energy, materials).\")\n155:     text(\"Issues:\")\n156:     text(\"- Privacy: information about people could be unintentionally revealed\")\n157:     text(\"- Copyright: creators might not be appropriately compensated\")\n158:     text(\"- Labor practices: workers might be treated poorly\")\n159:     text(\"- Environmental impact: emissions, water usage, resource extraction\")\n160: \n161:     text(\"⬇️ **Downstream**\")\n162:     text(\"AI is used by people for benefit and harm.\")\n163:     text(\"- Inequality: AI helps some more than others\")\n164:     text(\"- Harm: generate toxic content or take harmful actions\")\n165:     text(\"- Overreliance: people becoming dependent, can't think for themselves\")\n166:     text(\"- Jobs: AI displaces some job functions\")\n167: \n168: \n169: def inequality():\n170:     text(\"### 👥 Demographic inequality\")\n171:     image(\"images/gender-shades.jpg\", width=400)\n172:     text(\"- [GenderShades](http://gendershades.org/) [Buolamwini & Gebru 2018] is a classic study demonstrating inequality\")\n173:     text(\"- Face recognition models work better for some demographic groups than others\")\n174:     text(\"- After the study came out, the systems all improved!\")\n175:     text(\"- Shows the power of third-party **auditing** to incentivize companies to reduce inequality\")\n176:     text(\"- Strategy (data): collect more data for underrepresented demographic groups\")\n177:     text(\"- Strategy (algorithms): distributionally robust optimization reweights groups\"), link(\"https://arxiv.org/abs/1911.08731\")\n178:     text(\"- Aside: is gender classification even a well-defined task (self-identification for gender)?\")\n179: \n180:     text(\"### 🌐 Global bias and representation\")\n181:     image(\"images/llm-global-representation.png\", width=500)\n182:     link(\"https://arxiv.org/pdf/2402.15018\")\n183:     text(\"- Starling 7B (fine-tuned from Llama2 7B Chat) is a reward model used for post-training a language model\")\n184:     text(\"- It assigns higher reward to Western countries than non-Western countries\")\n185: \n186:     text(\"### 🔗 Spurious correlations\")\n187:     image(\"images/chest-drain.png\", width=600)\n188:     image(\"images/chest-drain-results.png\", width=300)\n189:     link(\"https://arxiv.org/abs/1909.12475\")\n190:     text(\"- *Spurious correlations* are patterns in the training data that don't generalize\")\n191:     text(\"- Minority subpopulations are often impacted most\")\n192: \n193:     text(\"💡 Lesson: always monitor multiple metrics (different subpopulations)\")\n194: \n195: \n196: def alignment():"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "society.py:143: def ecosystem_view():\nsociety.py:144:     text(\"How do we understand the impact of AI?\")\nsociety.py:169: def inequality():\nsociety.py:170:     text(\"### 👥 Demographic inequality\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 403,
+      "text": "So let's first orient ourselves. So here's a question. Why should we speaking for, you know, broadly, we technologists should care about society. Why do we have this. This lecture um, hopefully this shouldn't be that controversial, but I think it's worth going through the arguments. So first of all, technology has massive impact on society."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 856,
+      "text": "It's just that there is no 100% solution here. So, um, here's a useful way to think about the the ways in which AI impacts society. Um, um, so there's two axes here. One is intent of the person using the AI and the second is impact."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 872,
+      "text": "Um, um, so there's two axes here. One is intent of the person using the AI and the second is impact. Okay, so in this upper left quadrant here you have you have good intentions and you have positive impact. These are like using AI to do, um, you know, beneficial for beneficial, uh, pro-social applications."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 883,
+      "text": "Okay, so in this upper left quadrant here you have you have good intentions and you have positive impact. These are like using AI to do, um, you know, beneficial for beneficial, uh, pro-social applications. Um, in the lower right quadrant, you have people with bad intent trying to do bad things in the world. So like using AI to generate deepfakes and, you know, commit fraud, generate disinformation and things like that."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 1220,
+      "text": "then you know, in what sense are you kind of making decisions for your for yourself? There's inequality. Um, AI works better for worse than for different groups. We'll come back to this in a bit, um, homogenization. So, um, you know, AI because it's used everywhere and it's the same model, you imagine, same model used in every single places."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 1472,
+      "text": "You can read the source code and make sure that there's no backdoors in in code as well. Okay. Any other questions. All right. So here is also another useful way to think about the space. Um, so is is in terms of thinking about the kind of the ecosystem in which the AI models or systems live."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 1487,
+      "text": "So here is also another useful way to think about the space. Um, so is is in terms of thinking about the kind of the ecosystem in which the AI models or systems live. Um, and this has also helps us think about where you might intervene to make those impact more positive. Um, so usually we think about the AI system. What can it do?"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 1504,
+      "text": "Um, and this has also helps us think about where you might intervene to make those impact more positive. Um, so usually we think about the AI system. What can it do? Can it do harm? Can it do good things? But really, I think, um, the impact of AI stretches beyond the, AI system and to the ecosystem. So here's the picture you should have in your head."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 1543,
+      "text": "So I think it's useful to remember that AI models are created from data and compute data comes from people, and data compute comes from extracting resources from the environment, right. Energy materials. And so this I think view makes it clear that it's not like an AI is just in a cloud and and doing stuff. But you know, in order for you to even have the AI stuff has to have happen."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 1633,
+      "text": "But nonetheless, whenever you have a like energy footprint that is like in the, you know, double digit percentages of energy consumption, then you should probably pay attention to the impact of that. Now downstream AI is then used by people, so everyone uses probably an AI assistant or agent. And this can also have both benefit and harm. So it could help some people more than others creating inequality in the world."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 1678,
+      "text": "So if you think about the societal impact, it's helpful to think about which of these are more upstream, um, kind of impacts and which ones are downstream, because those are the places where the AI sort of touches the world in, in the creation of the AI and also in the deployment of AI. Okay. So I'm going to talk through some topics."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 2015,
+      "text": "And, um, you know, messing up on this other completely, um, tractable set of cases. Okay. So moving on. I'll talk a little bit about alignment. Um, here. So, um, these days, I think alignment has been seen as a very kind of important topic. So it's basically the question of how do you make AI do what we want to do?"
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 389,
+      "text": "Um, and now I'm going to talk about, um, then what what are the societal aspects of AI, which these days is pretty important, I would say."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 432,
+      "text": "This much is is pretty obvious if you just look at all the big kind of paradigm"
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 850,
+      "text": "Um, we can still steer AI in a way that tilts towards the benefits."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 913,
+      "text": "Um, so those are, I think, clear maybe what I think actually probably one of the biggest areas,"
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 1215,
+      "text": "So if you start handing over your all your keys to AI and it runs your, your life,"
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 1243,
+      "text": "You see a lot of, um, basically AI generated writing that's kind of appearing everywhere."
+    }
+  ]
+}
