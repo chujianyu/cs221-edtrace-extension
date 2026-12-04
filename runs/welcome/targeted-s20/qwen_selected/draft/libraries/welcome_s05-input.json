@@ -1,0 +1,123 @@
+{
+  "topic": "welcome: what_is_ai; **Reason**: use knowledge + percepts to draw inferences about the world - Uniform cost search (in a deterministic world) - Value iteration (decision-making under uncertainty)",
+  "questions": {
+    "meaning": "Define the important welcome concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "welcome: what_is_ai; **Reason**: use knowledge + percepts to draw inferences about the world - Uniform cost search (in a deterministic world) - Value iteration (decision-making under uncertainty)",
+      "text": "93:     text(\"- Speech recognition\")\n94:     text(\"- Natural language understanding\")\n95: \n96:     text(\"**Reason**: use knowledge + percepts to draw inferences about the world\")\n97:     text(\"- Uniform cost search (in a deterministic world)\")\n98:     text(\"- Value iteration (decision-making under uncertainty)\")\n99:     text(\"- Minimax (for adversarial games)\")\n100:     text(\"- Probabilistic inference (in Bayesian networks)\")\n101: \n102:     text(\"**Act**: output actions that affect the world\")\n103:     text(\"- Text/image generation\")\n104:     text(\"- Speech synthesis\")\n105:     text(\"- Code execution\")\n106:     text(\"- Robot manipulation\")\n107: \n108:     text(\"**Learn**: update agent based on experience\")\n109:     text(\"- Gradient descent\")\n110:     text(\"- Q-learning (reinforcement learning)\")\n111:     text(\"- Expectation maximization (for Bayesian networks)\")\n112: \n113:     text(\"...all under **resource constraints**\")\n114:     text(\"- Computation: running time (also: memory, communication)\")\n115:     text(\"- Information: data / experience, available inputs in a given situation\")\n116: \n117:     text(\"### What should the agent do?\")\n118:     text(\"But what does the **developer** want the agent to achieve?\")"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "welcome.py:96:     text(\"**Reason**: use knowledge + percepts to draw inferences about the world\")\nwelcome.py:97:     text(\"- Uniform cost search (in a deterministic world)\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 753,
+      "text": "So what kind of things should a intelligent agent be able to do? Um, here's a diagram. The agent should be able to perceive its environment. Um, it should reason using the information that it has. It should be able to take actions in the world and it should learn from its experiences. Okay, so for example, in driving you perceive the scene, you reason about where the cars and the pedestrians are and where they're going to end up."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 765,
+      "text": "It should be able to take actions in the world and it should learn from its experiences. Okay, so for example, in driving you perceive the scene, you reason about where the cars and the pedestrians are and where they're going to end up. You take actions which is going forward, left or right, and then you drive and you learn to become a better driver. And within each of these four capabilities in this class, we're going to talk about a few different, um, methods."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 779,
+      "text": "You take actions which is going forward, left or right, and then you drive and you learn to become a better driver. And within each of these four capabilities in this class, we're going to talk about a few different, um, methods. So perception is about processing raw inputs from the world. This can include vision speech and language. Um, if your reasoning, um, you're drawing inferences from the information that you have."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 798,
+      "text": "So perception is about processing raw inputs from the world. This can include vision speech and language. Um, if your reasoning, um, you're drawing inferences from the information that you have. So we're going to look at a few methods. For example, if the world is deterministic and simple, um, we have algorithms such as uniform cost search. If you have uncertainty, we're going to look at things like value iteration for Markov decision processes in adversarial games,"
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 813,
+      "text": "So we're going to look at a few methods. For example, if the world is deterministic and simple, um, we have algorithms such as uniform cost search. If you have uncertainty, we're going to look at things like value iteration for Markov decision processes in adversarial games, minimax search, and then in Bayesian networks looking at probabilistic inference. And then in terms of actions we depend on the modality."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 830,
+      "text": "minimax search, and then in Bayesian networks looking at probabilistic inference. And then in terms of actions we depend on the modality. But you can generate text or images, you can synthesize speech, execute code or manipulate the world if you have an arm. Um, and then finally learning um, is is very central to intelligence because that's what allows you to improve."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 840,
+      "text": "But you can generate text or images, you can synthesize speech, execute code or manipulate the world if you have an arm. Um, and then finally learning um, is is very central to intelligence because that's what allows you to improve. We're going to look at gradient descent in the context of just a standard supervised learning Q-learning for reinforcement learning and for Bayesian networks expectation maximization."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 859,
+      "text": "We're going to look at gradient descent in the context of just a standard supervised learning Q-learning for reinforcement learning and for Bayesian networks expectation maximization. So all of this has to be done under resource constraints. Right. Because I think it's still important to remember that everything still has to obey the laws of physics."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 869,
+      "text": "So all of this has to be done under resource constraints. Right. Because I think it's still important to remember that everything still has to obey the laws of physics. So there are still computational limitations to what things you can actually compute. Um, also memory and communication cost as well as information."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 879,
+      "text": "So there are still computational limitations to what things you can actually compute. Um, also memory and communication cost as well as information. If you don't have information at hand, you simply cannot solve a problem. Okay. So that's basic architecture of an agent. Um, and now there's a harder maybe question of what should the agent do?"
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 890,
+      "text": "If you don't have information at hand, you simply cannot solve a problem. Okay. So that's basic architecture of an agent. Um, and now there's a harder maybe question of what should the agent do? There's two versions of this. There is what is the developer want the agent to achieve? Because the developer has some intention or values or goals."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 2656,
+      "text": "There's algorithms for finding shortest paths. Um, and, you know, things like value iteration or Markov decision process. It was also from the 50s. So these were not AI people. Um, they wouldn't call themselves AI people, but the mathematical ideas, uh, were born in those areas."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 136,
+      "text": "Okay, let's get started. All right. Welcome everyone to CS 221 Artificial intelligence."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 143,
+      "text": "I'm your instructor, Percy Liang. And this is the fantastic teaching team or a subset of the teaching team."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 2647,
+      "text": "Doing kind of least squares regression or classification. Um, you know, stochastic gradient descent, you know, comes from the early 50s."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 2677,
+      "text": "And then in the in the 80s and up until the 2000, there was a kind of I would call statistical machine learning,"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "topic": "welcome: what_is_ai; ### What should the agent do? But what does the **developer** want the agent to achieve? - Developer has values / goals / objectives / utility functions",
+  "questions": {
+    "meaning": "Define the important welcome concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "welcome: what_is_ai; ### What should the agent do? But what does the **developer** want the agent to achieve? - Developer has values / goals / objectives / utility functions",
+      "text": "114:     text(\"- Computation: running time (also: memory, communication)\")\n115:     text(\"- Information: data / experience, available inputs in a given situation\")\n116: \n117:     text(\"### What should the agent do?\")\n118:     text(\"But what does the **developer** want the agent to achieve?\")\n119:     text(\"- Developer has values / goals / objectives / utility functions\")\n120:     text(\"- These are notoriously hard to write down completely and precisely\")\n121:     text(\"- Example: ChatGPT aims to be informative, avoid hallucinations, avoid sycophancy, refuse harmful queries\")\n122:     text(\"- Alignment: do the agent's actions follow the developer's values?\")\n123:     text(\"- Misalignment: when the agent's actions do not (e.g., hacking to find solutions on Hugging Face)\")\n124: \n125:     text(\"Also what impact we want the agent to have on **society**?\")\n126:     text(\"- Issues: privacy, copyright, jobs, inequality, geopolitics\")\n127:     text(\"- This is a deep, **sociotechnical** problem (who's *we*?)\")\n128:     text(\"- Fundamental tradeoffs between people's values (governance question)\")\n129:     text(\"- Unintended consequences (social media, impact on education)\")\n130: \n131:     text(\"### Summary\")\n132:     text(\"- Ingredients of intelligence: perception, reasoning, action, learning\")\n133:     text(\"- Resource constraints: computation, information\"), note(\"So we'll want to develop algorithms that are compute and data efficient.\")\n134:     text(\"- Developer goals: how to build AI to accomplish something?\")\n135:     text(\"- Societal goals: how to build and govern AI that benefits society?\")\n136: \n137: \n138: def about_this_course():"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "welcome.py:117:     text(\"### What should the agent do?\")\nwelcome.py:118:     text(\"But what does the **developer** want the agent to achieve?\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 741,
+      "text": "And I think we would like a more objective definition from first principles. So here is one way to think about the ingredients of intelligence. So what kind of things should a intelligent agent be able to do? Um, here's a diagram. The agent should be able to perceive its environment. Um, it should reason using the information that it has."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 830,
+      "text": "minimax search, and then in Bayesian networks looking at probabilistic inference. And then in terms of actions we depend on the modality. But you can generate text or images, you can synthesize speech, execute code or manipulate the world if you have an arm. Um, and then finally learning um, is is very central to intelligence because that's what allows you to improve."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 840,
+      "text": "But you can generate text or images, you can synthesize speech, execute code or manipulate the world if you have an arm. Um, and then finally learning um, is is very central to intelligence because that's what allows you to improve. We're going to look at gradient descent in the context of just a standard supervised learning Q-learning for reinforcement learning and for Bayesian networks expectation maximization."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 859,
+      "text": "We're going to look at gradient descent in the context of just a standard supervised learning Q-learning for reinforcement learning and for Bayesian networks expectation maximization. So all of this has to be done under resource constraints. Right. Because I think it's still important to remember that everything still has to obey the laws of physics."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 890,
+      "text": "If you don't have information at hand, you simply cannot solve a problem. Okay. So that's basic architecture of an agent. Um, and now there's a harder maybe question of what should the agent do? There's two versions of this. There is what is the developer want the agent to achieve? Because the developer has some intention or values or goals."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 932,
+      "text": "But this is a sort of a vague specification. Um, and alignment is the process of making sure that the agent's action adhere to the developer's specification or values, and misalignment is when the agent takes actions that do not. For example, hugging hacking to find solutions on hugging face."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 978,
+      "text": "And here I think things get really interesting and complicated. So there's all sorts of socio technical concerns about around privacy, because these models are trained on lots of data, which could involve PII copyright. There's been a lot of legal cases around the use of Uh, you know, authors and artists works in training data for these models."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 1084,
+      "text": "So intelligence. Um, there's perception, reasoning, action, learning. Um, all this has to be with respect to resource constraints. Um, and then we have to think about both the developer's goals for building AI and also society's goals for building AI. And these I think we'll talk more about this as the course goes along."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 736,
+      "text": "But it's also clear that a lot of these agents are superhuman in many ways."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 765,
+      "text": "It should be able to take actions in the world and it should learn from its experiences."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 822,
+      "text": "If you have uncertainty, we're going to look at things like value iteration for Markov decision processes in adversarial games,"
+    }
+  ]
+}
