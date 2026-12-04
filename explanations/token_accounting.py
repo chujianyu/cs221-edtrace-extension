@@ -91,7 +91,7 @@ def finalize_accounting(out,methods,targets):
         report=read_json(metric_path)
         if not isinstance(report.get('methods'),dict):return result
         for method,data in report.get('methods',{}).items():
-            count=result['methods'].get(method)
+            count=result['methods'].get(method) or result['methods'].get(method.split('+')[0])   # 'qwen_selected+targeted': same calls, re-bound
             if count is None:continue
             data['End-to-end tokens per target']={'value':count['tokens_per_target'],
                 'denominator':targets,'total_tokens':count['logical_tokens'],'complete':count['complete']}
@@ -99,7 +99,7 @@ def finalize_accounting(out,methods,targets):
         table=out/'metrics/table.md'
         if table.exists():
             lines=[line for line in table.read_text().splitlines() if not line.startswith('| End-to-end tokens per target |')]
-            values=[result['methods'][m]['tokens_per_target'] for m in report['methods']]
+            values=[(result['methods'].get(m) or result['methods'][m.split('+')[0]])['tokens_per_target'] for m in report['methods']]
             lines.append('| End-to-end tokens per target | '+' | '.join('N/A' if v is None else f'{v:.1f}' for v in values)+' |')
             table.write_text('\n'.join(lines)+'\n')
     return result

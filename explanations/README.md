@@ -96,6 +96,28 @@ their receipts carry the endpoint model, and a run's identity records the backen
 (never the key). Installed bundles name the endpoint model as their generator, so
 `attach_explanations.py` labels the mapping files with it.
 
+## Targeted notes (optional, `--targeted-notes`)
+
+Off by default; the course-API ingestion pipeline (`recording_ingest_pipeline/explain_new_lectures.py`) turns it on.
+It keeps every stage, prompt, check and repair, and changes two things (`targeted_notes.py`):
+
+- generation sections of about 20 visible lines, split at function boundaries, instead of at most six per lecture,
+  so the writer produces more notes, each for less material;
+- after repair, each line gets the notes from its section that best match it: first every matched line gets its
+  best note, then the rest are filled at most 3 per line and 10 lines per note; a note that mostly repeats its line
+  is not shown there; a line no note matches keeps none.
+
+Her evaluation then scores both bindings (`qwen_selected` and `qwen_selected+targeted`). To compare with a run without
+the flag against one set of frozen references, plus repetition measures (lines per note, adjacent repeats):
+
+```sh
+explanations/.cache/metrics-venv/bin/python -m explanations.targeted_notes --run TARGETED_RUN --baseline PLAIN_RUN --compare
+```
+
+On tensors, welcome and ucs_astar (course API, Dec 2026): lines per note fell from 35–62 to 5–8; a blind review found
+notes about their own line rose from about 12% to about 38%; recall and added value stayed within the spread of two
+runs without the flag; the restatement diagnostic roughly doubled (notes about a line share its words).
+
 ## Switch saved explanations
 
 Use one extension folder. These commands replace saved sidecars in the repository's

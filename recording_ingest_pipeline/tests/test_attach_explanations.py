@@ -56,3 +56,11 @@ def test_end_to_end_from_git_history(tmp_path):
     # A bundle whose notes version isn't in the history is skipped, not guessed.
     (bundles / "demo.json").write_text(json.dumps({"source_hash": "0" * 64, "lines": {}}))
     assert "skipped" in ax.attach("demo", str(repo), str(bundles), str(mapping), str(ext))
+
+
+def test_version_label_names_targeted_notes():
+    base = {"generation_method": "qwen_selected", "generator": {"model": "Qwen3.5-9B"}}
+    assert ax.version_label(base, "abcdef0123") == "qwen_selected, Qwen3.5-9B, unreviewed, notes abcdef0"
+    targeted = {**base, "note_targeting": "targeted_v1"}
+    assert ax.version_label(targeted, "abcdef0123") == \
+        "qwen_selected (targeted_v1), Qwen3.5-9B, unreviewed, notes abcdef0"

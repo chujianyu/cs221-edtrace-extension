@@ -64,6 +64,27 @@ class ExplainNewLecturesTest(unittest.TestCase):
         self.assertIn("❌ **first_order_logic**", text)
         self.assertIn("Its timestamps are unaffected", text)
         self.assertIn("**society**: 1 explained lines", text)
+        self.assertIn("--targeted-notes", generate, "our pipeline keeps each note only on the lines it is about")
+
+    def test_untargeted_is_alishas_binding_and_metrics_go_in_the_summary(self):
+        calls = []
+
+        def runner(command, cwd):
+            calls.append(command)
+            return SimpleNamespace(returncode=0)
+
+        mapping_dir = self.dir / "panopto"
+        mapping_dir.mkdir()
+        (mapping_dir / "society.json").write_text(json.dumps({**mapping("society", True), "explanations_version": "v"}))
+        table = self.dir / "out" / "society" / "metrics" / "table.md"
+        table.parent.mkdir(parents=True)
+        table.write_text("# Complete-lecture comparison\n\n| Metric | qwen_selected | qwen_selected+targeted |\n|---|---:|---:|\n| Added value | 0.700 | 0.650 |\n")
+        with mock.patch.object(e, "MAPPING_DIR", mapping_dir):
+            rows = e.run(["society"], "/lectures", self.dir / "out", "m", python="py", runner=runner, targeted=False)
+        self.assertNotIn("--targeted-notes", calls[0])
+        text = e.summary(rows, "m")
+        self.assertIn("| Added value | 0.700 | 0.650 |", text)
+        self.assertNotIn("Complete-lecture comparison", text)
 
     def test_a_lecture_that_fails_once_succeeds_on_the_retry(self):
         outcomes = iter([1, 0, 0])   # generate fails, retry works, attach works

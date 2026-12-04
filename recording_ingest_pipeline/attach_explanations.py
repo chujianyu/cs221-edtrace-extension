@@ -62,7 +62,10 @@ def version_label(bundle, commit):
     model = generator.get("writer") or generator.get("model") or "unknown model"
     model = os.path.basename(str(model).split("/snapshots/")[0]).replace("models--", "").replace("--", "/")
     review = "unreviewed" if bundle.get("quality_review") != "completed" else "reviewed"
-    return f"{bundle.get('generation_method', 'unknown')}, {model}, {review}, notes {commit[:7]}"
+    method = bundle.get('generation_method', 'unknown')
+    if bundle.get('note_targeting'):   # each note only on the lines it is about (explanations/targeted_notes.py)
+        method += f" ({bundle['note_targeting']})"
+    return f"{method}, {model}, {review}, notes {commit[:7]}"
 
 
 def attach(lecture, repo, bundles_dir, mapping_dir, extension_dir):
