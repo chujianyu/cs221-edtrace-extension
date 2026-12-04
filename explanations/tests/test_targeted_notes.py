@@ -1,14 +1,13 @@
-"""Targeted notes (--targeted-notes): each note stays only on the lines it is about; her notes are never changed."""
+"""Targeted notes (--targeted-notes): smaller generation sections, and each note on the few lines it is about."""
 import tempfile
 import unittest
 from pathlib import Path
 
 from explanations.local_teaching import compile_cards
 from explanations.store import fingerprint, read_json, write_json
-from explanations.targeted_notes import build, target
+from explanations.targeted_notes import build, repetition, section_topics, target
 from explanations.tests.test_local_pipeline import prepared
 
-COPYRIGHT = 'Concept'
 UNITS = [
     {'id': 't0:copy', 'label': 'Concept', 'text': 'Copyright protects original expression for decades; fair use weighs '
      'whether a use is transformative.', 'sources': ['P:c2']},
@@ -22,10 +21,10 @@ EVIDENCE = {'P:c1': {'kind': 'lecture', 'caption_ids': ['c1'], 't': 100, 'text':
             'P:c3': {'kind': 'lecture', 'caption_ids': ['c3'], 't': 1500, 'text': 'governance'}}
 
 
-def ctx(display, captions=(), maximum=3):
+def ctx(display, captions=(), maximum=3, scope=('society',)):
     return {'display': display, 'code': f'text("{display}")', 'kind': 'presentation_text', 'anchor': 0,
-            'nearby_caption_ids': list(captions), 'minimum_notes': 1, 'maximum_notes': maximum,
-            'allowed_source_ids': list(EVIDENCE)}
+            'scope': list(scope), 'nearby_caption_ids': list(captions), 'minimum_notes': 1,
+            'maximum_notes': maximum, 'allowed_source_ids': list(EVIDENCE)}
 
 
 def lecture():
@@ -38,22 +37,34 @@ def lecture():
     return {'units': [dict(u) for u in UNITS], 'lines': lines}, contexts
 
 
-class TargetedNotesTests(unittest.TestCase):
-    def test_each_line_keeps_only_the_notes_about_it(self):
+class BindingTests(unittest.TestCase):
+    def test_each_line_gets_the_notes_about_it_and_an_unmatched_line_none(self):
         notes, contexts = lecture()
         out, _, report = target(notes, contexts, EVIDENCE)
-        self.assertEqual(out['lines']['s.py:10']['unit_ids'], ['t0:copy'])
-        self.assertEqual(out['lines']['s.py:11']['unit_ids'], ['t0:reward'])
-        self.assertEqual(out['lines']['s.py:13']['unit_ids'], ['t0:gov'])
-        self.assertEqual(out['lines']['s.py:12']['unit_ids'], [])   # no note is about an import
-        self.assertEqual(report['summary']['lines_with_notes_after'], 3)
+        self.assertEqual(out['lines']['s.py:10']['unit_ids'][0], 't0:copy')
+        self.assertEqual(out['lines']['s.py:11']['unit_ids'][0], 't0:reward')
+        self.assertEqual(out['lines']['s.py:13']['unit_ids'][0], 't0:gov')
+        self.assertNotIn('t0:reward', out['lines']['s.py:10']['unit_ids'])
+        self.assertEqual(out['lines']['s.py:12']['unit_ids'], [])   # no note shares a word with an import
+        self.assertEqual(report['summary']['before']['placements_per_note'], 4.0)
+
+    def test_a_note_is_shown_on_at_most_per_note_lines_where_it_fits_best(self):
+        notes, contexts = lecture()
+        for n in range(20, 30):   # ten more lines about reward hacking, the closest ones first
+            contexts[f's.py:{n}'] = ctx('- Reward hacking: a proxy misses intent' if n < 23 else '- Reward hacking quiz trivia lecture slide', ['c1'])
+            notes['lines'][f's.py:{n}'] = {'unit_ids': ['t0:reward'], 'teaching_topic': 't0'}
+        out, _, _ = target(notes, contexts, EVIDENCE, per_note=4)
+        shown = [k for k, r in out['lines'].items() if 't0:reward' in r['unit_ids']]
+        self.assertEqual(len(shown), 4)
+        self.assertTrue({'s.py:20', 's.py:21', 's.py:22'} <= set(shown))   # the three closest matches
 
     def test_note_text_and_sources_are_never_changed_and_inputs_are_untouched(self):
         notes, contexts = lecture()
         before = fingerprint([notes, contexts])
         out, _, _ = target(notes, contexts, EVIDENCE)
         self.assertEqual(fingerprint([notes, contexts]), before)
-        self.assertEqual({u['id']: u for u in out['units']}, {u['id']: u for u in UNITS})
+        original = {u['id']: u for u in UNITS}
+        self.assertTrue(out['units'] and all(u == original[u['id']] for u in out['units']))
 
     def test_only_notes_written_for_the_lines_section_are_candidates(self):
         notes, contexts = lecture()
@@ -64,15 +75,15 @@ class TargetedNotesTests(unittest.TestCase):
         out, _, _ = target(notes, contexts, EVIDENCE)
         self.assertNotIn('t1:other', out['lines']['s.py:10']['unit_ids'])
 
-    def test_cited_from_the_lines_moment_needs_only_a_little_word_overlap(self):
+    def test_citing_the_lines_moment_breaks_ties_between_equally_worded_notes(self):
         notes, contexts = lecture()
-        contexts['s.py:11']['display'] = '- An agent in a boat game'   # same moment (c1), few shared words
-        contexts['s.py:11']['code'] = 'text("- An agent in a boat game")'
+        notes['units'] = [{'id': 'a', 'label': 'Concept', 'text': 'Agents game the reward.', 'sources': ['P:c3']},
+                          {'id': 'b', 'label': 'Concept', 'text': 'Agents game the reward.', 'sources': ['P:c1']}]
+        for row in notes['lines'].values():
+            row['unit_ids'] = ['a', 'b']
+        contexts['s.py:11']['maximum_notes'] = 1
         out, _, _ = target(notes, contexts, EVIDENCE)
-        self.assertEqual(out['lines']['s.py:11']['unit_ids'], ['t0:reward'])
-        contexts['s.py:11']['nearby_caption_ids'] = []   # same words, said at another moment
-        out, _, _ = target(notes, contexts, EVIDENCE)
-        self.assertEqual(out['lines']['s.py:11']['unit_ids'], [])
+        self.assertEqual(out['lines']['s.py:11']['unit_ids'], ['b'])
 
     def test_protected_code_facts_stay_on_their_line(self):
         notes, contexts = lecture()
@@ -82,6 +93,42 @@ class TargetedNotesTests(unittest.TestCase):
         out, _, _ = target(notes, contexts, EVIDENCE)
         self.assertEqual(out['lines']['s.py:12']['unit_ids'], ['core:1'])
 
+
+class RepetitionMetricTests(unittest.TestCase):
+    def test_counts_placements_per_note_and_adjacent_repeats(self):
+        m = repetition({'f.py:1': ['a', 'b'], 'f.py:2': ['a'], 'f.py:3': [], 'f.py:4': ['c'], 'f.py:10': ['c']})
+        self.assertEqual((m['lines_with_notes'], m['distinct_notes'], m['placements']), (4, 3, 5))
+        self.assertEqual(m['placements_per_note'], round(5 / 3, 2))
+        self.assertEqual(m['adjacent_repeat_share'], round(2 / 3, 3))   # 1→2 repeats a, 2→4 no, 4→10 repeats c
+
+
+class SectionTests(unittest.TestCase):
+    def test_sections_follow_function_boundaries_and_use_her_topic_format(self):
+        functions = [('intro', 10), ('logic', 30), ('syntax', 25), ('long_one', 130), ('end', 5)]
+        lines, contexts, n = {}, {}, 0
+        for name, count in functions:
+            for _ in range(count):
+                n += 1
+                lines[f'f.py:{n}'] = {'line_number': n, 'code': f'text("{name} {n}")'}
+                contexts[f'f.py:{n}'] = {'display': f'{name} {n}', 'scope': [name], 'kind': 'presentation_text'}
+        p = {'lecture': 'first_order_logic', 'lines': lines}
+        topics = section_topics(p, contexts, size=40)
+        sections = {}
+        for k, c in contexts.items():
+            sections.setdefault(c['teaching_topic'], []).append(int(k.split(':')[1]))
+        sizes = [len(v) for v in sections.values()]
+        self.assertEqual(sum(sizes), 200)
+        self.assertTrue(all(s <= 50 for s in sizes), sizes)
+        self.assertGreaterEqual(len(topics), 5)
+        firsts = sorted(min(v) for v in sections.values())
+        self.assertEqual(firsts, [1, 41, 66, 99, 132, 165])   # function starts; long_one split evenly; 'end' joins
+        for t in topics.values():   # her questions and topic fields, unchanged
+            self.assertTrue(t['generic'])
+            self.assertEqual(set(t['questions']), {'meaning', 'mechanism', 'motivation', 'comparison',
+                                                   'implementation', 'tradeoff', 'example'})
+
+
+class StageTests(unittest.TestCase):
     def test_targeted_stage_loads_like_hers_and_installs_with_unexplained_lines(self):
         from explanations.local_repair import load_review_input
         from explanations.local_pipeline import install_explanations
@@ -90,7 +137,7 @@ class TargetedNotesTests(unittest.TestCase):
         keys = list(p['lines'])
         evidence = {'C:1': {'kind': 'code', 'text': p['source']}}
         contexts = {k: {'display': p['lines'][k]['code'], 'code': p['lines'][k]['code'], 'kind': 'computation',
-                        'anchor': p['lines'][k]['anchor'], 'minimum_notes': 1, 'maximum_notes': 3,
+                        'anchor': p['lines'][k]['anchor'], 'minimum_notes': 1, 'maximum_notes': 3, 'scope': [],
                         'allowed_source_ids': ['C:1']} for k in keys}
         words = p['lines'][keys[0]]['code'].strip()
         units = {'units': [{'id': 'u', 'label': 'Concept', 'text': f'Explains {words} in depth.', 'sources': ['C:1']}],
@@ -103,7 +150,7 @@ class TargetedNotesTests(unittest.TestCase):
             write_json(stage / 'units.json', units)
             write_json(stage / 'explanations.json', {'method': 'qwen_selected',
                                                      'lines': compile_cards(units, contexts, evidence)})
-            path, report = build(stage, root / 'qwen_selected' / 'targeted')
+            path, _ = build(stage, root / 'qwen_selected' / 'targeted')
             verified = load_review_input(path)   # her loader: notes, bindings and cards agree
             self.assertEqual(verified['inputs']['method'], 'qwen_selected')
             cards = read_json(path / 'explanations.json')['lines']
@@ -113,9 +160,9 @@ class TargetedNotesTests(unittest.TestCase):
             with self.assertRaises(ValueError):   # her install still requires every line explained by default
                 install_explanations('qwen_selected', p, cards, root / 'data', root / 'out', {'model': 'm'})
             artifact = install_explanations('qwen_selected', p, cards, root / 'data', root / 'out2', {'model': 'm'},
-                                            note_targeting='targeted_v1')
+                                            note_targeting='targeted_v2')
             check_installable(artifact, allow_unreviewed_preview=True)
-            self.assertEqual(artifact['note_targeting'], 'targeted_v1')
+            self.assertEqual(artifact['note_targeting'], 'targeted_v2')
             self.assertEqual(set(artifact['lines']), {str(p['lines'][k]['line_number']) for k in keys})
 
 

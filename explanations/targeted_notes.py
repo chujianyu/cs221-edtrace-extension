@@ -1,41 +1,94 @@
-"""Targeted notes (opt-in with --targeted-notes): keep a note on a line only when the note is about that line.
+"""Targeted notes (opt-in with --targeted-notes): specific notes, each shown on the few lines it is about.
 
-Alisha's generator writes a small library of notes per section and binds every line in the section to up to three of
-them, even when none matches the line (`local_lecture_library.bind_library`). This step runs after her repair stage
-and changes only the binding: it never writes, edits or drops a note's text, and it chooses only among the notes her
-generator already wrote for the line's section. A line keeps at most as many notes as she allowed it, ranked by how
-well each note matches; a line that no note matches keeps none (the extension then shows no explanation there, as for
-any unexplained line). Her protected code facts (RL lecture) always stay on their line.
+Alisha's generator splits a lecture into at most six sections (about 150 lines each), writes a small library of notes
+per section, and binds every line in a section to up to three of its notes. So a note is about a whole section, and
+the same note appears on dozens of lines. With the flag, two things change; her prompts, checks, repair, evaluation
+and every default stay as they are:
 
-A note matches a line when
-  - its words match the line's displayed text and code (TF-IDF cosine over the lecture's lines and notes) at least
-    LEXICAL, or
-  - it cites what was said while the line was on screen (a caption in the line's window, anchor -45 s to +60 s) or a
-    small code range around the line, and its words match at least NEAR.
+1. Smaller sections (`section_topics`): about SECTION_LINES visible lines each, split at top-level function
+   boundaries, so her generator writes its notes for a smaller part of the lecture. Same topic format and questions
+   as her `lecture_catalog.assign_topics`; only the split differs. (The RL lecture keeps its hand-written topics.)
+2. Binding (`target`, after her repair): every (line, note) pair from the line's section gets a match score: TF-IDF
+   cosine of the note against the line's displayed text, plus a smaller weight on the enclosing function's name,
+   plus a bonus when the note cites what was said while the line was on screen (anchor -45 s to +60 s) or a small
+   code range around the line. Pairs are assigned best-first: a line takes at most her per-line maximum, and a note
+   is shown on at most PER_NOTE lines. A line that no note matches at all (an import, a closing bracket) keeps
+   none. Note text is never changed, and her protected code facts (RL lecture) always stay on their line.
 
-    python -m explanations.targeted_notes --run RUN_DIR [--method qwen_selected]      # write RUN_DIR/<method>/targeted
-    python -m explanations.targeted_notes --run RUN_DIR --compare                      # her five metrics, both bindings
+`repetition` adds measures of our own next to her five: lines with notes, distinct notes, placements per note (how
+many lines show each note) and the adjacent repeat share (lines with notes that repeat a note shown on the previous
+line with notes). Whether notes are about their line is judged blind separately (it needs a reader).
 
---compare needs her evaluation environment (explanations/.cache/metrics-venv) and the run's frozen references.
+    python -m explanations.targeted_notes --run RUN_DIR                       # write RUN_DIR/<method>/targeted
+    python -m explanations.targeted_notes --run RUN_DIR --compare [--baseline BASE_RUN_DIR]
+        # her five metrics + ours, scored against one set of frozen references (the baseline run's, if given)
+
+--compare needs her evaluation environment (explanations/.cache/metrics-venv).
 """
 import argparse
 import copy
+import math
 import re
 import shutil
 from pathlib import Path
 
 from .store import read_json, write_json, fingerprint
 
-VERSION = 'targeted_v1'
-LEXICAL = 0.20          # matches the line's own words
-NEAR = 0.05             # cited from the line's moment in the lecture, and shares some words with it
-SMALL_CODE_RANGE = 40   # a cited code range this short (lines) counts as "near" a line inside it
+VERSION = 'targeted_v2'
+SECTION_LINES = 40      # visible lines per generation section (hers: about 150)
+PER_NOTE = 6            # most lines one note is shown on
+SCOPE_WEIGHT = 0.5      # the enclosing function's name counts half as much as the line's own text
+NEAR_BONUS = 0.1        # the note cites the line's moment in the lecture or a small code range around it
+SMALL_CODE_RANGE = 15     # (a whole generation section is longer, so citing it is not "near")
 
+
+# ---- 1. smaller sections for generation ----
+
+def section_topics(prepared, contexts, size=SECTION_LINES):
+    """Her topic format and questions (lecture_catalog.assign_topics), on sections of about `size` visible lines."""
+    from .lecture_catalog import assign_topics
+    keys = sorted(contexts, key=lambda k: prepared['lines'][k]['line_number'])
+    blocks = []   # consecutive lines with the same top-level owner
+    for k in keys:
+        owner = (contexts[k].get('scope') or ['module'])[0]
+        if blocks and blocks[-1][0] == owner:
+            blocks[-1][1].append(k)
+        else:
+            blocks.append((owner, [k]))
+    chunks, current = [], []
+    for _, block in blocks:
+        if len(block) > size * 1.5:   # one long function: split it evenly
+            if current:
+                chunks.append(current)
+                current = []
+            parts = math.ceil(len(block) / size)
+            step = math.ceil(len(block) / parts)
+            chunks.extend(block[i:i + step] for i in range(0, len(block), step))
+            continue
+        if current and len(current) + len(block) > size * 1.25:
+            chunks.append(current)
+            current = []
+        current = current + block
+    if current:
+        if chunks and len(current) < size / 3:
+            chunks[-1] = chunks[-1] + current   # a short tail joins the previous section
+        else:
+            chunks.append(current)
+    topics = {}
+    for chunk in chunks:
+        (_, topic), = assign_topics(prepared, {k: contexts[k] for k in chunk}).items()   # one section of hers
+        tid = prepared['lecture'] + f'_s{len(topics):02d}'
+        topics[tid] = topic
+        for k in chunk:
+            contexts[k]['teaching_topic'] = tid
+    return topics
+
+
+# ---- 2. binding ----
 
 def _words(text):
     text = re.sub(r'^(?:Concept|Mechanism|Connection|Contrast|Trade-off|Example|Function):\s*', '', text)
-    text = re.sub(r'([a-z])([A-Z])', r'\1 \2', text).replace('_', ' ')
-    return text
+    return re.sub(r'([a-z])([A-Z])', r'\1 \2', text).replace('_', ' ')
 
 
 def line_text(ctx):
@@ -43,13 +96,8 @@ def line_text(ctx):
     return _words(ctx.get('display') or ctx.get('code', ''))
 
 
-def lexical_scores(keys, contexts, units):
-    """Cosine of TF-IDF vectors fitted on this lecture's lines and notes (rare shared words count most)."""
-    from sklearn.feature_extraction.text import TfidfVectorizer
-    lines = [line_text(contexts[k]) for k in keys]
-    notes = [_words(u['text']) for u in units]
-    matrix = TfidfVectorizer(stop_words='english', sublinear_tf=True).fit_transform(lines + notes)
-    return (matrix[:len(lines)] @ matrix[len(lines):].T).toarray()
+def scope_text(ctx):
+    return _words(' '.join(ctx.get('scope', [])))
 
 
 def near(unit, ctx, evidence, line_number):
@@ -65,67 +113,100 @@ def near(unit, ctx, evidence, line_number):
     return False
 
 
-def target(notes, contexts, evidence, lexical=LEXICAL, near_floor=NEAR):
-    """Re-bind lines to the notes that are about them. Returns (notes, contexts, report); inputs are not modified."""
+def match_scores(keys, contexts, units, evidence):
+    """For each line in keys, {note id: score} over notes sharing at least one word with the line or its function."""
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    lines = [line_text(contexts[k]) for k in keys]
+    scopes = [scope_text(contexts[k]) for k in keys]
+    notes = [_words(u['text']) for u in units]
+    vectorizer = TfidfVectorizer(stop_words='english', sublinear_tf=True).fit(lines + scopes + notes)
+    n = vectorizer.transform(notes)
+    own = (vectorizer.transform(lines) @ n.T).toarray()
+    scope = (vectorizer.transform(scopes) @ n.T).toarray()
+    result = []
+    for i, key in enumerate(keys):
+        number = int(key.rsplit(':', 1)[1])
+        row = {}
+        for j, u in enumerate(units):
+            s = own[i, j] + SCOPE_WEIGHT * scope[i, j]
+            if s > 0:
+                row[u['id']] = s + (NEAR_BONUS if near(u, contexts[key], evidence, number) else 0)
+        result.append(row)
+    return result
+
+
+def target(notes, contexts, evidence, per_note=PER_NOTE):
+    """Assign each line the notes from its section that fit it best, each note on at most `per_note` lines.
+    Returns (notes, contexts, report); the inputs are not modified."""
     notes, contexts = copy.deepcopy(notes), copy.deepcopy(contexts)
     units = notes['units']
     by = {u['id']: u for u in units}
-    keys = list(notes['lines'])
-    scores = lexical_scores(keys, contexts, units)
-    column = {u['id']: j for j, u in enumerate(units)}
-    pool = {}   # the notes her generator wrote for each section (topic), in first-bound order
+    keys = sorted(notes['lines'], key=lambda k: int(k.rsplit(':', 1)[1]))
+    section = {}   # the notes her generator wrote for each section, as she bound them
     for key in keys:
-        topic = notes['lines'][key].get('teaching_topic', '')
         for uid in notes['lines'][key]['unit_ids']:
-            pool.setdefault(topic, {})[uid] = None
-    report = {'version': VERSION, 'lexical': lexical, 'near': near_floor, 'lines': {}}
+            section.setdefault(notes['lines'][key].get('teaching_topic', ''), set()).add(uid)
+    scores = match_scores(keys, contexts, units, evidence)
+    chosen = {k: [u for u in notes['lines'][k]['unit_ids'] if by[u].get('locked_core')] for k in keys}
+    shown = {}
+    pairs = []
     for i, key in enumerate(keys):
-        row, ctx = notes['lines'][key], contexts[key]
-        number = int(key.rsplit(':', 1)[1])
-        locked = [uid for uid in row['unit_ids'] if by[uid].get('locked_core')]
-        ranked = []
-        for uid in pool.get(row.get('teaching_topic', ''), {}):
-            if uid in locked:
-                continue
-            s = float(scores[i, column[uid]])
-            is_near = near(by[uid], ctx, evidence, number)
-            if s >= lexical or (is_near and s >= near_floor):
-                ranked.append((s + (0.1 if is_near else 0), uid))
-        ranked.sort(key=lambda x: (-x[0], x[1]))
-        maximum = ctx.get('maximum_notes', 3)
-        chosen = locked + [uid for _, uid in ranked][:max(0, maximum - len(locked))]
-        while len(chosen) > len(locked) and sum(len(by[u]['text'].split()) for u in chosen) > 190:
-            chosen.pop()   # her 190-word cap per line
-        report['lines'][key] = {'before': row['unit_ids'], 'after': chosen,
-                                'kept': [u for u in chosen if u in row['unit_ids']],
-                                'added': [u for u in chosen if u not in row['unit_ids']]}
-        row['unit_ids'] = chosen
-        row['binding_origin'] = VERSION
-        ctx['minimum_notes'] = 0
+        candidates = section.get(notes['lines'][key].get('teaching_topic', ''), set())
+        pairs += [(s, i, uid) for uid, s in scores[i].items() if uid in candidates and not by[uid].get('locked_core')]
+    for s, i, uid in sorted(pairs, key=lambda p: (-p[0], p[1], p[2])):   # best fits first
+        key = keys[i]
+        if len(chosen[key]) >= contexts[key].get('maximum_notes', 3) or shown.get(uid, 0) >= per_note:
+            continue
+        if sum(len(by[u]['text'].split()) for u in chosen[key]) + len(by[uid]['text'].split()) > 190:
+            continue   # her 190-word cap per line
+        chosen[key].append(uid)
+        shown[uid] = shown.get(uid, 0) + 1
+    report = {'version': VERSION, 'per_note': per_note, 'lines': {}}
+    for i, key in enumerate(keys):
+        locked = [u for u in chosen[key] if by[u].get('locked_core')]
+        ordered = locked + sorted((u for u in chosen[key] if u not in locked), key=lambda u: (-scores[i][u], u))
+        report['lines'][key] = {'before': notes['lines'][key]['unit_ids'], 'after': ordered}
+        notes['lines'][key]['unit_ids'] = ordered
+        notes['lines'][key]['binding_origin'] = VERSION
+        contexts[key]['minimum_notes'] = 0
     used = {uid for r in notes['lines'].values() for uid in r['unit_ids']}
     notes['units'] = [u for u in units if u['id'] in used]
-    before = sum(len(r['before']) for r in report['lines'].values())
-    after = sum(len(r['after']) for r in report['lines'].values())
-    report['summary'] = {'lines': len(keys), 'lines_with_notes_before': sum(bool(r['before']) for r in report['lines'].values()),
-                         'lines_with_notes_after': sum(bool(r['after']) for r in report['lines'].values()),
-                         'note_placements_before': before, 'note_placements_after': after,
-                         'placements_kept': sum(len(r['kept']) for r in report['lines'].values()),
-                         'placements_added': sum(len(r['added']) for r in report['lines'].values()),
-                         'distinct_notes_before': len(units), 'distinct_notes_after': len(notes['units'])}
+    report['summary'] = {'before': repetition({k: r['before'] for k, r in report['lines'].items()}),
+                         'after': repetition({k: r['after'] for k, r in report['lines'].items()})}
     return notes, contexts, report
 
 
-def build(source, destination, **thresholds):
+# ---- our metrics ----
+
+def repetition(bindings):
+    """Coverage and repetition of a binding {line key: [note ids]}."""
+    keys = sorted(bindings, key=lambda k: int(k.rsplit(':', 1)[1]))
+    placements = sum(len(bindings[k]) for k in keys)
+    distinct = len({u for k in keys for u in bindings[k]})
+    explained = [k for k in keys if bindings[k]]
+    repeats = sum(bool(set(bindings[a]) & set(bindings[b])) for a, b in zip(explained, explained[1:]))
+    return {'lines': len(keys), 'lines_with_notes': len(explained), 'distinct_notes': distinct,
+            'placements': placements, 'placements_per_note': round(placements / distinct, 2) if distinct else 0,
+            'adjacent_repeat_share': round(repeats / max(1, len(explained) - 1), 3)}
+
+
+def stage_bindings(stage):
+    return {k: r['unit_ids'] for k, r in read_json(Path(stage) / 'units.json')['lines'].items()}
+
+
+# ---- build and compare ----
+
+def build(source, destination, **options):
     """Targeted copy of a repaired (or draft) stage directory, in the same format, so her loaders accept it."""
     from .local_teaching import validate_notes, compile_cards, review_markdown
     source, destination = Path(source), Path(destination)
     inputs, units = read_json(source / 'inputs.json'), read_json(source / 'units.json')
-    notes, contexts, report = target(units, inputs['contexts'], inputs['evidence'], **thresholds)
+    notes, contexts, report = target(units, inputs['contexts'], inputs['evidence'], **options)
     if notes['units']:
         validate_notes(notes, contexts, inputs['evidence'])
     cards = compile_cards(notes, contexts, inputs['evidence'])
     inputs = {**inputs, 'contexts': contexts, 'note_targeting': {'version': VERSION, 'source': str(source),
-              'source_hash': fingerprint({'inputs': read_json(source / 'inputs.json'), 'units': units}), **thresholds}}
+              'source_hash': fingerprint({'inputs': read_json(source / 'inputs.json'), 'units': units}), **options}}
     if destination.exists():
         shutil.rmtree(destination)
     write_json(destination / 'inputs.json', inputs)
@@ -137,26 +218,49 @@ def build(source, destination, **thresholds):
     return destination, report
 
 
-def compare(run, method='qwen_selected', sweep=()):
-    """Her five metrics for her binding and ours, on the same notes and the same frozen references."""
+def _stage(run, method):
+    base = Path(run) / method / 'repaired'
+    return base if (base / 'units.json').exists() else Path(run) / method / 'draft'
+
+
+def compare(run, method='qwen_selected', baseline=None, sweep=()):
+    """Her five metrics plus ours for: her pipeline (the baseline run, if given), this run with her binding, and
+    this run targeted; all scored against the same frozen references (the baseline run's, if given)."""
     from .lecture_metrics import score
     run = Path(run)
-    base = run / method / 'repaired'
-    if not (base / 'units.json').exists():
-        base = run / method / 'draft'
+    refs_run = Path(baseline) if baseline else run
     out = run / 'metrics-targeted'
     out.mkdir(parents=True, exist_ok=True)
-    shutil.copy(run / 'metrics' / 'references.json', out / 'references.json')
-    if (run / 'metrics' / 'nli-pairs.json').exists() and not (out / 'nli-pairs.json').exists():
-        shutil.copy(run / 'metrics' / 'nli-pairs.json', out / 'nli-pairs.json')   # reuse her scored pairs
-    finals = {method: str(base)}
-    for name, thresholds in [('targeted', {})] + [(f'targeted@{a}/{b}', {'lexical': a, 'near': b}) for a, b in sweep]:
-        path, report = build(base, out / 'arms' / name.replace('/', '_'), **({'lexical': thresholds['lexical'], 'near_floor': thresholds['near']} if thresholds else {}))
-        finals[name] = str(path)
-        write_json(out / 'arms' / name.replace('/', '_') / 'summary.json', report['summary'])
+    shutil.copy(refs_run / 'metrics' / 'references.json', out / 'references.json')
+    for r in {refs_run, run}:   # reuse NLI pairs already scored
+        if (r / 'metrics' / 'nli-pairs.json').exists():
+            cache = read_json(out / 'nli-pairs.json') if (out / 'nli-pairs.json').exists() else {}
+            write_json(out / 'nli-pairs.json', {**read_json(r / 'metrics' / 'nli-pairs.json'), **cache})
+    finals = {}
+    if baseline:
+        finals['her pipeline'] = str(_stage(baseline, method))
+    finals['smaller sections, her binding' if baseline else 'her binding'] = str(_stage(run, method))
+    targeted = run / method / 'targeted'
+    if not (targeted / 'units.json').exists():
+        build(_stage(run, method), targeted)
+    finals['targeted'] = str(targeted)
+    for per_note in sweep:
+        path, _ = build(_stage(run, method), out / 'arms' / f'per_note_{per_note}', per_note=per_note)
+        finals[f'targeted, {per_note} lines/note'] = str(path)
     request = read_json(run / 'metrics' / 'request.json')
     write_json(out / 'request.json', {**request, 'finals': finals})
-    score(out)   # writes metrics.json and table.md in out (her scorer, unchanged)
+    score(out)   # her scorer, unchanged: writes metrics.json and table.md
+    ours = {name: repetition(stage_bindings(path)) for name, path in finals.items()}
+    write_json(out / 'repetition.json', ours)
+    rows = [('Lines with notes', 'lines_with_notes'), ('Distinct notes', 'distinct_notes'),
+            ('Placements per note (lower: less repetition)', 'placements_per_note'),
+            ('Adjacent repeat share (lower: less repetition)', 'adjacent_repeat_share')]
+    names = list(finals)
+    table = (out / 'table.md').read_text().rstrip('\n') + '\n' + '\n'.join(
+        '| ' + label + ' | ' + ' | '.join(str(ours[n][field]) for n in names) + ' |' for label, field in rows) + '\n'
+    if baseline:
+        table += f'\nReferences: frozen from the baseline run ({refs_run.name}).\n'
+    (out / 'table.md').write_text(table)
     return out
 
 
@@ -164,16 +268,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--run', type=Path, required=True, help='one lecture run directory from run_lectures')
     p.add_argument('--method', default='qwen_selected')
-    p.add_argument('--compare', action='store_true', help='score her binding and the targeted one with her metrics')
-    p.add_argument('--sweep', default='', help='extra thresholds to score, e.g. "0.15/0.05,0.25/0.05"')
+    p.add_argument('--compare', action='store_true', help='score with her metrics and ours')
+    p.add_argument('--baseline', type=Path, help='a run of her pipeline (without the flag) on the same lecture')
+    p.add_argument('--sweep', default='', help='extra lines-per-note caps to score, e.g. "3,10"')
     a = p.parse_args()
     if a.compare:
-        sweep = [tuple(float(x) for x in pair.split('/')) for pair in a.sweep.split(',') if pair]
-        out = compare(a.run, a.method, sweep)
+        out = compare(a.run, a.method, a.baseline, [int(x) for x in a.sweep.split(',') if x])
         print((out / 'table.md').read_text())
     else:
-        base = a.run / a.method / 'repaired'
-        _, report = build(base if (base / 'units.json').exists() else a.run / a.method / 'draft', a.run / a.method / 'targeted')
+        _, report = build(_stage(a.run, a.method), a.run / a.method / 'targeted')
         print(report['summary'])
 
 

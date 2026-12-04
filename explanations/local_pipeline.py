@@ -105,6 +105,8 @@ def make_plan(prepared, max_targets=64):
     if prepared['lecture']!='reinforcement_learning':
         from .lecture_catalog import assign_topics
         from .local_lecture_library import TOPICS
+        if os.environ.get('EDTRACE_TARGETED_NOTES'):   # opt-in (--targeted-notes): smaller sections, same topic format
+            from .targeted_notes import section_topics as assign_topics
         TOPICS.update(assign_topics(prepared,contexts))
     return groups, contexts
 
@@ -333,6 +335,7 @@ def execute(args, runner_factory=LocalRunner):
     if getattr(args,'targeted_notes',False):
         from .targeted_notes import VERSION as targeting
         identity['note_targeting']=targeting   # opt-in; runs without the flag keep their original identity
+        os.environ['EDTRACE_TARGETED_NOTES']='1'   # make_plan: smaller generation sections (targeted_notes.py)
     if (out/'identity.json').exists():
         if not args.resume:raise ValueError('Existing output: use --resume with identical inputs/settings or a fresh --out')
         if read_json(out/'identity.json')!=identity:raise ValueError('Resume identity differs; use a new --out')
