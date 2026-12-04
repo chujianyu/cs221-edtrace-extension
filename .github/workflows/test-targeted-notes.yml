@@ -17,8 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lecture: [tensors, welcome]   # ucs_astar: its baseline is still running
-        sections: [20, 40]
+        lecture: [tensors, ucs_astar, welcome]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,9 +48,16 @@ jobs:
           git archive FETCH_HEAD "runs/${{ matrix.lecture }}/base" | tar -x -C "$RUNNER_TEMP"
           mv "$RUNNER_TEMP/runs/${{ matrix.lecture }}/base" "$RUNNER_TEMP/base/${{ matrix.lecture }}"
           ls "$RUNNER_TEMP/base/${{ matrix.lecture }}/metrics"
+      - name: Her pipeline again (to see how much results vary from run to run)
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'Qwen/Qwen3.5-9B' }}
+        run: |
+          args="--lecture ${{ matrix.lecture }} --source live --method qwen_selected --install-method qwen_selected --backend endpoint --endpoint-model $LLM_MODEL --no-install --out $RUNNER_TEMP/base2"
+          python -m explanations.run_lectures $args || python -m explanations.run_lectures $args --resume
       - name: Our pipeline (process-recordings.yml's command, flag on by default)
         env:
-          EDTRACE_SECTION_LINES: ${{ matrix.sections }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1' }}
           LLM_MODEL: ${{ vars.LLM_MODEL || 'Qwen/Qwen3.5-9B' }}
@@ -79,7 +85,8 @@ jobs:
         run: |
           explanations/.cache/metrics-venv/bin/python -m explanations.targeted_notes \
             --run "$RUNNER_TEMP/explanations/${{ matrix.lecture }}/${{ matrix.lecture }}" \
-            --baseline "$RUNNER_TEMP/base/${{ matrix.lecture }}" --compare --sweep 6c,6cf,10c,10cf,20cf
+            --baseline "$RUNNER_TEMP/base/${{ matrix.lecture }}" --compare --sweep 6cf,20cf \
+            --extra "her pipeline, 2nd run=$RUNNER_TEMP/base2/${{ matrix.lecture }}"
       - name: Save the outputs to test/targeted-notes-results
         if: always()
         run: |
@@ -95,9 +102,10 @@ jobs:
                 -o -name implementation -o -name calls -o -name reference-calls -o -name evaluation_implementation \) -prune \
                 -o -type f -print) | while read -r f; do mkdir -p "$DEST/runs/$L/$2/$(dirname "$f")"; cp "$1/$f" "$DEST/runs/$L/$2/$f"; done
           }
-          save "$RUNNER_TEMP/explanations/$L/$L" "targeted-s${{ matrix.sections }}"
+          save "$RUNNER_TEMP/explanations/$L/$L" targeted-final
+          save "$RUNNER_TEMP/base2/$L" base2
           mkdir -p "runs/$L"
-          S=s${{ matrix.sections }}
+          S=final
           cp "$RUNNER_TEMP/explanations/$L/$L.log" "runs/$L/targeted-$S.log" || true
           cp "$RUNNER_TEMP/explanations.md" "runs/$L/summary-$S.md" || true
           cp "${{ github.workspace }}/release/panopto/$L.json" "runs/$L/mapping-$S.json" || true
