@@ -1,0 +1,77 @@
+{
+  "input_hash": "aa3e09e9ccadef9376db701d987da43f035a547d341fd3366f2b41a095f3bee6",
+  "units_hash": "e2357a3c56224f5a6313df89027d424105f505764ff8ed1d72ec9eb43a2a165b",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A First Order Logic model consists of a domain set and an interpretation function mapping symbols to objects. This structure defines semantics by assigning concrete meanings to abstract logical symbols within a specific context.",
+      "sources": [
+        "C:336-386",
+        "P:c0364,c0365,c0366,c0367",
+        "P:c0476,c0477,c0478,c0479"
+      ],
+      "generator_heading": "Model Structure",
+      "id": "first_order_logic_s07:u81d9c3d668d910d9"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The interpretation function I(f, w) maps a formula f and model w to a truth value recursively. It breaks formulas into primitive symbols, interprets them against the domain, and builds up the final truth value step-by-step.",
+      "sources": [
+        "C:336-386",
+        "P:c0400,c0401,c0402,c0403",
+        "P:c0478,c0479,c0480,c0481"
+      ],
+      "generator_heading": "Recursive Interpretation",
+      "id": "first_order_logic_s07:ubdcc367116f09a67"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The code defines constants, functions, and predicates as dictionaries mapping names to domain objects. This data structure implements the interpretation function by explicitly storing the semantic assignment for every primitive symbol.",
+      "sources": [
+        "C:336-386",
+        "P:c0312,c0313,c0314,c0315",
+        "L:c0316"
+      ],
+      "generator_heading": "Symbol Mapping",
+      "id": "first_order_logic_s07:u8d7ce85c9d661a4f"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "First order logic extends propositional logic by introducing quantifiers and variable binding. While propositional logic handles fixed truth values, FOL allows claims about all objects in a domain via universal quantification.",
+      "sources": [
+        "C:336-386",
+        "P:c0400,c0401,c0402,c0403",
+        "P:c0696,c0697,c0698"
+      ],
+      "generator_heading": "Propositional Extension",
+      "id": "first_order_logic_s07:u2dfeae19c0d39c85"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Defining semantics via interpretation allows precise meaning but results in a huge set of possible models. The combinatorial explosion of domain and interpretation combinations makes exhaustive model checking computationally intractable.",
+      "sources": [
+        "C:336-386",
+        "P:c0480,c0481,c0482,c0483"
+      ],
+      "generator_heading": "Model Complexity",
+      "id": "first_order_logic_s07:u44770b0b6effc7c2"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Evaluating 'father of Alice' requires mapping the constant 'Alice' to object 'o1' and the function 'father' to a mapping where 'o1' yields 'o2'. The result is 'o2', demonstrating how terms resolve to domain objects.",
+      "sources": [
+        "C:336-386",
+        "P:c0320,c0321,c0322,c0323",
+        "L:c0319"
+      ],
+      "generator_heading": "Term Evaluation",
+      "id": "first_order_logic_s07:ucaf1e67dbc7a063e"
+    }
+  ]
+}

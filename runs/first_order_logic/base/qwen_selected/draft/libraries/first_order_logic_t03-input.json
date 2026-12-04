@@ -1,0 +1,105 @@
+{
+  "topic": "first order logic: interpret_term, propositionalization, first_order_logic_inference_rules; How do we perform inference in first-order logic? Suppose we have the following knowledge base: Let's reduce to propositional logic.",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: interpret_term, propositionalization, first_order_logic_inference_rules; How do we perform inference in first-order logic? Suppose we have the following knowledge base: Let's reduce to propositional logic.",
+      "text": "467: \n468: \n469: def interpret_term(t: Term, w: FirstOrderLogicModel, subst: dict[Variable, str]) -> str:  # @inspect t w subst\n470:     \"\"\"Interpret a term in a model with a substitution.\"\"\"\n471:     if is_var(t):\n472:         # Variable (e.g., x)\n473:         result = subst[t] # @inspect result\n474: \n475:     elif t.num_args() == 0:\n476:         # Constant symbol (e.g., alice)\n477:         result = w.interpretation.constants[t] # @inspect result\n478: \n479:     else:\n480:         # Function application (e.g., father(alice))\n481:         func, args = t.decl(), t.args()  # @inspect func args\n482:         func_value = w.interpretation.functions[func]  # @inspect func_value\n483:         arg_values = [interpret_term(arg, w, subst) for arg in args]  # @inspect arg_values\n484:         result = func_value[arg_values[0] if len(arg_values) == 1 else tuple(arg_values)] # @inspect result\n485: \n486:     return result\n487: \n488: \n489: def propositionalization():\n490:     text(\"How do we perform inference in first-order logic?\")\n491: \n492:     text(\"Suppose we have the following knowledge base:\")\n493:     kb = [\n494:         Student(alice),\n495:         Student(bob),\n496:         ForAll([x], Implies(Student(x), Knows(x, arithmetic))),\n497:         Exists([x], And(Student(x), Knows(x, arithmetic))),\n498:     ]\n499: \n500:     text(\"Let's reduce to propositional logic.\")\n501:     text(\"We can't do this in general (because first-order logic is more powerful).\")\n502: \n503:     text(\"But we can do it if we assume two things about the model:\")\n504:     image(\"images/unique-names-domain-closure.svg\", width=600)\n505:     text(r\"- Unique names: each object corresponds to **at most one** constant (not $w_2$).\")\n506:     text(r\"- Domain closure: each object corresponds to **at least one** constant (not $w_3$).\")\n507: \n508:     text(\"In this case, we can **propositionalize** the knowledge base.\")\n509:     StudentAlice = Bool(\"StudentAlice\")\n510:     StudentBob = Bool(\"StudentBob\")\n511:     KnowsAliceArithmetic = Bool(\"KnowsAliceArithmetic\")\n512:     KnowsBobArithmetic = Bool(\"KnowsBobArithmetic\")\n513:     kb = [\n514:         StudentAlice,\n515:         StudentBob,\n516:         And(Implies(StudentAlice, KnowsAliceArithmetic), Implies(StudentBob, KnowsBobArithmetic)),\n517:         Or(And(StudentAlice, KnowsAliceArithmetic), And(StudentBob, KnowsBobArithmetic)),\n518:     ]\n519:     text(\"This is just propositional logic, and we can use any techniques from before (e.g., model checking).\")\n520: \n521:     text(\"In this regime, first-order logic is syntactic sugar for propositional logic.\")\n522:     text(\"In other words, it's the same expressivity, but easier to read/write.\")\n523: \n524:     text(\"But what if we don't have these assumptions?\")\n525: \n526: \n527: def first_order_logic_inference_rules():\n528:     text(\"Recall that inference rules match formulas in the KB and produce new formulas.\")\n529:     text(\"Let us now define the modus ponens inference rule.\")\n530: \n531:     text(\"This rule operates on a special type of formula called a definite clause.\")\n532: \n533:     text(\"Definition: a **definite clause** is a formula of the following form:\")\n534:     text(r\"$\\forall x_1, \\dots, x_n. \\, (a_1 \\wedge \\dots \\wedge a_k) \\to b$\")\n535:     text(r\"...where $x_1, \\dots, x_n$ are variables, $a_1, \\dots, a_k, b$ are atomic formulas.\")\n536: \n537:     text(r\"Example: $\\forall x, y, z. \\, (\\text{Takes}(x, y) \\wedge \\text{Covers}(y, z)) \\to \\text{Knows}(x, z)$\")\n538:     text(\"Here:\")\n539:     text(r\"- Variables are $x, y, z$\")\n540:     text(r\"- Atomic formulas are $a_1 = \\text{Takes}(x, y)$, $a_2 = \\text{Covers}(y, z)$, $b = \\text{Knows}(x, z)$\")\n541:     formula = ForAll([x, y, z], Implies(And(Takes(x, y), Covers(y, z)), Knows(x, z)))\n542: \n543:     text(\"Non-example (disjunction):\")\n544:     formula = Or(Student(alice), Student(bob))\n545:     formula = Exists([x], And(Student(x), Knows(x, arithmetic)))\n546: \n547:     text(\"🧪 **Attempt 1**: modus ponens with exact match\")\n548:     text(\"Premises:\")\n549:     text(r\"- $a_1$\")\n550:     text(r\"- $\\dots$\")\n551:     text(r\"- $a_k$\")\n552:     text(r\"- $\\forall x_1, \\dots, x_n. \\, (a_1 \\wedge \\dots \\wedge a_k) \\to b$\")\n553:     text(\"Conclusion:\")\n554:     text(r\"- $b$\")\n555: \n556:     kb = [\n557:         # a_1: Takes(alice, cs221)\n558:         Takes(alice, cs221),\n559:         # a_2: Covers(cs221, logic)\n560:         Covers(cs221, logic),\n561:         # ∀ x, y, z. (Takes(x, y) ∧ Covers(y, z)) → Knows(x, z)\n562:         ForAll([x, y, z], Implies(And(Takes(x, y), Covers(y, z)), Knows(x, z))),\n563:     ]\n564:     text(r\"We would like to conclude $b$: $\\text{Knows}(\\text{alice}, \\text{logic})$\")\n565: \n566:     text(r\"However, $\\text{Takes}(\\text{alice}, \\text{cs221}) \\neq \\text{Takes}(x, y)$\")\n567:     text(\"So we can't apply the rule (no exact match).\")\n568: \n569:     text(\"💡 Solution: substitution and unification\")\n570:     introduce_substitution()\n571:     introduce_unification()\n572: \n573:     text(\"💡 **Attempt 2**: modus ponens with substitution and unification\")\n574:     text(\"Premises:\")\n575:     text(r\"- $a_1'$\")\n576:     text(r\"- $\\dots$\")\n577:     text(r\"- $a_k'$\")\n578:     text(r\"- $\\forall x_1, \\dots, x_n. \\, (a_1 \\wedge \\dots \\wedge a_k) \\to b$\")\n579:     text(r\"- $\\theta = \\text{unify}(a_1' \\wedge \\dots \\wedge a_k', a_1 \\wedge \\dots \\wedge a_k)$\")\n580:     text(\"Conclusion:\")\n581:     text(r\"- $\\text{substitute}(b, \\theta) = b'$\")\n582: \n583:     kb = [\n584:         # a_1': Takes(alice, cs221)\n585:         Takes(alice, cs221),\n586:         # a_2': Covers(cs221, logic)\n587:         Covers(cs221, logic),\n588:         # ∀ x, y, z. (Takes(x, y) ∧ Covers(y, z)) → Knows(x, z)\n589:         ForAll([x, y, z], Implies(And(Takes(x, y), Covers(y, z)), Knows(x, z))),\n590:     ]\n591: \n592:     text(r\"Find the substitution to make $a_1' \\wedge a_2'$ equal to $a_1 \\wedge a_2$\")\n593:     theta = unify(  # @inspect theta @stepover\n594:         And(Takes(alice, cs221), Covers(cs221, logic)),\n595:         And(Takes(x, y), Covers(y, z)),\n596:     {})\n597:     if theta is not None:\n598:         result = substitute(Knows(x, z), theta) # @inspect result @stepover\n599: \n600:     text(\"⏱️ Complexity:\")\n601:     text(r\"- Each application of modus ponens produces an atomic formula (e.g., $\\text{Knows}(\\text{alice}, \\text{logic})$)\")\n602:     text(r\"- If we have no functions, then the complexity is $(\\text{number-of-constant-symbols})^{\\text{maximum-predicate-arity}}$\")\n603:     text(\"- If we have functions, then the complexity is possibly infinite:\")\n604:     Knows(alice, logic)\n605:     Knows(father(alice), logic)\n606:     Knows(father(father(alice)), logic)\n607:     Knows(father(father(father(alice))), logic)\n608: \n609:     text(\"✅ Properties of modus ponens:\")\n610:     text(r\"- Sound: if KB proves $f$ ($\\text{KB} \\vdash f$), then KB entails $f$ ($\\text{KB} \\models f$)\")\n611:     text(r\"- Not complete: there are formulas where KB entails $f$ ($\\text{KB} \\models f$) but KB doesn't prove $f$ ($\\text{KB} \\vdash f$)\")\n612:     text(r\"  * Example: $\\text{KB} = \\{\\text{Rain} \\vee \\text{Snow}, \\text{Rain} \\to \\text{Wet}, \\text{Snow} \\to \\text{Wet}\\}$ entails $\\text{Wet}$, but modus ponens can't derive it (the disjunction isn't a definite clause)\")\n613:     text(\"- Need the resolution rule to be complete\")\n614: \n615:     text(\"📝 Summary:\")\n616:     text(\"- Modus ponens: works on definite clauses\")\n617:     text(\"- Intuition: no disjunction (or, exists) allowed\")\n618:     text(\"- Substitution: search and replace on terms in a formula\")\n619:     text(\"- Unification: find a substitution that makes two terms equal\")\n620: \n621: \n622: def introduce_substitution():"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:470:     \"\"\"Interpret a term in a model with a substitution.\"\"\"\nfirst_order_logic.py:471:     if is_var(t):\nfirst_order_logic.py:489: def propositionalization():\nfirst_order_logic.py:490:     text(\"How do we perform inference in first-order logic?\")\nfirst_order_logic.py:527: def first_order_logic_inference_rules():\nfirst_order_logic.py:528:     text(\"Recall that inference rules match formulas in the KB and produce new formulas.\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 541,
+      "text": "So these are examples of first order logic formulas. The question is what exactly can first order logic represent and how do you do inference in first order logic. So let's review logic. I'll go over propositional logic. But remember a lot of the concepts that we talked about last time aren't specific to propositional logic."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 3772,
+      "text": "So this is just for defining what it means in first order logic. But you don't necessarily operate on um the the models. Okay. So now let's talk about inference logical inference with respect to these semantics. So first I'm going to talk about propositional ization which is a sort of a cop out."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 3786,
+      "text": "Okay. So now let's talk about inference logical inference with respect to these semantics. So first I'm going to talk about propositional ization which is a sort of a cop out. Um so suppose you have the following knowledge base I have Alice, a student. Bob's a student for all x. Student X implies knows X arithmetic and exist."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 3804,
+      "text": "Um so suppose you have the following knowledge base I have Alice, a student. Bob's a student for all x. Student X implies knows X arithmetic and exist. X student of x and knows x arithmetic. Okay, so the copout is we're just going to reduce this propositional logic. Um so remember we can't do this in general because the whole point of doing first order logic is that it's supposed to be more powerful."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3897,
+      "text": "I guess technically you have also knows arithmetic. Arithmetic. Um, and then your knowledge base looks like this. And this is just propositional logic. And then you can use any techniques you have before you can use model checking. Um, you can use resolution, which is a rule that we didn't talk about last time, which is sound and complete. Um, and in this case, first order logic is just syntactic sugar for propositional logic."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 4913,
+      "text": "Now let me quickly do this last part, which is is kind of fun. It's it's a translation exercise from natural language to first order logic. So often times you are going to be tasked with modeling, um, sentences using first order logic. So we saw a little bit of this in the first example, but I didn't really go through detail."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 5266,
+      "text": "So here I'm using a function add. Okay. So in the homework you're going to have plenty of practice translating sentences into first order logic. It's rather, I think I find it rather satisfying, because then you really can kind of capture the the meaning of sentences when it works. Okay, so to summarize today's lecture, we talked about first order logic."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 5281,
+      "text": "It's rather, I think I find it rather satisfying, because then you really can kind of capture the the meaning of sentences when it works. Okay, so to summarize today's lecture, we talked about first order logic. It's more powerful than propositional logic. By introducing this idea of objects which are going to be denoted via bi terms. Um, so you have functions and predicates. Um, you also have variables and quantifiers that can operate over objects."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 5296,
+      "text": "It's more powerful than propositional logic. By introducing this idea of objects which are going to be denoted via bi terms. Um, so you have functions and predicates. Um, you also have variables and quantifiers that can operate over objects. This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 530,
+      "text": "You can just use first order logic, and it does inference in this exactly with kind of guarantee provable guarantees."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 566,
+      "text": "They're about logic in general. So remember logic is a language for representing knowledge and being able to reason about it."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 1911,
+      "text": "So then what's new to first order logic is now you have quantifiers."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 3767,
+      "text": "That's you don't want to do that. Okay."
+    }
+  ]
+}

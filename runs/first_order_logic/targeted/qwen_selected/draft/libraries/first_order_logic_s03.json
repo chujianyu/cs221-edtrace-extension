@@ -1,0 +1,83 @@
+{
+  "input_hash": "4253d99b3496578a247066909a2fed20057ad4e3862a44e4306908d07c6a2bd6",
+  "units_hash": "a3120e8ddb94a82c4448902daba6d6e9390918854b464d81d82c721ac293ca75",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Logic defines a knowledge representation language via three components: syntax (valid formulas), semantics (truth in models), and inference rules (derivation). This structure allows rigorous reasoning without language models, providing provable guarantees for inference tasks.",
+      "sources": [
+        "C:131-198",
+        "P:c0040,c0041,c0042,c0043"
+      ],
+      "generator_heading": "Logic Triad",
+      "id": "first_order_logic_s03:uac89f08e6182a44d"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Semantics assigns meaning via models, which are truth-value assignments to symbols. An interpretation function maps formulas to truth values within a model, while the set of models M(f) contains all assignments satisfying formula f.",
+      "sources": [
+        "C:131-198",
+        "P:c0052,c0053,c0054,c0055"
+      ],
+      "generator_heading": "Model-Based Semantics",
+      "id": "first_order_logic_s03:u827663ef226bd565"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Entailment (KB |= f) holds if the model set of the knowledge base equals the model set of the base union the new formula. Code checks this by comparing old_models and new_lists derived from get_models operations.",
+      "sources": [
+        "C:131-198",
+        "P:c0106,c0107,c0108,c0109"
+      ],
+      "generator_heading": "Entailment Check",
+      "id": "first_order_logic_s03:uc44d66f5c82fc01a"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "First-order logic provides provable inference guarantees unlike language models. It represents complex sentences using quantifiers and variables, allowing reasoning over objects and functions without enumerating all possible values.",
+      "sources": [
+        "P:c0034,c0035,c0036,c0037",
+        "P:c0694,c0695,c0696,c0697"
+      ],
+      "generator_heading": "Inference Guarantees",
+      "id": "first_order_logic_s03:ub20ea3808c976520"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Soundness ensures derived formulas are true (syntax implies semantics), while completeness ensures all true formulas are derivable. Ideally, a logic system achieves both to guarantee that KB |- f implies KB |= f.",
+      "sources": [
+        "C:131-198",
+        "P:c0106,c0107,c0108,c0109"
+      ],
+      "generator_heading": "Soundness and Completeness",
+      "id": "first_order_logic_s03:ub0120cad91ed0464"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Syntax defines valid formulas using symbols and connectives, whereas semantics defines their meaning via models. Syntax allows derivation via rules like modus ponens, while semantics determines truth via model satisfaction.",
+      "sources": [
+        "C:131-198",
+        "P:c0042,c0043,c0044,c0045"
+      ],
+      "generator_heading": "Syntax vs Semantics",
+      "id": "first_order_logic_s03:ufbd5d68181c3dcfa"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Model checking requires enumerating all possible truth assignments to determine satisfiability. This approach becomes computationally expensive as the number of symbols grows, limiting scalability for large knowledge bases.",
+      "sources": [
+        "C:131-198",
+        "P:c0096,c0097,c0098,c0099"
+      ],
+      "generator_heading": "Model Enumeration Limitation",
+      "id": "first_order_logic_s03:u3326dd5bdf41b311"
+    }
+  ]
+}

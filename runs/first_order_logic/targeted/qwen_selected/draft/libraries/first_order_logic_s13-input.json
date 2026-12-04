@@ -1,0 +1,111 @@
+{
+  "topic": "first order logic: introduce_substitution, substitute, introduce_unification, unify; def introduce_substitution(): 🔁 Substitution: search and replace on terms in a formula def introduce_unification():",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: introduce_substitution, substitute, introduce_unification, unify; def introduce_substitution(): 🔁 Substitution: search and replace on terms in a formula def introduce_unification():",
+      "text": "619:     text(\"- Unification: find a substitution that makes two terms equal\")\n620: \n621: \n622: def introduce_substitution():\n623:     text(\"🔁 Substitution: search and replace on terms in a formula\")\n624: \n625:     formula = Knows(x, y)\n626:     subst = {x: alice, y: cs221}\n627:     result = substitute(formula, subst) # @inspect result\n628: \n629:     formula = And(Student(x), Knows(x, y))  # Student(x) ∧ Knows(x, y)\n630:     subst = {x: alice, y: z}\n631:     result = substitute(formula, subst) # @inspect result @stepover\n632: \n633: \n634: def substitute(f: Formula, subst: dict[Variable, Term]) -> Formula:  # @inspect f subst\n635:     \"\"\"Substitute variables subst in a formula.\"\"\"\n636:     if f in subst:\n637:         result = subst[f] # @inspect result\n638:     else:\n639:         new_args = [substitute(f.arg(i), subst) for i in range(f.num_args())]  # @inspect new_args\n640:         result = f.decl()(*new_args) # @inspect result\n641:     return result\n642: \n643: \n644: def introduce_unification():\n645:     text(\"🧩 Unification: find a substitution that makes two terms equal\")\n646: \n647:     result = unify(Knows(x, y), Knows(alice, bob), {}) # @inspect result\n648:     result = unify(Knows(alice, y), Knows(x, z), {}) # @inspect result @stepover\n649:     result = unify(Knows(alice, y), Knows(bob, z), {}) # Should fail! @inspect result @stepover\n650: \n651: \n652: def unify(f1: Formula, f2: Formula, subst: dict[Variable, Term]) -> dict[Variable, Term]:  # @inspect f1 f2 subst\n653:     \"\"\"Given two formulas `f1` and `f2`, find a substitution (adding to `subst`) that makes them equal.\"\"\"\n654:     if f1 == f2:\n655:         return subst\n656:     elif is_variable(f1):  # @stepover\n657:         subst[f1] = substitute(f2, subst)  # @inspect subst @stepover\n658:         return subst\n659:     elif is_variable(f2):  # @stepover\n660:         subst[f2] = substitute(f1, subst)  # @inspect subst @stepover\n661:         return subst\n662:     else:\n663:         if f1.decl() != f2.decl():\n664:             return None\n665:         for i in range(f1.num_args()):\n666:             # If any child fails, then fail the whole thing\n667:             if unify(f1.arg(i), f2.arg(i), subst) is None:\n668:                 return None\n669:         return subst\n670: \n671: \n672: def is_variable(f: Formula) -> bool:\n673:     # In Takes(alice, x), we actually can't tell the difference between a\n674:     # constant (alice) and a variable (x).  So we have to hardcode them.\n675:     return f.decl().name() in [\"x\", \"y\", \"z\"]\n676: \n677: \n678: def natural_language_to_first_order_logic():"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:622: def introduce_substitution():\nfirst_order_logic.py:623:     text(\"🔁 Substitution: search and replace on terms in a formula\")\nfirst_order_logic.py:634: def substitute(f: Formula, subst: dict[Variable, Term]) -> Formula:  # @inspect f subst\nfirst_order_logic.py:635:     \"\"\"Substitute variables subst in a formula.\"\"\"\nfirst_order_logic.py:644: def introduce_unification():\nfirst_order_logic.py:645:     text(\"🧩 Unification: find a substitution that makes two terms equal\")\nfirst_order_logic.py:652: def unify(f1: Formula, f2: Formula, subst: dict[Variable, Term]) -> dict[Variable, Term]:  # @inspect f1 f2 subst\nfirst_order_logic.py:653:     \"\"\"Given two formulas `f1` and `f2`, find a substitution (adding to `subst`) that makes them equal.\"\"\"\nfirst_order_logic.py:672: def is_variable(f: Formula) -> bool:\nfirst_order_logic.py:673:     # In Takes(alice, x), we actually can't tell the difference between a"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 541,
+      "text": "So these are examples of first order logic formulas. The question is what exactly can first order logic represent and how do you do inference in first order logic. So let's review logic. I'll go over propositional logic. But remember a lot of the concepts that we talked about last time aren't specific to propositional logic."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 4349,
+      "text": "So you're saying, like, isn't this basically the same thing? Um, you know, they're kind of in the same position. It's sort of like, meant to be. But you have to remember, whenever you're doing logic, you should turn off your common sense. Like you should. There's just these rules, and you have to follow the rules to the letter. So if this rule says this, then as much as you like to say, well, it's okay, you know, this is what's a, you know, Alice and X between friends."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 4388,
+      "text": "Um, and the solution is going to introduce some two new ideas a substitution and unification. So substitution we kind of saw already a little bit. And the basically this is doing a search and replace on terms in a formula. Okay. So if I have um, this formula knows XY and I have a substitution which says x goes to Alice and y goes to 221, then I can substitute this and I get something."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 4403,
+      "text": "Okay. So if I have um, this formula knows XY and I have a substitution which says x goes to Alice and y goes to 221, then I can substitute this and I get something. Um, I think in the interest of let's see. So I'll just show you the code because it's not that complicated."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 4420,
+      "text": "Um, I think in the interest of let's see. So I'll just show you the code because it's not that complicated. Um, basically this code, it's one of these recursive things where if x, f is in this, in this, in this map, then I return. Actually, let me just step through it more carefully. Okay."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 4490,
+      "text": "You can. Here's another example. You can substitute if you have student X and knows x y. Now x applies in two places. I would replace x with Alice y with z. And that's that's what you get. Okay. So that's substitution. So unification basically is The game of finding a substitution that makes two terms equal."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 4503,
+      "text": "And that's that's what you get. Okay. So that's substitution. So unification basically is The game of finding a substitution that makes two terms equal. So you're trying to unify two things. So for example, if you have two, um, formulas nos x, y and nos Alice, Bob. And you want to make them the same. What is the thing that you would come up with where if you apply the substitution to knows x,"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 4517,
+      "text": "So you're trying to unify two things. So for example, if you have two, um, formulas nos x, y and nos Alice, Bob. And you want to make them the same. What is the thing that you would come up with where if you apply the substitution to knows x, y and apply the substitution knows Alice Bob, you would get the same thing. That's a question. Yeah. X goes to Alice, Y goes to Bob."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4561,
+      "text": "Yeah. Yeah. So substitution has to go to a variable to either another variable or a constant. You can't do identity changes like Bob becomes Alice. Okay, so I'm going to probably just skip over this because it's, um, it's one of these another recursive calls. You can read the code, um, if you want. Okay. So the substitution here is X goes to Alice, Y goes to Bob."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4723,
+      "text": "So I'm going to unify this with this. And that's going to give me um you know Alice X is Alice Y is 221 Z is logic. Okay. So then um, if I was able to unify them, then I'm going to substitute um knows X, y, z. With this data and I can now conclude Alice knows logic."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 530,
+      "text": "You can just use first order logic, and it does inference in this exactly with kind of guarantee provable guarantees."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 566,
+      "text": "They're about logic in general. So remember logic is a language for representing knowledge and being able to reason about it."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 4711,
+      "text": "And I have my rule. And now um first find the substitution to make a1 and a2 equal to a1 and a2 prime."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 4761,
+      "text": "Okay, so you can think about this rule when you see it for all you can think about it as like really a template."
+    }
+  ]
+}

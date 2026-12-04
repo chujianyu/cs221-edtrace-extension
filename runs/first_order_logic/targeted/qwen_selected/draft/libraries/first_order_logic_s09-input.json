@@ -1,0 +1,111 @@
+{
+  "topic": "first order logic: interpret_formula; ",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: interpret_formula; ",
+      "text": "398:     interpretation: Interpretation\n399: \n400: \n401: def interpret_formula(f: Formula, w: FirstOrderLogicModel, subst: dict[Variable, str] = {}) -> bool:  # @inspect f w subst\n402:     \"\"\"\n403:     Interpretation function: given a formula f and a model w, compute whether w satisfies f.\n404:     Substitution: a dictionary mapping variables to objects in the domain.\n405:     \"\"\"\n406:     if is_quantifier(f) and f.is_forall():\n407:         # Universal quantifier (e.g., ∀x. Student(x))\n408:         assert f.num_vars() == 1  # Only support one variable for now\n409:         variable = Var(0, f.var_sort(0))  # @inspect variable # Warning: this doesn't work for nested quantifiers\n410:         body = f.body()  # @inspect body\n411: \n412:         # Bind the variable to each object in the domain and check if the formula is true.\n413:         result = True\n414:         for o in w.domain:  # @inspect o\n415:             result = result and interpret_formula(body, w, subst | {variable: o}) # @inspect result\n416: \n417:     elif is_quantifier(f) and f.is_exists():\n418:         # Existential quantifier (e.g., ∃x. Student(x))\n419:         assert f.num_vars() == 1  # Only support one variable for now\n420:         variable = Var(0, f.var_sort(0))  # @inspect variable # Warning: this doesn't work for nested quantifiers\n421:         body = f.body()  # @inspect body\n422: \n423:         # Bind the variable to each object in the domain and check if the formula is true.\n424:         result = False\n425:         for o in w.domain:  # @inspect o\n426:             result = result or interpret_formula(body, w, subst | {variable: o}) # @inspect result\n427: \n428:     elif f.num_args() == 0:\n429:         # Constant symbol (e.g., alice)\n430:         result = w.interpretation.constants[f] # @inspect result\n431: \n432:     elif f.num_args() == 1:\n433:         if is_not(f):\n434:             # Negation (e.g., ¬Student(alice))\n435:             g = f.arg(0)  # @inspect g\n436:             result = not interpret_formula(g, w, subst) # @inspect result\n437: \n438:         else:\n439:             # Unary predicate (e.g., Student(alice))\n440:             predicate, arg = f.decl(), f.arg(0)  # @inspect func arg\n441:             predicate_value = w.interpretation.predicates[predicate]  # @inspect predicate_value\n442:             arg_value = interpret_term(arg, w, subst)  # @inspect arg_value\n443:             result = predicate_value.get(arg_value, False) # @inspect result\n444: \n445:     elif f.num_args() == 2:\n446:         if is_and(f):\n447:             g, h = f.arg(0), f.arg(1)  # @inspect g h\n448:             result = interpret_formula(g, w, subst) and interpret_formula(h, w, subst) # @inspect result\n449:         elif is_or(f):\n450:             g, h = f.arg(0), f.arg(1)  # @inspect g h\n451:             result = interpret_formula(g, w, subst) or interpret_formula(h, w, subst) # @inspect result\n452:         elif is_implies(f):\n453:             g, h = f.arg(0), f.arg(1)  # @inspect g h\n454:             result = not interpret_formula(g, w, subst) or interpret_formula(h, w, subst) # @inspect result\n455:         elif is_eq(f):\n456:             g, h = f.arg(0), f.arg(1)  # @inspect g h\n457:             result = interpret_formula(g, w, subst) == interpret_formula(h, w, subst) # @inspect result\n458:         else:\n459:             # Binary predicate (e.g., Knows(alice, arithmetic))\n460:             predicate, arg1, arg2 = f.decl(), f.arg(0), f.arg(1)  # @inspect predicate arg1 arg2\n461:             predicate_value = w.interpretation.predicates[predicate]  # @inspect predicate_value\n462:             arg1_value = interpret_term(arg1, w, subst)  # @inspect arg1_value\n463:             arg2_value = interpret_term(arg2, w, subst)  # @inspect arg2_value\n464:             result = predicate_value.get((arg1_value, arg2_value), False) # @inspect result\n465: \n466:     return result\n467: \n468: \n469: def interpret_term(t: Term, w: FirstOrderLogicModel, subst: dict[Variable, str]) -> str:  # @inspect t w subst"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:401: def interpret_formula(f: Formula, w: FirstOrderLogicModel, subst: dict[Variable, str] = {}) -> bool:  # @inspect f w subst\nfirst_order_logic.py:402:     \"\"\""
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 311,
+      "text": "Okay, let's get started. So this is a lecture two on logic. Um, remember last time we talked about propositional logic? Today we're going to explore first order logic. So here's a motivating example of what you can do with first order logic. So remember logic is about a way of representing knowledge and being able to reason with it."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 3152,
+      "text": "Um, and the answer is basically, yes, you can you can do that. Um, actually, I guess some people have two fathers, so maybe that's actually, uh, you know, more expressive than just assuming everyone has, you know, one father. Um, so, uh, so so."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 3161,
+      "text": "you know, more expressive than just assuming everyone has, you know, one father. Um, so, uh, so so. Yeah, you can do that. Okay, so the interpretation of a, um, arbitrary formula is defined recursively. Um, and as in propositional logic, we're going to define this interpretation function."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 3170,
+      "text": "Yeah, you can do that. Okay, so the interpretation of a, um, arbitrary formula is defined recursively. Um, and as in propositional logic, we're going to define this interpretation function. You take a formula, you take a model and you return true or false. Um, that part is the same. So um, I'm going to step through this."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3193,
+      "text": "You take a formula, you take a model and you return true or false. Um, that part is the same. So um, I'm going to step through this. It's a bunch of, uh, code. Um, and I'll try to point out kind of the, the rough kind of structure. But most things in kind of this logic or in programing languages look like basically you,"
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3202,
+      "text": "It's a bunch of, uh, code. Um, and I'll try to point out kind of the, the rough kind of structure. But most things in kind of this logic or in programing languages look like basically you, you operate on a sort of this, this formula or a program and you sort of look at the top level case. Is it like what type of thing is it? And then you recurse to handle all the cases."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 3243,
+      "text": "One is the formula knows Alice arithmetic. The second is this model. So this is the world that specifies a possible state of the world. And then there's this substitution which is going to be a mapping from a variable to a symbol okay. It starts out empty. And this is the way we're going to kind of handle um the variables okay."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 3628,
+      "text": "Anything you want to talk about is an object, right. I mean okay. So it could be an abstract object. It doesn't have to be. It could be a number. It could be. But, um, this example shows that you in logic, you have to be very, very careful. And the reason why some of you might thought, oh, okay, this seems true is because you're sort of,"
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3635,
+      "text": "It could be. But, um, this example shows that you in logic, you have to be very, very careful. And the reason why some of you might thought, oh, okay, this seems true is because you're sort of, sort of your mind fills in like, um, oh, for all everyone knows, everything knows. Okay, I can't even say in English, but for all X, X knows we're in the take."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 3651,
+      "text": "sort of your mind fills in like, um, oh, for all everyone knows, everything knows. Okay, I can't even say in English, but for all X, X knows we're in the take. You sort of fill in like, oh, I must be talking about people, but in logic, you know, you have to. It's just like in programing, right? There's no necessarily common sense built in."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 3703,
+      "text": "So to summarize, the semantics are over logic are always defined by an interpretation function. So in first order logic the model is a domain together with an interpretation of how to map symbols into the objects in that domain. Um and the symbols here are the constants, the functions and the predicates. And then the interpretation function is just defined recursively based on, you know,"
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 337,
+      "text": "So I'm going to set up a situation where I have a knowledge base,"
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 3698,
+      "text": "We'll see a bunch of examples of that later. Okay."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 3733,
+      "text": "breaking up f into pieces and interpreting each piece, and then kind of building it up again."
+    }
+  ]
+}

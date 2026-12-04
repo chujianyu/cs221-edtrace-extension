@@ -1,0 +1,86 @@
+{
+  "input_hash": "1da9b84b745e2ea276301869d41a550fbdd59b06e11eeaeca19bf55b4caaff11",
+  "units_hash": "da8a35157e5f72a8d96cc43ad4dfa9bd31730fe877bd079c92377726dbc37177",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "First-order logic encodes natural language by using predicates for properties and quantifiers for scope. It represents facts like 'Alice knows arithmetic' as Knows(alice, arithmetic) or 'All students know arithmetic' as ∀x. Student(x) → Knows(x, arithmetic).",
+      "sources": [
+        "C:675-722",
+        "P:c0144,c0145,c0146,c0147",
+        "P:c0646,c0647,c0648,c0649"
+      ],
+      "generator_heading": "First-Order Logic Encoding",
+      "id": "first_order_logic_s14:ua652fc6b1504f030"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Universal quantification (∀) pairs with implication (→) to assert properties for a subset, while existential quantification (∃) pairs with conjunction (∧) to assert existence. Incorrect pairing, like ∀x. Student(x) ∧ Knows(x, arithmetic), claims every object is a student.",
+      "sources": [
+        "C:675-722",
+        "P:c0232,c0233,c0234,c0235"
+      ],
+      "generator_heading": "Quantifier Pairing Rules",
+      "id": "first_order_logic_s14:ua1ba181c5a516671"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Propositional logic fails to capture relationships between objects like 'all students' or 'some course'. First-order logic introduces variables and quantifiers to operate over objects, providing the expressivity needed to model complex natural language sentences.",
+      "sources": [
+        "P:c0144,c0145,c0146,c0147",
+        "P:c0692,c0693,c0694,c0695",
+        "P:c0694,c0695,c0696,c0697"
+      ],
+      "generator_heading": "Expressivity Over Propositional Logic",
+      "id": "first_order_logic_s14:ueaabb1412a9e19da"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "In finite domains, first-order logic acts as syntactic sugar for propositional logic. While it offers a more natural representation for objects, it does not inherently provide more expressive power than propositional logic for fixed, bounded sets of entities.",
+      "sources": [
+        "P:c0502,c0503,c0504,c0505",
+        "L:c0506"
+      ],
+      "generator_heading": "Syntactic Sugar for Propositional Logic",
+      "id": "first_order_logic_s14:u44efd5f69871dbe1"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The natural_language_to_first_order_logic function constructs formulas by combining atomic predicates with logical connectives. It uses And for conjunctions, Implies for conditionals, and ForAll/Exists to bind variables, translating English sentences into executable logical structures.",
+      "sources": [
+        "C:675-722",
+        "P:c0642,c0643,c0644,c0645",
+        "P:c0644,c0645,c0646,c0647"
+      ],
+      "generator_heading": "Natural Language Translation Function",
+      "id": "first_order_logic_s14:u94c93c56f0b8306f"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Misplacing quantifiers or connectives changes the meaning entirely. For instance, ∃x. Student(x) → Knows(x, arithmetic) implies 'some object is either not a student or knows arithmetic,' which is logically distinct from 'some student knows arithmetic.'",
+      "sources": [
+        "C:675-722",
+        "P:c0232,c0233,c0234,c0235"
+      ],
+      "generator_heading": "Complexity of Quantifier Scope",
+      "id": "first_order_logic_s14:ue92ead12c4ddd265"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "The conjecture 'Every even integer greater than 2 is the sum of two primes' is encoded using nested quantifiers: ∀x. Even(x) ∧ GreaterThan(x, two) → ∃y, z. Prime(y) ∧ Prime(z) ∧ add(y, z) == x.",
+      "sources": [
+        "C:675-722",
+        "P:c0690,c0691,c0692,c0693"
+      ],
+      "generator_heading": "Goldbach's Conjecture Encoding",
+      "id": "first_order_logic_s14:ufa93afaa93b99530"
+    }
+  ]
+}

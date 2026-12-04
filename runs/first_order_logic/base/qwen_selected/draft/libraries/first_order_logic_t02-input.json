@@ -1,0 +1,111 @@
+{
+  "topic": "first order logic: first_order_logic_semantics, Interpretation, FirstOrderLogicModel, interpret_formula; There are an infinite number of atomic formulas! 👎 So a single model has to assign truth values to an infinite number of atomic formulas...not good. 🚧 Problem 2: two terms (different syntax) might actually refer to the same object.",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: first_order_logic_semantics, Interpretation, FirstOrderLogicModel, interpret_formula; There are an infinite number of atomic formulas! 👎 So a single model has to assign truth values to an infinite number of atomic formulas...not good. 🚧 Problem 2: two terms (different syntax) might actually refer to the same object.",
+      "text": "313:     term = father(father(alice))\n314:     term = father(father(father(alice)))\n315:     term = father(father(father(father(alice))))\n316:     text(\"There are an infinite number of atomic formulas!\")\n317:     text(\"👎 So a single model has to assign truth values to an infinite number of atomic formulas...not good.\")\n318: \n319:     text(\"🚧 Problem 2: two terms (different syntax) might actually refer to the same object.\")\n320:     term = father(alice)\n321:     term = bob\n322:     text(\"It could be the case that Bob is Alice's father!\")\n323:     text(\"But these two terms behave independently of each other in the model...not good.\")\n324:     w = {Knows(father(alice), arithmetic): True, Knows(bob, arithmetic): False}\n325: \n326:     text(\"💡 **Attempt 2**\")\n327:     text(\"🔑 Key idea: introduce a layer of indirection\")\n328: \n329:     text(\"Define **domain** to be a set of objects.\")\n330:     domain = [\"o1\", \"o2\", \"o3\"]\n331: \n332:     text(\"Define **interpretation function** to map symbols to objects (or tuples of objects).\")\n333: \n334:     text(\"We start with the primitive symbols: constants, functions, and predicates.\")\n335: \n336:     constants = {\n337:         alice: \"o1\",\n338:         bob: \"o2\",\n339:         arithmetic: \"o3\",\n340:     }\n341: \n342:     functions = {\n343:         father: {\"o1\": \"o2\"},\n344:     }\n345: \n346:     predicates = {\n347:         Knows: {\n348:             (\"o1\", \"o3\"): True,\n349:             (\"o2\", \"o3\"): True,\n350:         },\n351:         Student: {\n352:             \"o1\": True,\n353:         },\n354:     }\n355: \n356:     interpretation = Interpretation(\n357:         constants=constants,\n358:         functions=functions,\n359:         predicates=predicates,\n360:     )\n361: \n362:     text(\"The model is therefore the domain and the interpretation function.\")\n363:     w = FirstOrderLogicModel(\n364:         domain=domain,\n365:         interpretation=interpretation,\n366:     )  # @inspect w\n367: \n368:     graph(draw_model(w))  # @stepover\n369: \n370:     text(\"The interpretation of an arbitrary formula is defined recursively.\")\n371:     text(r\"As in propositional logic, we define the interpretation function $\\mathcal{I}(f, w)$...\")\n372:     text(r\"...to map a formula $f$ and a model $w$ to a truth value (true/false).\")\n373: \n374:     result = interpret_formula(Knows(alice, arithmetic), w)  # @inspect result\n375:     result = interpret_formula(ForAll([x], Knows(x, arithmetic)), w)  # @inspect result\n376: \n377:     text(\"📝 Summary:\")\n378:     text(r\"- Semantics defined by interpretation function $\\mathcal{I}(f, w)$\")\n379:     text(r\"- Model $w = (\\text{domain}, \\text{interpretation})$\")\n380:     text(\"- Interpretation maps symbols (constants, functions, predicates) to objects in the domain\")\n381:     text(\"- Recursively interpret larger formulas and terms\")\n382: \n383:     text(\"How can we perform logical inference with respect to these semantics?\")\n384: \n385: \n386: @dataclass(frozen=True)\n387: class Interpretation:\n388:     \"\"\"For defining a model in first-order logic. Maps symbols to objects in the domain.\"\"\"\n389:     constants: dict[Const, str]\n390:     functions: dict[Function, dict[str, str]]\n391:     predicates: dict[Function, dict[tuple[str, ...], bool]]\n392: \n393: \n394: @dataclass(frozen=True)\n395: class FirstOrderLogicModel:\n396:     \"\"\"A model in first-order logic. Consists of a domain and an interpretation function.\"\"\"\n397:     domain: list[str]\n398:     interpretation: Interpretation\n399: \n400: \n401: def interpret_formula(f: Formula, w: FirstOrderLogicModel, subst: dict[Variable, str] = {}) -> bool:  # @inspect f w subst\n402:     \"\"\"\n403:     Interpretation function: given a formula f and a model w, compute whether w satisfies f.\n404:     Substitution: a dictionary mapping variables to objects in the domain.\n405:     \"\"\"\n406:     if is_quantifier(f) and f.is_forall():\n407:         # Universal quantifier (e.g., ∀x. Student(x))\n408:         assert f.num_vars() == 1  # Only support one variable for now\n409:         variable = Var(0, f.var_sort(0))  # @inspect variable # Warning: this doesn't work for nested quantifiers\n410:         body = f.body()  # @inspect body\n411: \n412:         # Bind the variable to each object in the domain and check if the formula is true.\n413:         result = True\n414:         for o in w.domain:  # @inspect o\n415:             result = result and interpret_formula(body, w, subst | {variable: o}) # @inspect result\n416: \n417:     elif is_quantifier(f) and f.is_exists():\n418:         # Existential quantifier (e.g., ∃x. Student(x))\n419:         assert f.num_vars() == 1  # Only support one variable for now\n420:         variable = Var(0, f.var_sort(0))  # @inspect variable # Warning: this doesn't work for nested quantifiers\n421:         body = f.body()  # @inspect body\n422: \n423:         # Bind the variable to each object in the domain and check if the formula is true.\n424:         result = False\n425:         for o in w.domain:  # @inspect o\n426:             result = result or interpret_formula(body, w, subst | {variable: o}) # @inspect result\n427: \n428:     elif f.num_args() == 0:\n429:         # Constant symbol (e.g., alice)\n430:         result = w.interpretation.constants[f] # @inspect result\n431: \n432:     elif f.num_args() == 1:\n433:         if is_not(f):\n434:             # Negation (e.g., ¬Student(alice))\n435:             g = f.arg(0)  # @inspect g\n436:             result = not interpret_formula(g, w, subst) # @inspect result\n437: \n438:         else:\n439:             # Unary predicate (e.g., Student(alice))\n440:             predicate, arg = f.decl(), f.arg(0)  # @inspect func arg\n441:             predicate_value = w.interpretation.predicates[predicate]  # @inspect predicate_value\n442:             arg_value = interpret_term(arg, w, subst)  # @inspect arg_value\n443:             result = predicate_value.get(arg_value, False) # @inspect result\n444: \n445:     elif f.num_args() == 2:\n446:         if is_and(f):\n447:             g, h = f.arg(0), f.arg(1)  # @inspect g h\n448:             result = interpret_formula(g, w, subst) and interpret_formula(h, w, subst) # @inspect result\n449:         elif is_or(f):\n450:             g, h = f.arg(0), f.arg(1)  # @inspect g h\n451:             result = interpret_formula(g, w, subst) or interpret_formula(h, w, subst) # @inspect result\n452:         elif is_implies(f):\n453:             g, h = f.arg(0), f.arg(1)  # @inspect g h\n454:             result = not interpret_formula(g, w, subst) or interpret_formula(h, w, subst) # @inspect result\n455:         elif is_eq(f):\n456:             g, h = f.arg(0), f.arg(1)  # @inspect g h\n457:             result = interpret_formula(g, w, subst) == interpret_formula(h, w, subst) # @inspect result\n458:         else:\n459:             # Binary predicate (e.g., Knows(alice, arithmetic))\n460:             predicate, arg1, arg2 = f.decl(), f.arg(0), f.arg(1)  # @inspect predicate arg1 arg2\n461:             predicate_value = w.interpretation.predicates[predicate]  # @inspect predicate_value\n462:             arg1_value = interpret_term(arg1, w, subst)  # @inspect arg1_value\n463:             arg2_value = interpret_term(arg2, w, subst)  # @inspect arg2_value\n464:             result = predicate_value.get((arg1_value, arg2_value), False) # @inspect result\n465: \n466:     return result\n467: \n468: \n469: def interpret_term(t: Term, w: FirstOrderLogicModel, subst: dict[Variable, str]) -> str:  # @inspect t w subst\n470:     \"\"\"Interpret a term in a model with a substitution.\"\"\"\n471:     if is_var(t):\n472:         # Variable (e.g., x)"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:316:     text(\"There are an infinite number of atomic formulas!\")\nfirst_order_logic.py:317:     text(\"👎 So a single model has to assign truth values to an infinite number of atomic formulas...not good.\")\nfirst_order_logic.py:386: @dataclass(frozen=True)\nfirst_order_logic.py:387: class Interpretation:\nfirst_order_logic.py:388:     \"\"\"For defining a model in first-order logic. Maps symbols to objects in the domain.\"\"\"\nfirst_order_logic.py:394: @dataclass(frozen=True)\nfirst_order_logic.py:395: class FirstOrderLogicModel:\nfirst_order_logic.py:396:     \"\"\"A model in first-order logic. Consists of a domain and an interpretation function.\"\"\"\nfirst_order_logic.py:401: def interpret_formula(f: Formula, w: FirstOrderLogicModel, subst: dict[Variable, str] = {}) -> bool:  # @inspect f w subst\nfirst_order_logic.py:402:     \"\"\"\nfirst_order_logic.py:469: def interpret_term(t: Term, w: FirstOrderLogicModel, subst: dict[Variable, str]) -> str:  # @inspect t w subst"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 1621,
+      "text": "So first the syntax what are the valid valid formulas. Um in propositional logic we just had, you know, propositions form formulas and no truth values in first order logic. Um, you still have formulas that are denoting truth value, but you also have this extra thing called terms which are going to denote objects. So again I'm going to try to keep this dry and focus on the syntax."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 2236,
+      "text": "And remember in propositional logic we introduced this idea of a model. Um the idea of a model is actually a very, you know, the general way you think about semantics in um, in, in logic, um, and in propositional logic, a model is an assignment of truth values to atomic formulas. So for example, if we had it done that, uh, using propositional logic, here is a possible model."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 2354,
+      "text": "And you just put all the possible atomic formulas down and models basically for each atomic formula. Is it true or not true. Okay. So this conceptually is kind of right handed because that's the natural generalization of propositional logic. The propositions in first order logic are the atomic formulas. But this doesn't quite work because how many atomic formulas are there turns out to be a lot."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 2404,
+      "text": "And there's an infinite number of atomic formulas. If you have a lot of functions, there's also exponentially ways you can combine them. But in particular it's infinite because there's no bound to the number of times you can apply a function. So then wait, a single model has to assign true values to an infinite number of atomic formulas. This is not good. So there's a second problem which is a little bit more subtle,"
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 2419,
+      "text": "So then wait, a single model has to assign true values to an infinite number of atomic formulas. This is not good. So there's a second problem which is a little bit more subtle, which is that two terms which are looked different might actually refer to the same underlying object. So for example, it could be the case that Alice's father is actually Bob."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 2432,
+      "text": "which is that two terms which are looked different might actually refer to the same underlying object. So for example, it could be the case that Alice's father is actually Bob. So these look different right. These are different strings. But they might actually have the same semantics, which means that if you have."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 3703,
+      "text": "So to summarize, the semantics are over logic are always defined by an interpretation function. So in first order logic the model is a domain together with an interpretation of how to map symbols into the objects in that domain. Um and the symbols here are the constants, the functions and the predicates. And then the interpretation function is just defined recursively based on, you know,"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 5266,
+      "text": "So here I'm using a function add. Okay. So in the homework you're going to have plenty of practice translating sentences into first order logic. It's rather, I think I find it rather satisfying, because then you really can kind of capture the the meaning of sentences when it works. Okay, so to summarize today's lecture, we talked about first order logic."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 5316,
+      "text": "This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation. Um, then we talked about model and the interpretation."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 5330,
+      "text": "Um, then we talked about model and the interpretation."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 1612,
+      "text": "So in order to introduce a logic I need to tell you the syntax and then tell you the semantics and tell you some inference rules you can use."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 1651,
+      "text": "But it would obviously be very tempting to try to interpret what the in order to gain intuition for why the syntax is the way it is."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 2228,
+      "text": "Okay. So next I want to talk about the semantics, which is what do all these formulas mean."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 2269,
+      "text": "Alex knows arithmetic. True. Bob knows arithmetic is also true."
+    }
+  ]
+}

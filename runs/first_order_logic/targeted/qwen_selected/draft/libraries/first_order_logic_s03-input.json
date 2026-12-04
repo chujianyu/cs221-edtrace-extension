@@ -1,0 +1,147 @@
+{
+  "topic": "first order logic: review_logic; Logic is a language for representing knowledge and reasoning about it. To define a logic, we need to define its syntax, semantics, and inference rules. images/syntax-semantics-rules.svg",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: review_logic; Logic is a language for representing knowledge and reasoning about it. To define a logic, we need to define its syntax, semantics, and inference rules. images/syntax-semantics-rules.svg",
+      "text": "131:     return \"I don't know\"\n132: \n133: \n134: def review_logic():\n135:     text(\"Logic is a language for representing knowledge and reasoning about it.\")\n136: \n137:     text(\"To define a logic, we need to define its syntax, semantics, and inference rules.\")\n138:     image(\"images/syntax-semantics-rules.svg\", width=600)\n139: \n140:     text(\"🔤 **Syntax**: what are valid formulas?\")\n141:     text(\"⚛️ Propositional logic:\")\n142:     text(r\"- Propositional symbols (e.g., $\\text{Rain}$, $\\text{Wet}$):\")\n143:     Rain = Bool(\"Rain\")  # Rain\n144:     Wet = Bool(\"Wet\")  # Wet\n145:     symbols = [Rain, Wet]\n146:     text(r\"- Recursively combined using logical connectives (e.g., $\\wedge$, $\\vee$, $\\neg$, $\\to$, $\\leftrightarrow$)\")\n147:     formula = And(Rain, Not(Wet))  # Rain ∧ ¬Wet\n148:     text(\"These are just symbols.\")\n149: \n150:     text(\"💭 **Semantics**: what do these formulas mean?\")\n151:     text(\"⚛️ Propositional logic:\")\n152:     text(\"- Models: assignments of truth values to propositional symbols\")\n153:     w = {Rain: True, Wet: False}\n154:     text(\"- Interpretation function: maps a formula and a model to a truth value\")\n155:     formula = Not(Rain)\n156:     result = I(formula, w)  # @inspect result\n157:     text(r\"- Models of a formula: maps a formula $f$ to the set of models $\\mathcal{M}(f)$ that satisfy it\")\n158:     models = get_models(formula, [Rain, Wet])  # @inspect models\n159: \n160:     text(\"- Knowledge base: set of formulas (what we know)\")\n161:     kb = [Rain, Implies(Rain, Wet)]  # Rain ∧ (Rain → Wet)\n162:     f = Wet\n163:     text(r\"Relationship between knowledge base KB and formula $f$:\")\n164:     text(r\"Old models: $\\mathcal{M}(\\text{KB})$\")\n165:     old_models = get_models(to_formula(kb), symbols)  # @inspect old_models\n166:     text(r\"New models: $\\mathcal{M}(\\text{KB} \\cup \\{f\\})$\")\n167:     new_models = get_models(to_formula(kb + [f]), symbols)  # @inspect new_models\n168:     text(r\"Entailment: $\\mathcal{M}(\\text{KB}) = \\mathcal{M}(\\text{KB} \\cup \\{f\\})$\")\n169:     if old_models == new_models:\n170:         result = \"Entailment\"\n171:     text(r\"Contradiction: $\\mathcal{M}(\\text{KB} \\cup \\{f\\}) = \\emptyset$\")\n172:     if new_models == []:\n173:         result = \"Contradiction\"\n174:     text(r\"Contingency: $\\emptyset \\neq \\mathcal{M}(\\text{KB} \\cup \\{f\\}) \\neq \\mathcal{M}(\\text{KB})$\")\n175:     if new_models != [] and new_models != old_models:\n176:         result = \"Contingency\"\n177: \n178:     text(\"Used to implement:\")\n179:     text(r\"- $\\text{Ask}[f]$: check if $f$ is entailed by the KB\")\n180:     text(r\"- $\\text{Tell}[f]$: add $f$ to the KB if it is contingent with respect to the KB\")\n181: \n182:     text(r\"Satisfiability: KB is satisfiable iff $\\mathcal{M}(\\text{KB}) \\neq \\emptyset$\")\n183:     text(\"- Model checking: determine if a KB is satisfiable\")\n184:     text(\"- Reduce entailment/contradiction/contingency to satisfiability\")\n185: \n186:     text(\"⚙️ **Inference rules**: how to derive new valid formulas from existing ones?\")\n187:     text(\"Rules (e.g., modus ponens) operate on the syntax\")\n188:     text(r\"Modus ponens: $p, p \\to q \\vdash q$\")\n189:     text(r\"Syntax: KB derives/proves $f$ ($\\text{KB} \\vdash f$) if there is a set of rules that produce $f$\")\n190:     text(r\"Semantics: KB entails $f$ ($\\text{KB} \\models f$) if $\\mathcal{M}(\\text{KB}) = \\mathcal{M}(\\text{KB} \\cup \\{f\\})$\")\n191: \n192:     text(\"Relationship between syntax and semantics:\")\n193:     text(r\"- Soundness: if $\\text{KB} \\vdash f$, then $\\text{KB} \\models f$\")\n194:     text(r\"- Completeness: if $\\text{KB} \\models f$, then $\\text{KB} \\vdash f$\")\n195:     text(\"Ideally want soundness (nothing but the truth) and completeness (the whole truth).\")\n196: \n197: \n198: def limitations_of_propositional_logic():"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:134: def review_logic():\nfirst_order_logic.py:135:     text(\"Logic is a language for representing knowledge and reasoning about it.\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 311,
+      "text": "Okay, let's get started. So this is a lecture two on logic. Um, remember last time we talked about propositional logic? Today we're going to explore first order logic. So here's a motivating example of what you can do with first order logic. So remember logic is about a way of representing knowledge and being able to reason with it."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 511,
+      "text": "It's pretty cool. Um, because these are, you know, fairly interesting kind of sentences. Um, and you can do this type of reasoning now, these days, you put these sentences into a language model. It can also do the same thing. But we're going to show that you actually don't need a language model for this. You can just use first order logic, and it does inference in this exactly with kind of guarantee provable guarantees."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 524,
+      "text": "It can also do the same thing. But we're going to show that you actually don't need a language model for this. You can just use first order logic, and it does inference in this exactly with kind of guarantee provable guarantees. So these are examples of first order logic formulas. The question is what exactly can first order logic represent and how do you do inference in first order logic."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 541,
+      "text": "So these are examples of first order logic formulas. The question is what exactly can first order logic represent and how do you do inference in first order logic. So let's review logic. I'll go over propositional logic. But remember a lot of the concepts that we talked about last time aren't specific to propositional logic."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 554,
+      "text": "So let's review logic. I'll go over propositional logic. But remember a lot of the concepts that we talked about last time aren't specific to propositional logic. They're about logic in general. So remember logic is a language for representing knowledge and being able to reason about it. And in order to define a logic, you need to define its syntax, semantics and inference rules."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 566,
+      "text": "They're about logic in general. So remember logic is a language for representing knowledge and being able to reason about it. And in order to define a logic, you need to define its syntax, semantics and inference rules. Okay. So remember this picture. Um, so syntax is about what are the valid formulas in your language? So in English, cata is not a valid sentence."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 637,
+      "text": "Um you can write them down. Um, if you didn't know how to read English or, or Chinese or Arabic, they would just be a bunch of symbols sitting there. Now, in order to interpret the symbols, you need to define the semantics. What do these formulas mean? And we do this in propositional logic by introducing the idea of a model not to be confused with a machine learning model."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 982,
+      "text": "Okay. So that's about the semantics. Um, and then finally we looked at inference rules. And this remember the example A plus b equals ten and a minus b equals four. Um the way you solve that is not by enumerating all possible values of A and B. The way you solve that is you have a set of rules, um, namely the rules of algebra that allow you to arrive at the answer."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 1051,
+      "text": "And in I say that knowledge base proves or derives f if there is a set of rules that you can apply iteratively over and over again that produces f. Remember that entailment is a semantic notion, so knowledge base entails f. If the set of models of KB is the same as a set of models of KB union F. Okay. So then the relationship between syntax and semantics is given by two properties."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 1905,
+      "text": "And then you can use that formula to derive other formulas. Okay. So then what's new to first order logic is now you have quantifiers. This is where. Variables come in. So here there's two types of quantifiers. Universal quantification and existential quantification. So universal is for all written with as upper upside down a and it says for all."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 3980,
+      "text": "Right. So you can't really operate with them. Um, so what inference rules allows you to do is to stick in this land of of compact formulas and derive things without having to explicitly enumerate. Right? Remember a plus b equals ten. Again, that example uses inference rules without having to search for all possible A's and B's. Okay. So we're not going to talk about the full set of possible inference rules."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 5296,
+      "text": "It's more powerful than propositional logic. By introducing this idea of objects which are going to be denoted via bi terms. Um, so you have functions and predicates. Um, you also have variables and quantifiers that can operate over objects. This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 5316,
+      "text": "This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation. Um, then we talked about model and the interpretation."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 5330,
+      "text": "Um, then we talked about model and the interpretation."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 337,
+      "text": "So I'm going to set up a situation where I have a knowledge base,"
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 1899,
+      "text": "And you say um the first one implies the second one. And that is the formula."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 1934,
+      "text": "And then you have some variable. Um, and then you have some formula, okay."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 3977,
+      "text": "And in some sort of higher order logics the models could be even kind of infinite."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 4018,
+      "text": "We're going to restrict ourselves to, you know, modus ponens."
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 5291,
+      "text": "Okay, so to summarize today's lecture, we talked about first order logic."
+    }
+  ]
+}

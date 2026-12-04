@@ -1,0 +1,99 @@
+{
+  "topic": "first order logic: first_order_logic_syntax; 🔤 **Syntax**: what are valid formulas? In propositional logic, formulas denote truth values. In first-order logic, formulas denote truth values and terms denote objects.",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: first_order_logic_syntax; 🔤 **Syntax**: what are valid formulas? In propositional logic, formulas denote truth values. In first-order logic, formulas denote truth values and terms denote objects.",
+      "text": "231:     natural_language_to_first_order_logic()\n232: \n233: \n234: def first_order_logic_syntax():\n235:     text(\"🔤 **Syntax**: what are valid formulas?\")\n236: \n237:     text(\"In propositional logic, formulas denote truth values.\")\n238:     text(\"In first-order logic, formulas denote truth values and terms denote objects.\")\n239: \n240:     text(\"🧱 **Terms** (denote objects)\")\n241: \n242:     text(\"🔹 Constants:\")\n243:     alice = Const(\"alice\", Object)  # alice\n244:     arithmetic = Const(\"arithmetic\", Object)  # arithmetic\n245: \n246:     text(\"🔸 Variables:\")\n247:     x = Const(\"x\", Object)  # x\n248:     y = Const(\"y\", Object)  # y\n249: \n250:     text(\"⚙️ Functions:\")\n251:     father = Function(\"father\", Object, Object)  # father\n252:     add = Function(\"add\", Object, Object, Object)  # add\n253:     term = father(alice)  # father(alice)\n254:     term = add(x, y)  # add(x, y)\n255: \n256:     text(\"📋 **Formulas** (denote truth values)\")\n257: \n258:     text(\"⚛️ Atomic formulas (predicate applied to terms):\")\n259:     Snowing = Bool(\"Snowing\")  # 0-arity predicate (from propositional logic)\n260:     Student = Function(\"Student\", Object, BoolSort())  # 1-arity predicate (unary)\n261:     Knows = Function(\"Knows\", Object, Object, BoolSort())  # 2-arity predicate (binary)\n262:     formula = Knows(x, arithmetic)  # Knows(x, arithmetic)\n263: \n264:     text(\"🔗 Connectives applied to formulas (just like propositional logic):\")\n265:     formula = Implies(Student(x), Knows(x, arithmetic))  # Student(x) → Knows(x, arithmetic)\n266: \n267:     text(\"♾️ Quantifiers applied to formulas:\")\n268:     # ∀x. Student(x) → Knows(x, arithmetic)\n269:     formula = ForAll([x], Implies(Student(x), Knows(x, arithmetic)))\n270:     # ∃x. Student(x) ∧ Knows(x, arithmetic)\n271:     formula = Exists([x], And(Student(x), Knows(x, arithmetic)))\n272: \n273:     text(\"🚫 Non-formulas (in first-order logic):\")\n274:     # father(x) is a term, not a formula\n275:     text(r\"- $\\text{father}(x)$\")\n276:     # Student is a predicate, not a term\n277:     text(r\"- $\\text{Knows}(\\text{Student}, \\text{arithmetic})$\")\n278:     # Can't apply function (Student, etc.) to formula\n279:     text(r\"- $\\text{Student}(\\text{Knows}(\\text{alice}, \\text{arithmetic}))$\")\n280: \n281:     text(\"📏 Convention:\")\n282:     text(r\"- Use lowercase for terms (e.g., $\\text{alice}$, $x$, $\\text{father}(\\text{alice})$)\")\n283:     text(r\"- Use uppercase for formulas (e.g., $\\text{Knows}(x, \\text{arithmetic})$)\")\n284: \n285:     text(\"📝 Summary:\")\n286:     text(r\"- Terms (denote objects): $\\text{arithmetic}$, $x$, $y$, $\\text{father}(x)$\")\n287:     text(r\"- Formulas (denote truth values): $\\forall x. \\, \\text{Student}(x) \\to \\text{Knows}(x, \\text{arithmetic})$\")\n288: \n289: \n290: def first_order_logic_semantics():"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:234: def first_order_logic_syntax():\nfirst_order_logic.py:235:     text(\"🔤 **Syntax**: what are valid formulas?\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 541,
+      "text": "So these are examples of first order logic formulas. The question is what exactly can first order logic represent and how do you do inference in first order logic. So let's review logic. I'll go over propositional logic. But remember a lot of the concepts that we talked about last time aren't specific to propositional logic."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 554,
+      "text": "So let's review logic. I'll go over propositional logic. But remember a lot of the concepts that we talked about last time aren't specific to propositional logic. They're about logic in general. So remember logic is a language for representing knowledge and being able to reason about it. And in order to define a logic, you need to define its syntax, semantics and inference rules."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 566,
+      "text": "They're about logic in general. So remember logic is a language for representing knowledge and being able to reason about it. And in order to define a logic, you need to define its syntax, semantics and inference rules. Okay. So remember this picture. Um, so syntax is about what are the valid formulas in your language? So in English, cata is not a valid sentence."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 651,
+      "text": "What do these formulas mean? And we do this in propositional logic by introducing the idea of a model not to be confused with a machine learning model. A model in logic is essentially a world, and in propositional logic that world is very simple its assignment of truth values to propositional symbols. So in this world it is raining outside and it's somehow not wet."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 1621,
+      "text": "So first the syntax what are the valid valid formulas. Um in propositional logic we just had, you know, propositions form formulas and no truth values in first order logic. Um, you still have formulas that are denoting truth value, but you also have this extra thing called terms which are going to denote objects. So again I'm going to try to keep this dry and focus on the syntax."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 2179,
+      "text": "So for example knows x arithmetic. Okay. So the summary here is that terms denote objects. Arithmetic xy father of x and then formulas denote truth values. For example. For x student x implies knows x arithmetic."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 2252,
+      "text": "in logic, um, and in propositional logic, a model is an assignment of truth values to atomic formulas. So for example, if we had it done that, uh, using propositional logic, here is a possible model. Alex knows arithmetic. True. Bob knows arithmetic is also true. Okay, but we don't want to do this right. This is very clunky. So what about in first order logic?"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 5296,
+      "text": "It's more powerful than propositional logic. By introducing this idea of objects which are going to be denoted via bi terms. Um, so you have functions and predicates. Um, you also have variables and quantifiers that can operate over objects. This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 647,
+      "text": "Now, in order to interpret the symbols, you need to define the semantics."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 677,
+      "text": "Um, okay. Now you introduce this interpretation function, which maps a formula and a model to a truth value."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 2244,
+      "text": "Um the idea of a model is actually a very, you know, the general way you think about semantics in um, in,"
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 2281,
+      "text": "Okay, so how do we define a model in first order logic."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "input_hash": "3af09cb7b245f62acc939e9c37a3ab0ce2ce46b001c84076b32c29a241397c4f",
+  "units_hash": "0b674035b1a3ac2fb484f4b5e0eee113cbbf0286d062fffbe05f1ec6e86945ee",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Substitution performs a search-and-replace operation on variables within a logical formula using a provided mapping. It transforms terms like Knows(x, y) into Knows(alice, cs221) by replacing variables with specific constants or other terms.",
+      "sources": [
+        "C:619-678",
+        "P:c0570,c0571,c0572,c0573",
+        "P:c0586,c0587,c0588,c0589"
+      ],
+      "generator_heading": "Substitution",
+      "id": "first_order_logic_s13:u3c2e1dc1fdbaefb1"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The substitute function recursively traverses formula arguments. If a formula is directly in the substitution map, it returns the mapped term; otherwise, it recursively substitutes arguments before reconstructing the formula using the original declaration.",
+      "sources": [
+        "C:619-678",
+        "P:c0574,c0575,c0576,c0577"
+      ],
+      "generator_heading": "Recursive Substitution",
+      "id": "first_order_logic_s13:u4fd362a0cd1522b7"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Unification seeks a substitution that makes two distinct terms or formulas identical. It acts as a pattern-matching game, determining if variables can be bound to constants or other variables to satisfy equality constraints.",
+      "sources": [
+        "C:619-678",
+        "P:c0586,c0587,c0588,c0589",
+        "P:c0588,c0589,c0590,c0591"
+      ],
+      "generator_heading": "Unification",
+      "id": "first_order_logic_s13:u9b22345ec678574c"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The unify function recursively compares arguments of formulas. If terms are variables, it binds them to the other term; if they are compound terms, it checks declarations and recursively unifies corresponding arguments, returning None if any step fails.",
+      "sources": [
+        "C:619-678",
+        "P:c0596,c0597,c0598,c0599"
+      ],
+      "generator_heading": "Recursive Unification",
+      "id": "first_order_logic_s13:u4c158520825dab5f"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Unification treats logical rules as templates. It solves the problem of instantiating general rules for specific cases by finding the precise variable bindings required to make the rule's structure match the current query.",
+      "sources": [
+        "L:c0615",
+        "L:c0620"
+      ],
+      "generator_heading": "Template Matching",
+      "id": "first_order_logic_s13:udbd04b5de81d2275"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The system relies on hardcoded variable names like 'x', 'y', 'z' to distinguish them from constants. This creates a limitation where the algorithm cannot automatically differentiate between a variable and a constant based solely on structure.",
+      "sources": [
+        "C:619-678",
+        "O:first_order_logic_s13"
+      ],
+      "generator_heading": "Variable Identification",
+      "id": "first_order_logic_s13:ud95bd1c0654dfb8d"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Attempting to unify Knows(alice, y) with Knows(bob, z) fails because the first arguments (alice and bob) are distinct constants. The algorithm correctly returns None when structural equality cannot be achieved through variable binding.",
+      "sources": [
+        "C:619-678",
+        "P:c0590,c0591,c0592,c0593"
+      ],
+      "generator_heading": "Failed Unification",
+      "id": "first_order_logic_s13:u6958ccf98fdbc571"
+    }
+  ]
+}

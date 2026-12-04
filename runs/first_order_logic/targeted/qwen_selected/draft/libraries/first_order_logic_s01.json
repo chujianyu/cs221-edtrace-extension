@@ -1,0 +1,76 @@
+{
+  "input_hash": "4d29b1fe0cf97bfe04b0e385de256b426193954320bd2bb8762836ab1c787e6b",
+  "units_hash": "f99eba7f9a3435a778ceb85ab5d8ffb92cd7487910272a4b85979504f9e208cf",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "First-order logic introduces terms, functions, predicates, variables, and quantifiers ($\\forall$, $\\exists$) to operate over objects, making it more powerful than propositional logic by representing general rules like $\\forall x. Student(x) \\to Person(x)$.",
+      "sources": [
+        "C:49-119",
+        "P:c0692,c0693,c0694,c0695",
+        "P:c0694,c0695,c0696,c0697"
+      ],
+      "generator_heading": "First-Order Logic Expressivity",
+      "id": "first_order_logic_s01:u602692e530e6788f"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A first-order logic model consists of a domain (set of objects) and an interpretation function mapping symbols to objects or tuples, unlike propositional models which only assign truth values to atomic formulas.",
+      "sources": [
+        "C:49-119",
+        "P:c0276,c0277,c0278,c0279",
+        "P:c0366,c0367,c0368,c0369"
+      ],
+      "generator_heading": "Model and Interpretation",
+      "id": "first_order_logic_s01:u6e76ae29257cb1ea"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Propositional logic fails to represent generalizations like 'all students know arithmetic' without creating a separate symbol for every individual, making knowledge representation clunky and unscalable compared to first-order logic.",
+      "sources": [
+        "P:c0144,c0145,c0146,c0147",
+        "P:c0186,c0187,c0188,c0189",
+        "P:c0276,c0277,c0278,c0279"
+      ],
+      "generator_heading": "Limitations of Propositional Logic",
+      "id": "first_order_logic_s01:u729e4be0bbaf4eaa"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The `motivating_example()` function constructs a knowledge base by appending formulas like `Student(alice)` and `ForAll([x], Implies(Student(x), Person(x)))` to a list, enabling structured inference over object relationships.",
+      "sources": [
+        "C:49-119",
+        "O:first_order_logic_s01"
+      ],
+      "generator_heading": "Knowledge Base Construction",
+      "id": "first_order_logic_s01:ub0088f02fef77371"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Reducing first-order logic to propositional logic via propositionalization is a 'cop out' that works only under specific model assumptions, failing to capture the general expressivity intended by first-order logic.",
+      "sources": [
+        "C:49-119",
+        "P:c0490,c0491,c0492,c0493",
+        "L:c0489"
+      ],
+      "generator_heading": "Propositionalization Limitation",
+      "id": "first_order_logic_s01:ube8a0f035224c85d"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "The example demonstrates inferring that Alice is a person by applying the universal rule $\\forall x. Student(x) \\to Person(x)$ to the fact `Student(alice)`, showing how quantifiers operate over specific objects in the domain.",
+      "sources": [
+        "C:49-119",
+        "P:c0692,c0693,c0694,c0695"
+      ],
+      "generator_heading": "Inference via Quantifiers",
+      "id": "first_order_logic_s01:u9d0f7b02e1e1cf40"
+    }
+  ]
+}

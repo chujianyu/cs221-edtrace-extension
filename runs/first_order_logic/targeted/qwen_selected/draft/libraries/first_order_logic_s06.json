@@ -1,0 +1,84 @@
+{
+  "input_hash": "9221710a293f79939dcb76a728cd4a4dbdc74c346920f663ec1acda6e09cc98c",
+  "units_hash": "cc38139b5a83d0613430843985f62480d57eebbc85cd3f606c269344ea636763",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A model represents a possible world. In propositional logic, it assigns truth values to atomic formulas. In first-order logic, this naive approach fails due to infinite terms and synonymy issues.",
+      "sources": [
+        "C:287-341",
+        "P:c0054,c0055,c0056,c0057",
+        "P:c0276,c0277,c0278,c0279"
+      ],
+      "generator_heading": "Model Definition",
+      "id": "first_order_logic_s06:u83bbdb1f4a1469ab"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The mechanism introduces a domain set and an interpretation function mapping symbols (constants, functions, predicates) to objects. This avoids assigning truth values directly to infinite term combinations.",
+      "sources": [
+        "C:287-341",
+        "P:c0476,c0477,c0478,c0479"
+      ],
+      "generator_heading": "Interpretation Function",
+      "id": "first_order_logic_s06:uee365a7d85bb13e4"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Naive models fail because functions create infinite atomic formulas (e.g., father(father(x))). A single model cannot assign truth values to an infinite set, necessitating a structural shift.",
+      "sources": [
+        "C:287-341",
+        "P:c0296,c0297,c0298,c0299"
+      ],
+      "generator_heading": "Infinite Terms Problem",
+      "id": "first_order_logic_s06:u328f87c73819c75e"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Different syntax terms may refer to the same object (e.g., father(alice) == bob). Naive models treat them independently, failing to capture identity within the world state.",
+      "sources": [
+        "C:287-341",
+        "L:c0300"
+      ],
+      "generator_heading": "Term Synonymy Problem",
+      "id": "first_order_logic_s06:u4fa6fbefe1407fe7"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The code defines a domain list and a constants dictionary mapping symbols to objects. This data structure implements the indirection layer required to resolve terms to unique domain objects.",
+      "sources": [
+        "C:287-341",
+        "L:c0480"
+      ],
+      "generator_heading": "Domain Mapping",
+      "id": "first_order_logic_s06:u3b14dec47a4352cd"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "The concept generalizes propositional semantics where a model is a truth assignment. First-order logic extends this by adding a domain and interpretation function to handle quantifiers and functions.",
+      "sources": [
+        "C:287-341",
+        "P:c0288,c0289,c0290,c0291"
+      ],
+      "generator_heading": "Propositional Generalization",
+      "id": "first_order_logic_s06:u9fc053e60a44d12d"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While the interpretation function handles infinite term generation, it requires managing a domain and recursive mappings. This adds structural complexity compared to simple truth-value assignments.",
+      "sources": [
+        "C:287-341",
+        "P:c0296,c0297,c0298,c0299"
+      ],
+      "generator_heading": "Complexity vs. Expressiveness",
+      "id": "first_order_logic_s06:u171836ee3bfda216"
+    }
+  ]
+}

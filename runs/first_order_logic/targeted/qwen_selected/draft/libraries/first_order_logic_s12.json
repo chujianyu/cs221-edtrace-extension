@@ -1,0 +1,73 @@
+{
+  "input_hash": "c233786361fde0e79032489bb26733244c05795f5af6a222602b70cbe54342c7",
+  "units_hash": "d80c95d147688b5e1bbc7656144bdb9c7f6a6947a85bce2d2614d7c0a394e29f",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Modus ponens applies to definite clauses using substitution. Unification finds a mapping (theta) making premises match the rule antecedent, enabling inference on atomic formulas without disjunctions.",
+      "sources": [
+        "C:573-622",
+        "L:c0300"
+      ],
+      "generator_heading": "Modus Ponens with Unification",
+      "id": "first_order_logic_s12:u26bac5df04509d4a"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The unify function searches for a substitution theta that equates two terms. It binds variables to constants or other variables, enabling the substitution of terms in consequents like Knows(x, z).",
+      "sources": [
+        "C:573-622",
+        "L:c0300"
+      ],
+      "generator_heading": "Unification Algorithm",
+      "id": "first_order_logic_s12:u55ef546ec597ba75"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Without functions, complexity is bounded by constants. With functions like father(x), term depth is unbounded, creating an infinite number of possible atomic formulas and inference steps.",
+      "sources": [
+        "C:573-622",
+        "P:c0296,c0297,c0298,c0299",
+        "P:c0624,c0625,c0626,c0627"
+      ],
+      "generator_heading": "Function-Induced Complexity",
+      "id": "first_order_logic_s12:u0cee9f9eefbc140b"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Propositionalization reduces FOL to propositional logic by eliminating variables. This is a 'cop out' because it loses the expressivity of quantifiers and functions inherent to FOL.",
+      "sources": [
+        "P:c0486,c0487,c0488,c0489",
+        "P:c0490,c0491,c0492,c0493"
+      ],
+      "generator_heading": "Propositionalization Limitation",
+      "id": "first_order_logic_s12:u7c67d928d0166d18"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Modus ponens is sound but not complete. It cannot derive conclusions from disjunctions (e.g., Rain v Snow), requiring the resolution rule to handle non-definite clauses.",
+      "sources": [
+        "C:573-622",
+        "L:c0037"
+      ],
+      "generator_heading": "Soundness vs. Completeness",
+      "id": "first_order_logic_s12:u359d6e3f7482a1c2"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Functions generate infinite terms: Knows(alice, logic), Knows(father(alice), logic), etc. This demonstrates why function-free complexity bounds fail when recursive predicates exist.",
+      "sources": [
+        "C:573-622",
+        "L:c0295"
+      ],
+      "generator_heading": "Recursive Term Expansion",
+      "id": "first_order_logic_s12:uc3eeb41acf396913"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "topic": "first order logic: limitations_of_propositional_logic, introduce_first_order_logic; Let's try to represent some facts in propositional logic. *Alice and Bob both know arithmetic.* *All students know arithmetic.*",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: limitations_of_propositional_logic, introduce_first_order_logic; Let's try to represent some facts in propositional logic. *Alice and Bob both know arithmetic.* *All students know arithmetic.*",
+      "text": "195:     text(\"Ideally want soundness (nothing but the truth) and completeness (the whole truth).\")\n196: \n197: \n198: def limitations_of_propositional_logic():\n199:     text(\"Let's try to represent some facts in propositional logic.\")\n200: \n201:     text(\"*Alice and Bob both know arithmetic.*\")\n202:     AliceKnowsArithmetic = Bool(\"AliceKnowsArithmetic\")\n203:     BobKnowsArithmetic = Bool(\"BobKnowsArithmetic\")\n204:     formula = And(AliceKnowsArithmetic, BobKnowsArithmetic)\n205: \n206:     text(\"*All students know arithmetic.*\")\n207:     AliceIsStudent = Bool(\"AliceIsStudent\")\n208:     BobIsStudent = Bool(\"BobIsStudent\")\n209:     StanfordIsStudent = Bool(\"StanfordIsStudent\")\n210:     StanfordKnowsArithmetic = Bool(\"StanfordKnowsArithmetic\")\n211:     formula = And(Implies(AliceIsStudent, AliceKnowsArithmetic),\n212:                   Implies(BobIsStudent, BobKnowsArithmetic),\n213:                   Implies(StanfordIsStudent, StanfordKnowsArithmetic))\n214: \n215:     text(\"*Every even integer greater than 2 is the sum of two prime numbers.*\")\n216:     text(\"???\")\n217: \n218:     text(\"In these cases, propositional logic is very clunky or not expressive enough.\")\n219: \n220:     text(\"What's missing?\")\n221:     text(r\"- Objects and predicates: propositions (e.g., $\\text{AliceKnowsArithmetic}$) have more internal structure ($\\text{alice}$, $\\text{Knows}$, $\\text{arithmetic}$)\")\n222:     text(\"- Quantifiers and variables: *all* is a quantifier that applies to all objects, don't/can't enumerate them all\")\n223: \n224: \n225: def introduce_first_order_logic():\n226:     image(\"images/syntax-semantics-rules.svg\", width=600)\n227:     first_order_logic_syntax()\n228:     first_order_logic_semantics()\n229:     propositionalization()\n230:     first_order_logic_inference_rules()\n231:     natural_language_to_first_order_logic()\n232: \n233: \n234: def first_order_logic_syntax():"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:198: def limitations_of_propositional_logic():\nfirst_order_logic.py:199:     text(\"Let's try to represent some facts in propositional logic.\")\nfirst_order_logic.py:225: def introduce_first_order_logic():\nfirst_order_logic.py:226:     image(\"images/syntax-semantics-rules.svg\", width=600)"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 311,
+      "text": "Okay, let's get started. So this is a lecture two on logic. Um, remember last time we talked about propositional logic? Today we're going to explore first order logic. So here's a motivating example of what you can do with first order logic. So remember logic is about a way of representing knowledge and being able to reason with it."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 541,
+      "text": "So these are examples of first order logic formulas. The question is what exactly can first order logic represent and how do you do inference in first order logic. So let's review logic. I'll go over propositional logic. But remember a lot of the concepts that we talked about last time aren't specific to propositional logic."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 1309,
+      "text": "So let's go on. Um, we want to go to first order logic, but, you know, you don't. Um, let's try to figure out why we want first order logic. So what's wrong with propositional logic. So I'm going to give you some sentences and let's try to represent them in first order logic. So let's say Alice and Bob both know arithmetic. So how would you represent this fact in propositional logic."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 1350,
+      "text": "Bob knows arithmetic. That's either true or false. And then I can construct this formula. Alice knows rhythmic and Bob knows arithmetic. Okay, so this formula is how I would represent this sentence in propositional logic. Okay. So you know it works. It's um, you might find that this kind of seems a little bit clunky, but, you know, at least it works. How about this? All students know arithmetic. Okay."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 1474,
+      "text": "Um, it starts getting pretty gnarly. I don't think you can really, you know, do this. So what's wrong here is that propositional logic is either clunky even from the get go, or just not expressive enough. There's no way I can represent this in propositional logic. And remember, the whole point of logic is that you can represent facts and you can reason over them."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 1518,
+      "text": "Um, so we only in propositional logic dealt with propositions. Hence propositional logic. Its propositions are things that are true or false. But if you look at Alice Node's arithmetic, this has more internal structure, right? There's Alice, there's nodes, there's arithmetic. These are sort of pieces."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 1556,
+      "text": "And then second there are things called quantifiers and variables. Um, so all is an example of a quantifier. And basically it says for all that applies to all objects and you can't and don't want to enumerate all of them. So I can say all students, um, know arithmetic is a very it's easy to say this, right?"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 1566,
+      "text": "And basically it says for all that applies to all objects and you can't and don't want to enumerate all of them. So I can say all students, um, know arithmetic is a very it's easy to say this, right? But if you think about the implication of what that means, I'm essentially it's a for loop or it's a it's a false statement that says for every single student they know what metric."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 1584,
+      "text": "But if you think about the implication of what that means, I'm essentially it's a for loop or it's a it's a false statement that says for every single student they know what metric. Okay. So so these are the things that are missing. So now let's introduce first order logic to fix these problems with propositional logic."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 1596,
+      "text": "Okay. So so these are the things that are missing. So now let's introduce first order logic to fix these problems with propositional logic. So remember this picture here. So in order to introduce a logic I need to tell you the syntax and then tell you the semantics and tell you some inference rules you can use."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 1610,
+      "text": "So remember this picture here. So in order to introduce a logic I need to tell you the syntax and then tell you the semantics and tell you some inference rules you can use. So first the syntax what are the valid valid formulas. Um in propositional logic we just had, you know, propositions form formulas and no truth values in first order logic."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 1621,
+      "text": "So first the syntax what are the valid valid formulas. Um in propositional logic we just had, you know, propositions form formulas and no truth values in first order logic. Um, you still have formulas that are denoting truth value, but you also have this extra thing called terms which are going to denote objects. So again I'm going to try to keep this dry and focus on the syntax."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 1905,
+      "text": "And then you can use that formula to derive other formulas. Okay. So then what's new to first order logic is now you have quantifiers. This is where. Variables come in. So here there's two types of quantifiers. Universal quantification and existential quantification. So universal is for all written with as upper upside down a and it says for all."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 4934,
+      "text": "So now that you know what first order logic is, you know what the semantics are. Um, now I'm going to just, uh, you know, go through some sentences. So Alice and Bob both know arithmetic. So this is straightforward, knows Alice arithmetic and knows Bob arithmetic. All students number of arithmetic. Student for all x."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 5296,
+      "text": "It's more powerful than propositional logic. By introducing this idea of objects which are going to be denoted via bi terms. Um, so you have functions and predicates. Um, you also have variables and quantifiers that can operate over objects. This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 5316,
+      "text": "This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation. Um, then we talked about model and the interpretation."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 5330,
+      "text": "Um, then we talked about model and the interpretation."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 337,
+      "text": "So I'm going to set up a situation where I have a knowledge base,"
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 1544,
+      "text": "This is like the building block. Um actually that can be has further as it has protons and electrons to to use that analogy."
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 1651,
+      "text": "But it would obviously be very tempting to try to interpret what the in order to gain intuition for why the syntax is the way it is."
+    },
+    {
+      "index": "S22",
+      "kind": "lecture",
+      "t": 1899,
+      "text": "And you say um the first one implies the second one. And that is the formula."
+    },
+    {
+      "index": "S23",
+      "kind": "lecture",
+      "t": 1934,
+      "text": "And then you have some variable. Um, and then you have some formula, okay."
+    },
+    {
+      "index": "S24",
+      "kind": "lecture",
+      "t": 5291,
+      "text": "Okay, so to summarize today's lecture, we talked about first order logic."
+    }
+  ]
+}

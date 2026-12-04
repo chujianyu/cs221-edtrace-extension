@@ -1,0 +1,63 @@
+{
+  "topic": "first order logic: draw_model, add_label; ",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: draw_model, add_label; ",
+      "text": "718: ############################################################\n719: # Utilities (not stepped into)\n720: \n721: def draw_model(w: FirstOrderLogicModel) -> dict:\n722:     \"\"\"\n723:     The graph of a first-order logic model: a node per object in the domain, with the constants that denote it (green),\n724:     the unary predicates that hold of it (red), an edge for each binary predicate that holds of a pair (red label) and\n725:     for each unary function's value (blue label).\n726:     \"\"\"\n727:     GREEN, RED, BLUE = \"#008000\", \"#ff0000\", \"#1f5fbf\"\n728:     subscript = str.maketrans(\"0123456789\", \"₀₁₂₃₄₅₆₇₈₉\")\n729:     name = lambda symbol: symbol.decl().name() if hasattr(symbol, \"decl\") else symbol.name()\n730:     positions = {o: (180 * (i % 2) + (90 if i // 2 else 0), 170 * (i // 2)) for i, o in enumerate(w.domain)}\n731:     nodes = [{\"id\": o, \"x\": x, \"y\": y, \"label\": o.translate(subscript), \"classes\": \"object\"} for o, (x, y) in positions.items()]\n732:     edges = []\n733:     def add_label(text_: str, x: float, y: float, color: str):\n734:         nodes.append({\"id\": f\"label{len(nodes)}\", \"x\": x, \"y\": y, \"label\": text_, \"classes\": \"symbol\", \"color\": color})\n735:     middle = sum(x for x, _ in positions.values()) / len(positions)\n736:     for o, (x, y) in positions.items():\n737:         for k, constant in enumerate(c for c, value in w.interpretation.constants.items() if value == o):\n738:             width = 10 * len(name(constant))  # Rough width of the text\n739:             side = (-1 if x <= middle else 1) * (-1) ** k  # Outside the objects (the left ones to the left), then alternate\n740:             add_label(name(constant), x + side * (35 + width / 2), y, GREEN)\n741:         for k, predicate in enumerate(p for p, table in w.interpretation.predicates.items() if table.get(o)):\n742:             add_label(name(predicate), x, y - 45 - 28 * k, RED)\n743:     for predicate, table in w.interpretation.predicates.items():\n744:         for arguments, value in table.items():\n745:             if value and isinstance(arguments, tuple) and len(arguments) == 2:\n746:                 edges.append({\"source\": arguments[0], \"target\": arguments[1], \"label\": name(predicate), \"classes\": \"predicate\"})\n747:     for function, table in w.interpretation.functions.items():\n748:         for argument, value in table.items():\n749:             edges.append({\"source\": argument, \"target\": value, \"label\": name(function), \"classes\": \"function\"})\n750:     stylesheet = [\n751:         {\"selector\": \"node.object\", \"style\": {\"shape\": \"ellipse\", \"width\": 56, \"height\": 56, \"background-color\": \"white\", \"border-width\": 2,\n752:                                               \"border-color\": \"#000\", \"font-size\": 26, \"font-family\": \"Times New Roman, serif\",\n753:                                               \"font-style\": \"italic\", \"color\": \"#000\"}},\n754:         {\"selector\": \"node.symbol\", \"style\": {\"shape\": \"rectangle\", \"width\": \"label\", \"height\": \"label\", \"background-opacity\": 0,\n755:                                               \"border-width\": 0, \"color\": \"data(color)\", \"font-size\": 24, \"font-family\": \"Times New Roman, serif\",\n756:                                               \"events\": \"no\"}},\n757:         {\"selector\": \"edge\", \"style\": {\"line-color\": \"#000\", \"width\": 1.5, \"target-arrow-color\": \"#000\", \"target-arrow-shape\": \"triangle\",\n758:                                        \"curve-style\": \"bezier\", \"label\": \"data(label)\", \"font-size\": 22, \"font-family\": \"Times New Roman, serif\",\n759:                                        \"text-background-color\": \"white\", \"text-background-opacity\": 1, \"text-background-padding\": 3}},\n760:         {\"selector\": \"edge.predicate\", \"style\": {\"color\": RED}},\n761:         {\"selector\": \"edge.function\", \"style\": {\"color\": BLUE}},\n762:     ]\n763:     xs = [node[\"x\"] for node in nodes]\n764:     ys = [node[\"y\"] for node in nodes]\n765:     return make_graph(nodes, edges, stylesheet=stylesheet, width=round(max(xs) - min(xs) + 260), height=round(max(ys) - min(ys) + 200))\n766: \n767: \n768: if __name__ == \"__main__\":\n769:     main()"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:721: def draw_model(w: FirstOrderLogicModel) -> dict:\nfirst_order_logic.py:722:     \"\"\"\nfirst_order_logic.py:733:     def add_label(text_: str, x: float, y: float, color: str):\nfirst_order_logic.py:734:         nodes.append({\"id\": f\"label{len(nodes)}\", \"x\": x, \"y\": y, \"label\": text_, \"classes\": \"symbol\", \"color\": color})\nfirst_order_logic.py:768: if __name__ == \"__main__\":\nfirst_order_logic.py:769:     main()"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 541,
+      "text": "So these are examples of first order logic formulas. The question is what exactly can first order logic represent and how do you do inference in first order logic. So let's review logic. I'll go over propositional logic. But remember a lot of the concepts that we talked about last time aren't specific to propositional logic."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 1905,
+      "text": "And then you can use that formula to derive other formulas. Okay. So then what's new to first order logic is now you have quantifiers. This is where. Variables come in. So here there's two types of quantifiers. Universal quantification and existential quantification. So universal is for all written with as upper upside down a and it says for all."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 530,
+      "text": "You can just use first order logic, and it does inference in this exactly with kind of guarantee provable guarantees."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 566,
+      "text": "They're about logic in general. So remember logic is a language for representing knowledge and being able to reason about it."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 1899,
+      "text": "And you say um the first one implies the second one. And that is the formula."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 1934,
+      "text": "And then you have some variable. Um, and then you have some formula, okay."
+    }
+  ]
+}

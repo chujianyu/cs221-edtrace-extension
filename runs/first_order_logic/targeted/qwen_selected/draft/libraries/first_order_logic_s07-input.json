@@ -1,0 +1,111 @@
+{
+  "topic": "first order logic: first_order_logic_semantics; The model is therefore the domain and the interpretation function. graph(draw_model(w)) The interpretation of an arbitrary formula is defined recursively.",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: first_order_logic_semantics; The model is therefore the domain and the interpretation function. graph(draw_model(w)) The interpretation of an arbitrary formula is defined recursively.",
+      "text": "336:     constants = {\n337:         alice: \"o1\",\n338:         bob: \"o2\",\n339:         arithmetic: \"o3\",\n340:     }\n341: \n342:     functions = {\n343:         father: {\"o1\": \"o2\"},\n344:     }\n345: \n346:     predicates = {\n347:         Knows: {\n348:             (\"o1\", \"o3\"): True,\n349:             (\"o2\", \"o3\"): True,\n350:         },\n351:         Student: {\n352:             \"o1\": True,\n353:         },\n354:     }\n355: \n356:     interpretation = Interpretation(\n357:         constants=constants,\n358:         functions=functions,\n359:         predicates=predicates,\n360:     )\n361: \n362:     text(\"The model is therefore the domain and the interpretation function.\")\n363:     w = FirstOrderLogicModel(\n364:         domain=domain,\n365:         interpretation=interpretation,\n366:     )  # @inspect w\n367: \n368:     graph(draw_model(w))  # @stepover\n369: \n370:     text(\"The interpretation of an arbitrary formula is defined recursively.\")\n371:     text(r\"As in propositional logic, we define the interpretation function $\\mathcal{I}(f, w)$...\")\n372:     text(r\"...to map a formula $f$ and a model $w$ to a truth value (true/false).\")\n373: \n374:     result = interpret_formula(Knows(alice, arithmetic), w)  # @inspect result\n375:     result = interpret_formula(ForAll([x], Knows(x, arithmetic)), w)  # @inspect result\n376: \n377:     text(\"📝 Summary:\")\n378:     text(r\"- Semantics defined by interpretation function $\\mathcal{I}(f, w)$\")\n379:     text(r\"- Model $w = (\\text{domain}, \\text{interpretation})$\")\n380:     text(\"- Interpretation maps symbols (constants, functions, predicates) to objects in the domain\")\n381:     text(\"- Recursively interpret larger formulas and terms\")\n382: \n383:     text(\"How can we perform logical inference with respect to these semantics?\")\n384: \n385: \n386: @dataclass(frozen=True)"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:339:         arithmetic: \"o3\",\nfirst_order_logic.py:340:     }"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 2515,
+      "text": "but I'm just going to call them 010203 these are different objects. And here I'm going to define an interpretation function, just like we did for propositional logic that is going to map symbols, um, to objects. Okay. So let's start with the primitive symbols which are constant functions of predicate. So constants. I'm going to say the interpretation function maps Alice to a object in the domain."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 2593,
+      "text": "I have I just basically say the interpretation of um of father of oh father of oh one is oh two okay. Which means that, for example, Bob is oh two. And then if I go and interpret a father of Alice, then I have Alice as oh one so father of Alice is oh two okay, I'm jumping ahead a little bit because I haven't defined the interpretation function, but hopefully the intuition is is clear."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 2894,
+      "text": "So then the interpretation function is going to be defined by um, you know constants func functions and predicates where these are defined as. So this is a particular model. Uh sorry this is the interpretation. And then a model in first order logic oops is defined as the domain and the interpretation. Okay. So remember the domain is the set of objects."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 3170,
+      "text": "Yeah, you can do that. Okay, so the interpretation of a, um, arbitrary formula is defined recursively. Um, and as in propositional logic, we're going to define this interpretation function. You take a formula, you take a model and you return true or false. Um, that part is the same. So um, I'm going to step through this."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3703,
+      "text": "So to summarize, the semantics are over logic are always defined by an interpretation function. So in first order logic the model is a domain together with an interpretation of how to map symbols into the objects in that domain. Um and the symbols here are the constants, the functions and the predicates. And then the interpretation function is just defined recursively based on, you know,"
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3722,
+      "text": "Um and the symbols here are the constants, the functions and the predicates. And then the interpretation function is just defined recursively based on, you know, breaking up f into pieces and interpreting each piece, and then kind of building it up again. Okay. And then once you have the interpretation function, then basically everything we talked about like the set of models is, is well defined."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 3733,
+      "text": "breaking up f into pieces and interpreting each piece, and then kind of building it up again. Okay. And then once you have the interpretation function, then basically everything we talked about like the set of models is, is well defined. Now I'm not going to show this because the set of models for first order logic is is is huge. Imagine all possible. You know, the interpretation is the the model is this thing right."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 5266,
+      "text": "So here I'm using a function add. Okay. So in the homework you're going to have plenty of practice translating sentences into first order logic. It's rather, I think I find it rather satisfying, because then you really can kind of capture the the meaning of sentences when it works. Okay, so to summarize today's lecture, we talked about first order logic."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 5316,
+      "text": "This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation. Um, then we talked about model and the interpretation."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 5330,
+      "text": "Um, then we talked about model and the interpretation."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 2506,
+      "text": "And you can think about the domain here as just um you know this is a little bit of abstract abstraction,"
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 2553,
+      "text": "In this case it's O1. Bob is going to go to O2. Arithmetic is going to go to O3."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 2581,
+      "text": "Okay, so this is how I'm going to handle the case, you know, of being able to specify how two terms can refer to the same underlying object."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 2626,
+      "text": "What I've done is I've sort of separated the syntax,"
+    }
+  ]
+}

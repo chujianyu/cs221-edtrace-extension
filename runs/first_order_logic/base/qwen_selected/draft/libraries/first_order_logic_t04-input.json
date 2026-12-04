@@ -1,0 +1,99 @@
+{
+  "topic": "first order logic: introduce_substitution, substitute, introduce_unification, unify; def introduce_substitution(): 🔁 Substitution: search and replace on terms in a formula def introduce_unification():",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: introduce_substitution, substitute, introduce_unification, unify; def introduce_substitution(): 🔁 Substitution: search and replace on terms in a formula def introduce_unification():",
+      "text": "619:     text(\"- Unification: find a substitution that makes two terms equal\")\n620: \n621: \n622: def introduce_substitution():\n623:     text(\"🔁 Substitution: search and replace on terms in a formula\")\n624: \n625:     formula = Knows(x, y)\n626:     subst = {x: alice, y: cs221}\n627:     result = substitute(formula, subst) # @inspect result\n628: \n629:     formula = And(Student(x), Knows(x, y))  # Student(x) ∧ Knows(x, y)\n630:     subst = {x: alice, y: z}\n631:     result = substitute(formula, subst) # @inspect result @stepover\n632: \n633: \n634: def substitute(f: Formula, subst: dict[Variable, Term]) -> Formula:  # @inspect f subst\n635:     \"\"\"Substitute variables subst in a formula.\"\"\"\n636:     if f in subst:\n637:         result = subst[f] # @inspect result\n638:     else:\n639:         new_args = [substitute(f.arg(i), subst) for i in range(f.num_args())]  # @inspect new_args\n640:         result = f.decl()(*new_args) # @inspect result\n641:     return result\n642: \n643: \n644: def introduce_unification():\n645:     text(\"🧩 Unification: find a substitution that makes two terms equal\")\n646: \n647:     result = unify(Knows(x, y), Knows(alice, bob), {}) # @inspect result\n648:     result = unify(Knows(alice, y), Knows(x, z), {}) # @inspect result @stepover\n649:     result = unify(Knows(alice, y), Knows(bob, z), {}) # Should fail! @inspect result @stepover\n650: \n651: \n652: def unify(f1: Formula, f2: Formula, subst: dict[Variable, Term]) -> dict[Variable, Term]:  # @inspect f1 f2 subst\n653:     \"\"\"Given two formulas `f1` and `f2`, find a substitution (adding to `subst`) that makes them equal.\"\"\"\n654:     if f1 == f2:\n655:         return subst\n656:     elif is_variable(f1):  # @stepover\n657:         subst[f1] = substitute(f2, subst)  # @inspect subst @stepover\n658:         return subst\n659:     elif is_variable(f2):  # @stepover\n660:         subst[f2] = substitute(f1, subst)  # @inspect subst @stepover\n661:         return subst\n662:     else:\n663:         if f1.decl() != f2.decl():\n664:             return None\n665:         for i in range(f1.num_args()):\n666:             # If any child fails, then fail the whole thing\n667:             if unify(f1.arg(i), f2.arg(i), subst) is None:\n668:                 return None\n669:         return subst\n670: \n671: \n672: def is_variable(f: Formula) -> bool:\n673:     # In Takes(alice, x), we actually can't tell the difference between a\n674:     # constant (alice) and a variable (x).  So we have to hardcode them.\n675:     return f.decl().name() in [\"x\", \"y\", \"z\"]\n676: \n677: \n678: def natural_language_to_first_order_logic():\n679:     text(\"First-order logic can be used to encode natural language sentences.\")\n680: \n681:     text(\"*Alice and Bob both know arithmetic.*\")\n682:     # Knows(alice, arithmetic) ∧ Knows(bob, arithmetic)\n683:     formula = And(Knows(alice, arithmetic), Knows(bob, arithmetic))\n684: \n685:     text(\"*All students know arithmetic.*\")\n686:     # ∀x. Student(x) → Knows(x, arithmetic)\n687:     formula = ForAll([x], Implies(Student(x), Knows(x, arithmetic)))\n688: \n689:     text(\"*Some student knows arithmetic.*\")\n690:     # ∃x. Student(x) ∧ Knows(x, arithmetic)\n691:     formula = Exists([x], And(Student(x), Knows(x, arithmetic)))\n692: \n693:     text(r\"Universal quantification ($\\forall$) is usually paired with an implication ($\\to$).\")\n694:     text(r\"Existential quantification ($\\exists$) is usually paired with a conjunction ($\\wedge$).\")\n695: \n696:     text(\"⚠️ Probably wrong:\")\n697:     # ∀x. Student(x) ∧ Knows(x, arithmetic)\n698:     formula = ForAll([x], And(Student(x), Knows(x, arithmetic)))\n699:     text(\"*Every object is both a student and knows arithmetic.*\")\n700: \n701:     # ∃x. Student(x) → Knows(x, arithmetic)\n702:     formula = Exists([x], Implies(Student(x), Knows(x, arithmetic)))\n703:     text(\"*Some object is either not a student or knows arithmetic.*\")\n704: \n705:     text(\"*There is some course that every student has taken.*\")\n706:     # ∃x. Course(x) ∧ ∀y. Student(y) → Takes(y, x)\n707:     formula = Exists([x], And(Course(x), ForAll([y], Implies(Student(y), Takes(y, x)))))\n708: \n709:     text(\"*If a student takes a course and the course covers a concept, then the student knows the concept.*\")\n710:     # ∀x, y, z. Student(x) ∧ Takes(x, y) ∧ Course(y) ∧ Covers(y, z) ∧ Concept(z) → Knows(x, z)\n711:     formula = ForAll([x, y, z], Implies(And(Student(x), Takes(x, y), Course(y), Covers(y, z), Concept(z)), Knows(x, z)))\n712: \n713:     text(\"*Every even integer greater than 2 is the sum of two prime numbers.*\")\n714:     # ∀x. Even(x) ∧ GreaterThan(x, two) → ∃y, z. Prime(y) ∧ Prime(z) ∧ add(y, z) == x\n715:     formula = ForAll([x], Implies(And(Even(x), GreaterThan(x, two)), Exists([y, z], And(Prime(y), Prime(z), add(y, z) == x))))\n716: \n717: \n718: ############################################################\n719: # Utilities (not stepped into)\n720: \n721: def draw_model(w: FirstOrderLogicModel) -> dict:\n722:     \"\"\"\n723:     The graph of a first-order logic model: a node per object in the domain, with the constants that denote it (green),\n724:     the unary predicates that hold of it (red), an edge for each binary predicate that holds of a pair (red label) and\n725:     for each unary function's value (blue label).\n726:     \"\"\"\n727:     GREEN, RED, BLUE = \"#008000\", \"#ff0000\", \"#1f5fbf\"\n728:     subscript = str.maketrans(\"0123456789\", \"₀₁₂₃₄₅₆₇₈₉\")\n729:     name = lambda symbol: symbol.decl().name() if hasattr(symbol, \"decl\") else symbol.name()\n730:     positions = {o: (180 * (i % 2) + (90 if i // 2 else 0), 170 * (i // 2)) for i, o in enumerate(w.domain)}\n731:     nodes = [{\"id\": o, \"x\": x, \"y\": y, \"label\": o.translate(subscript), \"classes\": \"object\"} for o, (x, y) in positions.items()]\n732:     edges = []\n733:     def add_label(text_: str, x: float, y: float, color: str):\n734:         nodes.append({\"id\": f\"label{len(nodes)}\", \"x\": x, \"y\": y, \"label\": text_, \"classes\": \"symbol\", \"color\": color})\n735:     middle = sum(x for x, _ in positions.values()) / len(positions)\n736:     for o, (x, y) in positions.items():\n737:         for k, constant in enumerate(c for c, value in w.interpretation.constants.items() if value == o):\n738:             width = 10 * len(name(constant))  # Rough width of the text\n739:             side = (-1 if x <= middle else 1) * (-1) ** k  # Outside the objects (the left ones to the left), then alternate\n740:             add_label(name(constant), x + side * (35 + width / 2), y, GREEN)\n741:         for k, predicate in enumerate(p for p, table in w.interpretation.predicates.items() if table.get(o)):\n742:             add_label(name(predicate), x, y - 45 - 28 * k, RED)\n743:     for predicate, table in w.interpretation.predicates.items():\n744:         for arguments, value in table.items():\n745:             if value and isinstance(arguments, tuple) and len(arguments) == 2:\n746:                 edges.append({\"source\": arguments[0], \"target\": arguments[1], \"label\": name(predicate), \"classes\": \"predicate\"})\n747:     for function, table in w.interpretation.functions.items():\n748:         for argument, value in table.items():\n749:             edges.append({\"source\": argument, \"target\": value, \"label\": name(function), \"classes\": \"function\"})\n750:     stylesheet = [\n751:         {\"selector\": \"node.object\", \"style\": {\"shape\": \"ellipse\", \"width\": 56, \"height\": 56, \"background-color\": \"white\", \"border-width\": 2,\n752:                                               \"border-color\": \"#000\", \"font-size\": 26, \"font-family\": \"Times New Roman, serif\",\n753:                                               \"font-style\": \"italic\", \"color\": \"#000\"}},\n754:         {\"selector\": \"node.symbol\", \"style\": {\"shape\": \"rectangle\", \"width\": \"label\", \"height\": \"label\", \"background-opacity\": 0,\n755:                                               \"border-width\": 0, \"color\": \"data(color)\", \"font-size\": 24, \"font-family\": \"Times New Roman, serif\",\n756:                                               \"events\": \"no\"}},\n757:         {\"selector\": \"edge\", \"style\": {\"line-color\": \"#000\", \"width\": 1.5, \"target-arrow-color\": \"#000\", \"target-arrow-shape\": \"triangle\",\n758:                                        \"curve-style\": \"bezier\", \"label\": \"data(label)\", \"font-size\": 22, \"font-family\": \"Times New Roman, serif\",\n759:                                        \"text-background-color\": \"white\", \"text-background-opacity\": 1, \"text-background-padding\": 3}},\n760:         {\"selector\": \"edge.predicate\", \"style\": {\"color\": RED}},\n761:         {\"selector\": \"edge.function\", \"style\": {\"color\": BLUE}},\n762:     ]\n763:     xs = [node[\"x\"] for node in nodes]\n764:     ys = [node[\"y\"] for node in nodes]\n765:     return make_graph(nodes, edges, stylesheet=stylesheet, width=round(max(xs) - min(xs) + 260), height=round(max(ys) - min(ys) + 200))\n766: \n767: \n768: if __name__ == \"__main__\":\n769:     main()"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:622: def introduce_substitution():\nfirst_order_logic.py:623:     text(\"🔁 Substitution: search and replace on terms in a formula\")\nfirst_order_logic.py:634: def substitute(f: Formula, subst: dict[Variable, Term]) -> Formula:  # @inspect f subst\nfirst_order_logic.py:635:     \"\"\"Substitute variables subst in a formula.\"\"\"\nfirst_order_logic.py:644: def introduce_unification():\nfirst_order_logic.py:645:     text(\"🧩 Unification: find a substitution that makes two terms equal\")\nfirst_order_logic.py:652: def unify(f1: Formula, f2: Formula, subst: dict[Variable, Term]) -> dict[Variable, Term]:  # @inspect f1 f2 subst\nfirst_order_logic.py:653:     \"\"\"Given two formulas `f1` and `f2`, find a substitution (adding to `subst`) that makes them equal.\"\"\"\nfirst_order_logic.py:672: def is_variable(f: Formula) -> bool:\nfirst_order_logic.py:673:     # In Takes(alice, x), we actually can't tell the difference between a\nfirst_order_logic.py:678: def natural_language_to_first_order_logic():\nfirst_order_logic.py:679:     text(\"First-order logic can be used to encode natural language sentences.\")\nfirst_order_logic.py:718: ############################################################\nfirst_order_logic.py:719: # Utilities (not stepped into)\nfirst_order_logic.py:721: def draw_model(w: FirstOrderLogicModel) -> dict:\nfirst_order_logic.py:722:     \"\"\"\nfirst_order_logic.py:733:     def add_label(text_: str, x: float, y: float, color: str):\nfirst_order_logic.py:734:         nodes.append({\"id\": f\"label{len(nodes)}\", \"x\": x, \"y\": y, \"label\": text_, \"classes\": \"symbol\", \"color\": color})"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 1309,
+      "text": "So let's go on. Um, we want to go to first order logic, but, you know, you don't. Um, let's try to figure out why we want first order logic. So what's wrong with propositional logic. So I'm going to give you some sentences and let's try to represent them in first order logic. So let's say Alice and Bob both know arithmetic. So how would you represent this fact in propositional logic."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 1905,
+      "text": "And then you can use that formula to derive other formulas. Okay. So then what's new to first order logic is now you have quantifiers. This is where. Variables come in. So here there's two types of quantifiers. Universal quantification and existential quantification. So universal is for all written with as upper upside down a and it says for all."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 4388,
+      "text": "Um, and the solution is going to introduce some two new ideas a substitution and unification. So substitution we kind of saw already a little bit. And the basically this is doing a search and replace on terms in a formula. Okay. So if I have um, this formula knows XY and I have a substitution which says x goes to Alice and y goes to 221, then I can substitute this and I get something."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 4490,
+      "text": "You can. Here's another example. You can substitute if you have student X and knows x y. Now x applies in two places. I would replace x with Alice y with z. And that's that's what you get. Okay. So that's substitution. So unification basically is The game of finding a substitution that makes two terms equal."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 4723,
+      "text": "So I'm going to unify this with this. And that's going to give me um you know Alice X is Alice Y is 221 Z is logic. Okay. So then um, if I was able to unify them, then I'm going to substitute um knows X, y, z. With this data and I can now conclude Alice knows logic."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 4881,
+      "text": "I can create another atomic formula. So that's the intuition. Um, whereas first order logic is much more general in general, you have like for all exists a bunch of stuff, and you have to kind of reason over that. Okay. So no disjunction allowed and then substitution unification or what, uh, you know, two operations that make modus ponens work. Okay. So that's all I'm going to say about, um, inference."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 4921,
+      "text": "So often times you are going to be tasked with modeling, um, sentences using first order logic. So we saw a little bit of this in the first example, but I didn't really go through detail. So now that you know what first order logic is, you know what the semantics are. Um, now I'm going to just, uh, you know, go through some sentences."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 5266,
+      "text": "So here I'm using a function add. Okay. So in the homework you're going to have plenty of practice translating sentences into first order logic. It's rather, I think I find it rather satisfying, because then you really can kind of capture the the meaning of sentences when it works. Okay, so to summarize today's lecture, we talked about first order logic."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4711,
+      "text": "And I have my rule. And now um first find the substitution to make a1 and a2 equal to a1 and a2 prime."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4761,
+      "text": "Okay, so you can think about this rule when you see it for all you can think about it as like really a template."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 4874,
+      "text": "a bunch of atomic formulas and a bunch of these rules that look like if I match on a bunch of atomic formulas,"
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 4913,
+      "text": "Now let me quickly do this last part, which is is kind of fun."
+    }
+  ]
+}

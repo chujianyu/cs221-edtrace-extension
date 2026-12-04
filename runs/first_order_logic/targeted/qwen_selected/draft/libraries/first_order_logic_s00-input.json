@@ -1,0 +1,141 @@
+{
+  "topic": "first order logic: ; ",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: ; ",
+      "text": "1: from edtrace import text, image, graph, make_graph\n2: from propositional_logic import Formula, I, get_models, to_formula\n3: from dataclasses import dataclass\n4: from z3 import Bool, ExprRef, And, Or, Not, Implies, DeclareSort, Function, BoolSort, Const, ForAll, Exists, Solver, sat, unsat, Var\n5: from z3 import is_not, is_and, is_or, is_implies, is_eq, is_quantifier, is_var\n6: \n7: Term = ExprRef\n8: Variable = ExprRef\n9: Formula = ExprRef\n10: \n11: # We just define one sort (type) for simplicity\n12: Object = DeclareSort(\"Object\")\n13: \n14: # Constant symbols\n15: alice = Const(\"alice\", Object)\n16: bob = Const(\"bob\", Object)\n17: arithmetic = Const(\"arithmetic\", Object)\n18: phoenix = Const(\"phoenix\", Object)\n19: cs221 = Const(\"cs221\", Object)\n20: logic = Const(\"logic\", Object)\n21: two = Const(\"two\", Object)\n22: \n23: # Variables\n24: x = Const(\"x\", Object)\n25: y = Const(\"y\", Object)\n26: z = Const(\"z\", Object)\n27: \n28: # Functions\n29: father = Function(\"father\", Object, Object)\n30: add = Function(\"add\", Object, Object, Object)\n31: \n32: # Predicates\n33: Person = Function(\"Person\", Object, BoolSort())\n34: Student = Function(\"Student\", Object, BoolSort())\n35: From = Function(\"From\", Object, Object, BoolSort())\n36: Knows = Function(\"Knows\", Object, Object, BoolSort())\n37: Takes = Function(\"Takes\", Object, Object, BoolSort())\n38: Covers = Function(\"Covers\", Object, Object, BoolSort())\n39: Course = Function(\"Course\", Object, BoolSort())\n40: Concept = Function(\"Concept\", Object, BoolSort())\n41: Even = Function(\"Even\", Object, BoolSort())\n42: GreaterThan = Function(\"GreaterThan\", Object, Object, BoolSort())\n43: Prime = Function(\"Prime\", Object, BoolSort())\n44: Hot = Function(\"Hot\", Object, BoolSort())\n45: City = Function(\"City\", Object, BoolSort())\n46: Place = Function(\"Place\", Object, BoolSort())\n47: Snowing = Bool(\"Snowing\")\n48: Cold = Bool(\"Cold\")\n49: Happy = Function(\"Happy\", Object, BoolSort())\n50: \n51: \n52: def main():"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:1: from edtrace import text, image, graph, make_graph\nfirst_order_logic.py:2: from propositional_logic import Formula, I, get_models, to_formula"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 541,
+      "text": "So these are examples of first order logic formulas. The question is what exactly can first order logic represent and how do you do inference in first order logic. So let's review logic. I'll go over propositional logic. But remember a lot of the concepts that we talked about last time aren't specific to propositional logic."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 1309,
+      "text": "So let's go on. Um, we want to go to first order logic, but, you know, you don't. Um, let's try to figure out why we want first order logic. So what's wrong with propositional logic. So I'm going to give you some sentences and let's try to represent them in first order logic. So let's say Alice and Bob both know arithmetic. So how would you represent this fact in propositional logic."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 1905,
+      "text": "And then you can use that formula to derive other formulas. Okay. So then what's new to first order logic is now you have quantifiers. This is where. Variables come in. So here there's two types of quantifiers. Universal quantification and existential quantification. So universal is for all written with as upper upside down a and it says for all."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 3703,
+      "text": "So to summarize, the semantics are over logic are always defined by an interpretation function. So in first order logic the model is a domain together with an interpretation of how to map symbols into the objects in that domain. Um and the symbols here are the constants, the functions and the predicates. And then the interpretation function is just defined recursively based on, you know,"
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3804,
+      "text": "Um so suppose you have the following knowledge base I have Alice, a student. Bob's a student for all x. Student X implies knows X arithmetic and exist. X student of x and knows x arithmetic. Okay, so the copout is we're just going to reduce this propositional logic. Um so remember we can't do this in general because the whole point of doing first order logic is that it's supposed to be more powerful."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 5296,
+      "text": "It's more powerful than propositional logic. By introducing this idea of objects which are going to be denoted via bi terms. Um, so you have functions and predicates. Um, you also have variables and quantifiers that can operate over objects. This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 5316,
+      "text": "This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation. Um, then we talked about model and the interpretation."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 5330,
+      "text": "Um, then we talked about model and the interpretation."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 530,
+      "text": "You can just use first order logic, and it does inference in this exactly with kind of guarantee provable guarantees."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 566,
+      "text": "They're about logic in general. So remember logic is a language for representing knowledge and being able to reason about it."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 1305,
+      "text": "Yeah. All right."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 1337,
+      "text": "Well, remember the only thing you have in propositional logic are propositional symbols that are either true or false."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 1899,
+      "text": "And you say um the first one implies the second one. And that is the formula."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 1934,
+      "text": "And then you have some variable. Um, and then you have some formula, okay."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 3698,
+      "text": "We'll see a bunch of examples of that later. Okay."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 3733,
+      "text": "breaking up f into pieces and interpreting each piece, and then kind of building it up again."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 3796,
+      "text": "So first I'm going to talk about propositional ization which is a sort of a cop out."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 3837,
+      "text": "But, um, you can do this if you assume two things about the model."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 5291,
+      "text": "Okay, so to summarize today's lecture, we talked about first order logic."
+    }
+  ]
+}

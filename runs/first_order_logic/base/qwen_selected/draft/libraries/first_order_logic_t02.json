@@ -1,0 +1,65 @@
+{
+  "input_hash": "ad6442d9e771f9b46f09f0f190dbbafd4a7760ef786336c1efd0323a68fa30ff",
+  "units_hash": "b7a9c37b6437f3865280d4a53aacc129dc91446313d9a30f55a1c41b7aba0402",
+  "units": [
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Assigning truth values to every atomic formula fails because functions generate infinite formulas, and distinct syntax may hide identical objects. This design solves scalability and semantic ambiguity issues.",
+      "sources": [
+        "C:313-472",
+        "P:c0296,c0297,c0298,c0299",
+        "P:c0298,c0299,c0300,c0301"
+      ],
+      "generator_heading": "Problem with Naive Models",
+      "id": "first_order_logic_t02:ud866a6232cb4fe9e"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A model consists of a domain set and an interpretation function mapping symbols to domain objects. This indirection layer resolves infinite formula counts and unifies term references.",
+      "sources": [
+        "C:313-472",
+        "P:c0476,c0477,c0478,c0479",
+        "P:c0274,c0275,c0276,c0277"
+      ],
+      "generator_heading": "Model Structure",
+      "id": "first_order_logic_t02:u7b18b3dd87753181"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The interpret_formula function recursively evaluates formulas by binding variables to domain objects. It handles quantifiers by iterating the domain and logical connectives via boolean operators.",
+      "sources": [
+        "C:313-472",
+        "O:first_order_logic_t02",
+        "P:c0290,c0291,c0292,c0293"
+      ],
+      "generator_heading": "Recursive Interpretation",
+      "id": "first_order_logic_t02:u753293645cb8bc5d"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The implementation assumes a finite domain list for quantifier evaluation. This limits expressivity for infinite structures but ensures termination for standard first-order logic models.",
+      "sources": [
+        "C:313-472",
+        "O:first_order_logic_t02"
+      ],
+      "generator_heading": "Finite Domain Constraint",
+      "id": "first_order_logic_t02:u194ab6a407d61054"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "This model generalizes propositional logic's truth assignments. While propositional models assign values directly, first-order models map symbols to objects before evaluating atomic formulas.",
+      "sources": [
+        "P:c0274,c0275,c0276,c0277",
+        "P:c0290,c0291,c0292,c0293",
+        "P:c0476,c0477,c0478,c0479"
+      ],
+      "generator_heading": "Link to Propositional Logic",
+      "id": "first_order_logic_t02:u404388cd14dc1ba7"
+    }
+  ]
+}

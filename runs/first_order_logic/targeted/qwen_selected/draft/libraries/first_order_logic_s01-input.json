@@ -1,0 +1,159 @@
+{
+  "topic": "first order logic: main, motivating_example; # First-order logic introduce_first_order_logic() 📝 Summary:",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: main, motivating_example; # First-order logic introduce_first_order_logic() 📝 Summary:",
+      "text": "49: Happy = Function(\"Happy\", Object, BoolSort())\n50: \n51: \n52: def main():\n53:     text(\"# First-order logic\")\n54: \n55:     motivating_example()\n56:     review_logic()\n57:     limitations_of_propositional_logic()\n58:     introduce_first_order_logic()\n59: \n60:     text(\"📝 Summary:\")\n61:     text(\"- First-order logic: more powerful than propositional logic\")\n62:     text(\"- Introduces terms (denote objects), functions, predicates\")\n63:     text(r\"- Introduces variables and quantifiers ($\\forall$, $\\exists$) that operate over objects\")\n64:     text(\"- Model/interpretation function: maps symbols to objects in the domain\")\n65:     text(\"- Propositionalization: reduce first-order logic to propositional logic\")\n66:     text(\"- Modus ponens with substitution and unification: works on definite clauses\")\n67:     text(\"- Higher-order logics to represent more (*70% of students know machine learning*)\")\n68: \n69: \n70: def motivating_example():\n71:     kb = []\n72: \n73:     text(\"*Alice is a student.*\")\n74:     # Student(alice)\n75:     kb.append(Student(alice))\n76: \n77:     text(\"*Alice is from Phoenix.*\")\n78:     # From(alice, phoenix)\n79:     kb.append(From(alice, phoenix))\n80: \n81:     text(\"*Phoenix is a hot city.*\")\n82:     # Hot(phoenix) ∧ City(phoenix)\n83:     kb.append(And(Hot(phoenix), City(phoenix)))\n84: \n85:     text(\"*Students are people.*\")\n86:     # ∀x. Student(x) → Person(x)\n87:     kb.append(ForAll([x], Implies(Student(x), Person(x))))\n88: \n89:     text(\"*Cities are places.*\")\n90:     # ∀x. City(x) → Place(x)\n91:     kb.append(ForAll([x], Implies(City(x), Place(x))))\n92: \n93:     text(\"*If it is snowing, it is cold.*\")\n94:     # Snowing → Cold\n95:     kb.append(Implies(Snowing, Cold))\n96: \n97:     text(\"*Is it snowing?*\")\n98:     result = ask(kb, Snowing)  # @inspect result @stepover\n99: \n100:     text(\"*If a person is from a hot place and it is snowing, then they are unhappy.*\")\n101:     # ∀x, y. Person(x) ∧ From(x, y) ∧ Hot(y) ∧ Place(y) ∧ Snowing → ¬Happy(x)\n102:     kb.append(ForAll([x, y], Implies(And(Person(x), From(x, y), Hot(y), Place(y), Snowing), Not(Happy(x)))))\n103: \n104:     text(\"*Is it snowing?*\")\n105:     result = ask(kb, Snowing)  # @inspect result @stepover\n106: \n107:     text(\"*Alice is happy.*\")\n108:     # Happy(alice)\n109:     kb.append(Happy(alice))\n110: \n111:     text(\"*Is it snowing?*\")\n112:     result = ask(kb, Snowing)  # @inspect result @stepover\n113: \n114:     text(\"This is an example of performing inference in first-order logic.\")\n115:     text(\"What can first-order logic *represent*?\")\n116:     text(\"How can we do *inference* in first-order logic?\")\n117: \n118: \n119: def ask(kb: list[Formula], f: Formula) -> str:"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:52: def main():\nfirst_order_logic.py:53:     text(\"# First-order logic\")\nfirst_order_logic.py:55:     motivating_example()\nfirst_order_logic.py:56:     review_logic()\nfirst_order_logic.py:57:     limitations_of_propositional_logic()\nfirst_order_logic.py:58:     introduce_first_order_logic()\nfirst_order_logic.py:70: def motivating_example():\nfirst_order_logic.py:71:     kb = []"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 311,
+      "text": "Okay, let's get started. So this is a lecture two on logic. Um, remember last time we talked about propositional logic? Today we're going to explore first order logic. So here's a motivating example of what you can do with first order logic. So remember logic is about a way of representing knowledge and being able to reason with it."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 541,
+      "text": "So these are examples of first order logic formulas. The question is what exactly can first order logic represent and how do you do inference in first order logic. So let's review logic. I'll go over propositional logic. But remember a lot of the concepts that we talked about last time aren't specific to propositional logic."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 554,
+      "text": "So let's review logic. I'll go over propositional logic. But remember a lot of the concepts that we talked about last time aren't specific to propositional logic. They're about logic in general. So remember logic is a language for representing knowledge and being able to reason about it. And in order to define a logic, you need to define its syntax, semantics and inference rules."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 566,
+      "text": "They're about logic in general. So remember logic is a language for representing knowledge and being able to reason about it. And in order to define a logic, you need to define its syntax, semantics and inference rules. Okay. So remember this picture. Um, so syntax is about what are the valid formulas in your language? So in English, cata is not a valid sentence."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 1309,
+      "text": "So let's go on. Um, we want to go to first order logic, but, you know, you don't. Um, let's try to figure out why we want first order logic. So what's wrong with propositional logic. So I'm going to give you some sentences and let's try to represent them in first order logic. So let's say Alice and Bob both know arithmetic. So how would you represent this fact in propositional logic."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 1596,
+      "text": "Okay. So so these are the things that are missing. So now let's introduce first order logic to fix these problems with propositional logic. So remember this picture here. So in order to introduce a logic I need to tell you the syntax and then tell you the semantics and tell you some inference rules you can use."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 2252,
+      "text": "in logic, um, and in propositional logic, a model is an assignment of truth values to atomic formulas. So for example, if we had it done that, uh, using propositional logic, here is a possible model. Alex knows arithmetic. True. Bob knows arithmetic is also true. Okay, but we don't want to do this right. This is very clunky. So what about in first order logic?"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 2915,
+      "text": "And then a model in first order logic oops is defined as the domain and the interpretation. Okay. So remember the domain is the set of objects. And then the interpretation function is basically specifying how the symbols in the, which include constants, functions, and predicates map onto those objects or tuples of objects."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3804,
+      "text": "Um so suppose you have the following knowledge base I have Alice, a student. Bob's a student for all x. Student X implies knows X arithmetic and exist. X student of x and knows x arithmetic. Okay, so the copout is we're just going to reduce this propositional logic. Um so remember we can't do this in general because the whole point of doing first order logic is that it's supposed to be more powerful."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 5266,
+      "text": "So here I'm using a function add. Okay. So in the homework you're going to have plenty of practice translating sentences into first order logic. It's rather, I think I find it rather satisfying, because then you really can kind of capture the the meaning of sentences when it works. Okay, so to summarize today's lecture, we talked about first order logic."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 5281,
+      "text": "It's rather, I think I find it rather satisfying, because then you really can kind of capture the the meaning of sentences when it works. Okay, so to summarize today's lecture, we talked about first order logic. It's more powerful than propositional logic. By introducing this idea of objects which are going to be denoted via bi terms. Um, so you have functions and predicates. Um, you also have variables and quantifiers that can operate over objects."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 5296,
+      "text": "It's more powerful than propositional logic. By introducing this idea of objects which are going to be denoted via bi terms. Um, so you have functions and predicates. Um, you also have variables and quantifiers that can operate over objects. This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 1305,
+      "text": "Yeah. All right."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 1337,
+      "text": "Well, remember the only thing you have in propositional logic are propositional symbols that are either true or false."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 1588,
+      "text": "I'm essentially it's a for loop or it's a it's a false statement that says for every single student they know what metric."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 1621,
+      "text": "So first the syntax what are the valid valid formulas."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 2244,
+      "text": "Um the idea of a model is actually a very, you know, the general way you think about semantics in um, in,"
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 2281,
+      "text": "Okay, so how do we define a model in first order logic."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 2909,
+      "text": "So this is a particular model. Uh sorry this is the interpretation."
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 2949,
+      "text": "Okay, so that object is now w. So w is a little bit more complicated than before, which was just a dictionary from propositional symbol to true value."
+    },
+    {
+      "index": "S22",
+      "kind": "lecture",
+      "t": 3796,
+      "text": "So first I'm going to talk about propositional ization which is a sort of a cop out."
+    },
+    {
+      "index": "S23",
+      "kind": "lecture",
+      "t": 3837,
+      "text": "But, um, you can do this if you assume two things about the model."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "input_hash": "c457852a32ad798d38969842f121cd7d44bd583015ed0636bd44be483ba68e7f",
+  "units_hash": "e53375bafe1e0a5f0eed473c6e6bf1dd30795bb3d9bcc7a000e0eacecec02f24",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "First-order logic introduces terms, functions, predicates, variables, and quantifiers ($\\forall$, $\\exists$) to represent objects and relationships, surpassing propositional logic's limited symbol-based representation.",
+      "sources": [
+        "C:1-159",
+        "P:c0692,c0693,c0694,c0695",
+        "P:c0694,c0695,c0696,c0697"
+      ],
+      "generator_heading": "First-Order Logic Expressivity",
+      "id": "first_order_logic_t00:u463b0bd3f7019164"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Propositional logic requires clunky models assigning truth values to every atomic sentence (e.g., 'Alice knows arithmetic'), failing to generalize over objects without enumerating every instance.",
+      "sources": [
+        "P:c0276,c0277,c0278,c0279",
+        "L:c0146"
+      ],
+      "generator_heading": "Limitations of Propositional Logic",
+      "id": "first_order_logic_t00:u10695a4722114aab"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Universal ($\\forall$) and existential ($\\exists$) quantifiers operate over objects in the domain, allowing claims about all or some entities rather than fixed propositional symbols.",
+      "sources": [
+        "P:c0232,c0233,c0234,c0235",
+        "P:c0694,c0695,c0696,c0697"
+      ],
+      "generator_heading": "Quantifier Semantics",
+      "id": "first_order_logic_t00:u3ca1b940603e4707"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The `ask` function reduces yes/no questions to satisfiability problems by adding the negation of the query to the knowledge base and checking for unsatisfiability using a Z3 solver.",
+      "sources": [
+        "C:1-159",
+        "O:first_order_logic_t00"
+      ],
+      "generator_heading": "Satisfiability-Based Inference",
+      "id": "first_order_logic_t00:u3b658fc8c32c53e6"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While first-order logic generalizes via variables, it requires defining a model mapping symbols to objects; propositional models are simpler but cannot capture structural relationships between entities.",
+      "sources": [
+        "P:c0276,c0277,c0278,c0279",
+        "L:c0275"
+      ],
+      "generator_heading": "Model Complexity vs. Generalization",
+      "id": "first_order_logic_t00:ubbaa1a15a4f0780b"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "First-order logic can be reduced to propositional logic via propositionization, mapping quantified variables to specific instances, though this often results in an exponential increase in symbols.",
+      "sources": [
+        "C:1-159",
+        "P:c0276,c0277,c0278,c0279"
+      ],
+      "generator_heading": "Propositionalization",
+      "id": "first_order_logic_t00:u3b6afa807efac571"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A knowledge base combines facts like 'Alice is a student' with universal rules like 'Students are people' using predicates and quantifiers to enable logical deduction about unknown properties.",
+      "sources": [
+        "C:1-159",
+        "P:c0000,c0001,c0002,c0003"
+      ],
+      "generator_heading": "Knowledge Base Construction",
+      "id": "first_order_logic_t00:u4e1eeb829d7437e6"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "input_hash": "09198a05884ad6febd719ca40fd491f4c261cb65917462f8e573dae89f469d7f",
+  "units_hash": "bd84a3be69de2767696393327b56fb6620f12c4b7d10056da3901ecfe16681bd",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A definite clause is a universal formula: ∀x₁...xₙ. (a₁ ∧ ... ∧ aₖ) → b, where antecedents and consequent are atomic. It structures rules for modus ponens inference in first-order logic.",
+      "sources": [
+        "C:524-578",
+        "P:c0518,c0519,c0520,c0521",
+        "P:c0524,c0525,c0526,c0527"
+      ],
+      "generator_heading": "Definite Clause",
+      "id": "first_order_logic_s11:u371b7768c28ce562"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The rule matches atomic premises in the KB against the antecedent of a definite clause to derive the consequent. It requires exact formula matching before applying the implication to generate new knowledge.",
+      "sources": [
+        "C:524-578",
+        "P:c0532,c0533,c0534,c0535"
+      ],
+      "generator_heading": "Modus Ponens Inference",
+      "id": "first_order_logic_s11:u08c8abd40abf41e7"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Exact matching fails when variables differ from constants. Substitution and unification replace variables with specific terms to align premises with definite clause antecedents, enabling the inference rule to fire.",
+      "sources": [
+        "C:524-578",
+        "P:c0634,c0635,c0636,c0637"
+      ],
+      "generator_heading": "Substitution and Unification",
+      "id": "first_order_logic_s11:u36370ad306d73f78"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "First-order logic introduces quantifiers, creating variables that do not match constants directly. This design solves the problem of applying rules to specific instances within a knowledge base containing universal statements.",
+      "sources": [
+        "C:524-578",
+        "L:c0233"
+      ],
+      "generator_heading": "Handling Variables",
+      "id": "first_order_logic_s11:ud11ded4fd6203f2c"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Modus ponens cannot infer conclusions from disjunctions or incomplete information. For instance, it fails if premises involve 'or' conditions, requiring more complex resolution rules to achieve completeness.",
+      "sources": [
+        "C:524-578",
+        "P:c0634,c0635,c0636,c0637",
+        "L:c0633"
+      ],
+      "generator_heading": "Modus Ponens Limitation",
+      "id": "first_order_logic_s11:ub5357c54e1a9c0cd"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "The rule ∀x,y,z. (Takes(x,y) ∧ Covers(y,z)) → Knows(x,z) allows deriving Knows(alice, logic) if Takes(alice, cs221) and Covers(cs221, logic) are present, provided variables are unified with constants.",
+      "sources": [
+        "C:524-578",
+        "P:c0524,c0525,c0526,c0527"
+      ],
+      "generator_heading": "Takes and Covers Rule",
+      "id": "first_order_logic_s11:u4e301046eef61274"
+    }
+  ]
+}

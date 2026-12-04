@@ -1,0 +1,74 @@
+{
+  "input_hash": "bdfdf7885c364ce9aa23803cbf00d7fc560a8d40e683bf80e3a5b0a84042ca38",
+  "units_hash": "e4c6f0f6dfc3455988e3aa5ae84d5a05a5f2ccbb8e762abd33824862a4e13be1",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A model combines a domain of objects with an interpretation mapping symbols to them. This structure defines semantics by recursively assigning constants, functions, and predicates to domain elements or tuples.",
+      "sources": [
+        "C:383-401",
+        "P:c0366,c0367,c0368,c0369",
+        "P:c0476,c0477,c0478,c0479"
+      ],
+      "generator_heading": "FirstOrderLogicModel",
+      "id": "first_order_logic_s08:u972194a5a732664d"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The Interpretation class uses three dictionaries to map symbols: constants to strings, functions to argument-to-result maps, and predicates to argument-to-boolean maps. This structure enables recursive formula evaluation.",
+      "sources": [
+        "C:383-401",
+        "O:first_order_logic_s08"
+      ],
+      "generator_heading": "Interpretation Data Structure",
+      "id": "first_order_logic_s08:u54a54b8d1fbb6972"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Quantifiers like 'for all x' allow claims about entire domains, providing the expressivity needed for logical inference. This capability distinguishes first-order logic from simpler propositional systems.",
+      "sources": [
+        "P:c0696,c0697,c0698",
+        "L:c0695"
+      ],
+      "generator_heading": "Quantifier Expressivity",
+      "id": "first_order_logic_s08:u9e466f1a69c9f537"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The interpret_formula function takes a formula, a model, and a substitution dictionary. It breaks the formula into pieces, interprets each component against the model, and builds up the final truth value.",
+      "sources": [
+        "C:383-401",
+        "L:c0480"
+      ],
+      "generator_heading": "Formula Interpretation Function",
+      "id": "first_order_logic_s08:u806957d01b861e98"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "While a model includes the domain, the interpretation specifically maps symbols to objects within that domain. The lecture distinguishes the full model structure from the specific interpretation function.",
+      "sources": [
+        "P:c0366,c0367,c0368,c0369",
+        "L:c0365",
+        "L:c0370"
+      ],
+      "generator_heading": "Model vs. Interpretation",
+      "id": "first_order_logic_s08:ucf229d7d4ad35daa"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Using frozen=True on dataclasses ensures the model and interpretation remain immutable during evaluation. This guarantees that the semantic mapping does not change while computing formula truth values.",
+      "sources": [
+        "C:383-401",
+        "O:first_order_logic_s08"
+      ],
+      "generator_heading": "Frozen Dataclass Invariant",
+      "id": "first_order_logic_s08:u611b9951b0e7d59e"
+    }
+  ]
+}

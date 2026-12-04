@@ -1,0 +1,99 @@
+{
+  "topic": "first order logic: first_order_logic_inference_rules; Recall that inference rules match formulas in the KB and produce new formulas. Let us now define the modus ponens inference rule. This rule operates on a special type of formula called a definite clause.",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: first_order_logic_inference_rules; Recall that inference rules match formulas in the KB and produce new formulas. Let us now define the modus ponens inference rule. This rule operates on a special type of formula called a definite clause.",
+      "text": "524:     text(\"But what if we don't have these assumptions?\")\n525: \n526: \n527: def first_order_logic_inference_rules():\n528:     text(\"Recall that inference rules match formulas in the KB and produce new formulas.\")\n529:     text(\"Let us now define the modus ponens inference rule.\")\n530: \n531:     text(\"This rule operates on a special type of formula called a definite clause.\")\n532: \n533:     text(\"Definition: a **definite clause** is a formula of the following form:\")\n534:     text(r\"$\\forall x_1, \\dots, x_n. \\, (a_1 \\wedge \\dots \\wedge a_k) \\to b$\")\n535:     text(r\"...where $x_1, \\dots, x_n$ are variables, $a_1, \\dots, a_k, b$ are atomic formulas.\")\n536: \n537:     text(r\"Example: $\\forall x, y, z. \\, (\\text{Takes}(x, y) \\wedge \\text{Covers}(y, z)) \\to \\text{Knows}(x, z)$\")\n538:     text(\"Here:\")\n539:     text(r\"- Variables are $x, y, z$\")\n540:     text(r\"- Atomic formulas are $a_1 = \\text{Takes}(x, y)$, $a_2 = \\text{Covers}(y, z)$, $b = \\text{Knows}(x, z)$\")\n541:     formula = ForAll([x, y, z], Implies(And(Takes(x, y), Covers(y, z)), Knows(x, z)))\n542: \n543:     text(\"Non-example (disjunction):\")\n544:     formula = Or(Student(alice), Student(bob))\n545:     formula = Exists([x], And(Student(x), Knows(x, arithmetic)))\n546: \n547:     text(\"🧪 **Attempt 1**: modus ponens with exact match\")\n548:     text(\"Premises:\")\n549:     text(r\"- $a_1$\")\n550:     text(r\"- $\\dots$\")\n551:     text(r\"- $a_k$\")\n552:     text(r\"- $\\forall x_1, \\dots, x_n. \\, (a_1 \\wedge \\dots \\wedge a_k) \\to b$\")\n553:     text(\"Conclusion:\")\n554:     text(r\"- $b$\")\n555: \n556:     kb = [\n557:         # a_1: Takes(alice, cs221)\n558:         Takes(alice, cs221),\n559:         # a_2: Covers(cs221, logic)\n560:         Covers(cs221, logic),\n561:         # ∀ x, y, z. (Takes(x, y) ∧ Covers(y, z)) → Knows(x, z)\n562:         ForAll([x, y, z], Implies(And(Takes(x, y), Covers(y, z)), Knows(x, z))),\n563:     ]\n564:     text(r\"We would like to conclude $b$: $\\text{Knows}(\\text{alice}, \\text{logic})$\")\n565: \n566:     text(r\"However, $\\text{Takes}(\\text{alice}, \\text{cs221}) \\neq \\text{Takes}(x, y)$\")\n567:     text(\"So we can't apply the rule (no exact match).\")\n568: \n569:     text(\"💡 Solution: substitution and unification\")\n570:     introduce_substitution()\n571:     introduce_unification()\n572: \n573:     text(\"💡 **Attempt 2**: modus ponens with substitution and unification\")\n574:     text(\"Premises:\")\n575:     text(r\"- $a_1'$\")\n576:     text(r\"- $\\dots$\")\n577:     text(r\"- $a_k'$\")\n578:     text(r\"- $\\forall x_1, \\dots, x_n. \\, (a_1 \\wedge \\dots \\wedge a_k) \\to b$\")"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:527: def first_order_logic_inference_rules():\nfirst_order_logic.py:528:     text(\"Recall that inference rules match formulas in the KB and produce new formulas.\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 3772,
+      "text": "So this is just for defining what it means in first order logic. But you don't necessarily operate on um the the models. Okay. So now let's talk about inference logical inference with respect to these semantics. So first I'm going to talk about propositional ization which is a sort of a cop out."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 3938,
+      "text": "but you can use first order logic as sort of like a shorthand for writing something that's really underlying the propositional logic. Oops. Um, okay. So that's fine. So then, um, what happens if you don't have these assumptions if you don't assume that you can propositional lies? So now we're going to talk about inference rules."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 4018,
+      "text": "We're going to restrict ourselves to, you know, modus ponens. Um, and so this rule operates on a special type of formula called a definite clause okay. So a definite clause is a formula that looks like this. It has its for all some set of variables x1 through x n."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 4056,
+      "text": "So example of a definite clause is for all x y z takes x y and covers y z implies nodes x z. Okay. So here the variables are x, y, z and the atomic formulas are you have takes x, y covers y z and nodes x z. Okay. And then b. Yeah yeah that's it. Okay. So this is a formula that is a definite class."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 4137,
+      "text": "All right. So if you have um a definite clause then now you can use modus ponens. So attempt number one which is obviously going to fail because otherwise I wouldn't call it attempt. Number one is as follows. So remember an inference rule has a set of premises. If you can find these premises in your knowledge base then you're entitled to add the conclusion."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 4850,
+      "text": "You should technically be able to infer that it's wet. But modus ponens can't do this. Okay. And you need a resolution rule, which I'm not going to talk about in this class to actually be complete. Um, so intuitively, what's happening in modus ponens and all this definite clauses that each you can think about knowledge base is really a bunch of atomic formulas and a bunch of these rules that look like if I match on a bunch of atomic formulas,"
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 1911,
+      "text": "So then what's new to first order logic is now you have quantifiers."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 3920,
+      "text": "Um, and in this case, first order logic is just syntactic sugar for propositional logic."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4052,
+      "text": "And then that implies b. Okay."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4095,
+      "text": "Okay. So these are examples of not definite clauses."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 4843,
+      "text": "Um, where if you have, it's raining or snowing, and if you have rain implies wet and snow implies wet."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 4881,
+      "text": "I can create another atomic formula. So that's the intuition. Um, whereas first order logic is much more general in general,"
+    }
+  ]
+}

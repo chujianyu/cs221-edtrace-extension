@@ -1,0 +1,111 @@
+{
+  "topic": "first order logic: first_order_logic_semantics; 💭 **Semantics**: what do these formulas mean? Recall that a model represents a possible world. In propositional logic, a model is an assignment of truth values to atomic formulas (propositional symbols).",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: first_order_logic_semantics; 💭 **Semantics**: what do these formulas mean? Recall that a model represents a possible world. In propositional logic, a model is an assignment of truth values to atomic formulas (propositional symbols).",
+      "text": "287:     text(r\"- Formulas (denote truth values): $\\forall x. \\, \\text{Student}(x) \\to \\text{Knows}(x, \\text{arithmetic})$\")\n288: \n289: \n290: def first_order_logic_semantics():\n291:     text(\"💭 **Semantics**: what do these formulas mean?\")\n292: \n293:     text(\"Recall that a model represents a possible world.\")\n294: \n295:     text(\"In propositional logic, a model is an assignment of truth values to atomic formulas (propositional symbols).\")\n296:     AliceKnowsArithmetic = Bool(\"AliceKnowsArithmetic\")\n297:     BobKnowsArithmetic = Bool(\"BobKnowsArithmetic\")\n298:     w = {AliceKnowsArithmetic: True, BobKnowsArithmetic: True}\n299: \n300:     text(\"What about in first-order logic?\")\n301: \n302:     text(\"🧪 **Attempt 1**\")\n303:     text(\"Recall that in first-order logic, atomic formulas are predicates applied to terms.\")\n304:     formula = Knows(alice, arithmetic)\n305:     formula = Student(alice)\n306: \n307:     text(\"So let's define a model as an assignment of truth values to atomic formulas.\")\n308:     w = {Student(alice): True, Knows(alice, arithmetic): True}\n309: \n310:     text(\"🚧 Problem 1: what about atomic formulas with functions?\")\n311:     father = Function(\"father\", Object, Object)  # function father\n312:     term = father(alice)\n313:     term = father(father(alice))\n314:     term = father(father(father(alice)))\n315:     term = father(father(father(father(alice))))\n316:     text(\"There are an infinite number of atomic formulas!\")\n317:     text(\"👎 So a single model has to assign truth values to an infinite number of atomic formulas...not good.\")\n318: \n319:     text(\"🚧 Problem 2: two terms (different syntax) might actually refer to the same object.\")\n320:     term = father(alice)\n321:     term = bob\n322:     text(\"It could be the case that Bob is Alice's father!\")\n323:     text(\"But these two terms behave independently of each other in the model...not good.\")\n324:     w = {Knows(father(alice), arithmetic): True, Knows(bob, arithmetic): False}\n325: \n326:     text(\"💡 **Attempt 2**\")\n327:     text(\"🔑 Key idea: introduce a layer of indirection\")\n328: \n329:     text(\"Define **domain** to be a set of objects.\")\n330:     domain = [\"o1\", \"o2\", \"o3\"]\n331: \n332:     text(\"Define **interpretation function** to map symbols to objects (or tuples of objects).\")\n333: \n334:     text(\"We start with the primitive symbols: constants, functions, and predicates.\")\n335: \n336:     constants = {\n337:         alice: \"o1\",\n338:         bob: \"o2\",\n339:         arithmetic: \"o3\",\n340:     }\n341: "
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:290: def first_order_logic_semantics():\nfirst_order_logic.py:291:     text(\"💭 **Semantics**: what do these formulas mean?\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 651,
+      "text": "What do these formulas mean? And we do this in propositional logic by introducing the idea of a model not to be confused with a machine learning model. A model in logic is essentially a world, and in propositional logic that world is very simple its assignment of truth values to propositional symbols. So in this world it is raining outside and it's somehow not wet."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 2221,
+      "text": "And you should tell me you should be able to tell me whether it's a formula or not. Okay. So next I want to talk about the semantics, which is what do all these formulas mean. And remember in propositional logic we introduced this idea of a model. Um the idea of a model is actually a very, you know, the general way you think about semantics in um, in,"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 2236,
+      "text": "And remember in propositional logic we introduced this idea of a model. Um the idea of a model is actually a very, you know, the general way you think about semantics in um, in, in logic, um, and in propositional logic, a model is an assignment of truth values to atomic formulas. So for example, if we had it done that, uh, using propositional logic, here is a possible model."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 2252,
+      "text": "in logic, um, and in propositional logic, a model is an assignment of truth values to atomic formulas. So for example, if we had it done that, uh, using propositional logic, here is a possible model. Alex knows arithmetic. True. Bob knows arithmetic is also true. Okay, but we don't want to do this right. This is very clunky. So what about in first order logic?"
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 2269,
+      "text": "Alex knows arithmetic. True. Bob knows arithmetic is also true. Okay, but we don't want to do this right. This is very clunky. So what about in first order logic? Okay, so how do we define a model in first order logic. Actually any any ideas? So a model ultimately is basically sort of your, um, all the information about a particular given world state."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 2281,
+      "text": "Okay, so how do we define a model in first order logic. Actually any any ideas? So a model ultimately is basically sort of your, um, all the information about a particular given world state. How could the world be so in first order logic, how would you mind? You define a model. Sorry, brain using like terms and formulas to break using terms in terms of formula two."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 2343,
+      "text": "And so we can just define a form, a model of as an assignment of truth values to atomic formulas. I can say student of Alice true knows Alice arithmetic true. And you just put all the possible atomic formulas down and models basically for each atomic formula. Is it true or not true. Okay. So this conceptually is kind of right handed because that's the natural generalization of propositional logic."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 2404,
+      "text": "And there's an infinite number of atomic formulas. If you have a lot of functions, there's also exponentially ways you can combine them. But in particular it's infinite because there's no bound to the number of times you can apply a function. So then wait, a single model has to assign true values to an infinite number of atomic formulas. This is not good. So there's a second problem which is a little bit more subtle,"
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3703,
+      "text": "So to summarize, the semantics are over logic are always defined by an interpretation function. So in first order logic the model is a domain together with an interpretation of how to map symbols into the objects in that domain. Um and the symbols here are the constants, the functions and the predicates. And then the interpretation function is just defined recursively based on, you know,"
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 602,
+      "text": "And the propositional logic. The valid formulas start with a set of propositional symbols, for example rain or wet, or p or q or a or b."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 2401,
+      "text": "You have father or father of Alice, father, father, father, Alice, and so on and so forth."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 2432,
+      "text": "which is that two terms which are looked different might actually refer to the same underlying object."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 3698,
+      "text": "We'll see a bunch of examples of that later. Okay."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 3733,
+      "text": "breaking up f into pieces and interpreting each piece, and then kind of building it up again."
+    }
+  ]
+}

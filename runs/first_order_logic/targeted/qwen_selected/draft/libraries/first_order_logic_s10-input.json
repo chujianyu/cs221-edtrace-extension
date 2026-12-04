@@ -1,0 +1,117 @@
+{
+  "topic": "first order logic: interpret_term, propositionalization; How do we perform inference in first-order logic? Suppose we have the following knowledge base: Let's reduce to propositional logic.",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: interpret_term, propositionalization; How do we perform inference in first-order logic? Suppose we have the following knowledge base: Let's reduce to propositional logic.",
+      "text": "466:     return result\n467: \n468: \n469: def interpret_term(t: Term, w: FirstOrderLogicModel, subst: dict[Variable, str]) -> str:  # @inspect t w subst\n470:     \"\"\"Interpret a term in a model with a substitution.\"\"\"\n471:     if is_var(t):\n472:         # Variable (e.g., x)\n473:         result = subst[t] # @inspect result\n474: \n475:     elif t.num_args() == 0:\n476:         # Constant symbol (e.g., alice)\n477:         result = w.interpretation.constants[t] # @inspect result\n478: \n479:     else:\n480:         # Function application (e.g., father(alice))\n481:         func, args = t.decl(), t.args()  # @inspect func args\n482:         func_value = w.interpretation.functions[func]  # @inspect func_value\n483:         arg_values = [interpret_term(arg, w, subst) for arg in args]  # @inspect arg_values\n484:         result = func_value[arg_values[0] if len(arg_values) == 1 else tuple(arg_values)] # @inspect result\n485: \n486:     return result\n487: \n488: \n489: def propositionalization():\n490:     text(\"How do we perform inference in first-order logic?\")\n491: \n492:     text(\"Suppose we have the following knowledge base:\")\n493:     kb = [\n494:         Student(alice),\n495:         Student(bob),\n496:         ForAll([x], Implies(Student(x), Knows(x, arithmetic))),\n497:         Exists([x], And(Student(x), Knows(x, arithmetic))),\n498:     ]\n499: \n500:     text(\"Let's reduce to propositional logic.\")\n501:     text(\"We can't do this in general (because first-order logic is more powerful).\")\n502: \n503:     text(\"But we can do it if we assume two things about the model:\")\n504:     image(\"images/unique-names-domain-closure.svg\", width=600)\n505:     text(r\"- Unique names: each object corresponds to **at most one** constant (not $w_2$).\")\n506:     text(r\"- Domain closure: each object corresponds to **at least one** constant (not $w_3$).\")\n507: \n508:     text(\"In this case, we can **propositionalize** the knowledge base.\")\n509:     StudentAlice = Bool(\"StudentAlice\")\n510:     StudentBob = Bool(\"StudentBob\")\n511:     KnowsAliceArithmetic = Bool(\"KnowsAliceArithmetic\")\n512:     KnowsBobArithmetic = Bool(\"KnowsBobArithmetic\")\n513:     kb = [\n514:         StudentAlice,\n515:         StudentBob,\n516:         And(Implies(StudentAlice, KnowsAliceArithmetic), Implies(StudentBob, KnowsBobArithmetic)),\n517:         Or(And(StudentAlice, KnowsAliceArithmetic), And(StudentBob, KnowsBobArithmetic)),\n518:     ]\n519:     text(\"This is just propositional logic, and we can use any techniques from before (e.g., model checking).\")\n520: \n521:     text(\"In this regime, first-order logic is syntactic sugar for propositional logic.\")\n522:     text(\"In other words, it's the same expressivity, but easier to read/write.\")\n523: \n524:     text(\"But what if we don't have these assumptions?\")\n525: \n526: \n527: def first_order_logic_inference_rules():"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:469: def interpret_term(t: Term, w: FirstOrderLogicModel, subst: dict[Variable, str]) -> str:  # @inspect t w subst\nfirst_order_logic.py:470:     \"\"\"Interpret a term in a model with a substitution.\"\"\"\nfirst_order_logic.py:489: def propositionalization():\nfirst_order_logic.py:490:     text(\"How do we perform inference in first-order logic?\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 541,
+      "text": "So these are examples of first order logic formulas. The question is what exactly can first order logic represent and how do you do inference in first order logic. So let's review logic. I'll go over propositional logic. But remember a lot of the concepts that we talked about last time aren't specific to propositional logic."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 3750,
+      "text": "Now I'm not going to show this because the set of models for first order logic is is is huge. Imagine all possible. You know, the interpretation is the the model is this thing right. So imagine enumerating all possible configurations. That's you don't want to do that. Okay."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 3763,
+      "text": "So imagine enumerating all possible configurations. That's you don't want to do that. Okay. So this is just for defining what it means in first order logic. But you don't necessarily operate on um the the models."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 3772,
+      "text": "So this is just for defining what it means in first order logic. But you don't necessarily operate on um the the models. Okay. So now let's talk about inference logical inference with respect to these semantics. So first I'm going to talk about propositional ization which is a sort of a cop out."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3786,
+      "text": "Okay. So now let's talk about inference logical inference with respect to these semantics. So first I'm going to talk about propositional ization which is a sort of a cop out. Um so suppose you have the following knowledge base I have Alice, a student. Bob's a student for all x. Student X implies knows X arithmetic and exist."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3804,
+      "text": "Um so suppose you have the following knowledge base I have Alice, a student. Bob's a student for all x. Student X implies knows X arithmetic and exist. X student of x and knows x arithmetic. Okay, so the copout is we're just going to reduce this propositional logic. Um so remember we can't do this in general because the whole point of doing first order logic is that it's supposed to be more powerful."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 3854,
+      "text": "Um, so, for example, you can't have a situation where, um, you have two constants that really point to the same object. And then you also have domain closure where every object corresponds to at least one constant. You can have, um, cases where there's someone without a name. So these are assumptions. Under these two assumptions, then we can use what is called proposition lies the knowledge base,"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 3897,
+      "text": "I guess technically you have also knows arithmetic. Arithmetic. Um, and then your knowledge base looks like this. And this is just propositional logic. And then you can use any techniques you have before you can use model checking. Um, you can use resolution, which is a rule that we didn't talk about last time, which is sound and complete. Um, and in this case, first order logic is just syntactic sugar for propositional logic."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3938,
+      "text": "but you can use first order logic as sort of like a shorthand for writing something that's really underlying the propositional logic. Oops. Um, okay. So that's fine. So then, um, what happens if you don't have these assumptions if you don't assume that you can propositional lies? So now we're going to talk about inference rules."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 5296,
+      "text": "It's more powerful than propositional logic. By introducing this idea of objects which are going to be denoted via bi terms. Um, so you have functions and predicates. Um, you also have variables and quantifiers that can operate over objects. This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 5316,
+      "text": "This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation. Um, then we talked about model and the interpretation."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 5330,
+      "text": "Um, then we talked about model and the interpretation."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 530,
+      "text": "You can just use first order logic, and it does inference in this exactly with kind of guarantee provable guarantees."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 566,
+      "text": "They're about logic in general. So remember logic is a language for representing knowledge and being able to reason about it."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 5291,
+      "text": "Okay, so to summarize today's lecture, we talked about first order logic."
+    }
+  ]
+}

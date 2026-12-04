@@ -1,0 +1,88 @@
+{
+  "input_hash": "6049577f8ae6ce80cbf362a3e70975d9a1dae6773b822745c79cee7617fa7c05",
+  "units_hash": "90571ac2643b9946bb694d8b29f82a1863271571e00c8a6ded22b9b938e90b91",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Substitution performs a search-and-replace operation on variables within a formula using a mapping of variables to terms. It transforms expressions like Knows(x, y) into Knows(alice, cs221) by recursively replacing arguments.",
+      "sources": [
+        "C:619-769",
+        "P:c0570,c0571,c0572,c0573",
+        "P:c0586,c0587,c0588,c0589"
+      ],
+      "generator_heading": "Substitution",
+      "id": "first_order_logic_t04:u450bc2eeab223378"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The unify function recursively compares two formulas. If they are variables, it binds them; if they are constants, it checks equality. It returns a substitution dictionary or None if no common substitution exists.",
+      "sources": [
+        "C:619-769",
+        "P:c0586,c0587,c0588,c0589",
+        "P:c0616,c0617,c0618,c0619"
+      ],
+      "generator_heading": "Unification Algorithm",
+      "id": "first_order_logic_t04:ue59224154e1fde3e"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Propositional logic cannot represent sentences involving multiple individuals or quantifiers like 'All students know arithmetic.' First-order logic introduces variables and quantifiers to capture these general relationships.",
+      "sources": [
+        "P:c0144,c0145,c0146,c0147",
+        "P:c0232,c0233,c0234,c0235",
+        "P:c0644,c0645,c0646,c0647"
+      ],
+      "generator_heading": "Limitation of Propositional Logic",
+      "id": "first_order_logic_t04:u4a13cfb3b8368bef"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Substitution and unification enable modus ponens in first-order logic. Unification finds the specific substitution needed to match rule templates with atomic facts before applying logical inference.",
+      "sources": [
+        "P:c0586,c0587,c0588,c0589",
+        "P:c0638,c0639,c0640,c0641",
+        "L:c0615"
+      ],
+      "generator_heading": "Role in Inference",
+      "id": "first_order_logic_t04:u16834f331897815a"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The is_variable function identifies variables by checking if a symbol's declaration name is in a hardcoded list ['x', 'y', 'z']. This is necessary because the system cannot syntactically distinguish constants from variables in atomic terms.",
+      "sources": [
+        "C:619-769",
+        "O:first_order_logic_t04"
+      ],
+      "generator_heading": "Variable Identification",
+      "id": "first_order_logic_t04:ua5a9943bc5ece4b2"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Universal quantification (∀) is correctly paired with implication (→), while existential quantification (∃) pairs with conjunction (∧). Mispairing them, such as ∀ with ∧, changes the logical meaning to 'every object is a student.'",
+      "sources": [
+        "C:619-769",
+        "P:c0644,c0645,c0646,c0647",
+        "P:c0690,c0691,c0692,c0693"
+      ],
+      "generator_heading": "Quantifier Pairing",
+      "id": "first_order_logic_t04:ueb9dd5098865af1d"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The variable detection mechanism relies on a hardcoded list of names. This creates a limitation where any variable not in this list is treated as a constant, restricting the system's ability to handle arbitrary variable names dynamically.",
+      "sources": [
+        "C:619-769",
+        "O:first_order_logic_t04"
+      ],
+      "generator_heading": "Hardcoded Variable Set",
+      "id": "first_order_logic_t04:ua2373b337f2d3435"
+    }
+  ]
+}

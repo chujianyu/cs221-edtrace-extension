@@ -1,0 +1,72 @@
+{
+  "input_hash": "8d564c38718faad4e9f05dca29505ecd7ac5a2966dbf30b2703997c78fbb4d9c",
+  "units_hash": "abd8da0f0d1ed443506acbe5bc0fcf914b309f7e8ca2641f5bf2f633d5a61965",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Propositionalization reduces First-Order Logic to propositional logic by assuming unique names and domain closure. This transforms quantified formulas into a set of propositional variables, allowing the use of standard model checking techniques (S0, S3, S5).",
+      "sources": [
+        "C:467-622",
+        "P:c0486,c0487,c0488,c0489",
+        "P:c0490,c0491,c0492,c0493"
+      ],
+      "generator_heading": "Propositionalization",
+      "id": "first_order_logic_t03:u9dc45fa86d1cf224"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The interpret_term function recursively evaluates terms by mapping variables via substitution, constants via model interpretation, and function applications by applying functions to recursively interpreted arguments (S0).",
+      "sources": [
+        "C:467-622"
+      ],
+      "generator_heading": "Term Interpretation",
+      "id": "first_order_logic_t03:u6c8cc470d9cff909"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Unification finds a substitution theta that makes two terms equal, enabling Modus Ponens to apply when premises do not match exactly. This allows inference on definite clauses by generalizing specific instances (S0, S6).",
+      "sources": [
+        "C:467-622",
+        "P:c0502,c0503,c0504,c0505"
+      ],
+      "generator_heading": "Unification",
+      "id": "first_order_logic_t03:u31c80367c5fab8ee"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Modus Ponens is sound but incomplete for First-Order Logic. It cannot derive conclusions from disjunctions or existential quantifiers, necessitating the resolution rule for completeness (S0, S6).",
+      "sources": [
+        "C:467-622",
+        "P:c0502,c0503,c0504,c0505"
+      ],
+      "generator_heading": "Modus Ponens Limitations",
+      "id": "first_order_logic_t03:u85b659e2665728be"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "If function symbols exist, the domain is infinite, potentially causing infinite complexity during inference. Propositionalization avoids this by restricting the domain to known constants (S0, S6).",
+      "sources": [
+        "C:467-622",
+        "P:c0502,c0503,c0504,c0505"
+      ],
+      "generator_heading": "Infinite Herbrand Universe",
+      "id": "first_order_logic_t03:ue7da1cec5967f5b3"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "First-Order Logic is more expressive than propositional logic due to variables and quantifiers. However, under domain closure, FOL becomes syntactic sugar for propositional logic with higher readability (S0, S9).",
+      "sources": [
+        "C:467-622",
+        "P:c0692,c0693,c0694,c0695"
+      ],
+      "generator_heading": "FOL vs Propositional Logic",
+      "id": "first_order_logic_t03:u144d1a3ec6160bec"
+    }
+  ]
+}

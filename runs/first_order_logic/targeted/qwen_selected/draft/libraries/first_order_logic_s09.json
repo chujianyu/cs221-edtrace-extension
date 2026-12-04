@@ -1,0 +1,77 @@
+{
+  "input_hash": "691ed8cf9bcd4d8beca5ff561f92b36a003c207fc1e30c7424c974e512b9f9c2",
+  "units_hash": "2bd969e08d6cdeb498493383d182eee44c1a69bfeb204e6a61beec122d767a89",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The interpretation function recursively evaluates formulas against a model and substitution, returning a boolean. It maps logical symbols to domain objects and predicates, handling quantifiers, connectives, and terms without built-in common sense.",
+      "sources": [
+        "C:398-469",
+        "P:c0398,c0399,c0400,c0401",
+        "P:c0476,c0477,c0478,c0479"
+      ],
+      "generator_heading": "Interpretation Function",
+      "id": "first_order_logic_s09:udb47c33d8ef9a18e"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm inspects the top-level structure of a formula to determine its type (quantifier, connective, or atom). It then recurses on sub-formulas or arguments, accumulating results via logical operators like AND, OR, or IMPLIES.",
+      "sources": [
+        "C:398-469",
+        "P:c0402,c0403,c0404,c0405",
+        "P:c0404,c0405,c0406,c0407",
+        "L:c0480"
+      ],
+      "generator_heading": "Recursive Descent Evaluation",
+      "id": "first_order_logic_s09:u25880885d7c1602c"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Universal quantifiers iterate over the entire domain, requiring the body to be true for all objects. Existential quantifiers iterate until the body is true for at least one object, using short-circuit logic to optimize the search.",
+      "sources": [
+        "C:398-469",
+        "P:c0410,c0411,c0412,c0413",
+        "P:c0464,c0465,c0466,c0467"
+      ],
+      "generator_heading": "Quantifier Binding Loop",
+      "id": "first_order_logic_s09:u11853719e54a0fce"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The implementation asserts that quantifiers bind exactly one variable. This simplifies the substitution dictionary but prevents handling nested quantifiers or multiple variables within a single scope, limiting expressiveness for complex formulas.",
+      "sources": [
+        "C:398-469",
+        "P:c0466,c0467,c0468,c0469"
+      ],
+      "generator_heading": "Single Variable Restriction",
+      "id": "first_order_logic_s09:u408196d65a82ea9c"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike propositional logic, first-order logic interprets formulas against a model containing a domain and symbol mappings. It distinguishes between constants, functions, and predicates, allowing reasoning about objects and their relationships rather than just truth values.",
+      "sources": [
+        "P:c0000,c0001,c0002,c0003",
+        "P:c0398,c0399,c0400,c0401",
+        "P:c0476,c0477,c0478,c0479"
+      ],
+      "generator_heading": "First Order vs. Propositional Logic",
+      "id": "first_order_logic_s09:u5f90fc369c588805"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "For a unary predicate like Student(alice), the system retrieves the predicate's mapping from the model and checks if the interpreted term 'alice' exists in that set. Binary predicates similarly check tuple membership in the predicate's mapping.",
+      "sources": [
+        "C:398-469",
+        "P:c0410,c0411,c0412,c0413"
+      ],
+      "generator_heading": "Predicate Evaluation",
+      "id": "first_order_logic_s09:u35ce609bfcc3a486"
+    }
+  ]
+}

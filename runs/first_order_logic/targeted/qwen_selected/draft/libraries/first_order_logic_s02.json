@@ -1,0 +1,78 @@
+{
+  "input_hash": "5e1bc0d03570b59769a1e7e1d5d327e024eae8b22f7c61f3e317735ffe11c4d3",
+  "units_hash": "531cde3539e6b5088ed694674c6618e528f1ea90e1510d3e288d82776e0a5334",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "FOL introduces variables and quantifiers (\\u0394, \\u2203) to represent objects and properties, overcoming propositional logic's inability to generalize over individuals. This syntax allows claims about 'all x' or 'some x', significantly increasing representational power compared to atomic truth assignments.",
+      "sources": [
+        "P:c0232,c0233,c0234,c0235",
+        "P:c0694,c0695,c0696,c0697",
+        "L:c0185"
+      ],
+      "generator_heading": "First-Order Logic Expressivity",
+      "id": "first_order_logic_s02:uce9a97e90db5dc47"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The ask function determines truth by reducing queries to satisfiability problems using a Z3 solver. It adds the negation of the query to the knowledge base; if unsatisfiable, the query is true. This mechanism avoids explicit derivation rules, relying instead on automated theorem proving to check consistency.",
+      "sources": [
+        "C:116-134",
+        "P:c0038,c0039,c0040,c0041",
+        "L:c0037"
+      ],
+      "generator_heading": "Satisfiability Reduction for Inference",
+      "id": "first_order_logic_s02:uce704551ba405152"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Propositional logic requires clunky models assigning truth values to every atomic sentence (e.g., 'Alex knows arithmetic', 'Bob knows arithmetic') rather than general rules. FOL fixes this by allowing quantifiers to express generalizations like 'For all x, Student(x) implies Knows(x, arithmetic)', avoiding the explosion of atomic facts.",
+      "sources": [
+        "P:c0276,c0277,c0278,c0279",
+        "P:c0490,c0491,c0492,c0493",
+        "L:c0489"
+      ],
+      "generator_heading": "Limitations of Propositional Logic",
+      "id": "first_order_logic_s02:u5f081515af5e2b79"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "While propositional logic models are assignments of truth values to atomic formulas, FOL models involve interpretations of objects, functions, and predicates. FOL allows reasoning over a domain of objects via terms, whereas propositional logic treats each fact as an isolated boolean variable without internal structure.",
+      "sources": [
+        "P:c0276,c0277,c0278,c0279",
+        "P:c0694,c0695,c0696,c0697",
+        "P:c0696,c0697,c0698"
+      ],
+      "generator_heading": "FOL vs. Propositional Logic Models",
+      "id": "first_order_logic_s02:u1063e9a8fc7c4a84"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "FOL's ability to quantify over objects provides high expressivity but makes general inference undecidable in the worst case. The ask function relies on a solver (Z3) which may return 'I don't know' if the problem is undecidable or if the solver times out, unlike propositional logic where satisfiability is decidable.",
+      "sources": [
+        "P:c0490,c0491,c0492,c0493",
+        "L:c0037",
+        "C:116-134"
+      ],
+      "generator_heading": "Expressivity vs. Computational Complexity",
+      "id": "first_order_logic_s02:u5fac761d2cbebed8"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The ask function implements inference by creating a Solver instance and adding the knowledge base plus the negated query. If the solver returns 'unsat', the negation is false, implying the query is true. This data structure operation checks logical consistency without manually traversing inference rules.",
+      "sources": [
+        "C:116-134",
+        "O:first_order_logic_s02",
+        "L:c0037"
+      ],
+      "generator_heading": "Solver-Based Query Resolution",
+      "id": "first_order_logic_s02:u1f7a9c1fb40295f9"
+    }
+  ]
+}

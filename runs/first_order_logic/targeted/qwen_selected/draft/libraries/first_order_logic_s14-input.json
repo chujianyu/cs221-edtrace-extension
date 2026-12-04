@@ -1,0 +1,129 @@
+{
+  "topic": "first order logic: natural_language_to_first_order_logic; First-order logic can be used to encode natural language sentences. *Alice and Bob both know arithmetic.* *All students know arithmetic.*",
+  "questions": {
+    "meaning": "Define the important first order logic concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "first order logic: natural_language_to_first_order_logic; First-order logic can be used to encode natural language sentences. *Alice and Bob both know arithmetic.* *All students know arithmetic.*",
+      "text": "675:     return f.decl().name() in [\"x\", \"y\", \"z\"]\n676: \n677: \n678: def natural_language_to_first_order_logic():\n679:     text(\"First-order logic can be used to encode natural language sentences.\")\n680: \n681:     text(\"*Alice and Bob both know arithmetic.*\")\n682:     # Knows(alice, arithmetic) ∧ Knows(bob, arithmetic)\n683:     formula = And(Knows(alice, arithmetic), Knows(bob, arithmetic))\n684: \n685:     text(\"*All students know arithmetic.*\")\n686:     # ∀x. Student(x) → Knows(x, arithmetic)\n687:     formula = ForAll([x], Implies(Student(x), Knows(x, arithmetic)))\n688: \n689:     text(\"*Some student knows arithmetic.*\")\n690:     # ∃x. Student(x) ∧ Knows(x, arithmetic)\n691:     formula = Exists([x], And(Student(x), Knows(x, arithmetic)))\n692: \n693:     text(r\"Universal quantification ($\\forall$) is usually paired with an implication ($\\to$).\")\n694:     text(r\"Existential quantification ($\\exists$) is usually paired with a conjunction ($\\wedge$).\")\n695: \n696:     text(\"⚠️ Probably wrong:\")\n697:     # ∀x. Student(x) ∧ Knows(x, arithmetic)\n698:     formula = ForAll([x], And(Student(x), Knows(x, arithmetic)))\n699:     text(\"*Every object is both a student and knows arithmetic.*\")\n700: \n701:     # ∃x. Student(x) → Knows(x, arithmetic)\n702:     formula = Exists([x], Implies(Student(x), Knows(x, arithmetic)))\n703:     text(\"*Some object is either not a student or knows arithmetic.*\")\n704: \n705:     text(\"*There is some course that every student has taken.*\")\n706:     # ∃x. Course(x) ∧ ∀y. Student(y) → Takes(y, x)\n707:     formula = Exists([x], And(Course(x), ForAll([y], Implies(Student(y), Takes(y, x)))))\n708: \n709:     text(\"*If a student takes a course and the course covers a concept, then the student knows the concept.*\")\n710:     # ∀x, y, z. Student(x) ∧ Takes(x, y) ∧ Course(y) ∧ Covers(y, z) ∧ Concept(z) → Knows(x, z)\n711:     formula = ForAll([x, y, z], Implies(And(Student(x), Takes(x, y), Course(y), Covers(y, z), Concept(z)), Knows(x, z)))\n712: \n713:     text(\"*Every even integer greater than 2 is the sum of two prime numbers.*\")\n714:     # ∀x. Even(x) ∧ GreaterThan(x, two) → ∃y, z. Prime(y) ∧ Prime(z) ∧ add(y, z) == x\n715:     formula = ForAll([x], Implies(And(Even(x), GreaterThan(x, two)), Exists([y, z], And(Prime(y), Prime(z), add(y, z) == x))))\n716: \n717: \n718: ############################################################\n719: # Utilities (not stepped into)\n720: \n721: def draw_model(w: FirstOrderLogicModel) -> dict:\n722:     \"\"\""
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "first_order_logic.py:678: def natural_language_to_first_order_logic():\nfirst_order_logic.py:679:     text(\"First-order logic can be used to encode natural language sentences.\")\nfirst_order_logic.py:718: ############################################################\nfirst_order_logic.py:719: # Utilities (not stepped into)"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 541,
+      "text": "So these are examples of first order logic formulas. The question is what exactly can first order logic represent and how do you do inference in first order logic. So let's review logic. I'll go over propositional logic. But remember a lot of the concepts that we talked about last time aren't specific to propositional logic."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 1309,
+      "text": "So let's go on. Um, we want to go to first order logic, but, you know, you don't. Um, let's try to figure out why we want first order logic. So what's wrong with propositional logic. So I'm going to give you some sentences and let's try to represent them in first order logic. So let's say Alice and Bob both know arithmetic. So how would you represent this fact in propositional logic."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 1350,
+      "text": "Bob knows arithmetic. That's either true or false. And then I can construct this formula. Alice knows rhythmic and Bob knows arithmetic. Okay, so this formula is how I would represent this sentence in propositional logic. Okay. So you know it works. It's um, you might find that this kind of seems a little bit clunky, but, you know, at least it works. How about this? All students know arithmetic. Okay."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 1905,
+      "text": "And then you can use that formula to derive other formulas. Okay. So then what's new to first order logic is now you have quantifiers. This is where. Variables come in. So here there's two types of quantifiers. Universal quantification and existential quantification. So universal is for all written with as upper upside down a and it says for all."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3897,
+      "text": "I guess technically you have also knows arithmetic. Arithmetic. Um, and then your knowledge base looks like this. And this is just propositional logic. And then you can use any techniques you have before you can use model checking. Um, you can use resolution, which is a rule that we didn't talk about last time, which is sound and complete. Um, and in this case, first order logic is just syntactic sugar for propositional logic."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 4913,
+      "text": "Now let me quickly do this last part, which is is kind of fun. It's it's a translation exercise from natural language to first order logic. So often times you are going to be tasked with modeling, um, sentences using first order logic. So we saw a little bit of this in the first example, but I didn't really go through detail."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 4921,
+      "text": "So often times you are going to be tasked with modeling, um, sentences using first order logic. So we saw a little bit of this in the first example, but I didn't really go through detail. So now that you know what first order logic is, you know what the semantics are. Um, now I'm going to just, uh, you know, go through some sentences."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 4934,
+      "text": "So now that you know what first order logic is, you know what the semantics are. Um, now I'm going to just, uh, you know, go through some sentences. So Alice and Bob both know arithmetic. So this is straightforward, knows Alice arithmetic and knows Bob arithmetic. All students number of arithmetic. Student for all x."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 5266,
+      "text": "So here I'm using a function add. Okay. So in the homework you're going to have plenty of practice translating sentences into first order logic. It's rather, I think I find it rather satisfying, because then you really can kind of capture the the meaning of sentences when it works. Okay, so to summarize today's lecture, we talked about first order logic."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 5281,
+      "text": "It's rather, I think I find it rather satisfying, because then you really can kind of capture the the meaning of sentences when it works. Okay, so to summarize today's lecture, we talked about first order logic. It's more powerful than propositional logic. By introducing this idea of objects which are going to be denoted via bi terms. Um, so you have functions and predicates. Um, you also have variables and quantifiers that can operate over objects."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 5296,
+      "text": "It's more powerful than propositional logic. By introducing this idea of objects which are going to be denoted via bi terms. Um, so you have functions and predicates. Um, you also have variables and quantifiers that can operate over objects. This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 5316,
+      "text": "This is what the quantifiers are. What gives first order logic. It's expressivity because you can say for all x and then you're making a claim about all x, which is a very kind of powerful operation. Um, then we talked about model and the interpretation."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 5330,
+      "text": "Um, then we talked about model and the interpretation."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 530,
+      "text": "You can just use first order logic, and it does inference in this exactly with kind of guarantee provable guarantees."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 566,
+      "text": "They're about logic in general. So remember logic is a language for representing knowledge and being able to reason about it."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 3889,
+      "text": "You can think about it that way. So student Alice Summa Bob knows Alice arithmetic knows Bob arithmetic."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 3926,
+      "text": "You're not getting any more expressive power from the logic, but it's easier to write, right?"
+    }
+  ]
+}

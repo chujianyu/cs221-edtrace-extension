@@ -1,0 +1,5607 @@
+{
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "First order logic represents knowledge using objects, functions, predicates, variables, and quantifiers. Unlike propositional logic, it allows claims about all objects via universal quantification, significantly increasing representational power.",
+      "sources": [
+        "P:c0144,c0145,c0146,c0147",
+        "P:c0694,c0695,c0696,c0697"
+      ],
+      "generator_heading": "First Order Logic Expressivity",
+      "id": "first_order_logic_s00:u7345ee04456b6acb"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Semantics rely on an interpretation function mapping symbols to a domain. Universal quantification (∀) asserts a property holds for all objects, while existential quantification (∃) asserts it holds for at least one object within that domain.",
+      "sources": [
+        "P:c0232,c0233,c0234,c0235",
+        "P:c0476,c0477,c0478,c0479"
+      ],
+      "generator_heading": "Quantifier Semantics",
+      "id": "first_order_logic_s00:u33edf9604116ee84"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Propositional logic fails to represent sentences like 'Alice and Bob both know arithmetic' without creating unique symbols for every combination. First order logic solves this by using variables and quantifiers to generalize over objects.",
+      "sources": [
+        "P:c0144,c0145,c0146,c0147",
+        "P:c0490,c0491,c0492,c0493"
+      ],
+      "generator_heading": "Limitations of Propositional Logic",
+      "id": "first_order_logic_s00:uf0c61450c895cd16"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The code declares sorts, constants, functions, and predicates using Z3 types. For instance, 'Person' is a unary function mapping objects to Booleans, while 'alice' is a constant of sort 'Object', structuring the logical model.",
+      "sources": [
+        "C:1-52"
+      ],
+      "generator_heading": "Z3 Symbol Declaration",
+      "id": "first_order_logic_s00:u6e89108a0c7c2dec"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Reducing first order logic to propositional logic is a 'cop out' feasible only under specific model assumptions. Generally, this reduction is impossible because first order logic's power lies in its ability to reason over infinite domains via quantifiers.",
+      "sources": [
+        "P:c0490,c0491,c0492,c0493",
+        "L:c0489"
+      ],
+      "generator_heading": "Propositionalization Limitation",
+      "id": "first_order_logic_s00:ua0b60ac9e428c5a8"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Logic serves as a language for representing knowledge and reasoning, distinct from propositional logic by introducing terms and quantifiers. This allows expressing complex relationships between objects rather than just truth values of atomic propositions.",
+      "sources": [
+        "P:c0038,c0039,c0040,c0041",
+        "L:c0042"
+      ],
+      "generator_heading": "Logic as Knowledge Representation",
+      "id": "first_order_logic_s00:u225bcf8fd8d3ced4"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "First-order logic introduces terms, functions, predicates, variables, and quantifiers ($\\forall$, $\\exists$) to operate over objects, making it more powerful than propositional logic by representing general rules like $\\forall x. Student(x) \\to Person(x)$.",
+      "sources": [
+        "C:49-119",
+        "P:c0692,c0693,c0694,c0695",
+        "P:c0694,c0695,c0696,c0697"
+      ],
+      "generator_heading": "First-Order Logic Expressivity",
+      "id": "first_order_logic_s01:u602692e530e6788f"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "A first-order logic model consists of a domain (set of objects) and an interpretation function mapping symbols to objects or tuples, unlike propositional models which only assign truth values to atomic formulas.",
+      "sources": [
+        "C:49-119",
+        "P:c0276,c0277,c0278,c0279",
+        "P:c0366,c0367,c0368,c0369"
+      ],
+      "generator_heading": "Model and Interpretation",
+      "id": "first_order_logic_s01:u6e76ae29257cb1ea"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Propositional logic fails to represent generalizations like 'all students know arithmetic' without creating a separate symbol for every individual, making knowledge representation clunky and unscalable compared to first-order logic.",
+      "sources": [
+        "P:c0144,c0145,c0146,c0147",
+        "P:c0186,c0187,c0188,c0189",
+        "P:c0276,c0277,c0278,c0279"
+      ],
+      "generator_heading": "Limitations of Propositional Logic",
+      "id": "first_order_logic_s01:u729e4be0bbaf4eaa"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The `motivating_example()` function constructs a knowledge base by appending formulas like `Student(alice)` and `ForAll([x], Implies(Student(x), Person(x)))` to a list, enabling structured inference over object relationships.",
+      "sources": [
+        "C:49-119",
+        "O:first_order_logic_s01"
+      ],
+      "generator_heading": "Knowledge Base Construction",
+      "id": "first_order_logic_s01:ub0088f02fef77371"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Reducing first-order logic to propositional logic via propositionalization is a 'cop out' that works only under specific model assumptions, failing to capture the general expressivity intended by first-order logic.",
+      "sources": [
+        "C:49-119",
+        "P:c0490,c0491,c0492,c0493",
+        "L:c0489"
+      ],
+      "generator_heading": "Propositionalization Limitation",
+      "id": "first_order_logic_s01:ube8a0f035224c85d"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "The example demonstrates inferring that Alice is a person by applying the universal rule $\\forall x. Student(x) \\to Person(x)$ to the fact `Student(alice)`, showing how quantifiers operate over specific objects in the domain.",
+      "sources": [
+        "C:49-119",
+        "P:c0692,c0693,c0694,c0695"
+      ],
+      "generator_heading": "Inference via Quantifiers",
+      "id": "first_order_logic_s01:u9d0f7b02e1e1cf40"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The ask function determines truth by reducing queries to satisfiability problems using a Z3 solver. It adds the negation of the query to the knowledge base; if unsatisfiable, the query is true. This mechanism avoids explicit derivation rules, relying instead on automated theorem proving to check consistency.",
+      "sources": [
+        "C:116-134",
+        "P:c0038,c0039,c0040,c0041",
+        "L:c0037"
+      ],
+      "generator_heading": "Satisfiability Reduction for Inference",
+      "id": "first_order_logic_s02:uce704551ba405152"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "FOL's ability to quantify over objects provides high expressivity but makes general inference undecidable in the worst case. The ask function relies on a solver (Z3) which may return 'I don't know' if the problem is undecidable or if the solver times out, unlike propositional logic where satisfiability is decidable.",
+      "sources": [
+        "P:c0490,c0491,c0492,c0493",
+        "L:c0037",
+        "C:116-134"
+      ],
+      "generator_heading": "Expressivity vs. Computational Complexity",
+      "id": "first_order_logic_s02:u5fac761d2cbebed8"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The ask function implements inference by creating a Solver instance and adding the knowledge base plus the negated query. If the solver returns 'unsat', the negation is false, implying the query is true. This data structure operation checks logical consistency without manually traversing inference rules.",
+      "sources": [
+        "C:116-134",
+        "O:first_order_logic_s02",
+        "L:c0037"
+      ],
+      "generator_heading": "Solver-Based Query Resolution",
+      "id": "first_order_logic_s02:u1f7a9c1fb40295f9"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Logic defines a knowledge representation language via three components: syntax (valid formulas), semantics (truth in models), and inference rules (derivation). This structure allows rigorous reasoning without language models, providing provable guarantees for inference tasks.",
+      "sources": [
+        "C:131-198",
+        "P:c0040,c0041,c0042,c0043"
+      ],
+      "generator_heading": "Logic Triad",
+      "id": "first_order_logic_s03:uac89f08e6182a44d"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Semantics assigns meaning via models, which are truth-value assignments to symbols. An interpretation function maps formulas to truth values within a model, while the set of models M(f) contains all assignments satisfying formula f.",
+      "sources": [
+        "C:131-198",
+        "P:c0052,c0053,c0054,c0055"
+      ],
+      "generator_heading": "Model-Based Semantics",
+      "id": "first_order_logic_s03:u827663ef226bd565"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Entailment (KB |= f) holds if the model set of the knowledge base equals the model set of the base union the new formula. Code checks this by comparing old_models and new_lists derived from get_models operations.",
+      "sources": [
+        "C:131-198",
+        "P:c0106,c0107,c0108,c0109"
+      ],
+      "generator_heading": "Entailment Check",
+      "id": "first_order_logic_s03:uc44d66f5c82fc01a"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "First-order logic provides provable inference guarantees unlike language models. It represents complex sentences using quantifiers and variables, allowing reasoning over objects and functions without enumerating all possible values.",
+      "sources": [
+        "P:c0034,c0035,c0036,c0037",
+        "P:c0694,c0695,c0696,c0697"
+      ],
+      "generator_heading": "Inference Guarantees",
+      "id": "first_order_logic_s03:ub20ea3808c976520"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Soundness ensures derived formulas are true (syntax implies semantics), while completeness ensures all true formulas are derivable. Ideally, a logic system achieves both to guarantee that KB |- f implies KB |= f.",
+      "sources": [
+        "C:131-198",
+        "P:c0106,c0107,c0108,c0109"
+      ],
+      "generator_heading": "Soundness and Completeness",
+      "id": "first_order_logic_s03:ub0120cad91ed0464"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Syntax defines valid formulas using symbols and connectives, whereas semantics defines their meaning via models. Syntax allows derivation via rules like modus ponens, while semantics determines truth via model satisfaction.",
+      "sources": [
+        "C:131-198",
+        "P:c0042,c0043,c0044,c0045"
+      ],
+      "generator_heading": "Syntax vs Semantics",
+      "id": "first_order_logic_s03:ufbd5d68181c3dcfa"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Model checking requires enumerating all possible truth assignments to determine satisfiability. This approach becomes computationally expensive as the number of symbols grows, limiting scalability for large knowledge bases.",
+      "sources": [
+        "C:131-198",
+        "P:c0096,c0097,c0098,c0099"
+      ],
+      "generator_heading": "Model Enumeration Limitation",
+      "id": "first_order_logic_s03:u3326dd5bdf41b311"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Propositional logic fails to express generalizations like 'All students know arithmetic' because it requires enumerating every object individually, making it clunky and non-expressive for universal claims.",
+      "sources": [
+        "C:195-234",
+        "P:c0168,c0169,c0170,c0171",
+        "P:c0180,c0181,c0182,c0183"
+      ],
+      "generator_heading": "Limitations of Propositional Logic",
+      "id": "first_order_logic_s04:u767b93d12cf6c6b0"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "First-order logic decomposes propositions into internal structures of objects and predicates (e.g., 'Alice', 'Knows', 'Arithmetic'), allowing representation of facts that propositional logic treats as atomic, unstructured units.",
+      "sources": [
+        "C:195-234",
+        "P:c0174,c0175,c0176,c0177"
+      ],
+      "generator_heading": "Objects and Predicates",
+      "id": "first_order_logic_s04:u8097f2347649479d"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The universal quantifier (\\u03b4) and existential quantifier (\\u03b3) operate over variables to make claims about entire domains of objects without enumerating them, functioning like a 'for loop' over the universe of discourse.",
+      "sources": [
+        "C:195-234",
+        "P:c0180,c0181,c0182,c0183",
+        "P:c0232,c0233,c0234,c0235"
+      ],
+      "generator_heading": "Quantifiers and Variables",
+      "id": "first_order_logic_s04:uba53c54d16c0a835"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Introducing first-order logic requires defining valid formulas via syntax, interpreting them via semantics, and deriving new truths via inference rules, creating a structured framework distinct from simple truth-value assignments.",
+      "sources": [
+        "C:195-234",
+        "P:c0186,c0187,c0188,c0189",
+        "P:c0188,c0189,c0190,c0191"
+      ],
+      "generator_heading": "Syntax and Semantics Structure",
+      "id": "first_order_logic_s04:u547f41de063bb5f4"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While first-order logic gains expressivity by handling objects and quantifiers, it introduces significant complexity in inference compared to propositional logic, which lacks these structural capabilities but remains computationally simpler.",
+      "sources": [
+        "C:195-234",
+        "P:c0694,c0695,c0696,c0697"
+      ],
+      "generator_heading": "Expressivity vs. Complexity",
+      "id": "first_order_logic_s04:ua8390a9b08fa6628"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Terms denote objects (constants, variables, functions), while formulas denote truth values (predicates, connectives, quantifiers). This separation allows logic to represent both entities and properties about them.",
+      "sources": [
+        "C:231-290",
+        "P:c0190,c0191,c0192,c0193",
+        "P:c0266,c0267,c0268,c0269"
+      ],
+      "generator_heading": "Terms and Formulas Distinction",
+      "id": "first_order_logic_s05:uc1a0a87b54fbd85b"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Propositional logic fails to generalize over objects. First-order logic introduces variables and quantifiers (ForAll, Exists) to make claims about all or some objects, significantly increasing representational power.",
+      "sources": [
+        "C:231-290",
+        "P:c0694,c0695,c0696,c0697"
+      ],
+      "generator_heading": "Expressivity via Quantification",
+      "id": "first_order_logic_s05:uad5ad9fc39921542"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Syntax defines valid formulas (e.g., 'father(x)' is a term, not a formula), while semantics assigns meaning via models. In propositional logic, models are truth assignments; in first-order, they involve object domains.",
+      "sources": [
+        "C:231-290",
+        "P:c0040,c0041,c0042,c0043",
+        "P:c0276,c0277,c0278,c0279"
+      ],
+      "generator_heading": "Syntax vs. Semantics",
+      "id": "first_order_logic_s05:u4fd39e363d5664dd"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "First-order logic models are more complex than propositional ones because they require defining domains and interpretations for terms, not just truth values. This added structure enables reasoning about objects but increases definition overhead.",
+      "sources": [
+        "C:231-290",
+        "P:c0276,c0277,c0278,c0279",
+        "L:c0275"
+      ],
+      "generator_heading": "Model Complexity",
+      "id": "first_order_logic_s05:ufbdd9c8a65e458b8"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A valid formula combines predicates with terms using connectives or quantifiers. For instance, 'ForAll(x, Student(x) implies Knows(x, arithmetic))' is valid, whereas 'father(x)' is merely a term.",
+      "sources": [
+        "C:231-290",
+        "P:c0266,c0267,c0268,c0269"
+      ],
+      "generator_heading": "Valid Formula Construction",
+      "id": "first_order_logic_s05:u120ae38fac63e48c"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A model represents a possible world. In propositional logic, it assigns truth values to atomic formulas. In first-order logic, this naive approach fails due to infinite terms and synonymy issues.",
+      "sources": [
+        "C:287-341",
+        "P:c0054,c0055,c0056,c0057",
+        "P:c0276,c0277,c0278,c0279"
+      ],
+      "generator_heading": "Model Definition",
+      "id": "first_order_logic_s06:u83bbdb1f4a1469ab"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The mechanism introduces a domain set and an interpretation function mapping symbols (constants, functions, predicates) to objects. This avoids assigning truth values directly to infinite term combinations.",
+      "sources": [
+        "C:287-341",
+        "P:c0476,c0477,c0478,c0479"
+      ],
+      "generator_heading": "Interpretation Function",
+      "id": "first_order_logic_s06:uee365a7d85bb13e4"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Naive models fail because functions create infinite atomic formulas (e.g., father(father(x))). A single model cannot assign truth values to an infinite set, necessitating a structural shift.",
+      "sources": [
+        "C:287-341",
+        "P:c0296,c0297,c0298,c0299"
+      ],
+      "generator_heading": "Infinite Terms Problem",
+      "id": "first_order_logic_s06:u328f87c73819c75e"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Different syntax terms may refer to the same object (e.g., father(alice) == bob). Naive models treat them independently, failing to capture identity within the world state.",
+      "sources": [
+        "C:287-341",
+        "L:c0300"
+      ],
+      "generator_heading": "Term Synonymy Problem",
+      "id": "first_order_logic_s06:u4fa6fbefe1407fe7"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The code defines a domain list and a constants dictionary mapping symbols to objects. This data structure implements the indirection layer required to resolve terms to unique domain objects.",
+      "sources": [
+        "C:287-341",
+        "L:c0480"
+      ],
+      "generator_heading": "Domain Mapping",
+      "id": "first_order_logic_s06:u3b14dec47a4352cd"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "The concept generalizes propositional semantics where a model is a truth assignment. First-order logic extends this by adding a domain and interpretation function to handle quantifiers and functions.",
+      "sources": [
+        "C:287-341",
+        "P:c0288,c0289,c0290,c0291"
+      ],
+      "generator_heading": "Propositional Generalization",
+      "id": "first_order_logic_s06:u9fc053e60a44d12d"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While the interpretation function handles infinite term generation, it requires managing a domain and recursive mappings. This adds structural complexity compared to simple truth-value assignments.",
+      "sources": [
+        "C:287-341",
+        "P:c0296,c0297,c0298,c0299"
+      ],
+      "generator_heading": "Complexity vs. Expressiveness",
+      "id": "first_order_logic_s06:u171836ee3bfda216"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A First Order Logic model consists of a domain set and an interpretation function mapping symbols to objects. This structure defines semantics by assigning concrete meanings to abstract logical symbols within a specific context.",
+      "sources": [
+        "C:336-386",
+        "P:c0364,c0365,c0366,c0367",
+        "P:c0476,c0477,c0478,c0479"
+      ],
+      "generator_heading": "Model Structure",
+      "id": "first_order_logic_s07:u81d9c3d668d910d9"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The interpretation function I(f, w) maps a formula f and model w to a truth value recursively. It breaks formulas into primitive symbols, interprets them against the domain, and builds up the final truth value step-by-step.",
+      "sources": [
+        "C:336-386",
+        "P:c0400,c0401,c0402,c0403",
+        "P:c0478,c0479,c0480,c0481"
+      ],
+      "generator_heading": "Recursive Interpretation",
+      "id": "first_order_logic_s07:ubdcc367116f09a67"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The code defines constants, functions, and predicates as dictionaries mapping names to domain objects. This data structure implements the interpretation function by explicitly storing the semantic assignment for every primitive symbol.",
+      "sources": [
+        "C:336-386",
+        "P:c0312,c0313,c0314,c0315",
+        "L:c0316"
+      ],
+      "generator_heading": "Symbol Mapping",
+      "id": "first_order_logic_s07:u8d7ce85c9d661a4f"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "First order logic extends propositional logic by introducing quantifiers and variable binding. While propositional logic handles fixed truth values, FOL allows claims about all objects in a domain via universal quantification.",
+      "sources": [
+        "C:336-386",
+        "P:c0400,c0401,c0402,c0403",
+        "P:c0696,c0697,c0698"
+      ],
+      "generator_heading": "Propositional Extension",
+      "id": "first_order_logic_s07:u2dfeae19c0d39c85"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Defining semantics via interpretation allows precise meaning but results in a huge set of possible models. The combinatorial explosion of domain and interpretation combinations makes exhaustive model checking computationally intractable.",
+      "sources": [
+        "C:336-386",
+        "P:c0480,c0481,c0482,c0483"
+      ],
+      "generator_heading": "Model Complexity",
+      "id": "first_order_logic_s07:u44770b0b6effc7c2"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Evaluating 'father of Alice' requires mapping the constant 'Alice' to object 'o1' and the function 'father' to a mapping where 'o1' yields 'o2'. The result is 'o2', demonstrating how terms resolve to domain objects.",
+      "sources": [
+        "C:336-386",
+        "P:c0320,c0321,c0322,c0323",
+        "L:c0319"
+      ],
+      "generator_heading": "Term Evaluation",
+      "id": "first_order_logic_s07:ucaf1e67dbc7a063e"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A model combines a domain of objects with an interpretation mapping symbols to them. This structure defines semantics by recursively assigning constants, functions, and predicates to domain elements or tuples.",
+      "sources": [
+        "C:383-401",
+        "P:c0366,c0367,c0368,c0369",
+        "P:c0476,c0477,c0478,c0479"
+      ],
+      "generator_heading": "FirstOrderLogicModel",
+      "id": "first_order_logic_s08:u972194a5a732664d"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The Interpretation class uses three dictionaries to map symbols: constants to strings, functions to argument-to-result maps, and predicates to argument-to-boolean maps. This structure enables recursive formula evaluation.",
+      "sources": [
+        "C:383-401",
+        "O:first_order_logic_s08"
+      ],
+      "generator_heading": "Interpretation Data Structure",
+      "id": "first_order_logic_s08:u54a54b8d1fbb6972"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The interpret_formula function takes a formula, a model, and a substitution dictionary. It breaks the formula into pieces, interprets each component against the model, and builds up the final truth value.",
+      "sources": [
+        "C:383-401",
+        "L:c0480"
+      ],
+      "generator_heading": "Formula Interpretation Function",
+      "id": "first_order_logic_s08:u806957d01b861e98"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "While a model includes the domain, the interpretation specifically maps symbols to objects within that domain. The lecture distinguishes the full model structure from the specific interpretation function.",
+      "sources": [
+        "P:c0366,c0367,c0368,c0369",
+        "L:c0365",
+        "L:c0370"
+      ],
+      "generator_heading": "Model vs. Interpretation",
+      "id": "first_order_logic_s08:ucf229d7d4ad35daa"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Using frozen=True on dataclasses ensures the model and interpretation remain immutable during evaluation. This guarantees that the semantic mapping does not change while computing formula truth values.",
+      "sources": [
+        "C:383-401",
+        "O:first_order_logic_s08"
+      ],
+      "generator_heading": "Frozen Dataclass Invariant",
+      "id": "first_order_logic_s08:u611b9951b0e7d59e"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The interpretation function recursively evaluates formulas against a model and substitution, returning a boolean. It maps logical symbols to domain objects and predicates, handling quantifiers, connectives, and terms without built-in common sense.",
+      "sources": [
+        "C:398-469",
+        "P:c0398,c0399,c0400,c0401",
+        "P:c0476,c0477,c0478,c0479"
+      ],
+      "generator_heading": "Interpretation Function",
+      "id": "first_order_logic_s09:udb47c33d8ef9a18e"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The algorithm inspects the top-level structure of a formula to determine its type (quantifier, connective, or atom). It then recurses on sub-formulas or arguments, accumulating results via logical operators like AND, OR, or IMPLIES.",
+      "sources": [
+        "C:398-469",
+        "P:c0402,c0403,c0404,c0405",
+        "P:c0404,c0405,c0406,c0407",
+        "L:c0480"
+      ],
+      "generator_heading": "Recursive Descent Evaluation",
+      "id": "first_order_logic_s09:u25880885d7c1602c"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Universal quantifiers iterate over the entire domain, requiring the body to be true for all objects. Existential quantifiers iterate until the body is true for at least one object, using short-circuit logic to optimize the search.",
+      "sources": [
+        "C:398-469",
+        "P:c0410,c0411,c0412,c0413",
+        "P:c0464,c0465,c0466,c0467"
+      ],
+      "generator_heading": "Quantifier Binding Loop",
+      "id": "first_order_logic_s09:u11853719e54a0fce"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The implementation asserts that quantifiers bind exactly one variable. This simplifies the substitution dictionary but prevents handling nested quantifiers or multiple variables within a single scope, limiting expressiveness for complex formulas.",
+      "sources": [
+        "C:398-469",
+        "P:c0466,c0467,c0468,c0469"
+      ],
+      "generator_heading": "Single Variable Restriction",
+      "id": "first_order_logic_s09:u408196d65a82ea9c"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike propositional logic, first-order logic interprets formulas against a model containing a domain and symbol mappings. It distinguishes between constants, functions, and predicates, allowing reasoning about objects and their relationships rather than just truth values.",
+      "sources": [
+        "P:c0000,c0001,c0002,c0003",
+        "P:c0398,c0399,c0400,c0401",
+        "P:c0476,c0477,c0478,c0479"
+      ],
+      "generator_heading": "First Order vs. Propositional Logic",
+      "id": "first_order_logic_s09:u5f90fc369c588805"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "For a unary predicate like Student(alice), the system retrieves the predicate's mapping from the model and checks if the interpreted term 'alice' exists in that set. Binary predicates similarly check tuple membership in the predicate's mapping.",
+      "sources": [
+        "C:398-469"
+      ],
+      "generator_heading": "Predicate Evaluation",
+      "id": "first_order_logic_s09:u35ce609bfcc3a486"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The interpret_term function recursively evaluates terms using a model and substitution. It maps variables to strings, constants to model values, and function applications to computed results, enabling semantic evaluation of FOL expressions.",
+      "sources": [
+        "C:466-527"
+      ],
+      "generator_heading": "Term Interpretation",
+      "id": "first_order_logic_s10:u16705e9f81f4cd3c"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Propositionalization reduces FOL to propositional logic by instantiating quantifiers over a finite domain. It replaces variables with specific constants (e.g., StudentAlice) and quantified formulas with conjunctions or disjunctions of ground atoms.",
+      "sources": [
+        "C:466-527",
+        "P:c0486,c0487,c0488,c0489"
+      ],
+      "generator_heading": "Propositionalization",
+      "id": "first_order_logic_s10:uf1a1960998738b42"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Direct model enumeration in FOL is computationally infeasible due to vast configuration spaces. Propositionalization offers a workaround by converting the problem into propositional logic, allowing the use of established techniques like model checking or resolution.",
+      "sources": [
+        "P:c0482,c0483,c0484,c0485",
+        "P:c0488,c0489,c0490,c0491"
+      ],
+      "generator_heading": "Inference via Reduction",
+      "id": "first_order_logic_s10:ue1b9c9c4d8bc3c05"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Propositionalization requires unique names and domain closure assumptions. Without these, constants might map to unknown objects or multiple constants to one object, breaking the reduction to a finite set of propositional variables.",
+      "sources": [
+        "C:466-527",
+        "P:c0496,c0497,c0498,c0499"
+      ],
+      "generator_heading": "Domain Closure Assumption",
+      "id": "first_order_logic_s10:ud5202e7b59fbf254"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Under domain closure, FOL acts as syntactic sugar for propositional logic, offering identical expressivity but improved readability. However, FOL remains strictly more powerful generally by supporting quantification over infinite domains.",
+      "sources": [
+        "C:466-527",
+        "P:c0502,c0503,c0504,c0505"
+      ],
+      "generator_heading": "FOL vs. Propositional Logic",
+      "id": "first_order_logic_s10:u738a30286dcc9f45"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A KB with 'ForAll x, Student(x) implies Knows(x, arithmetic)' becomes a conjunction of implications for each known student. The existential claim 'Exists x, Student(x) and Knows(x, arithmetic)' becomes a disjunction of conjunctions for those students.",
+      "sources": [
+        "C:466-527",
+        "P:c0490,c0491,c0492,c0493"
+      ],
+      "generator_heading": "Knowledge Base Instantiation",
+      "id": "first_order_logic_s10:u06c264b9d6aba3d2"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A definite clause is a universal formula: ∀x₁...xₙ. (a₁ ∧ ... ∧ aₖ) → b, where antecedents and consequent are atomic. It structures rules for modus ponens inference in first-order logic.",
+      "sources": [
+        "C:524-578",
+        "P:c0518,c0519,c0520,c0521",
+        "P:c0524,c0525,c0526,c0527"
+      ],
+      "generator_heading": "Definite Clause",
+      "id": "first_order_logic_s11:u371b7768c28ce562"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The rule matches atomic premises in the KB against the antecedent of a definite clause to derive the consequent. It requires exact formula matching before applying the implication to generate new knowledge.",
+      "sources": [
+        "C:524-578",
+        "P:c0532,c0533,c0534,c0535"
+      ],
+      "generator_heading": "Modus Ponens Inference",
+      "id": "first_order_logic_s11:u08c8abd40abf41e7"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Exact matching fails when variables differ from constants. Substitution and unification replace variables with specific terms to align premises with definite clause antecedents, enabling the inference rule to fire.",
+      "sources": [
+        "C:524-578",
+        "P:c0634,c0635,c0636,c0637"
+      ],
+      "generator_heading": "Substitution and Unification",
+      "id": "first_order_logic_s11:u36370ad306d73f78"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "First-order logic introduces quantifiers, creating variables that do not match constants directly. This design solves the problem of applying rules to specific instances within a knowledge base containing universal statements.",
+      "sources": [
+        "C:524-578",
+        "L:c0233"
+      ],
+      "generator_heading": "Handling Variables",
+      "id": "first_order_logic_s11:ud11ded4fd6203f2c"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Modus ponens cannot infer conclusions from disjunctions or incomplete information. For instance, it fails if premises involve 'or' conditions, requiring more complex resolution rules to achieve completeness.",
+      "sources": [
+        "C:524-578",
+        "P:c0634,c0635,c0636,c0637",
+        "L:c0633"
+      ],
+      "generator_heading": "Modus Ponens Limitation",
+      "id": "first_order_logic_s11:ub5357c54e1a9c0cd"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "The rule ∀x,y,z. (Takes(x,y) ∧ Covers(y,z)) → Knows(x,z) allows deriving Knows(alice, logic) if Takes(alice, cs221) and Covers(cs221, logic) are present, provided variables are unified with constants.",
+      "sources": [
+        "C:524-578",
+        "P:c0524,c0525,c0526,c0527"
+      ],
+      "generator_heading": "Takes and Covers Rule",
+      "id": "first_order_logic_s11:u4e301046eef61274"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Modus ponens applies to definite clauses using substitution. Unification finds a mapping (theta) making premises match the rule antecedent, enabling inference on atomic formulas without disjunctions.",
+      "sources": [
+        "C:573-622",
+        "L:c0300"
+      ],
+      "generator_heading": "Modus Ponens with Unification",
+      "id": "first_order_logic_s12:u26bac5df04509d4a"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The unify function searches for a substitution theta that equates two terms. It binds variables to constants or other variables, enabling the substitution of terms in consequents like Knows(x, z).",
+      "sources": [
+        "C:573-622",
+        "L:c0300"
+      ],
+      "generator_heading": "Unification Algorithm",
+      "id": "first_order_logic_s12:u55ef546ec597ba75"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Without functions, complexity is bounded by constants. With functions like father(x), term depth is unbounded, creating an infinite number of possible atomic formulas and inference steps.",
+      "sources": [
+        "C:573-622",
+        "P:c0296,c0297,c0298,c0299",
+        "P:c0624,c0625,c0626,c0627"
+      ],
+      "generator_heading": "Function-Induced Complexity",
+      "id": "first_order_logic_s12:u0cee9f9eefbc140b"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Propositionalization reduces FOL to propositional logic by eliminating variables. This is a 'cop out' because it loses the expressivity of quantifiers and functions inherent to FOL.",
+      "sources": [
+        "P:c0486,c0487,c0488,c0489",
+        "P:c0490,c0491,c0492,c0493"
+      ],
+      "generator_heading": "Propositionalization Limitation",
+      "id": "first_order_logic_s12:u7c67d928d0166d18"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Modus ponens is sound but not complete. It cannot derive conclusions from disjunctions (e.g., Rain v Snow), requiring the resolution rule to handle non-definite clauses.",
+      "sources": [
+        "C:573-622",
+        "L:c0037"
+      ],
+      "generator_heading": "Soundness vs. Completeness",
+      "id": "first_order_logic_s12:u359d6e3f7482a1c2"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Functions generate infinite terms: Knows(alice, logic), Knows(father(alice), logic), etc. This demonstrates why function-free complexity bounds fail when recursive predicates exist.",
+      "sources": [
+        "C:573-622",
+        "L:c0295"
+      ],
+      "generator_heading": "Recursive Term Expansion",
+      "id": "first_order_logic_s12:uc3eeb41acf396913"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Substitution performs a search-and-replace operation on variables within a logical formula using a provided mapping. It transforms terms like Knows(x, y) into Knows(alice, cs221) by replacing variables with specific constants or other terms.",
+      "sources": [
+        "C:619-678",
+        "P:c0570,c0571,c0572,c0573",
+        "P:c0586,c0587,c0588,c0589"
+      ],
+      "generator_heading": "Substitution",
+      "id": "first_order_logic_s13:u3c2e1dc1fdbaefb1"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The substitute function recursively traverses formula arguments. If a formula is directly in the substitution map, it returns the mapped term; otherwise, it recursively substitutes arguments before reconstructing the formula using the original declaration.",
+      "sources": [
+        "C:619-678",
+        "P:c0574,c0575,c0576,c0577"
+      ],
+      "generator_heading": "Recursive Substitution",
+      "id": "first_order_logic_s13:u4fd362a0cd1522b7"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Unification seeks a substitution that makes two distinct terms or formulas identical. It acts as a pattern-matching game, determining if variables can be bound to constants or other variables to satisfy equality constraints.",
+      "sources": [
+        "C:619-678",
+        "P:c0586,c0587,c0588,c0589",
+        "P:c0588,c0589,c0590,c0591"
+      ],
+      "generator_heading": "Unification",
+      "id": "first_order_logic_s13:u9b22345ec678574c"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The unify function recursively compares arguments of formulas. If terms are variables, it binds them to the other term; if they are compound terms, it checks declarations and recursively unifies corresponding arguments, returning None if any step fails.",
+      "sources": [
+        "C:619-678",
+        "P:c0596,c0597,c0598,c0599"
+      ],
+      "generator_heading": "Recursive Unification",
+      "id": "first_order_logic_s13:u4c158520825dab5f"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Unification treats logical rules as templates. It solves the problem of instantiating general rules for specific cases by finding the precise variable bindings required to make the rule's structure match the current query.",
+      "sources": [
+        "L:c0615",
+        "L:c0620"
+      ],
+      "generator_heading": "Template Matching",
+      "id": "first_order_logic_s13:udbd04b5de81d2275"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The system relies on hardcoded variable names like 'x', 'y', 'z' to distinguish them from constants. This creates a limitation where the algorithm cannot automatically differentiate between a variable and a constant based solely on structure.",
+      "sources": [
+        "C:619-678",
+        "O:first_order_logic_s13"
+      ],
+      "generator_heading": "Variable Identification",
+      "id": "first_order_logic_s13:ud95bd1c0654dfb8d"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Attempting to unify Knows(alice, y) with Knows(bob, z) fails because the first arguments (alice and bob) are distinct constants. The algorithm correctly returns None when structural equality cannot be achieved through variable binding.",
+      "sources": [
+        "C:619-678",
+        "P:c0590,c0591,c0592,c0593"
+      ],
+      "generator_heading": "Failed Unification",
+      "id": "first_order_logic_s13:u6958ccf98fdbc571"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "First-order logic encodes natural language by using predicates for properties and quantifiers for scope. It represents facts like 'Alice knows arithmetic' as Knows(alice, arithmetic) or 'All students know arithmetic' as ∀x. Student(x) → Knows(x, arithmetic).",
+      "sources": [
+        "C:675-722",
+        "P:c0144,c0145,c0146,c0147",
+        "P:c0646,c0647,c0648,c0649"
+      ],
+      "generator_heading": "First-Order Logic Encoding",
+      "id": "first_order_logic_s14:ua652fc6b1504f030"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Universal quantification (∀) pairs with implication (→) to assert properties for a subset, while existential quantification (∃) pairs with conjunction (∧) to assert existence. Incorrect pairing, like ∀x. Student(x) ∧ Knows(x, arithmetic), claims every object is a student.",
+      "sources": [
+        "C:675-722",
+        "P:c0232,c0233,c0234,c0235"
+      ],
+      "generator_heading": "Quantifier Pairing Rules",
+      "id": "first_order_logic_s14:ua1ba181c5a516671"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Propositional logic fails to capture relationships between objects like 'all students' or 'some course'. First-order logic introduces variables and quantifiers to operate over objects, providing the expressivity needed to model complex natural language sentences.",
+      "sources": [
+        "P:c0144,c0145,c0146,c0147",
+        "P:c0692,c0693,c0694,c0695",
+        "P:c0694,c0695,c0696,c0697"
+      ],
+      "generator_heading": "Expressivity Over Propositional Logic",
+      "id": "first_order_logic_s14:ueaabb1412a9e19da"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "In finite domains, first-order logic acts as syntactic sugar for propositional logic. While it offers a more natural representation for objects, it does not inherently provide more expressive power than propositional logic for fixed, bounded sets of entities.",
+      "sources": [
+        "P:c0502,c0503,c0504,c0505",
+        "L:c0506"
+      ],
+      "generator_heading": "Syntactic Sugar for Propositional Logic",
+      "id": "first_order_logic_s14:u44efd5f69871dbe1"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The natural_language_to_first_order_logic function constructs formulas by combining atomic predicates with logical connectives. It uses And for conjunctions, Implies for conditionals, and ForAll/Exists to bind variables, translating English sentences into executable logical structures.",
+      "sources": [
+        "C:675-722",
+        "P:c0642,c0643,c0644,c0645",
+        "P:c0644,c0645,c0646,c0647"
+      ],
+      "generator_heading": "Natural Language Translation Function",
+      "id": "first_order_logic_s14:u94c93c56f0b8306f"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Misplacing quantifiers or connectives changes the meaning entirely. For instance, ∃x. Student(x) → Knows(x, arithmetic) implies 'some object is either not a student or knows arithmetic,' which is logically distinct from 'some student knows arithmetic.'",
+      "sources": [
+        "C:675-722",
+        "P:c0232,c0233,c0234,c0235"
+      ],
+      "generator_heading": "Complexity of Quantifier Scope",
+      "id": "first_order_logic_s14:ue92ead12c4ddd265"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "The conjecture 'Every even integer greater than 2 is the sum of two primes' is encoded using nested quantifiers: ∀x. Even(x) ∧ GreaterThan(x, two) → ∃y, z. Prime(y) ∧ Prime(z) ∧ add(y, z) == x.",
+      "sources": [
+        "C:675-722",
+        "P:c0690,c0691,c0692,c0693"
+      ],
+      "generator_heading": "Goldbach's Conjecture Encoding",
+      "id": "first_order_logic_s14:ufa93afaa93b99530"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The model graph maps domain objects to nodes, constants to green labels, unary predicates to red labels, and binary relations to red edges. This structure visually encodes the interpretation of quantifiers and predicates defined in lecture sources.",
+      "sources": [
+        "C:718-769",
+        "P:c0232,c0233,c0234,c0235"
+      ],
+      "generator_heading": "First-Order Logic Model Visualization",
+      "id": "first_order_logic_s15:udc4562278ff2b4cb"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The add_label function appends node dictionaries to a list, assigning unique IDs and coordinates. It calculates positions relative to object centers, alternating sides for constants to prevent overlap while maintaining spatial clarity.",
+      "sources": [
+        "C:718-769"
+      ],
+      "generator_heading": "Symbol Labeling Algorithm",
+      "id": "first_order_logic_s15:ue1996579beb20fe3"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The code iterates through binary predicate tables, appending edge dictionaries only when arguments form a tuple of length two. This ensures only valid binary relations are represented as directed edges in the final graph structure.",
+      "sources": [
+        "C:718-769"
+      ],
+      "generator_heading": "Predicate Edge Construction",
+      "id": "first_order_logic_s15:u9b697cf018c24209"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The visualization uses fixed geometric spacing based on object enumeration. This approach assumes a static domain size, potentially causing layout distortion if the model's interpretation changes dynamically during execution.",
+      "sources": [
+        "C:718-769"
+      ],
+      "generator_heading": "Visual Representation Limitation",
+      "id": "first_order_logic_s15:u41b5cfc446e3843b"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Logic serves as a language for representing knowledge and reasoning. First-order logic extends propositional logic by introducing variables and quantifiers, enabling the representation of complex relationships beyond simple atomic facts.",
+      "sources": [
+        "P:c0038,c0039,c0040,c0041",
+        "P:c0232,c0233,c0234,c0235",
+        "L:c0042"
+      ],
+      "generator_heading": "Knowledge Representation Need",
+      "id": "first_order_logic_s15:u86f9390cb4f33a5e"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike propositional logic, first-order logic incorporates variables and quantifiers to express universal and existential statements. This distinction allows for more expressive inference capabilities regarding domain-wide properties.",
+      "sources": [
+        "P:c0038,c0039,c0040,c0041",
+        "P:c0232,c0233,c0234,c0235"
+      ],
+      "generator_heading": "Propositional vs. First-Order Logic",
+      "id": "first_order_logic_s15:ue0cc903f8a938408"
+    }
+  ],
+  "lines": {
+    "first_order_logic.py:1": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:2": {
+      "unit_ids": [
+        "first_order_logic_s00:uf0c61450c895cd16",
+        "first_order_logic_s00:ua0b60ac9e428c5a8",
+        "first_order_logic_s00:u7345ee04456b6acb"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:3": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:4": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:5": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:7": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": true
+    },
+    "first_order_logic.py:8": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:9": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": true
+    },
+    "first_order_logic.py:11": {
+      "unit_ids": [
+        "first_order_logic_s00:u225bcf8fd8d3ced4"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:12": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:14": {
+      "unit_ids": [
+        "first_order_logic_s00:uf0c61450c895cd16"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:15": {
+      "unit_ids": [
+        "first_order_logic_s00:uf0c61450c895cd16"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:16": {
+      "unit_ids": [
+        "first_order_logic_s00:uf0c61450c895cd16"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:17": {
+      "unit_ids": [
+        "first_order_logic_s00:uf0c61450c895cd16"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:18": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:19": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:20": {
+      "unit_ids": [
+        "first_order_logic_s00:ua0b60ac9e428c5a8",
+        "first_order_logic_s00:u7345ee04456b6acb",
+        "first_order_logic_s00:u225bcf8fd8d3ced4"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:21": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:23": {
+      "unit_ids": [
+        "first_order_logic_s00:uf0c61450c895cd16",
+        "first_order_logic_s00:u7345ee04456b6acb"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:24": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:25": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:26": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:28": {
+      "unit_ids": [
+        "first_order_logic_s00:u7345ee04456b6acb"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:29": {
+      "unit_ids": [
+        "first_order_logic_s00:u33edf9604116ee84"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:30": {
+      "unit_ids": [
+        "first_order_logic_s00:u33edf9604116ee84"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:32": {
+      "unit_ids": [
+        "first_order_logic_s00:u7345ee04456b6acb"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:33": {
+      "unit_ids": [
+        "first_order_logic_s00:u6e89108a0c7c2dec"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:34": {
+      "unit_ids": [
+        "first_order_logic_s00:u6e89108a0c7c2dec"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:35": {
+      "unit_ids": [
+        "first_order_logic_s00:u6e89108a0c7c2dec",
+        "first_order_logic_s00:u33edf9604116ee84"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:36": {
+      "unit_ids": [
+        "first_order_logic_s00:u6e89108a0c7c2dec",
+        "first_order_logic_s00:u33edf9604116ee84"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:37": {
+      "unit_ids": [
+        "first_order_logic_s00:u6e89108a0c7c2dec",
+        "first_order_logic_s00:u33edf9604116ee84"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:38": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:39": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:40": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:41": {
+      "unit_ids": [
+        "first_order_logic_s00:u6e89108a0c7c2dec",
+        "first_order_logic_s00:u33edf9604116ee84"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:42": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:43": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:44": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:45": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:46": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:47": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": true
+    },
+    "first_order_logic.py:48": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": true
+    },
+    "first_order_logic.py:49": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s00",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:52": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": true
+    },
+    "first_order_logic.py:53": {
+      "unit_ids": [
+        "first_order_logic_s01:ube8a0f035224c85d",
+        "first_order_logic_s01:u729e4be0bbaf4eaa",
+        "first_order_logic_s01:u6e76ae29257cb1ea"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:55": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:56": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:57": {
+      "unit_ids": [
+        "first_order_logic_s01:u729e4be0bbaf4eaa",
+        "first_order_logic_s01:ube8a0f035224c85d",
+        "first_order_logic_s01:u6e76ae29257cb1ea"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:58": {
+      "unit_ids": [
+        "first_order_logic_s01:u729e4be0bbaf4eaa",
+        "first_order_logic_s01:ube8a0f035224c85d"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:60": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": true
+    },
+    "first_order_logic.py:61": {
+      "unit_ids": [
+        "first_order_logic_s01:u602692e530e6788f",
+        "first_order_logic_s01:ube8a0f035224c85d",
+        "first_order_logic_s01:u729e4be0bbaf4eaa"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:62": {
+      "unit_ids": [
+        "first_order_logic_s01:u602692e530e6788f",
+        "first_order_logic_s01:u6e76ae29257cb1ea"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:63": {
+      "unit_ids": [
+        "first_order_logic_s01:u602692e530e6788f",
+        "first_order_logic_s01:u9d0f7b02e1e1cf40",
+        "first_order_logic_s01:u6e76ae29257cb1ea"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:64": {
+      "unit_ids": [
+        "first_order_logic_s01:u6e76ae29257cb1ea"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:65": {
+      "unit_ids": [
+        "first_order_logic_s01:ube8a0f035224c85d",
+        "first_order_logic_s01:u602692e530e6788f",
+        "first_order_logic_s01:u6e76ae29257cb1ea"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:66": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:67": {
+      "unit_ids": [
+        "first_order_logic_s01:u729e4be0bbaf4eaa"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:70": {
+      "unit_ids": [
+        "first_order_logic_s01:ub0088f02fef77371"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:71": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:73": {
+      "unit_ids": [
+        "first_order_logic_s01:ub0088f02fef77371",
+        "first_order_logic_s01:u9d0f7b02e1e1cf40"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:74": {
+      "unit_ids": [
+        "first_order_logic_s01:ub0088f02fef77371",
+        "first_order_logic_s01:u9d0f7b02e1e1cf40"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:75": {
+      "unit_ids": [
+        "first_order_logic_s01:ub0088f02fef77371",
+        "first_order_logic_s01:u9d0f7b02e1e1cf40"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:77": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:78": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:79": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:81": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:82": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:83": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:85": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:86": {
+      "unit_ids": [
+        "first_order_logic_s01:u9d0f7b02e1e1cf40",
+        "first_order_logic_s01:ub0088f02fef77371",
+        "first_order_logic_s01:u602692e530e6788f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:87": {
+      "unit_ids": [
+        "first_order_logic_s01:ub0088f02fef77371",
+        "first_order_logic_s01:u9d0f7b02e1e1cf40",
+        "first_order_logic_s01:u602692e530e6788f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:89": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:90": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:91": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:93": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:94": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:95": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:97": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:98": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:100": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:101": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:102": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:104": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:105": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:107": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:108": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:109": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:111": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:112": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:114": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:115": {
+      "unit_ids": [
+        "first_order_logic_s01:u729e4be0bbaf4eaa"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:116": {
+      "unit_ids": [
+        "first_order_logic_s01:ube8a0f035224c85d"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s01",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:119": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s02",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:120": {
+      "unit_ids": [
+        "first_order_logic_s02:u5fac761d2cbebed8",
+        "first_order_logic_s02:uce704551ba405152"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s02",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:121": {
+      "unit_ids": [
+        "first_order_logic_s02:u5fac761d2cbebed8",
+        "first_order_logic_s02:u1f7a9c1fb40295f9",
+        "first_order_logic_s02:uce704551ba405152"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s02",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:122": {
+      "unit_ids": [
+        "first_order_logic_s02:u5fac761d2cbebed8",
+        "first_order_logic_s02:u1f7a9c1fb40295f9",
+        "first_order_logic_s02:uce704551ba405152"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s02",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:123": {
+      "unit_ids": [
+        "first_order_logic_s02:u1f7a9c1fb40295f9",
+        "first_order_logic_s02:uce704551ba405152"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s02",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:124": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s02",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:126": {
+      "unit_ids": [
+        "first_order_logic_s02:u5fac761d2cbebed8",
+        "first_order_logic_s02:u1f7a9c1fb40295f9",
+        "first_order_logic_s02:uce704551ba405152"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s02",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:127": {
+      "unit_ids": [
+        "first_order_logic_s02:u5fac761d2cbebed8",
+        "first_order_logic_s02:u1f7a9c1fb40295f9"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s02",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:128": {
+      "unit_ids": [
+        "first_order_logic_s02:u1f7a9c1fb40295f9",
+        "first_order_logic_s02:uce704551ba405152"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s02",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:129": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s02",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:131": {
+      "unit_ids": [
+        "first_order_logic_s02:u5fac761d2cbebed8"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s02",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:134": {
+      "unit_ids": [
+        "first_order_logic_s03:ub20ea3808c976520"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:135": {
+      "unit_ids": [
+        "first_order_logic_s03:uac89f08e6182a44d",
+        "first_order_logic_s03:ub20ea3808c976520"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:137": {
+      "unit_ids": [
+        "first_order_logic_s03:uac89f08e6182a44d",
+        "first_order_logic_s03:ufbd5d68181c3dcfa",
+        "first_order_logic_s03:ub20ea3808c976520"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:138": {
+      "unit_ids": [
+        "first_order_logic_s03:ufbd5d68181c3dcfa",
+        "first_order_logic_s03:uac89f08e6182a44d"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:140": {
+      "unit_ids": [
+        "first_order_logic_s03:ufbd5d68181c3dcfa",
+        "first_order_logic_s03:uac89f08e6182a44d"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:141": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:142": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:143": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:144": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:145": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:146": {
+      "unit_ids": [
+        "first_order_logic_s03:ufbd5d68181c3dcfa"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:147": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:148": {
+      "unit_ids": [
+        "first_order_logic_s03:u3326dd5bdf41b311"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:150": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:151": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:152": {
+      "unit_ids": [
+        "first_order_logic_s03:u827663ef226bd565",
+        "first_order_logic_s03:u3326dd5bdf41b311",
+        "first_order_logic_s03:ub20ea3808c976520"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:153": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:154": {
+      "unit_ids": [
+        "first_order_logic_s03:u827663ef226bd565",
+        "first_order_logic_s03:u3326dd5bdf41b311"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:155": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:156": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:157": {
+      "unit_ids": [
+        "first_order_logic_s03:u827663ef226bd565"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:158": {
+      "unit_ids": [
+        "first_order_logic_s03:u827663ef226bd565",
+        "first_order_logic_s03:uac89f08e6182a44d",
+        "first_order_logic_s03:ub20ea3808c976520"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:160": {
+      "unit_ids": [
+        "first_order_logic_s03:uc44d66f5c82fc01a"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:161": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:162": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:163": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:164": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:165": {
+      "unit_ids": [
+        "first_order_logic_s03:uc44d66f5c82fc01a",
+        "first_order_logic_s03:u827663ef226bd565"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:166": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:167": {
+      "unit_ids": [
+        "first_order_logic_s03:uc44d66f5c82fc01a",
+        "first_order_logic_s03:u827663ef226bd565"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:168": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:169": {
+      "unit_ids": [
+        "first_order_logic_s03:uc44d66f5c82fc01a",
+        "first_order_logic_s03:uac89f08e6182a44d",
+        "first_order_logic_s03:ub20ea3808c976520"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:170": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:171": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:172": {
+      "unit_ids": [
+        "first_order_logic_s03:uc44d66f5c82fc01a"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:173": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:174": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:175": {
+      "unit_ids": [
+        "first_order_logic_s03:uc44d66f5c82fc01a"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:176": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:178": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:179": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:180": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:182": {
+      "unit_ids": [
+        "first_order_logic_s03:u3326dd5bdf41b311"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:183": {
+      "unit_ids": [
+        "first_order_logic_s03:u3326dd5bdf41b311"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:184": {
+      "unit_ids": [
+        "first_order_logic_s03:u3326dd5bdf41b311"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:186": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:187": {
+      "unit_ids": [
+        "first_order_logic_s03:ufbd5d68181c3dcfa"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:188": {
+      "unit_ids": [
+        "first_order_logic_s03:ufbd5d68181c3dcfa"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:189": {
+      "unit_ids": [
+        "first_order_logic_s03:ub0120cad91ed0464"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:190": {
+      "unit_ids": [
+        "first_order_logic_s03:ub0120cad91ed0464"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:192": {
+      "unit_ids": [
+        "first_order_logic_s03:ub0120cad91ed0464"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:193": {
+      "unit_ids": [
+        "first_order_logic_s03:ub0120cad91ed0464"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:194": {
+      "unit_ids": [
+        "first_order_logic_s03:ub0120cad91ed0464"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:195": {
+      "unit_ids": [
+        "first_order_logic_s03:ub0120cad91ed0464"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s03",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:198": {
+      "unit_ids": [
+        "first_order_logic_s04:ua8390a9b08fa6628"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:199": {
+      "unit_ids": [
+        "first_order_logic_s04:u8097f2347649479d"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:201": {
+      "unit_ids": [
+        "first_order_logic_s04:u767b93d12cf6c6b0"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:202": {
+      "unit_ids": [
+        "first_order_logic_s04:u8097f2347649479d"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:203": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:204": {
+      "unit_ids": [
+        "first_order_logic_s04:u8097f2347649479d"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:206": {
+      "unit_ids": [
+        "first_order_logic_s04:u767b93d12cf6c6b0"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:207": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:208": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:209": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:210": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:211": {
+      "unit_ids": [
+        "first_order_logic_s04:u8097f2347649479d",
+        "first_order_logic_s04:u767b93d12cf6c6b0"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:212": {
+      "unit_ids": [
+        "first_order_logic_s04:u767b93d12cf6c6b0"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:213": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:215": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:216": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:218": {
+      "unit_ids": [
+        "first_order_logic_s04:u767b93d12cf6c6b0",
+        "first_order_logic_s04:u8097f2347649479d",
+        "first_order_logic_s04:ua8390a9b08fa6628"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:220": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:221": {
+      "unit_ids": [
+        "first_order_logic_s04:u8097f2347649479d",
+        "first_order_logic_s04:u767b93d12cf6c6b0",
+        "first_order_logic_s04:uba53c54d16c0a835"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:222": {
+      "unit_ids": [
+        "first_order_logic_s04:uba53c54d16c0a835",
+        "first_order_logic_s04:ua8390a9b08fa6628",
+        "first_order_logic_s04:u547f41de063bb5f4"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:225": {
+      "unit_ids": [
+        "first_order_logic_s04:u547f41de063bb5f4"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:226": {
+      "unit_ids": [
+        "first_order_logic_s04:u547f41de063bb5f4"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:227": {
+      "unit_ids": [
+        "first_order_logic_s04:u547f41de063bb5f4",
+        "first_order_logic_s04:ua8390a9b08fa6628"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:228": {
+      "unit_ids": [
+        "first_order_logic_s04:u547f41de063bb5f4",
+        "first_order_logic_s04:ua8390a9b08fa6628"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:229": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:230": {
+      "unit_ids": [
+        "first_order_logic_s04:u547f41de063bb5f4",
+        "first_order_logic_s04:ua8390a9b08fa6628"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:231": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s04",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:234": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:235": {
+      "unit_ids": [
+        "first_order_logic_s05:u4fd39e363d5664dd",
+        "first_order_logic_s05:u120ae38fac63e48c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:237": {
+      "unit_ids": [
+        "first_order_logic_s05:uc1a0a87b54fbd85b",
+        "first_order_logic_s05:u4fd39e363d5664dd",
+        "first_order_logic_s05:ufbdd9c8a65e458b8"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:238": {
+      "unit_ids": [
+        "first_order_logic_s05:uc1a0a87b54fbd85b",
+        "first_order_logic_s05:ufbdd9c8a65e458b8",
+        "first_order_logic_s05:uad5ad9fc39921542"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:240": {
+      "unit_ids": [
+        "first_order_logic_s05:uc1a0a87b54fbd85b",
+        "first_order_logic_s05:uad5ad9fc39921542",
+        "first_order_logic_s05:ufbdd9c8a65e458b8"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:242": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:243": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:244": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:246": {
+      "unit_ids": [
+        "first_order_logic_s05:uad5ad9fc39921542"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:247": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:248": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:250": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:251": {
+      "unit_ids": [
+        "first_order_logic_s05:u4fd39e363d5664dd"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:252": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:253": {
+      "unit_ids": [
+        "first_order_logic_s05:u4fd39e363d5664dd"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:254": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:256": {
+      "unit_ids": [
+        "first_order_logic_s05:uc1a0a87b54fbd85b",
+        "first_order_logic_s05:ufbdd9c8a65e458b8"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:258": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:259": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:260": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:261": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:262": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:264": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:265": {
+      "unit_ids": [
+        "first_order_logic_s05:u120ae38fac63e48c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:267": {
+      "unit_ids": [
+        "first_order_logic_s05:uad5ad9fc39921542"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:268": {
+      "unit_ids": [
+        "first_order_logic_s05:u120ae38fac63e48c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:269": {
+      "unit_ids": [
+        "first_order_logic_s05:u120ae38fac63e48c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:270": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:271": {
+      "unit_ids": [
+        "first_order_logic_s05:uad5ad9fc39921542"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:273": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:274": {
+      "unit_ids": [
+        "first_order_logic_s05:u4fd39e363d5664dd",
+        "first_order_logic_s05:u120ae38fac63e48c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:275": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:276": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:277": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:278": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:279": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:281": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:282": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:283": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:285": {
+      "unit_ids": [
+        "first_order_logic_s05:uad5ad9fc39921542"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:286": {
+      "unit_ids": [
+        "first_order_logic_s05:uc1a0a87b54fbd85b",
+        "first_order_logic_s05:u120ae38fac63e48c",
+        "first_order_logic_s05:ufbdd9c8a65e458b8"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:287": {
+      "unit_ids": [
+        "first_order_logic_s05:uc1a0a87b54fbd85b",
+        "first_order_logic_s05:u4fd39e363d5664dd",
+        "first_order_logic_s05:ufbdd9c8a65e458b8"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s05",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:290": {
+      "unit_ids": [
+        "first_order_logic_s06:u9fc053e60a44d12d"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:291": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:293": {
+      "unit_ids": [
+        "first_order_logic_s06:u83bbdb1f4a1469ab"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:295": {
+      "unit_ids": [
+        "first_order_logic_s06:u83bbdb1f4a1469ab",
+        "first_order_logic_s06:u9fc053e60a44d12d",
+        "first_order_logic_s06:uee365a7d85bb13e4"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:296": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:297": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:298": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:300": {
+      "unit_ids": [
+        "first_order_logic_s06:u83bbdb1f4a1469ab"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:302": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:303": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:304": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:305": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:307": {
+      "unit_ids": [
+        "first_order_logic_s06:u9fc053e60a44d12d",
+        "first_order_logic_s06:u328f87c73819c75e",
+        "first_order_logic_s06:u83bbdb1f4a1469ab"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:308": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:310": {
+      "unit_ids": [
+        "first_order_logic_s06:u9fc053e60a44d12d"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:311": {
+      "unit_ids": [
+        "first_order_logic_s06:u4fa6fbefe1407fe7",
+        "first_order_logic_s06:u9fc053e60a44d12d",
+        "first_order_logic_s06:u171836ee3bfda216"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:312": {
+      "unit_ids": [
+        "first_order_logic_s06:u171836ee3bfda216"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:313": {
+      "unit_ids": [
+        "first_order_logic_s06:u328f87c73819c75e",
+        "first_order_logic_s06:u4fa6fbefe1407fe7",
+        "first_order_logic_s06:u171836ee3bfda216"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:314": {
+      "unit_ids": [
+        "first_order_logic_s06:u328f87c73819c75e",
+        "first_order_logic_s06:u4fa6fbefe1407fe7"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:315": {
+      "unit_ids": [
+        "first_order_logic_s06:u328f87c73819c75e",
+        "first_order_logic_s06:u4fa6fbefe1407fe7"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:316": {
+      "unit_ids": [
+        "first_order_logic_s06:u328f87c73819c75e",
+        "first_order_logic_s06:u83bbdb1f4a1469ab",
+        "first_order_logic_s06:u171836ee3bfda216"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:317": {
+      "unit_ids": [
+        "first_order_logic_s06:u328f87c73819c75e",
+        "first_order_logic_s06:u83bbdb1f4a1469ab",
+        "first_order_logic_s06:u9fc053e60a44d12d"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:319": {
+      "unit_ids": [
+        "first_order_logic_s06:u4fa6fbefe1407fe7"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:320": {
+      "unit_ids": [
+        "first_order_logic_s06:u171836ee3bfda216"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:321": {
+      "unit_ids": [
+        "first_order_logic_s06:u171836ee3bfda216",
+        "first_order_logic_s06:uee365a7d85bb13e4"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:322": {
+      "unit_ids": [
+        "first_order_logic_s06:u4fa6fbefe1407fe7"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:323": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:324": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:326": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:327": {
+      "unit_ids": [
+        "first_order_logic_s06:u3b14dec47a4352cd"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:329": {
+      "unit_ids": [
+        "first_order_logic_s06:uee365a7d85bb13e4",
+        "first_order_logic_s06:u3b14dec47a4352cd"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:330": {
+      "unit_ids": [
+        "first_order_logic_s06:u3b14dec47a4352cd"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:332": {
+      "unit_ids": [
+        "first_order_logic_s06:uee365a7d85bb13e4",
+        "first_order_logic_s06:u3b14dec47a4352cd"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:334": {
+      "unit_ids": [
+        "first_order_logic_s06:uee365a7d85bb13e4",
+        "first_order_logic_s06:u3b14dec47a4352cd"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:336": {
+      "unit_ids": [
+        "first_order_logic_s06:uee365a7d85bb13e4",
+        "first_order_logic_s06:u3b14dec47a4352cd"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:337": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:338": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s06",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:339": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:340": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:342": {
+      "unit_ids": [
+        "first_order_logic_s07:u8d7ce85c9d661a4f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:343": {
+      "unit_ids": [
+        "first_order_logic_s07:ucaf1e67dbc7a063e"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:344": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:346": {
+      "unit_ids": [
+        "first_order_logic_s07:u8d7ce85c9d661a4f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:347": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:348": {
+      "unit_ids": [
+        "first_order_logic_s07:ucaf1e67dbc7a063e"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:349": {
+      "unit_ids": [
+        "first_order_logic_s07:ucaf1e67dbc7a063e"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:350": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:351": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:352": {
+      "unit_ids": [
+        "first_order_logic_s07:ucaf1e67dbc7a063e"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:353": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:354": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:356": {
+      "unit_ids": [
+        "first_order_logic_s07:u81d9c3d668d910d9",
+        "first_order_logic_s07:u44770b0b6effc7c2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:357": {
+      "unit_ids": [
+        "first_order_logic_s07:u8d7ce85c9d661a4f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:358": {
+      "unit_ids": [
+        "first_order_logic_s07:u8d7ce85c9d661a4f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:359": {
+      "unit_ids": [
+        "first_order_logic_s07:u8d7ce85c9d661a4f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:360": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:362": {
+      "unit_ids": [
+        "first_order_logic_s07:u81d9c3d668d910d9",
+        "first_order_logic_s07:u44770b0b6effc7c2",
+        "first_order_logic_s07:ubdcc367116f09a67"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:363": {
+      "unit_ids": [
+        "first_order_logic_s07:u81d9c3d668d910d9",
+        "first_order_logic_s07:u2dfeae19c0d39c85"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:364": {
+      "unit_ids": [
+        "first_order_logic_s07:u81d9c3d668d910d9",
+        "first_order_logic_s07:u2dfeae19c0d39c85",
+        "first_order_logic_s07:u44770b0b6effc7c2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:365": {
+      "unit_ids": [
+        "first_order_logic_s07:u44770b0b6effc7c2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:366": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:368": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:370": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:371": {
+      "unit_ids": [
+        "first_order_logic_s07:u2dfeae19c0d39c85",
+        "first_order_logic_s07:ubdcc367116f09a67"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:372": {
+      "unit_ids": [
+        "first_order_logic_s07:ubdcc367116f09a67",
+        "first_order_logic_s07:u2dfeae19c0d39c85"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:374": {
+      "unit_ids": [
+        "first_order_logic_s07:ucaf1e67dbc7a063e",
+        "first_order_logic_s07:u2dfeae19c0d39c85"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:375": {
+      "unit_ids": [
+        "first_order_logic_s07:ucaf1e67dbc7a063e"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:377": {
+      "unit_ids": [
+        "first_order_logic_s07:u2dfeae19c0d39c85"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:378": {
+      "unit_ids": [
+        "first_order_logic_s07:u44770b0b6effc7c2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:379": {
+      "unit_ids": [
+        "first_order_logic_s07:u81d9c3d668d910d9",
+        "first_order_logic_s07:u44770b0b6effc7c2",
+        "first_order_logic_s07:ubdcc367116f09a67"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:380": {
+      "unit_ids": [
+        "first_order_logic_s07:u81d9c3d668d910d9",
+        "first_order_logic_s07:ubdcc367116f09a67",
+        "first_order_logic_s07:u8d7ce85c9d661a4f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:381": {
+      "unit_ids": [
+        "first_order_logic_s07:ubdcc367116f09a67"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:383": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s07",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:386": {
+      "unit_ids": [
+        "first_order_logic_s08:u611b9951b0e7d59e"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s08",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:387": {
+      "unit_ids": [
+        "first_order_logic_s08:u54a54b8d1fbb6972",
+        "first_order_logic_s08:ucf229d7d4ad35daa",
+        "first_order_logic_s08:u972194a5a732664d"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s08",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:388": {
+      "unit_ids": [
+        "first_order_logic_s08:ucf229d7d4ad35daa",
+        "first_order_logic_s08:u972194a5a732664d",
+        "first_order_logic_s08:u54a54b8d1fbb6972"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s08",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:389": {
+      "unit_ids": [
+        "first_order_logic_s08:u972194a5a732664d",
+        "first_order_logic_s08:u54a54b8d1fbb6972",
+        "first_order_logic_s08:u611b9951b0e7d59e"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s08",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:390": {
+      "unit_ids": [
+        "first_order_logic_s08:u54a54b8d1fbb6972",
+        "first_order_logic_s08:u611b9951b0e7d59e",
+        "first_order_logic_s08:u806957d01b861e98"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s08",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:391": {
+      "unit_ids": [
+        "first_order_logic_s08:u54a54b8d1fbb6972",
+        "first_order_logic_s08:u611b9951b0e7d59e",
+        "first_order_logic_s08:u806957d01b861e98"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s08",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:394": {
+      "unit_ids": [
+        "first_order_logic_s08:u611b9951b0e7d59e"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s08",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:395": {
+      "unit_ids": [
+        "first_order_logic_s08:ucf229d7d4ad35daa",
+        "first_order_logic_s08:u806957d01b861e98",
+        "first_order_logic_s08:u54a54b8d1fbb6972"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s08",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:396": {
+      "unit_ids": [
+        "first_order_logic_s08:ucf229d7d4ad35daa",
+        "first_order_logic_s08:u972194a5a732664d",
+        "first_order_logic_s08:u806957d01b861e98"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s08",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:397": {
+      "unit_ids": [
+        "first_order_logic_s08:ucf229d7d4ad35daa",
+        "first_order_logic_s08:u972194a5a732664d",
+        "first_order_logic_s08:u806957d01b861e98"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s08",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:398": {
+      "unit_ids": [
+        "first_order_logic_s08:ucf229d7d4ad35daa",
+        "first_order_logic_s08:u972194a5a732664d",
+        "first_order_logic_s08:u611b9951b0e7d59e"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s08",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:401": {
+      "unit_ids": [
+        "first_order_logic_s09:u25880885d7c1602c",
+        "first_order_logic_s09:u5f90fc369c588805",
+        "first_order_logic_s09:udb47c33d8ef9a18e"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:402": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:403": {
+      "unit_ids": [
+        "first_order_logic_s09:udb47c33d8ef9a18e"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:404": {
+      "unit_ids": [
+        "first_order_logic_s09:u408196d65a82ea9c",
+        "first_order_logic_s09:udb47c33d8ef9a18e",
+        "first_order_logic_s09:u5f90fc369c588805"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:405": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:406": {
+      "unit_ids": [
+        "first_order_logic_s09:u25880885d7c1602c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:407": {
+      "unit_ids": [
+        "first_order_logic_s09:u25880885d7c1602c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:408": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:409": {
+      "unit_ids": [
+        "first_order_logic_s09:u408196d65a82ea9c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:410": {
+      "unit_ids": [
+        "first_order_logic_s09:u11853719e54a0fce"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:412": {
+      "unit_ids": [
+        "first_order_logic_s09:u11853719e54a0fce",
+        "first_order_logic_s09:u408196d65a82ea9c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:413": {
+      "unit_ids": [
+        "first_order_logic_s09:u11853719e54a0fce"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:414": {
+      "unit_ids": [
+        "first_order_logic_s09:u5f90fc369c588805",
+        "first_order_logic_s09:udb47c33d8ef9a18e"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:415": {
+      "unit_ids": [
+        "first_order_logic_s09:u11853719e54a0fce",
+        "first_order_logic_s09:u408196d65a82ea9c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:417": {
+      "unit_ids": [
+        "first_order_logic_s09:u25880885d7c1602c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:418": {
+      "unit_ids": [
+        "first_order_logic_s09:u25880885d7c1602c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:419": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:420": {
+      "unit_ids": [
+        "first_order_logic_s09:u408196d65a82ea9c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:421": {
+      "unit_ids": [
+        "first_order_logic_s09:u11853719e54a0fce"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:423": {
+      "unit_ids": [
+        "first_order_logic_s09:u11853719e54a0fce",
+        "first_order_logic_s09:u408196d65a82ea9c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:424": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:425": {
+      "unit_ids": [
+        "first_order_logic_s09:u5f90fc369c588805",
+        "first_order_logic_s09:udb47c33d8ef9a18e"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:426": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:428": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:429": {
+      "unit_ids": [
+        "first_order_logic_s09:u5f90fc369c588805"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:430": {
+      "unit_ids": [
+        "first_order_logic_s09:u5f90fc369c588805"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:432": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:433": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:434": {
+      "unit_ids": [
+        "first_order_logic_s09:u35ce609bfcc3a486"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:435": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:436": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:438": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:439": {
+      "unit_ids": [
+        "first_order_logic_s09:u35ce609bfcc3a486"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:440": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:441": {
+      "unit_ids": [
+        "first_order_logic_s09:u35ce609bfcc3a486",
+        "first_order_logic_s09:udb47c33d8ef9a18e"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:442": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:443": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:445": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:446": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:447": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:448": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:449": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:450": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:451": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:452": {
+      "unit_ids": [
+        "first_order_logic_s09:u25880885d7c1602c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:453": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:454": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:455": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:456": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:457": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:458": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:459": {
+      "unit_ids": [
+        "first_order_logic_s09:u35ce609bfcc3a486"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:460": {
+      "unit_ids": [
+        "first_order_logic_s09:u35ce609bfcc3a486"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:461": {
+      "unit_ids": [
+        "first_order_logic_s09:u35ce609bfcc3a486"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:462": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:463": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:464": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:466": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s09",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:469": {
+      "unit_ids": [
+        "first_order_logic_s10:u16705e9f81f4cd3c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:470": {
+      "unit_ids": [
+        "first_order_logic_s10:u16705e9f81f4cd3c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:471": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:472": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:473": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:475": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:476": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:477": {
+      "unit_ids": [
+        "first_order_logic_s10:u16705e9f81f4cd3c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:479": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:480": {
+      "unit_ids": [
+        "first_order_logic_s10:u16705e9f81f4cd3c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:481": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:482": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:483": {
+      "unit_ids": [
+        "first_order_logic_s10:u16705e9f81f4cd3c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:484": {
+      "unit_ids": [
+        "first_order_logic_s10:u16705e9f81f4cd3c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:486": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:489": {
+      "unit_ids": [
+        "first_order_logic_s10:uf1a1960998738b42",
+        "first_order_logic_s10:ud5202e7b59fbf254",
+        "first_order_logic_s10:ue1b9c9c4d8bc3c05"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:490": {
+      "unit_ids": [
+        "first_order_logic_s10:ue1b9c9c4d8bc3c05"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:492": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:493": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:494": {
+      "unit_ids": [
+        "first_order_logic_s10:uf1a1960998738b42",
+        "first_order_logic_s10:u06c264b9d6aba3d2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:495": {
+      "unit_ids": [
+        "first_order_logic_s10:uf1a1960998738b42"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:496": {
+      "unit_ids": [
+        "first_order_logic_s10:u06c264b9d6aba3d2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:497": {
+      "unit_ids": [
+        "first_order_logic_s10:u06c264b9d6aba3d2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:498": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:500": {
+      "unit_ids": [
+        "first_order_logic_s10:uf1a1960998738b42",
+        "first_order_logic_s10:ud5202e7b59fbf254",
+        "first_order_logic_s10:ue1b9c9c4d8bc3c05"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:501": {
+      "unit_ids": [
+        "first_order_logic_s10:u738a30286dcc9f45",
+        "first_order_logic_s10:ue1b9c9c4d8bc3c05"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:503": {
+      "unit_ids": [
+        "first_order_logic_s10:ue1b9c9c4d8bc3c05"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:504": {
+      "unit_ids": [
+        "first_order_logic_s10:ud5202e7b59fbf254",
+        "first_order_logic_s10:u738a30286dcc9f45"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:505": {
+      "unit_ids": [
+        "first_order_logic_s10:ud5202e7b59fbf254"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:506": {
+      "unit_ids": [
+        "first_order_logic_s10:ud5202e7b59fbf254",
+        "first_order_logic_s10:u738a30286dcc9f45"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:508": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:509": {
+      "unit_ids": [
+        "first_order_logic_s10:u06c264b9d6aba3d2",
+        "first_order_logic_s10:uf1a1960998738b42"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:510": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:511": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:512": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:513": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:514": {
+      "unit_ids": [
+        "first_order_logic_s10:uf1a1960998738b42"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:515": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:516": {
+      "unit_ids": [
+        "first_order_logic_s10:u06c264b9d6aba3d2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:517": {
+      "unit_ids": [
+        "first_order_logic_s10:u06c264b9d6aba3d2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:518": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:519": {
+      "unit_ids": [
+        "first_order_logic_s10:ue1b9c9c4d8bc3c05",
+        "first_order_logic_s10:u738a30286dcc9f45"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:521": {
+      "unit_ids": [
+        "first_order_logic_s10:u738a30286dcc9f45"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:522": {
+      "unit_ids": [
+        "first_order_logic_s10:u738a30286dcc9f45"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:524": {
+      "unit_ids": [
+        "first_order_logic_s10:ud5202e7b59fbf254"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s10",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:527": {
+      "unit_ids": [
+        "first_order_logic_s11:u371b7768c28ce562",
+        "first_order_logic_s11:ud11ded4fd6203f2c",
+        "first_order_logic_s11:ub5357c54e1a9c0cd"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:528": {
+      "unit_ids": [
+        "first_order_logic_s11:ud11ded4fd6203f2c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:529": {
+      "unit_ids": [
+        "first_order_logic_s11:u371b7768c28ce562",
+        "first_order_logic_s11:ub5357c54e1a9c0cd"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:531": {
+      "unit_ids": [
+        "first_order_logic_s11:u371b7768c28ce562",
+        "first_order_logic_s11:u36370ad306d73f78",
+        "first_order_logic_s11:u08c8abd40abf41e7"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:533": {
+      "unit_ids": [
+        "first_order_logic_s11:u371b7768c28ce562",
+        "first_order_logic_s11:u08c8abd40abf41e7"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:534": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:535": {
+      "unit_ids": [
+        "first_order_logic_s11:ud11ded4fd6203f2c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:537": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:538": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:539": {
+      "unit_ids": [
+        "first_order_logic_s11:u36370ad306d73f78",
+        "first_order_logic_s11:ud11ded4fd6203f2c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:540": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:541": {
+      "unit_ids": [
+        "first_order_logic_s11:u4e301046eef61274"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:543": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:544": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:545": {
+      "unit_ids": [
+        "first_order_logic_s11:ud11ded4fd6203f2c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:547": {
+      "unit_ids": [
+        "first_order_logic_s11:u371b7768c28ce562",
+        "first_order_logic_s11:u08c8abd40abf41e7",
+        "first_order_logic_s11:ub5357c54e1a9c0cd"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:548": {
+      "unit_ids": [
+        "first_order_logic_s11:u08c8abd40abf41e7",
+        "first_order_logic_s11:u36370ad306d73f78",
+        "first_order_logic_s11:ub5357c54e1a9c0cd"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:549": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:550": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:551": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:552": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:553": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:554": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:556": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:557": {
+      "unit_ids": [
+        "first_order_logic_s11:u4e301046eef61274"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:558": {
+      "unit_ids": [
+        "first_order_logic_s11:u4e301046eef61274"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:559": {
+      "unit_ids": [
+        "first_order_logic_s11:u4e301046eef61274"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:560": {
+      "unit_ids": [
+        "first_order_logic_s11:u4e301046eef61274"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:561": {
+      "unit_ids": [
+        "first_order_logic_s11:u4e301046eef61274"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:562": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:563": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:564": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:566": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:567": {
+      "unit_ids": [
+        "first_order_logic_s11:u36370ad306d73f78",
+        "first_order_logic_s11:u08c8abd40abf41e7",
+        "first_order_logic_s11:ud11ded4fd6203f2c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:569": {
+      "unit_ids": [
+        "first_order_logic_s11:u36370ad306d73f78"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:570": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:571": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:573": {
+      "unit_ids": [
+        "first_order_logic_s11:u371b7768c28ce562",
+        "first_order_logic_s11:ub5357c54e1a9c0cd"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:574": {
+      "unit_ids": [
+        "first_order_logic_s11:u08c8abd40abf41e7",
+        "first_order_logic_s11:u36370ad306d73f78",
+        "first_order_logic_s11:ub5357c54e1a9c0cd"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:575": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s11",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:576": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:577": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:578": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:579": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:580": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:581": {
+      "unit_ids": [
+        "first_order_logic_s12:u55ef546ec597ba75"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:583": {
+      "unit_ids": [
+        "first_order_logic_s12:u7c67d928d0166d18"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:584": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:585": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:586": {
+      "unit_ids": [
+        "first_order_logic_s12:u7c67d928d0166d18"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:587": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:588": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:589": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:590": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:592": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:593": {
+      "unit_ids": [
+        "first_order_logic_s12:u55ef546ec597ba75",
+        "first_order_logic_s12:u26bac5df04509d4a"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:594": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:595": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:596": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:597": {
+      "unit_ids": [
+        "first_order_logic_s12:u26bac5df04509d4a",
+        "first_order_logic_s12:u55ef546ec597ba75"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:598": {
+      "unit_ids": [
+        "first_order_logic_s12:u55ef546ec597ba75"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:600": {
+      "unit_ids": [
+        "first_order_logic_s12:u0cee9f9eefbc140b",
+        "first_order_logic_s12:uc3eeb41acf396913"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:601": {
+      "unit_ids": [
+        "first_order_logic_s12:u26bac5df04509d4a",
+        "first_order_logic_s12:u359d6e3f7482a1c2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:602": {
+      "unit_ids": [
+        "first_order_logic_s12:u0cee9f9eefbc140b",
+        "first_order_logic_s12:u7c67d928d0166d18"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:603": {
+      "unit_ids": [
+        "first_order_logic_s12:u0cee9f9eefbc140b",
+        "first_order_logic_s12:uc3eeb41acf396913",
+        "first_order_logic_s12:u7c67d928d0166d18"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:604": {
+      "unit_ids": [
+        "first_order_logic_s12:uc3eeb41acf396913",
+        "first_order_logic_s12:u7c67d928d0166d18"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:605": {
+      "unit_ids": [
+        "first_order_logic_s12:uc3eeb41acf396913",
+        "first_order_logic_s12:u0cee9f9eefbc140b",
+        "first_order_logic_s12:u7c67d928d0166d18"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:606": {
+      "unit_ids": [
+        "first_order_logic_s12:uc3eeb41acf396913",
+        "first_order_logic_s12:u0cee9f9eefbc140b"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:607": {
+      "unit_ids": [
+        "first_order_logic_s12:uc3eeb41acf396913",
+        "first_order_logic_s12:u0cee9f9eefbc140b"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:609": {
+      "unit_ids": [
+        "first_order_logic_s12:u26bac5df04509d4a",
+        "first_order_logic_s12:u359d6e3f7482a1c2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:610": {
+      "unit_ids": [
+        "first_order_logic_s12:u359d6e3f7482a1c2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:611": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:612": {
+      "unit_ids": [
+        "first_order_logic_s12:u359d6e3f7482a1c2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:613": {
+      "unit_ids": [
+        "first_order_logic_s12:u359d6e3f7482a1c2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:615": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:616": {
+      "unit_ids": [
+        "first_order_logic_s12:u26bac5df04509d4a",
+        "first_order_logic_s12:u359d6e3f7482a1c2"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:617": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:618": {
+      "unit_ids": [
+        "first_order_logic_s12:u55ef546ec597ba75"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:619": {
+      "unit_ids": [
+        "first_order_logic_s12:u55ef546ec597ba75",
+        "first_order_logic_s12:u26bac5df04509d4a"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s12",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:622": {
+      "unit_ids": [
+        "first_order_logic_s13:u3c2e1dc1fdbaefb1"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:623": {
+      "unit_ids": [
+        "first_order_logic_s13:u3c2e1dc1fdbaefb1",
+        "first_order_logic_s13:u4fd362a0cd1522b7",
+        "first_order_logic_s13:u9b22345ec678574c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:625": {
+      "unit_ids": [
+        "first_order_logic_s13:u3c2e1dc1fdbaefb1",
+        "first_order_logic_s13:u4fd362a0cd1522b7"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:626": {
+      "unit_ids": [
+        "first_order_logic_s13:u3c2e1dc1fdbaefb1"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:627": {
+      "unit_ids": [
+        "first_order_logic_s13:u4fd362a0cd1522b7"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:629": {
+      "unit_ids": [
+        "first_order_logic_s13:u3c2e1dc1fdbaefb1",
+        "first_order_logic_s13:u9b22345ec678574c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:630": {
+      "unit_ids": [
+        "first_order_logic_s13:u9b22345ec678574c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:631": {
+      "unit_ids": [
+        "first_order_logic_s13:u4fd362a0cd1522b7"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:634": {
+      "unit_ids": [
+        "first_order_logic_s13:u4fd362a0cd1522b7"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:635": {
+      "unit_ids": [
+        "first_order_logic_s13:u4fd362a0cd1522b7"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:636": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:637": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:638": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:639": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:640": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:641": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:644": {
+      "unit_ids": [
+        "first_order_logic_s13:u9b22345ec678574c",
+        "first_order_logic_s13:udbd04b5de81d2275"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:645": {
+      "unit_ids": [
+        "first_order_logic_s13:u9b22345ec678574c",
+        "first_order_logic_s13:u3c2e1dc1fdbaefb1",
+        "first_order_logic_s13:u4c158520825dab5f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:647": {
+      "unit_ids": [
+        "first_order_logic_s13:u6958ccf98fdbc571",
+        "first_order_logic_s13:u9b22345ec678574c"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:648": {
+      "unit_ids": [
+        "first_order_logic_s13:u6958ccf98fdbc571"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:649": {
+      "unit_ids": [
+        "first_order_logic_s13:u6958ccf98fdbc571"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:652": {
+      "unit_ids": [
+        "first_order_logic_s13:u6958ccf98fdbc571",
+        "first_order_logic_s13:u4c158520825dab5f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:653": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:654": {
+      "unit_ids": [
+        "first_order_logic_s13:u4c158520825dab5f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:655": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:656": {
+      "unit_ids": [
+        "first_order_logic_s13:u6958ccf98fdbc571",
+        "first_order_logic_s13:u4c158520825dab5f",
+        "first_order_logic_s13:ud95bd1c0654dfb8d"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:657": {
+      "unit_ids": [
+        "first_order_logic_s13:u4c158520825dab5f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:658": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:659": {
+      "unit_ids": [
+        "first_order_logic_s13:u6958ccf98fdbc571",
+        "first_order_logic_s13:ud95bd1c0654dfb8d",
+        "first_order_logic_s13:udbd04b5de81d2275"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:660": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:661": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:662": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:663": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:664": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:665": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:666": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:667": {
+      "unit_ids": [
+        "first_order_logic_s13:u4c158520825dab5f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:668": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:669": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:672": {
+      "unit_ids": [
+        "first_order_logic_s13:ud95bd1c0654dfb8d",
+        "first_order_logic_s13:udbd04b5de81d2275"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:673": {
+      "unit_ids": [
+        "first_order_logic_s13:ud95bd1c0654dfb8d",
+        "first_order_logic_s13:udbd04b5de81d2275"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:674": {
+      "unit_ids": [
+        "first_order_logic_s13:ud95bd1c0654dfb8d",
+        "first_order_logic_s13:udbd04b5de81d2275"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:675": {
+      "unit_ids": [
+        "first_order_logic_s13:ud95bd1c0654dfb8d",
+        "first_order_logic_s13:udbd04b5de81d2275"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s13",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:678": {
+      "unit_ids": [
+        "first_order_logic_s14:u94c93c56f0b8306f",
+        "first_order_logic_s14:ueaabb1412a9e19da",
+        "first_order_logic_s14:u44efd5f69871dbe1"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:679": {
+      "unit_ids": [
+        "first_order_logic_s14:u94c93c56f0b8306f",
+        "first_order_logic_s14:ueaabb1412a9e19da",
+        "first_order_logic_s14:u44efd5f69871dbe1"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:681": {
+      "unit_ids": [
+        "first_order_logic_s14:ua652fc6b1504f030",
+        "first_order_logic_s14:u44efd5f69871dbe1"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:682": {
+      "unit_ids": [
+        "first_order_logic_s14:ua652fc6b1504f030",
+        "first_order_logic_s14:u44efd5f69871dbe1"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:683": {
+      "unit_ids": [
+        "first_order_logic_s14:ua652fc6b1504f030",
+        "first_order_logic_s14:u44efd5f69871dbe1"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:685": {
+      "unit_ids": [
+        "first_order_logic_s14:ua652fc6b1504f030",
+        "first_order_logic_s14:ueaabb1412a9e19da",
+        "first_order_logic_s14:u44efd5f69871dbe1"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:686": {
+      "unit_ids": [
+        "first_order_logic_s14:ua652fc6b1504f030",
+        "first_order_logic_s14:ue92ead12c4ddd265"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:687": {
+      "unit_ids": [
+        "first_order_logic_s14:ue92ead12c4ddd265",
+        "first_order_logic_s14:ua1ba181c5a516671"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:689": {
+      "unit_ids": [
+        "first_order_logic_s14:ua652fc6b1504f030",
+        "first_order_logic_s14:ue92ead12c4ddd265"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:690": {
+      "unit_ids": [
+        "first_order_logic_s14:ue92ead12c4ddd265"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:691": {
+      "unit_ids": [
+        "first_order_logic_s14:ua1ba181c5a516671",
+        "first_order_logic_s14:u94c93c56f0b8306f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:693": {
+      "unit_ids": [
+        "first_order_logic_s14:ua1ba181c5a516671"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:694": {
+      "unit_ids": [
+        "first_order_logic_s14:ua1ba181c5a516671"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:696": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:697": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:698": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:699": {
+      "unit_ids": [
+        "first_order_logic_s14:ue92ead12c4ddd265",
+        "first_order_logic_s14:ua1ba181c5a516671"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:701": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:702": {
+      "unit_ids": [
+        "first_order_logic_s14:u94c93c56f0b8306f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:703": {
+      "unit_ids": [
+        "first_order_logic_s14:ue92ead12c4ddd265",
+        "first_order_logic_s14:ua1ba181c5a516671"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:705": {
+      "unit_ids": [
+        "first_order_logic_s14:ueaabb1412a9e19da"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:706": {
+      "unit_ids": [
+        "first_order_logic_s14:ueaabb1412a9e19da"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:707": {
+      "unit_ids": [
+        "first_order_logic_s14:u94c93c56f0b8306f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:709": {
+      "unit_ids": [
+        "first_order_logic_s14:ueaabb1412a9e19da"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:710": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:711": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:713": {
+      "unit_ids": [
+        "first_order_logic_s14:ufa93afaa93b99530"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:714": {
+      "unit_ids": [
+        "first_order_logic_s14:ufa93afaa93b99530"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:715": {
+      "unit_ids": [
+        "first_order_logic_s14:ufa93afaa93b99530",
+        "first_order_logic_s14:u94c93c56f0b8306f"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:718": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": true
+    },
+    "first_order_logic.py:719": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s14",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:721": {
+      "unit_ids": [
+        "first_order_logic_s15:u41b5cfc446e3843b",
+        "first_order_logic_s15:u86f9390cb4f33a5e",
+        "first_order_logic_s15:ue0cc903f8a938408"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:722": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:723": {
+      "unit_ids": [
+        "first_order_logic_s15:udc4562278ff2b4cb",
+        "first_order_logic_s15:ue1996579beb20fe3",
+        "first_order_logic_s15:u41b5cfc446e3843b"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:724": {
+      "unit_ids": [
+        "first_order_logic_s15:udc4562278ff2b4cb",
+        "first_order_logic_s15:u9b697cf018c24209"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:725": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:726": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:727": {
+      "unit_ids": [
+        "first_order_logic_s15:udc4562278ff2b4cb"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:728": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:729": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:730": {
+      "unit_ids": [
+        "first_order_logic_s15:ue0cc903f8a938408"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:731": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:732": {
+      "unit_ids": [
+        "first_order_logic_s15:udc4562278ff2b4cb",
+        "first_order_logic_s15:u9b697cf018c24209"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:733": {
+      "unit_ids": [
+        "first_order_logic_s15:ue1996579beb20fe3"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:734": {
+      "unit_ids": [
+        "first_order_logic_s15:ue1996579beb20fe3"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:735": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:736": {
+      "unit_ids": [
+        "first_order_logic_s15:ue1996579beb20fe3"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:737": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:738": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:739": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:740": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:741": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:742": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:743": {
+      "unit_ids": [
+        "first_order_logic_s15:udc4562278ff2b4cb"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:744": {
+      "unit_ids": [
+        "first_order_logic_s15:u9b697cf018c24209"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:745": {
+      "unit_ids": [
+        "first_order_logic_s15:u9b697cf018c24209"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:746": {
+      "unit_ids": [
+        "first_order_logic_s15:u9b697cf018c24209"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:747": {
+      "unit_ids": [
+        "first_order_logic_s15:u41b5cfc446e3843b"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:748": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:749": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:750": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:751": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:752": {
+      "unit_ids": [
+        "first_order_logic_s15:u41b5cfc446e3843b"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:753": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:754": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:755": {
+      "unit_ids": [
+        "first_order_logic_s15:u41b5cfc446e3843b"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:756": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:757": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:758": {
+      "unit_ids": [
+        "first_order_logic_s15:u41b5cfc446e3843b"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:759": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:760": {
+      "unit_ids": [
+        "first_order_logic_s15:udc4562278ff2b4cb",
+        "first_order_logic_s15:u9b697cf018c24209"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:761": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:762": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:763": {
+      "unit_ids": [
+        "first_order_logic_s15:ue1996579beb20fe3"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:764": {
+      "unit_ids": [
+        "first_order_logic_s15:ue1996579beb20fe3"
+      ],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:765": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:768": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": false
+    },
+    "first_order_logic.py:769": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v2",
+      "teaching_topic": "first_order_logic_s15",
+      "low_lexical_relevance": true
+    }
+  }
+}

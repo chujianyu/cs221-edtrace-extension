@@ -1,0 +1,71 @@
+{
+  "input_hash": "6b79b6f2af5af82cd23cbfcfd7efc4d7bfbabfb48e408db9b65907dd4954c522",
+  "units_hash": "96c929c8d2f7700b2f7ff8f1b39e49050e5d5dbedef911345012de0679b76f37",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "The interpret_term function recursively evaluates terms using a model and substitution. It maps variables to strings, constants to model values, and function applications to computed results, enabling semantic evaluation of FOL expressions.",
+      "sources": [
+        "C:466-527"
+      ],
+      "generator_heading": "Term Interpretation",
+      "id": "first_order_logic_s10:u16705e9f81f4cd3c"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Propositionalization reduces FOL to propositional logic by instantiating quantifiers over a finite domain. It replaces variables with specific constants (e.g., StudentAlice) and quantified formulas with conjunctions or disjunctions of ground atoms.",
+      "sources": [
+        "C:466-527",
+        "P:c0486,c0487,c0488,c0489"
+      ],
+      "generator_heading": "Propositionalization",
+      "id": "first_order_logic_s10:uf1a1960998738b42"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Direct model enumeration in FOL is computationally infeasible due to vast configuration spaces. Propositionalization offers a workaround by converting the problem into propositional logic, allowing the use of established techniques like model checking or resolution.",
+      "sources": [
+        "P:c0482,c0483,c0484,c0485",
+        "P:c0488,c0489,c0490,c0491"
+      ],
+      "generator_heading": "Inference via Reduction",
+      "id": "first_order_logic_s10:ue1b9c9c4d8bc3c05"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Propositionalization requires unique names and domain closure assumptions. Without these, constants might map to unknown objects or multiple constants to one object, breaking the reduction to a finite set of propositional variables.",
+      "sources": [
+        "C:466-527",
+        "P:c0496,c0497,c0498,c0499"
+      ],
+      "generator_heading": "Domain Closure Assumption",
+      "id": "first_order_logic_s10:ud5202e7b59fbf254"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Under domain closure, FOL acts as syntactic sugar for propositional logic, offering identical expressivity but improved readability. However, FOL remains strictly more powerful generally by supporting quantification over infinite domains.",
+      "sources": [
+        "C:466-527",
+        "P:c0502,c0503,c0504,c0505"
+      ],
+      "generator_heading": "FOL vs. Propositional Logic",
+      "id": "first_order_logic_s10:u738a30286dcc9f45"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A KB with 'ForAll x, Student(x) implies Knows(x, arithmetic)' becomes a conjunction of implications for each known student. The existential claim 'Exists x, Student(x) and Knows(x, arithmetic)' becomes a disjunction of conjunctions for those students.",
+      "sources": [
+        "C:466-527",
+        "P:c0490,c0491,c0492,c0493"
+      ],
+      "generator_heading": "Knowledge Base Instantiation",
+      "id": "first_order_logic_s10:u06c264b9d6aba3d2"
+    }
+  ]
+}
