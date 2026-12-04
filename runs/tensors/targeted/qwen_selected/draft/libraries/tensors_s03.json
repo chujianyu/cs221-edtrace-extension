@@ -1,0 +1,75 @@
+{
+  "input_hash": "46d3a3dfdefe816ddb4e15f41253000ebe7aceb30394e585142160811add40a1",
+  "units_hash": "ade732c9db9138f0a181621e72a2f13fa084df7a9caf07b23a25b68ba15b437d",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "These operations apply a function to each tensor element, returning a new tensor of identical shape. Code examples include squaring, square rooting, and scaling, while `zeros_like` and `ones_like` create matching zero/one tensors. (S0, S4, S5)",
+      "sources": [
+        "C:142-204",
+        "P:c0566,c0567,c0568,c0569",
+        "P:c0568,c0569,c0570,c0571"
+      ],
+      "generator_heading": "Elementwise Operations",
+      "id": "tensors_s03:u8a67c762c90c7eff"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The core operation multiplies a data matrix by a weight matrix, producing an output with dimensions derived from the outer dimensions. Batched multiplication applies the same weight matrix to multiple data slices simultaneously via broadcasting. (S0, S7, S8)",
+      "sources": [
+        "C:142-204",
+        "P:c0576,c0577,c0578,c0579",
+        "P:c0588,c0589,c0590,c0591"
+      ],
+      "generator_heading": "Matrix Multiplication",
+      "id": "tensors_s03:u3b38498b186c5e2a"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Expressing computation as single tensor operations is faster than nested Python loops. While specialized hardware like GPUs accelerates matrix multiplication, high-level libraries like NumPy provide optimized implementations over manual iteration. (S0, S10, S14)",
+      "sources": [
+        "C:142-204",
+        "P:c0600,c0601,c0602,c0603",
+        "L:c0604"
+      ],
+      "generator_heading": "Tensor Efficiency",
+      "id": "tensors_s03:u6bad254c94ef8bf8"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Modifying a tensor can inadvertently change its views, leading to subtle bugs. The design prioritizes immutability to prevent unintended side effects, recommending against mutation unless explicitly required. (S0, S4)",
+      "sources": [
+        "C:142-204",
+        "P:c0566,c0567,c0568,c0569"
+      ],
+      "generator_heading": "Tensor Mutability",
+      "id": "tensors_s03:u5dea2b0b15ee0237"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Broadcasting allows a smaller weight matrix to multiply multiple larger data slices in a batch. This generalizes standard matrix multiplication by replicating the weight matrix implicitly for each slice without explicit copying. (S0, S13)",
+      "sources": [
+        "C:142-204",
+        "L:c0599"
+      ],
+      "generator_heading": "Broadcasting",
+      "id": "tensors_s03:ue637061c98256405"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "A naive implementation uses nested loops to compute the dot product for every element pair. This approach demonstrates the computational overhead of Python loops compared to optimized library functions like NumPy's `@` operator. (S0, S3)",
+      "sources": [
+        "C:142-204",
+        "O:tensors_s03"
+      ],
+      "generator_heading": "Slow Matrix Multiplication",
+      "id": "tensors_s03:ue33d720b8e604fd1"
+    }
+  ]
+}

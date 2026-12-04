@@ -1,0 +1,85 @@
+{
+  "input_hash": "36313331715450860ae9b60845d933defe2a4c0b3bd1e22ca025f7327cd723c1",
+  "units_hash": "29c837a354aa5430653c269033311088ae13973e7e3dd577f5ed7446059c5738",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Operations like transpose create views, not copies. Modifying the original tensor automatically updates the view, as demonstrated when x[0][0] changes and y reflects the update. This shared memory model prevents data duplication but requires caution to avoid unintended mutations.",
+      "sources": [
+        "C:135-281",
+        "P:c0564,c0565,c0566,c0567"
+      ],
+      "generator_heading": "Tensor Views",
+      "id": "tensors_t01:u79e2ba683d1f9cc7"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "These functions apply a specific mathematical rule to every element of a tensor simultaneously, returning a new tensor of identical shape. Examples include squaring values, taking square roots, or scaling by a constant, creating a new tensor rather than modifying the input in place.",
+      "sources": [
+        "C:135-281",
+        "P:c0566,c0567,c0568,c0569",
+        "P:c0568,c0569,c0570,c0571"
+      ],
+      "generator_heading": "Elementwise Operations",
+      "id": "tensors_t01:u137d4ac532cbee34"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Matrix multiplication is the fundamental operation in deep learning, often implemented directly in hardware. Using optimized libraries like NumPy is significantly faster than manual Python loops, which suffer from interpreter overhead when iterating over elements to compute dot products.",
+      "sources": [
+        "C:135-281",
+        "P:c0570,c0571,c0572,c0573",
+        "P:c0572,c0573,c0574,c0575"
+      ],
+      "generator_heading": "Matrix Multiplication Efficiency",
+      "id": "tensors_t01:u328353a6e79afb6b"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "When multiplying a 3D tensor by a 2D matrix, the operation applies the matrix to each 2D slice of the 3D tensor independently. This allows processing multiple data samples simultaneously, where the matrix is broadcasted across the batch dimension to maintain consistent transformations.",
+      "sources": [
+        "C:135-281",
+        "O:tensors_t01"
+      ],
+      "generator_heading": "Batched Matrix Multiplication",
+      "id": "tensors_t01:u65e11d13b8944209"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While views save memory by avoiding copies, they introduce the risk of subtle bugs. Modifying a tensor inadvertently changes all its views, so developers must avoid mutating tensors unless explicitly required, as this can lead to unpredictable state changes across the computation graph.",
+      "sources": [
+        "C:135-281",
+        "P:c0564,c0565,c0566,c0567"
+      ],
+      "generator_heading": "Mutation Risks",
+      "id": "tensors_t01:ue27423b497306c68"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Traditional tensor code often relies on negative indexing (e.g., -2, -1) to specify dimensions, which is error-prone. Einops improves this by allowing named dimensions in strings, making the intent of operations like transposition or reduction explicit and readable without memorizing index offsets.",
+      "sources": [
+        "C:135-281",
+        "O:tensors_t01"
+      ],
+      "generator_heading": "Einops vs Traditional Code",
+      "id": "tensors_t01:u6c353aa5c4265686"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Instead of using `x.sum(dim=-1)` to sum over the last dimension, Einops allows `reduce(x, \"... hidden -> ...\", \"sum\")`. This explicitly names the dimension being reduced, clarifying that the operation sums over the 'hidden' axis while preserving other dimensions like 'batch' or 'seq'.",
+      "sources": [
+        "C:135-281",
+        "O:tensors_t01"
+      ],
+      "generator_heading": "Named Dimension Reduction",
+      "id": "tensors_t01:u27c01ed598c52ea1"
+    }
+  ]
+}

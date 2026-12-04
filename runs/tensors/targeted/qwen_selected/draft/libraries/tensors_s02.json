@@ -1,0 +1,82 @@
+{
+  "input_hash": "4ae8de394910797294418750d2060df9a727794ad6557e06c1996cd7d3fec269",
+  "units_hash": "a8c1c720d876766383118d61e7cb6e88e1821bb2639120ed3800ba98c5383530",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensors represent data with specific shapes: a single point is rank-1, a batch is rank-2 (N, D), sequences are rank-3 (N, L, D), and images are rank-4 (N, H, W, C).",
+      "sources": [
+        "C:88-145",
+        "P:c0522,c0523,c0524,c0525",
+        "P:c0528,c0529,c0530,c0531",
+        "P:c0532,c0533,c0534,c0535"
+      ],
+      "id": "tensors_s02:ueb3ff263408d1ab9"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Tensor operations like slicing or transposing create views rather than copies. Mutating the original tensor automatically updates these views without data duplication.",
+      "sources": [
+        "C:88-145",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "id": "tensors_s02:u880cc18ae2e6afba"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Batching examples into a single matrix (N, D) improves efficiency by allowing parallel processing of multiple data points simultaneously during training.",
+      "sources": [
+        "C:88-145",
+        "P:c0526,c0527,c0528,c0529",
+        "P:c0528,c0529,c0530,c0531"
+      ],
+      "generator_heading": "Motivation",
+      "id": "tensors_s02:u22b3a91f4704d7a0"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike lists of vectors, tensors organize data into contiguous multi-dimensional arrays. This structure distinguishes them from simple Python lists by enforcing fixed dimensional shapes.",
+      "sources": [
+        "C:88-145",
+        "P:c0502,c0503,c0504,c0505",
+        "P:c0528,c0529,c0530,c0531"
+      ],
+      "id": "tensors_s02:u4fd25ce42a09a496"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The `np.ones` function generates tensors with arbitrary values solely to establish the correct shape dimensions required for subsequent model operations.",
+      "sources": [
+        "C:88-145",
+        "P:c0514,c0515,c0516,c0517",
+        "L:c0518"
+      ],
+      "id": "tensors_s02:u7f795093029d4d07"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Using views for tensor operations saves memory by avoiding copies, but requires caution as modifying the original data inadvertently alters all dependent views.",
+      "sources": [
+        "C:88-145",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "id": "tensors_s02:ud5d2899fc7d6e585"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A weight matrix transforms a Din-dimensional input to a Dout-dimensional output via matrix multiplication, representing a core neural network parameter structure.",
+      "sources": [
+        "C:88-145",
+        "P:c0548,c0549,c0550,c0551"
+      ],
+      "id": "tensors_s02:u74221c354bdd0e90"
+    }
+  ]
+}

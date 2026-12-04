@@ -1,0 +1,84 @@
+{
+  "input_hash": "fbd51e1cfca5b040c4fa6b1b338d55a657e8767c5f2f445c00a7917d2150eeb3",
+  "units_hash": "22aeb09a7b4b256eb2decd6134b6988564a7c4c943920a0ca2b8fa2b6c7aa59e",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A single tensor dimension can represent multiple logical dimensions. The `total_hidden` dimension is a flattened view of `heads * hidden1`, allowing operations on specific sub-dimensions without changing data layout.",
+      "sources": [
+        "C:259-281",
+        "P:c0692,c0693,c0694,c0695",
+        "P:c0698,c0699,c0700,c0701"
+      ],
+      "id": "tensors_s05:udeae83668bc84646"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The `rearrange` function splits a flattened dimension into named sub-dimensions like `heads` and `hidden1`. This creates a view of the data, enabling matrix multiplication on specific parts before recombining them.",
+      "sources": [
+        "C:259-281",
+        "P:c0706,c0707,c0708,c0709",
+        "P:c0710,c0711,c0712,c0713"
+      ],
+      "id": "tensors_s05:u6c256eb772b71790"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Standard libraries lack named dimensions for complex manipulations. This design solves the problem of operating on specific sub-dimensions within a flattened vector, inspired by Einstein summation notation for better bookkeeping.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0692,c0693,c0694,c0695",
+        "P:c0714,c0715,c0716,c0717"
+      ],
+      "generator_heading": "Motivation",
+      "id": "tensors_s05:u157a2afd4da32445"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike universal reshaping, this method specifically handles cases where a dimension represents two dimensions. It allows switching between flattened and structured views without claiming superiority over other tensor operations.",
+      "sources": [
+        "C:259-281",
+        "P:c0698,c0699,c0700,c0701",
+        "P:c0708,c0709,c0710,c0711"
+      ],
+      "id": "tensors_s05:u8019a3ce49c8f594"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The code uses `rearrange(x, \"... (heads hidden1) -> ... heads hidden1\", heads=2)` to split the second dimension. This operation is a view that does not copy data, facilitating efficient subsequent matrix multiplications.",
+      "sources": [
+        "C:259-281",
+        "P:c0710,c0711,c0712,c0713",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "id": "tensors_s05:uce6a364ba5e13026"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The user must explicitly specify how to split dimensions, as a vector of size 8 could be 2x4 or 4x2. Incorrect specification leads to logical errors, though the underlying data remains unchanged as a view.",
+      "sources": [
+        "C:259-281",
+        "P:c0708,c0709,c0710,c0711",
+        "P:c0710,c0711,c0712,c0713"
+      ],
+      "id": "tensors_s05:u4424f26cd8f3e959"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A 3x8 matrix where the 8-dimension represents a 2x4 matrix is split into 3x2x4. After multiplying by a weight matrix W, the heads and hidden2 dimensions are combined back into a 3x8 matrix.",
+      "sources": [
+        "C:259-281",
+        "P:c0698,c0699,c0700,c0701",
+        "P:c0714,c0715,c0716,c0717"
+      ],
+      "id": "tensors_s05:ua3e2db0ec7a1c7f3"
+    }
+  ]
+}

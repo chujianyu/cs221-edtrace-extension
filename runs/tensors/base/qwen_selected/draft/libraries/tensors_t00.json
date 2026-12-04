@@ -1,0 +1,77 @@
+{
+  "input_hash": "293d721439d5205fde1f6a02d14622087a528ebb948f9ba6457778ada41d0388",
+  "units_hash": "0df4556cee7d22eaf339c370e126c3cfbf192b7fab7c8b224f89fe51c32b5297",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensors are multi-dimensional arrays representing data, parameters, and gradients. They generalize scalars, vectors, and matrices to any rank, serving as the fundamental atoms of modern machine learning.",
+      "sources": [
+        "C:1-139",
+        "P:c0490,c0491,c0492,c0493",
+        "P:c0498,c0499,c0500,c0501",
+        "P:c0500,c0501,c0502,c0503"
+      ],
+      "id": "tensors_t00:u0e15c8be2c324d9a"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Tensor operations like slicing and transposition create views rather than copies. Modifying a tensor automatically updates these views, ensuring memory efficiency but requiring caution to avoid subtle bugs.",
+      "sources": [
+        "C:1-139",
+        "P:c0568,c0569,c0570,c0571",
+        "P:c0712,c0713,c0714,c0715",
+        "L:c0567"
+      ],
+      "id": "tensors_t00:u78a596d1af64d4ed"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Structured tensors are generated via commands like `np.zeros` or `np.eye` instead of manual entry. This allows efficient creation of initialization matrices, identity matrices, and random distributions for model parameters.",
+      "sources": [
+        "C:1-139",
+        "P:c0514,c0515,c0516,c0517",
+        "L:c0497",
+        "L:c0518"
+      ],
+      "id": "tensors_t00:uc0cea4e4a1fb76bd"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A dataset of N examples, each with D dimensions, forms an (N, D) tensor. In vision, images are represented as (N, H, W, C) tensors, where C denotes color channels like red, green, and blue.",
+      "sources": [
+        "C:1-139",
+        "P:c0522,c0523,c0524,c0525",
+        "P:c0568,c0569,c0570,c0571"
+      ],
+      "id": "tensors_t00:u63e521dc1853365f"
+    },
+    {
+      "focus": "comparison",
+      "label": "Connection",
+      "text": "Matrix multiplication is the core operation in deep learning, often implemented in hardware. Libraries like `einops` generalize this by using named dimensions to make computations more legible and less error-prone.",
+      "sources": [
+        "C:1-139",
+        "P:c0570,c0571,c0572,c0573",
+        "P:c0572,c0573,c0574,c0575",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "id": "tensors_t00:u837822612ff935b5"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While tensors unify representation of data and parameters, mutating them can lead to unexpected behavior since views share underlying data. This design prioritizes memory efficiency over isolation.",
+      "sources": [
+        "C:1-139",
+        "P:c0568,c0569,c0570,c0571",
+        "P:c0712,c0713,c0714,c0715",
+        "L:c0567"
+      ],
+      "id": "tensors_t00:u468d1e7891016c68"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "topic": "tensors: tensor_examples, viewing_tensors; Here are some typical tensors that show up in machine learning. Here, `np.ones` is arbitrary; we're just trying to get a tensor of the right shape. We often batch examples together (for efficiency).",
+  "questions": {
+    "meaning": "Define the important tensors concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "tensors: tensor_examples, viewing_tensors; Here are some typical tensors that show up in machine learning. Here, `np.ones` is arbitrary; we're just trying to get a tensor of the right shape. We often batch examples together (for efficiency).",
+      "text": "88:     new_x = np.load(\"var/x.npy\")  # @inspect new_x\n89: \n90: \n91: def tensor_examples():\n92:     text(\"Here are some typical tensors that show up in machine learning.\")\n93: \n94:     # A D-dimensional data point\n95:     D = 2  # Number of dimensions\n96:     x = np.ones(D)  # @inspect x\n97:     text(\"Here, `np.ones` is arbitrary; we're just trying to get a tensor of the right shape.\")\n98: \n99:     text(\"We often batch examples together (for efficiency).\")  # @clear x\n100:     N = 3  # Number of examples\n101:     # A dataset of N examples, each D-dimensional point\n102:     x = np.ones((N, D))  # @inspect x\n103: \n104:     text(\"In language modeling, each example is a whole sequence of length.\")  # @clear x\n105:     L = 4  # Length of sequence\n106:     # A dataset of N examples, each length L, each position is D-dimensional\n107:     x = np.ones((N, L, D))  # @inspect x\n108: \n109:     text(\"In vision, images have\")  # @clear x\n110:     H = 2  # A height\n111:     W = 2  # A width\n112:     C = 3  # A number of channels (red, green, blue)\n113:     x = np.ones((N, H, W, C))\n114: \n115:     text(\"In a neural network, we have a weight matrix that transforms a\")  # @clear x\n116:     Din = 3  # ...a Din-dimensional input\n117:     Dout = 2  # ...to a Dout-dimensional output\n118:     w = np.ones((Din, Dout))  # @inspect w\n119: \n120:     text(\"In general, the parameters of a neural network model are a collection of tensors.\")\n121:     text(\"For example, here are the parameters of the DeepSeek v3 model \"), link(\"https://arxiv.org/abs/2412.19437\")\n122:     link(\"https://huggingface.co/deepseek-ai/DeepSeek-V3?show_file_info=model.safetensors.index.json\", title=\"DeepSeek-V3 on Hugging Face\")\n123: \n124: \n125: def viewing_tensors():\n126:     text(\"Given a tensor, you can extract parts of it.\")\n127:     x = np.random.randn(2, 3)  # @inspect x\n128: \n129:     # Get row 0\n130:     y = x[0]  # @inspect y\n131: \n132:     # Get column 1\n133:     y = x[:, 1]  # @inspect y\n134: \n135:     # Transpose the matrix\n136:     y = x.transpose(1, 0)  # @inspect y\n137: \n138:     text(\"Note that these operations do not make a copy of the tensor.\")\n139:     text(\"...so if you modify the tensor, you modify the view.\")\n140:     text(\"Check that mutating x also mutates y.\")\n141:     x[0][0] = 100  # @inspect x y\n142:     text(\"Generally, be careful and don't mutate tensors if you don't need to!\")\n143: \n144: \n145: def elementwise_operations():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "47\nfunction ADABOOST (examples, L, K ) returns a hypothesis\ninputs: examples, set of N labeled examples (x1, y1), . . . ,(xN , yN )\nL, a learning algorithm\nK , the number of hypotheses in the ensemble\nlocal variables: w, a vector of N example weights, initially all 1/N\nh, a vector of K hypotheses\nz, a vector of K hypothesis weights\nǫ← a small positive number, used to avoid division by zero\nfor k = 1 to K do\nh[k ]← L(examples, w)\nerror← 0\nfor j = 1 to N do // Compute the total error",
+      "section": "Learning algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "test that matches a nonempty subset examples t of examples\nsuch that the members of examples t are all positive or all negative\nif there is no such t then return failure\nif the examples in examples t are positive then o← Yes else o← No\nreturn a decision list with initial test t and outcome o and remaining tests given by\nDECISION -L IST-L EARNING (examples − examples t)\nFigure 19.11 An algorithm for learning decision lists.",
+      "section": "Learning algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "tensors.py:91: def tensor_examples():\ntensors.py:92:     text(\"Here are some typical tensors that show up in machine learning.\")\ntensors.py:125: def viewing_tensors():\ntensors.py:126:     text(\"Given a tensor, you can extract parts of it.\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 3437,
+      "text": "Its shape is a list of basically the size um, which is three because it has three elements in it. Okay. Here is a rank two tensor, also known as a matrix. Um, and this is a two by three matrix. And its shape is written as a list containing two and three. Because it's two by three, and in general, a tensor can be any rank."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 3542,
+      "text": "Okay. So okay. So that's some examples of tensors. Um, you usually don't rate tensors by writing down on the entries. You use special commands to generate tensors. For example you can generate a two by three um tensor of all zeros."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3588,
+      "text": "Um, now let's do some, you know, try to see how tensors might be applied just to get some intuition because, I mean, this is kind of abstract so far. So remember that tensors generally show up all over the place in machine learning. So one type of tensor, um, that you'll see a lot is a data point. And machine learning is generally a d dimensional vector where it's a vector."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3605,
+      "text": "So one type of tensor, um, that you'll see a lot is a data point. And machine learning is generally a d dimensional vector where it's a vector. So you might have a. If d is two then is a two dimensional vector. Um here I'm putting one's just as a shorthand."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 3618,
+      "text": "So you might have a. If d is two then is a two dimensional vector. Um here I'm putting one's just as a shorthand. I'm not going to really pay it too much attention to the entries here. Um, one thing that you'll typically see in deep learning is that you batch examples up together."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 3628,
+      "text": "I'm not going to really pay it too much attention to the entries here. Um, one thing that you'll typically see in deep learning is that you batch examples up together. So you could have a list of these d dimensional vectors, but it's typically um. Typically you would basically create a two dimensional tensor aka a matrix where the first dimension is n the number of examples, and the second is d."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3640,
+      "text": "So you could have a list of these d dimensional vectors, but it's typically um. Typically you would basically create a two dimensional tensor aka a matrix where the first dimension is n the number of examples, and the second is d. So this has three data points, each of which is a two dimensional vector. Okay. So um, you also see in language modeling, um, you often deal with higher than two ordered tensors because each example is a sentence."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 3660,
+      "text": "So this has three data points, each of which is a two dimensional vector. Okay. So um, you also see in language modeling, um, you often deal with higher than two ordered tensors because each example is a sentence. It's a sequence, right. So let L be the length of a sequence. So you might have a tensor which is n by l by d which means that there are n examples."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 3737,
+      "text": "So I'm not going to show the whole four dimensional vector but of a tensor. But now there's a four dimensional tensor which is um number of examples height width and then number of channels. Okay. And you can get the idea you can make this a lot more complicated. So the reason I introduced this is that I want you to kind of get comfortable thinking about tensors natively."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 3773,
+      "text": "But I'm going to show you how you can, um, embrace tensors so that it hopefully isn't as confusing. Um, okay, so here's another example. So a neural network, we have these weight matrices, which I'll talk about later, that transforms an d dimensional input into a d dimensional output. And by simply a matrix multiplication."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 5026,
+      "text": "So what happens over here is that before I had this, um, this three by eight matrix, and now I have this three by two by four tensor. Okay. So this is what Re-arrange does. And all these operations are just views. They don't actually. Sorry. This operation is a view. It doesn't actually change the underlying data. Now I can take this and I can multiply this matrix by W."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 3429,
+      "text": "Okay, so here's a slightly more interesting tensor. It's a rank one tensor, also known as a vector, um, and is a vector one, two, three."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 3468,
+      "text": "It can be rank three. It can be rank 100. Here is a bigger tensor."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 3522,
+      "text": "Um x1 zero gives you um, the, the the first row of this, this matrix and x1 zero two will give you the, this element two which would be nine."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 3561,
+      "text": "You can generate a two by three of all ones. You can generate from kind of random, uh, normal distributed variables."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 3979,
+      "text": "And this is really the bread and butter of deep learning matrix multiplication."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 5019,
+      "text": "I guess there's no point in one by eight. So I tell it that it should be a two by four matrix."
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 5057,
+      "text": "And then I can combine it back to get a three by eight matrix."
+    }
+  ]
+}

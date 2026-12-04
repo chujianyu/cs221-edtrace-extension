@@ -1,0 +1,85 @@
+{
+  "input_hash": "5858de75b63abac5de500a399304b79194b7393cb92380b9d27e8eb7308b3d99",
+  "units_hash": "5364f348f58155b5484cd95ff27f38df95dc1d776e0451d14970a03c74eab22b",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensors are the fundamental atoms of machine learning, representing data, parameters, gradients, and activations. They generalize vectors and matrices to arbitrary ranks, serving as the universal data structure for modern algorithms.",
+      "sources": [
+        "C:1-31",
+        "O:tensors_s00",
+        "P:c0490,c0491,c0492,c0493"
+      ],
+      "generator_heading": "Tensor Definition",
+      "id": "tensors_s00:u95eb1a312a749185"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Tensors support elementwise operations like squaring or multiplying by scalars. These operations apply functions to every individual element simultaneously, enabling efficient vectorized computation without explicit loops over data points.",
+      "sources": [
+        "P:c0568,c0569,c0570,c0571",
+        "P:c0570,c0571,c0572,c0573"
+      ],
+      "generator_heading": "Elementwise Operations",
+      "id": "tensors_s00:u15a0a9d3008f67a1"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Matrix multiplication is the core operation in deep learning, often described as the 'bread and butter' of the field. Hardware is specifically optimized for this operation, making it the primary mechanism for transforming data through neural network layers.",
+      "sources": [
+        "P:c0570,c0571,c0572,c0573",
+        "P:c0572,c0573,c0574,c0575",
+        "L:c0551"
+      ],
+      "generator_heading": "Matrix Multiplication",
+      "id": "tensors_s00:u6efecdf849fccc91"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Operations like 'rearrange' change tensor shapes by permuting dimensions without copying underlying data, acting as a view. This allows flexible reshaping of multi-dimensional arrays into matrices for subsequent linear algebra operations.",
+      "sources": [
+        "P:c0712,c0713,c0714,c0715",
+        "L:c0716"
+      ],
+      "generator_heading": "Dimensional Manipulation",
+      "id": "tensors_s00:u135b3b019018ee5a"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The 'sum' operation performs generalized matrix multiplication or reduction along specific dimensions. It aggregates values across a chosen axis, effectively collapsing tensor dimensions to produce lower-rank results or scalars.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0680,c0681,c0682,c0683"
+      ],
+      "generator_heading": "Generalized Summation",
+      "id": "tensors_s00:ub3c5c7b5370c5fbc"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Tensors are often views of underlying data rather than independent copies. Mutating a tensor can inadvertently alter the original source data, leading to subtle bugs. Care must be taken to avoid unintended side effects during computation.",
+      "sources": [
+        "P:c0568,c0569,c0570,c0571",
+        "L:c0567"
+      ],
+      "generator_heading": "Tensor Mutability",
+      "id": "tensors_s00:u6f7e270fa3c0219b"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Libraries like 'einops' manipulate tensors using named dimensions instead of numeric indices. This approach, inspired by Einstein summation notation, provides better bookkeeping and legibility for complex tensor transformations compared to raw indexing.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "L:c0627"
+      ],
+      "generator_heading": "Named Dimension Operations",
+      "id": "tensors_s00:uf76dde25141b5ed3"
+    }
+  ]
+}

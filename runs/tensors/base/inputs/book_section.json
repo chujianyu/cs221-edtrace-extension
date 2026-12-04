@@ -1,0 +1,426 @@
+{
+  "kind": "lecture_textbook_excerpts",
+  "lecture": "tensors",
+  "resources": {
+    "aima": {
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "status": "ready",
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44",
+      "pdf_pages": [
+        4,
+        5,
+        6,
+        7,
+        11,
+        12,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        33,
+        34,
+        35,
+        42,
+        43,
+        46,
+        47,
+        50,
+        51
+      ]
+    },
+    "pgm": {
+      "title": "Probabilistic Graphical Models: Principles and Techniques (authors public introduction)",
+      "url": "https://pgm.stanford.edu/intro.pdf",
+      "status": "unreadable_text",
+      "pdf_sha256": "3eeab4ffff3ade5659521ff56d6aac6f7ef1d1ecefff557fefa2b3e33bd69a3d",
+      "pdf_pages": []
+    },
+    "rl": {
+      "title": "Reinforcement Learning: An Introduction, second edition",
+      "url": "http://incompleteideas.net/book/RLbook2020.pdf",
+      "status": "ready",
+      "pdf_sha256": "2dd0d71d9ee883fbeb99f9b888c65ac3255fae2512203d11b18e838befffe9a6",
+      "pdf_pages": [
+        69,
+        70,
+        71,
+        80,
+        81,
+        82,
+        83,
+        104,
+        105,
+        106,
+        142,
+        143,
+        144,
+        145,
+        151,
+        152,
+        153,
+        223,
+        224,
+        225,
+        226,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353
+      ]
+    },
+    "esl": {
+      "title": "The Elements of Statistical Learning, second edition",
+      "url": "https://hastie.su.domains/ElemStatLearn/printings/ESLII_print12.pdf",
+      "status": "ready_public_previews",
+      "chapters": [
+        3,
+        4,
+        11
+      ],
+      "scope": "Only publisher public two-page previews; full book was not retrieved."
+    }
+  },
+  "passages": [
+    {
+      "id": "aima-p46-0",
+      "kind": "external",
+      "text": "46 Chapter 19 Learning from Examples\nfunction MODEL -S ELECTION (Learner, examples, k ) returns a (hypothesis, error rate) pair\nerr← an array, indexed by size, storing validation-set error rates\ntraining set, test set← a partition of examples into two sets\nfor size = 1 to∞ do\nerr [size]← CROSS -VALIDATION (Learner, size, training set, k )\nif err is starting to increase significantly then\nbest size← the value of size with minimum err [size]\nh← Learner(best size, training set )\nreturn h, ERROR -R ATE(h, test set)\nfunction CROSS -VALIDATION (Learner, size, examples, k ) returns error rate\nN←",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Learning algorithms",
+      "pdf_page": 46,
+      "pdf_pages": [
+        46,
+        46
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "3a1e876874649fbbca13e0f8a2673abd19fa016e3c7123617670a74f35281da6",
+      "lectures": [
+        "linear_regression",
+        "linear_classification",
+        "backpropagation",
+        "deep_learning",
+        "tensors"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p46-80",
+      "kind": "external",
+      "text": ")\nreturn h, ERROR -R ATE(h, test set)\nfunction CROSS -VALIDATION (Learner, size, examples, k ) returns error rate\nN← the number of examples\nerrs← 0\nfor i = 1 to k do\nvalidation set← examples[(i− 1)× N/k:i× N/k]\ntraining set← examples − validation set\nh← Learner(size, training set)\nerrs← errs + E RROR -R ATE(h, validation set )\nreturn errs / k // average error rate on validation sets, across k-fold cross- validation\nFigure 19.8 An algorithm to select the model that has the lowest validati on error. It builds\nmodels of increasing complexity, and choosing the one with",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Learning algorithms",
+      "pdf_page": 46,
+      "pdf_pages": [
+        46,
+        46
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "27a6397796f670d6c326ae80f609a7e7a461c7a7f03447f7f637799d3dca8e6d",
+      "lectures": [
+        "linear_regression",
+        "linear_classification",
+        "backpropagation",
+        "deep_learning",
+        "tensors"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p46-160",
+      "kind": "external",
+      "text": "the model that has the lowest validati on error. It builds\nmodels of increasing complexity, and choosing the one with b est empirical error rate, err ,\non the validation data set. Learner(size, examples) returns a hypothesis whose complexity\nis set by the parameter size, and which is trained on examples. In C ROSS -VALIDATION ,\neach iteration of the for loop selects a different slice of the examples as the validation set,\nand keeps the other examples as the training set. It then retu rns the average validation set\nerror over all the folds. Once we have determined which",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Learning algorithms",
+      "pdf_page": 46,
+      "pdf_pages": [
+        46,
+        46
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "66f746fb304dbe53ef51de8053966fa5f0a286e2c434f858439b4dcee1d246c1",
+      "lectures": [
+        "linear_regression",
+        "linear_classification",
+        "backpropagation",
+        "deep_learning",
+        "tensors"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p46-240",
+      "kind": "external",
+      "text": "training set. It then retu rns the average validation set\nerror over all the folds. Once we have determined which value of the size parameter is best,\nMODEL -S ELECTION returns the model (i.e., learner/hypothesis) of that size, trained on all\nthe training examples, along with its error rate on the held- out test examples.\nfunction DECISION -L IST-L EARNING (examples) returns a decision list, or failure\nif examples is empty then return the trivial decision list No\nt← a test that matches a nonempty subset examples t of examples\nsuch that the members of examples t are all positive",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Learning algorithms",
+      "pdf_page": 46,
+      "pdf_pages": [
+        46,
+        46
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "6490935278ea3ab270118098b0496ae7770e955ac9311f1289ec79325247349d",
+      "lectures": [
+        "linear_regression",
+        "linear_classification",
+        "backpropagation",
+        "deep_learning",
+        "tensors"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p46-320",
+      "kind": "external",
+      "text": "test that matches a nonempty subset examples t of examples\nsuch that the members of examples t are all positive or all negative\nif there is no such t then return failure\nif the examples in examples t are positive then o← Yes else o← No\nreturn a decision list with initial test t and outcome o and remaining tests given by\nDECISION -L IST-L EARNING (examples − examples t)\nFigure 19.11 An algorithm for learning decision lists.",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Learning algorithms",
+      "pdf_page": 46,
+      "pdf_pages": [
+        46,
+        46
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "eaa79f0a00737de58fc355f1936e031ffbc7cab8a0c46e640af60c0ebf644da9",
+      "lectures": [
+        "linear_regression",
+        "linear_classification",
+        "backpropagation",
+        "deep_learning",
+        "tensors"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p47-0",
+      "kind": "external",
+      "text": "47\nfunction ADABOOST (examples, L, K ) returns a hypothesis\ninputs: examples, set of N labeled examples (x1, y1), . . . ,(xN , yN )\nL, a learning algorithm\nK , the number of hypotheses in the ensemble\nlocal variables: w, a vector of N example weights, initially all 1/N\nh, a vector of K hypotheses\nz, a vector of K hypothesis weights\nǫ← a small positive number, used to avoid division by zero\nfor k = 1 to K do\nh[k ]← L(examples, w)\nerror← 0\nfor j = 1 to N do // Compute the total error",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Learning algorithms",
+      "pdf_page": 47,
+      "pdf_pages": [
+        47,
+        47
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "b5657a604aba00fdc872e4f911c6bf3325cea8b1e778e20b1d36ed894e3e2f01",
+      "lectures": [
+        "linear_regression",
+        "linear_classification",
+        "backpropagation",
+        "deep_learning",
+        "tensors"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p47-80",
+      "kind": "external",
+      "text": "K do\nh[k ]← L(examples, w)\nerror← 0\nfor j = 1 to N do // Compute the total error for h[k ]\nif h[k ](xj )⁄= yj then error← error + w[j]\nif error > 1/2 then break from loop\nerror← min(error, 1− ǫ)\nfor j = 1 to N do // Give more weight to the examples h[k ] got wrong\nif h[k ](xj ) = yj then w[j]← w[j]· error/(1− error)\nw← NORMALIZE (w)\nz[k ]← 12 log ((1− error)/error) // Give more weight to accurate h[k ]\nreturn Function(x) : ∑ zi hi(x)\nFigure 19.25 The",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Learning algorithms",
+      "pdf_page": 47,
+      "pdf_pages": [
+        47,
+        47
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "072e66abfaf80350a9e62ed3cc625f49e3404009028abb092073afd24dfdc257",
+      "lectures": [
+        "linear_regression",
+        "linear_classification",
+        "backpropagation",
+        "deep_learning",
+        "tensors"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "aima-p47-160",
+      "kind": "external",
+      "text": "log ((1− error)/error) // Give more weight to accurate h[k ]\nreturn Function(x) : ∑ zi hi(x)\nFigure 19.25 The A DABOOST variant of the boosting method for ensemble learning. The\nalgorithm generates hypotheses by successively reweighting the training examples. The func-\ntion W EIGHTED -M AJORITY generates a hypothesis that returns the output value with th e\nhighest vote from the hypotheses in h, with votes weighted by z. For regression problems, or\nfor binary classification with two classes -1 and 1, this is ∑k h[k]z[k].",
+      "url": "https://aima.cs.berkeley.edu/algorithms.pdf",
+      "title": "Artificial Intelligence: A Modern Approach (official algorithm supplement)",
+      "section": "Learning algorithms",
+      "pdf_page": 47,
+      "pdf_pages": [
+        47,
+        47
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "d9c32e8a06cbdcf966bea996063526d64ff0985cac21a2978c8b4f2c61c2c44d",
+      "lectures": [
+        "linear_regression",
+        "linear_classification",
+        "backpropagation",
+        "deep_learning",
+        "tensors"
+      ],
+      "pdf_sha256": "64a11241eb336780ccae716a732e20a83c385c724cc60459bffd86231fd60e44"
+    },
+    {
+      "id": "esl-ch11-esl-p1-0",
+      "kind": "external",
+      "text": "11\nNeural Networks\n11.1 Introduction\nIn this chapter we describe a class of learning methods that was developed\nseparately in different fields—statistics and artificial intelligence—based\non essentially identical models. The central idea is to extract linear com-\nbinations of the inputs as derived features, and then model the target as\na nonlinear function of these features. The result is a powerful learning\nmethod, with widespread applications in many fields. We first discuss the\nprojection pursuit model, which evolved in the domain of semiparamet-\nric statistics and smoothing. The rest of the chapter is devoted to neural\nnetwork models.\n11.2 Projection",
+      "url": "https://page-one.springer.com/pdf/preview/10.1007/978-0-387-84858-7_11",
+      "title": "The Elements of Statistical Learning, second edition",
+      "section": "Chapter 11, public two-page preview",
+      "pdf_page": 1,
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "38b3a85fc6eb76122eedbd1f5a3c40d02b24f48562897b4a812750e93c232f82",
+      "lectures": [
+        "deep_learning",
+        "backpropagation",
+        "tensors"
+      ],
+      "pdf_sha256": "ddc2b5614b226777ec3612f74ec3099995cfd78b3bd6e0dc9e01e0115cad0b87"
+    },
+    {
+      "id": "esl-ch11-esl-p1-80",
+      "kind": "external",
+      "text": "domain of semiparamet-\nric statistics and smoothing. The rest of the chapter is devoted to neural\nnetwork models.\n11.2 Projection Pursuit Regression\nAs in our generic supervised learning problem, assume we have an input\nvector X with p components, and a targetY.L e tωm,m =1 ,2,...,M, be\nunit p-vectors of unknown parameters. The projection pursuit regression\n(PPR) model has the form\nf(X)=\nM∑\nm=1\ngm(ωTmX). (11.1)\nThis is an additive model, but in the derived featuresVm = ωTmX rather\nthan the inputs themselves. The functionsgm are unspecified and are esti-\n © Springer Science+Business Media, LLC 2009 \nT. Hastie et al.,",
+      "url": "https://page-one.springer.com/pdf/preview/10.1007/978-0-387-84858-7_11",
+      "title": "The Elements of Statistical Learning, second edition",
+      "section": "Chapter 11, public two-page preview",
+      "pdf_page": 1,
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "d8dbcbd4780264c932567fef3c425bdf77b2ae1ffda070f255eb517b5c4e1cc9",
+      "lectures": [
+        "deep_learning",
+        "backpropagation",
+        "tensors"
+      ],
+      "pdf_sha256": "ddc2b5614b226777ec3612f74ec3099995cfd78b3bd6e0dc9e01e0115cad0b87"
+    },
+    {
+      "id": "esl-ch11-esl-p1-160",
+      "kind": "external",
+      "text": "the inputs themselves. The functionsgm are unspecified and are esti-\n © Springer Science+Business Media, LLC 2009 \nT. Hastie et al., The Elements of Statistical Learning, Second Edition, 389\nDOI: 10.1007/b94608_11,",
+      "url": "https://page-one.springer.com/pdf/preview/10.1007/978-0-387-84858-7_11",
+      "title": "The Elements of Statistical Learning, second edition",
+      "section": "Chapter 11, public two-page preview",
+      "pdf_page": 1,
+      "pdf_pages": [
+        1,
+        1
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "183341ab85aae0259c1fb3658e50dadab601311d50ccd354aa6e2897dce61dbd",
+      "lectures": [
+        "deep_learning",
+        "backpropagation",
+        "tensors"
+      ],
+      "pdf_sha256": "ddc2b5614b226777ec3612f74ec3099995cfd78b3bd6e0dc9e01e0115cad0b87"
+    },
+    {
+      "id": "esl-ch11-esl-p2-0",
+      "kind": "external",
+      "text": "390 Neural Networks\ng(V)\nX1X2\ng(V)\nX1X2\nFIGURE 11.1.Perspective plots of two ridge functions.\n(Left:) g(V)=1 /[1+exp( −5(V −0.5))],w h e r eV =( X1 +X2)/\n√\n2.\n(Right:) g(V)=( V +0.1)sin(1/(V/3+0 .1)),w h e r eV = X1.\nmated along with the directionsωm using some flexible smoothing method\n(see below).\nThe function gm(ωTmX) is called aridge function in IRp.I tv a r i e so n l y\nin the direction defined by the vectorωm. The scalar variableVm = ωTmX\nis the projection ofX onto the unit vectorωm, and we seekωm so that\nthe model fits well, hence the",
+      "url": "https://page-one.springer.com/pdf/preview/10.1007/978-0-387-84858-7_11",
+      "title": "The Elements of Statistical Learning, second edition",
+      "section": "Chapter 11, public two-page preview",
+      "pdf_page": 2,
+      "pdf_pages": [
+        2,
+        2
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "f480ac8c25d54f146c2eefda1ba45923ea1226b503e4c7e269778ed0ead4ded5",
+      "lectures": [
+        "deep_learning",
+        "backpropagation",
+        "tensors"
+      ],
+      "pdf_sha256": "ddc2b5614b226777ec3612f74ec3099995cfd78b3bd6e0dc9e01e0115cad0b87"
+    },
+    {
+      "id": "esl-ch11-esl-p2-80",
+      "kind": "external",
+      "text": "ωTmX\nis the projection ofX onto the unit vectorωm, and we seekωm so that\nthe model fits well, hence the name “projection pursuit.” Figure 11.1 shows\nsomeexamplesofridgefunctions.Intheexampleontheleft ω=( 1/\n√\n2)(1,1)T,\nso that the function only varies in the direction X1 +X2. In the example\non the right,ω =( 1,0).\nThe PPR model (11.1) is very general, since the operation of forming\nnonlinear functions of linear combinations generates a surprisingly large\nclass of models. For example, the productX1·X2 can be written as [(X1 +\nX2)2 −(X1 −X2)2]/4, and higher-order products can be represented simi-\nlarly.\nIn fact, ifM is taken",
+      "url": "https://page-one.springer.com/pdf/preview/10.1007/978-0-387-84858-7_11",
+      "title": "The Elements of Statistical Learning, second edition",
+      "section": "Chapter 11, public two-page preview",
+      "pdf_page": 2,
+      "pdf_pages": [
+        2,
+        2
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "6052f51a5f1a593053df0302bf6c4e0b602fb3882da41455a3016b009fc5835b",
+      "lectures": [
+        "deep_learning",
+        "backpropagation",
+        "tensors"
+      ],
+      "pdf_sha256": "ddc2b5614b226777ec3612f74ec3099995cfd78b3bd6e0dc9e01e0115cad0b87"
+    },
+    {
+      "id": "esl-ch11-esl-p2-160",
+      "kind": "external",
+      "text": "written as [(X1 +\nX2)2 −(X1 −X2)2]/4, and higher-order products can be represented simi-\nlarly.\nIn fact, ifM is taken arbitrarily large, for appropriate choice ofgm the\nPPR model can approximate any continuous function in IRp arbitrarily\nwell. Such a class of models is called auniversal approximator. However\nthis generality comes at a price. Interpretation of the fitted model is usually\ndifficult, because each input enters into the model in a complex and multi-\nfaceted way. As a result, the PPR model is most useful for prediction, and\nnot very useful for producing an understandable model for the data. The",
+      "url": "https://page-one.springer.com/pdf/preview/10.1007/978-0-387-84858-7_11",
+      "title": "The Elements of Statistical Learning, second edition",
+      "section": "Chapter 11, public two-page preview",
+      "pdf_page": 2,
+      "pdf_pages": [
+        2,
+        2
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "a0564ad9d5a1352426e94f4218f71285930b290b01b11592a358de93c3252415",
+      "lectures": [
+        "deep_learning",
+        "backpropagation",
+        "tensors"
+      ],
+      "pdf_sha256": "ddc2b5614b226777ec3612f74ec3099995cfd78b3bd6e0dc9e01e0115cad0b87"
+    },
+    {
+      "id": "esl-ch11-esl-p2-240",
+      "kind": "external",
+      "text": "PPR model is most useful for prediction, and\nnot very useful for producing an understandable model for the data. The\nM = 1 model, known as the single index model in econometrics, is an\nexception. It is slightly more general than the linear regression model, and\noffers a similar interpretation.\nHow do we fit a PPR model, given training data (xi,yi), i =1 ,2,...,N ?\nWe seek the approximate minimizers of the error function\nN∑\ni=1\n[\nyi −\nM∑\nm=1\ngm(ωTmxi)\n]2\n(11.2)",
+      "url": "https://page-one.springer.com/pdf/preview/10.1007/978-0-387-84858-7_11",
+      "title": "The Elements of Statistical Learning, second edition",
+      "section": "Chapter 11, public two-page preview",
+      "pdf_page": 2,
+      "pdf_pages": [
+        2,
+        2
+      ],
+      "extraction": "original PDF text",
+      "span_sha256": "ab085a22b86440e8ad603b99824cee09d849cead8c9d7390767b84d37b73df77",
+      "lectures": [
+        "deep_learning",
+        "backpropagation",
+        "tensors"
+      ],
+      "pdf_sha256": "ddc2b5614b226777ec3612f74ec3099995cfd78b3bd6e0dc9e01e0115cad0b87"
+    }
+  ],
+  "artifact_hash": "e18d98321be89ba28c15a2a90daad303069a236fe7bb7089f8190cba2ca9408a"
+}

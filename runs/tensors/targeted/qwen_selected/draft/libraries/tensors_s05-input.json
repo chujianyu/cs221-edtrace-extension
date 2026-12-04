@@ -1,0 +1,99 @@
+{
+  "topic": "tensors: einops_rearrange; Sometimes, a dimension represents two dimensions ...and you want to operate on one of them. ...where `total_hidden` is a flattened representation of `heads * hidden1`",
+  "questions": {
+    "meaning": "Define the important tensors concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "tensors: einops_rearrange; Sometimes, a dimension represents two dimensions ...and you want to operate on one of them. ...where `total_hidden` is a flattened representation of `heads * hidden1`",
+      "text": "259:     y = reduce(x, \"... hidden -> ...\", \"sum\")  # @inspect y\n260: \n261: \n262: def einops_rearrange():\n263:     text(\"Sometimes, a dimension represents two dimensions\")\n264:     text(\"...and you want to operate on one of them.\")\n265: \n266:     x = torch.ones(3, 8)  # seq total_hidden @inspect x\n267:     text(\"...where `total_hidden` is a flattened representation of `heads * hidden1`\")\n268:     w = torch.ones(4, 4)  # hidden1 hidden2 @inspect w\n269: \n270:     text(\"Break up `total_hidden` into two dimensions (`heads` and `hidden1`):\")\n271:     x = rearrange(x, \"... (heads hidden1) -> ... heads hidden1\", heads=2)  # @inspect x\n272: \n273:     text(\"Perform the transformation by `w`:\")\n274:     x = einsum(x, w, \"... hidden1, hidden1 hidden2 -> ... hidden2\")  # @inspect x\n275: \n276:     text(\"Combine `heads` and `hidden2` back together:\")\n277:     x = rearrange(x, \"... heads hidden2 -> ... (heads hidden2)\")  # @inspect x\n278: \n279: \n280: if __name__ == \"__main__\":\n281:     main()"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "tensors.py:262: def einops_rearrange():\ntensors.py:263:     text(\"Sometimes, a dimension represents two dimensions\")\ntensors.py:280: if __name__ == \"__main__\":\ntensors.py:281:     main()"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 4394,
+      "text": "But it's very easy to mess this up. Okay, so the motivation behind in ops is that there's a library here for manipulating tensors where the dimensions are named. This is inspired by Einstein summation notation. There's a tutorial if you want to go look more at it. Um, and it's basically um, generalized matrix multiplication with good bookkeeping."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 4891,
+      "text": "That's why you get to a two by three matrix where each element is four. Okay. So that's the reduction. Um, rearrange is is sort of like a, I know a bit of a technical trick that, um, is useful in more, I guess, advanced operations. Um, but it's good to know about. So sometimes a dimension actually represents multiple dimensions."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 4934,
+      "text": "Um but when but sometimes you want to take that vector and you put it back into a matrix. So you want a way to kind of go back and forth between a flattened and a flattened version. And this is what rearrange does. So for example, if you have this three by eight matrix and each of these eight dimensional vectors actually represents like a little two by four dimensional um matrix."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 4987,
+      "text": "So I rearrange x and I say um dot dot dot. This this second dimension is heads hidden. So that is, you know, grouped together to denote that this is actually one dimension in the tensor. But it actually is should be written as two and in the output. I basically named the two dimensions heads in hidden one."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 5004,
+      "text": "But it actually is should be written as two and in the output. I basically named the two dimensions heads in hidden one. And I have to tell it how to split, because eight dimensional vector can be either two by 4 or 4 by 2 or 1 by. I guess there's no point in one by eight. So I tell it that it should be a two by four matrix."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 5012,
+      "text": "And I have to tell it how to split, because eight dimensional vector can be either two by 4 or 4 by 2 or 1 by. I guess there's no point in one by eight. So I tell it that it should be a two by four matrix. So what happens over here is that before I had this, um, this three by eight matrix, and now I have this three by two by four tensor. Okay. So this is what Re-arrange does. And all these operations are just views."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 5026,
+      "text": "So what happens over here is that before I had this, um, this three by eight matrix, and now I have this three by two by four tensor. Okay. So this is what Re-arrange does. And all these operations are just views. They don't actually. Sorry. This operation is a view. It doesn't actually change the underlying data. Now I can take this and I can multiply this matrix by W."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 5045,
+      "text": "They don't actually. Sorry. This operation is a view. It doesn't actually change the underlying data. Now I can take this and I can multiply this matrix by W. And then I can combine it back to get a three by eight matrix. So this pattern can be useful because you can kind of keep things as flattened representations."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 5057,
+      "text": "And then I can combine it back to get a three by eight matrix. So this pattern can be useful because you can kind of keep things as flattened representations. And then you can underline them, perform some operation and then put it back. Okay. So to summarize today's lecture here we're using tensors to represent everything."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 5074,
+      "text": "And then you can underline them, perform some operation and then put it back. Okay. So to summarize today's lecture here we're using tensors to represent everything. Um I think the idea of using tensors and expressing everything as a few tensor operations is possible. It's kind of a fun, you know, a puzzle. Um, actually there's something online if you Google like tensor puzzles can be a fun, um, pastime."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 4388,
+      "text": "Um, this basically says, well, transpose these two dimensions and then do the, um, the at."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 4422,
+      "text": "Okay. So let's do a simple example here."
+    }
+  ]
+}

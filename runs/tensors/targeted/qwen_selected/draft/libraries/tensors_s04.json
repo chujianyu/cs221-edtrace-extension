@@ -1,0 +1,88 @@
+{
+  "input_hash": "8fb6292013410e519badbf474a8d1347815f48f5a4c1cb62caa2c3c4a318c1b4",
+  "units_hash": "34891bda7dc33c56fd9f88ce292e90dd4f0331a9e8e836c99b4f286674cd2995",
+  "units": [
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Traditional PyTorch code uses negative indices like -2 and -1, which are hard to track. Einops solves this by allowing named dimensions, inspired by Einstein summation notation, to prevent errors in tensor manipulation.",
+      "sources": [
+        "C:200-262",
+        "P:c0626,c0627,c0628,c0629",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "generator_heading": "Dimension Naming Motivation",
+      "id": "tensors_s04:uc73eca1e877e4e06"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Einsum performs generalized matrix multiplication by listing input dimension names and an output pattern. Dimensions not appearing in the output are summed over, while matching names are combined to form the result.",
+      "sources": [
+        "C:200-262",
+        "P:c0636,c0637,c0638,c0639",
+        "P:c0664,c0665,c0666,c0667"
+      ],
+      "generator_heading": "Einsum Generalized Multiplication",
+      "id": "tensors_s04:ud281868a446f2b96"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The ellipsis symbol (...) represents broadcasting over any number of dimensions. It allows code to remain generic for varying batch sizes without explicitly naming every leading dimension in the operation string.",
+      "sources": [
+        "C:200-262",
+        "P:c0664,c0665,c0666,c0667"
+      ],
+      "generator_heading": "Broadcasting with Ellipsis",
+      "id": "tensors_s04:u6bc3aafd7dffbb90"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The reduce function applies operations like sum or mean along specified dimensions. It replaces verbose indexing like dim=-1 with a named pattern, such as reducing the 'hidden' dimension while preserving others.",
+      "sources": [
+        "C:200-262",
+        "P:c0680,c0681,c0682,c0683"
+      ],
+      "generator_heading": "Tensor Reduction Operation",
+      "id": "tensors_s04:u68417f113eaef556"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Rearrange changes tensor shapes by splitting or merging dimensions, such as converting a vector to a matrix. This operation creates a view rather than copying data, meaning the underlying memory remains unchanged.",
+      "sources": [
+        "C:200-262",
+        "P:c0710,c0711,c0712,c0713",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "generator_heading": "Rearrange as View",
+      "id": "tensors_s04:u32174571fca0e2fc"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike traditional indexing requiring transpose calls and negative indices, Einops explicitly states dimension roles. This distinction reduces cognitive load and prevents dimension mismatches during complex tensor operations.",
+      "sources": [
+        "C:200-262",
+        "P:c0624,c0625,c0626,c0627",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "generator_heading": "Einops vs Traditional Indexing",
+      "id": "tensors_s04:u4a0fbf88f342f04a"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While Einops improves readability, it requires the user to explicitly define dimension names and splitting logic. This adds initial cognitive overhead compared to implicit shape inference in standard matrix multiplication.",
+      "sources": [
+        "C:200-262",
+        "P:c0708,c0709,c0710,c0711",
+        "P:c0710,c0711,c0712,c0713"
+      ],
+      "generator_heading": "Explicit Shape Specification",
+      "id": "tensors_s04:u1c39c188cb44057e"
+    }
+  ]
+}

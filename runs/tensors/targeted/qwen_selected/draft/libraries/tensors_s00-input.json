@@ -1,0 +1,147 @@
+{
+  "topic": "tensors: main; # Tensors images/tensor.jpg **Tensors** are the atoms of modern machine learning.",
+  "questions": {
+    "meaning": "Define the important tensors concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "tensors: main; # Tensors images/tensor.jpg **Tensors** are the atoms of modern machine learning.",
+      "text": "1: from edtrace import text, link, image, note\n2: import numpy as np\n3: import torch\n4: from einops import einsum, reduce, rearrange\n5: import timeit\n6: \n7: \n8: def main():\n9:     text(\"# Tensors\")\n10:     image(\"images/tensor.jpg\", width=200), note(\"This is probably what you think of when you hear the word \\\"tensor\\\".\")\n11:     text(\"**Tensors** are the atoms of modern machine learning.\")\n12:     text(\"They are used to represent data, model parameters, gradients, intermediate computations (activations), etc.\")\n13:     text(\"Tensors show up elsewhere in science and engineering, so they're generally useful to learn.\")\n14:     text(\"We'll introduce the core ideas through NumPy examples.\")\n15: \n16:     creating_tensors()\n17:     tensor_examples()\n18:     viewing_tensors()\n19:     elementwise_operations()\n20:     matrix_multiplication()\n21:     efficiency()\n22:     einops()\n23: \n24:     text(\"Summary\")\n25:     text(\"- Use tensors to represent everything\")\n26:     text(\"- Express computations using a few tensor operations for efficiency (a puzzle!)\")\n27:     text(\"- Use einops to make computations more legible\")\n28:     text(\"- Practice (it's like learning a new language)!\")\n29: \n30: \n31: def creating_tensors():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "11\nNeural Networks\n11.1 Introduction\nIn this chapter we describe a class of learning methods that was developed\nseparately in different fields—statistics and artificial intelligence—based\non essentially identical models. The central idea is to extract linear com-\nbinations of the inputs as derived features, and then model the target as\na nonlinear function of these features. The result is a powerful learning\nmethod, with widespread applications in many fields. We first discuss the\nprojection pursuit model, which evolved in the domain of semiparamet-\nric statistics and smoothing. The rest of the chapter is devoted to neural\nnetwork models.\n11.2 Projection",
+      "section": "Chapter 11, public two-page preview"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "the inputs themselves. The functionsgm are unspecified and are esti-\n © Springer Science+Business Media, LLC 2009 \nT. Hastie et al., The Elements of Statistical Learning, Second Edition, 389\nDOI: 10.1007/b94608_11,",
+      "section": "Chapter 11, public two-page preview"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "tensors.py:1: from edtrace import text, link, image, note\ntensors.py:2: import numpy as np\ntensors.py:8: def main():\ntensors.py:9:     text(\"# Tensors\")\ntensors.py:10:     image(\"images/tensor.jpg\", width=200), note(\"This is probably what you think of when you hear the word \\\"tensor\\\".\")\ntensors.py:11:     text(\"**Tensors** are the atoms of modern machine learning.\")\ntensors.py:12:     text(\"They are used to represent data, model parameters, gradients, intermediate computations (activations), etc.\")\ntensors.py:13:     text(\"Tensors show up elsewhere in science and engineering, so they're generally useful to learn.\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 3351,
+      "text": "And at the very bottom of, you know, I think, you know, in order to do machine learning, you need, um, tensor. So here's what you might think of what a tensor kind of looks like. These are the atoms of modern machine learning. They are used to represent basically everything data model parameters, gradients, activations, uh, and so on."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 3437,
+      "text": "Its shape is a list of basically the size um, which is three because it has three elements in it. Okay. Here is a rank two tensor, also known as a matrix. Um, and this is a two by three matrix. And its shape is written as a list containing two and three. Because it's two by three, and in general, a tensor can be any rank."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3588,
+      "text": "Um, now let's do some, you know, try to see how tensors might be applied just to get some intuition because, I mean, this is kind of abstract so far. So remember that tensors generally show up all over the place in machine learning. So one type of tensor, um, that you'll see a lot is a data point. And machine learning is generally a d dimensional vector where it's a vector."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3917,
+      "text": "Then y also changes. So just remember be careful and don't in general don't mutate tensors unless you need to because that's can lead to subtle bugs. Okay, so, um, tensors, often what you do with tensors is that you just perform element wise operations. For example, you have a bunch of numbers, you can square each of them or take the square root or add to, uh, tensors element wise, or multiply each tensor element by three or divide by two."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 3939,
+      "text": "For example, you have a bunch of numbers, you can square each of them or take the square root or add to, uh, tensors element wise, or multiply each tensor element by three or divide by two. Um, and you can also create a tensor which is the same size, um, as the a particular tensor, but with all zeros are all ones. Okay. Um, more interestingly, when you do, what you can do with a tensor is, um, you know, matrix multiplications."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 3955,
+      "text": "Um, and you can also create a tensor which is the same size, um, as the a particular tensor, but with all zeros are all ones. Okay. Um, more interestingly, when you do, what you can do with a tensor is, um, you know, matrix multiplications. And this is really the bread and butter of deep learning matrix multiplication. So um, and it's been so, I think, you know, bread and butter that it's this is actually what's kind of built in the hardware."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4394,
+      "text": "But it's very easy to mess this up. Okay, so the motivation behind in ops is that there's a library here for manipulating tensors where the dimensions are named. This is inspired by Einstein summation notation. There's a tutorial if you want to go look more at it. Um, and it's basically um, generalized matrix multiplication with good bookkeeping."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4792,
+      "text": "So in sum is an operation that is basically generalized matrix multiplication. Okay. Um, and reduce is um, you take a single tensor and you apply some sort of operation along some dimension. So for example, let's say you have a two by three by four tensor. Um, and you'll often see things like um, I'm going to sum where the dimension is minus one."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 5026,
+      "text": "So what happens over here is that before I had this, um, this three by eight matrix, and now I have this three by two by four tensor. Okay. So this is what Re-arrange does. And all these operations are just views. They don't actually. Sorry. This operation is a view. It doesn't actually change the underlying data. Now I can take this and I can multiply this matrix by W."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 5074,
+      "text": "And then you can underline them, perform some operation and then put it back. Okay. So to summarize today's lecture here we're using tensors to represent everything. Um I think the idea of using tensors and expressing everything as a few tensor operations is possible. It's kind of a fun, you know, a puzzle. Um, actually there's something online if you Google like tensor puzzles can be a fun, um, pastime."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 3795,
+      "text": "And by simply a matrix multiplication."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 3911,
+      "text": "So y is a view of x. So look what happens here when I set x0 zero equals 100."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 4388,
+      "text": "Um, this basically says, well, transpose these two dimensions and then do the, um, the at."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 4422,
+      "text": "Okay. So let's do a simple example here."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 4788,
+      "text": "Okay. So let's talk about um reduce."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 4825,
+      "text": "Um, and again I personally don't like seeing minus one because I don't really know what minus one semantically means."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 5019,
+      "text": "I guess there's no point in one by eight. So I tell it that it should be a two by four matrix."
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 5057,
+      "text": "And then I can combine it back to get a three by eight matrix."
+    }
+  ]
+}
