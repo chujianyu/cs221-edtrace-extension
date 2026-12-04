@@ -1,5 +1,5 @@
 # TEMPORARY test of --targeted-notes (branch test/targeted-notes only; never merged).
-# For two real lectures on the real course API: her pipeline (no flag) and ours (process-recordings.yml's command),
+# For three real lectures (the ones Alisha asked us to update) on the real course API: her pipeline (no flag) and ours (process-recordings.yml's command),
 # then her five metrics + our repetition measures, all against the baseline's references. Outputs saved to
 # test/targeted-notes-results.
 name: test-targeted-notes
@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lecture: [society, first_order_logic]
+        lecture: [tensors, ucs_astar, welcome]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
