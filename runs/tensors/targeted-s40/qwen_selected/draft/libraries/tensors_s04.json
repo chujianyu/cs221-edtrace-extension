@@ -1,0 +1,67 @@
+{
+  "input_hash": "5e620e26fc797559494917b6adb4e6149cc422c048976bfcb93aab5208fc4df8",
+  "units_hash": "57cb09b228362acc29676f85ccde075ab1c8748e6b0a0f84419a295fbc5f887b",
+  "units": [
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Traditional PyTorch code uses negative indices like -2 and -1, making it easy to mess up dimensions. Einops solves this by allowing named dimensions, inspired by Einstein summation notation, to improve bookkeeping.",
+      "sources": [
+        "C:200-262",
+        "P:c0626,c0627,c0628,c0629"
+      ],
+      "generator_heading": "Motivation",
+      "id": "tensors_s04:u3fc26c848630c014"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Einops uses generalized matrix multiplication where dimensions not named in the output are summed over. For example, 'hidden' in 'batch seq1 hidden, batch seq2 hidden -> batch seq1 seq2' is summed to produce the sequence output.",
+      "sources": [
+        "C:200-262",
+        "P:c0664,c0665,c0666,c0667"
+      ],
+      "id": "tensors_s04:ufc0edc6593202eea"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The `einsum` function implements the idea by taking tensors and a string specifying dimension names. It performs the operation without changing underlying data, acting as a view rather than copying memory.",
+      "sources": [
+        "C:200-262",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "id": "tensors_s04:ueb3111ffbf43eba6"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike traditional code requiring `transpose(-2, -1)`, Einops explicitly names dimensions like 'hidden'. This distinguishes it by removing ambiguity about which axes are combined, though it does not claim universal superiority.",
+      "sources": [
+        "C:200-262",
+        "P:c0624,c0625,c0626,c0627"
+      ],
+      "id": "tensors_s04:ud399b1f2e651d0f3"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A tensor of shape (2, 3, 4) can be reduced using `reduce(x, \"... hidden -> ...\", \"sum\")`. This sums over the named 'hidden' dimension, analogous to `x.sum(dim=-1)` but with explicit semantic meaning.",
+      "sources": [
+        "C:200-262",
+        "P:c0680,c0681,c0682,c0683"
+      ],
+      "id": "tensors_s04:ua11d81b7115127f7"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Einops operations are views that do not change underlying data, which is efficient. However, the string-based syntax requires users to manually ensure dimension names match tensor shapes to avoid runtime errors.",
+      "sources": [
+        "C:200-262",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "id": "tensors_s04:uc8bb23d24769848d"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "input_hash": "46d3a3dfdefe816ddb4e15f41253000ebe7aceb30394e585142160811add40a1",
+  "units_hash": "e88df9b8fff9c38c95475778f8acc3d65607b0f3aca073f87b15c13e0855d19d",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "These operations apply a function to each tensor element independently, returning a new tensor of identical shape. Examples include squaring, square roots, and scalar multiplication, preserving the original data layout.",
+      "sources": [
+        "C:142-204",
+        "P:c0566,c0567,c0568,c0569",
+        "P:c0568,c0569,c0570,c0571"
+      ],
+      "generator_heading": "Elementwise Operations",
+      "id": "tensors_s03:uc4566dbc3f2f1fe2"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Functions like np.zeros_like and np.ones_like generate new tensors matching the shape of an existing tensor but filled with zeros or ones, respectively, ensuring consistent dimensions for subsequent operations.",
+      "sources": [
+        "C:142-204",
+        "P:c0570,c0571,c0572,c0573"
+      ],
+      "generator_heading": "Tensor Creation Utilities",
+      "id": "tensors_s03:u01f3c00e6e958ac0"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The @ operator computes the dot product of rows and columns, producing a result with dimensions (rows of first, columns of second). It supports batching, where a weight matrix multiplies multiple data slices simultaneously.",
+      "sources": [
+        "C:142-204",
+        "P:c0576,c0577,c0578,c0579",
+        "P:c0588,c0589,c0590,c0591"
+      ],
+      "generator_heading": "Matrix Multiplication",
+      "id": "tensors_s03:uc7859f09e4fa4f80"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Explicit nested loops for matrix multiplication in Python are significantly slower than NumPy's optimized tensor operations. Expressing computation as single tensor operations leverages specialized hardware for efficiency.",
+      "sources": [
+        "C:142-204",
+        "P:c0600,c0601,c0602,c0603",
+        "L:c0604"
+      ],
+      "generator_heading": "Manual vs. Tensor Matmul",
+      "id": "tensors_s03:ud259b7aca1e13074"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "When multiplying a batched tensor by a weight matrix, the weight matrix is effectively replicated for each slice. This generalized operation treats the weight as broadcasted across the batch dimension.",
+      "sources": [
+        "C:142-204",
+        "P:c0594,c0595,c0596,c0597",
+        "L:c0599"
+      ],
+      "generator_heading": "Broadcasting in Batch Matmul",
+      "id": "tensors_s03:u96015f8088ea5996"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Tensors often create views rather than copies; mutating one can alter another. To prevent subtle bugs, the design encourages avoiding mutation unless explicitly required, favoring the creation of new tensors instead.",
+      "sources": [
+        "C:142-204",
+        "P:c0566,c0567,c0568,c0569",
+        "P:c0568,c0569,c0570,c0571"
+      ],
+      "generator_heading": "Immutability Warning",
+      "id": "tensors_s03:uc17016f8dc325d39"
+    }
+  ]
+}

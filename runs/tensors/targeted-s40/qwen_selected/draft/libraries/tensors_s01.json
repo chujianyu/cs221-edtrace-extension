@@ -1,0 +1,78 @@
+{
+  "input_hash": "fbf1e17a979134446e292fc175960d4913b9702112626651c32c18c3def6e6f8",
+  "units_hash": "e58dc792f1da1405f58d7651927fdf8bf50330a68f95338f49050f2e2f91144d",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A tensor's rank equals the number of dimensions in its shape array. Rank 0 is a scalar, rank 1 a vector, and rank 2 a matrix. Higher ranks generalize these structures to multi-dimensional data.",
+      "sources": [
+        "C:28-91",
+        "P:c0496,c0497,c0498,c0499",
+        "P:c0498,c0499,c0500,c0501"
+      ],
+      "generator_heading": "Tensor Rank Definition",
+      "id": "tensors_s01:u3378ba64bbc9a886"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Instead of manual entry, NumPy functions like zeros, ones, and diag generate tensors efficiently. These commands create specific data structures (e.g., identity matrices) without explicit element-by-element assignment.",
+      "sources": [
+        "C:28-91",
+        "P:c0514,c0515,c0516,c0517",
+        "L:c0572"
+      ],
+      "generator_heading": "Structured Tensor Creation",
+      "id": "tensors_s01:u13cb278fd12dbdcd"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Indexing extracts sub-tensors by specifying axis positions. For a rank-3 tensor, x[1][0][2] navigates three axes to isolate a single scalar element from the nested array structure.",
+      "sources": [
+        "C:28-91",
+        "P:c0508,c0509,c0510,c0511",
+        "P:c0510,c0511,c0512,c0513"
+      ],
+      "generator_heading": "Slice Extraction via Indexing",
+      "id": "tensors_s01:u7c349b098c9545be"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Slicing creates views rather than copies. Modifying the original tensor automatically updates the view, which can cause subtle bugs if the programmer assumes data isolation between the parent and slice.",
+      "sources": [
+        "P:c0562,c0563,c0564,c0565",
+        "P:c0564,c0565,c0566,c0567",
+        "P:c0566,c0567,c0568,c0569"
+      ],
+      "generator_heading": "View Mutation Risk",
+      "id": "tensors_s01:u7566416b785a112c"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In machine learning, a single data point is a d-dimensional vector (rank 1). A batch of N examples forms a rank-2 matrix where the first dimension represents the number of samples.",
+      "sources": [
+        "C:28-91",
+        "P:c0524,c0525,c0526,c0527",
+        "P:c0530,c0531,c0532,c0533"
+      ],
+      "generator_heading": "Data Point Representation",
+      "id": "tensors_s01:u7d90234391a62988"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Tensors support element-wise arithmetic like squaring or adding constants. This allows applying the same mathematical operation uniformly across all dimensions of a multi-dimensional array simultaneously.",
+      "sources": [
+        "C:28-91",
+        "P:c0566,c0567,c0568,c0569",
+        "P:c0568,c0569,c0570,c0571"
+      ],
+      "generator_heading": "Element-wise Operations",
+      "id": "tensors_s01:ufe290dae728f7359"
+    }
+  ]
+}

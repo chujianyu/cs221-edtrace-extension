@@ -1,0 +1,90 @@
+{
+  "input_hash": "fbd51e1cfca5b040c4fa6b1b338d55a657e8767c5f2f445c00a7917d2150eeb3",
+  "units_hash": "707e7aeea36308c28298f05b9af3ac080969ef28cb68bbaff382d9024250ccbe",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A single tensor dimension can represent multiple logical dimensions, such as `heads * hidden1`. This allows operations on specific sub-dimensions while maintaining a compact flattened representation for storage or transmission.",
+      "sources": [
+        "C:259-281",
+        "P:c0692,c0693,c0694,c0695",
+        "P:c0698,c0699,c0700,c0701"
+      ],
+      "generator_heading": "Flattened Dimensions",
+      "id": "tensors_s05:ucb4b51da15f214f2"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The `rearrange` function splits a flattened dimension into named sub-dimensions (e.g., `heads`, `hidden1`). This operation creates a view rather than copying data, enabling subsequent matrix multiplications on the logical structure without altering underlying memory.",
+      "sources": [
+        "C:259-281",
+        "P:c0710,c0711,c0712,c0713",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "generator_heading": "Reparameterization via Views",
+      "id": "tensors_s05:u3ee7acebf6cc00d0"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Standard libraries lack named dimensions, making it difficult to manipulate specific sub-structures within a flattened vector. This design solves the problem of applying transformations to logical sub-dimensions (like attention heads) without manual index arithmetic.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0706,c0707,c0708,c0709",
+        "P:c0708,c0709,c0710,c0711"
+      ],
+      "generator_heading": "Structured Tensor Manipulation",
+      "id": "tensors_s05:u1f67123f3f06c7fa"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "After reparameterization, the `einsum` operation performs matrix multiplication between the reshaped tensor and weight matrix `w`. The notation `... hidden1, hidden1 hidden2 -> ... hidden2` explicitly defines the contraction over the `hidden1` dimension.",
+      "sources": [
+        "C:259-281",
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "generator_heading": "Einsum Transformation",
+      "id": "tensors_s05:u896672de9a277461"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "The system requires the user to explicitly specify how to split a flattened dimension (e.g., 8 into 2x4). An 8-dimensional vector could theoretically be 4x2 or 1x8, so the code must define the intended logical structure to avoid ambiguity.",
+      "sources": [
+        "P:c0706,c0707,c0708,c0709",
+        "P:c0708,c0709,c0710,c0711",
+        "P:c0710,c0711,c0712,c0713"
+      ],
+      "generator_heading": "Explicit Splitting Requirement",
+      "id": "tensors_s05:u2de93cf5524f5951"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "This approach generalizes Einstein summation notation by allowing named dimensions in tensor operations. It extends standard matrix multiplication bookkeeping to handle complex reshaping and recombination of multi-dimensional data structures seamlessly.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0716,c0717,c0718,c0719",
+        "P:c0718,c0719,c0720,c0721"
+      ],
+      "generator_heading": "Einstein Summation Generalization",
+      "id": "tensors_s05:uec2fd254d4fe4adb"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A 3x8 tensor representing three sequences is split into 3x2x4 to denote two heads with four hidden units each. The operation applies a weight matrix to each head independently before flattening the result back into a 3x8 tensor.",
+      "sources": [
+        "C:259-281",
+        "P:c0698,c0699,c0700,c0701",
+        "P:c0714,c0715,c0716,c0717"
+      ],
+      "generator_heading": "Attention Head Processing",
+      "id": "tensors_s05:uc713d5f5d7ad3d33"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "topic": "tensors: einops, einops_motivation, einops_einsum, einops_reduce; Einops is a library for manipulating tensors where dimensions are named. It is inspired by Einstein summation notation (Einstein, 1916). Traditional PyTorch code:",
+  "questions": {
+    "meaning": "Define the important tensors concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "tensors: einops, einops_motivation, einops_einsum, einops_reduce; Einops is a library for manipulating tensors where dimensions are named. It is inspired by Einstein summation notation (Einstein, 1916). Traditional PyTorch code:",
+      "text": "200: \n201:     text(\"Matrix multiplication is even faster on GPUs (for large matrices)!\")\n202: \n203: def einops():\n204:     einops_motivation()\n205: \n206:     text(\"Einops is a library for manipulating tensors where dimensions are named.\")\n207:     text(\"It is inspired by Einstein summation notation (Einstein, 1916).\")\n208:     link(title=\"Einops tutorial\", url=\"https://einops.rocks/1-einops-basics/\")\n209: \n210:     einops_einsum()\n211:     einops_reduce()\n212:     einops_rearrange()\n213: \n214: \n215: def einops_motivation():\n216:     text(\"Traditional PyTorch code:\")\n217:     x = torch.ones(2, 2, 3)      # batch seq hidden  @inspect x\n218:     y = torch.ones(2, 2, 3)      # batch seq hidden  @inspect y\n219:     z = x @ y.transpose(-2, -1)  # batch seq seq  @inspect z\n220:     text(\"Easy to mess up the dimensions (what is -2, -1?)...\")\n221: \n222: \n223: def einops_einsum():\n224:     text(\"Einsum is generalized matrix multiplication with good bookkeeping.\")\n225: \n226:     x = torch.ones(3, 4)  # seq1 hidden @inspect x\n227:     y = torch.ones(4, 3)  # hidden seq2 @inspect y\n228: \n229:     # Old way\n230:     z = x @ y   # seq1 seq2  @inspect z\n231: \n232:     # New (einops) way\n233:     z = einsum(x, y, \"seq1 hidden, hidden seq2 -> seq1 seq2\")  # @inspect z\n234: \n235:     text(\"Let's try a more complex example...\")  # @clear x y z\n236: \n237:     x = torch.ones(2, 3, 4)  # batch seq1 hidden @inspect x\n238:     y = torch.ones(2, 3, 4)  # batch seq2 hidden @inspect y\n239: \n240:     # Old way\n241:     z = x @ y.transpose(-2, -1)  # batch seq1 seq2  @inspect z\n242: \n243:     # New (einops) way\n244:     z = einsum(x, y, \"batch seq1 hidden, batch seq2 hidden -> batch seq1 seq2\")  # @inspect z\n245:     text(\"Dimensions that are not named in the output are summed over.\")\n246: \n247:     text(\"We can use `...` to represent broadcasting over any number of dimensions (instead of writing `batch`):\")\n248:     z = einsum(x, y, \"... seq1 hidden, ... seq2 hidden -> ... seq1 seq2\")  # @inspect z\n249: \n250: \n251: def einops_reduce():\n252:     text(\"You can reduce a single tensor via some operation (e.g., sum, mean, max, min).\")\n253:     x = torch.ones(2, 3, 4)  # batch seq hidden @inspect x\n254: \n255:     # Old way\n256:     y = x.sum(dim=-1)  # @inspect y\n257: \n258:     # New (einops) way\n259:     y = reduce(x, \"... hidden -> ...\", \"sum\")  # @inspect y\n260: \n261: \n262: def einops_rearrange():"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "tensors.py:203: def einops():\ntensors.py:204:     einops_motivation()\ntensors.py:215: def einops_motivation():\ntensors.py:216:     text(\"Traditional PyTorch code:\")\ntensors.py:223: def einops_einsum():\ntensors.py:224:     text(\"Einsum is generalized matrix multiplication with good bookkeeping.\")\ntensors.py:251: def einops_reduce():\ntensors.py:252:     text(\"You can reduce a single tensor via some operation (e.g., sum, mean, max, min).\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 3992,
+      "text": "Like if you think about GPUs and TPUs that have specialized units just to do nothing else but, you know, matrix multiplication. Okay. So let's start with, uh, two matrices. Uh, they're, you know, suggestively named X and W, which are sometimes conventions for like a data matrix and the weight matrix. So x is four by six. So four rows, six columns and w is six by three okay."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 4289,
+      "text": "So as a motivational example okay, suppose we have these two tensors two, two by two by 3 to 2 by two by three. They're illustrated here. And I want to do this. Okay. One, one note here is that I'm going to use comments to help us remember what each dimension represents. So sometimes a matrix will be like the example by the sequence or the sequence by the hidden dimension."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 4371,
+      "text": "I think that's the right reaction. Um, because it's, it's, you know, if you read some. Kind of PyTorch code, you can get pretty gnarly. And you have these minus two minus ones. And it can be really hard to keep track of, um, what's what's happening? Um, this basically says, well, transpose these two dimensions and then do the, um, the at."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 4383,
+      "text": "And it can be really hard to keep track of, um, what's what's happening? Um, this basically says, well, transpose these two dimensions and then do the, um, the at. But it's very easy to mess this up. Okay, so the motivation behind in ops is that there's a library here for manipulating tensors where the dimensions are named."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 4394,
+      "text": "But it's very easy to mess this up. Okay, so the motivation behind in ops is that there's a library here for manipulating tensors where the dimensions are named. This is inspired by Einstein summation notation. There's a tutorial if you want to go look more at it. Um, and it's basically um, generalized matrix multiplication with good bookkeeping."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 4447,
+      "text": "This is what I do. Okay? I say I want to pass these two, um, Tensors in general x and y, and I want to multiply them. But how do I multiply them? I have to tell which dimensions are going to be kind of combined with other dimensions. So first there's I write down the names of the dimensions of the first tensor, which are C1 and hidden as I've annotated here. And then comma the dimensions of the second tensor or sorry the axes of the second tensor which is hidden c2."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 4685,
+      "text": "And um everything that's not mentioned here, You you also loop over, but you just accumulate into that. Okay, maybe I'll stop. And are there any questions about this? What do you mean by dimensions that are not named in the output are summed over. If we're multiplying we're getting. Yeah. So the question is what does I mean by summing over the dimensions that are not named."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 4704,
+      "text": "What do you mean by dimensions that are not named in the output are summed over. If we're multiplying we're getting. Yeah. So the question is what does I mean by summing over the dimensions that are not named. So for example hidden. Yeah. Right. But but maybe I'll just say it in place. Other people are wondering. So in general I'm going to loop over all the names that are listed here."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4792,
+      "text": "So in sum is an operation that is basically generalized matrix multiplication. Okay. Um, and reduce is um, you take a single tensor and you apply some sort of operation along some dimension. So for example, let's say you have a two by three by four tensor. Um, and you'll often see things like um, I'm going to sum where the dimension is minus one."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 5026,
+      "text": "So what happens over here is that before I had this, um, this three by eight matrix, and now I have this three by two by four tensor. Okay. So this is what Re-arrange does. And all these operations are just views. They don't actually. Sorry. This operation is a view. It doesn't actually change the underlying data. Now I can take this and I can multiply this matrix by W."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 3983,
+      "text": "So um, and it's been so, I think, you know, bread and butter that it's this is actually what's kind of built in the hardware."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 4021,
+      "text": "And remember if you remember your linear algebra,"
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 4680,
+      "text": "You're just like by default you index x by this and you multiply y and index by that."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 5019,
+      "text": "I guess there's no point in one by eight. So I tell it that it should be a two by four matrix."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 5057,
+      "text": "And then I can combine it back to get a three by eight matrix."
+    }
+  ]
+}

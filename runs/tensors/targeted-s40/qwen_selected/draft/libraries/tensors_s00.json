@@ -1,0 +1,71 @@
+{
+  "input_hash": "1e486e11268fce0c8e34daed32da1c9f277477b60f06376ec55a0cb29aa3cc71",
+  "units_hash": "1bd9d29447e4ee3afe77b6307625a8becb8bad72ca25f3fdef24c9c8396cc095",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensors are the fundamental data structures representing data, parameters, and gradients in machine learning. They generalize vectors and matrices to arbitrary ranks, serving as the primary medium for computation.",
+      "sources": [
+        "C:1-31",
+        "O:tensors_s00",
+        "P:c0490,c0491,c0492,c0493"
+      ],
+      "id": "tensors_s00:u69426983b7ff9791"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Tensor operations include element-wise arithmetic (squaring, adding) and matrix multiplication. Matrix multiplication is the core computational engine of deep learning, often optimized directly into hardware for efficiency.",
+      "sources": [
+        "P:c0568,c0569,c0570,c0571",
+        "P:c0570,c0571,c0572,c0573",
+        "P:c0572,c0573,c0574,c0575"
+      ],
+      "id": "tensors_s00:u726bf38b03bf69d3"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The `einops` library implements generalized matrix multiplication with named dimensions. It provides bookkeeping for operations like `sum` and `reduce`, allowing manipulation along specific axes without manual index tracking.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0680,c0681,c0682,c0683",
+        "L:c0684"
+      ],
+      "id": "tensors_s00:uf1c58b6ff2677db6"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Tensors often use views rather than copies; modifying one tensor can inadvertently alter another if they share memory. This design saves memory but requires caution to avoid subtle bugs from unintended mutation.",
+      "sources": [
+        "P:c0568,c0569,c0570,c0571",
+        "L:c0567"
+      ],
+      "id": "tensors_s00:u09868fc10621c9dd"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Manual dimension tracking in tensor algebra is error-prone. The `einops` library motivates a design where dimensions are named, inspired by Einstein summation notation, to improve legibility and reduce indexing errors.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "L:c0684"
+      ],
+      "generator_heading": "Motivation",
+      "id": "tensors_s00:u7993065314adb226"
+    },
+    {
+      "focus": "comparison",
+      "label": "Connection",
+      "text": "While neural networks extract linear combinations of inputs as features, tensors provide the underlying structure to represent these features, parameters, and the resulting nonlinear functions efficiently across various scientific domains.",
+      "sources": [
+        "C:1-31",
+        "E:esl-ch11-esl-p1-0",
+        "P:c0522,c0523,c0524,c0525"
+      ],
+      "id": "tensors_s00:u35fbaec734e44356"
+    }
+  ]
+}
