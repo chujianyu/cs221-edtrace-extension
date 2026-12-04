@@ -80,6 +80,22 @@ class BindingTests(unittest.TestCase):
         self.assertNotIn('t0:echo', fresh['lines']['s.py:10']['unit_ids'])
         self.assertIn('t0:copy', fresh['lines']['s.py:10']['unit_ids'])
 
+    def test_sharing_only_the_function_name_is_not_a_match(self):
+        notes, contexts = lecture()
+        contexts['s.py:12'] = ctx('total = 0', scope=('copyright',))   # inside def copyright(), no shared word
+        out, _, _ = target(notes, contexts, EVIDENCE)
+        self.assertEqual(out['lines']['s.py:12']['unit_ids'], [])
+
+    def test_a_note_that_opens_by_rephrasing_its_line_is_skipped_there(self):
+        notes, contexts = lecture()
+        notes['units'].append({'id': 't0:opener', 'label': 'Concept', 'sources': ['P:c2'],
+                               'text': 'Copyright lasts 70 years after the author dies. After that, works enter the '
+                                       'public domain, where anyone may copy, adapt, perform and sell them freely, '
+                                       'which is why old texts are widely reprinted.'})
+        notes['lines']['s.py:10']['unit_ids'].append('t0:opener')
+        out, _, _ = target(notes, contexts, EVIDENCE)
+        self.assertNotIn('t0:opener', out['lines']['s.py:10']['unit_ids'])
+
     def test_note_text_and_sources_are_never_changed_and_inputs_are_untouched(self):
         notes, contexts = lecture()
         before = fingerprint([notes, contexts])

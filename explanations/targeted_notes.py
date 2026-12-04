@@ -10,10 +10,11 @@ and every default stay as they are:
    as her `lecture_catalog.assign_topics`; only the split differs. (The RL lecture keeps its hand-written topics.)
 2. Binding (`target`, after her repair): every (line, note) pair from the line's section gets a match score: TF-IDF
    cosine of the note against the line's displayed text, plus a smaller weight on the enclosing function's name,
-   plus a bonus when the note cites what was said while the line was on screen (anchor -45 s to +60 s) or a small
+   plus a bonus when the note cites what was said while the line was on screen; a note must share a word with the
+   line itself to be considered (anchor -45 s to +60 s) or a small
    code range around the line. Every line that some note matches first gets its best note; then the remaining
    places are filled best-first, at most her per-line maximum per line and PER_NOTE lines per note. A note that
-   mostly repeats its line's own words is not shown there. A line that no note matches at all (an import, a
+   mostly repeats its line's own words, overall or in its first sentence, is not shown there. A line that no note matches at all (an import, a
    closing bracket) keeps none. Note text is never changed; her protected code facts (RL lecture) stay on their line.
 
 `repetition` adds measures of our own next to her five: lines with notes, distinct notes, placements per note (how
@@ -36,7 +37,7 @@ from pathlib import Path
 
 from .store import read_json, write_json, fingerprint
 
-VERSION = 'targeted_v2'
+VERSION = 'targeted_v3'
 SECTION_LINES = int(os.environ.get('EDTRACE_SECTION_LINES', 20))   # visible lines per generation section (hers: ~150)
 PER_NOTE = 10           # most lines one note is shown on (after every matched line has its best note)
 SCOPE_WEIGHT = 0.5      # the enclosing function's name counts half as much as the line's own text
@@ -117,7 +118,8 @@ def near(unit, ctx, evidence, line_number):
 
 
 def match_scores(keys, contexts, units, evidence):
-    """For each line in keys, {note id: score} over notes sharing at least one word with the line or its function."""
+    """For each line in keys, {note id: score} over the notes that share at least one word with the line itself
+    (sharing only the enclosing function's name is not enough: those placements were mostly off-topic)."""
     from sklearn.feature_extraction.text import TfidfVectorizer
     lines = [line_text(contexts[k]) for k in keys]
     scopes = [scope_text(contexts[k]) for k in keys]
@@ -131,20 +133,25 @@ def match_scores(keys, contexts, units, evidence):
         number = int(key.rsplit(':', 1)[1])
         row = {}
         for j, u in enumerate(units):
-            s = own[i, j] + SCOPE_WEIGHT * scope[i, j]
-            if s > 0:
-                row[u['id']] = s + (NEAR_BONUS if near(u, contexts[key], evidence, number) else 0)
+            if own[i, j] > 0:
+                row[u['id']] = (own[i, j] + SCOPE_WEIGHT * scope[i, j]
+                                + (NEAR_BONUS if near(u, contexts[key], evidence, number) else 0))
         result.append(row)
     return result
 
 
 def restates(display, text):
-    """Share of the note's content words already on the line (her containment measure, words weighted as she does)."""
+    """How much of the note is already on the line (her containment measure): the larger of the whole note's share
+    (sentences weighted by content words, as she weights them) and its first sentence's share, so a note that opens
+    by rephrasing the slide counts even when a later sentence adds something."""
     from .added_value import containment, content_tokens
     from .semantic_scoring import sentences
     parts = sentences(text)
+    if not parts:
+        return 0.0
     weights = [max(1, len(content_tokens(x))) for x in parts]
-    return sum(w * containment(display, x) for w, x in zip(weights, parts)) / sum(weights) if parts else 0.0
+    whole = sum(w * containment(display, x) for w, x in zip(weights, parts)) / sum(weights)
+    return max(whole, containment(display, parts[0]))
 
 
 def target(notes, contexts, evidence, per_note=PER_NOTE, cover=True, fresh=True):
