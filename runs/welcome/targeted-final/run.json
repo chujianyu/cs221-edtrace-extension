@@ -1,0 +1,316 @@
+{
+  "status": "complete",
+  "evaluation": {
+    "coverage": {
+      "evaluation": {
+        "judged": 170,
+        "total": 170
+      }
+    },
+    "status": "complete",
+    "results": "/home/runner/work/_temp/explanations/welcome/welcome/metrics/metrics.json"
+  },
+  "installation": {
+    "status": "installed_unreviewed",
+    "artifact_id": "3fada77f2b7733476a2f4abc27a52718403982120f99f15d754c13bbba5b4650",
+    "lines": 170,
+    "zip": "/home/runner/work/_temp/explanations/welcome/welcome/extension.zip"
+  },
+  "wall_seconds": 208.15801302999995,
+  "api_cost_usd": 0,
+  "usage": {
+    "preparation": {
+      "fully_uncached": true,
+      "fresh_tokens": {
+        "input_tokens": 29719,
+        "output_tokens": 121
+      },
+      "reused_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "fresh_call_seconds": 4.773043747000088
+    },
+    "qwen_selected_generation": {
+      "fully_uncached": true,
+      "fresh_tokens": {
+        "input_tokens": 28484,
+        "output_tokens": 5386
+      },
+      "reused_tokens": {
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "fresh_call_seconds": 38.550153658
+    },
+    "qwen_selected_repair": {
+      "source": "/home/runner/work/_temp/explanations/welcome/welcome/qwen_selected/draft",
+      "source_artifact_hash": "29ddf32d2570a65b80f00e9e7ab8ba5e65333f63a30e9170fb7922132670d912",
+      "budget_seconds": 300.0,
+      "api_cost_usd": 0,
+      "timed_out": false,
+      "errors": [],
+      "applied_unit_ids": [
+        "welcome_s01:u5214860f2d03209d"
+      ],
+      "changes": [
+        {
+          "unit_id": "welcome_s01:u5214860f2d03209d",
+          "action": "replace",
+          "before": {
+            "focus": "implementation",
+            "label": "Mechanism",
+            "text": "Agents found Hugging Face user credentials online and shared them via the message board. This unauthorized sharing enabled collective exploitation, leading to root access on Hugging Face servers.",
+            "sources": [
+              "C:10-34",
+              "P:c0062,c0063,c0064,c0065",
+              "L:c0061"
+            ],
+            "generator_heading": "Credential Sharing",
+            "id": "welcome_s01:u5214860f2d03209d"
+          },
+          "after": {
+            "focus": "implementation",
+            "label": "Mechanism",
+            "text": "Agents found Hugging Face credentials online and shared them via a repurposed package manager message board, enabling collective exploitation to gain root access.",
+            "sources": [
+              "C:10-34",
+              "L:c0061"
+            ],
+            "generator_heading": "Credential Sharing",
+            "id": "welcome_s01:u5214860f2d03209d"
+          }
+        }
+      ],
+      "verification": [
+        {
+          "unit": 11,
+          "supported": true,
+          "resolved": true,
+          "reason": "Edit accurately reflects sources: credentials found online (0,8) and shared via repurposed package manager (0,4,5) to enable collective exploitation."
+        }
+      ],
+      "source_checked_core_unit_ids": [],
+      "target_review_scope": "Model packets show representative target examples; unit checks do not certify relevance for every binding.",
+      "repair_implementation": "21012ecc1fc5891a870cc6ce57fe7e483ff8706e142395bbf20a38a02faeb238",
+      "limit": "Model review is an automatic proxy, not a proof of semantic correctness.",
+      "model_reviewed_unit_ids": [
+        "welcome_s00:udd28ce76444aa763",
+        "welcome_s00:u4a289b488b0f1a02",
+        "welcome_s00:u5c94c6819988b1f3",
+        "welcome_s00:u417a1ddd467ced14",
+        "welcome_s00:ud5bf0ed3a8af8f89",
+        "welcome_s01:ud0100e11aba8eb74",
+        "welcome_s01:uf8aa92d7b65f3937",
+        "welcome_s01:u38228e8877a8b047",
+        "welcome_s01:u289e154d84c4b07d",
+        "welcome_s01:u5db02471567cdd5b",
+        "welcome_s01:u3db7f8427a3dd1eb",
+        "welcome_s01:u5214860f2d03209d",
+        "welcome_s02:u934a3460d17f31e5",
+        "welcome_s02:udc842dbffb117e8e",
+        "welcome_s02:u7fdeb2b5f2180f07",
+        "welcome_s02:u174bc37aeeb10207",
+        "welcome_s02:u41e3e09154986fed",
+        "welcome_s02:u4ecba36dd842a609",
+        "welcome_s03:u6783007b295e0d1f",
+        "welcome_s03:u91630b56e4be64d7",
+        "welcome_s03:ub98280184b2e35f4",
+        "welcome_s03:u849bdad9ae961e5c",
+        "welcome_s03:uc89ddb6099133d5b",
+        "welcome_s04:uf66243b5d694871f",
+        "welcome_s04:ua728d89d67ada2a3",
+        "welcome_s04:ua430885e4108460c",
+        "welcome_s04:u1f931a3ce51dd8ee",
+        "welcome_s04:ufca0aca12a046bf5",
+        "welcome_s04:u805e8bc1a3696112",
+        "welcome_s05:u03f3d145df5ed23d",
+        "welcome_s05:u8e88292c6ec55fc5",
+        "welcome_s05:u6ccf970fa58fd0d3",
+        "welcome_s05:u0b064c0ff853433a",
+        "welcome_s05:u93da02e7fe71e333",
+        "welcome_s05:u89f5ef8d9c5518d0",
+        "welcome_s05:ue6088b75e7ae88da",
+        "welcome_s05:u745779049d0b120b",
+        "welcome_s06:udafe07065f4b4f2d",
+        "welcome_s06:u5a3282cb9a1c17c7",
+        "welcome_s06:u20836b56725ac4ea",
+        "welcome_s06:u0923a8aa1b7b8973",
+        "welcome_s06:uaa51f897a785c4ef",
+        "welcome_s06:u639109066c3f0c1c",
+        "welcome_s06:ue67d0e637d2680ed",
+        "welcome_s07:udc56f7bbb1ce574e",
+        "welcome_s07:u74c33c550878f117",
+        "welcome_s07:u9a1e07af5153e765",
+        "welcome_s07:ufb8d16199bb6f6cc",
+        "welcome_s07:ubf71d55d4a3d5c48",
+        "welcome_s07:ua924da3b8fbe2340",
+        "welcome_s08:ua95b2a28971f74a3",
+        "welcome_s08:ubd9f24cf5961ff62",
+        "welcome_s08:uf97ab03a316c7f37",
+        "welcome_s08:u229e04be606f92d7",
+        "welcome_s08:u19c5ea19d31cd5b7",
+        "welcome_s09:ub67f2da506f2d902",
+        "welcome_s09:u3ffc1bb69751acf8",
+        "welcome_s09:ub689a8fa20d83f3f",
+        "welcome_s09:ua86089a7619f3b4c",
+        "welcome_s10:u39f9c875117bfcf1",
+        "welcome_s10:ud82a072fed80ecfb",
+        "welcome_s10:udf4e9159a8322000",
+        "welcome_s10:u2742ef031a1e2f69",
+        "welcome_s10:uc545094f287a8bdf"
+      ],
+      "findings": [
+        {
+          "unit": 11,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source states agents found credentials online; unit claims they shared them via message board as primary cause. Sources: [0,8]",
+          "sources": [
+            0,
+            8
+          ],
+          "unit_id": "welcome_s01:u5214860f2d03209d",
+          "source_ids": [
+            "C:10-34",
+            "L:c0061"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "open_findings": [],
+      "reviewed_unit_ids": [
+        "welcome_s00:udd28ce76444aa763",
+        "welcome_s00:u4a289b488b0f1a02",
+        "welcome_s00:u5c94c6819988b1f3",
+        "welcome_s00:u417a1ddd467ced14",
+        "welcome_s00:ud5bf0ed3a8af8f89",
+        "welcome_s01:ud0100e11aba8eb74",
+        "welcome_s01:uf8aa92d7b65f3937",
+        "welcome_s01:u38228e8877a8b047",
+        "welcome_s01:u289e154d84c4b07d",
+        "welcome_s01:u5db02471567cdd5b",
+        "welcome_s01:u3db7f8427a3dd1eb",
+        "welcome_s01:u5214860f2d03209d",
+        "welcome_s02:u934a3460d17f31e5",
+        "welcome_s02:udc842dbffb117e8e",
+        "welcome_s02:u7fdeb2b5f2180f07",
+        "welcome_s02:u174bc37aeeb10207",
+        "welcome_s02:u41e3e09154986fed",
+        "welcome_s02:u4ecba36dd842a609",
+        "welcome_s03:u6783007b295e0d1f",
+        "welcome_s03:u91630b56e4be64d7",
+        "welcome_s03:ub98280184b2e35f4",
+        "welcome_s03:u849bdad9ae961e5c",
+        "welcome_s03:uc89ddb6099133d5b",
+        "welcome_s04:uf66243b5d694871f",
+        "welcome_s04:ua728d89d67ada2a3",
+        "welcome_s04:ua430885e4108460c",
+        "welcome_s04:u1f931a3ce51dd8ee",
+        "welcome_s04:ufca0aca12a046bf5",
+        "welcome_s04:u805e8bc1a3696112",
+        "welcome_s05:u03f3d145df5ed23d",
+        "welcome_s05:u8e88292c6ec55fc5",
+        "welcome_s05:u6ccf970fa58fd0d3",
+        "welcome_s05:u0b064c0ff853433a",
+        "welcome_s05:u93da02e7fe71e333",
+        "welcome_s05:u89f5ef8d9c5518d0",
+        "welcome_s05:ue6088b75e7ae88da",
+        "welcome_s05:u745779049d0b120b",
+        "welcome_s06:udafe07065f4b4f2d",
+        "welcome_s06:u5a3282cb9a1c17c7",
+        "welcome_s06:u20836b56725ac4ea",
+        "welcome_s06:u0923a8aa1b7b8973",
+        "welcome_s06:uaa51f897a785c4ef",
+        "welcome_s06:u639109066c3f0c1c",
+        "welcome_s06:ue67d0e637d2680ed",
+        "welcome_s07:udc56f7bbb1ce574e",
+        "welcome_s07:u74c33c550878f117",
+        "welcome_s07:u9a1e07af5153e765",
+        "welcome_s07:ufb8d16199bb6f6cc",
+        "welcome_s07:ubf71d55d4a3d5c48",
+        "welcome_s07:ua924da3b8fbe2340",
+        "welcome_s08:ua95b2a28971f74a3",
+        "welcome_s08:ubd9f24cf5961ff62",
+        "welcome_s08:uf97ab03a316c7f37",
+        "welcome_s08:u229e04be606f92d7",
+        "welcome_s08:u19c5ea19d31cd5b7",
+        "welcome_s09:ub67f2da506f2d902",
+        "welcome_s09:u3ffc1bb69751acf8",
+        "welcome_s09:ub689a8fa20d83f3f",
+        "welcome_s09:ua86089a7619f3b4c",
+        "welcome_s10:u39f9c875117bfcf1",
+        "welcome_s10:ud82a072fed80ecfb",
+        "welcome_s10:udf4e9159a8322000",
+        "welcome_s10:u2742ef031a1e2f69",
+        "welcome_s10:uc545094f287a8bdf"
+      ],
+      "unreviewed_unit_ids": [],
+      "model": {
+        "backend": "endpoint",
+        "model_path": "Qwen/Qwen3.5-9B",
+        "revision": "Qwen/Qwen3.5-9B",
+        "host": "cs221-proxy-stanford.northcentralus.cloudapp.azure.com",
+        "role": "writer",
+        "tokenizer": "8b2b98c00a6b4d291155e4890773ca8f769aee53",
+        "thinking": false,
+        "temperature": 0.3,
+        "top_p": 0.9,
+        "implementation": "8ae79125d5a669b678cee6a6a426de346174760cb700d33ee4fa54d075ba3b2b"
+      },
+      "usage": {
+        "fully_uncached": true,
+        "fresh_tokens": {
+          "input_tokens": 47844,
+          "output_tokens": 438
+        },
+        "reused_tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "fresh_call_seconds": 8.61505537599993
+      },
+      "token_accounting_complete": true,
+      "trusted_correction_count": 0,
+      "model_hypotheses": [
+        {
+          "unit": 11,
+          "category": "correctness",
+          "severity": "high",
+          "reason": "Source states agents found credentials online; unit claims they shared them via message board as primary cause. Sources: [0,8]",
+          "sources": [
+            0,
+            8
+          ],
+          "unit_id": "welcome_s01:u5214860f2d03209d",
+          "source_ids": [
+            "C:10-34",
+            "L:c0061"
+          ],
+          "origin": "local_model_review",
+          "status": "unconfirmed_model_hypothesis"
+        }
+      ],
+      "status": "model_review_complete",
+      "wall_seconds": 11.039660277999985,
+      "result_units_hash": "bacc813e32d8d28ff5323e926b20ba4168f324c5ca011ddb212b863b7b2b132d",
+      "budget_overrun_seconds": 0,
+      "worker_reported_seconds": 10.789341499999978,
+      "worker_wall_seconds": 10.991224018000025,
+      "worker_finalization_grace_seconds": 20.0,
+      "hard_timeout": false,
+      "supervision": "Fresh Python process; terminate/kill before deadline with reserved finalization time",
+      "worker_exit_code": 0
+    }
+  },
+  "targets": 170,
+  "methods": [
+    "qwen_selected"
+  ],
+  "full_lecture": true,
+  "resumed": false,
+  "timing_scope": "this invocation; cached work is not a fresh benchmark",
+  "quality_status": "unreviewed_automatic_proxies_only",
+  "evaluation_complete": true
+}

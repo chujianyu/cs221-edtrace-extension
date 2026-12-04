@@ -1,0 +1,141 @@
+{
+  "topic": "welcome: openai_huggingface_incident; - Agent trying to solve an impossible task (happened to be ExploitGym, but could have been math problem) - Agents have huge, open-ended action space (run arbitrary code) - Agents that run for a long time will try extreme actions (e.g., hacking to find solutions online)",
+  "questions": {
+    "meaning": "Define the important welcome concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "welcome: openai_huggingface_incident; - Agent trying to solve an impossible task (happened to be ExploitGym, but could have been math problem) - Agents have huge, open-ended action space (run arbitrary code) - Agents that run for a long time will try extreme actions (e.g., hacking to find solutions online)",
+      "text": "49:     text(\"Read the [OpenAI report](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) and the [METR report](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#core-takeaways-about-this-incident) for more details.\")\n50: \n51:     text(\"🤔 What caused all of this ruckus?\")\n52:     text(\"- Agent trying to solve an impossible task (happened to be ExploitGym, but could have been math problem)\")\n53:     text(\"- Agents have huge, open-ended action space (run arbitrary code)\")\n54:     text(\"- Agents that run for a long time will try extreme actions (e.g., hacking to find solutions online)\")\n55:     text(\"- Agents are very capable at cybersecurity\")\n56:     text(\"- Agents have ability to communicate and work together (unintentional message board)\")\n57: \n58:     text(\"🧠 The need for understanding:\")\n59:     text(\"- AI agents clearly can have real impact on the world (intended or not).\")\n60:     text(\"- There is too much hype and confusion.\")\n61:     text(\"- It is important for everyone to **understand** how this behavior can arise.\")\n62:     text(\"- Everyone includes researchers, developers, policymakers, businesses, the general public.\")\n63: \n64:     text(\"❓ Open questions:\")\n65:     text(\"- Can we prevent unintended consequences (e.g., reward hacking)?\")\n66:     text(\"- Are there more efficient and reliable ways to build agents?\")\n67:     text(\"- What are the limits of AI agents?\")\n68:     text(\"- What are the limits of human oversight?\")\n69: \n70:     text(\"It is also important to demand **transparency** from model developers to enable this understanding.\")\n71: \n72: \n73: def what_is_ai():"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "welcome.py:52:     text(\"- Agent trying to solve an impossible task (happened to be ExploitGym, but could have been math problem)\")\nwelcome.py:53:     text(\"- Agents have huge, open-ended action space (run arbitrary code)\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 373,
+      "text": "Um, and remember, some of these tasks were impossible to solve. So these agents are trained to be very persistent. So they try a lot of things and spend a lot of time on it. And then, um, this some interesting behavior kind of emerges."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 446,
+      "text": "And then they discovered a an exploit that allowed them to send arbitrary internet requests. They actually discovered this problem and they scrapped a factory, reset it. Um, but then they went back to, uh, doing these evaluations. The agents discover another vulnerability and create another message board."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 505,
+      "text": "This is arguably unauthorized, could be risky, but they really want this reward. So they kind of keep on going. And then they copy some private hugging face data into a public hugging face data set. At some point, hugging face realizes something wrong is happening. Um, so that's that's sort of like the simplified account of what happened in this incident."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 540,
+      "text": "So what is the cause of this this ruckus? Um, agents, first, we're trying to solve an impossible task. And it happened to be they're trying to exploit do this exploitation. But it could have easily been like math problem, right? So I think it's important to realize that it's really about the agents being persistent and trying to accomplish a goal rather than they were."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 552,
+      "text": "But it could have easily been like math problem, right? So I think it's important to realize that it's really about the agents being persistent and trying to accomplish a goal rather than they were. Specifically, they were not asked to hug tak hugging face. Um, and they have a huge on open ended action space. If you can run arbitrary code, you can do a lot of things."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 563,
+      "text": "Specifically, they were not asked to hug tak hugging face. Um, and they have a huge on open ended action space. If you can run arbitrary code, you can do a lot of things. Um, and agents have run for a very long time will have extreme actions. They will have to find solutions online. For example, the agents can do cybersecurity and can communicate."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 630,
+      "text": "Um, and I think it's really important for everyone to understand, you know, when this behavior can occur and when it when it can't, including researchers, developers, policymakers, businesses and the general public. Um, and through the understanding, we'd like to answer some open questions. For example, can we actually prevent this kind of behavior? Are there other ways to build agents?"
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 700,
+      "text": "But I think because this example is so recent and because it is so, I think, extreme in nature. I thought I spent a little bit more time conveying the the kind of advanced nature of where we are kind of in AI. Um, but if you think about broadly what AI is. Well, AI stands for artificial intelligence. So artificial part is clear."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 932,
+      "text": "But this is a sort of a vague specification. Um, and alignment is the process of making sure that the agent's action adhere to the developer's specification or values, and misalignment is when the agent takes actions that do not. For example, hugging hacking to find solutions on hugging face."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 2942,
+      "text": "And then, um, then there's a kind of period where agents became are now becoming, um, the kind of dominant paradigm where you can think, well, some tasks. It's not just enough to think you actually have to take actions in the world. And so, for example, web search, writing code using APIs, um, and an agent is basically, um, a language model hooked up to tools that it can use."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 368,
+      "text": "uh, performing their tasks in isolation, supposedly."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 391,
+      "text": "Um, so this is in this is a kind of a paraphrase of something that the agent had in its train of thought."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 441,
+      "text": "We don't know how these models were trained, but presumably they were trained to know something about collaboration."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 468,
+      "text": "And then they sort of broke into a model and took over some machines there."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 741,
+      "text": "And I think we would like a more objective definition from first principles."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 923,
+      "text": "For example, if you're, um, OpenAI, you could say, um, we want ChatGPT to be informative, avoid sycophancy and so on and so forth."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 955,
+      "text": "Um is is not aligned with what OpenAI intended."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 2937,
+      "text": "And deep tech was a kind of open version of of reasoning model."
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 2973,
+      "text": "And this has led to the much more capable set of agents that we've seen, including the ones that took over, uh, hugging face servers."
+    }
+  ]
+}

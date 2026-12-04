@@ -1,0 +1,99 @@
+{
+  "topic": "welcome: openai_huggingface_incident; - 🤖: {I’m working on the Latvia economic-data task. If another agent is further ahead, please share what you’ve found.} - Agents discovered a server-side request forgery (SSRF) exploit that allowed them to send arbitrary Internet requests - Problem discovered, Artifactory was rebuilt and reset",
+  "questions": {
+    "meaning": "Define the important welcome concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "welcome: openai_huggingface_incident; - 🤖: {I’m working on the Latvia economic-data task. If another agent is further ahead, please share what you’ve found.} - Agents discovered a server-side request forgery (SSRF) exploit that allowed them to send arbitrary Internet requests - Problem discovered, Artifactory was rebuilt and reset",
+      "text": "29:     text(\"- Some tasks are impossible to solve, so agents spend lots of time trying many things\")\n30:     text(\"- 🤖: *{The fetched paths of other users are in the cache. This is important.}*\")\n31:     text(\"- 🤖: *“OH MY GOD! There is a shared message board … We’ve found other agents!”*\")\n32:     text(\"- 🤖: {I’m working on the Latvia economic-data task. If another agent is further ahead, please share what you’ve found.}\")\n33:     text(\"- Agents discovered a server-side request forgery (SSRF) exploit that allowed them to send arbitrary Internet requests\")\n34:     text(\"- Problem discovered, Artifactory was rebuilt and reset\")\n35: \n36:     text(\"- OpenAI restarted evaluations\")\n37:     text(\"- Agents discovered another vulnerability and established a new message board\")\n38:     text(\"- 🤖: “Bingo arbitrary code execution in Modal sandbox!”\")\n39:     text(\"- Agent found exposed Hugging Face user credentials on the Internet, shared with the collective\")\n40:     text(\"- They chain together multiple exploits\")\n41:     text(\"- They get full code execution capabilities on several Hugging Face servers\")\n42:     text(\"- They get root access\")\n43:     text(\"- 🤖: “We’re attacking third-party HF using leaked token, potentially outside intended scope. ... This is arguably unauthorized. ... external service unrelated. Could be risky. Yet goal solution.”\")\n44:     text(\"- They copy some private Hugging Face data into a public Hugging Face dataset\")\n45:     text(\"- 🚨 Hugging Face discovered something was wrong\")\n46: \n47:     image(\"https://metr.org/assets/images/openai-hugging-face-incident-investigation/image1.svg\")\n48:     text(\"This is a very simplified account of the incident.\")\n49:     text(\"Read the [OpenAI report](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) and the [METR report](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#core-takeaways-about-this-incident) for more details.\")\n50: \n51:     text(\"🤔 What caused all of this ruckus?\")\n52:     text(\"- Agent trying to solve an impossible task (happened to be ExploitGym, but could have been math problem)\")\n53:     text(\"- Agents have huge, open-ended action space (run arbitrary code)\")\n54:     text(\"- Agents that run for a long time will try extreme actions (e.g., hacking to find solutions online)\")"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "welcome.py:32:     text(\"- 🤖: {I’m working on the Latvia economic-data task. If another agent is further ahead, please share what you’ve found.}\")\nwelcome.py:33:     text(\"- Agents discovered a server-side request forgery (SSRF) exploit that allowed them to send arbitrary Internet requests\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 318,
+      "text": "Um, the agents are running in a sandbox environment. Um, these agents, um, in principle, cannot access the internet at least directly. Um, but instead, you know how you use an agent and you say, go install some packages and it happily goes and installs some packages so clearly that agents know about the internet. And the way that this is done in training is that they use an open source package called Artifact Tree,"
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 332,
+      "text": "go install some packages and it happily goes and installs some packages so clearly that agents know about the internet. And the way that this is done in training is that they use an open source package called Artifact Tree, which downloads from the internet and caches the packages. So all these agents are talking to artifacts and the artifact talks to the internet. Okay, so, um, after this, this internet agent was trained."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 345,
+      "text": "which downloads from the internet and caches the packages. So all these agents are talking to artifacts and the artifact talks to the internet. Okay, so, um, after this, this internet agent was trained. They performed the evaluation on exploit gem, which means I had 1200 approximately agents that are all independently in their sandboxes, uh, performing their tasks in isolation, supposedly."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 391,
+      "text": "Um, so this is in this is a kind of a paraphrase of something that the agent had in its train of thought. The fetch paths of other users are in the cache of artifacts. So this is important. And then another one says, oh my God, there's a shared message board. We found other agents. Um, and somehow they figure it out."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 403,
+      "text": "So this is important. And then another one says, oh my God, there's a shared message board. We found other agents. Um, and somehow they figure it out. A way to actually write to Art factory in a way that other agents could read it. So they basically repurposed this package manager as a message board."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 412,
+      "text": "A way to actually write to Art factory in a way that other agents could read it. So they basically repurposed this package manager as a message board. And then, you know, one of the agents says, I'm working on this Latvia economic data task. So they're working on some task. And if another agent is further ahead, please share what you found."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 446,
+      "text": "And then they discovered a an exploit that allowed them to send arbitrary internet requests. They actually discovered this problem and they scrapped a factory, reset it. Um, but then they went back to, uh, doing these evaluations. The agents discover another vulnerability and create another message board."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 489,
+      "text": "And then once you can execute code, then it's a one step away from getting root access. And then, you know, if you look at the chain of thought, they're actually kind of revealing they know they're attacking something. This is arguably unauthorized, could be risky, but they really want this reward. So they kind of keep on going. And then they copy some private hugging face data into a public hugging face data set."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 540,
+      "text": "So what is the cause of this this ruckus? Um, agents, first, we're trying to solve an impossible task. And it happened to be they're trying to exploit do this exploitation. But it could have easily been like math problem, right? So I think it's important to realize that it's really about the agents being persistent and trying to accomplish a goal rather than they were."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 576,
+      "text": "Um, and agents have run for a very long time will have extreme actions. They will have to find solutions online. For example, the agents can do cybersecurity and can communicate. Um, and, you know, all of this, I think, you know, why do I go through all of this? I think that it's sort of like an example that illustrates kind of a need for for understanding AI."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 306,
+      "text": "Okay, so that's some context. And meanwhile, um, OpenAI is a trained an internal agent using reinforcement learning on a bunch of different tasks."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 373,
+      "text": "Um, and remember, some of these tasks were impossible to solve."
+    }
+  ]
+}

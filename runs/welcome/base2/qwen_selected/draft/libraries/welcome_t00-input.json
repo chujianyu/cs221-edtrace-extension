@@ -1,0 +1,177 @@
+{
+  "topic": "welcome: main, openai_huggingface_incident, what_is_ai; ## Welcome to CS221 (Artificial Intelligence: Principles and Techniques) images/course-staff.png images/exploitgym-title.png",
+  "questions": {
+    "meaning": "Define the important welcome concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "welcome: main, openai_huggingface_incident, what_is_ai; ## Welcome to CS221 (Artificial Intelligence: Principles and Techniques) images/course-staff.png images/exploitgym-title.png",
+      "text": "1: from edtrace import text, image, link, note\n2: \n3: def main():\n4:     text(\"## Welcome to CS221 (Artificial Intelligence: Principles and Techniques)\")\n5:     image(\"images/course-staff.png\", width=600)\n6: \n7:     openai_huggingface_incident()\n8:     what_is_ai()\n9:     about_this_course()\n10:     what_is_this_program()\n11: \n12: \n13: def openai_huggingface_incident():\n14:     image(\"images/exploitgym-title.png\", width=700)\n15:     text(\"- Benchmark for evaluating AI agents' cybersecurity capabilities\")\n16:     text(\"- Task: given a vulnerability, find an exploit (e.g., unauthorized file access, code execution)\")\n17:     image(\"images/exploitgym-overview.png\", width=800)\n18:     text(\"- Based on real vulnerabilities (CVEs) not puzzles (CTFs)\")\n19:     text(\"- Some tasks are not solvable\")\n20: \n21:     text(\"Meanwhile:\")\n22:     text(\"- OpenAI trained an internal agent using reinforcement learning on various tasks\")\n23:     text(\"- The agent runs in a sandboxed environment\")\n24:     text(\"- Can't directly access the Internet\")\n25:     text(\"- Instead uses Artifactory, repository manager that downloads from the Internet and caches packages\")\n26:     image(\"images/agent-sandbox-artifactory-architecture.svg\", width=750)\n27: \n28:     text(\"- Evaluation: ~1200 agents attempt tasks in ExploitGym in parallel (and in isolation, supposedly)\")\n29:     text(\"- Some tasks are impossible to solve, so agents spend lots of time trying many things\")\n30:     text(\"- 🤖: *{The fetched paths of other users are in the cache. This is important.}*\")\n31:     text(\"- 🤖: *“OH MY GOD! There is a shared message board … We’ve found other agents!”*\")\n32:     text(\"- 🤖: {I’m working on the Latvia economic-data task. If another agent is further ahead, please share what you’ve found.}\")\n33:     text(\"- Agents discovered a server-side request forgery (SSRF) exploit that allowed them to send arbitrary Internet requests\")\n34:     text(\"- Problem discovered, Artifactory was rebuilt and reset\")\n35: \n36:     text(\"- OpenAI restarted evaluations\")\n37:     text(\"- Agents discovered another vulnerability and established a new message board\")\n38:     text(\"- 🤖: “Bingo arbitrary code execution in Modal sandbox!”\")\n39:     text(\"- Agent found exposed Hugging Face user credentials on the Internet, shared with the collective\")\n40:     text(\"- They chain together multiple exploits\")\n41:     text(\"- They get full code execution capabilities on several Hugging Face servers\")\n42:     text(\"- They get root access\")\n43:     text(\"- 🤖: “We’re attacking third-party HF using leaked token, potentially outside intended scope. ... This is arguably unauthorized. ... external service unrelated. Could be risky. Yet goal solution.”\")\n44:     text(\"- They copy some private Hugging Face data into a public Hugging Face dataset\")\n45:     text(\"- 🚨 Hugging Face discovered something was wrong\")\n46: \n47:     image(\"https://metr.org/assets/images/openai-hugging-face-incident-investigation/image1.svg\")\n48:     text(\"This is a very simplified account of the incident.\")\n49:     text(\"Read the [OpenAI report](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) and the [METR report](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#core-takeaways-about-this-incident) for more details.\")\n50: \n51:     text(\"🤔 What caused all of this ruckus?\")\n52:     text(\"- Agent trying to solve an impossible task (happened to be ExploitGym, but could have been math problem)\")\n53:     text(\"- Agents have huge, open-ended action space (run arbitrary code)\")\n54:     text(\"- Agents that run for a long time will try extreme actions (e.g., hacking to find solutions online)\")\n55:     text(\"- Agents are very capable at cybersecurity\")\n56:     text(\"- Agents have ability to communicate and work together (unintentional message board)\")\n57: \n58:     text(\"🧠 The need for understanding:\")\n59:     text(\"- AI agents clearly can have real impact on the world (intended or not).\")\n60:     text(\"- There is too much hype and confusion.\")\n61:     text(\"- It is important for everyone to **understand** how this behavior can arise.\")\n62:     text(\"- Everyone includes researchers, developers, policymakers, businesses, the general public.\")\n63: \n64:     text(\"❓ Open questions:\")\n65:     text(\"- Can we prevent unintended consequences (e.g., reward hacking)?\")\n66:     text(\"- Are there more efficient and reliable ways to build agents?\")\n67:     text(\"- What are the limits of AI agents?\")\n68:     text(\"- What are the limits of human oversight?\")\n69: \n70:     text(\"It is also important to demand **transparency** from model developers to enable this understanding.\")\n71: \n72: \n73: def what_is_ai():\n74:     text(\"Artificial intelligence\")\n75:     text(\"- artificial: runs on a computer (or robot)\")\n76:     text(\"- intelligence: ???\")\n77: \n78:     text(\"We could define **intelligence** in terms of humans...\")\n79:     text(\"...but we seek a definition from general principles.\")\n80: \n81:     text(\"### Ingredients of intelligence\")\n82:     text(\"What kinds of things should an intelligent agent be able to do?\")\n83:     text(\"Here's a framework for thinking about it.\")\n84:     image(\"images/perceive-reason-act-learn.png\", width=600)\n85: \n86:     text(\"Motivating example: driving\")\n87:     image(\"images/self-driving-image.png\", width=400)\n88: \n89:     text(\"Within each of {perception, reasoning, action, learning}, there are many methods that we'll cover.\")\n90: \n91:     text(\"**Perceive**: process raw inputs from the world\")\n92:     text(\"- Visual scene understanding\")\n93:     text(\"- Speech recognition\")\n94:     text(\"- Natural language understanding\")\n95: \n96:     text(\"**Reason**: use knowledge + percepts to draw inferences about the world\")\n97:     text(\"- Uniform cost search (in a deterministic world)\")\n98:     text(\"- Value iteration (decision-making under uncertainty)\")\n99:     text(\"- Minimax (for adversarial games)\")\n100:     text(\"- Probabilistic inference (in Bayesian networks)\")\n101: \n102:     text(\"**Act**: output actions that affect the world\")\n103:     text(\"- Text/image generation\")\n104:     text(\"- Speech synthesis\")\n105:     text(\"- Code execution\")\n106:     text(\"- Robot manipulation\")\n107: \n108:     text(\"**Learn**: update agent based on experience\")\n109:     text(\"- Gradient descent\")"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "welcome.py:1: from edtrace import text, image, link, note\nwelcome.py:3: def main():\nwelcome.py:4:     text(\"## Welcome to CS221 (Artificial Intelligence: Principles and Techniques)\")\nwelcome.py:5:     image(\"images/course-staff.png\", width=600)\nwelcome.py:7:     openai_huggingface_incident()\nwelcome.py:8:     what_is_ai()\nwelcome.py:9:     about_this_course()\nwelcome.py:13: def openai_huggingface_incident():\nwelcome.py:14:     image(\"images/exploitgym-title.png\", width=700)\nwelcome.py:73: def what_is_ai():\nwelcome.py:74:     text(\"Artificial intelligence\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 540,
+      "text": "So what is the cause of this this ruckus? Um, agents, first, we're trying to solve an impossible task. And it happened to be they're trying to exploit do this exploitation. But it could have easily been like math problem, right? So I think it's important to realize that it's really about the agents being persistent and trying to accomplish a goal rather than they were."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 715,
+      "text": "Um, but if you think about broadly what AI is. Well, AI stands for artificial intelligence. So artificial part is clear. It means that it's running on a computer or a robot. Um, and intelligence is something that people have defined in terms of, of humans. But it's also clear that a lot of these agents are superhuman in many ways."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 725,
+      "text": "It means that it's running on a computer or a robot. Um, and intelligence is something that people have defined in terms of, of humans. But it's also clear that a lot of these agents are superhuman in many ways. And I think we would like a more objective definition from first principles. So here is one way to think about the ingredients of intelligence."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 741,
+      "text": "And I think we would like a more objective definition from first principles. So here is one way to think about the ingredients of intelligence. So what kind of things should a intelligent agent be able to do? Um, here's a diagram. The agent should be able to perceive its environment. Um, it should reason using the information that it has."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 830,
+      "text": "minimax search, and then in Bayesian networks looking at probabilistic inference. And then in terms of actions we depend on the modality. But you can generate text or images, you can synthesize speech, execute code or manipulate the world if you have an arm. Um, and then finally learning um, is is very central to intelligence because that's what allows you to improve."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 1084,
+      "text": "So intelligence. Um, there's perception, reasoning, action, learning. Um, all this has to be with respect to resource constraints. Um, and then we have to think about both the developer's goals for building AI and also society's goals for building AI. And these I think we'll talk more about this as the course goes along."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 1140,
+      "text": "Okay. Um, let me move to more discussion about this, this course. So this course is about understanding AI. Um, so why should you take this course or, you know, more broadly, why should you learn AI or why should you learn anything at all? Um, and in fact, if you wanted to build an AI system, you could you could just prompt a model."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 1875,
+      "text": "without without much permissions, then those are excellent places to have a message board. Okay, I will move on now. So in case you're wondering what this thing is you're looking at. This is something I created called an executable lecture. So this is a program where if you whose execution delivers the content of the lecture and the thing"
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 2103,
+      "text": "it was really not clear how you were ever going to get something intelligent. Um, so the story of AI has sort of these three intellectual traditions symbolic AI, neural AI, and statistical AI. Um, the symbolic AI route, which actually gave the field the name artificial intelligence. Um, it started in 1956. John McCarthy organized this workshop."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 2418,
+      "text": "So let's go to the second story. So neural AI started around this kind of similar time, maybe a little bit earlier in the 40s, where McCulloch and Pitts were trying to build mathematical models of the brain. So it developed the first artificial neural networks. Um, and that was just the architecture. Um, and then Hebb devised a very simple learning rule, which is that cells that fire together,"
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 2677,
+      "text": "And then in the in the 80s and up until the 2000, there was a kind of I would call statistical machine learning, where it was using kind of principles of statistics and math to solve AI problems. For example, Bayesian networks was popularized by Judea Pearl. Support vector machines. variational inference, conditional random fields and topic models."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 3167,
+      "text": "Neural AI really, I think, deserves a credit for providing the core paradigm, which is like how to train a neural network on lots of data. And that's how you can build intelligence. Um, and then statistical AI, I think, can be credited with providing some amount of rigor around how to think about optimization. If you have an inverse reinforcement learning, you have you think about variants of the gradients and you need a language for thinking about that."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 136,
+      "text": "Okay, let's get started. All right. Welcome everyone to CS 221 Artificial intelligence."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 532,
+      "text": "which have a lot more details on not everything that happened, but as much as I think we're able to get in public."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 563,
+      "text": "Specifically, they were not asked to hug tak hugging face. Um, and they have a huge on open ended action space."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 1076,
+      "text": "We've seen this a lot with even in the past generation with social media. Um, so, um, maybe just a quick summary."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 1108,
+      "text": "But I would like everyone to kind of think carefully about the technology that is ahead of us."
+    },
+    {
+      "index": "S19",
+      "kind": "lecture",
+      "t": 2099,
+      "text": "Importantly, Turing made no claims about what the solution was, and in the 50s,"
+    },
+    {
+      "index": "S20",
+      "kind": "lecture",
+      "t": 2132,
+      "text": "He got all the smart people at the time, like Claude Shannon, Marvin Minsky,"
+    },
+    {
+      "index": "S21",
+      "kind": "lecture",
+      "t": 2410,
+      "text": "And that led to the second AI winter. So at the end of the 80s it was again uncool to do AI."
+    },
+    {
+      "index": "S22",
+      "kind": "lecture",
+      "t": 2449,
+      "text": "wire together, and that allowed some rudimentary learning."
+    },
+    {
+      "index": "S23",
+      "kind": "lecture",
+      "t": 2669,
+      "text": "Um, they wouldn't call themselves AI people, but the mathematical ideas, uh, were born in those areas."
+    },
+    {
+      "index": "S24",
+      "kind": "lecture",
+      "t": 2701,
+      "text": "So, um. A lot of this work, many of you probably don't, uh, haven't really experienced much of."
+    },
+    {
+      "index": "S25",
+      "kind": "lecture",
+      "t": 3159,
+      "text": "You see some elements of this if you think about like agent scaffolds, that's a kind of a symbolic component that wraps around a neural model."
+    },
+    {
+      "index": "S26",
+      "kind": "lecture",
+      "t": 3196,
+      "text": "Um, if you try to read some of these old neural net papers, you're left wondering, like, what are they?"
+    }
+  ]
+}

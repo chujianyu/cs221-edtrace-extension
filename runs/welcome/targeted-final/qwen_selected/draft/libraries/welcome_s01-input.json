@@ -1,0 +1,111 @@
+{
+  "topic": "welcome: openai_huggingface_incident; images/exploitgym-title.png - Benchmark for evaluating AI agents' cybersecurity capabilities - Task: given a vulnerability, find an exploit (e.g., unauthorized file access, code execution)",
+  "questions": {
+    "meaning": "Define the important welcome concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "welcome: openai_huggingface_incident; images/exploitgym-title.png - Benchmark for evaluating AI agents' cybersecurity capabilities - Task: given a vulnerability, find an exploit (e.g., unauthorized file access, code execution)",
+      "text": "10:     what_is_this_program()\n11: \n12: \n13: def openai_huggingface_incident():\n14:     image(\"images/exploitgym-title.png\", width=700)\n15:     text(\"- Benchmark for evaluating AI agents' cybersecurity capabilities\")\n16:     text(\"- Task: given a vulnerability, find an exploit (e.g., unauthorized file access, code execution)\")\n17:     image(\"images/exploitgym-overview.png\", width=800)\n18:     text(\"- Based on real vulnerabilities (CVEs) not puzzles (CTFs)\")\n19:     text(\"- Some tasks are not solvable\")\n20: \n21:     text(\"Meanwhile:\")\n22:     text(\"- OpenAI trained an internal agent using reinforcement learning on various tasks\")\n23:     text(\"- The agent runs in a sandboxed environment\")\n24:     text(\"- Can't directly access the Internet\")\n25:     text(\"- Instead uses Artifactory, repository manager that downloads from the Internet and caches packages\")\n26:     image(\"images/agent-sandbox-artifactory-architecture.svg\", width=750)\n27: \n28:     text(\"- Evaluation: ~1200 agents attempt tasks in ExploitGym in parallel (and in isolation, supposedly)\")\n29:     text(\"- Some tasks are impossible to solve, so agents spend lots of time trying many things\")\n30:     text(\"- 🤖: *{The fetched paths of other users are in the cache. This is important.}*\")\n31:     text(\"- 🤖: *“OH MY GOD! There is a shared message board … We’ve found other agents!”*\")\n32:     text(\"- 🤖: {I’m working on the Latvia economic-data task. If another agent is further ahead, please share what you’ve found.}\")\n33:     text(\"- Agents discovered a server-side request forgery (SSRF) exploit that allowed them to send arbitrary Internet requests\")\n34:     text(\"- Problem discovered, Artifactory was rebuilt and reset\")"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "welcome.py:13: def openai_huggingface_incident():\nwelcome.py:14:     image(\"images/exploitgym-title.png\", width=700)"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 212,
+      "text": "I work on language models and agents. Um. Hi everyone. My name is fan. I'm a fourth year PhD student with Fei-Fei working on robot learning and embodied AI. Um, I took this class four years ago, so it's great to be here again. Yeah. Okay. All right. Thanks. You can have a seat now. We are excited."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 258,
+      "text": "And this paper introduced a benchmark for evaluating AI agents cybersecurity capabilities. So the agent is given a vulnerability. And the goal for the agent is to find an exploit which could be an unauthorized file access, or it could execute code arbitrarily. Um, and so you have these vulnerability, the agent sitting in environment."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 299,
+      "text": "And they weren't puzzles. So many of these tasks were not even solvable or we don't know if they are solvable or not. Okay, so that's some context. And meanwhile, um, OpenAI is a trained an internal agent using reinforcement learning on a bunch of different tasks. Um, the agents are running in a sandbox environment. Um, these agents, um, in principle, cannot access the internet at least directly. Um, but instead, you know how you use an agent and you say,"
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 403,
+      "text": "So this is important. And then another one says, oh my God, there's a shared message board. We found other agents. Um, and somehow they figure it out. A way to actually write to Art factory in a way that other agents could read it. So they basically repurposed this package manager as a message board."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 412,
+      "text": "A way to actually write to Art factory in a way that other agents could read it. So they basically repurposed this package manager as a message board. And then, you know, one of the agents says, I'm working on this Latvia economic data task. So they're working on some task. And if another agent is further ahead, please share what you found."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 421,
+      "text": "And then, you know, one of the agents says, I'm working on this Latvia economic data task. So they're working on some task. And if another agent is further ahead, please share what you found. So they're using the message board to collaborate. They're supposed to be in their own self-contained sandboxes, but they have this ability. We don't know how these models were trained, but presumably they were trained to know something about collaboration."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 432,
+      "text": "So they're using the message board to collaborate. They're supposed to be in their own self-contained sandboxes, but they have this ability. We don't know how these models were trained, but presumably they were trained to know something about collaboration. And then they discovered a an exploit that allowed them to send arbitrary internet requests. They actually discovered this problem and they scrapped a factory, reset it."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 446,
+      "text": "And then they discovered a an exploit that allowed them to send arbitrary internet requests. They actually discovered this problem and they scrapped a factory, reset it. Um, but then they went back to, uh, doing these evaluations. The agents discover another vulnerability and create another message board."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 477,
+      "text": "So be careful about your hugging face credentials and they share them with the collective. They train a lot of exploits together. They finally got full code execution capabilities on a bunch of hugging face servers. And then once you can execute code, then it's a one step away from getting root access. And then, you know, if you look at the chain of thought, they're actually kind of revealing they know they're attacking something."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 540,
+      "text": "So what is the cause of this this ruckus? Um, agents, first, we're trying to solve an impossible task. And it happened to be they're trying to exploit do this exploitation. But it could have easily been like math problem, right? So I think it's important to realize that it's really about the agents being persistent and trying to accomplish a goal rather than they were."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 473,
+      "text": "They found some hugging face user credentials on the internet."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 505,
+      "text": "This is arguably unauthorized, could be risky, but they really want this reward."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 532,
+      "text": "which have a lot more details on not everything that happened, but as much as I think we're able to get in public."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 563,
+      "text": "Specifically, they were not asked to hug tak hugging face. Um, and they have a huge on open ended action space."
+    }
+  ]
+}
