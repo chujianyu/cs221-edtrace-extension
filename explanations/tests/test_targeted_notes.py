@@ -58,6 +58,28 @@ class BindingTests(unittest.TestCase):
         self.assertEqual(len(shown), 4)
         self.assertTrue({'s.py:20', 's.py:21', 's.py:22'} <= set(shown))   # the three closest matches
 
+    def test_cover_first_explains_every_matched_line_before_the_cap(self):
+        notes, contexts = lecture()
+        for n in range(20, 30):
+            contexts[f's.py:{n}'] = ctx('- Reward hacking: a proxy misses intent', ['c1'])
+            notes['lines'][f's.py:{n}'] = {'unit_ids': ['t0:reward'], 'teaching_topic': 't0'}
+        capped, _, _ = target(notes, contexts, EVIDENCE, per_note=2)
+        covered, _, _ = target(notes, contexts, EVIDENCE, per_note=2, cover=True)
+        self.assertEqual(sum(bool(r['unit_ids']) for r in capped['lines'].values()), 4)   # copy, gov, 2 x reward
+        self.assertEqual(sum(bool(r['unit_ids']) for r in covered['lines'].values()), 13)   # all but the import
+        self.assertEqual(covered['lines']['s.py:12']['unit_ids'], [])
+
+    def test_fresh_skips_a_note_that_mostly_repeats_its_line(self):
+        notes, contexts = lecture()
+        notes['units'].append({'id': 't0:echo', 'label': 'Concept', 'sources': ['P:c2'],
+                               'text': 'Copyright lasts 70 years after the author dies.'})
+        notes['lines']['s.py:10']['unit_ids'].append('t0:echo')
+        plain, _, _ = target(notes, contexts, EVIDENCE)
+        fresh, _, _ = target(notes, contexts, EVIDENCE, fresh=True)
+        self.assertIn('t0:echo', plain['lines']['s.py:10']['unit_ids'])
+        self.assertNotIn('t0:echo', fresh['lines']['s.py:10']['unit_ids'])
+        self.assertIn('t0:copy', fresh['lines']['s.py:10']['unit_ids'])
+
     def test_note_text_and_sources_are_never_changed_and_inputs_are_untouched(self):
         notes, contexts = lecture()
         before = fingerprint([notes, contexts])

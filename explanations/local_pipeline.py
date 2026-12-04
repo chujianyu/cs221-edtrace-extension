@@ -333,8 +333,9 @@ def execute(args, runner_factory=LocalRunner):
         'install_full':not args.no_install,'install_method':getattr(args,'install_method','full'),'extension_data':str(args.extension_data.resolve())}
     if endpoint_identity():identity['backend']=endpoint_identity()   # local runs keep their original identity
     if getattr(args,'targeted_notes',False):
-        from .targeted_notes import VERSION as targeting
+        from .targeted_notes import VERSION as targeting,SECTION_LINES
         identity['note_targeting']=targeting   # opt-in; runs without the flag keep their original identity
+        identity['note_targeting_section_lines']=SECTION_LINES
         os.environ['EDTRACE_TARGETED_NOTES']='1'   # make_plan: smaller generation sections (targeted_notes.py)
     if (out/'identity.json').exists():
         if not args.resume:raise ValueError('Existing output: use --resume with identical inputs/settings or a fresh --out')

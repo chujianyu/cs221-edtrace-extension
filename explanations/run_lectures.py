@@ -138,8 +138,8 @@ def main():
                 'extension_data':str((ROOT/'extension/data').resolve())}
             if endpoint_identity():expected['backend']=endpoint_identity()
             if a.targeted_notes:
-                from .targeted_notes import VERSION as targeting
-                expected['note_targeting']=targeting
+                from .targeted_notes import VERSION as targeting,SECTION_LINES
+                expected.update(note_targeting=targeting,note_targeting_section_lines=SECTION_LINES)
             check_resume_identity(read_json(run/'identity.json'),expected)
             if prior.get('status','').startswith('complete'):
                 if not a.no_install and not a.dry_run:restore_saved_installation(ROOT,out,run,lecture)

@@ -28,6 +28,7 @@ line with notes). Whether notes are about their line is judged blind separately 
 import argparse
 import copy
 import math
+import os
 import re
 import shutil
 from pathlib import Path
@@ -35,10 +36,11 @@ from pathlib import Path
 from .store import read_json, write_json, fingerprint
 
 VERSION = 'targeted_v2'
-SECTION_LINES = 40      # visible lines per generation section (hers: about 150)
+SECTION_LINES = int(os.environ.get('EDTRACE_SECTION_LINES', 40))   # visible lines per generation section (hers: ~150)
 PER_NOTE = 6            # most lines one note is shown on
 SCOPE_WEIGHT = 0.5      # the enclosing function's name counts half as much as the line's own text
 NEAR_BONUS = 0.1        # the note cites the line's moment in the lecture or a small code range around it
+RESTATES = 0.5          # fresh=True: skip a note on a line when this share of its words is already on the line
 SMALL_CODE_RANGE = 15     # (a whole generation section is longer, so citing it is not "near")
 
 
@@ -135,8 +137,20 @@ def match_scores(keys, contexts, units, evidence):
     return result
 
 
-def target(notes, contexts, evidence, per_note=PER_NOTE):
+def restates(display, text):
+    """Share of the note's content words already on the line (her containment measure, words weighted as she does)."""
+    from .added_value import containment, content_tokens
+    from .semantic_scoring import sentences
+    parts = sentences(text)
+    weights = [max(1, len(content_tokens(x))) for x in parts]
+    return sum(w * containment(display, x) for w, x in zip(weights, parts)) / sum(weights) if parts else 0.0
+
+
+def target(notes, contexts, evidence, per_note=PER_NOTE, cover=False, fresh=False):
     """Assign each line the notes from its section that fit it best, each note on at most `per_note` lines.
+    cover=True first gives every line that some note matches its single best note, whatever the cap (so no matched
+    line goes unexplained), then fills the remaining places under the cap. fresh=True never shows a note on a line
+    that already says most of it (RESTATES).
     Returns (notes, contexts, report); the inputs are not modified."""
     notes, contexts = copy.deepcopy(notes), copy.deepcopy(contexts)
     units = notes['units']
@@ -152,16 +166,26 @@ def target(notes, contexts, evidence, per_note=PER_NOTE):
     pairs = []
     for i, key in enumerate(keys):
         candidates = section.get(notes['lines'][key].get('teaching_topic', ''), set())
-        pairs += [(s, i, uid) for uid, s in scores[i].items() if uid in candidates and not by[uid].get('locked_core')]
+        pairs += [(s, i, uid) for uid, s in scores[i].items() if uid in candidates and not by[uid].get('locked_core')
+                  and not (fresh and restates(contexts[key].get('display', ''), by[uid]['text']) >= RESTATES)]
+    if cover:
+        for i, key in enumerate(keys):
+            best = sorted((p for p in pairs if p[1] == i), key=lambda p: (-p[0], p[2]))
+            if best and not chosen[key]:
+                chosen[key].append(best[0][2])
+                shown[best[0][2]] = shown.get(best[0][2], 0) + 1
     for s, i, uid in sorted(pairs, key=lambda p: (-p[0], p[1], p[2])):   # best fits first
         key = keys[i]
+        if uid in chosen[key]:
+            continue
         if len(chosen[key]) >= contexts[key].get('maximum_notes', 3) or shown.get(uid, 0) >= per_note:
             continue
         if sum(len(by[u]['text'].split()) for u in chosen[key]) + len(by[uid]['text'].split()) > 190:
             continue   # her 190-word cap per line
         chosen[key].append(uid)
         shown[uid] = shown.get(uid, 0) + 1
-    report = {'version': VERSION, 'per_note': per_note, 'lines': {}}
+    report = {'version': VERSION, 'per_note': per_note, 'cover': cover, 'fresh': fresh, 'section_lines': SECTION_LINES,
+              'lines': {}}
     for i, key in enumerate(keys):
         locked = [u for u in chosen[key] if by[u].get('locked_core')]
         ordered = locked + sorted((u for u in chosen[key] if u not in locked), key=lambda u: (-scores[i][u], u))
@@ -225,11 +249,21 @@ def _stage(run, method):
 
 def compare(run, method='qwen_selected', baseline=None, sweep=()):
     """Her five metrics plus ours for: her pipeline (the baseline run, if given), this run with her binding, and
-    this run targeted; all scored against the same frozen references (the baseline run's, if given)."""
+    this run targeted; all scored against the same frozen references: the baseline run's, and again this run's.
+
+    Evidence availability is only meaningful against the run's own references: it asks whether each reference
+    fact's exact source spans were in the writer's packet, and the two runs split the lecture differently."""
+    out = _compare(Path(run), method, baseline, sweep, Path(baseline) if baseline else Path(run), 'metrics-targeted')
+    if baseline:
+        own = _compare(Path(run), method, baseline, sweep, Path(run), 'metrics-targeted-own-references')
+        (out / 'table.md').write_text((out / 'table.md').read_text() + '\n## Against this run\'s own references\n\n'
+                                      + (own / 'table.md').read_text().replace('# Complete-lecture comparison', ''))
+    return out
+
+
+def _compare(run, method, baseline, sweep, refs_run, name):
     from .lecture_metrics import score
-    run = Path(run)
-    refs_run = Path(baseline) if baseline else run
-    out = run / 'metrics-targeted'
+    out = run / name
     out.mkdir(parents=True, exist_ok=True)
     shutil.copy(refs_run / 'metrics' / 'references.json', out / 'references.json')
     for r in {refs_run, run}:   # reuse NLI pairs already scored
@@ -244,9 +278,11 @@ def compare(run, method='qwen_selected', baseline=None, sweep=()):
     if not (targeted / 'units.json').exists():
         build(_stage(run, method), targeted)
     finals['targeted'] = str(targeted)
-    for per_note in sweep:
-        path, _ = build(_stage(run, method), out / 'arms' / f'per_note_{per_note}', per_note=per_note)
-        finals[f'targeted, {per_note} lines/note'] = str(path)
+    for spec in sweep:   # '10': at most 10 lines per note; c: every matched line gets its best note first; f: fresh
+        per_note, cover, fresh = int(spec.rstrip('cf')), 'c' in spec, 'f' in spec
+        path, _ = build(_stage(run, method), out / 'arms' / f'per_note_{spec}', per_note=per_note, cover=cover,
+                        fresh=fresh)
+        finals[f'targeted {spec}'] = str(path)
     request = read_json(run / 'metrics' / 'request.json')
     write_json(out / 'request.json', {**request, 'finals': finals})
     score(out)   # her scorer, unchanged: writes metrics.json and table.md
@@ -258,8 +294,7 @@ def compare(run, method='qwen_selected', baseline=None, sweep=()):
     names = list(finals)
     table = (out / 'table.md').read_text().rstrip('\n') + '\n' + '\n'.join(
         '| ' + label + ' | ' + ' | '.join(str(ours[n][field]) for n in names) + ' |' for label, field in rows) + '\n'
-    if baseline:
-        table += f'\nReferences: frozen from the baseline run ({refs_run.name}).\n'
+    table += f'\nReferences: frozen in the {"baseline" if refs_run != run else "targeted"} run ({refs_run}).\n'
     (out / 'table.md').write_text(table)
     return out
 
@@ -270,10 +305,10 @@ def main():
     p.add_argument('--method', default='qwen_selected')
     p.add_argument('--compare', action='store_true', help='score with her metrics and ours')
     p.add_argument('--baseline', type=Path, help='a run of her pipeline (without the flag) on the same lecture')
-    p.add_argument('--sweep', default='', help='extra lines-per-note caps to score, e.g. "3,10"')
+    p.add_argument('--sweep', default='', help='extra bindings to score, e.g. "10,6c,6cf" (number: lines per note; c: cover first; f: fresh)')
     a = p.parse_args()
     if a.compare:
-        out = compare(a.run, a.method, a.baseline, [int(x) for x in a.sweep.split(',') if x])
+        out = compare(a.run, a.method, a.baseline, [x for x in a.sweep.split(',') if x])
         print((out / 'table.md').read_text())
     else:
         _, report = build(_stage(a.run, a.method), a.run / a.method / 'targeted')

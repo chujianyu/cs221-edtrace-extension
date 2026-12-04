@@ -82,3 +82,15 @@ def test_supervisor_finalization_replaces_stale_complete_counts(tmp_path):
  write_json(tmp_path/'accounting/calls/active.json',{**event('active','full',complete=False),'output_tokens':None})
  finalize_persisted(tmp_path)
  assert read_json(tmp_path/'token-accounting.json')['methods']['full']['logical_tokens'] is None
+
+def test_targeted_arm_in_the_metrics_table_reports_its_methods_tokens(tmp_path):
+ # --targeted-notes adds a 'qwen_selected+targeted' column: same model calls, only re-bound.
+ import json
+ from explanations.token_accounting import finalize_accounting
+ calls=tmp_path/'accounting/calls';calls.mkdir(parents=True)
+ (calls/'a.json').write_text(json.dumps(event('a','qwen_selected')))
+ (tmp_path/'metrics').mkdir()
+ (tmp_path/'metrics/metrics.json').write_text(json.dumps({'methods':{'qwen_selected':{},'qwen_selected+targeted':{}}}))
+ (tmp_path/'metrics/table.md').write_text('| Metric | qwen_selected | qwen_selected+targeted |\n')
+ finalize_accounting(tmp_path,['qwen_selected'],10)
+ assert '| End-to-end tokens per target | 12.0 | 12.0 |' in (tmp_path/'metrics/table.md').read_text()
