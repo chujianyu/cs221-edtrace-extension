@@ -1,0 +1,62 @@
+{
+  "input_hash": "5d9acac8132c1ebceb1358e50ecc18f4340b7cef457c26c2546407d67f1eeb75",
+  "units_hash": "5f37ec872098885785c41c74fa5f70472c2e438120a937d6bc51f432b59efd69",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Operations like indexing, slicing, and transposition create views rather than copies. Modifying the original tensor automatically updates the view, ensuring memory efficiency but requiring caution against unintended mutations.",
+      "sources": [
+        "C:122-145",
+        "P:c0562,c0563,c0564,c0565",
+        "P:c0564,c0565,c0566,c0567"
+      ],
+      "generator_heading": "Tensor Views",
+      "id": "tensors_s05:u5a25232ff0dd8db4"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Rows are extracted via direct integer indexing (e.g., x[0]), while columns require a colon to select all rows (e.g., x[:, 1]). This syntax allows precise extraction of tensor parts without data duplication.",
+      "sources": [
+        "C:122-145",
+        "P:c0560,c0561,c0562,c0563"
+      ],
+      "generator_heading": "Indexing Syntax",
+      "id": "tensors_s05:ue850212a38aec187"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Because views share underlying data, modifying a tensor alters all its views. This design saves memory but risks unintended side effects if the user mutates the tensor without explicit intent.",
+      "sources": [
+        "C:122-145",
+        "P:c0564,c0565,c0566,c0567"
+      ],
+      "generator_heading": "Mutation Risk",
+      "id": "tensors_s05:u98fb002cc11f7453"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Transposing a matrix swaps its dimensions (e.g., 2x3 becomes 3x2). This operation rearranges the view of the data without copying it, allowing immediate matrix multiplication with different dimensional requirements.",
+      "sources": [
+        "C:122-145",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "generator_heading": "Transpose Operation",
+      "id": "tensors_s05:u77ba24c20772c59c"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Individual data points in machine learning are treated as d-dimensional vectors, which are a specific type of tensor. Complex models consist of many such tensors organized into layers.",
+      "sources": [
+        "P:c0524,c0525,c0526,c0527",
+        "P:c0558,c0559,c0560,c0561"
+      ],
+      "generator_heading": "Data Representation",
+      "id": "tensors_s05:u53cae7ddce746073"
+    }
+  ]
+}

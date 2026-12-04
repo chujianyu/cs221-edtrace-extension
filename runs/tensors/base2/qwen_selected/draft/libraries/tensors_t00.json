@@ -1,0 +1,71 @@
+{
+  "input_hash": "293d721439d5205fde1f6a02d14622087a528ebb948f9ba6457778ada41d0388",
+  "units_hash": "37034201a4de923227bc94167d74b9a4ba44a02e84a46509a62c5932959068f1",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensors are multi-dimensional arrays representing data, parameters, and gradients. They generalize scalars, vectors, and matrices to any rank, serving as the fundamental atoms of modern machine learning computations.",
+      "sources": [
+        "C:1-139",
+        "P:c0490,c0491,c0492,c0493",
+        "P:c0498,c0499,c0500,c0501"
+      ],
+      "id": "tensors_t00:u72f8b51565811b8c"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Tensor operations like slicing and transposition create views rather than copies. Modifying a view updates the underlying data, requiring caution to avoid subtle bugs when mutating tensors without explicit intent.",
+      "sources": [
+        "C:1-139",
+        "P:c0568,c0569,c0570,c0571",
+        "L:c0567"
+      ],
+      "id": "tensors_t00:ucc657734fb5e4f49"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Structured tensors are created via commands like `np.zeros`, `np.ones`, or `np.random.randn` instead of manual entry. These functions generate specific shapes efficiently, avoiding the inefficiency of writing individual values.",
+      "sources": [
+        "C:1-139",
+        "P:c0514,c0515,c0516,c0517",
+        "L:c0518"
+      ],
+      "id": "tensors_t00:u1d2dfc63bad08357"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In vision, images are represented as tensors with shape (N, H, W, C), where N is batch size, H and W are height and width, and C represents color channels like red, green, and blue.",
+      "sources": [
+        "C:1-139",
+        "P:c0522,c0523,c0524,c0525"
+      ],
+      "id": "tensors_t00:u897f4e88d7316b97"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While tensors unify representation for data and parameters, their view-based nature means modifications propagate unexpectedly. This design solves memory efficiency but demands careful handling of mutable state.",
+      "sources": [
+        "C:1-139",
+        "P:c0568,c0569,c0570,c0571",
+        "L:c0567"
+      ],
+      "id": "tensors_t00:ub20f1db17e68b8b3"
+    },
+    {
+      "focus": "comparison",
+      "label": "Connection",
+      "text": "Matrix multiplication is the core operation in deep learning, often implemented in hardware. Libraries like einops generalize this by using named dimensions for better bookkeeping and legibility in complex computations.",
+      "sources": [
+        "C:1-139",
+        "P:c0570,c0571,c0572,c0573",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "id": "tensors_t00:uaf5594daae7489e9"
+    }
+  ]
+}

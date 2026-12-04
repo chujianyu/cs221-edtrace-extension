@@ -1,0 +1,78 @@
+{
+  "input_hash": "c05c3c3e2c044bb9f58fa2fd00a2f30af25198e2d11cd6c888f39887bf79ff8a",
+  "units_hash": "c73d5e77229b6dd4e8cbbfd8fae565c46b72a18abd4f15f2eaea3a08e96380d1",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensor operations express computation as unified array manipulations rather than explicit loops. This terminology defines w as broadcasted to slices of x, enabling efficient generalized matrix multiplication across dimensions.",
+      "sources": [
+        "C:175-204",
+        "P:c0596,c0597,c0598,c0599",
+        "P:c0600,c0601,c0602,c0603"
+      ],
+      "generator_heading": "Tensor Operations",
+      "id": "tensors_s07:uf43803155e6a82d5"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The slow_matmul function initializes a zero array and uses three nested loops to accumulate products. The invariant maintains y[i,j] as the sum of x[i,k]*w[k,j] for all k, explicitly iterating over every element pair.",
+      "sources": [
+        "C:175-204",
+        "O:tensors_s07",
+        "P:c0602,c0603,c0604,c0605"
+      ],
+      "generator_heading": "Slow Matrix Multiplication",
+      "id": "tensors_s07:ucd985eda916c6269"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Explicit Python loops are slow because they lack hardware optimization. Expressing computation as single tensor operations, like NumPy's @ operator, leverages specialized hardware units to achieve significant speedups over manual iteration.",
+      "sources": [
+        "C:175-204",
+        "P:c0574,c0575,c0576,c0577",
+        "P:c0604,c0605,c0606,c0607"
+      ],
+      "generator_heading": "Efficiency via Vectorization",
+      "id": "tensors_s07:u4dba16e46dee257b"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The expression x @ w implements matrix multiplication using optimized C routines within NumPy. This data structure operation avoids Python interpreter overhead, executing the defined recurrence much faster than the slow_matmul loop.",
+      "sources": [
+        "C:175-204",
+        "P:c0604,c0605,c0606,c0607",
+        "L:c0578"
+      ],
+      "generator_heading": "NumPy Matrix Multiplication",
+      "id": "tensors_s07:u1ec9e439d3ae32c1"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Using explicit for-loops in Python incurs high interpreter overhead per iteration. While logically correct, this approach fails to utilize hardware parallelism, resulting in execution times orders of magnitude slower than vectorized tensor operations.",
+      "sources": [
+        "C:175-204",
+        "P:c0602,c0603,c0604,c0605",
+        "P:c0604,c0605,c0606,c0607"
+      ],
+      "generator_heading": "Python Loop Overhead",
+      "id": "tensors_s07:u11f87869ab1158d1"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "In the context of matrix multiplication, w is described as broadcasted to each slice of x. This conceptualizes w as replicated across dimensions to perform element-wise multiplications that sum into the final result matrix y.",
+      "sources": [
+        "C:175-204",
+        "P:c0596,c0597,c0598,c0599",
+        "P:c0598,c0599,c0600,c0601"
+      ],
+      "generator_heading": "Broadcasting Terminology",
+      "id": "tensors_s07:u00eefba41933e950"
+    }
+  ]
+}

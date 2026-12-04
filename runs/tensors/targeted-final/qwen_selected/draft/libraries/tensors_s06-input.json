@@ -1,0 +1,117 @@
+{
+  "topic": "tensors: elementwise_operations, matrix_multiplication; These operations apply some operation to each element of the tensor ...and return a (new) tensor of the same shape. You can create zeros and ones with the same shape as another tensor:",
+  "questions": {
+    "meaning": "Define the important tensors concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "tensors: elementwise_operations, matrix_multiplication; These operations apply some operation to each element of the tensor ...and return a (new) tensor of the same shape. You can create zeros and ones with the same shape as another tensor:",
+      "text": "142:     text(\"Generally, be careful and don't mutate tensors if you don't need to!\")\n143: \n144: \n145: def elementwise_operations():\n146:     text(\"These operations apply some operation to each element of the tensor\")\n147:     text(\"...and return a (new) tensor of the same shape.\")\n148: \n149:     x = np.array([1, 4, 9])  # @inspect x\n150:     y = np.power(x, 2)  # @inspect y\n151:     y = np.sqrt(x)  # @inspect y\n152: \n153:     y = x + x  # @inspect y\n154:     y = x * 3  # @inspect y\n155:     y = x / 2  # @inspect y\n156: \n157:     text(\"You can create zeros and ones with the same shape as another tensor:\")\n158:     y = np.zeros_like(x)  # @inspect y\n159:     y = np.ones_like(x)  # @inspect y\n160: \n161: \n162: def matrix_multiplication():\n163:     text(\"Finally, the bread and butter of deep learning: matrix multiplication.\")\n164:     x = np.ones((4, 6))  # @inspect x\n165:     w = np.ones((6, 3))  # @inspect w\n166:     y = x @ w  # @inspect y\n167:     assert y.shape == (4, 3)\n168: \n169:     text(\"We can batch multiple matrix operations:\")  # @clear y\n170:     x = np.ones((2, 4, 6))  # @inspect x\n171:     w = np.ones((6, 3))  # @inspect w\n172:     y = x @ w  # @inspect y\n173:     assert y.shape == (2, 4, 3)\n174:     text(\"In this case, for each slice x[0], x[1], ..., we multiply by `w`.\")\n175:     text(\"Terminology: w is **broadcasted** to each slice of x.\")\n176: \n177: \n178: def efficiency():"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "ωTmX\nis the projection ofX onto the unit vectorωm, and we seekωm so that\nthe model fits well, hence the name “projection pursuit.” Figure 11.1 shows\nsomeexamplesofridgefunctions.Intheexampleontheleft ω=( 1/\n√\n2)(1,1)T,\nso that the function only varies in the direction X1 +X2. In the example\non the right,ω =( 1,0).\nThe PPR model (11.1) is very general, since the operation of forming\nnonlinear functions of linear combinations generates a surprisingly large\nclass of models. For example, the productX1·X2 can be written as [(X1 +\nX2)2 −(X1 −X2)2]/4, and higher-order products can be represented simi-\nlarly.\nIn fact, ifM is taken",
+      "section": "Chapter 11, public two-page preview"
+    },
+    {
+      "index": "S2",
+      "kind": "external",
+      "text": "test that matches a nonempty subset examples t of examples\nsuch that the members of examples t are all positive or all negative\nif there is no such t then return failure\nif the examples in examples t are positive then o← Yes else o← No\nreturn a decision list with initial test t and outcome o and remaining tests given by\nDECISION -L IST-L EARNING (examples − examples t)\nFigure 19.11 An algorithm for learning decision lists.",
+      "section": "Learning algorithms"
+    },
+    {
+      "index": "S3",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "tensors.py:145: def elementwise_operations():\ntensors.py:146:     text(\"These operations apply some operation to each element of the tensor\")\ntensors.py:162: def matrix_multiplication():\ntensors.py:163:     text(\"Finally, the bread and butter of deep learning: matrix multiplication.\")"
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 3905,
+      "text": "Um, so which means that if you modify the tensor you also modify the views. So y is a view of x. So look what happens here when I set x0 zero equals 100. Then y also changes. So just remember be careful and don't in general don't mutate tensors unless you need to because that's can lead to subtle bugs. Okay, so, um, tensors, often what you do with tensors is that you just perform element wise operations."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 3917,
+      "text": "Then y also changes. So just remember be careful and don't in general don't mutate tensors unless you need to because that's can lead to subtle bugs. Okay, so, um, tensors, often what you do with tensors is that you just perform element wise operations. For example, you have a bunch of numbers, you can square each of them or take the square root or add to, uh, tensors element wise, or multiply each tensor element by three or divide by two."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3939,
+      "text": "For example, you have a bunch of numbers, you can square each of them or take the square root or add to, uh, tensors element wise, or multiply each tensor element by three or divide by two. Um, and you can also create a tensor which is the same size, um, as the a particular tensor, but with all zeros are all ones. Okay. Um, more interestingly, when you do, what you can do with a tensor is, um, you know, matrix multiplications."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3992,
+      "text": "Like if you think about GPUs and TPUs that have specialized units just to do nothing else but, you know, matrix multiplication. Okay. So let's start with, uh, two matrices. Uh, they're, you know, suggestively named X and W, which are sometimes conventions for like a data matrix and the weight matrix. So x is four by six. So four rows, six columns and w is six by three okay."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 4092,
+      "text": "Um, so, um, suppose you have this tensor now. So it's two by four by six, and I'm going to want to multiply by six by three. So the only difference between this example is that this x is now a two of these four by six matrices okay. And this could come about because two is maybe the number of examples."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 4127,
+      "text": "And the way I would do that is actually the same. I would multiply this and then y I simply get the two results and they're the same because everything is a one here. Okay. So this is a really kind of a powerful operation that does a lot of, um, you know, it's it's it's sort of like generalized matrix multiplication."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4174,
+      "text": "And the other goes up here and does a map out there. Okay. Any questions about this. Okay. So let's talk a little bit about efficiency. Um in general there's many ways to compute the same result. Um, but in general you should try to express your computation as like single tensor operations if you can."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4394,
+      "text": "But it's very easy to mess this up. Okay, so the motivation behind in ops is that there's a library here for manipulating tensors where the dimensions are named. This is inspired by Einstein summation notation. There's a tutorial if you want to go look more at it. Um, and it's basically um, generalized matrix multiplication with good bookkeeping."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 4792,
+      "text": "So in sum is an operation that is basically generalized matrix multiplication. Okay. Um, and reduce is um, you take a single tensor and you apply some sort of operation along some dimension. So for example, let's say you have a two by three by four tensor. Um, and you'll often see things like um, I'm going to sum where the dimension is minus one."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 4388,
+      "text": "Um, this basically says, well, transpose these two dimensions and then do the, um, the at."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 4422,
+      "text": "Okay. So let's do a simple example here."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 4788,
+      "text": "Okay. So let's talk about um reduce."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 4825,
+      "text": "Um, and again I personally don't like seeing minus one because I don't really know what minus one semantically means."
+    }
+  ]
+}

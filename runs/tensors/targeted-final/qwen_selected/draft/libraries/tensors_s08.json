@@ -1,0 +1,66 @@
+{
+  "input_hash": "9aba6d0396b9f4cd4560c7e3b7a91fb9e301275d9f8b73bce384739a0692ba11",
+  "units_hash": "8de7240a7a2f5ab660f491df49ef37d89c3403657af636401498e77d37330a9a",
+  "units": [
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Traditional PyTorch code uses negative indices like -2 and -1 for transposition, making it easy to mess up dimensions. Einops solves this by allowing named dimensions for clearer bookkeeping during tensor manipulation.",
+      "sources": [
+        "C:200-223",
+        "P:c0626,c0627,c0628,c0629"
+      ],
+      "generator_heading": "Motivation",
+      "id": "tensors_s08:u80ac45a6ed9b420b"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Einops generalizes matrix multiplication by specifying input dimension names (e.g., c1, hidden) and output names. Unnamed dimensions are implicitly summed over, while named ones are preserved or rearranged in the result.",
+      "sources": [
+        "P:c0636,c0637,c0638,c0639",
+        "P:c0664,c0665,c0666,c0667"
+      ],
+      "id": "tensors_s08:u7c77e2fad95a0208"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The rearrange operation creates a view of the tensor rather than copying data. It changes how dimensions are interpreted without altering the underlying memory layout, allowing efficient reshaping of batch, sequence, and hidden axes.",
+      "sources": [
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "id": "tensors_s08:u04821d39b2b8fb8e"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike standard PyTorch operations requiring explicit transpose indices, Einops uses semantic labels like 'batch' and 'hidden'. This distinguishes it from raw index arithmetic by prioritizing readability over manual dimension tracking.",
+      "sources": [
+        "C:200-223",
+        "P:c0616,c0617,c0618,c0619"
+      ],
+      "id": "tensors_s08:u474fad9253048683"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While named dimensions improve code clarity, users must manually specify which dimensions to sum or keep. This shifts the burden of dimension logic from implicit index rules to explicit string annotations in the code.",
+      "sources": [
+        "P:c0636,c0637,c0638,c0639",
+        "P:c0664,c0665,c0666,c0667"
+      ],
+      "id": "tensors_s08:ubcc90108c666a3e8"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Given tensors of shape (batch, seq, hidden), Einops allows multiplying them by specifying 'hidden' as the contraction axis. The result retains 'batch' and 'seq' dimensions, avoiding the need to track negative indices like -2 and -1.",
+      "sources": [
+        "P:c0614,c0615,c0616,c0617",
+        "P:c0618,c0619,c0620,c0621"
+      ],
+      "id": "tensors_s08:uac35dce15eb82744"
+    }
+  ]
+}

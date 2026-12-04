@@ -1,0 +1,129 @@
+{
+  "topic": "tensors: einops, einops_motivation; Einops is a library for manipulating tensors where dimensions are named. It is inspired by Einstein summation notation (Einstein, 1916). Traditional PyTorch code:",
+  "questions": {
+    "meaning": "Define the important tensors concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "tensors: einops, einops_motivation; Einops is a library for manipulating tensors where dimensions are named. It is inspired by Einstein summation notation (Einstein, 1916). Traditional PyTorch code:",
+      "text": "200: \n201:     text(\"Matrix multiplication is even faster on GPUs (for large matrices)!\")\n202: \n203: def einops():\n204:     einops_motivation()\n205: \n206:     text(\"Einops is a library for manipulating tensors where dimensions are named.\")\n207:     text(\"It is inspired by Einstein summation notation (Einstein, 1916).\")\n208:     link(title=\"Einops tutorial\", url=\"https://einops.rocks/1-einops-basics/\")\n209: \n210:     einops_einsum()\n211:     einops_reduce()\n212:     einops_rearrange()\n213: \n214: \n215: def einops_motivation():\n216:     text(\"Traditional PyTorch code:\")\n217:     x = torch.ones(2, 2, 3)      # batch seq hidden  @inspect x\n218:     y = torch.ones(2, 2, 3)      # batch seq hidden  @inspect y\n219:     z = x @ y.transpose(-2, -1)  # batch seq seq  @inspect z\n220:     text(\"Easy to mess up the dimensions (what is -2, -1?)...\")\n221: \n222: \n223: def einops_einsum():"
+    },
+    {
+      "index": "S1",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "tensors.py:203: def einops():\ntensors.py:204:     einops_motivation()\ntensors.py:215: def einops_motivation():\ntensors.py:216:     text(\"Traditional PyTorch code:\")"
+    },
+    {
+      "index": "S2",
+      "kind": "lecture",
+      "t": 4127,
+      "text": "And the way I would do that is actually the same. I would multiply this and then y I simply get the two results and they're the same because everything is a one here. Okay. So this is a really kind of a powerful operation that does a lot of, um, you know, it's it's it's sort of like generalized matrix multiplication."
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 4289,
+      "text": "So as a motivational example okay, suppose we have these two tensors two, two by two by 3 to 2 by two by three. They're illustrated here. And I want to do this. Okay. One, one note here is that I'm going to use comments to help us remember what each dimension represents. So sometimes a matrix will be like the example by the sequence or the sequence by the hidden dimension."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 4305,
+      "text": "Okay. One, one note here is that I'm going to use comments to help us remember what each dimension represents. So sometimes a matrix will be like the example by the sequence or the sequence by the hidden dimension. And this will in this case the each of these tensors is a batch by seek by hidden. And these are just names I could call them foo bar bars if I want, but batch is generally referred to as indexing over examples in my data set."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 4323,
+      "text": "And this will in this case the each of these tensors is a batch by seek by hidden. And these are just names I could call them foo bar bars if I want, but batch is generally referred to as indexing over examples in my data set. Seek is indexing over positions in my. Sequence and hidden is indexing the. Just the hidden dimension of my neural network. Um, okay, so suppose I want to do this."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 4371,
+      "text": "I think that's the right reaction. Um, because it's, it's, you know, if you read some. Kind of PyTorch code, you can get pretty gnarly. And you have these minus two minus ones. And it can be really hard to keep track of, um, what's what's happening? Um, this basically says, well, transpose these two dimensions and then do the, um, the at."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 4383,
+      "text": "And it can be really hard to keep track of, um, what's what's happening? Um, this basically says, well, transpose these two dimensions and then do the, um, the at. But it's very easy to mess this up. Okay, so the motivation behind in ops is that there's a library here for manipulating tensors where the dimensions are named."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 4394,
+      "text": "But it's very easy to mess this up. Okay, so the motivation behind in ops is that there's a library here for manipulating tensors where the dimensions are named. This is inspired by Einstein summation notation. There's a tutorial if you want to go look more at it. Um, and it's basically um, generalized matrix multiplication with good bookkeeping."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 4447,
+      "text": "This is what I do. Okay? I say I want to pass these two, um, Tensors in general x and y, and I want to multiply them. But how do I multiply them? I have to tell which dimensions are going to be kind of combined with other dimensions. So first there's I write down the names of the dimensions of the first tensor, which are C1 and hidden as I've annotated here. And then comma the dimensions of the second tensor or sorry the axes of the second tensor which is hidden c2."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 4685,
+      "text": "And um everything that's not mentioned here, You you also loop over, but you just accumulate into that. Okay, maybe I'll stop. And are there any questions about this? What do you mean by dimensions that are not named in the output are summed over. If we're multiplying we're getting. Yeah. So the question is what does I mean by summing over the dimensions that are not named."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4792,
+      "text": "So in sum is an operation that is basically generalized matrix multiplication. Okay. Um, and reduce is um, you take a single tensor and you apply some sort of operation along some dimension. So for example, let's say you have a two by three by four tensor. Um, and you'll often see things like um, I'm going to sum where the dimension is minus one."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 5026,
+      "text": "So what happens over here is that before I had this, um, this three by eight matrix, and now I have this three by two by four tensor. Okay. So this is what Re-arrange does. And all these operations are just views. They don't actually. Sorry. This operation is a view. It doesn't actually change the underlying data. Now I can take this and I can multiply this matrix by W."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 4122,
+      "text": "So this is kind of batching by the number of over examples."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 4160,
+      "text": "Okay. And in the terminology for this is that we say that w is broadcasted to X, right."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 4680,
+      "text": "You're just like by default you index x by this and you multiply y and index by that."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 4717,
+      "text": "So for example hidden. Yeah. Right. But but maybe I'll just say it in place."
+    },
+    {
+      "index": "S17",
+      "kind": "lecture",
+      "t": 5019,
+      "text": "I guess there's no point in one by eight. So I tell it that it should be a two by four matrix."
+    },
+    {
+      "index": "S18",
+      "kind": "lecture",
+      "t": 5057,
+      "text": "And then I can combine it back to get a three by eight matrix."
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "topic": "tensors: creating_tensors; Tensors are represented by multi-dimensional arrays (generalizing vectors and matrices). The simplest tensor is simply a **scalar** (rank 0 tensor). A **vector** is a rank 1 tensor.",
+  "questions": {
+    "meaning": "Define the important tensors concepts in these notes; explain their meaning beyond the visible label.",
+    "mechanism": "Explain the actual recurrence, objective, invariant or inference mechanism; define the symbols used.",
+    "motivation": "What problem or failure motivates this design, according to the nearby lecture?",
+    "comparison": "Connect to the preceding/following methods; state the actual distinction without claiming universal superiority.",
+    "implementation": "Explain a concrete code operation or data structure and why it implements the idea; do not describe rendering.",
+    "tradeoff": "Give an evidence-supported assumption or limitation, with its consequence; do not invent performance claims.",
+    "example": "Explain a supplied numerical or algorithmic example, without inventing outcomes."
+  },
+  "source_facts": [],
+  "original_evidence": [
+    {
+      "index": "S0",
+      "kind": "code",
+      "name": "tensors: creating_tensors; Tensors are represented by multi-dimensional arrays (generalizing vectors and matrices). The simplest tensor is simply a **scalar** (rank 0 tensor). A **vector** is a rank 1 tensor.",
+      "text": "28:     text(\"- Practice (it's like learning a new language)!\")\n29: \n30: \n31: def creating_tensors():\n32:     text(\"Tensors are represented by multi-dimensional arrays (generalizing vectors and matrices).\")\n33: \n34:     text(\"The simplest tensor is simply a **scalar** (rank 0 tensor).\")\n35:     x = np.array(42)  # @inspect x\n36:     s = x.shape  # @inspect s\n37: \n38:     text(\"A **vector** is a rank 1 tensor.\")  # @clear x s\n39:     x = np.array([1, 2, 3])  # @inspect x\n40:     s = x.shape  # @inspect s\n41: \n42:     text(\"A **matrix** is a rank 2 tensor.\")  # @clear x s\n43:     x = np.array([  # @inspect x\n44:         [1, 2, 3],\n45:         [4, 5, 6],\n46:     ])\n47:     s = x.shape  # @inspect s\n48: \n49:     text(\"In general, a **tensor** can be any rank.  Here's a rank 3 tensor.\")  # @clear x s\n50:     x = np.array([  # @inspect x\n51:         [\n52:             [1, 2, 3],"
+    },
+    {
+      "index": "S1",
+      "kind": "external",
+      "text": "47\nfunction ADABOOST (examples, L, K ) returns a hypothesis\ninputs: examples, set of N labeled examples (x1, y1), . . . ,(xN , yN )\nL, a learning algorithm\nK , the number of hypotheses in the ensemble\nlocal variables: w, a vector of N example weights, initially all 1/N\nh, a vector of K hypotheses\nz, a vector of K hypothesis weights\nǫ← a small positive number, used to avoid division by zero\nfor k = 1 to K do\nh[k ]← L(examples, w)\nerror← 0\nfor j = 1 to N do // Compute the total error",
+      "section": "Learning algorithms"
+    },
+    {
+      "index": "S2",
+      "kind": "code",
+      "name": "Already displayed source outline",
+      "text": "tensors.py:31: def creating_tensors():\ntensors.py:32:     text(\"Tensors are represented by multi-dimensional arrays (generalizing vectors and matrices).\")"
+    },
+    {
+      "index": "S3",
+      "kind": "lecture",
+      "t": 3351,
+      "text": "And at the very bottom of, you know, I think, you know, in order to do machine learning, you need, um, tensor. So here's what you might think of what a tensor kind of looks like. These are the atoms of modern machine learning. They are used to represent basically everything data model parameters, gradients, activations, uh, and so on."
+    },
+    {
+      "index": "S4",
+      "kind": "lecture",
+      "t": 3389,
+      "text": "Um, we're going to introduce some core ideas through use of numpy, which is something that you'll need to learn. Um, so let's let's get started with a few examples. So tensors are represented by these multidimensional arrays that generalize vectors and matrices. So the simplest tensor is simply a scalar. So this is a tensor x. It's just 42. This is a rank zero tensor. Um because there's no there's no dimension."
+    },
+    {
+      "index": "S5",
+      "kind": "lecture",
+      "t": 3409,
+      "text": "So the simplest tensor is simply a scalar. So this is a tensor x. It's just 42. This is a rank zero tensor. Um because there's no there's no dimension. It's just one number. And uh, you know, the shape is just the empty, um, empty list. Okay, so here's a slightly more interesting tensor. It's a rank one tensor, also known as a vector, um, and is a vector one, two, three."
+    },
+    {
+      "index": "S6",
+      "kind": "lecture",
+      "t": 3421,
+      "text": "It's just one number. And uh, you know, the shape is just the empty, um, empty list. Okay, so here's a slightly more interesting tensor. It's a rank one tensor, also known as a vector, um, and is a vector one, two, three. Its shape is a list of basically the size um, which is three because it has three elements in it. Okay. Here is a rank two tensor, also known as a matrix."
+    },
+    {
+      "index": "S7",
+      "kind": "lecture",
+      "t": 3468,
+      "text": "It can be rank three. It can be rank 100. Here is a bigger tensor. This is rendered a little bit funny, but the way to. Maybe I'll show the code here as well. It's a rank three tensor, which means that it has its shape is a list of length three, and each um element of this shape list is basically the number of dimensions along that axis."
+    },
+    {
+      "index": "S8",
+      "kind": "lecture",
+      "t": 3481,
+      "text": "It's a rank three tensor, which means that it has its shape is a list of length three, and each um element of this shape list is basically the number of dimensions along that axis. So the first axis is there's two dimensions, this upper one and this lower one. Um, and uh, so you can, for example, start extracting slices of this tensor."
+    },
+    {
+      "index": "S9",
+      "kind": "lecture",
+      "t": 3496,
+      "text": "So the first axis is there's two dimensions, this upper one and this lower one. Um, and uh, so you can, for example, start extracting slices of this tensor. So um x of one will give you This matrix X of zero will give you this matrix. Um x1 zero gives you um, the, the the first row of this, this matrix and x1 zero two will give you the, this element two which would be nine."
+    },
+    {
+      "index": "S10",
+      "kind": "lecture",
+      "t": 3773,
+      "text": "But I'm going to show you how you can, um, embrace tensors so that it hopefully isn't as confusing. Um, okay, so here's another example. So a neural network, we have these weight matrices, which I'll talk about later, that transforms an d dimensional input into a d dimensional output. And by simply a matrix multiplication."
+    },
+    {
+      "index": "S11",
+      "kind": "lecture",
+      "t": 4792,
+      "text": "So in sum is an operation that is basically generalized matrix multiplication. Okay. Um, and reduce is um, you take a single tensor and you apply some sort of operation along some dimension. So for example, let's say you have a two by three by four tensor. Um, and you'll often see things like um, I'm going to sum where the dimension is minus one."
+    },
+    {
+      "index": "S12",
+      "kind": "lecture",
+      "t": 3542,
+      "text": "Okay. So okay."
+    },
+    {
+      "index": "S13",
+      "kind": "lecture",
+      "t": 3764,
+      "text": "And then the jump to tensors often for some people is very confusing, because all of a sudden now there's more than there's too many dimensions."
+    },
+    {
+      "index": "S14",
+      "kind": "lecture",
+      "t": 3799,
+      "text": "So this would be done by d out matrix."
+    },
+    {
+      "index": "S15",
+      "kind": "lecture",
+      "t": 4788,
+      "text": "Okay. So let's talk about um reduce."
+    },
+    {
+      "index": "S16",
+      "kind": "lecture",
+      "t": 4825,
+      "text": "Um, and again I personally don't like seeing minus one because I don't really know what minus one semantically means."
+    }
+  ]
+}

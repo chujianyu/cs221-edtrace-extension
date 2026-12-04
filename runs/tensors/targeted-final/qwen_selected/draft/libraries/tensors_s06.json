@@ -1,0 +1,85 @@
+{
+  "input_hash": "6267ab20dac70a3a07a313e18036f759b61aff0f180f10d6fc828fc1710e8717",
+  "units_hash": "a9186237edde489baf8d3cdbc277ceecfea21ec55d2d2a747a595c5b27879085",
+  "units": [
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Operations like power, sqrt, or addition apply a function to each element, returning a new tensor of identical shape. This avoids mutating the original data, preventing subtle bugs from shared views.",
+      "sources": [
+        "C:142-178",
+        "P:c0566,c0567,c0568,c0569",
+        "P:c0568,c0569,c0570,c0571"
+      ],
+      "generator_heading": "Elementwise Operations",
+      "id": "tensors_s06:uc4e1abbec7939b57"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Functions like np.zeros_like and np.ones_like generate tensors matching the input's dimensions. This ensures compatibility for subsequent operations without requiring manual dimension specification.",
+      "sources": [
+        "C:142-178",
+        "P:c0570,c0571,c0572,c0573"
+      ],
+      "generator_heading": "Shape Preservation",
+      "id": "tensors_s06:ub6ead9b85bceb1d6"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The @ operator computes the dot product of rows and columns, reducing dimensions (e.g., 4x6 times 6x3 yields 4x3). This is the fundamental linear algebra operation for deep learning transformations.",
+      "sources": [
+        "C:142-178",
+        "P:c0576,c0577,c0578,c0579"
+      ],
+      "generator_heading": "Matrix Multiplication",
+      "id": "tensors_s06:u9d4248416787ff11"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "When multiplying a 3D tensor by a 2D matrix, the operation applies the matrix to every slice of the 3D tensor. The matrix is effectively broadcasted across the batch dimension.",
+      "sources": [
+        "C:142-178",
+        "P:c0588,c0589,c0590,c0591",
+        "P:c0594,c0595,c0596,c0597"
+      ],
+      "generator_heading": "Batched Multiplication",
+      "id": "tensors_s06:ue0916f8d4c7d53fa"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Modifying a tensor often modifies its views simultaneously. This design choice simplifies memory but risks unintended side effects if the programmer mutates a tensor expecting isolation.",
+      "sources": [
+        "C:142-178",
+        "P:c0566,c0567,c0568,c0569"
+      ],
+      "generator_heading": "Mutability Risk",
+      "id": "tensors_s06:ub10ff17af4bb7f86"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "GPUs and TPUs contain specialized units dedicated solely to matrix multiplication. Expressing computations as single tensor operations leverages this hardware for maximum efficiency.",
+      "sources": [
+        "P:c0576,c0577,c0578,c0579",
+        "P:c0600,c0601,c0602,c0603"
+      ],
+      "generator_heading": "Hardware Efficiency",
+      "id": "tensors_s06:u0d3ef3a5855766d3"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Tensor operations generalize standard matrix multiplication. Libraries like in-ops use Einstein summation notation to handle complex dimension manipulations with automatic bookkeeping.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0680,c0681,c0682,c0683"
+      ],
+      "generator_heading": "Generalized Multiplication",
+      "id": "tensors_s06:u51ed81246eee7090"
+    }
+  ]
+}

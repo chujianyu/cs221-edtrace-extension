@@ -1,0 +1,77 @@
+{
+  "input_hash": "f1461ecb05c94d262cd0d9e6e681ce1482037da11be1f5f12991292a9a428c0e",
+  "units_hash": "616dd80d8526b2b41c28bcd8c1b8dd102a61f60479f676d907f8646f8e4577a1",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A flattened dimension often encodes multiple logical dimensions, such as heads and hidden units. This design allows operations on specific sub-dimensions without explicit reshaping, treating `total_hidden` as `heads * hidden1`.",
+      "sources": [
+        "C:259-281",
+        "P:c0706,c0707,c0708,c0709"
+      ],
+      "id": "tensors_s10:u9e799c27ee3664ed"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The `rearrange` function acts as a view, reinterpreting tensor strides without copying data. It splits a single dimension into named dimensions like `heads` and `hidden1`, enabling subsequent matrix multiplications via `einsum`.",
+      "sources": [
+        "C:259-281",
+        "P:c0710,c0711,c0712,c0713"
+      ],
+      "id": "tensors_s10:u4016ab06590c1e11"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Manual dimension management is error-prone. This library provides named dimensions inspired by Einstein summation, ensuring correct bookkeeping during generalized matrix multiplication and preventing mismatches between sequence and hidden dimensions.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0698,c0699,c0700,c0701"
+      ],
+      "generator_heading": "Motivation",
+      "id": "tensors_s10:ud008b8d2d3040d60"
+    },
+    {
+      "focus": "comparison",
+      "label": "Connection",
+      "text": "This approach connects to standard matrix multiplication by allowing intermediate reshaping. It treats a flattened vector as a matrix, performs the transformation, and flattens the result back, maintaining efficiency through view operations.",
+      "sources": [
+        "C:259-281",
+        "P:c0714,c0715,c0716,c0717"
+      ],
+      "id": "tensors_s10:u4b9bc3f1534053fe"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Code uses `rearrange(x, \"... (heads hidden1) -> ... heads hidden1\", heads=2)` to split dimensions. The `einsum` operation then applies weights `w` across the split dimensions, preserving batch and sequence contexts while transforming hidden features.",
+      "sources": [
+        "C:259-281",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "id": "tensors_s10:uc493830df5ac6ac3"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While `rearrange` is efficient as a view, it requires explicit specification of split sizes (e.g., `heads=2`). Incorrect assumptions about dimension sizes lead to shape mismatches, as an 8D vector could represent various matrix products.",
+      "sources": [
+        "C:259-281",
+        "P:c0708,c0709,c0710,c0711"
+      ],
+      "id": "tensors_s10:u55f51348fad32118"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Given a 3x8 tensor where 8 represents `heads * hidden1`, the code splits it into 3x2x4. A weight matrix of 4x4 transforms the 4D hidden units, resulting in a 3x2x4 tensor before flattening back to 3x8.",
+      "sources": [
+        "C:259-281",
+        "P:c0698,c0699,c0700,c0701"
+      ],
+      "id": "tensors_s10:u71ad4a64e9171970"
+    }
+  ]
+}

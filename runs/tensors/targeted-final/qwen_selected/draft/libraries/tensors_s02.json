@@ -1,0 +1,76 @@
+{
+  "input_hash": "020211cf411c88d987dfcd71c87edf7fe463786b6656e8b1f497dd7f54267c69",
+  "units_hash": "f0268711afd3a01cd473a1c10e25298fca6321e98b7cd6873e0a55775f4aee36",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A tensor is a data structure of any rank, where the shape is a list specifying dimensions along each axis. Rank 1 is a vector, rank 2 a matrix, and higher ranks generalize these structures.",
+      "sources": [
+        "C:47-68",
+        "P:c0500,c0501,c0502,c0503",
+        "P:c0502,c0503,c0504,c0505",
+        "P:c0506,c0507,c0508,c0509"
+      ],
+      "generator_heading": "Tensor Definition",
+      "id": "tensors_s02:u2852a8c4de35ab29"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Elements are accessed via sequential bracket indexing (e.g., x[1][0][2]). This mechanism extracts specific slices or scalars from multi-dimensional arrays without altering the original tensor structure.",
+      "sources": [
+        "C:47-68",
+        "P:c0508,c0509,c0510,c0511",
+        "L:c0562"
+      ],
+      "generator_heading": "Indexing and Slicing",
+      "id": "tensors_s02:u78b7abc9bb5e30ea"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Tensors are typically generated via commands like np.array rather than manual entry. This approach supports creating large structures, such as zero-filled matrices, efficiently without listing every element.",
+      "sources": [
+        "C:47-68",
+        "P:c0514,c0515,c0516,c0517"
+      ],
+      "generator_heading": "Tensor Creation",
+      "id": "tensors_s02:ub07a712fdec31378"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Tensors represent everything in the model pipeline, including data points, parameters, gradients, and activations. This unified structure contrasts with separate data types used in traditional programming.",
+      "sources": [
+        "L:c0493",
+        "L:c0524"
+      ],
+      "generator_heading": "Data Representation Scope",
+      "id": "tensors_s02:u73e25e7cc5edd65c"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Using negative indices like -1 for dimension selection is avoided by some because the semantic meaning is unclear compared to explicit positive integer indices specifying exact axes.",
+      "sources": [
+        "P:c0680,c0681,c0682,c0683",
+        "L:c0684"
+      ],
+      "generator_heading": "Indexing Semantics",
+      "id": "tensors_s02:uf1f6683bbfc3561e"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A rank three tensor has a shape list of length three, where each element counts dimensions along that specific axis. This allows representation of complex data like video frames or 3D volumes.",
+      "sources": [
+        "C:47-68",
+        "P:c0504,c0505,c0506,c0507",
+        "P:c0506,c0507,c0508,c0509"
+      ],
+      "generator_heading": "Rank Three Tensor",
+      "id": "tensors_s02:u80dd107b8db3af8b"
+    }
+  ]
+}

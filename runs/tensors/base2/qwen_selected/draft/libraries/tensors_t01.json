@@ -1,0 +1,98 @@
+{
+  "input_hash": "36313331715450860ae9b60845d933defe2a4c0b3bd1e22ca025f7327cd723c1",
+  "units_hash": "aa42c46d55a1614b6ec6c2e79b20559398e25c10dc9daf9fc507fd12bcc12927",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensor operations like transpose often create views rather than copies. Modifying the original tensor automatically updates the view, requiring caution to avoid subtle bugs from unintended mutations.",
+      "sources": [
+        "C:135-281",
+        "P:c0564,c0565,c0566,c0567"
+      ],
+      "generator_heading": "View Semantics",
+      "id": "tensors_t01:u313344d4ac215668"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "These operations apply a function to every element of a tensor, returning a new tensor of identical shape. Examples include squaring, square rooting, or scaling by a constant factor.",
+      "sources": [
+        "C:135-281",
+        "P:c0566,c0567,c0568,c0569",
+        "P:c0568,c0569,c0570,c0571"
+      ],
+      "generator_heading": "Elementwise Operations",
+      "id": "tensors_t01:udfb5226b94687aec"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Matrix multiplication is the core of deep learning, often built directly into hardware. Expressing computation as tensor operations is preferred over slow Python loops to leverage optimized implementations.",
+      "sources": [
+        "C:135-281",
+        "P:c0570,c0571,c0572,c0573",
+        "P:c0572,c0573,c0574,c0575"
+      ],
+      "generator_heading": "Matrix Multiplication Efficiency",
+      "id": "tensors_t01:ue5f0580b960f8a61"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "When multiplying a 3D tensor by a 2D matrix, the operation applies the matrix to every slice of the 3D tensor. The 2D matrix is effectively broadcasted to match the batch dimensions.",
+      "sources": [
+        "C:135-281",
+        "O:tensors_t01"
+      ],
+      "generator_heading": "Batched Matrix Multiplication",
+      "id": "tensors_t01:u51f911214dea7dc8"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Because views share underlying data, mutating a tensor affects all its views. This design saves memory but risks data corruption if the programmer mutates tensors without explicit intent.",
+      "sources": [
+        "C:135-281",
+        "P:c0564,c0565,c0566,c0567",
+        "P:c0566,c0567,c0568,c0569"
+      ],
+      "generator_heading": "Mutation Risk",
+      "id": "tensors_t01:u5c58b98ed0c20b52"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Einsum provides explicit bookkeeping for generalized matrix multiplication. It allows defining operations like batched matrix multiplication using named dimensions (e.g., 'batch seq1 hidden') to prevent dimension errors.",
+      "sources": [
+        "C:135-281",
+        "O:tensors_t01"
+      ],
+      "generator_heading": "Einsum Notation",
+      "id": "tensors_t01:u76f30d7b931267f5"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Traditional PyTorch code relies on negative indexing (e.g., -2, -1) which is error-prone. Einops uses named dimensions to clarify tensor shapes and operations, reducing the likelihood of dimension mismatches.",
+      "sources": [
+        "C:135-281",
+        "O:tensors_t01"
+      ],
+      "generator_heading": "Einops vs Traditional Code",
+      "id": "tensors_t01:u201a2faefe8dde99"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Rearrange operations split or merge dimensions without copying data. For instance, a flattened 'total_hidden' dimension can be split into 'heads' and 'hidden1' to enable specific layer-wise operations.",
+      "sources": [
+        "C:135-281",
+        "O:tensors_t01",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "generator_heading": "Tensor Rearrangement",
+      "id": "tensors_t01:u18f9b663c3694410"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "input_hash": "262c63016a826ed348fb6a0311f03c5f1fc6ec483edcbc065aef2938f8e72dea",
+  "units_hash": "c417995e9fa27cc8f9527395ac7bfbfdf81642a4d2a167e5fa26272c5fcbf8e9",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensors are the fundamental atoms of modern machine learning, representing data, parameters, gradients, and activations. They generalize vectors and matrices to arbitrary ranks, serving as the universal data structure for scientific computation.",
+      "sources": [
+        "C:1-31",
+        "O:tensors_s00",
+        "P:c0490,c0491,c0492,c0493"
+      ],
+      "generator_heading": "Tensor Definition",
+      "id": "tensors_s00:u3014d6a03bd1fcba"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Tensors support elementwise operations like squaring or multiplying by scalars. These operations apply uniformly across all dimensions, allowing efficient manipulation of large datasets without explicit loops, though care must be taken to avoid unintended mutation.",
+      "sources": [
+        "C:1-31",
+        "P:c0568,c0569,c0570,c0571"
+      ],
+      "generator_heading": "Elementwise Operations",
+      "id": "tensors_s00:u7c325a179d5af5c3"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Matrix multiplication is the core operation in deep learning, often implemented via specialized hardware units in GPUs and TPUs. It transforms input data matrices (X) through weight matrices (W) to produce outputs, forming the basis of neural network layers.",
+      "sources": [
+        "C:1-31",
+        "P:c0570,c0571,c0572,c0573",
+        "P:c0572,c0573,c0574,c0575",
+        "P:c0576,c0577,c0578,c0579"
+      ],
+      "generator_heading": "Matrix Multiplication",
+      "id": "tensors_s00:ue47459b2f70c4198"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The einops library manipulates tensors using named dimensions rather than indices, inspired by Einstein summation notation. This approach generalizes matrix multiplication with explicit bookkeeping, making complex tensor reshaping and reduction operations more legible and less error-prone.",
+      "sources": [
+        "C:1-31",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "generator_heading": "Named Dimension Manipulation",
+      "id": "tensors_s00:ua4dacca42963c477"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Tensors often represent views of underlying data rather than independent copies. Modifying a tensor can inadvertently alter the original data source, leading to subtle bugs. Therefore, mutation should be avoided unless explicitly required by the algorithm.",
+      "sources": [
+        "C:1-31",
+        "P:c0568,c0569,c0570,c0571",
+        "L:c0567"
+      ],
+      "generator_heading": "Tensor Mutability",
+      "id": "tensors_s00:u85d81b0f2bd09e75"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike traditional statistical models that extract linear features first, neural networks modeled as tensors directly learn nonlinear functions of inputs. This unified tensor representation allows expressing diverse computations as a few efficient operations, resembling a puzzle of dimensionality.",
+      "sources": [
+        "C:1-31",
+        "E:esl-ch11-esl-p1-0",
+        "P:c0718,c0719,c0720,c0721"
+      ],
+      "generator_heading": "Tensor vs. Traditional Models",
+      "id": "tensors_s00:u4e39feb99c2ce0a0"
+    }
+  ]
+}

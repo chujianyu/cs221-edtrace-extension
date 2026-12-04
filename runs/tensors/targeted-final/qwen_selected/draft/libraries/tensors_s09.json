@@ -1,0 +1,80 @@
+{
+  "input_hash": "4ad0ba51695763b9fea982252df8c67a781be7f8b7eeff1c4eba68d4393cf04a",
+  "units_hash": "5d281905e38858d9b29f792d803302fac8da398e20fe053666ee8fc8ad1296dc",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Einsum generalizes matrix multiplication by allowing explicit dimension naming, preventing errors like ambiguous negative indices. It sums over dimensions absent from the output specification, automating complex index bookkeeping.",
+      "sources": [
+        "C:220-262",
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0664,c0665,c0666,c0667"
+      ],
+      "id": "tensors_s09:u5878f275b0c34c00"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The operation loops over all listed dimension names. Dimensions appearing in inputs but not in the output string are summed over (accumulated). Dimensions in both inputs and output are preserved in the result.",
+      "sources": [
+        "C:220-262",
+        "P:c0636,c0637,c0638,c0639",
+        "P:c0666,c0667,c0668,c0669"
+      ],
+      "id": "tensors_s09:u56b53b584b829569"
+    },
+    {
+      "focus": "motivation",
+      "label": "Contrast",
+      "text": "Traditional matrix multiplication requires manual transposition and negative indexing (e.g., -2, -1), which is error-prone. Named dimensions in Einsum provide clear bookkeeping for complex tensor operations involving batches.",
+      "sources": [
+        "C:220-262",
+        "P:c0576,c0577,c0578,c0579",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "id": "tensors_s09:u5571d59e8e9455c6"
+    },
+    {
+      "focus": "implementation",
+      "label": "Example",
+      "text": "Code `einsum(x, y, \"batch seq1 hidden, batch seq2 hidden -> batch seq1 seq2\")` multiplies tensors by contracting the 'hidden' dimension. The 'batch' and sequence dimensions are preserved in the output structure.",
+      "sources": [
+        "C:220-262",
+        "P:c0646,c0647,c0648,c0649",
+        "P:c0648,c0649,c0650,c0651"
+      ],
+      "id": "tensors_s09:u794277288f00da58"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While Einsum improves readability and reduces indexing errors, it relies on explicit string specifications. Users must correctly name dimensions to avoid silent summation errors or unexpected output shapes.",
+      "sources": [
+        "C:220-262",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "id": "tensors_s09:ud2163ff34f00bfc0"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The `reduce` function applies operations like sum, mean, or max along specified dimensions. Dimensions not listed in the output string are contracted, effectively reducing the tensor's rank.",
+      "sources": [
+        "C:220-262",
+        "P:c0680,c0681,c0682,c0683"
+      ],
+      "id": "tensors_s09:u04a2ef2e9db6125c"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Applying `reduce(x, \"... hidden -> ...\", \"sum\")` on a 2x3x4 tensor sums along the last dimension. The ellipsis (`...`) allows the operation to work regardless of the number of leading batch dimensions.",
+      "sources": [
+        "C:220-262",
+        "P:c0680,c0681,c0682,c0683"
+      ],
+      "id": "tensors_s09:u72d87320198c8fe9"
+    }
+  ]
+}

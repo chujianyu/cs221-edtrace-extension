@@ -1,0 +1,67 @@
+{
+  "input_hash": "a2df5ad53a376f72463274d58dd3aa8317b2d090dce1adf3880390a5a3522e7d",
+  "units_hash": "d7ee7dcfc95418191b7e2c1898d38f1390d5fda88ce67f2ed841e293de2cd4d5",
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensors are multi-dimensional arrays defined by shape rather than explicit entry listing. Special commands like np.zeros or np.eye generate structured data efficiently without manual enumeration of every element.",
+      "sources": [
+        "C:64-91",
+        "P:c0514,c0515,c0516,c0517",
+        "P:c0516,c0517,c0518,c0519"
+      ],
+      "id": "tensors_s03:u1e66c570839792bd"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Tensor slicing extracts sub-structures via index notation. Accessing x[1][0] retrieves a specific scalar element, while x[1] returns a lower-rank matrix slice, demonstrating hierarchical data access patterns.",
+      "sources": [
+        "C:64-91",
+        "P:c0510,c0511,c0512,c0513",
+        "P:c0512,c0513,c0514,c0515"
+      ],
+      "id": "tensors_s03:uda6ecd2b27617829"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The operation np.save writes tensor data to disk, while np.load reconstructs the original array structure. This mechanism enables persistent storage and retrieval of large tensor objects without re-computation.",
+      "sources": [
+        "C:64-91",
+        "P:c0518,c0519,c0520,c0521"
+      ],
+      "id": "tensors_s03:u0ad5f6f3c90e5294"
+    },
+    {
+      "focus": "comparison",
+      "label": "Connection",
+      "text": "In deep learning, individual data points are d-dimensional vectors. These are typically batched into a two-dimensional tensor where the first dimension represents the number of examples and the second represents dimensionality.",
+      "sources": [
+        "P:c0522,c0523,c0524,c0525",
+        "P:c0528,c0529,c0530,c0531"
+      ],
+      "id": "tensors_s03:ud8949ab87686f723"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While named dimensions simplify manipulation via generalized matrix multiplication, they introduce complexity in library implementation. This design prioritizes bookkeeping and clarity over raw computational speed compared to unnamed index operations.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "id": "tensors_s03:u06b0583520de1e13"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A 2x3 matrix of zeros is created using np.zeros((2, 3)). Similarly, np.eye(3) generates a 3x3 identity matrix, and np.diag([1, 2, 3]) constructs a matrix with specified diagonal elements.",
+      "sources": [
+        "C:64-91",
+        "P:c0516,c0517,c0518,c0519"
+      ],
+      "id": "tensors_s03:uaf9dd93d9cb3dcde"
+    }
+  ]
+}
