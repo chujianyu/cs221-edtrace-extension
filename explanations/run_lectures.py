@@ -67,6 +67,9 @@ def main():
     p.add_argument('--endpoint-model',help='endpoint model for writing and repair (default: LLM_MODEL)')
     p.add_argument('--endpoint-extractor-model',help='endpoint model for fact extraction and selection (default: the writing model)')
     p.add_argument('--list-endpoint-models',action='store_true',help='list the models the endpoint serves and exit')
+    p.add_argument('--targeted-notes',action='store_true',
+                   help='keep each note only on the lines it is about, instead of on every line of its section '
+                        '(targeted_notes.py; off by default). Both bindings are scored in the run\'s metrics.')
     a=p.parse_args();available=discover_lectures(ROOT)
     if a.list_endpoint_models:
         from .local_teaching import endpoint_models
@@ -120,6 +123,7 @@ def main():
                  '--out',str(run),'--install-method',install,'--max-minutes',str(a.max_minutes),
                  '--repair-seconds',str(a.repair_seconds)]
         if a.no_install:command+=['--no-install']
+        if a.targeted_notes:command+=['--targeted-notes']
         if a.dry_run:command+=['--dry-run']
         if a.resume and (run/'identity.json').exists():
             prior=read_json(run/'run.json') if (run/'run.json').exists() else {}
@@ -133,6 +137,9 @@ def main():
                 'install_full':not a.no_install,'install_method':install,
                 'extension_data':str((ROOT/'extension/data').resolve())}
             if endpoint_identity():expected['backend']=endpoint_identity()
+            if a.targeted_notes:
+                from .targeted_notes import VERSION as targeting
+                expected['note_targeting']=targeting
             check_resume_identity(read_json(run/'identity.json'),expected)
             if prior.get('status','').startswith('complete'):
                 if not a.no_install and not a.dry_run:restore_saved_installation(ROOT,out,run,lecture)

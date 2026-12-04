@@ -144,12 +144,15 @@ def install_full(method,prepared,cards,extension_data,output,generator):
     return install_explanations(method,prepared,cards,extension_data,output,generator)
 
 
-def install_explanations(method, prepared, cards, extension_data, output, generator):
-    """Install complete source-matched notes with citation-only textbook metadata."""
+def install_explanations(method, prepared, cards, extension_data, output, generator, note_targeting=None):
+    """Install complete source-matched notes with citation-only textbook metadata.
+
+    note_targeting (opt-in, targeted_notes.py): every visible line is still present, but a line that no note is
+    about has an empty list of notes."""
     if method not in METHODS:raise ValueError('Unknown generation method')
     validate_prepared(prepared)
     expected={k for k,r in prepared['lines'].items() if not r['hidden']}
-    if set(cards)!=expected or any(not c.get('what') for c in cards.values()):
+    if set(cards)!=expected or (not note_targeting and any(not c.get('what') for c in cards.values())):
         raise ValueError('Complete visible-line coverage required before installation')
     extension_data,output=Path(extension_data),Path(output)
     lecture=prepared['lecture'];legacy=extension_data/f'{lecture}.json'
@@ -182,6 +185,7 @@ def install_explanations(method, prepared, cards, extension_data, output, genera
         'quality_review':'not_completed','preview_authorization_hash':fingerprint(auth),
         'generation_method':'full_transcript' if method=='full' else 'qwen_selected','generation_pipeline':'local_topic_library_v2',
         'generator':generator,'lines':lines,'external_material_policy':'citation_metadata_only',
+        **({'note_targeting':note_targeting} if note_targeting else {}),
         'compiler_identity':fingerprint(Path(__file__).read_text())}
     for name in ('compatible_source_hashes','source_compatibility_review_hash'):
         if old.get('source_hash')==prepared['source_hash'] and name in old:artifact[name]=old[name]
@@ -326,6 +330,9 @@ def execute(args, runner_factory=LocalRunner):
         'repair_seconds':args.repair_seconds,'evaluation_seconds':args.evaluation_seconds,
         'install_full':not args.no_install,'install_method':getattr(args,'install_method','full'),'extension_data':str(args.extension_data.resolve())}
     if endpoint_identity():identity['backend']=endpoint_identity()   # local runs keep their original identity
+    if getattr(args,'targeted_notes',False):
+        from .targeted_notes import VERSION as targeting
+        identity['note_targeting']=targeting   # opt-in; runs without the flag keep their original identity
     if (out/'identity.json').exists():
         if not args.resume:raise ValueError('Existing output: use --resume with identical inputs/settings or a fresh --out')
         if read_json(out/'identity.json')!=identity:raise ValueError('Resume identity differs; use a new --out')
@@ -428,6 +435,12 @@ def execute(args, runner_factory=LocalRunner):
                 check_scope(data,read_json(source/'inputs.json')['contexts'])
                 finals[method]=dest
             else:finals[method]=source
+        if getattr(args,'targeted_notes',False):   # opt-in: re-bind each line to the notes about it (targeted_notes.py)
+            from .targeted_notes import build
+            for method in list(identity['methods']):
+                path,report=build(finals[method],out/method/'targeted')
+                finals[method+'+targeted']=path
+                print(f'Targeted notes {method}: {report["summary"]}',flush=True)
     def evaluate():
         if runner_factory is LocalRunner:
             from .lecture_metrics import evaluate as evaluate_methods
@@ -440,14 +453,16 @@ def execute(args, runner_factory=LocalRunner):
     def install():
         method=getattr(args,'install_method','full')
         if args.no_install or method not in finals:return {'status':'not_requested'}
+        targeted=getattr(args,'targeted_notes',False)
         from .local_repair import load_review_input
-        verified=load_review_input(finals[method])
+        verified=load_review_input(finals[method+'+targeted' if targeted else method])
         if verified['inputs']['method']!=method or verified['inputs']['prepared_hash']!=fingerprint(prepared):
             raise ValueError('Installation input is not this full-transcript run')
-        data=read_json(finals[method]/'explanations.json')
+        data=read_json(finals[method+'+targeted' if targeted else method]/'explanations.json')
         generator=({'backend':'endpoint','model':identity['backend']['writer_model'],'identity':fingerprint(identity)}
                    if 'backend' in identity else {'backend':'local_mlx','model':str(args.writer_path.resolve()),'identity':fingerprint(identity)})
-        artifact=install_explanations(method,prepared,data['lines'],args.extension_data,out,generator)
+        artifact=install_explanations(method,prepared,data['lines'],args.extension_data,out,generator,
+                                      note_targeting=identity.get('note_targeting'))
         receipt={'status':'installed_unreviewed','artifact_id':artifact['artifact_id'],'lines':len(artifact['lines'])}
         write_json(out/'installation.json',receipt)
         zip_path=package_extension(out,args.extension_data.parent)
@@ -535,6 +550,7 @@ def main():
     p.add_argument('--out',type=Path);p.add_argument('--resume',action='store_true')
     p.add_argument('--no-install',action='store_true');p.add_argument('--dry-run',action='store_true')
     p.add_argument('--install-method',choices=METHODS,default='full')
+    p.add_argument('--targeted-notes',action='store_true',help='keep a note only on the lines it is about (targeted_notes.py); off by default')
     p.add_argument('--extension-data',type=Path,default=ROOT/'extension/data')
     p.add_argument('--max-minutes',type=float,default=45);p.add_argument('--generation-minutes',type=float,default=30)
     p.add_argument('--repair-seconds',type=float,default=300);p.add_argument('--evaluation-seconds',type=float,default=2700)

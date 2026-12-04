@@ -78,7 +78,7 @@ def setup():
     subprocess.run([str(metrics), "-m", "explanations.textbook_sources", "--download"], cwd=ROOT, check=True)
 
 
-def run(lectures, lectures_repo, out, model, python=sys.executable, runner=subprocess.run):
+def run(lectures, lectures_repo, out, model, python=sys.executable, runner=subprocess.run, targeted=True):
     """One run_lectures call per lecture (so one failure doesn't stop the rest), then attach its notes."""
     rows = []
     for lecture in lectures:
@@ -86,6 +86,8 @@ def run(lectures, lectures_repo, out, model, python=sys.executable, runner=subpr
         command = [python, "-m", "explanations.run_lectures", "--lecture", lecture, "--source", "live",
                    "--method", "qwen_selected", "--install-method", "qwen_selected",
                    "--backend", "endpoint", "--endpoint-model", model, "--out", str(Path(out) / lecture)]
+        if targeted:   # each note only on the lines it is about (explanations/targeted_notes.py)
+            command.append("--targeted-notes")
         print(f"=== {lecture}: Alisha's qwen_selected pipeline on {model} ===", flush=True)
         result = runner(command, cwd=ROOT)
         if result.returncode != 0:   # the model's answers vary; a second try resumes from the saved answers
@@ -105,8 +107,15 @@ def run(lectures, lectures_repo, out, model, python=sys.executable, runner=subpr
             continue
         doc = json.loads((MAPPING_DIR / f"{lecture}.json").read_text())
         rows.append({**row, "ok": True, "explained_lines": len(doc.get("explanations", [])),
-                     "version": doc.get("explanations_version", "")})
+                     "version": doc.get("explanations_version", ""),
+                     "metrics": metrics_table(Path(out) / lecture)})
     return rows
+
+
+def metrics_table(run):
+    """Alisha's metrics for the run (both bindings when targeted), as she writes them in metrics/table.md."""
+    path = Path(run) / "metrics" / "table.md"
+    return path.read_text().replace("# Complete-lecture comparison", "").strip() if path.exists() else ""
 
 
 def summary(rows, model):
@@ -116,6 +125,9 @@ def summary(rows, model):
     for r in rows:
         if r["ok"]:
             lines.append(f"- **{r['lecture']}**: {r['explained_lines']} explained lines ({r['minutes']} min)")
+            if r.get("metrics"):
+                lines.append("\n  Alisha's metrics (`qwen_selected`: her binding; `+targeted`: what was attached):\n\n"
+                             + "\n".join("  " + x for x in r["metrics"].splitlines()) + "\n")
         else:
             lines.append(f"- ❌ **{r['lecture']}**: {r['reason']}. Its timestamps are unaffected.")
     return "\n".join(lines) + "\n"
@@ -130,6 +142,8 @@ def main(argv=None):
     p.add_argument("--setup", action="store_true", help="fetch tokenizers, the NLI model and the textbook library first")
     p.add_argument("--summary", type=Path, help="append a markdown summary here (for the results PR)")
     p.add_argument("--list", action="store_true", help="print the lectures that would get explanations, and stop")
+    p.add_argument("--targeted-notes", action=argparse.BooleanOptionalAction, default=True,
+                   help="keep each note only on the lines it is about (default); --no-targeted-notes for Alisha's binding")
     a = p.parse_args(argv)
     lectures = choose(a.lectures)
     if a.list:
@@ -149,7 +163,7 @@ def main(argv=None):
     print("Explanations needed for: " + ", ".join(lectures), flush=True)
     if a.setup:
         setup()
-    rows = run(lectures, a.lectures_repo, a.out, a.model)
+    rows = run(lectures, a.lectures_repo, a.out, a.model, targeted=a.targeted_notes)
     if a.summary:
         with a.summary.open("a") as f:
             f.write(summary(rows, a.model))
