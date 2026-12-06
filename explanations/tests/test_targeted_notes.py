@@ -190,3 +190,80 @@ class StageTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+# ---- speech notes: what was said while the line was current ----
+from explanations.targeted_notes import speech_coverage, speech_notes, speech_segments
+
+
+def speech_lecture():
+    captions = {'c1': {'start': 100, 'text': 'Bayesian networks have some advantages over classifiers.'},
+                'c2': {'start': 104, 'text': 'They handle heterogeneous missing information at training and test time.'},
+                'c3': {'start': 109, 'text': 'Variables you did not observe are just marginalized out, naturally.'},
+                'c4': {'start': 114, 'text': 'You can also incorporate prior knowledge, like how inheritance works in genes.'},
+                'c5': {'start': 300, 'text': 'Okay.'}}
+    contexts = {'b.py:10': ctx('- Handle heterogeneously missing information, both at training and test time'),
+                'b.py:11': ctx('- Incorporate prior knowledge'),
+                'b.py:12': ctx('- Something said with no speech')}
+    for k, a in (('b.py:10', 104), ('b.py:11', 114), ('b.py:12', 300)):
+        contexts[k]['anchor'] = a
+    return {'lecture': 'bayes', 'captions': captions}, contexts
+
+
+class FakeRunner:
+    def __init__(self, answers):
+        self.answers, self.calls = answers, []
+
+    def complete(self, task, payload, limit):
+        self.calls.append(payload)
+        return self.answers.pop(0)
+
+
+class SpeechTests(unittest.TestCase):
+    def test_a_lines_speech_runs_from_its_timestamp_to_the_next_lines(self):
+        prepared, contexts = speech_lecture()
+        segs = {s['keys'][0]: s['caption_ids'] for s in speech_segments(prepared, contexts)}
+        self.assertEqual(segs['b.py:10'], ['c2', 'c3'])          # 104 s until line 11 starts at 114 s
+        self.assertEqual(segs['b.py:11'], ['c4'])                # at least 12 s, not into the next line's 300 s
+        self.assertNotIn('b.py:12', segs)                        # "Okay." is not speech worth a note
+
+    def test_speech_note_is_checked_and_bound_first_to_its_line(self):
+        prepared, contexts = speech_lecture()
+        good = {'label': 'Mechanism', 'note': 'Unobserved variables are simply marginalized out, so missing values '
+                'need no special handling.', 'sources': ['L:c3']}
+        echo = {'label': 'Concept', 'note': 'Handles heterogeneously missing information at training and test time.',
+                'sources': ['L:c2']}
+        runner = FakeRunner([echo, good, {'note': ''}])   # line 10: echo rejected then retried; line 11: empty
+        with tempfile.TemporaryDirectory() as t:
+            got = speech_notes(runner, prepared, contexts, t)
+        self.assertEqual(got['report'], {'segments': 2, 'notes': 1, 'empty': 1, 'failed': 0, 'skipped_deadline': 0})
+        self.assertEqual(got['bindings'], {'b.py:10': 'speech:104'})
+        self.assertIn('marginalized', got['units'][0]['text'])
+        self.assertEqual(got['evidence']['L:c3']['caption_ids'], ['c3'])
+        self.assertEqual([s['id'] for s in runner.calls[0]['speech']], ['L:c2', 'L:c3'])
+        # binding: the speech note goes first on its line, and only there
+        notes = {'units': [dict(UNITS[0])], 'lines': {k: {'unit_ids': ['t0:copy'], 'teaching_topic': 't0'} for k in contexts}}
+        evidence = {**EVIDENCE, **got['evidence']}
+        out, _, _ = target(notes, contexts, evidence, speech=got)
+        self.assertEqual(out['lines']['b.py:10']['unit_ids'][0], 'speech:104')
+        self.assertNotIn('speech:104', out['lines']['b.py:11']['unit_ids'])
+
+    def test_answers_are_saved_so_a_rerun_makes_no_new_calls(self):
+        prepared, contexts = speech_lecture()
+        good = {'label': 'Mechanism', 'note': 'Unobserved variables are marginalized out.', 'sources': ['L:c3']}
+        with tempfile.TemporaryDirectory() as t:
+            speech_notes(FakeRunner([good, {'note': ''}]), prepared, contexts, t)
+            again = FakeRunner([])
+            got = speech_notes(again, prepared, contexts, t)
+        self.assertEqual(again.calls, [])
+        self.assertEqual(got['report']['notes'], 1)
+
+    def test_coverage_counts_distinctive_words_said_at_the_line(self):
+        prepared, contexts = speech_lecture()
+        prepared['captions'].update({f'x{i}': {'start': 1000 + i, 'text': 'training test time information'} for i in range(20)})
+        bindings = {'b.py:10': ['a'], 'b.py:11': ['a']}
+        miss = speech_coverage(bindings, {'a': 'Rejection sampling counts samples.'}, contexts, prepared)
+        hit = speech_coverage(bindings, {'a': 'Unobserved variables are marginalized out; prior knowledge of genes '
+                                              'and inheritance can be built in.'}, contexts, prepared)
+        self.assertEqual(miss['lines'], 2)
+        self.assertGreater(hit['coverage'], miss['coverage'])

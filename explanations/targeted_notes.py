@@ -16,6 +16,17 @@ and every default stay as they are:
    mostly repeats its line's own words is not shown there. A line that no note matches at all (an import, a
    closing bracket) keeps none. Note text is never changed; her protected code facts (RL lecture) stay on their line.
 
+3. Speech notes (`speech_notes`, needs the model): for each line the professor discussed, the captions from its
+   timestamp up to the next line's timestamp (SEGMENT_MIN to SEGMENT_MAX seconds) are what was said while that line
+   was current. The writer gets the line, its neighbours and that speech, and writes one short note on what the
+   lecture adds about this line there, citing the captions it used. A note that mostly repeats the line is rejected
+   and retried; an empty answer is allowed (the professor only read the line). The speech note goes first on its
+   line, then the section notes fill the remaining places.
+
+`speech_coverage` measures whether a line's notes carry what was said at its moment: the share of the five most
+distinctive words of its speech segment (TF-IDF over the lecture's captions, not already on the slide) that its
+notes contain.
+
 `repetition` adds measures of our own next to her five: lines with notes, distinct notes, placements per note (how
 many lines show each note) and the adjacent repeat share (lines with notes that repeat a note shown on the previous
 line with notes). Whether notes are about their line is judged blind separately (it needs a reader).
@@ -36,13 +47,15 @@ from pathlib import Path
 
 from .store import read_json, write_json, fingerprint
 
-VERSION = 'targeted_v2'
+VERSION = 'targeted_v3'
 SECTION_LINES = int(os.environ.get('EDTRACE_SECTION_LINES', 20))   # visible lines per generation section (hers: ~150)
 PER_NOTE = 10           # most lines one note is shown on (after every matched line has its best note)
 SCOPE_WEIGHT = 0.5      # the enclosing function's name counts half as much as the line's own text
 NEAR_BONUS = 0.1        # the note cites the line's moment in the lecture or a small code range around it
 RESTATES = 0.5          # fresh=True: skip a note on a line when this share of its words is already on the line
-SMALL_CODE_RANGE = 15     # (a whole generation section is longer, so citing it is not "near")
+SMALL_CODE_RANGE = 15
+SEGMENT_MIN, SEGMENT_MAX = 12, 75   # speech that belongs to a line: its timestamp to the next line's (min 12 s if that is under 6 s, max 75 s)
+SPEECH_WORDS = 45                   # a speech note's length limit     # (a whole generation section is longer, so citing it is not "near")
 
 
 # ---- 1. smaller sections for generation ----
@@ -85,6 +98,152 @@ def section_topics(prepared, contexts, size=SECTION_LINES):
         for k in chunk:
             contexts[k]['teaching_topic'] = tid
     return topics
+
+
+# ---- 3. speech notes: what was said while the line was current ----
+
+SPEECH_TASK = (
+    'Write one short note for a student reading THIS line of the lecture notes. Use only the supplied speech: it is '
+    'what the lecturer said while this line was on screen (automatic captions, so ignore obvious mis-transcriptions '
+    'and never quote a misheard word). Say what the lecture adds about this line: the reason, mechanism, example or '
+    'consequence the lecturer gives that the line itself does not state. Do not repeat the line\'s wording, do not '
+    'describe the slide, and add no facts that are not in the speech. At most ' + str(SPEECH_WORDS) + ' words, one or '
+    'two sentences. label is one of Concept, Mechanism, Connection, Contrast, Trade-off, Example. If the lecturer only '
+    'reads the line or talks about something else, return an empty note. '
+    'Return JSON {"label": "...", "note": "...", "sources": ["L:..."]} citing the speech ids you used.')
+SPEECH_LABELS = {'Concept', 'Mechanism', 'Connection', 'Contrast', 'Trade-off', 'Example'}
+
+
+def speech_segments(prepared, contexts):
+    """[{anchor, keys, caption_ids}]: the speech from each discussed timestamp up to the next one. Lines that share
+    a timestamp (shown together) share a segment."""
+    import bisect
+    captions = prepared['captions']
+    order = sorted(captions, key=lambda c: captions[c]['start'])
+    starts = [captions[c]['start'] for c in order]
+    groups = {}
+    for k, c in contexts.items():
+        if isinstance(c.get('anchor'), (int, float)):
+            groups.setdefault(c['anchor'], []).append(k)
+    anchors = sorted(groups)
+    segments = []
+    for n, a in enumerate(anchors):
+        end = min(anchors[n + 1] if n + 1 < len(anchors) else a + SEGMENT_MAX, a + SEGMENT_MAX)
+        if end - a < 6:   # the next line came up within seconds: take a little speech anyway
+            end = a + SEGMENT_MIN
+        ids = order[bisect.bisect_left(starts, a - 2):bisect.bisect_left(starts, end)]
+        if sum(len(captions[c]['text'].split()) for c in ids) >= 8:
+            keys = sorted(groups[a], key=lambda k: int(k.rsplit(':', 1)[1]))
+            segments.append({'anchor': a, 'keys': keys, 'caption_ids': ids})
+    return segments
+
+
+def _clock(t):
+    return f'{int(t) // 60}:{int(t) % 60:02d}'
+
+
+def speech_notes(runner, prepared, contexts, out, deadline=None):
+    """One note per discussed timestamp from what was said then. Returns {units, evidence, bindings, report}.
+    Answers are saved in out/notes.json, so an interrupted run resumes; past the deadline, the rest are skipped."""
+    from .local_teaching import checked_completion
+    out = Path(out)
+    saved = read_json(out / 'notes.json') if (out / 'notes.json').exists() else {}
+    captions = prepared['captions']
+    keys_sorted = sorted(contexts, key=lambda k: int(k.rsplit(':', 1)[1]))
+    position = {k: i for i, k in enumerate(keys_sorted)}
+    units, evidence, bindings = [], {}, {}
+    report = {'segments': 0, 'notes': 0, 'empty': 0, 'failed': 0, 'skipped_deadline': 0}
+    for seg in speech_segments(prepared, contexts):
+        report['segments'] += 1
+        tag = f"{seg['anchor']:.0f}"
+        if tag not in saved:
+            if deadline is not None:
+                try:
+                    deadline.check()
+                except TimeoutError:
+                    report['skipped_deadline'] += 1
+                    continue
+            ids = ['L:' + c for c in seg['caption_ids']]
+            displays = [contexts[k].get('display') or contexts[k].get('code', '') for k in seg['keys']]
+            first, last = position[seg['keys'][0]], position[seg['keys'][-1]]
+            payload = {'line': displays[:4],
+                       'previous_line': contexts[keys_sorted[first - 1]].get('display', '') if first else '',
+                       'next_line': contexts[keys_sorted[last + 1]].get('display', '') if last + 1 < len(keys_sorted) else '',
+                       'speech': [{'id': 'L:' + c, 't': _clock(captions[c]['start']), 'text': captions[c]['text']}
+                                  for c in seg['caption_ids']]}
+
+            def check(value, ids=ids, displays=displays):
+                note = value.get('note')
+                if not isinstance(note, str):
+                    raise ValueError('Return {"label": ..., "note": ..., "sources": [...]}')
+                note = note.strip()
+                if not note:
+                    return None
+                if len(note.split()) > SPEECH_WORDS:
+                    raise ValueError(f'At most {SPEECH_WORDS} words')
+                if value.get('label') not in SPEECH_LABELS:
+                    raise ValueError('label must be one of ' + ', '.join(sorted(SPEECH_LABELS)))
+                sources = value.get('sources')
+                if not isinstance(sources, list) or not sources or any(x not in ids for x in sources):
+                    raise ValueError('Cite one or more of the supplied speech ids')
+                if restates(' '.join(displays), note) >= RESTATES:
+                    raise ValueError('The note repeats the line; say what the lecturer adds')
+                return {'label': value['label'], 'text': note, 'sources': list(dict.fromkeys(sources))[:8]}
+            try:
+                saved[tag] = checked_completion(runner, SPEECH_TASK, payload, 220, check)
+            except ValueError:
+                saved[tag] = {'failed': True}
+            except TimeoutError:
+                report['skipped_deadline'] += 1
+                continue
+            write_json(out / 'notes.json', saved)
+        got = saved[tag]
+        if not got:
+            report['empty'] += 1
+            continue
+        if got.get('failed'):
+            report['failed'] += 1
+            continue
+        uid = 'speech:' + tag
+        units.append({'id': uid, 'label': got['label'], 'text': got['text'], 'sources': got['sources'], 'speech_note': True})
+        for sid in got['sources']:
+            c = captions[sid[2:]]
+            evidence[sid] = {'kind': 'lecture', 'caption_ids': [sid[2:]], 't': c['start'], 'text': c['text']}
+        for k in seg['keys']:
+            bindings[k] = uid
+        report['notes'] += 1
+    write_json(out / 'speech.json', {'units': units, 'evidence': evidence, 'bindings': bindings, 'report': report})
+    return {'units': units, 'evidence': evidence, 'bindings': bindings, 'report': report}
+
+
+FILLER = set('kind sort going gonna wanna think know like yeah okay right just really actually basically thing things '
+             'want mean said says look lets gets sure maybe pretty little bunch stuff something well good great also '
+             'example question questions point talk talking today'.split())
+
+
+def speech_coverage(bindings, units, contexts, prepared):
+    """Mean, over lines with a speech segment, of the share of the segment's five most distinctive words (not on the
+    slide) that the line's notes contain. bindings: {line key: [note ids]}; units: {note id: text}."""
+    import math
+    import re as _re
+    from collections import Counter
+    from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+    stem = lambda w: w[:6]
+    toks = lambda t: [stem(w) for w in _re.findall(r'[a-z]{4,}', t.lower()) if w not in ENGLISH_STOP_WORDS and w not in FILLER]
+    captions = prepared['captions']
+    df = Counter(w for c in captions.values() for w in set(toks(c['text'])))
+    total = len(captions)
+    scores = []
+    for seg in speech_segments(prepared, contexts):
+        tf = Counter(w for c in seg['caption_ids'] for w in toks(captions[c]['text']))
+        for k in seg['keys']:
+            on_slide = set(toks(contexts[k].get('display', '') + ' ' + contexts[k].get('code', '')))
+            ranked = sorted((w for w in tf if w not in on_slide), key=lambda w: (-tf[w] * math.log(total / df[w]), w))[:5]
+            if len(ranked) < 3:
+                continue
+            said = set(toks(' '.join(units[u] for u in bindings.get(k, []) if u in units)))
+            scores.append(sum(w in said for w in ranked) / len(ranked))
+    return {'lines': len(scores), 'coverage': round(sum(scores) / len(scores), 3) if scores else 0.0}
 
 
 # ---- 2. binding ----
@@ -147,14 +306,17 @@ def restates(display, text):
     return sum(w * containment(display, x) for w, x in zip(weights, parts)) / sum(weights) if parts else 0.0
 
 
-def target(notes, contexts, evidence, per_note=PER_NOTE, cover=True, fresh=True):
+def target(notes, contexts, evidence, per_note=PER_NOTE, cover=True, fresh=True, speech=None):
     """Assign each line the notes from its section that fit it best, each note on at most `per_note` lines.
     cover=True first gives every line that some note matches its single best note, whatever the cap (so no matched
     line goes unexplained), then fills the remaining places under the cap. fresh=True never shows a note on a line
     that already says most of it (RESTATES).
+    speech (from speech_notes): each line's own speech note goes first on that line and nowhere else.
     Returns (notes, contexts, report); the inputs are not modified."""
     notes, contexts = copy.deepcopy(notes), copy.deepcopy(contexts)
     units = notes['units']
+    if speech:
+        units = notes['units'] = units + [dict(u) for u in speech['units']]
     by = {u['id']: u for u in units}
     keys = sorted(notes['lines'], key=lambda k: int(k.rsplit(':', 1)[1]))
     section = {}   # the notes her generator wrote for each section, as she bound them
@@ -162,17 +324,19 @@ def target(notes, contexts, evidence, per_note=PER_NOTE, cover=True, fresh=True)
         for uid in notes['lines'][key]['unit_ids']:
             section.setdefault(notes['lines'][key].get('teaching_topic', ''), set()).add(uid)
     scores = match_scores(keys, contexts, units, evidence)
-    chosen = {k: [u for u in notes['lines'][k]['unit_ids'] if by[u].get('locked_core')] for k in keys}
+    chosen = {k: [u for u in notes['lines'][k]['unit_ids'] if by[u].get('locked_core')]
+              + ([speech['bindings'][k]] if speech and k in speech['bindings'] else []) for k in keys}
     shown = {}
     pairs = []
     for i, key in enumerate(keys):
         candidates = section.get(notes['lines'][key].get('teaching_topic', ''), set())
         pairs += [(s, i, uid) for uid, s in scores[i].items() if uid in candidates and not by[uid].get('locked_core')
+                  and not by[uid].get('speech_note')
                   and not (fresh and restates(contexts[key].get('display', ''), by[uid]['text']) >= RESTATES)]
     if cover:
         for i, key in enumerate(keys):
             best = sorted((p for p in pairs if p[1] == i), key=lambda p: (-p[0], p[2]))
-            if best and not chosen[key]:
+            if best and not [u for u in chosen[key] if not by[u].get('speech_note')]:
                 chosen[key].append(best[0][2])
                 shown[best[0][2]] = shown.get(best[0][2], 0) + 1
     for s, i, uid in sorted(pairs, key=lambda p: (-p[0], p[1], p[2])):   # best fits first
@@ -188,7 +352,7 @@ def target(notes, contexts, evidence, per_note=PER_NOTE, cover=True, fresh=True)
     report = {'version': VERSION, 'per_note': per_note, 'cover': cover, 'fresh': fresh, 'section_lines': SECTION_LINES,
               'lines': {}}
     for i, key in enumerate(keys):
-        locked = [u for u in chosen[key] if by[u].get('locked_core')]
+        locked = [u for u in chosen[key] if by[u].get('locked_core') or by[u].get('speech_note')]
         ordered = locked + sorted((u for u in chosen[key] if u not in locked), key=lambda u: (-scores[i][u], u))
         report['lines'][key] = {'before': notes['lines'][key]['unit_ids'], 'after': ordered}
         notes['lines'][key]['unit_ids'] = ordered
@@ -221,16 +385,23 @@ def stage_bindings(stage):
 
 # ---- build and compare ----
 
-def build(source, destination, **options):
-    """Targeted copy of a repaired (or draft) stage directory, in the same format, so her loaders accept it."""
+def build(source, destination, speech=None, **options):
+    """Targeted copy of a repaired (or draft) stage directory, in the same format, so her loaders accept it.
+    speech: the result of speech_notes (or the path of its speech.json), or None for none."""
     from .local_teaching import validate_notes, compile_cards, review_markdown
     source, destination = Path(source), Path(destination)
+    if isinstance(speech, (str, Path)):
+        speech = read_json(speech)
     inputs, units = read_json(source / 'inputs.json'), read_json(source / 'units.json')
-    notes, contexts, report = target(units, inputs['contexts'], inputs['evidence'], **options)
+    if speech:
+        inputs = {**inputs, 'evidence': {**inputs['evidence'], **speech['evidence']}}
+    notes, contexts, report = target(units, inputs['contexts'], inputs['evidence'], speech=speech, **options)
+    report['speech'] = speech['report'] if speech else None
     if notes['units']:
         validate_notes(notes, contexts, inputs['evidence'])
     cards = compile_cards(notes, contexts, inputs['evidence'])
     inputs = {**inputs, 'contexts': contexts, 'note_targeting': {'version': VERSION, 'source': str(source),
+              'speech_notes': len(speech['units']) if speech else 0,
               'source_hash': fingerprint({'inputs': read_json(source / 'inputs.json'), 'units': units}), **options}}
     if destination.exists():
         shutil.rmtree(destination)
@@ -278,8 +449,12 @@ def _compare(run, method, baseline, sweep, refs_run, name, extra=None):
         finals[label] = str(_stage(other, method))
     finals['smaller sections, her binding' if baseline else 'her binding'] = str(_stage(run, method))
     targeted = run / method / 'targeted'
+    speech_file = run / method / 'speech' / 'speech.json'
     if not (targeted / 'units.json').exists():
-        build(_stage(run, method), targeted)
+        build(_stage(run, method), targeted, speech=speech_file if speech_file.exists() else None)
+    if speech_file.exists():   # the same binding without the speech notes, to see what they add
+        path, _ = build(_stage(run, method), out / 'arms' / 'no_speech')
+        finals['targeted, no speech notes'] = str(path)
     finals['targeted'] = str(targeted)
     for spec in sweep:   # '10': at most 10 lines per note; c: every matched line gets its best note first; f: fresh
         per_note, cover, fresh = int(spec.rstrip('cf')), 'c' in spec, 'f' in spec
@@ -290,10 +465,16 @@ def _compare(run, method, baseline, sweep, refs_run, name, extra=None):
     write_json(out / 'request.json', {**request, 'finals': finals})
     score(out)   # her scorer, unchanged: writes metrics.json and table.md
     ours = {name: repetition(stage_bindings(path)) for name, path in finals.items()}
+    prepared = read_json(run / 'inputs' / 'prepared.json')
+    for name, path in finals.items():
+        unit_text = {u['id']: u['text'] for u in read_json(Path(path) / 'units.json')['units']}
+        contexts = read_json(Path(path) / 'inputs.json')['contexts']
+        ours[name]['speech_coverage'] = speech_coverage(stage_bindings(path), unit_text, contexts, prepared)['coverage']
     write_json(out / 'repetition.json', ours)
     rows = [('Lines with notes', 'lines_with_notes'), ('Distinct notes', 'distinct_notes'),
             ('Placements per note (lower: less repetition)', 'placements_per_note'),
-            ('Adjacent repeat share (lower: less repetition)', 'adjacent_repeat_share')]
+            ('Adjacent repeat share (lower: less repetition)', 'adjacent_repeat_share'),
+            ('Speech coverage (higher: notes carry what was said at the line)', 'speech_coverage')]
     names = list(finals)
     table = (out / 'table.md').read_text().rstrip('\n') + '\n' + '\n'.join(
         '| ' + label + ' | ' + ' | '.join(str(ours[n][field]) for n in names) + ' |' for label, field in rows) + '\n'

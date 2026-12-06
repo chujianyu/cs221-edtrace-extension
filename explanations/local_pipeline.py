@@ -440,9 +440,18 @@ def execute(args, runner_factory=LocalRunner):
                 finals[method]=dest
             else:finals[method]=source
         if getattr(args,'targeted_notes',False):   # opt-in: re-bind each line to the notes about it (targeted_notes.py)
-            from .targeted_notes import build
+            from .targeted_notes import build,speech_notes
             for method in list(identity['methods']):
-                path,report=build(finals[method],out/method/'targeted')
+                # One short note per discussed line from what was said at its moment (targeted_notes.py).
+                # At most 20 minutes, leaving 10 for evaluation and install; lines past the deadline get no speech note.
+                speech_deadline=Deadline(max(1,min(1200,overall_end-time.time()-600)))
+                speech_runner=runner_factory(args.writer_path,out/method/'speech',speech_deadline)
+                with call_scope(method,'speech'):
+                    speech=speech_notes(speech_runner,prepared,read_json(finals[method]/'inputs.json')['contexts'],
+                                        out/method/'speech',deadline=speech_deadline)
+                release(speech_runner)
+                print(f'Speech notes {method}: {speech["report"]}',flush=True)
+                path,report=build(finals[method],out/method/'targeted',speech=speech)
                 finals[method+'+targeted']=path
                 print(f'Targeted notes {method}: {report["summary"]}',flush=True)
     def evaluate():
