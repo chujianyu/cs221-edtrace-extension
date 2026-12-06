@@ -1,0 +1,3693 @@
+{
+  "units": [
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensors are the fundamental data structures representing data, parameters, gradients, and activations. They generalize vectors and matrices to arbitrary ranks, serving as the primary atoms for modern machine learning computations.",
+      "sources": [
+        "C:1-31",
+        "O:tensors_s00",
+        "P:c0490,c0491,c0492,c0493"
+      ],
+      "generator_heading": "Tensor Definition",
+      "id": "tensors_s00:u86e9a4f6539e35a7"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Tensors support elementwise operations like squaring or scaling, applying functions to each individual element simultaneously. This mechanism allows efficient batch processing of numerical data without explicit loops over scalar values.",
+      "sources": [
+        "P:c0568,c0569,c0570,c0571",
+        "P:c0570,c0571,c0572,c0573"
+      ],
+      "generator_heading": "Elementwise Operations",
+      "id": "tensors_s00:ue0b4e00f39259478"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Matrix multiplication is the core operation for deep learning, often described as the 'bread and butter' of the field. Hardware is specifically optimized for this operation, making it the primary mechanism for transforming data through layers.",
+      "sources": [
+        "P:c0570,c0571,c0572,c0573",
+        "P:c0572,c0573,c0574,c0575",
+        "L:c0551"
+      ],
+      "generator_heading": "Matrix Multiplication",
+      "id": "tensors_s00:u2f73484fe38ebefd"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The 'rearrange' operation changes tensor shapes by transposing dimensions without copying underlying data. It acts as a view, allowing flexible data structuring for subsequent operations like multiplication while maintaining memory efficiency.",
+      "sources": [
+        "P:c0712,c0713,c0714,c0715",
+        "L:c0711",
+        "L:c0716"
+      ],
+      "generator_heading": "Dimension Rearrangement",
+      "id": "tensors_s00:u4edf91331ce13059"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The 'sum' operation performs generalized matrix multiplication or reduction along specific dimensions. It aggregates values across a chosen axis, effectively collapsing tensor dimensions to produce lower-rank results.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0680,c0681,c0682,c0683"
+      ],
+      "generator_heading": "Generalized Summation",
+      "id": "tensors_s00:u780df2ce48f7db62"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Tensors are often views of underlying data rather than independent copies. Mutating a tensor can inadvertently alter the original source data, leading to subtle bugs. Care must be taken to avoid unintended side effects during computation.",
+      "sources": [
+        "P:c0568,c0569,c0570,c0571",
+        "L:c0567"
+      ],
+      "generator_heading": "Tensor Mutability",
+      "id": "tensors_s00:u6f7e270fa3c0219b"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The 'einops' library manipulates tensors using named dimensions instead of numeric indices. This design improves code legibility by making dimension operations self-documenting, inspired by Einstein summation notation.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "generator_heading": "Named Dimension Manipulation",
+      "id": "tensors_s00:u289537ec687f5307"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensors generalize vectors and matrices as multi-dimensional arrays. Rank 0 is a scalar (no dimensions), rank 1 is a vector, and rank 2 is a matrix. Higher ranks represent nested dimensions.",
+      "sources": [
+        "C:28-52",
+        "P:c0496,c0497,c0498,c0499",
+        "P:c0498,c0499,c0500,c0501"
+      ],
+      "generator_heading": "Tensor Rank Definition",
+      "id": "tensors_s01:u66ce7ee0a87ec59d"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The shape of a tensor is a list where each element counts dimensions along that axis. For a rank 3 tensor, the shape list has length three, defining the size of each nested dimension.",
+      "sources": [
+        "C:28-52",
+        "P:c0506,c0507,c0508,c0509",
+        "P:c0508,c0509,c0510,c0511"
+      ],
+      "generator_heading": "Shape Representation",
+      "id": "tensors_s01:u7b743cf8275d533a"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Code uses np.array to construct tensors. A scalar is np.array(42), a vector is np.array([1,2,3]), and a matrix is np.array([[1,2],[3,4]]). These structures generalize standard arrays.",
+      "sources": [
+        "C:28-52",
+        "O:tensors_s01"
+      ],
+      "generator_heading": "NumPy Array Creation",
+      "id": "tensors_s01:uea5fd5b27994dfb0"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Tensors serve as atoms for machine learning, representing data, model parameters, gradients, and activations. They generalize lists of vectors to handle complex data structures like sentences.",
+      "sources": [
+        "P:c0490,c0491,c0492,c0493",
+        "P:c0530,c0531,c0532,c0533"
+      ],
+      "generator_heading": "Data Representation Need",
+      "id": "tensors_s01:uce5fd5f6251304bd"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Tensors support element-wise operations like squaring or adding. A 2x3 tensor of zeros or ones can be generated directly, enabling batch processing of examples efficiently.",
+      "sources": [
+        "P:c0514,c0515,c0516,c0517",
+        "L:c0518",
+        "L:c0529"
+      ],
+      "generator_heading": "Element-wise Operations",
+      "id": "tensors_s01:uf274cd23bd386db1"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "A tensor's rank defines its dimensionality, where the shape is a list of axis sizes. Rank 1 is a vector, rank 2 a matrix, and higher ranks represent multi-dimensional arrays. [Textbook] S3, S4, S6",
+      "sources": [
+        "P:c0500,c0501,c0502,c0503",
+        "P:c0502,c0503,c0504,c0505",
+        "P:c0506,c0507,c0508,c0509"
+      ],
+      "generator_heading": "Tensor Rank and Shape",
+      "id": "tensors_s02:u49401efc8c72ea12"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Extracting slices uses integer indices to access specific axes. Operations like x[1][0][2] navigate nested dimensions sequentially to retrieve scalar values from the underlying data structure. S0, S7",
+      "sources": [
+        "C:47-68",
+        "P:c0508,c0509,c0510,c0511"
+      ],
+      "generator_heading": "Indexing and Slicing",
+      "id": "tensors_s02:ueba87a8fe34ef370"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Tensors are typically created via commands like np.array rather than manual entry. This generates multi-dimensional structures, such as a 2x2x3 rank-3 tensor, efficiently handling data of any rank. S0, S8",
+      "sources": [
+        "C:47-68",
+        "P:c0514,c0515,c0516,c0517"
+      ],
+      "generator_heading": "Array Construction",
+      "id": "tensors_s02:u63890e892e801e6f"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Manual entry is impractical for large tensors; generation commands are required. While views rearrange shapes without copying data, creating new tensors often implies allocating new memory for the entries. S0, S9",
+      "sources": [
+        "C:47-68",
+        "P:c0712,c0713,c0714,c0715"
+      ],
+      "generator_heading": "Memory vs. Manual Entry",
+      "id": "tensors_s02:u15a7c96c8a4840ec"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A rank-3 tensor has a shape list of length three, where each element specifies the dimension count along that axis. For instance, a 2x2x3 tensor represents data with three distinct hierarchical dimensions. S0, S6",
+      "sources": [
+        "C:47-68",
+        "P:c0506,c0507,c0508,c0509"
+      ],
+      "generator_heading": "Rank-3 Tensor Structure",
+      "id": "tensors_s02:uefe9d7115b8ee6b6"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensors are multi-dimensional arrays where rank defines dimensionality. Instead of manual entry, structured commands like np.zeros or np.eye generate specific patterns efficiently for machine learning data.",
+      "sources": [
+        "C:64-91",
+        "P:c0502,c0503,c0504,c0505",
+        "P:c0514,c0515,c0516,c0517"
+      ],
+      "id": "tensors_s03:u19195dbc14051f24"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Indexing extracts slices or scalars from tensors. For a 2x3 matrix, x[1][0] accesses the second row's first element, while x[1][0][2] retrieves a scalar from a rank-3 tensor structure.",
+      "sources": [
+        "C:64-91",
+        "P:c0510,c0511,c0512,c0513",
+        "P:c0512,c0513,c0514,c0515"
+      ],
+      "id": "tensors_s03:u1d550ab73a04886c"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The np.save and np.load functions serialize tensor data to disk. This allows persistent storage of large matrices, such as the 2x3 array x, enabling later retrieval without recomputing values.",
+      "sources": [
+        "C:64-91",
+        "P:c0518,c0519,c0520,c0521"
+      ],
+      "id": "tensors_s03:u4d6161dd5bddb242"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Manual entry is impractical for high-rank tensors. Specialized commands like np.random.randn or np.diag automate generation of complex structures, supporting batched examples where the first dimension represents sample count.",
+      "sources": [
+        "C:64-91",
+        "P:c0528,c0529,c0530,c0531",
+        "P:c0516,c0517,c0518,c0519"
+      ],
+      "generator_heading": "Motivation",
+      "id": "tensors_s03:u0a1a834b6ae7b9c4"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While structured commands simplify creation, they abstract away individual entries. This efficiency comes at the cost of direct visibility into every element, requiring indexing to inspect specific values.",
+      "sources": [
+        "C:64-91",
+        "P:c0512,c0513,c0514,c0515"
+      ],
+      "id": "tensors_s03:uc4bb14a56842a72c"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "A 2x3 tensor of zeros is created via np.zeros((2, 3)). Similarly, np.eye(3) generates a 3x3 identity matrix with ones on the diagonal and zeros elsewhere, demonstrating structured initialization.",
+      "sources": [
+        "C:64-91",
+        "P:c0516,c0517,c0518,c0519"
+      ],
+      "id": "tensors_s03:u4f1f30cdcdeae75a"
+    },
+    {
+      "focus": "comparison",
+      "label": "Connection",
+      "text": "Tensors generalize vectors and matrices. A rank-one tensor is a vector, while a rank-two tensor is a matrix. In deep learning, these are often batched into matrices where the first dimension is the number of examples.",
+      "sources": [
+        "P:c0502,c0503,c0504,c0505",
+        "P:c0522,c0523,c0524,c0525",
+        "P:c0528,c0529,c0530,c0531"
+      ],
+      "id": "tensors_s03:u530509afbe17084c"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensors generalize scalars, vectors, and matrices via rank. Shapes like (N, D) batch N examples of D dimensions, while (N, L, D) handles sequences. Code uses np.ones to create arbitrary shapes for structural clarity.",
+      "sources": [
+        "C:88-125",
+        "P:c0498,c0499,c0500,c0501",
+        "P:c0528,c0529,c0530,c0531"
+      ],
+      "generator_heading": "Tensor Shapes",
+      "id": "tensors_s04:ua81e17940912e5f2"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Neural network parameters are weight matrices transforming Din-dimensional inputs to Dout-dimensional outputs via matrix multiplication. The shape (Din, Dout) defines the linear transformation space for the model.",
+      "sources": [
+        "C:88-125",
+        "P:c0548,c0549,c0550,c0551"
+      ],
+      "generator_heading": "Weight Matrices",
+      "id": "tensors_s04:u51d5f5e1dea152a8"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Machine learning processes examples in batches to improve efficiency. Instead of handling single D-dimensional vectors, a 2D tensor of shape (N, D) groups N examples, enabling vectorized operations.",
+      "sources": [
+        "C:88-125",
+        "P:c0528,c0529,c0530,c0531"
+      ],
+      "generator_heading": "Batching Efficiency",
+      "id": "tensors_s04:ucda81240235f6fbd"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Language modeling requires 3D tensors of shape (N, L, D). This structure stores N examples, each a sequence of length L, where every position is a D-dimensional vector, capturing temporal dependencies.",
+      "sources": [
+        "C:88-125",
+        "P:c0534,c0535,c0536,c0537"
+      ],
+      "generator_heading": "Sequence Tensors",
+      "id": "tensors_s04:u2b665760a807f830"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Vision data uses 4D tensors of shape (N, H, W, C). This represents N images with height H, width W, and C color channels, allowing spatial and channel-wise data processing.",
+      "sources": [
+        "C:88-125",
+        "P:c0542,c0543,c0544,c0545"
+      ],
+      "generator_heading": "Vision Tensors",
+      "id": "tensors_s04:ueb5ac038d1253707"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Using np.ones creates tensors with arbitrary values solely to establish correct shapes. The actual data content is irrelevant for structural definition, separating shape validation from value semantics.",
+      "sources": [
+        "C:88-125",
+        "P:c0514,c0515,c0516,c0517"
+      ],
+      "generator_heading": "Arbitrary Initialization",
+      "id": "tensors_s04:ua37b55ede05fee35"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "InOps libraries generalize matrix multiplication by using named dimensions. This approach improves bookkeeping over standard summation notation, preventing errors in complex tensor operations.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0680,c0681,c0682,c0683"
+      ],
+      "generator_heading": "Named Dimensions",
+      "id": "tensors_s04:ub1fedee17e8fb56c"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Operations like indexing or transposing create views, not copies. Modifying the original tensor automatically updates the view, as demonstrated by mutating x affecting y in S0.",
+      "sources": [
+        "C:122-145",
+        "P:c0562,c0563,c0564,c0565",
+        "P:c0564,c0565,c0566,c0567"
+      ],
+      "generator_heading": "Tensor Views",
+      "id": "tensors_s05:u8de9bb981d8cdf22"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Rows are extracted via integer indexing (e.g., x[0]), while columns require slicing with a colon (e.g., x[:, 1]) to select all rows for a specific column in S0.",
+      "sources": [
+        "C:122-145",
+        "P:c0560,c0561,c0562,c0563"
+      ],
+      "generator_heading": "Indexing Syntax",
+      "id": "tensors_s05:u4b13ceefeb1e4bf1"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "Views share memory with the source tensor. Mutating the source alters the view, creating subtle bugs. Therefore, tensors should generally not be mutated unless necessary (S0, S10).",
+      "sources": [
+        "C:122-145",
+        "P:c0566,c0567,c0568,c0569"
+      ],
+      "generator_heading": "Mutation Risk",
+      "id": "tensors_s05:u0367c68d6dd2961b"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Tensors support elementwise operations like squaring or multiplying by a scalar. These apply to each entry individually, distinct from matrix multiplication (S11, S12).",
+      "sources": [
+        "P:c0568,c0569,c0570,c0571",
+        "P:c0570,c0571,c0572,c0573"
+      ],
+      "generator_heading": "Elementwise Operations",
+      "id": "tensors_s05:u8c9ffa1bcf023bd6"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Data points in machine learning are often represented as d-dimensional vectors, a specific type of tensor. Large models consist of many such tensors representing layers (S5, S6).",
+      "sources": [
+        "P:c0524,c0525,c0526,c0527",
+        "P:c0558,c0559,c0560,c0561"
+      ],
+      "generator_heading": "Data Representation",
+      "id": "tensors_s05:ub025236352d8d46b"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Reshaping operations rearrange tensor dimensions into views without copying underlying data. This allows changing matrix shapes for operations like multiplication (S13, S16).",
+      "sources": [
+        "P:c0712,c0713,c0714,c0715",
+        "L:c0711"
+      ],
+      "generator_heading": "Reshaping",
+      "id": "tensors_s05:u40c86348b44b6487"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "These operations apply a function to every element, returning a new tensor of identical shape. Code examples include squaring, square roots, and arithmetic scaling, creating distinct arrays rather than mutating the original.",
+      "sources": [
+        "C:142-178",
+        "P:c0566,c0567,c0568,c0569",
+        "P:c0568,c0569,c0570,c0571"
+      ],
+      "generator_heading": "Elementwise Operations",
+      "id": "tensors_s06:u6f7a8ba5a0663fe0"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "This core operation multiplies a data matrix by a weight matrix. The result shape is determined by the outer dimensions of the inputs, effectively projecting data through learned linear transformations.",
+      "sources": [
+        "C:142-178",
+        "P:c0576,c0577,c0578,c0579"
+      ],
+      "generator_heading": "Matrix Multiplication",
+      "id": "tensors_s06:u5b8cb994523cabb0"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Functions like `np.zeros_like` and `np.ones_like` generate new tensors matching the input shape. This ensures consistent dimensions for subsequent operations without manual size specification.",
+      "sources": [
+        "C:142-178",
+        "P:c0570,c0571,c0572,c0573"
+      ],
+      "generator_heading": "Shape Preservation",
+      "id": "tensors_s06:u192978844401b214"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Matrix multiplication is the primary workload for GPUs and TPUs. Hardware includes specialized units dedicated solely to this task, making it the fundamental building block of deep learning efficiency.",
+      "sources": [
+        "P:c0572,c0573,c0574,c0575",
+        "P:c0574,c0575,c0576,c0577"
+      ],
+      "generator_heading": "Hardware Acceleration",
+      "id": "tensors_s06:u5f391685b6918d3d"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Batching allows multiplying multiple data matrices by a single weight matrix simultaneously. This generalizes the operation to handle multiple examples in one pass, maintaining the same underlying logic.",
+      "sources": [
+        "C:142-178",
+        "P:c0588,c0589,c0590,c0591",
+        "P:c0594,c0595,c0596,c0597"
+      ],
+      "generator_heading": "Batched Operations",
+      "id": "tensors_s06:u6354f640826b8beb"
+    },
+    {
+      "focus": "example",
+      "label": "Example",
+      "text": "Applying `x * 3` or `x / 2` scales every element uniformly. These operations return new arrays, preserving the original data while demonstrating how arithmetic transforms tensor values.",
+      "sources": [
+        "C:142-178",
+        "P:c0568,c0569,c0570,c0571"
+      ],
+      "generator_heading": "Numerical Scaling",
+      "id": "tensors_s06:ua556c4dddd669792"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Tensor operations express computation as unified matrix manipulations rather than explicit loops. This terminology treats weights as broadcasted slices, enabling efficient hardware utilization for neural network transformations.",
+      "sources": [
+        "C:175-204",
+        "P:c0550,c0551,c0552,c0553",
+        "P:c0596,c0597,c0598,c0599"
+      ],
+      "generator_heading": "Tensor Operations",
+      "id": "tensors_s07:u1faa1527216f0ab5"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The slow_matmul function initializes a zero matrix and iterates through three nested loops to accumulate products. This explicit recurrence computes y[i,j] by summing x[i,k] * w[k,j] for all k, avoiding vectorized optimizations.",
+      "sources": [
+        "C:175-204",
+        "P:c0602,c0603,c0604,c0605"
+      ],
+      "generator_heading": "Slow Matrix Multiplication",
+      "id": "tensors_s07:ud7a2408bcde11cdf"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Python's explicit loops execute significantly slower than NumPy's @ operator. While both compute identical results, NumPy leverages compiled code to bypass interpreter overhead, making it the preferred method for matrix multiplication.",
+      "sources": [
+        "C:175-204",
+        "P:c0604,c0605,c0606,c0607"
+      ],
+      "generator_heading": "Python vs NumPy",
+      "id": "tensors_s07:uef8553fe02596c10"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "In tensor operations, a weight matrix w is conceptually broadcasted to match the dimensions of input x. This mechanism replicates w implicitly across slices to perform parallel multiplications without physically copying data in memory.",
+      "sources": [
+        "C:175-204",
+        "P:c0596,c0597,c0598,c0599",
+        "L:c0578"
+      ],
+      "generator_heading": "Broadcasting Terminology",
+      "id": "tensors_s07:u1ef4d8f95780ccdb"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While software loops are slow, specialized hardware like GPUs and TPUs contains units dedicated solely to matrix multiplication. Expressing code as tensor operations unlocks this hardware acceleration, whereas generic loops do not.",
+      "sources": [
+        "C:175-204",
+        "P:c0574,c0575,c0576,c0577"
+      ],
+      "generator_heading": "Hardware Specialization",
+      "id": "tensors_s07:ubf131ca4d8c6e331"
+    },
+    {
+      "focus": "example",
+      "label": "Mechanism",
+      "text": "Tensor operations express computation as unified matrix manipulations rather than explicit loops, enabling efficient hardware utilization for neural network transformations.",
+      "sources": [
+        "C:175-204"
+      ],
+      "generator_heading": "Neural Network Parameters",
+      "id": "tensors_s07:u1128f81863703a1b"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Traditional PyTorch code relies on negative indices like -2 and -1, which are hard to track. Einops solves this by allowing dimensions to be named, inspired by Einstein summation notation, preventing errors in tensor manipulation.",
+      "sources": [
+        "C:200-223",
+        "P:c0626,c0627,c0628,c0629",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "generator_heading": "Dimensional Clarity",
+      "id": "tensors_s08:u8a87243c14a7f59c"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "Einops performs generalized matrix multiplication by explicitly listing dimension names for input tensors. Dimensions not present in the output specification are automatically summed over, providing clear bookkeeping for complex operations.",
+      "sources": [
+        "C:200-223",
+        "P:c0636,c0637,c0638,c0639",
+        "P:c0664,c0665,c0666,c0667"
+      ],
+      "generator_heading": "Named Axis Multiplication",
+      "id": "tensors_s08:u3be5c66fdf70f1de"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike standard PyTorch operations requiring manual transposition and negative indexing, Einops uses named dimensions. This distinction eliminates the need to guess axis positions, reducing the cognitive load of tracking tensor shapes.",
+      "sources": [
+        "C:200-223",
+        "P:c0624,c0625,c0626,c0627",
+        "P:c0626,c0627,c0628,c0629"
+      ],
+      "generator_heading": "Einops vs. PyTorch",
+      "id": "tensors_s08:u5056756105efe33e"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The reduce operation applies an aggregation function along a specific dimension of a single tensor. For instance, summing along the last dimension of a 2x3x4 tensor collapses that axis while preserving others.",
+      "sources": [
+        "C:200-223",
+        "P:c0680,c0681,c0682,c0683"
+      ],
+      "generator_heading": "Tensor Reduction",
+      "id": "tensors_s08:u27f443ad4a68e0c3"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While Einops improves code readability by naming dimensions, users must learn its specific syntax and rules. This requires an initial investment in understanding the library's conventions compared to standard PyTorch indexing.",
+      "sources": [
+        "C:200-223",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "generator_heading": "Learning Curve",
+      "id": "tensors_s08:u5f7d226a372726c9"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Einsum generalizes matrix multiplication by explicitly naming dimensions, preventing errors with negative indices like -2 or -1. It acts as generalized matrix multiplication with good bookkeeping for tensor operations.",
+      "sources": [
+        "C:220-262",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "id": "tensors_s09:u42ff0cec871239ba"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The operation loops over all listed dimension names; any dimension not present in the output specification is summed over. This accumulates values across contracted axes while preserving named output dimensions.",
+      "sources": [
+        "C:220-262",
+        "P:c0664,c0665,c0666,c0667",
+        "P:c0666,c0667,c0668,c0669"
+      ],
+      "id": "tensors_s09:udb3f6080e350a9e1"
+    },
+    {
+      "focus": "motivation",
+      "label": "Connection",
+      "text": "Standard matrix multiplication syntax is error-prone regarding dimension ordering. Named dimensions solve the problem of 'messing up dimensions' by making the contraction logic explicit and readable in the code string.",
+      "sources": [
+        "C:220-262",
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0646,c0647,c0648,c0649"
+      ],
+      "generator_heading": "Motivation",
+      "id": "tensors_s09:ua0d633340ee6da07"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike standard multiplication requiring manual transposes (e.g., .transpose(-2, -1)), Einsum declares input and output shapes directly. This distinction removes the need for hideous transformations to align batch and sequence dimensions.",
+      "sources": [
+        "C:220-262",
+        "P:c0646,c0647,c0648,c0649",
+        "P:c0648,c0649,c0650,c0651"
+      ],
+      "id": "tensors_s09:ub6d7fec0c0dcf2a7"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "The ellipsis operator (...) represents broadcasting over any number of dimensions, replacing explicit 'batch' labels. This allows the same logic to apply regardless of the specific rank of the input tensors.",
+      "sources": [
+        "C:220-262",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "id": "tensors_s09:u5582948330978e1f"
+    },
+    {
+      "focus": "mechanism",
+      "label": "Mechanism",
+      "text": "The reduce function applies a single operation like sum, mean, or max along specified dimensions. It transforms a tensor by collapsing axes defined in the pattern string, such as summing over the 'hidden' dimension.",
+      "sources": [
+        "C:220-262",
+        "P:c0680,c0681,c0682,c0683"
+      ],
+      "id": "tensors_s09:ucc593e8d57baf35e"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While Einsum offers superior bookkeeping, it relies on explicit string definitions. This requires the user to manually specify dimension names and contraction patterns, adding a cognitive load compared to implicit indexing.",
+      "sources": [
+        "C:220-262",
+        "P:c0628,c0629,c0630,c0631"
+      ],
+      "id": "tensors_s09:ueee6f9cf94912c43"
+    },
+    {
+      "focus": "meaning",
+      "label": "Concept",
+      "text": "Einops rearrange interprets a single flattened dimension as multiple logical dimensions (e.g., heads and hidden1). This allows operations on specific sub-dimensions without altering the underlying data storage layout.",
+      "sources": [
+        "C:259-281",
+        "P:c0692,c0693,c0694,c0695",
+        "P:c0698,c0699,c0700,c0701"
+      ],
+      "id": "tensors_s10:u49d405b6f0634a78"
+    },
+    {
+      "focus": "comparison",
+      "label": "Contrast",
+      "text": "Unlike standard matrix multiplication which requires explicit reshaping, einops rearrange handles dimension splitting and merging implicitly. It generalizes Einstein summation notation for better bookkeeping in tensor operations.",
+      "sources": [
+        "P:c0628,c0629,c0630,c0631",
+        "P:c0692,c0693,c0694,c0695",
+        "P:c0706,c0707,c0708,c0709"
+      ],
+      "id": "tensors_s10:uf08421b20272a069"
+    },
+    {
+      "focus": "implementation",
+      "label": "Mechanism",
+      "text": "Code uses `rearrange(x, \"... (heads hidden1) -> ... heads hidden1\", heads=2)` to split a dimension. The `heads` parameter explicitly defines the split size, enabling subsequent `einsum` operations on the logical sub-dimensions.",
+      "sources": [
+        "C:259-281",
+        "P:c0708,c0709,c0710,c0711",
+        "P:c0710,c0711,c0712,c0713"
+      ],
+      "id": "tensors_s10:u622d5f1d596cda00"
+    },
+    {
+      "focus": "tradeoff",
+      "label": "Trade-off",
+      "text": "While rearrange simplifies code by managing dimension names, it requires the user to explicitly specify split sizes (e.g., heads=2). Incorrect assumptions about dimension grouping can lead to logical errors in tensor shapes.",
+      "sources": [
+        "C:259-281",
+        "P:c0708,c0709,c0710,c0711",
+        "P:c0710,c0711,c0712,c0713"
+      ],
+      "id": "tensors_s10:ufed0033ca9f0c65d"
+    },
+    {
+      "id": "speech:3239",
+      "label": "Contrast",
+      "text": "Symbolic methods suit deterministic matching problems, whereas general purpose solutions require large foundation models due to missing nuance and common sense.",
+      "sources": [
+        "L:c0476",
+        "L:c0477",
+        "L:c0478"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3273",
+      "label": "Contrast",
+      "text": "Text processing for pictures and videos previously required specific models that were unavailable at the time.",
+      "sources": [
+        "L:c0479",
+        "L:c0481"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3290",
+      "label": "Concept",
+      "text": "Tensors serve as the foundational building blocks required to perform machine learning.",
+      "sources": [
+        "L:c0490"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3365",
+      "label": "Example",
+      "text": "They represent data, model parameters, gradients, and intermediate computations like activations.",
+      "sources": [
+        "L:c0493"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3378",
+      "label": "Connection",
+      "text": "Tensors appear in science and engineering, making them useful to learn even without future AI exposure.",
+      "sources": [
+        "L:c0494",
+        "L:c0495"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3389",
+      "label": "Example",
+      "text": "NumPy is introduced as a necessary tool for learning these core ideas.",
+      "sources": [
+        "L:c0496"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3409",
+      "label": "Example",
+      "text": "A scalar serves as the simplest tensor, exemplified by the value 42.",
+      "sources": [
+        "L:c0498"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3415",
+      "label": "Concept",
+      "text": "A scalar is a rank zero tensor because it lacks any dimension.",
+      "sources": [
+        "L:c0499"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3421",
+      "label": "Concept",
+      "text": "The shape is an empty list when the tensor contains only one number.",
+      "sources": [
+        "L:c0500"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3437",
+      "label": "Example",
+      "text": "The shape of a vector is a list of sizes, specifically three for an array with three elements.",
+      "sources": [
+        "L:c0502"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3447",
+      "label": "Example",
+      "text": "A matrix is a two by three matrix whose shape is written as a list containing two and three.",
+      "sources": [
+        "L:c0503",
+        "L:c0504"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3452",
+      "label": "Example",
+      "text": "A two by three matrix has a shape written as a list containing two and three.",
+      "sources": [
+        "L:c0504"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3476",
+      "label": "Concept",
+      "text": "A rank three tensor has a shape defined as a list of length three.",
+      "sources": [
+        "L:c0508"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3481",
+      "label": "Concept",
+      "text": "A rank three tensor has a shape list of length three, where each element represents the number of dimensions along that specific axis.",
+      "sources": [
+        "L:c0508",
+        "L:c0509"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3512",
+      "label": "Example",
+      "text": "Extracting x[1] yields the matrix X of zero.",
+      "sources": [
+        "L:c0512"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3522",
+      "label": "Example",
+      "text": "x1 zero two yields the element two, which is nine.",
+      "sources": [
+        "L:c0513"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3542",
+      "label": "Mechanism",
+      "text": "Special commands generate tensors instead of writing down all entries.",
+      "sources": [
+        "L:c0515",
+        "L:c0516"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3546",
+      "label": "Example",
+      "text": "A two by three tensor of all zeros can be generated using special commands.",
+      "sources": [
+        "L:c0517"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3551",
+      "label": "Example",
+      "text": "You can generate a two by three tensor of all zeros or ones, or create tensors from random normal distributed variables.",
+      "sources": [
+        "L:c0517",
+        "L:c0518"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3556",
+      "label": "Example",
+      "text": "A two by three tensor of all ones can also be generated.",
+      "sources": [
+        "L:c0518"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3561",
+      "label": "Example",
+      "text": "One can generate a two by three array of all ones or create arrays from normally distributed random variables.",
+      "sources": [
+        "L:c0518"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3571",
+      "label": "Connection",
+      "text": "Identity and diagonal matrices can be saved and loaded from disk.",
+      "sources": [
+        "L:c0520"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3576",
+      "label": "Concept",
+      "text": "Tensors can be saved and loaded from disk.",
+      "sources": [
+        "L:c0520"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3581",
+      "label": "Example",
+      "text": "Tensors are applied to gain intuition about abstract concepts.",
+      "sources": [
+        "L:c0522"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3601",
+      "label": "Example",
+      "text": "A data point is a D-dimensional vector.",
+      "sources": [
+        "L:c0524",
+        "L:c0525"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3618",
+      "label": "Example",
+      "text": "A two-dimensional vector is used when d equals two.",
+      "sources": [
+        "L:c0526"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3624",
+      "label": "Example",
+      "text": "np.ones serves as a shorthand to generate a tensor of the correct shape without focusing on specific entry values.",
+      "sources": [
+        "L:c0527",
+        "L:c0528"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3632",
+      "label": "Concept",
+      "text": "Deep learning typically batches examples together.",
+      "sources": [
+        "L:c0529"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3640",
+      "label": "Mechanism",
+      "text": "A two dimensional tensor organizes data where the first dimension represents the number of examples and the second represents the dimensionality.",
+      "sources": [
+        "L:c0531"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3660",
+      "label": "Example",
+      "text": "Three data points exist, where each is a two dimensional vector.",
+      "sources": [
+        "L:c0532"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3666",
+      "label": "Example",
+      "text": "Sentences serve as examples of higher-order tensors in language modeling.",
+      "sources": [
+        "L:c0533"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3680",
+      "label": "Example",
+      "text": "Three sentences each have length four, with each position containing a length two vector.",
+      "sources": [
+        "L:c0537"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3709",
+      "label": "Example",
+      "text": "An image has a particular height.",
+      "sources": [
+        "L:c0539"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3721",
+      "label": "Example",
+      "text": "Channels represent red, green, and blue dimensions, or any dimensionality if the layer is hidden.",
+      "sources": [
+        "L:c0540",
+        "L:c0541"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3760",
+      "label": "Contrast",
+      "text": "Vectors and matrices are familiar, but tensors introduce many more dimensions, which can be confusing.",
+      "sources": [
+        "L:c0546",
+        "L:c0547"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3773",
+      "label": "Mechanism",
+      "text": "Weight matrices transform an input into an output via matrix multiplication.",
+      "sources": [
+        "L:c0550",
+        "L:c0551",
+        "L:c0552"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3806",
+      "label": "Concept",
+      "text": "Neural network parameters are simply a collection of tensors, meaning even the largest language models consist of nothing more than these data structures.",
+      "sources": [
+        "L:c0553",
+        "L:c0554"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3842",
+      "label": "Example",
+      "text": "Tensors in the model have dimensions such as 18,432 by 7,168.",
+      "sources": [
+        "L:c0558"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3851",
+      "label": "Example",
+      "text": "Model layers contain tensors, and everything in the system is a tensor.",
+      "sources": [
+        "L:c0559",
+        "L:c0560"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3854",
+      "label": "Example",
+      "text": "Indexing retrieves a row of a tensor.",
+      "sources": [
+        "L:c0562"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3880",
+      "label": "Mechanism",
+      "text": "Use a colon to indicate taking all the columns.",
+      "sources": [
+        "L:c0563"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3890",
+      "label": "Mechanism",
+      "text": "Transposing a tensor or matrix rearranges all the rows and the first column.",
+      "sources": [
+        "L:c0564"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3911",
+      "label": "Example",
+      "text": "Setting x[0][0] to 100 demonstrates that modifying the tensor also modifies the view.",
+      "sources": [
+        "L:c0567"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3917",
+      "label": "Concept",
+      "text": "Mutating tensors generally leads to subtle bugs.",
+      "sources": [
+        "L:c0568"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3939",
+      "label": "Example",
+      "text": "You can square each number or take the square root or add to them.",
+      "sources": [
+        "L:c0570"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3948",
+      "label": "Example",
+      "text": "Multiplying each tensor element by three or dividing by two illustrates elementwise operations.",
+      "sources": [
+        "L:c0571"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3969",
+      "label": "Concept",
+      "text": "Tensor operations enable matrix multiplications.",
+      "sources": [
+        "L:c0573"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3979",
+      "label": "Connection",
+      "text": "Matrix multiplication is built directly into hardware.",
+      "sources": [
+        "L:c0575"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3992",
+      "label": "Connection",
+      "text": "GPUs and TPUs feature specialized units dedicated exclusively to matrix multiplication.",
+      "sources": [
+        "L:c0576"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4000",
+      "label": "Connection",
+      "text": "X and W are conventionally named for a data matrix and a weight matrix.",
+      "sources": [
+        "L:c0578"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4025",
+      "label": "Mechanism",
+      "text": "Matrix multiplication requires the column dimension of the first matrix and the row dimension of the second to share the same dimensionality.",
+      "sources": [
+        "L:c0581"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4077",
+      "label": "Mechanism",
+      "text": "Batching informs the compiler to schedule operations efficiently, avoiding slow for loops.",
+      "sources": [
+        "L:c0586",
+        "L:c0587"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4092",
+      "label": "Example",
+      "text": "The tensor x is a collection of four by six matrices, which are then multiplied by a six by three matrix w.",
+      "sources": [
+        "L:c0589",
+        "L:c0590"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4097",
+      "label": "Example",
+      "text": "Batching by the number of examples allows both examples to be multiplied by w simultaneously.",
+      "sources": [
+        "L:c0591",
+        "L:c0592",
+        "L:c0593",
+        "L:c0594"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4145",
+      "label": "Mechanism",
+      "text": "The operation replicates w, sending one replica to each slice of x to perform a mammal.",
+      "sources": [
+        "L:c0599"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4174",
+      "label": "Mechanism",
+      "text": "The map operation applies the function element-wise across the data structure.",
+      "sources": [
+        "L:c0600"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4180",
+      "label": "Concept",
+      "text": "Multiple ways to compute the same result often exist.",
+      "sources": [
+        "L:c0602"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4202",
+      "label": "Mechanism",
+      "text": "Single tensor operations generally provide the preferred method for expressing computation.",
+      "sources": [
+        "L:c0603"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4210",
+      "label": "Mechanism",
+      "text": "Tensor operations are much faster than alternative computation methods.",
+      "sources": [
+        "L:c0604"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4216",
+      "label": "Example",
+      "text": "Matrix multiplication can be implemented by writing the mathematical definition directly in Python code.",
+      "sources": [
+        "L:c0605"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4231",
+      "label": "Contrast",
+      "text": "The NumPy operation achieves a 2000x speedup compared to the previous method.",
+      "sources": [
+        "L:c0607",
+        "L:c0608"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4236",
+      "label": "Example",
+      "text": "A NumPy matrix multiplication completes in 0.002 seconds, yielding a 2000x speedup over Python.",
+      "sources": [
+        "L:c0607",
+        "L:c0608"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4241",
+      "label": "Contrast",
+      "text": "GPU execution requires larger matrices to observe even greater speedup than CPU-based NumPy operations.",
+      "sources": [
+        "L:c0608",
+        "L:c0609"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4257",
+      "label": "Concept",
+      "text": "Searching for the keyword for and removing it can resolve slow code execution.",
+      "sources": [
+        "L:c0610"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4269",
+      "label": "Concept",
+      "text": "Einops is introduced as a new and interesting notation.",
+      "sources": [
+        "L:c0613"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4274",
+      "label": "Concept",
+      "text": "ISAM is introduced as a potentially new and interesting notation.",
+      "sources": [
+        "L:c0612",
+        "L:c0613"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4278",
+      "label": "Example",
+      "text": "Two by two by three tensors serve as a motivational example for the library.",
+      "sources": [
+        "L:c0614"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4300",
+      "label": "Concept",
+      "text": "Comments help remember what each dimension represents.",
+      "sources": [
+        "L:c0616"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4305",
+      "label": "Concept",
+      "text": "Comments help remember what each dimension represents.",
+      "sources": [
+        "L:c0616"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4313",
+      "label": "Example",
+      "text": "A matrix can represent a sequence by the hidden dimension, where each tensor is batch by sequence by hidden.",
+      "sources": [
+        "L:c0617",
+        "L:c0618"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4332",
+      "label": "Concept",
+      "text": "Batch indexes over examples in the data set, while sequence indexes over positions and hidden indexes the neural network's hidden dimension.",
+      "sources": [
+        "L:c0619",
+        "L:c0620",
+        "L:c0621"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4357",
+      "label": "Concept",
+      "text": "Using negative indices like -2 and -1 in transpose operations can make tracking dimensions difficult when reading PyTorch code.",
+      "sources": [
+        "L:c0625",
+        "L:c0626"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4394",
+      "label": "Concept",
+      "text": "Named dimensions simplify tensor manipulation.",
+      "sources": [
+        "L:c0629"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4422",
+      "label": "Example",
+      "text": "The example uses a three by four matrix and a four by three matrix to illustrate a sequence one by hidden and hidden by C2 operation.",
+      "sources": [
+        "L:c0633",
+        "L:c0634"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4426",
+      "label": "Example",
+      "text": "A three by four matrix multiplied by a four by three matrix demonstrates the operation.",
+      "sources": [
+        "L:c0633"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4432",
+      "label": "Mechanism",
+      "text": "The einsum operation sums out the shared 'hidden' dimension when it appears in input arguments but not in the output argument names.",
+      "sources": [
+        "L:c0638",
+        "L:c0639",
+        "L:c0641",
+        "L:c0642"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4534",
+      "label": "Example",
+      "text": "The example demonstrates that the operation yields the expected result.",
+      "sources": [
+        "L:c0645"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4555",
+      "label": "Contrast",
+      "text": "The new method avoids the hideous transformation previously required for batch C1 and hidden dimensions.",
+      "sources": [
+        "L:c0648"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4585",
+      "label": "Mechanism",
+      "text": "For each batch, the operation takes an input of shape batch, sequence one, hidden and produces an output of shape batch, sequence two, hidden.",
+      "sources": [
+        "L:c0654",
+        "L:c0655",
+        "L:c0656"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4637",
+      "label": "Mechanism",
+      "text": "The matrix multiplication operation acts as a shorthand for the logic where each hidden unit multiplies two sequences to assign the result to batch Z.",
+      "sources": [
+        "L:c0657",
+        "L:c0659"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4675",
+      "label": "Mechanism",
+      "text": "Dimensions not named in the output are summed over, accumulating values by default.",
+      "sources": [
+        "L:c0662",
+        "L:c0663",
+        "L:c0664"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4696",
+      "label": "Mechanism",
+      "text": "Summing occurs by looping over all listed names and multiplying each input indexed by its corresponding set of names.",
+      "sources": [
+        "L:c0669",
+        "L:c0671",
+        "L:c0672"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4756",
+      "label": "Mechanism",
+      "text": "The ellipsis represents broadcasting over any number of dimensions, allowing the operation to work with batch sizes of one, two, or any other count.",
+      "sources": [
+        "L:c0674",
+        "L:c0675",
+        "L:c0676",
+        "L:c0677",
+        "L:c0678"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4788",
+      "label": "Mechanism",
+      "text": "Reduce applies an operation like sum, mean, max, or min along a specific dimension of a single tensor.",
+      "sources": [
+        "L:c0681"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4792",
+      "label": "Example",
+      "text": "A two by three by four tensor can be summed along the last dimension.",
+      "sources": [
+        "L:c0682",
+        "L:c0683"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4842",
+      "label": "Concept",
+      "text": "The dimensions represent batch, sequence, and hidden size.",
+      "sources": [
+        "L:c0686",
+        "L:c0687"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4850",
+      "label": "Connection",
+      "text": "The operation functions as a unary version of ein sum, enabling actions like min and max.",
+      "sources": [
+        "L:c0689",
+        "L:c0690"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4877",
+      "label": "Mechanism",
+      "text": "The operation takes each matrix row and sums along each vector.",
+      "sources": [
+        "L:c0691"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4891",
+      "label": "Example",
+      "text": "The reduction produces a two by three matrix where each element is four.",
+      "sources": [
+        "L:c0692",
+        "L:c0693"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4907",
+      "label": "Concept",
+      "text": "Rearrange functions like a technical trick useful for advanced operations.",
+      "sources": [
+        "L:c0694"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4918",
+      "label": "Concept",
+      "text": "A single dimension can represent multiple dimensions, allowing operations on one while treating the others as a unified entity.",
+      "sources": [
+        "L:c0695"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4931",
+      "label": "Mechanism",
+      "text": "Sometimes you want to take that vector and put it back into a matrix.",
+      "sources": [
+        "L:c0698"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4940",
+      "label": "Mechanism",
+      "text": "rearrange enables transitioning between flattened and structured representations, such as converting a three by eight matrix into its component parts.",
+      "sources": [
+        "L:c0699",
+        "L:c0700"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4945",
+      "label": "Mechanism",
+      "text": "rearrange transforms a three by eight matrix into a two by four dimensional matrix structure to enable multiplying each sub-matrix by a 4x4 matrix.",
+      "sources": [
+        "L:c0700",
+        "L:c0701",
+        "L:c0703",
+        "L:c0704"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4994",
+      "label": "Mechanism",
+      "text": "The rearrange operation splits the combined heads and hidden1 dimension into two separate dimensions, requiring explicit specification of the split ratio.",
+      "sources": [
+        "L:c0710"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:5019",
+      "label": "Example",
+      "text": "A two by four matrix serves as a valid alternative to a one by eight matrix for the hidden dimensions.",
+      "sources": [
+        "L:c0711"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:5026",
+      "label": "Example",
+      "text": "The rearrange operation transforms a three by eight matrix into a three by two by four tensor through views.",
+      "sources": [
+        "L:c0712",
+        "L:c0713"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:5045",
+      "label": "Concept",
+      "text": "The operation is a view that does not actually change the underlying data.",
+      "sources": [
+        "L:c0714"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:5051",
+      "label": "Mechanism",
+      "text": "Multiplying the matrix by W combines heads and hidden2 back together to restore the three by eight matrix.",
+      "sources": [
+        "L:c0715",
+        "L:c0716"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:5065",
+      "label": "Concept",
+      "text": "This pattern allows keeping things as flattened representations.",
+      "sources": [
+        "L:c0717"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:5074",
+      "label": "Mechanism",
+      "text": "Tensors undergo operations before being returned to their original state.",
+      "sources": [
+        "L:c0718"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:5105",
+      "label": "Connection",
+      "text": "Using einops makes computations more legible, similar to how variable names replace numbered registers in programming.",
+      "sources": [
+        "L:c0722",
+        "L:c0723",
+        "L:c0724"
+      ],
+      "speech_note": true
+    }
+  ],
+  "lines": {
+    "tensors.py:1": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": true
+    },
+    "tensors.py:2": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:3": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": true
+    },
+    "tensors.py:4": {
+      "unit_ids": [
+        "tensors_s00:u4edf91331ce13059",
+        "tensors_s00:u289537ec687f5307"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:5": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": true
+    },
+    "tensors.py:8": {
+      "unit_ids": [
+        "speech:3239"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": true
+    },
+    "tensors.py:9": {
+      "unit_ids": [
+        "speech:3273",
+        "tensors_s00:u86e9a4f6539e35a7",
+        "tensors_s00:ue0b4e00f39259478"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:10": {
+      "unit_ids": [
+        "speech:3290",
+        "tensors_s00:u4edf91331ce13059",
+        "tensors_s00:u780df2ce48f7db62"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:11": {
+      "unit_ids": [
+        "speech:3365",
+        "tensors_s00:u86e9a4f6539e35a7",
+        "tensors_s00:u2f73484fe38ebefd"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:12": {
+      "unit_ids": [
+        "tensors_s00:u86e9a4f6539e35a7",
+        "tensors_s00:u4edf91331ce13059",
+        "tensors_s00:u6f7e270fa3c0219b"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:13": {
+      "unit_ids": [
+        "speech:3378",
+        "tensors_s00:u86e9a4f6539e35a7",
+        "tensors_s00:ue0b4e00f39259478"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:14": {
+      "unit_ids": [
+        "speech:3389",
+        "tensors_s00:u2f73484fe38ebefd"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:16": {
+      "unit_ids": [
+        "tensors_s00:u86e9a4f6539e35a7",
+        "tensors_s00:ue0b4e00f39259478",
+        "tensors_s00:u289537ec687f5307"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:17": {
+      "unit_ids": [
+        "speech:3601",
+        "tensors_s00:u4edf91331ce13059",
+        "tensors_s00:u780df2ce48f7db62"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:18": {
+      "unit_ids": [
+        "speech:3842",
+        "tensors_s00:u86e9a4f6539e35a7",
+        "tensors_s00:ue0b4e00f39259478"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:19": {
+      "unit_ids": [
+        "tensors_s00:ue0b4e00f39259478",
+        "tensors_s00:u4edf91331ce13059",
+        "tensors_s00:u289537ec687f5307"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:20": {
+      "unit_ids": [
+        "speech:3969",
+        "tensors_s00:u2f73484fe38ebefd",
+        "tensors_s00:u780df2ce48f7db62"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:21": {
+      "unit_ids": [
+        "speech:4174",
+        "tensors_s00:u4edf91331ce13059"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:22": {
+      "unit_ids": [
+        "speech:4269",
+        "tensors_s00:u289537ec687f5307"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:24": {
+      "unit_ids": [
+        "speech:5074"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:25": {
+      "unit_ids": [
+        "tensors_s00:u86e9a4f6539e35a7",
+        "tensors_s00:ue0b4e00f39259478",
+        "tensors_s00:u289537ec687f5307"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:26": {
+      "unit_ids": [
+        "tensors_s00:u4edf91331ce13059",
+        "tensors_s00:u289537ec687f5307",
+        "tensors_s00:u86e9a4f6539e35a7"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:27": {
+      "unit_ids": [
+        "speech:5105",
+        "tensors_s00:u86e9a4f6539e35a7",
+        "tensors_s00:u289537ec687f5307"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:28": {
+      "unit_ids": [
+        "speech:5105",
+        "tensors_s00:u4edf91331ce13059",
+        "tensors_s00:u2f73484fe38ebefd"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s00",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:31": {
+      "unit_ids": [
+        "tensors_s01:u66ce7ee0a87ec59d",
+        "tensors_s01:uce5fd5f6251304bd",
+        "tensors_s01:uf274cd23bd386db1"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:32": {
+      "unit_ids": [
+        "tensors_s01:u66ce7ee0a87ec59d",
+        "tensors_s01:uce5fd5f6251304bd",
+        "tensors_s01:uea5fd5b27994dfb0"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:34": {
+      "unit_ids": [
+        "speech:3409",
+        "tensors_s01:u66ce7ee0a87ec59d",
+        "tensors_s01:u7b743cf8275d533a"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:35": {
+      "unit_ids": [
+        "speech:3415",
+        "tensors_s01:uea5fd5b27994dfb0",
+        "tensors_s01:uce5fd5f6251304bd"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:36": {
+      "unit_ids": [
+        "speech:3421",
+        "tensors_s01:u7b743cf8275d533a",
+        "tensors_s01:uce5fd5f6251304bd"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:38": {
+      "unit_ids": [
+        "tensors_s01:u66ce7ee0a87ec59d",
+        "tensors_s01:u7b743cf8275d533a",
+        "tensors_s01:uea5fd5b27994dfb0"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:39": {
+      "unit_ids": [
+        "speech:3437",
+        "tensors_s01:u66ce7ee0a87ec59d",
+        "tensors_s01:uf274cd23bd386db1"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:40": {
+      "unit_ids": [
+        "speech:3421",
+        "tensors_s01:u7b743cf8275d533a",
+        "tensors_s01:uce5fd5f6251304bd"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:42": {
+      "unit_ids": [
+        "speech:3447",
+        "tensors_s01:u66ce7ee0a87ec59d",
+        "tensors_s01:u7b743cf8275d533a"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:43": {
+      "unit_ids": [
+        "speech:3452",
+        "tensors_s01:uea5fd5b27994dfb0",
+        "tensors_s01:uf274cd23bd386db1"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:44": {
+      "unit_ids": [
+        "speech:3452",
+        "tensors_s01:u66ce7ee0a87ec59d",
+        "tensors_s01:uf274cd23bd386db1"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:45": {
+      "unit_ids": [
+        "speech:3452",
+        "tensors_s01:u66ce7ee0a87ec59d",
+        "tensors_s01:uf274cd23bd386db1"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:46": {
+      "unit_ids": [
+        "tensors_s01:u66ce7ee0a87ec59d",
+        "tensors_s01:uf274cd23bd386db1",
+        "tensors_s01:uea5fd5b27994dfb0"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:47": {
+      "unit_ids": [
+        "speech:3421",
+        "tensors_s01:u7b743cf8275d533a",
+        "tensors_s01:uce5fd5f6251304bd"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:49": {
+      "unit_ids": [
+        "tensors_s01:u66ce7ee0a87ec59d",
+        "tensors_s01:u7b743cf8275d533a",
+        "tensors_s01:uf274cd23bd386db1"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s01",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:50": {
+      "unit_ids": [
+        "speech:3452",
+        "tensors_s02:u63890e892e801e6f",
+        "tensors_s02:u15a7c96c8a4840ec"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:51": {
+      "unit_ids": [
+        "speech:3476",
+        "tensors_s02:u63890e892e801e6f",
+        "tensors_s02:u15a7c96c8a4840ec"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:52": {
+      "unit_ids": [
+        "speech:3452",
+        "tensors_s02:u15a7c96c8a4840ec",
+        "tensors_s02:u63890e892e801e6f"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:53": {
+      "unit_ids": [
+        "speech:3452",
+        "tensors_s02:u15a7c96c8a4840ec"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:54": {
+      "unit_ids": [
+        "tensors_s02:u15a7c96c8a4840ec"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:55": {
+      "unit_ids": [
+        "speech:3476",
+        "tensors_s02:u63890e892e801e6f",
+        "tensors_s02:u15a7c96c8a4840ec"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:56": {
+      "unit_ids": [
+        "speech:3481",
+        "tensors_s02:u63890e892e801e6f",
+        "tensors_s02:u15a7c96c8a4840ec"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:57": {
+      "unit_ids": [
+        "speech:3481",
+        "tensors_s02:u63890e892e801e6f",
+        "tensors_s02:u15a7c96c8a4840ec"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:58": {
+      "unit_ids": [
+        "tensors_s02:u15a7c96c8a4840ec"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:59": {
+      "unit_ids": [
+        "tensors_s02:u15a7c96c8a4840ec"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:60": {
+      "unit_ids": [
+        "speech:3421",
+        "tensors_s02:uefe9d7115b8ee6b6",
+        "tensors_s02:u49401efc8c72ea12"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:62": {
+      "unit_ids": [
+        "tensors_s02:ueba87a8fe34ef370",
+        "tensors_s02:u63890e892e801e6f",
+        "tensors_s02:uefe9d7115b8ee6b6"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:63": {
+      "unit_ids": [
+        "speech:3512",
+        "tensors_s02:u63890e892e801e6f"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:64": {
+      "unit_ids": [
+        "speech:3522",
+        "tensors_s02:u63890e892e801e6f"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:65": {
+      "unit_ids": [
+        "speech:3542",
+        "tensors_s02:u63890e892e801e6f"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s02",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:67": {
+      "unit_ids": [
+        "speech:3546",
+        "tensors_s03:uc4bb14a56842a72c",
+        "tensors_s03:u530509afbe17084c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:69": {
+      "unit_ids": [
+        "speech:3551",
+        "tensors_s03:u19195dbc14051f24",
+        "tensors_s03:uc4bb14a56842a72c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:71": {
+      "unit_ids": [
+        "tensors_s03:u4f1f30cdcdeae75a",
+        "tensors_s03:u4d6161dd5bddb242",
+        "tensors_s03:u1d550ab73a04886c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:72": {
+      "unit_ids": [
+        "speech:3556",
+        "tensors_s03:u4f1f30cdcdeae75a",
+        "tensors_s03:u19195dbc14051f24"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:74": {
+      "unit_ids": [
+        "tensors_s03:u4d6161dd5bddb242",
+        "tensors_s03:u4f1f30cdcdeae75a",
+        "tensors_s03:u1d550ab73a04886c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:75": {
+      "unit_ids": [
+        "speech:3561",
+        "tensors_s03:u4f1f30cdcdeae75a",
+        "tensors_s03:u19195dbc14051f24"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:77": {
+      "unit_ids": [
+        "tensors_s03:u4d6161dd5bddb242",
+        "tensors_s03:u1d550ab73a04886c",
+        "tensors_s03:u0a1a834b6ae7b9c4"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:78": {
+      "unit_ids": [
+        "speech:3561",
+        "tensors_s03:u0a1a834b6ae7b9c4",
+        "tensors_s03:u19195dbc14051f24"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:80": {
+      "unit_ids": [
+        "tensors_s03:u4f1f30cdcdeae75a",
+        "tensors_s03:u530509afbe17084c",
+        "tensors_s03:u1d550ab73a04886c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:81": {
+      "unit_ids": [
+        "speech:3571",
+        "tensors_s03:u19195dbc14051f24",
+        "tensors_s03:u4f1f30cdcdeae75a"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:83": {
+      "unit_ids": [
+        "tensors_s03:u530509afbe17084c",
+        "tensors_s03:u4f1f30cdcdeae75a",
+        "tensors_s03:u1d550ab73a04886c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:84": {
+      "unit_ids": [
+        "speech:3571",
+        "tensors_s03:u0a1a834b6ae7b9c4",
+        "tensors_s03:u19195dbc14051f24"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:86": {
+      "unit_ids": [
+        "speech:3576",
+        "tensors_s03:u4d6161dd5bddb242",
+        "tensors_s03:u530509afbe17084c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:87": {
+      "unit_ids": [
+        "speech:3576",
+        "tensors_s03:u4d6161dd5bddb242",
+        "tensors_s03:u19195dbc14051f24"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:88": {
+      "unit_ids": [
+        "speech:3581",
+        "tensors_s03:u4d6161dd5bddb242",
+        "tensors_s03:u19195dbc14051f24"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s03",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:91": {
+      "unit_ids": [
+        "speech:3601",
+        "tensors_s04:ucda81240235f6fbd",
+        "tensors_s04:ua81e17940912e5f2"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:92": {
+      "unit_ids": [
+        "speech:3601",
+        "tensors_s04:ucda81240235f6fbd",
+        "tensors_s04:ua81e17940912e5f2"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:94": {
+      "unit_ids": [
+        "tensors_s04:ucda81240235f6fbd",
+        "tensors_s04:u2b665760a807f830",
+        "tensors_s04:u51d5f5e1dea152a8"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:95": {
+      "unit_ids": [
+        "speech:3618",
+        "tensors_s04:ua81e17940912e5f2",
+        "tensors_s04:ucda81240235f6fbd"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:96": {
+      "unit_ids": [
+        "speech:3624",
+        "tensors_s04:ua81e17940912e5f2",
+        "tensors_s04:ua37b55ede05fee35"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:97": {
+      "unit_ids": [
+        "speech:3624",
+        "tensors_s04:ua81e17940912e5f2",
+        "tensors_s04:ucda81240235f6fbd"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:99": {
+      "unit_ids": [
+        "speech:3632",
+        "tensors_s04:ucda81240235f6fbd",
+        "tensors_s04:ua81e17940912e5f2"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:100": {
+      "unit_ids": [
+        "speech:3640",
+        "tensors_s04:ucda81240235f6fbd",
+        "tensors_s04:u2b665760a807f830"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:101": {
+      "unit_ids": [
+        "tensors_s04:ucda81240235f6fbd",
+        "tensors_s04:u2b665760a807f830",
+        "tensors_s04:u51d5f5e1dea152a8"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:102": {
+      "unit_ids": [
+        "speech:3660",
+        "tensors_s04:ua81e17940912e5f2",
+        "tensors_s04:ua37b55ede05fee35"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:104": {
+      "unit_ids": [
+        "speech:3666",
+        "tensors_s04:u2b665760a807f830",
+        "tensors_s04:ub1fedee17e8fb56c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:105": {
+      "unit_ids": [
+        "speech:3680",
+        "tensors_s04:u2b665760a807f830",
+        "tensors_s04:ub1fedee17e8fb56c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:106": {
+      "unit_ids": [
+        "tensors_s04:u2b665760a807f830",
+        "tensors_s04:ucda81240235f6fbd",
+        "tensors_s04:u51d5f5e1dea152a8"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:107": {
+      "unit_ids": [
+        "speech:3709",
+        "tensors_s04:ua81e17940912e5f2",
+        "tensors_s04:ua37b55ede05fee35"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:109": {
+      "unit_ids": [
+        "tensors_s04:ueb5ac038d1253707",
+        "tensors_s04:u2b665760a807f830",
+        "tensors_s04:ub1fedee17e8fb56c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:110": {
+      "unit_ids": [
+        "tensors_s04:ueb5ac038d1253707",
+        "tensors_s04:u2b665760a807f830",
+        "tensors_s04:ub1fedee17e8fb56c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:111": {
+      "unit_ids": [
+        "speech:3721",
+        "tensors_s04:ueb5ac038d1253707",
+        "tensors_s04:u2b665760a807f830"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:112": {
+      "unit_ids": [
+        "speech:3721",
+        "tensors_s04:ueb5ac038d1253707",
+        "tensors_s04:u2b665760a807f830"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:113": {
+      "unit_ids": [
+        "speech:3760",
+        "tensors_s04:ua81e17940912e5f2",
+        "tensors_s04:ua37b55ede05fee35"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:115": {
+      "unit_ids": [
+        "speech:3773",
+        "tensors_s04:u51d5f5e1dea152a8",
+        "tensors_s04:ub1fedee17e8fb56c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:116": {
+      "unit_ids": [
+        "speech:3806",
+        "tensors_s04:u51d5f5e1dea152a8",
+        "tensors_s04:ub1fedee17e8fb56c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:117": {
+      "unit_ids": [
+        "speech:3806",
+        "tensors_s04:u51d5f5e1dea152a8",
+        "tensors_s04:ub1fedee17e8fb56c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:118": {
+      "unit_ids": [
+        "speech:3806",
+        "tensors_s04:u51d5f5e1dea152a8",
+        "tensors_s04:ua81e17940912e5f2"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:120": {
+      "unit_ids": [
+        "speech:3806",
+        "tensors_s04:u51d5f5e1dea152a8",
+        "tensors_s04:ub1fedee17e8fb56c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:121": {
+      "unit_ids": [
+        "tensors_s04:u51d5f5e1dea152a8",
+        "tensors_s04:ub1fedee17e8fb56c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:122": {
+      "unit_ids": [
+        "speech:3842",
+        "tensors_s04:ucda81240235f6fbd",
+        "tensors_s04:u51d5f5e1dea152a8"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s04",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:125": {
+      "unit_ids": [
+        "speech:3851",
+        "tensors_s05:u8c9ffa1bcf023bd6",
+        "tensors_s05:ub025236352d8d46b"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s05",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:126": {
+      "unit_ids": [
+        "speech:3854",
+        "tensors_s05:ub025236352d8d46b",
+        "tensors_s05:u0367c68d6dd2961b"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s05",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:127": {
+      "unit_ids": [
+        "speech:3561",
+        "tensors_s05:ub025236352d8d46b",
+        "tensors_s05:u8c9ffa1bcf023bd6"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s05",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:129": {
+      "unit_ids": [
+        "tensors_s05:u8c9ffa1bcf023bd6",
+        "tensors_s05:ub025236352d8d46b",
+        "tensors_s05:u0367c68d6dd2961b"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s05",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:130": {
+      "unit_ids": [
+        "speech:3880",
+        "tensors_s05:u8c9ffa1bcf023bd6",
+        "tensors_s05:ub025236352d8d46b"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s05",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:132": {
+      "unit_ids": [
+        "tensors_s05:u4b13ceefeb1e4bf1",
+        "tensors_s05:u0367c68d6dd2961b"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s05",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:133": {
+      "unit_ids": [
+        "speech:3890",
+        "tensors_s05:u8c9ffa1bcf023bd6",
+        "tensors_s05:ub025236352d8d46b"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s05",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:135": {
+      "unit_ids": [
+        "tensors_s05:u8c9ffa1bcf023bd6",
+        "tensors_s05:u40c86348b44b6487",
+        "tensors_s05:u0367c68d6dd2961b"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s05",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:136": {
+      "unit_ids": [
+        "speech:3890",
+        "tensors_s05:u8c9ffa1bcf023bd6",
+        "tensors_s05:ub025236352d8d46b"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s05",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:138": {
+      "unit_ids": [
+        "tensors_s05:u8c9ffa1bcf023bd6",
+        "tensors_s05:u8de9bb981d8cdf22",
+        "tensors_s05:ub025236352d8d46b"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s05",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:139": {
+      "unit_ids": [
+        "tensors_s05:u0367c68d6dd2961b",
+        "tensors_s05:u8de9bb981d8cdf22",
+        "tensors_s05:ub025236352d8d46b"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s05",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:140": {
+      "unit_ids": [
+        "speech:3911",
+        "tensors_s05:u0367c68d6dd2961b",
+        "tensors_s05:u8de9bb981d8cdf22"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s05",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:141": {
+      "unit_ids": [
+        "speech:3911",
+        "tensors_s05:u8c9ffa1bcf023bd6",
+        "tensors_s05:ub025236352d8d46b"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s05",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:142": {
+      "unit_ids": [
+        "speech:3917",
+        "tensors_s05:u0367c68d6dd2961b",
+        "tensors_s05:u8c9ffa1bcf023bd6"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s05",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:145": {
+      "unit_ids": [
+        "speech:3939",
+        "tensors_s06:ua556c4dddd669792",
+        "tensors_s06:u6f7a8ba5a0663fe0"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:146": {
+      "unit_ids": [
+        "speech:3948",
+        "tensors_s06:u6f7a8ba5a0663fe0",
+        "tensors_s06:ua556c4dddd669792"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:147": {
+      "unit_ids": [
+        "tensors_s06:ua556c4dddd669792",
+        "tensors_s06:u6f7a8ba5a0663fe0",
+        "tensors_s06:u5b8cb994523cabb0"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:149": {
+      "unit_ids": [
+        "tensors_s06:u192978844401b214",
+        "tensors_s06:ua556c4dddd669792",
+        "tensors_s06:u6f7a8ba5a0663fe0"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:150": {
+      "unit_ids": [
+        "tensors_s06:u192978844401b214",
+        "tensors_s06:ua556c4dddd669792",
+        "tensors_s06:u6f7a8ba5a0663fe0"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:151": {
+      "unit_ids": [
+        "tensors_s06:u192978844401b214",
+        "tensors_s06:ua556c4dddd669792",
+        "tensors_s06:u6f7a8ba5a0663fe0"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:153": {
+      "unit_ids": [
+        "tensors_s06:ua556c4dddd669792",
+        "tensors_s06:u6f7a8ba5a0663fe0"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:154": {
+      "unit_ids": [
+        "tensors_s06:ua556c4dddd669792",
+        "tensors_s06:u6f7a8ba5a0663fe0"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:155": {
+      "unit_ids": [
+        "tensors_s06:ua556c4dddd669792",
+        "tensors_s06:u6f7a8ba5a0663fe0"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:157": {
+      "unit_ids": [
+        "tensors_s06:u192978844401b214",
+        "tensors_s06:u6f7a8ba5a0663fe0",
+        "tensors_s06:ua556c4dddd669792"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:158": {
+      "unit_ids": [
+        "speech:3969",
+        "tensors_s06:u192978844401b214"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:159": {
+      "unit_ids": [
+        "speech:3969",
+        "tensors_s06:u192978844401b214"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:162": {
+      "unit_ids": [
+        "speech:3979",
+        "tensors_s06:u5f391685b6918d3d",
+        "tensors_s06:u5b8cb994523cabb0"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:163": {
+      "unit_ids": [
+        "speech:3979",
+        "tensors_s06:u5f391685b6918d3d",
+        "tensors_s06:u5b8cb994523cabb0"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:164": {
+      "unit_ids": [
+        "speech:3992",
+        "tensors_s06:u192978844401b214",
+        "tensors_s06:u5f391685b6918d3d"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:165": {
+      "unit_ids": [
+        "speech:4000",
+        "tensors_s06:u192978844401b214",
+        "tensors_s06:u5f391685b6918d3d"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:166": {
+      "unit_ids": [
+        "tensors_s06:u5f391685b6918d3d",
+        "tensors_s06:u5b8cb994523cabb0",
+        "tensors_s06:u6354f640826b8beb"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:167": {
+      "unit_ids": [
+        "speech:4025",
+        "tensors_s06:u5b8cb994523cabb0",
+        "tensors_s06:u5f391685b6918d3d"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:169": {
+      "unit_ids": [
+        "tensors_s06:u6354f640826b8beb",
+        "tensors_s06:u5b8cb994523cabb0",
+        "tensors_s06:u5f391685b6918d3d"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:170": {
+      "unit_ids": [
+        "speech:4077",
+        "tensors_s06:u192978844401b214",
+        "tensors_s06:u6354f640826b8beb"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:171": {
+      "unit_ids": [
+        "speech:4000",
+        "tensors_s06:u192978844401b214",
+        "tensors_s06:u5f391685b6918d3d"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:172": {
+      "unit_ids": [
+        "tensors_s06:u5f391685b6918d3d",
+        "tensors_s06:u5b8cb994523cabb0",
+        "tensors_s06:u6354f640826b8beb"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:173": {
+      "unit_ids": [
+        "speech:4092",
+        "tensors_s06:u5b8cb994523cabb0",
+        "tensors_s06:u6354f640826b8beb"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:174": {
+      "unit_ids": [
+        "speech:4097",
+        "tensors_s06:u6354f640826b8beb",
+        "tensors_s06:u5f391685b6918d3d"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:175": {
+      "unit_ids": [
+        "speech:4145",
+        "tensors_s06:u6354f640826b8beb",
+        "tensors_s06:u5b8cb994523cabb0"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s06",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:178": {
+      "unit_ids": [
+        "speech:4180"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:179": {
+      "unit_ids": [
+        "speech:4202",
+        "tensors_s07:uef8553fe02596c10"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:180": {
+      "unit_ids": [
+        "speech:4202",
+        "tensors_s07:u1faa1527216f0ab5",
+        "tensors_s07:u1128f81863703a1b"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:181": {
+      "unit_ids": [
+        "speech:4210"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:182": {
+      "unit_ids": [
+        "speech:4210"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:183": {
+      "unit_ids": [
+        "speech:4210"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:185": {
+      "unit_ids": [
+        "speech:4216",
+        "tensors_s07:uef8553fe02596c10",
+        "tensors_s07:u1ef4d8f95780ccdb"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:186": {
+      "unit_ids": [
+        "speech:4216",
+        "tensors_s07:ud7a2408bcde11cdf",
+        "tensors_s07:ubf131ca4d8c6e331"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:187": {
+      "unit_ids": [
+        "tensors_s07:ud7a2408bcde11cdf",
+        "tensors_s07:ubf131ca4d8c6e331"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:188": {
+      "unit_ids": [
+        "tensors_s07:ud7a2408bcde11cdf",
+        "tensors_s07:ubf131ca4d8c6e331"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:189": {
+      "unit_ids": [
+        "tensors_s07:ud7a2408bcde11cdf",
+        "tensors_s07:ubf131ca4d8c6e331"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:190": {
+      "unit_ids": [
+        "tensors_s07:ud7a2408bcde11cdf",
+        "tensors_s07:ubf131ca4d8c6e331"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:191": {
+      "unit_ids": [
+        "tensors_s07:ud7a2408bcde11cdf",
+        "tensors_s07:ubf131ca4d8c6e331"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:192": {
+      "unit_ids": [
+        "tensors_s07:ud7a2408bcde11cdf",
+        "tensors_s07:ubf131ca4d8c6e331"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:193": {
+      "unit_ids": [
+        "speech:4216",
+        "tensors_s07:ud7a2408bcde11cdf",
+        "tensors_s07:uef8553fe02596c10"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:195": {
+      "unit_ids": [
+        "speech:4231",
+        "tensors_s07:uef8553fe02596c10"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:196": {
+      "unit_ids": [
+        "speech:4236"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:198": {
+      "unit_ids": [
+        "tensors_s07:uef8553fe02596c10"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:199": {
+      "unit_ids": [
+        "speech:4241",
+        "tensors_s07:uef8553fe02596c10"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:201": {
+      "unit_ids": [
+        "speech:4257",
+        "tensors_s07:ubf131ca4d8c6e331",
+        "tensors_s07:uef8553fe02596c10"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s07",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:203": {
+      "unit_ids": [
+        "speech:4274",
+        "tensors_s08:u3be5c66fdf70f1de",
+        "tensors_s08:u8a87243c14a7f59c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s08",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:204": {
+      "unit_ids": [
+        "speech:4278",
+        "tensors_s08:u3be5c66fdf70f1de",
+        "tensors_s08:u8a87243c14a7f59c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s08",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:206": {
+      "unit_ids": [
+        "tensors_s08:u5f7d226a372726c9",
+        "tensors_s08:u8a87243c14a7f59c",
+        "tensors_s08:u5056756105efe33e"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s08",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:207": {
+      "unit_ids": [
+        "tensors_s08:u8a87243c14a7f59c",
+        "tensors_s08:u3be5c66fdf70f1de",
+        "tensors_s08:u5f7d226a372726c9"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s08",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:208": {
+      "unit_ids": [
+        "tensors_s08:u3be5c66fdf70f1de",
+        "tensors_s08:u5f7d226a372726c9",
+        "tensors_s08:u5056756105efe33e"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s08",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:210": {
+      "unit_ids": [
+        "tensors_s08:u3be5c66fdf70f1de",
+        "tensors_s08:u8a87243c14a7f59c",
+        "tensors_s08:u5f7d226a372726c9"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s08",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:211": {
+      "unit_ids": [
+        "speech:4788",
+        "tensors_s08:u27f443ad4a68e0c3",
+        "tensors_s08:u3be5c66fdf70f1de"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s08",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:212": {
+      "unit_ids": [
+        "speech:4891",
+        "tensors_s08:u3be5c66fdf70f1de",
+        "tensors_s08:u8a87243c14a7f59c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s08",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:215": {
+      "unit_ids": [
+        "speech:4300",
+        "tensors_s08:u3be5c66fdf70f1de",
+        "tensors_s08:u5f7d226a372726c9"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s08",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:216": {
+      "unit_ids": [
+        "speech:4305",
+        "tensors_s08:u8a87243c14a7f59c",
+        "tensors_s08:u5056756105efe33e"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s08",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:217": {
+      "unit_ids": [
+        "speech:4313",
+        "tensors_s08:u5056756105efe33e",
+        "tensors_s08:u5f7d226a372726c9"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s08",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:218": {
+      "unit_ids": [
+        "speech:4332",
+        "tensors_s08:u8a87243c14a7f59c",
+        "tensors_s08:u5f7d226a372726c9"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s08",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:219": {
+      "unit_ids": [
+        "speech:4357",
+        "tensors_s08:u8a87243c14a7f59c",
+        "tensors_s08:u5f7d226a372726c9"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s08",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:220": {
+      "unit_ids": [
+        "speech:4394",
+        "tensors_s08:u3be5c66fdf70f1de",
+        "tensors_s08:u8a87243c14a7f59c"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s08",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:223": {
+      "unit_ids": [
+        "tensors_s09:u42ff0cec871239ba",
+        "tensors_s09:ueee6f9cf94912c43",
+        "tensors_s09:ub6d7fec0c0dcf2a7"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:224": {
+      "unit_ids": [
+        "tensors_s09:u42ff0cec871239ba",
+        "tensors_s09:ueee6f9cf94912c43",
+        "tensors_s09:ua0d633340ee6da07"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:226": {
+      "unit_ids": [
+        "speech:4422",
+        "tensors_s09:u42ff0cec871239ba",
+        "tensors_s09:ueee6f9cf94912c43"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:227": {
+      "unit_ids": [
+        "speech:4426",
+        "tensors_s09:u42ff0cec871239ba",
+        "tensors_s09:ueee6f9cf94912c43"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:229": {
+      "unit_ids": [
+        "tensors_s09:u42ff0cec871239ba",
+        "tensors_s09:ub6d7fec0c0dcf2a7",
+        "tensors_s09:ueee6f9cf94912c43"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:230": {
+      "unit_ids": [
+        "speech:4426",
+        "tensors_s09:u42ff0cec871239ba",
+        "tensors_s09:ueee6f9cf94912c43"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:232": {
+      "unit_ids": [
+        "tensors_s09:u42ff0cec871239ba",
+        "tensors_s09:ueee6f9cf94912c43"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:233": {
+      "unit_ids": [
+        "speech:4432",
+        "tensors_s09:u42ff0cec871239ba",
+        "tensors_s09:ueee6f9cf94912c43"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:235": {
+      "unit_ids": [
+        "speech:4534",
+        "tensors_s09:ub6d7fec0c0dcf2a7",
+        "tensors_s09:ueee6f9cf94912c43"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:237": {
+      "unit_ids": [
+        "speech:4555",
+        "tensors_s09:ub6d7fec0c0dcf2a7",
+        "tensors_s09:u5582948330978e1f"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:238": {
+      "unit_ids": [
+        "speech:4585",
+        "tensors_s09:ub6d7fec0c0dcf2a7",
+        "tensors_s09:u5582948330978e1f"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:240": {
+      "unit_ids": [
+        "tensors_s09:u42ff0cec871239ba",
+        "tensors_s09:ueee6f9cf94912c43"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:241": {
+      "unit_ids": [
+        "speech:4637",
+        "tensors_s09:ub6d7fec0c0dcf2a7",
+        "tensors_s09:u5582948330978e1f"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:243": {
+      "unit_ids": [
+        "tensors_s09:u42ff0cec871239ba"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:244": {
+      "unit_ids": [
+        "speech:4675",
+        "tensors_s09:ub6d7fec0c0dcf2a7",
+        "tensors_s09:u5582948330978e1f"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:245": {
+      "unit_ids": [
+        "speech:4696",
+        "tensors_s09:udb3f6080e350a9e1",
+        "tensors_s09:ub6d7fec0c0dcf2a7"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:247": {
+      "unit_ids": [
+        "speech:4756",
+        "tensors_s09:u5582948330978e1f",
+        "tensors_s09:ub6d7fec0c0dcf2a7"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:248": {
+      "unit_ids": [
+        "speech:4788",
+        "tensors_s09:ucc593e8d57baf35e",
+        "tensors_s09:ub6d7fec0c0dcf2a7"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:251": {
+      "unit_ids": [
+        "speech:4788",
+        "tensors_s09:ucc593e8d57baf35e"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:252": {
+      "unit_ids": [
+        "speech:4792",
+        "tensors_s09:ucc593e8d57baf35e",
+        "tensors_s09:udb3f6080e350a9e1"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:253": {
+      "unit_ids": [
+        "speech:4842",
+        "tensors_s09:ucc593e8d57baf35e",
+        "tensors_s09:u5582948330978e1f"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:255": {
+      "unit_ids": [
+        "tensors_s09:ucc593e8d57baf35e"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:256": {
+      "unit_ids": [
+        "speech:4850",
+        "tensors_s09:ucc593e8d57baf35e"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:258": {
+      "unit_ids": [
+        "tensors_s09:ucc593e8d57baf35e"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:259": {
+      "unit_ids": [
+        "speech:4877",
+        "tensors_s09:ucc593e8d57baf35e"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s09",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:262": {
+      "unit_ids": [
+        "speech:4907",
+        "tensors_s10:u49d405b6f0634a78",
+        "tensors_s10:uf08421b20272a069"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s10",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:263": {
+      "unit_ids": [
+        "speech:4918",
+        "tensors_s10:u49d405b6f0634a78",
+        "tensors_s10:uf08421b20272a069"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s10",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:264": {
+      "unit_ids": [
+        "speech:4931",
+        "tensors_s10:u49d405b6f0634a78",
+        "tensors_s10:uf08421b20272a069"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s10",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:266": {
+      "unit_ids": [
+        "speech:4940",
+        "tensors_s10:u49d405b6f0634a78",
+        "tensors_s10:uf08421b20272a069"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s10",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:267": {
+      "unit_ids": [
+        "speech:4940",
+        "tensors_s10:u49d405b6f0634a78",
+        "tensors_s10:u622d5f1d596cda00"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s10",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:268": {
+      "unit_ids": [
+        "speech:4945",
+        "tensors_s10:u622d5f1d596cda00",
+        "tensors_s10:u49d405b6f0634a78"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s10",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:270": {
+      "unit_ids": [
+        "speech:4994",
+        "tensors_s10:u622d5f1d596cda00",
+        "tensors_s10:u49d405b6f0634a78"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s10",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:271": {
+      "unit_ids": [
+        "speech:5019",
+        "tensors_s10:u622d5f1d596cda00",
+        "tensors_s10:u49d405b6f0634a78"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s10",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:273": {
+      "unit_ids": [
+        "speech:5026",
+        "tensors_s10:uf08421b20272a069",
+        "tensors_s10:u622d5f1d596cda00"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s10",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:274": {
+      "unit_ids": [
+        "speech:5045",
+        "tensors_s10:u622d5f1d596cda00",
+        "tensors_s10:u49d405b6f0634a78"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s10",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:276": {
+      "unit_ids": [
+        "speech:5051",
+        "tensors_s10:u622d5f1d596cda00",
+        "tensors_s10:ufed0033ca9f0c65d"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s10",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:277": {
+      "unit_ids": [
+        "speech:5065",
+        "tensors_s10:u622d5f1d596cda00",
+        "tensors_s10:ufed0033ca9f0c65d"
+      ],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s10",
+      "low_lexical_relevance": false
+    },
+    "tensors.py:280": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s10",
+      "low_lexical_relevance": true
+    },
+    "tensors.py:281": {
+      "unit_ids": [],
+      "binding_origin": "targeted_v3",
+      "teaching_topic": "tensors_s10",
+      "low_lexical_relevance": true
+    }
+  }
+}
