@@ -223,7 +223,7 @@ class SpeechTests(unittest.TestCase):
     def test_a_lines_speech_runs_from_its_timestamp_to_the_next_lines(self):
         prepared, contexts = speech_lecture()
         segs = {s['keys'][0]: s['caption_ids'] for s in speech_segments(prepared, contexts)}
-        self.assertEqual(segs['b.py:10'], ['c2', 'c3'])          # 104 s until line 11 starts at 114 s
+        self.assertEqual(segs['b.py:10'], ['c2', 'c3', 'c4'])    # 104 s to line 11's 114 s, plus 10 s of slack
         self.assertEqual(segs['b.py:11'], ['c4'])                # at least 12 s, not into the next line's 300 s
         self.assertNotIn('b.py:12', segs)                        # "Okay." is not speech worth a note
 
@@ -245,7 +245,7 @@ class SpeechTests(unittest.TestCase):
         self.assertEqual(got['units'][0]['text'], 'How can it cope with missing values? Unobserved variables are simply '
                          'marginalized out, so missing values need no special handling.')
         self.assertEqual(got['evidence']['L:c3']['caption_ids'], ['c3'])
-        self.assertEqual([s['id'] for s in runner.calls[0]['speech']], ['L:c2', 'L:c3'])
+        self.assertEqual([s['id'] for s in runner.calls[0]['speech']], ['L:c2', 'L:c3', 'L:c4'])
         # binding: the speech note goes first on its line, and only there
         notes = {'units': [dict(UNITS[0])], 'lines': {k: {'unit_ids': ['t0:copy'], 'teaching_topic': 't0'} for k in contexts}}
         evidence = {**EVIDENCE, **got['evidence']}

@@ -56,6 +56,7 @@ NEAR_BONUS = 0.1        # the note cites the line's moment in the lecture or a s
 RESTATES = 0.5          # fresh=True: skip a note on a line when this share of its words is already on the line
 SMALL_CODE_RANGE = 15
 SEGMENT_MIN, SEGMENT_MAX = 12, 75   # speech that belongs to a line: its timestamp to the next line's (min 12 s if that is under 6 s, max 75 s)
+SEGMENT_SLACK = 10                  # ...plus this much past the next line's timestamp: alignment is often a few seconds early
 SPEECH_WORDS = 40                   # a speech note's answer length limit (plus a question of at most 15 words)     # (a whole generation section is longer, so citing it is not "near")
 
 
@@ -131,9 +132,8 @@ def speech_segments(prepared, contexts):
     anchors = sorted(groups)
     segments = []
     for n, a in enumerate(anchors):
-        end = min(anchors[n + 1] if n + 1 < len(anchors) else a + SEGMENT_MAX, a + SEGMENT_MAX)
-        if end - a < 6:   # the next line came up within seconds: take a little speech anyway
-            end = a + SEGMENT_MIN
+        end = min(anchors[n + 1] + SEGMENT_SLACK if n + 1 < len(anchors) else a + SEGMENT_MAX, a + SEGMENT_MAX)
+        end = max(end, a + SEGMENT_MIN)
         ids = order[bisect.bisect_left(starts, a - 2):bisect.bisect_left(starts, end)]
         if sum(len(captions[c]['text'].split()) for c in ids) >= 8:
             keys = sorted(groups[a], key=lambda k: int(k.rsplit(':', 1)[1]))
@@ -143,6 +143,42 @@ def speech_segments(prepared, contexts):
 
 def _clock(t):
     return f'{int(t) // 60}:{int(t) % 60:02d}'
+
+
+def speech_request(seg, contexts, keys_sorted, position, captions):
+    """(ids, payload, check) for one speech segment: what the writer is given and how its answer is checked."""
+    ids = ['L:' + c for c in seg['caption_ids']]
+    displays = [contexts[k].get('display') or contexts[k].get('code', '') for k in seg['keys']]
+    first, last = position[seg['keys'][0]], position[seg['keys'][-1]]
+    payload = {'line': displays[:4],
+               'previous_line': contexts[keys_sorted[first - 1]].get('display', '') if first else '',
+               'next_line': contexts[keys_sorted[last + 1]].get('display', '') if last + 1 < len(keys_sorted) else '',
+               'speech': [{'id': 'L:' + c, 't': _clock(captions[c]['start']), 'text': captions[c]['text']}
+                          for c in seg['caption_ids']]}
+
+    def check(value, ids=ids, displays=displays):
+        question, answer = value.get('question'), value.get('answer')
+        if not isinstance(question, str) or not isinstance(answer, str):
+            raise ValueError('Return {"label": ..., "question": ..., "answer": ..., "sources": [...]}')
+        question, answer = question.strip(), answer.strip()
+        if not answer:
+            return None
+        if not question.endswith('?') or len(question.split()) > 18:
+            raise ValueError('question: one student question, at most 15 words, ending with "?"')
+        if len(answer.split()) > SPEECH_WORDS:
+            raise ValueError(f'answer: at most {SPEECH_WORDS} words')
+        if value.get('label') not in SPEECH_LABELS:
+            raise ValueError('label must be one of ' + ', '.join(sorted(SPEECH_LABELS)))
+        sources = value.get('sources')
+        if not isinstance(sources, list) or not sources or any(x not in ids for x in sources):
+            raise ValueError('Cite one or more of the supplied speech ids')
+        if re.match(r'(?i)\s*(the )?(lecturer|lecture|professor|instructor|speaker)\b', answer):
+            raise ValueError('State the answer directly, without "The lecturer..."')
+        if restates(' '.join(displays), answer) >= RESTATES:
+            raise ValueError('The answer repeats the line; give what the lecturer adds')
+        return {'label': value['label'], 'text': question + ' ' + answer,
+                'sources': list(dict.fromkeys(sources))[:8]}
+    return ids, payload, check
 
 
 def speech_notes(runner, prepared, contexts, out, deadline=None):
@@ -166,37 +202,7 @@ def speech_notes(runner, prepared, contexts, out, deadline=None):
                 except TimeoutError:
                     report['skipped_deadline'] += 1
                     continue
-            ids = ['L:' + c for c in seg['caption_ids']]
-            displays = [contexts[k].get('display') or contexts[k].get('code', '') for k in seg['keys']]
-            first, last = position[seg['keys'][0]], position[seg['keys'][-1]]
-            payload = {'line': displays[:4],
-                       'previous_line': contexts[keys_sorted[first - 1]].get('display', '') if first else '',
-                       'next_line': contexts[keys_sorted[last + 1]].get('display', '') if last + 1 < len(keys_sorted) else '',
-                       'speech': [{'id': 'L:' + c, 't': _clock(captions[c]['start']), 'text': captions[c]['text']}
-                                  for c in seg['caption_ids']]}
-
-            def check(value, ids=ids, displays=displays):
-                question, answer = value.get('question'), value.get('answer')
-                if not isinstance(question, str) or not isinstance(answer, str):
-                    raise ValueError('Return {"label": ..., "question": ..., "answer": ..., "sources": [...]}')
-                question, answer = question.strip(), answer.strip()
-                if not answer:
-                    return None
-                if not question.endswith('?') or len(question.split()) > 18:
-                    raise ValueError('question: one student question, at most 15 words, ending with "?"')
-                if len(answer.split()) > SPEECH_WORDS:
-                    raise ValueError(f'answer: at most {SPEECH_WORDS} words')
-                if value.get('label') not in SPEECH_LABELS:
-                    raise ValueError('label must be one of ' + ', '.join(sorted(SPEECH_LABELS)))
-                sources = value.get('sources')
-                if not isinstance(sources, list) or not sources or any(x not in ids for x in sources):
-                    raise ValueError('Cite one or more of the supplied speech ids')
-                if re.match(r'(?i)\s*(the )?(lecturer|lecture|professor|instructor|speaker)\b', answer):
-                    raise ValueError('State the answer directly, without "The lecturer..."')
-                if restates(' '.join(displays), answer) >= RESTATES:
-                    raise ValueError('The answer repeats the line; give what the lecturer adds')
-                return {'label': value['label'], 'text': question + ' ' + answer,
-                        'sources': list(dict.fromkeys(sources))[:8]}
+            ids, payload, check = speech_request(seg, contexts, keys_sorted, position, captions)
             try:
                 saved[tag] = checked_completion(runner, SPEECH_TASK, payload, 220, check)
             except ValueError:
