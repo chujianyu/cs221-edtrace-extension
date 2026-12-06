@@ -11,4 +11,6 @@ jobs:
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1' }}
-        run: curl -s "$LLM_BASE_URL/models" -H "Authorization: Bearer $LLM_API_KEY" | python3 -c "import json,sys; print('\n'.join(m['id'] for m in json.load(sys.stdin)['data']))"
+        run: |
+          curl -s "$LLM_BASE_URL/models" -H "Authorization: Bearer $LLM_API_KEY" > models.json
+          python3 -c "import json; print(chr(10).join(m['id'] for m in json.load(open('models.json'))['data']))"
