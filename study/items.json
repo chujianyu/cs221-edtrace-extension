@@ -1,0 +1,8875 @@
+[
+{
+"id": "bayes:2667",
+"lecture": "bayes",
+"keys": [
+"bayes.py:262"
+],
+"line": [
+"Key idea: **explaining away**"
+],
+"before": [
+"- $P(B = 1) = 0.05$",
+"- $P(B = 1 \\mid A = 1) = 0.5128$",
+"- $P(B = 1 \\mid A = 1, E = 1) = 0.05$",
+"Intuition: why did the alarm sound?  The earthquake explains away the alarm."
+],
+"after": [
+"graph(draw_alarm_net())",
+"- Suppose you have two causes ($B, E$) positively influencing an effect ($A$).",
+"- Condition on the effect ($A = 1$).",
+"- Further conditioning on one cause ($E = 1$) reduces the probability of the other cause ($B = 1$)."
+],
+"captions": [
+{
+"id": "c0347",
+"text": "So the observation here is that you get exactly 0.05 back."
+},
+{
+"id": "c0348",
+"text": "And in general this doesn't happen. And later we'll see some examples where it doesn't get exactly."
+},
+{
+"id": "c0349",
+"text": "There's more interesting examples."
+},
+{
+"id": "c0350",
+"text": "So this is the first year where everyone kind of gets the right answer, because usually what happens is people get tripped up by, oh."
+},
+{
+"id": "c0351",
+"text": "Earthquake and burglary are independent, so if they're independent, why should observing earthquake have anything to do with the burglary?"
+},
+{
+"id": "c0352",
+"text": "No one thought about that. I guess, okay, I'll have to be a little bit trickier next year."
+},
+{
+"id": "c0353",
+"text": "Um, and the the maybe the quick answer to that is that the two are independent, but when you observe a condition on a,"
+},
+{
+"id": "c0354",
+"text": "these are no longer independent and therefore changing one can affect the other."
+},
+{
+"id": "c0355",
+"text": "And next time I'll say a bit more about this. But you know, just keep that in mind."
+},
+{
+"id": "c0356",
+"text": "So there is this very fascinating, um, Idea in Bayesian networks called Explaining away and which we already saw."
+},
+{
+"id": "c0357",
+"text": "But just to say it more explicitly."
+},
+{
+"id": "c0358",
+"text": "Suppose you have two causes, um, let's say b and E positively influencing an effect in this case A, and what happens when you condition on the effect?"
+},
+{
+"id": "c0359",
+"text": "Further conditioning on one of the causes reduces the probability of the other cause."
+},
+{
+"id": "c0360",
+"text": "Okay. So in symbols basically this is saying conditioning on one of the other positive causes is gives you a"
+},
+{
+"id": "c0361",
+"text": "probability of the other cause that is smaller than the original probability of the cause given the effect."
+},
+{
+"id": "c0362",
+"text": "Okay. So important this happens even if the causes are independent."
+},
+{
+"id": "c0363",
+"text": "So this is supposed to be mind blowing. But you know maybe you guys are thinking too intuitively here."
+},
+{
+"id": "c0364",
+"text": "Okay, so, um, a bit of reminder about notation here."
+},
+{
+"id": "c0365",
+"text": "Um, so here I'm using lowercase letters to denote particular values and uppercase letters to denote random variables."
+}
+],
+"words": {
+"c0347": 11,
+"c0348": 17,
+"c0349": 4,
+"c0350": 25,
+"c0351": 20,
+"c0352": 18,
+"c0353": 24,
+"c0354": 13,
+"c0355": 18,
+"c0356": 19,
+"c0357": 7,
+"c0358": 28,
+"c0359": 14,
+"c0360": 20,
+"c0361": 18,
+"c0362": 11,
+"c0363": 19,
+"c0364": 10,
+"c0365": 18
+},
+"windows": {
+"cut+0s": [
+"c0353",
+"c0354",
+"c0355",
+"c0356",
+"c0357"
+],
+"cut+5s": [
+"c0353",
+"c0354",
+"c0355",
+"c0356",
+"c0357",
+"c0358"
+],
+"cut+10s": [
+"c0353",
+"c0354",
+"c0355",
+"c0356",
+"c0357",
+"c0358"
+],
+"cut+20s": [
+"c0353",
+"c0354",
+"c0355",
+"c0356",
+"c0357",
+"c0358",
+"c0359"
+],
+"p>=0.5": [
+"c0353",
+"c0354",
+"c0355",
+"c0356"
+],
+"cut+0s or p>=0.5": [
+"c0353",
+"c0354",
+"c0355",
+"c0356",
+"c0357"
+],
+"p>=0.3": [
+"c0352",
+"c0353",
+"c0354",
+"c0355",
+"c0356"
+],
+"cut+0s or p>=0.3": [
+"c0352",
+"c0353",
+"c0354",
+"c0355",
+"c0356",
+"c0357"
+],
+"p>=0.2": [
+"c0350",
+"c0351",
+"c0352",
+"c0353",
+"c0354",
+"c0355",
+"c0356",
+"c0357"
+],
+"cut+0s or p>=0.2": [
+"c0350",
+"c0351",
+"c0352",
+"c0353",
+"c0354",
+"c0355",
+"c0356",
+"c0357"
+],
+"p>=0.1": [
+"c0347",
+"c0348",
+"c0349",
+"c0350",
+"c0351",
+"c0352",
+"c0353",
+"c0354",
+"c0355",
+"c0356",
+"c0357"
+],
+"cut+0s or p>=0.1": [
+"c0347",
+"c0348",
+"c0349",
+"c0350",
+"c0351",
+"c0352",
+"c0353",
+"c0354",
+"c0355",
+"c0356",
+"c0357"
+],
+"p>=0.05": [
+"c0347",
+"c0348",
+"c0349",
+"c0350",
+"c0351",
+"c0352",
+"c0353",
+"c0354",
+"c0355",
+"c0356",
+"c0357"
+],
+"cut+0s or p>=0.05": [
+"c0347",
+"c0348",
+"c0349",
+"c0350",
+"c0351",
+"c0352",
+"c0353",
+"c0354",
+"c0355",
+"c0356",
+"c0357"
+]
+},
+"p": {
+"c0347": 0.1496,
+"c0348": 0.1743,
+"c0349": 0.1975,
+"c0350": 0.2194,
+"c0351": 0.2399,
+"c0352": 0.4114,
+"c0353": 0.5725,
+"c0354": 0.7239,
+"c0355": 0.8662,
+"c0356": 0.9998,
+"c0357": 0.2836,
+"c0358": 0,
+"c0359": 0,
+"c0360": 0,
+"c0361": 0,
+"c0362": 0,
+"c0363": 0,
+"c0364": 0,
+"c0365": 0
+}
+},
+{
+"id": "bayes:4234",
+"lecture": "bayes",
+"keys": [
+"bayes.py:462"
+],
+"line": [
+"Generalize the evidence and the query to arbitrary functions of the sample assignment."
+],
+"before": [
+"Algorithm (rejection sampling) 🚫:",
+"- Draw a ton of samples",
+"- Select the samples that match the evidence",
+"- Record the query"
+],
+"after": [
+"query = lambda sample: sample[\"B\"]          # Interested in B",
+"evidence = lambda sample: sample[\"A\"] == 1  # Evidence: A = 1",
+"set_random_seed(4)",
+"result = rejection_sampling(alarm, query, evidence, num_samples=10)  # @inspect result"
+],
+"captions": [
+{
+"id": "c0559",
+"text": "So this is a probabilistic program. And now how do we do probabilistic inference okay."
+},
+{
+"id": "c0560",
+"text": "So there's a natural way to do this. And it's called rejection sampling."
+},
+{
+"id": "c0561",
+"text": "So here is how it goes I'm going to draw a lot of samples from the just call the program."
+},
+{
+"id": "c0562",
+"text": "A lot of times I'm going to choose the ones that match the evidence."
+},
+{
+"id": "c0563",
+"text": "And I'm going to just record the query and look at the histogram over query, um, values and that's it."
+},
+{
+"id": "c0564",
+"text": "Okay. So this is actually going to be very simple."
+},
+{
+"id": "c0565",
+"text": "Um, so first I'm going to generalize the idea of evidence and queries to arbitrary functions of the assignment."
+},
+{
+"id": "c0566",
+"text": "So query is going to be a function that takes a sample a full assignment and returns the thing I care about."
+},
+{
+"id": "c0567",
+"text": "So sample B is going to take a sample and return one here and zero here."
+},
+{
+"id": "c0568",
+"text": "Okay. And then evidence is a function that takes a sample and then returns whether to it satisfies the evidence or not."
+},
+{
+"id": "c0569",
+"text": "So here the evidence is alarm goes off. So given a sample I'm going to check whether A is one."
+},
+{
+"id": "c0570",
+"text": "Okay. So in this case it would reject this one."
+},
+{
+"id": "c0571",
+"text": "But keep this sample. Okay."
+},
+{
+"id": "c0572",
+"text": "So these are functions. And if I had multiple pieces of evidence um I can just put it as sample A equals one and sample e equals one."
+},
+{
+"id": "c0573",
+"text": "Okay. So now I'm going to define the rejection sampling algorithm."
+},
+{
+"id": "c0574",
+"text": "It's going to take the alarm which remember is a probabilistic program."
+}
+],
+"words": {
+"c0559": 15,
+"c0560": 13,
+"c0561": 20,
+"c0562": 14,
+"c0563": 20,
+"c0564": 10,
+"c0565": 19,
+"c0566": 22,
+"c0567": 16,
+"c0568": 22,
+"c0569": 20,
+"c0570": 10,
+"c0571": 5,
+"c0572": 28,
+"c0573": 11,
+"c0574": 12
+},
+"windows": {
+"cut+0s": [
+"c0565",
+"c0566"
+],
+"cut+5s": [
+"c0565",
+"c0566",
+"c0567"
+],
+"cut+10s": [
+"c0565",
+"c0566",
+"c0567",
+"c0568"
+],
+"cut+20s": [
+"c0565",
+"c0566",
+"c0567",
+"c0568",
+"c0569"
+],
+"p>=0.5": [
+"c0565",
+"c0566"
+],
+"cut+0s or p>=0.5": [
+"c0565",
+"c0566"
+],
+"p>=0.3": [
+"c0564",
+"c0565",
+"c0566"
+],
+"cut+0s or p>=0.3": [
+"c0564",
+"c0565",
+"c0566"
+],
+"p>=0.2": [
+"c0564",
+"c0565",
+"c0566"
+],
+"cut+0s or p>=0.2": [
+"c0564",
+"c0565",
+"c0566"
+],
+"p>=0.1": [
+"c0564",
+"c0565",
+"c0566"
+],
+"cut+0s or p>=0.1": [
+"c0564",
+"c0565",
+"c0566"
+],
+"p>=0.05": [
+"c0564",
+"c0565",
+"c0566"
+],
+"cut+0s or p>=0.05": [
+"c0564",
+"c0565",
+"c0566"
+]
+},
+"p": {
+"c0559": 0,
+"c0560": 0,
+"c0561": 0,
+"c0562": 0,
+"c0563": 0,
+"c0564": 0.4755,
+"c0565": 1.0,
+"c0566": 0.9404,
+"c0567": 0.0083,
+"c0568": 0.0012,
+"c0569": 0,
+"c0570": 0,
+"c0571": 0,
+"c0572": 0,
+"c0573": 0,
+"c0574": 0
+}
+},
+{
+"id": "bayes:1099",
+"lecture": "bayes",
+"keys": [
+"bayes.py:121"
+],
+"line": [
+"R1 = np.array([0, 1])  # Evidence [R = 1]"
+],
+"before": [
+"- In math: given $P(S, R)$, compute $P(S \\mid R = 1)$ (conditioning on $R=1$)",
+"We can also use einsum to compute the conditional distribution...",
+"...but there are a few steps.",
+"1. Conditioning on $R = 1$ means selecting only the assignments that satisfy the condition:"
+],
+"after": [
+"P_SR1 = prob_einsum(\"S R=1\", \"s r, r -> s\", P_SR, R1, render=True)  # Select r = 1: P(S, R = 1) @stepover @animate",
+"* $P(S = 0, R = 1) = 0.08$",
+"* $P(S = 1, R = 1) = 0.02$",
+"2. Compute the probability of the evidence:"
+],
+"captions": [
+{
+"id": "c0118",
+"text": "And I want to compute what is the probability of S given r equals one."
+},
+{
+"id": "c0119",
+"text": "In this case I say I'm conditioning on r equals one. The evidence it is raining r equals one."
+},
+{
+"id": "c0120",
+"text": "You can also use IOPs to compute the distribution. But there's a few steps here."
+},
+{
+"id": "c0121",
+"text": "Um so let's three steps to be exact."
+},
+{
+"id": "c0122",
+"text": "So let's go through that. So first um you condition on r equals one."
+},
+{
+"id": "c0123",
+"text": "Um that means you select the only the assignments that satisfy this condition okay."
+},
+{
+"id": "c0124",
+"text": "You don't care about all the entries where r equals zero."
+},
+{
+"id": "c0125",
+"text": "So the way I'm going to do this is a little bit, um, uh, you know, of a sort of a device,"
+},
+{
+"id": "c0126",
+"text": "I'm going to introduce this other, um, tensor, which puts zero on the."
+},
+{
+"id": "c0127",
+"text": "It's like kind of a mask. It's putting zero in the positions where I don't care about."
+},
+{
+"id": "c0128",
+"text": "So article is zero is zero and r equals one is one."
+},
+{
+"id": "c0129",
+"text": "So when I multiply my tensor a joint distribution with this selector I'm basically producing this tensor where r equals one."
+},
+{
+"id": "c0130",
+"text": "Okay so here um I'm only looking at these two rows."
+},
+{
+"id": "c0131",
+"text": "Um r equals one r equals one. And I'm basically copying these values over here."
+},
+{
+"id": "c0132",
+"text": "Okay. All right."
+},
+{
+"id": "c0133",
+"text": "So next step I'm going to compute the probability of the evidence."
+},
+{
+"id": "c0134",
+"text": "Evidence is r equals one. And here this is just marginalization."
+}
+],
+"words": {
+"c0118": 15,
+"c0119": 19,
+"c0120": 15,
+"c0121": 8,
+"c0122": 14,
+"c0123": 14,
+"c0124": 11,
+"c0125": 22,
+"c0126": 13,
+"c0127": 17,
+"c0128": 12,
+"c0129": 21,
+"c0130": 11,
+"c0131": 15,
+"c0132": 3,
+"c0133": 12,
+"c0134": 11
+},
+"windows": {
+"cut+0s": [
+"c0125",
+"c0126"
+],
+"cut+5s": [
+"c0125",
+"c0126",
+"c0127"
+],
+"cut+10s": [
+"c0125",
+"c0126",
+"c0127",
+"c0128"
+],
+"cut+20s": [
+"c0125",
+"c0126",
+"c0127",
+"c0128",
+"c0129"
+],
+"p>=0.5": [],
+"cut+0s or p>=0.5": [
+"c0125",
+"c0126"
+],
+"p>=0.3": [
+"c0125"
+],
+"cut+0s or p>=0.3": [
+"c0125",
+"c0126"
+],
+"p>=0.2": [
+"c0124",
+"c0125",
+"c0126",
+"c0127"
+],
+"cut+0s or p>=0.2": [
+"c0124",
+"c0125",
+"c0126",
+"c0127"
+],
+"p>=0.1": [
+"c0124",
+"c0125",
+"c0126",
+"c0127",
+"c0128",
+"c0129"
+],
+"cut+0s or p>=0.1": [
+"c0124",
+"c0125",
+"c0126",
+"c0127",
+"c0128",
+"c0129"
+],
+"p>=0.05": [
+"c0124",
+"c0125",
+"c0126",
+"c0127",
+"c0128",
+"c0129",
+"c0130",
+"c0131",
+"c0132",
+"c0133",
+"c0134"
+],
+"cut+0s or p>=0.05": [
+"c0124",
+"c0125",
+"c0126",
+"c0127",
+"c0128",
+"c0129",
+"c0130",
+"c0131",
+"c0132",
+"c0133",
+"c0134"
+]
+},
+"p": {
+"c0118": 0,
+"c0119": 0,
+"c0120": 0,
+"c0121": 0,
+"c0122": 0,
+"c0123": 0,
+"c0124": 0.2328,
+"c0125": 0.3011,
+"c0126": 0.2797,
+"c0127": 0.2204,
+"c0128": 0.1563,
+"c0129": 0.1058,
+"c0130": 0.0763,
+"c0131": 0.0672,
+"c0132": 0.0735,
+"c0133": 0.0886,
+"c0134": 0.0876
+}
+},
+{
+"id": "bayes:4752",
+"lecture": "bayes",
+"keys": [
+"bayes.py:498"
+],
+"line": [
+"Example: where is the object at time 3 given the sensor reading at time 5? $P(H_3 \\mid E_5 = 2)$"
+],
+"before": [
+"- Observe position + noise at each time step",
+"- $H_t$: position of the object at time $t$ (hidden)",
+"- $E_t$: sensor reading at time $t$ (observed)",
+"graph(draw_bayes_net(  # @stepover\n        {**{h: (90 * t, 0) for t, h in enumerate(H)}, **{e: (90 * t, 90) for t, e in enumerate(E)}},  # @hide\n        [(H[t], H[t + 1]) for t in range(4)] + [(H[t], E[t]) for t in range(5)],  # @hide\n        observed=set(E),  # @hide\n    ))"
+],
+"after": [
+"sample = hidden_markov_model()  # @inspect sample",
+"query = lambda sample: sample[\"H\"][2]          # Interested in H_3 (where is the object at time 3?)",
+"evidence = lambda sample: sample[\"E\"][4] == 2  # Evidence: E_5 = 2 (the sensor reads 2 at time 5)",
+"result = rejection_sampling(hidden_markov_model, query, evidence, num_samples=200)  # @inspect result @stepover"
+],
+"captions": [
+{
+"id": "c0634",
+"text": "So to model this I'm going to introduce now a set of random variables h t is going to be a position of the object at time t."
+},
+{
+"id": "c0635",
+"text": "This is hidden and e t is the sensor reading at time step t which is observed."
+},
+{
+"id": "c0636",
+"text": "And if you draw the Bayesian network or the hidden Markov model, it looks like this."
+},
+{
+"id": "c0637",
+"text": "You have basically this Markovian backbone of the hidden states."
+},
+{
+"id": "c0638",
+"text": "And then each hidden state emits a particular sensor reading, which only depends on that hidden state."
+},
+{
+"id": "c0639",
+"text": "Okay. And by convention, shaded nodes basically are the nodes that are observed and unshaded ones are not observed."
+},
+{
+"id": "c0640",
+"text": "So imagine someone asks you, okay, I saw at a time five the the object was at position two."
+},
+{
+"id": "c0641",
+"text": "So what is the probability. So here I am at two."
+},
+{
+"id": "c0642",
+"text": "Here I saw two. Here. Doesn't mean I'm add two here."
+},
+{
+"id": "c0643",
+"text": "What is the probability of distribution over the positions at time step three."
+},
+{
+"id": "c0644",
+"text": "So now you're like um okay this is kind of complicated."
+},
+{
+"id": "c0645",
+"text": "And there's a lot of like math. You would have to work out if you did this by hand."
+},
+{
+"id": "c0646",
+"text": "So I'm going to be lazy and not do that by hand. So here first let's define the Markov model."
+},
+{
+"id": "c0647",
+"text": "Hidden Markov model. It's also a probabilistic program. So I'm going to go for five steps."
+},
+{
+"id": "c0648",
+"text": "And I'm going to build up these arrays of random variables okay."
+},
+{
+"id": "c0649",
+"text": "So for each time Step t is t minus one plus Bernoulli 0.5."
+},
+{
+"id": "c0650",
+"text": "So remember this is either 0 or 1 with probability one half."
+},
+{
+"id": "c0651",
+"text": "And if t equals one I just return zero."
+},
+{
+"id": "c0652",
+"text": "Since that's a base case okay."
+}
+],
+"words": {
+"c0634": 28,
+"c0635": 17,
+"c0636": 16,
+"c0637": 10,
+"c0638": 17,
+"c0639": 19,
+"c0640": 19,
+"c0641": 11,
+"c0642": 11,
+"c0643": 13,
+"c0644": 11,
+"c0645": 19,
+"c0646": 20,
+"c0647": 16,
+"c0648": 12,
+"c0649": 13,
+"c0650": 12,
+"c0651": 9,
+"c0652": 6
+},
+"windows": {
+"cut+0s": [
+"c0640"
+],
+"cut+5s": [
+"c0640",
+"c0641"
+],
+"cut+10s": [
+"c0640",
+"c0641",
+"c0642",
+"c0643"
+],
+"cut+20s": [
+"c0640",
+"c0641",
+"c0642",
+"c0643",
+"c0644"
+],
+"p>=0.5": [
+"c0640"
+],
+"cut+0s or p>=0.5": [
+"c0640"
+],
+"p>=0.3": [
+"c0640"
+],
+"cut+0s or p>=0.3": [
+"c0640"
+],
+"p>=0.2": [
+"c0640",
+"c0641"
+],
+"cut+0s or p>=0.2": [
+"c0640",
+"c0641"
+],
+"p>=0.1": [
+"c0640",
+"c0641",
+"c0642",
+"c0643"
+],
+"cut+0s or p>=0.1": [
+"c0640",
+"c0641",
+"c0642",
+"c0643"
+],
+"p>=0.05": [
+"c0638",
+"c0639",
+"c0640",
+"c0641",
+"c0642",
+"c0643",
+"c0644"
+],
+"cut+0s or p>=0.05": [
+"c0638",
+"c0639",
+"c0640",
+"c0641",
+"c0642",
+"c0643",
+"c0644"
+]
+},
+"p": {
+"c0634": 0,
+"c0635": 0.0011,
+"c0636": 0,
+"c0637": 0.0091,
+"c0638": 0.0701,
+"c0639": 0.0678,
+"c0640": 0.6616,
+"c0641": 0.2655,
+"c0642": 0.1503,
+"c0643": 0.1361,
+"c0644": 0.0565,
+"c0645": 0.0162,
+"c0646": 0,
+"c0647": 0,
+"c0648": 0,
+"c0649": 0,
+"c0650": 0,
+"c0651": 0,
+"c0652": 0
+}
+},
+{
+"id": "bayes:3068",
+"lecture": "bayes",
+"keys": [
+"bayes.py:290"
+],
+"line": [
+"**Step 1**: Define the random variables"
+],
+"before": [
+"🩺 Problem: medical diagnosis",
+"- You are coughing and have itchy eyes.",
+"- Do you have a cold?",
+"Let's model this problem using a Bayesian network."
+],
+"after": [
+"- Cold $C \\in \\{0, 1\\}$",
+"- Allergies $A \\in \\{0, 1\\}$",
+"- Cough $H \\in \\{0, 1\\}$",
+"- Itchy eyes $I \\in \\{0, 1\\}$"
+],
+"captions": [
+{
+"id": "c0402",
+"text": "So let me talk about another example, which I think will be sort of an extension of alarm, but it'll be a little bit kind of trickier."
+},
+{
+"id": "c0403",
+"text": "So here's a very very toy medical diagnostics example which is um numbers are completely made up."
+},
+{
+"id": "c0404",
+"text": "This is not medical advice here. So suppose you are coughing and you also have itchy eyes."
+},
+{
+"id": "c0405",
+"text": "And the question is, do you have a cold or do you have some something else?"
+},
+{
+"id": "c0406",
+"text": "Or let's just say do you have a cold? Okay."
+},
+{
+"id": "c0407",
+"text": "So let's model this problem using a Bayesian network."
+},
+{
+"id": "c0408",
+"text": "So remember to define a Bayesian network you first there's four steps."
+},
+{
+"id": "c0409",
+"text": "First you define the random variables okay. So there's whether you have a cold or not whether you have allergies or not."
+},
+{
+"id": "c0410",
+"text": "Whether you have a cough or not, whether you have itchy eyes or not."
+},
+{
+"id": "c0411",
+"text": "Okay. For binary random variables. And then step two is to connect the variables with direct edges."
+},
+{
+"id": "c0412",
+"text": "So here's what I'm going to do."
+},
+{
+"id": "c0413",
+"text": "Um I'm going to assume that cold these are the uh the sort of the C and A are going to be independent called analogies, let's say are independent."
+},
+{
+"id": "c0414",
+"text": "And uh, cough is going to depend on cold analogies."
+},
+{
+"id": "c0415",
+"text": "So, um, you know, if you have allergies or if you have a cold, you might have a cough."
+},
+{
+"id": "c0416",
+"text": "And then whereas Huggies is, uh, you know, dependent only on allergies if you have a cold, um, you know, typically you don't have Huggies."
+},
+{
+"id": "c0417",
+"text": "Okay. So this is a four, uh, node, um, graph."
+},
+{
+"id": "c0418",
+"text": "And now let's write down the local conditional distributions for each variable."
+},
+{
+"id": "c0419",
+"text": "I'm going to assume that the probability of cold is 0.1. Um the probability of allergies is 0.2."
+},
+{
+"id": "c0420",
+"text": "Um, and we're going to assume here that this is before we had this kind of uh, or situation where it's zero and one."
+}
+],
+"words": {
+"c0402": 27,
+"c0403": 17,
+"c0404": 17,
+"c0405": 16,
+"c0406": 10,
+"c0407": 9,
+"c0408": 12,
+"c0409": 22,
+"c0410": 14,
+"c0411": 17,
+"c0412": 7,
+"c0413": 29,
+"c0414": 10,
+"c0415": 19,
+"c0416": 25,
+"c0417": 10,
+"c0418": 12,
+"c0419": 18,
+"c0420": 24
+},
+"windows": {
+"cut+0s": [
+"c0409",
+"c0410",
+"c0411"
+],
+"cut+5s": [
+"c0409",
+"c0410",
+"c0411",
+"c0412",
+"c0413"
+],
+"cut+10s": [
+"c0409",
+"c0410",
+"c0411",
+"c0412",
+"c0413"
+],
+"cut+20s": [
+"c0409",
+"c0410",
+"c0411",
+"c0412",
+"c0413",
+"c0414"
+],
+"p>=0.5": [
+"c0409",
+"c0410",
+"c0411"
+],
+"cut+0s or p>=0.5": [
+"c0409",
+"c0410",
+"c0411"
+],
+"p>=0.3": [
+"c0409",
+"c0410",
+"c0411",
+"c0412"
+],
+"cut+0s or p>=0.3": [
+"c0409",
+"c0410",
+"c0411",
+"c0412"
+],
+"p>=0.2": [
+"c0409",
+"c0410",
+"c0411",
+"c0412"
+],
+"cut+0s or p>=0.2": [
+"c0409",
+"c0410",
+"c0411",
+"c0412"
+],
+"p>=0.1": [
+"c0408",
+"c0409",
+"c0410",
+"c0411",
+"c0412"
+],
+"cut+0s or p>=0.1": [
+"c0408",
+"c0409",
+"c0410",
+"c0411",
+"c0412"
+],
+"p>=0.05": [
+"c0408",
+"c0409",
+"c0410",
+"c0411",
+"c0412"
+],
+"cut+0s or p>=0.05": [
+"c0408",
+"c0409",
+"c0410",
+"c0411",
+"c0412"
+]
+},
+"p": {
+"c0402": 0,
+"c0403": 0,
+"c0404": 0,
+"c0405": 0,
+"c0406": 0,
+"c0407": 0,
+"c0408": 0.1634,
+"c0409": 0.9999,
+"c0410": 0.9993,
+"c0411": 0.9988,
+"c0412": 0.4862,
+"c0413": 0.0178,
+"c0414": 0,
+"c0415": 0,
+"c0416": 0,
+"c0417": 0,
+"c0418": 0,
+"c0419": 0,
+"c0420": 0
+}
+},
+{
+"id": "bayes:2518",
+"lecture": "bayes",
+"keys": [
+"bayes.py:245"
+],
+"line": [
+"Select based on the evidence:"
+],
+"before": [
+"Note: burglary is much more likely given alarm!",
+"- $P(B = 1) = 0.05$",
+"- $P(B = 1 \\mid A = 1) = 0.5128$",
+"**Query** $P(B = 1 \\mid A = 1, E = 1)$: burglary given alarm and earthquake"
+],
+"after": [
+"a1 = np.array([0, 1])  # Evidence [A = 1]",
+"e1 = np.array([0, 1])  # Evidence [E = 1]",
+"P_BA1E1 = prob_einsum(\"B A=1 E=1\", \"b e a, a, e -> b\", P_BEA, a1, e1, render=True)  # P(B, A = 1, E = 1) @stepover @animate",
+"Compute the probability of the evidence ($A = 1, E = 1$):"
+],
+"captions": [
+{
+"id": "c0328",
+"text": "And then I divide the probability of evidence to get the conditional distribution okay."
+},
+{
+"id": "c0329",
+"text": "So I divide um each of these um joint probabilities by this marginal probability."
+},
+{
+"id": "c0330",
+"text": "And I get this okay. So I conclude that the probability of."
+},
+{
+"id": "c0331",
+"text": "A burglary given that the alarm is a bit over 50%."
+},
+{
+"id": "c0332",
+"text": "Okay. So, um, your intuition was right that it's about kind of half and half."
+},
+{
+"id": "c0333",
+"text": "Okay. So now what happens when we have burglary given alarm and earthquake?"
+},
+{
+"id": "c0334",
+"text": "So now I have the two pieces of evidence."
+},
+{
+"id": "c0335",
+"text": "A has to be one and E has to be one. And so I'm going to when I multiply this, I'm effectively only going to pay attention to um,"
+},
+{
+"id": "c0336",
+"text": "you know, these two rows here, these two rows where equals one and equals one."
+},
+{
+"id": "c0337",
+"text": "So those are the two probabilities here. And then um, I sum these two probabilities up to get the probability of the evidence."
+},
+{
+"id": "c0338",
+"text": "Now the evidence is a 0.05. Um and then I divide by the probability of evidence to get my answer."
+},
+{
+"id": "c0339",
+"text": "And you'll see that indeed the probability of burglary given a equals one and equals one is 0.05."
+},
+{
+"id": "c0340",
+"text": "Okay. Okay. So and the intuition which was already mentioned before is you know."
+},
+{
+"id": "c0341",
+"text": "Why does this go down? Well, the you know, there's a question of why did this alarm sound?"
+},
+{
+"id": "c0342",
+"text": "And when you observe the earthquake, it sort of explains away the alarm."
+}
+],
+"words": {
+"c0328": 14,
+"c0329": 14,
+"c0330": 12,
+"c0331": 11,
+"c0332": 15,
+"c0333": 13,
+"c0334": 9,
+"c0335": 29,
+"c0336": 15,
+"c0337": 23,
+"c0338": 20,
+"c0339": 18,
+"c0340": 14,
+"c0341": 18,
+"c0342": 13
+},
+"windows": {
+"cut+0s": [
+"c0334",
+"c0335"
+],
+"cut+5s": [
+"c0334",
+"c0335"
+],
+"cut+10s": [
+"c0334",
+"c0335"
+],
+"cut+20s": [
+"c0334",
+"c0335",
+"c0336",
+"c0337"
+],
+"p>=0.5": [],
+"cut+0s or p>=0.5": [
+"c0334",
+"c0335"
+],
+"p>=0.3": [],
+"cut+0s or p>=0.3": [
+"c0334",
+"c0335"
+],
+"p>=0.2": [],
+"cut+0s or p>=0.2": [
+"c0334",
+"c0335"
+],
+"p>=0.1": [],
+"cut+0s or p>=0.1": [
+"c0334",
+"c0335"
+],
+"p>=0.05": [],
+"cut+0s or p>=0.05": [
+"c0334",
+"c0335"
+]
+},
+"p": {
+"c0328": 0,
+"c0329": 0,
+"c0330": 0,
+"c0331": 0,
+"c0332": 0,
+"c0333": 0,
+"c0334": 0.039,
+"c0335": 0.0122,
+"c0336": 0.0028,
+"c0337": 0,
+"c0338": 0,
+"c0339": 0,
+"c0340": 0,
+"c0341": 0,
+"c0342": 0
+}
+},
+{
+"id": "bayes:3663",
+"lecture": "bayes",
+"keys": [
+"bayes.py:383"
+],
+"line": [
+"* Example: $Q = (X_2, X_4)$"
+],
+"before": [
+"- Bayesian network $P(X_1, \\dots, X_n)$",
+"- Evidence $E = e$ where $E \\subseteq X$",
+"* Example: $E = (X_3, X_7)$, $e = (0, 1)$",
+"- Query $Q \\subseteq X$"
+],
+"after": [
+"Output:",
+"- $\\boxed{P(Q \\mid E = e)}$",
+"def language_models():",
+"Lots of things are secretly Bayesian networks."
+],
+"captions": [
+{
+"id": "c0481",
+"text": "And all derivatives including the conditionals and the marginals."
+},
+{
+"id": "c0482",
+"text": "Okay. So now probabilistic inference is you're given this Bayesian network which gives you this joint distribution."
+},
+{
+"id": "c0483",
+"text": "You have the evidence which in general is going to be a subset of the variables."
+},
+{
+"id": "c0484",
+"text": "For example x3 x7. That could be an example of E observed to be a concrete set of variables."
+},
+{
+"id": "c0485",
+"text": "And then the query variable which is another set of variables."
+},
+{
+"id": "c0486",
+"text": "And then you want to output the product, the probability of the query variables conditioned on the evidence."
+},
+{
+"id": "c0487",
+"text": "And any variable that is not mentioned is marginalize out."
+},
+{
+"id": "c0488",
+"text": "Okay. So that's the general case. All right."
+},
+{
+"id": "c0489",
+"text": "Um, so here's another example."
+},
+{
+"id": "c0490",
+"text": "Um, very quickly, since a lot of people think about language models these days."
+},
+{
+"id": "c0491",
+"text": "So a lot of things, if you now have the language of Bayesian networks, is actually a Bayesian network."
+},
+{
+"id": "c0492",
+"text": "Or you can think about it that way. So for example autoregressive language models."
+},
+{
+"id": "c0493",
+"text": "So here the random variables are the tokens one x1 through x t that are generated."
+},
+{
+"id": "c0494",
+"text": "What are the edges. The edges. There are a lot of edges because in a um you have edges from all the previous tokens to the current token."
+},
+{
+"id": "c0495",
+"text": "So the XT depends on x1 through XT minus one."
+},
+{
+"id": "c0496",
+"text": "And the local conditional distribution. This is exactly what the transformer gives you."
+},
+{
+"id": "c0497",
+"text": "It's a distribution over a next token. Given all the previous tokens."
+},
+{
+"id": "c0498",
+"text": "Um, the fact that it was a transformer doesn't matter from at this level of kind of resolution."
+},
+{
+"id": "c0499",
+"text": "And a joint distribution is simply the the probability of a sequence of tokens is just the probability of each token given its past."
+}
+],
+"words": {
+"c0481": 9,
+"c0482": 17,
+"c0483": 16,
+"c0484": 19,
+"c0485": 11,
+"c0486": 18,
+"c0487": 10,
+"c0488": 8,
+"c0489": 5,
+"c0490": 14,
+"c0491": 19,
+"c0492": 14,
+"c0493": 16,
+"c0494": 28,
+"c0495": 10,
+"c0496": 13,
+"c0497": 12,
+"c0498": 18,
+"c0499": 24
+},
+"windows": {
+"cut+0s": [
+"c0487",
+"c0488",
+"c0489"
+],
+"cut+5s": [
+"c0487",
+"c0488",
+"c0489",
+"c0490"
+],
+"cut+10s": [
+"c0487",
+"c0488",
+"c0489",
+"c0490",
+"c0491"
+],
+"cut+20s": [
+"c0487",
+"c0488",
+"c0489",
+"c0490",
+"c0491",
+"c0492",
+"c0493"
+],
+"p>=0.5": [
+"c0489"
+],
+"cut+0s or p>=0.5": [
+"c0487",
+"c0488",
+"c0489"
+],
+"p>=0.3": [
+"c0488",
+"c0489"
+],
+"cut+0s or p>=0.3": [
+"c0487",
+"c0488",
+"c0489"
+],
+"p>=0.2": [
+"c0487",
+"c0488",
+"c0489"
+],
+"cut+0s or p>=0.2": [
+"c0487",
+"c0488",
+"c0489"
+],
+"p>=0.1": [
+"c0487",
+"c0488",
+"c0489"
+],
+"cut+0s or p>=0.1": [
+"c0487",
+"c0488",
+"c0489"
+],
+"p>=0.05": [
+"c0487",
+"c0488",
+"c0489"
+],
+"cut+0s or p>=0.05": [
+"c0487",
+"c0488",
+"c0489"
+]
+},
+"p": {
+"c0481": 0,
+"c0482": 0,
+"c0483": 0,
+"c0484": 0.0046,
+"c0485": 0.0056,
+"c0486": 0.0119,
+"c0487": 0.223,
+"c0488": 0.433,
+"c0489": 0.6456,
+"c0490": 0,
+"c0491": 0,
+"c0492": 0,
+"c0493": 0,
+"c0494": 0,
+"c0495": 0,
+"c0496": 0,
+"c0497": 0,
+"c0498": 0,
+"c0499": 0
+}
+},
+{
+"id": "bayes:4419",
+"lecture": "bayes",
+"keys": [
+"bayes.py:471"
+],
+"line": [
+"As the number of samples increases to infinity, this converges to the true probability!"
+],
+"before": [
+"set_random_seed(4)",
+"result = rejection_sampling(alarm, query, evidence, num_samples=10)  # @inspect result",
+"result = rejection_sampling(alarm, query, evidence, num_samples=3000)  # @inspect result @stepover",
+"exact = exact_probs[\"P(B | A = 1)\"]  # Computed exactly before (compare with result) @inspect exact"
+],
+"after": [
+"Downside: if the evidence is rare, this is very inefficient (most samples are rejected).",
+"- Example: $P(A = 1) = 0.0975$, so about 90% of the samples are rejected",
+"🩺 **Medical diagnosis**",
+"graph(draw_medical_net())"
+],
+"captions": [
+{
+"id": "c0585",
+"text": "All right. So then I look at how many accounts there were and I divide to get the probabilities."
+},
+{
+"id": "c0586",
+"text": "Um, and I return that. Okay."
+},
+{
+"id": "c0587",
+"text": "So this is my approximation of probability of b given a equals one."
+},
+{
+"id": "c0588",
+"text": "Okay, so if I do this 3000 times, then you'll see this is the result."
+},
+{
+"id": "c0589",
+"text": "And the actual exact value which we calculated before was close to 5050 as well."
+},
+{
+"id": "c0590",
+"text": "So not too bad. So one cool thing about this rejection it's so simple."
+},
+{
+"id": "c0591",
+"text": "But and you have this guarantee that as the number of samples goes to infinity, this converges to the actual answer."
+},
+{
+"id": "c0592",
+"text": "Um, so this is a nice thing. Now the downside is that if the evidence is rare this is very inefficient."
+},
+{
+"id": "c0593",
+"text": "Okay. Because most samples get rejected. So in this case um this is not too bad, but it could be a lot worse."
+},
+{
+"id": "c0594",
+"text": "Um, probability of a equals one is about 10%, which means 90% of the samples are being rejected."
+},
+{
+"id": "c0595",
+"text": "So And usually for larger networks this could be like astronomically, exponentially small, like ten to the -20 or something."
+},
+{
+"id": "c0596",
+"text": "And that at that point it's not really a usable algorithm. Okay."
+},
+{
+"id": "c0597",
+"text": "But conceptually, this is like I think I'm showing you this because in certain cases you can use rejection sampling."
+},
+{
+"id": "c0598",
+"text": "But even if you don't, I think conceptually this is just beautiful, right?"
+},
+{
+"id": "c0599",
+"text": "You have a program that generates a Bayesian network,"
+},
+{
+"id": "c0600",
+"text": "and then you have functions that sort of test whether it satisfies the evidence and then your query."
+},
+{
+"id": "c0601",
+"text": "And in a few lines you have like basically something that works for all Bayesian networks."
+}
+],
+"words": {
+"c0585": 19,
+"c0586": 6,
+"c0587": 13,
+"c0588": 15,
+"c0589": 15,
+"c0590": 14,
+"c0591": 21,
+"c0592": 21,
+"c0593": 23,
+"c0594": 18,
+"c0595": 20,
+"c0596": 12,
+"c0597": 20,
+"c0598": 13,
+"c0599": 9,
+"c0600": 18,
+"c0601": 16
+},
+"windows": {
+"cut+0s": [
+"c0591",
+"c0592"
+],
+"cut+5s": [
+"c0591",
+"c0592"
+],
+"cut+10s": [
+"c0591",
+"c0592"
+],
+"cut+20s": [
+"c0591",
+"c0592",
+"c0593",
+"c0594"
+],
+"p>=0.5": [
+"c0591"
+],
+"cut+0s or p>=0.5": [
+"c0591",
+"c0592"
+],
+"p>=0.3": [
+"c0590",
+"c0591"
+],
+"cut+0s or p>=0.3": [
+"c0590",
+"c0591",
+"c0592"
+],
+"p>=0.2": [
+"c0590",
+"c0591"
+],
+"cut+0s or p>=0.2": [
+"c0590",
+"c0591",
+"c0592"
+],
+"p>=0.1": [
+"c0590",
+"c0591"
+],
+"cut+0s or p>=0.1": [
+"c0590",
+"c0591",
+"c0592"
+],
+"p>=0.05": [
+"c0590",
+"c0591"
+],
+"cut+0s or p>=0.05": [
+"c0590",
+"c0591",
+"c0592"
+]
+},
+"p": {
+"c0585": 0,
+"c0586": 0,
+"c0587": 0,
+"c0588": 0,
+"c0589": 0,
+"c0590": 0.3034,
+"c0591": 1.0,
+"c0592": 0,
+"c0593": 0,
+"c0594": 0,
+"c0595": 0,
+"c0596": 0,
+"c0597": 0,
+"c0598": 0,
+"c0599": 0,
+"c0600": 0,
+"c0601": 0
+}
+},
+{
+"id": "bayes:770",
+"lecture": "bayes",
+"keys": [
+"bayes.py:103"
+],
+"line": [
+"- Motivation: what is the probability of sun?"
+],
+"before": [
+"- $P(S, R)$ is an order-2 tensor",
+"- Probability table: each row is an element of that tensor",
+"P_SR = prob_table(\"S R\", [[0.20, 0.08], [0.70, 0.02]])  # @stepover @inspect P_SR P_SR.p",
+"**Marginalization** ➕:"
+],
+"after": [
+"- In math: given $P(S, R)$, compute $P(S)$ (marginalizing out $R$)",
+"- Strategy: accumulate assignments that only differ in $R$",
+"P_S = prob_einsum(\"S\", \"s r -> s\", P_SR, render=True)  # @stepover @animate",
+"- $P(S = 0) = P(S = 0, R = 0) + P(S = 0, R = 1) = 0.20 + 0.08 = 0.28$"
+],
+"captions": [
+{
+"id": "c0072",
+"text": "Okay. So this is a nice thing I think to have in your mind joint probability or any probability"
+},
+{
+"id": "c0073",
+"text": "distributions on over discrete random variables is can be represented just as a tensor."
+},
+{
+"id": "c0074",
+"text": "Okay okay. So now once you have a joint distribution there's two things we are going to do with it."
+},
+{
+"id": "c0075",
+"text": "One is marginalization and one is conditioning. So marginalization says, I don't care about all the variables."
+},
+{
+"id": "c0076",
+"text": "I care about some of them. For example, I just am interested in the probability of it being sunny."
+},
+{
+"id": "c0077",
+"text": "So in math,"
+},
+{
+"id": "c0078",
+"text": "what this means is that I'm given the joint probability table joint distribution I want to compute a marginal distribution p of S for example."
+},
+{
+"id": "c0079",
+"text": "And here I'm marginalizing out r. So I'm kind of ignoring R because that R doesn't show up in here."
+},
+{
+"id": "c0080",
+"text": "So how do I do this. Um so hopefully if you're taking a probability you know, you can write it out."
+},
+{
+"id": "c0081",
+"text": "I'm going to try to give a sort of intuitive, um, uh, explanation of what marginalization is doing."
+},
+{
+"id": "c0082",
+"text": "So the basic idea is that I want to accumulate all the assignments,"
+},
+{
+"id": "c0083",
+"text": "all the rows that differ only in are the variables that are being marginalized out."
+},
+{
+"id": "c0084",
+"text": "So visually I scan all the rows here and I say, okay, zero zero."
+},
+{
+"id": "c0085",
+"text": "That's 0.2. And I dump that into the the bucket as I ignore R and I have zero one, that's 0.08."
+}
+],
+"words": {
+"c0072": 19,
+"c0073": 14,
+"c0074": 20,
+"c0075": 17,
+"c0076": 19,
+"c0077": 3,
+"c0078": 25,
+"c0079": 20,
+"c0080": 21,
+"c0081": 18,
+"c0082": 13,
+"c0083": 15,
+"c0084": 14,
+"c0085": 21
+},
+"windows": {
+"cut+0s": [
+"c0076",
+"c0077",
+"c0078"
+],
+"cut+5s": [
+"c0076",
+"c0077",
+"c0078"
+],
+"cut+10s": [
+"c0076",
+"c0077",
+"c0078"
+],
+"cut+20s": [
+"c0076",
+"c0077",
+"c0078",
+"c0079"
+],
+"p>=0.5": [
+"c0076"
+],
+"cut+0s or p>=0.5": [
+"c0076",
+"c0077",
+"c0078"
+],
+"p>=0.3": [
+"c0076"
+],
+"cut+0s or p>=0.3": [
+"c0076",
+"c0077",
+"c0078"
+],
+"p>=0.2": [
+"c0076"
+],
+"cut+0s or p>=0.2": [
+"c0076",
+"c0077",
+"c0078"
+],
+"p>=0.1": [
+"c0076"
+],
+"cut+0s or p>=0.1": [
+"c0076",
+"c0077",
+"c0078"
+],
+"p>=0.05": [
+"c0076"
+],
+"cut+0s or p>=0.05": [
+"c0076",
+"c0077",
+"c0078"
+]
+},
+"p": {
+"c0072": 0,
+"c0073": 0,
+"c0074": 0,
+"c0075": 0,
+"c0076": 0.5997,
+"c0077": 0,
+"c0078": 0,
+"c0079": 0,
+"c0080": 0,
+"c0081": 0,
+"c0082": 0,
+"c0083": 0,
+"c0084": 0,
+"c0085": 0
+}
+},
+{
+"id": "bayes:452",
+"lecture": "bayes",
+"keys": [
+"bayes.py:70"
+],
+"line": [
+"...but model-based methods are more modular"
+],
+"before": [
+"- We understand how the world works (and reason with that model)",
+"- Examples: search, value iteration (MDPs), minimax (games)",
+"graph(draw_game_tree(  # @stepover\n        Node(\"max\", 1, children=[  # @hide\n            Node(\"min\", -50, children=[-50, 50]),  # @hide\n            Node(\"min\", 1, children=[1, 3]),  # @hide\n            Node(\"min\", -5, children=[-5, 15]),  # @hide\n        ])  # @hide\n    ))",
+"Model-free methods are more direct and cheaper..."
+],
+"after": [
+"- Example: change the reward function without changing the transitions",
+"Key question for model-based methods:",
+"- How should we represent the state of the world?",
+"def review_probability():"
+],
+"captions": [
+{
+"id": "c0026",
+"text": "And if we can do that then we're going to reason over that world."
+},
+{
+"id": "c0027",
+"text": "So when we talked about search algorithms. Value iteration, minimax in the context of games, we had a model of the world."
+},
+{
+"id": "c0028",
+"text": "For example, last week when we talked about the game tree search."
+},
+{
+"id": "c0029",
+"text": "Uh, we assume we knew the rules of the game."
+},
+{
+"id": "c0030",
+"text": "So then we could consider actions that either the agent or the opponent could take, and then compute the optimal actions."
+},
+{
+"id": "c0031",
+"text": "So model three methods are more direct and cheaper."
+},
+{
+"id": "c0032",
+"text": "Um, they're the thing that you would kind of go to automatically. You have an input, you want to produce an output."
+},
+{
+"id": "c0033",
+"text": "Let's just go get what we need. But model based methods have some some advantages."
+},
+{
+"id": "c0034",
+"text": "For example, they're more modular. Imagine you have an MDP."
+},
+{
+"id": "c0035",
+"text": "Remember we talked about model based um reinforcement learning which is learning MDP first and then go optimize MVP."
+},
+{
+"id": "c0036",
+"text": "This has the advantage that you can decide that you want to change the reward function independent of the transitions."
+},
+{
+"id": "c0037",
+"text": "So whereas if you didn't have a model of MDP, there's no reward function, no transitions to to speak of."
+},
+{
+"id": "c0038",
+"text": "And you would just have to kind of re optimize the policy. It's much more of a black box or a monolithic solution."
+},
+{
+"id": "c0039",
+"text": "So modularity is something that a model based methods have going for it."
+},
+{
+"id": "c0040",
+"text": "But the key question for model based methods is how do you model the world."
+},
+{
+"id": "c0041",
+"text": "So that's going to be the topic of of today we're going to talk about a tool called Bayesian Networks that allows you to model the world."
+},
+{
+"id": "c0042",
+"text": "Um, it is a fairly um, classical idea and it has a lot of, um, nice features about it."
+},
+{
+"id": "c0043",
+"text": "Okay, so before we get to Bayesian networks, I want to just review probability,"
+},
+{
+"id": "c0044",
+"text": "since you can think about Bayesian networks as basically probability plus graph theory."
+}
+],
+"words": {
+"c0026": 14,
+"c0027": 22,
+"c0028": 12,
+"c0029": 10,
+"c0030": 21,
+"c0031": 9,
+"c0032": 22,
+"c0033": 15,
+"c0034": 10,
+"c0035": 19,
+"c0036": 20,
+"c0037": 20,
+"c0038": 23,
+"c0039": 13,
+"c0040": 15,
+"c0041": 27,
+"c0042": 19,
+"c0043": 14,
+"c0044": 13
+},
+"windows": {
+"cut+0s": [
+"c0033",
+"c0034",
+"c0035"
+],
+"cut+5s": [
+"c0033",
+"c0034",
+"c0035",
+"c0036"
+],
+"cut+10s": [
+"c0033",
+"c0034",
+"c0035",
+"c0036",
+"c0037"
+],
+"cut+20s": [
+"c0033",
+"c0034",
+"c0035",
+"c0036",
+"c0037",
+"c0038"
+],
+"p>=0.5": [
+"c0033",
+"c0034",
+"c0035"
+],
+"cut+0s or p>=0.5": [
+"c0033",
+"c0034",
+"c0035"
+],
+"p>=0.3": [
+"c0032",
+"c0033",
+"c0034",
+"c0035"
+],
+"cut+0s or p>=0.3": [
+"c0032",
+"c0033",
+"c0034",
+"c0035"
+],
+"p>=0.2": [
+"c0032",
+"c0033",
+"c0034",
+"c0035"
+],
+"cut+0s or p>=0.2": [
+"c0032",
+"c0033",
+"c0034",
+"c0035"
+],
+"p>=0.1": [
+"c0032",
+"c0033",
+"c0034",
+"c0035"
+],
+"cut+0s or p>=0.1": [
+"c0032",
+"c0033",
+"c0034",
+"c0035"
+],
+"p>=0.05": [
+"c0032",
+"c0033",
+"c0034",
+"c0035"
+],
+"cut+0s or p>=0.05": [
+"c0032",
+"c0033",
+"c0034",
+"c0035"
+]
+},
+"p": {
+"c0026": 0,
+"c0027": 0,
+"c0028": 0,
+"c0029": 0,
+"c0030": 0,
+"c0031": 0,
+"c0032": 0.4895,
+"c0033": 0.9995,
+"c0034": 0.9949,
+"c0035": 0.8848,
+"c0036": 0,
+"c0037": 0,
+"c0038": 0,
+"c0039": 0,
+"c0040": 0,
+"c0041": 0,
+"c0042": 0,
+"c0043": 0,
+"c0044": 0
+}
+},
+{
+"id": "bayes:3020",
+"lecture": "bayes",
+"keys": [
+"bayes.py:283"
+],
+"line": [
+"def introduce_medical_diagnosis():"
+],
+"before": [
+"Summary:",
+"- Define the joint distribution: 4 steps (variables, edges, local conditional distributions, joint distribution)",
+"- Perform probabilistic inference: select on evidence, compute probability of evidence, divide",
+"- Explaining away: qualitative reasoning pattern that follows from the math"
+],
+"after": [
+"🩺 Problem: medical diagnosis",
+"- You are coughing and have itchy eyes.",
+"- Do you have a cold?",
+"Let's model this problem using a Bayesian network."
+],
+"captions": [
+{
+"id": "c0395",
+"text": "So that's why we're giving you the sort of a kind of a mathematical treatment of of reasoning."
+},
+{
+"id": "c0396",
+"text": "Okay. Any questions about the law network explaining a way to talk about all these concepts"
+},
+{
+"id": "c0397",
+"text": "from a discrete distribution perspective because of the continuous distribution."
+},
+{
+"id": "c0398",
+"text": "Yeah. So the question is what about continuous distribution. So we're not going to talk about that in this class."
+},
+{
+"id": "c0399",
+"text": "But all this generalizes to continuous distributions."
+},
+{
+"id": "c0400",
+"text": "It is definitely more annoying and tricky because there's infinite number of you can't just enumerate over um all the, the numbers."
+},
+{
+"id": "c0401",
+"text": "Yeah. Okay."
+},
+{
+"id": "c0402",
+"text": "So let me talk about another example, which I think will be sort of an extension of alarm, but it'll be a little bit kind of trickier."
+},
+{
+"id": "c0403",
+"text": "So here's a very very toy medical diagnostics example which is um numbers are completely made up."
+},
+{
+"id": "c0404",
+"text": "This is not medical advice here. So suppose you are coughing and you also have itchy eyes."
+},
+{
+"id": "c0405",
+"text": "And the question is, do you have a cold or do you have some something else?"
+},
+{
+"id": "c0406",
+"text": "Or let's just say do you have a cold? Okay."
+},
+{
+"id": "c0407",
+"text": "So let's model this problem using a Bayesian network."
+},
+{
+"id": "c0408",
+"text": "So remember to define a Bayesian network you first there's four steps."
+},
+{
+"id": "c0409",
+"text": "First you define the random variables okay. So there's whether you have a cold or not whether you have allergies or not."
+},
+{
+"id": "c0410",
+"text": "Whether you have a cough or not, whether you have itchy eyes or not."
+},
+{
+"id": "c0411",
+"text": "Okay. For binary random variables. And then step two is to connect the variables with direct edges."
+},
+{
+"id": "c0412",
+"text": "So here's what I'm going to do."
+},
+{
+"id": "c0413",
+"text": "Um I'm going to assume that cold these are the uh the sort of the C and A are going to be independent called analogies, let's say are independent."
+}
+],
+"words": {
+"c0395": 18,
+"c0396": 16,
+"c0397": 10,
+"c0398": 20,
+"c0399": 7,
+"c0400": 22,
+"c0401": 2,
+"c0402": 27,
+"c0403": 17,
+"c0404": 17,
+"c0405": 16,
+"c0406": 10,
+"c0407": 9,
+"c0408": 12,
+"c0409": 22,
+"c0410": 14,
+"c0411": 17,
+"c0412": 7,
+"c0413": 29
+},
+"windows": {
+"cut+0s": [
+"c0401",
+"c0402",
+"c0403"
+],
+"cut+5s": [
+"c0401",
+"c0402",
+"c0403",
+"c0404"
+],
+"cut+10s": [
+"c0401",
+"c0402",
+"c0403",
+"c0404",
+"c0405"
+],
+"cut+20s": [
+"c0401",
+"c0402",
+"c0403",
+"c0404",
+"c0405",
+"c0406",
+"c0407"
+],
+"p>=0.5": [
+"c0401",
+"c0402",
+"c0403"
+],
+"cut+0s or p>=0.5": [
+"c0401",
+"c0402",
+"c0403"
+],
+"p>=0.3": [
+"c0400",
+"c0401",
+"c0402",
+"c0403"
+],
+"cut+0s or p>=0.3": [
+"c0400",
+"c0401",
+"c0402",
+"c0403"
+],
+"p>=0.2": [
+"c0399",
+"c0400",
+"c0401",
+"c0402",
+"c0403"
+],
+"cut+0s or p>=0.2": [
+"c0399",
+"c0400",
+"c0401",
+"c0402",
+"c0403"
+],
+"p>=0.1": [
+"c0398",
+"c0399",
+"c0400",
+"c0401",
+"c0402",
+"c0403"
+],
+"cut+0s or p>=0.1": [
+"c0398",
+"c0399",
+"c0400",
+"c0401",
+"c0402",
+"c0403"
+],
+"p>=0.05": [
+"c0398",
+"c0399",
+"c0400",
+"c0401",
+"c0402",
+"c0403"
+],
+"cut+0s or p>=0.05": [
+"c0398",
+"c0399",
+"c0400",
+"c0401",
+"c0402",
+"c0403"
+]
+},
+"p": {
+"c0395": 0.0016,
+"c0396": 0.0064,
+"c0397": 0.038,
+"c0398": 0.1083,
+"c0399": 0.2149,
+"c0400": 0.3554,
+"c0401": 0.5277,
+"c0402": 0.7296,
+"c0403": 0.9639,
+"c0404": 0.0012,
+"c0405": 0,
+"c0406": 0,
+"c0407": 0,
+"c0408": 0,
+"c0409": 0,
+"c0410": 0,
+"c0411": 0,
+"c0412": 0,
+"c0413": 0
+}
+},
+{
+"id": "bayes:1025",
+"lecture": "bayes",
+"keys": [
+"bayes.py:114"
+],
+"line": [
+"**Conditioning** 🔍:"
+],
+"before": [
+"- $P(S = 1) = P(S = 1, R = 0) + P(S = 1, R = 1) = 0.70 + 0.02 = 0.72$",
+"For each $s$: $\\displaystyle P(S = s) = \\sum_r P(S = s, R = r)$",
+"Because probability tables are tensors, we can use einsum to express computations!",
+"P_S = prob_einsum(\"S\", \"s r -> s\", P_SR)  # @stepover @inspect P_S P_S.p"
+],
+"after": [
+"- Motivation: what is the probability of sun given rain?",
+"- In math: given $P(S, R)$, compute $P(S \\mid R = 1)$ (conditioning on $R=1$)",
+"We can also use einsum to compute the conditional distribution...",
+"...but there are a few steps."
+],
+"captions": [
+{
+"id": "c0108",
+"text": "Any questions about this. Yeah. Can you explain that first and learning events of the pipeline."
+},
+{
+"id": "c0109",
+"text": "Uh, can I explain the first and third arguments. So this is probably in some which is a helper function that I've defined."
+},
+{
+"id": "c0110",
+"text": "Um, this is the key thing. Normally in some just takes uh, this."
+},
+{
+"id": "c0111",
+"text": "So this is the string that tells you how to perform the operation to perform."
+},
+{
+"id": "c0112",
+"text": "And this is the input tensor. So p SR was this this object here."
+},
+{
+"id": "c0113",
+"text": "Okay. So cool fact. All right."
+},
+{
+"id": "c0114",
+"text": "Let's move on to conditioning. So the motivation in conditioning is you observed something happening in the world."
+},
+{
+"id": "c0115",
+"text": "For example you saw you go outside and it's it's raining or you have a sensor"
+},
+{
+"id": "c0116",
+"text": "that detects rain and they're you're interested in the probability of sun."
+},
+{
+"id": "c0117",
+"text": "Okay. So in math what this says is I'm given the joint probability table PSR."
+},
+{
+"id": "c0118",
+"text": "And I want to compute what is the probability of S given r equals one."
+},
+{
+"id": "c0119",
+"text": "In this case I say I'm conditioning on r equals one. The evidence it is raining r equals one."
+},
+{
+"id": "c0120",
+"text": "You can also use IOPs to compute the distribution. But there's a few steps here."
+},
+{
+"id": "c0121",
+"text": "Um so let's three steps to be exact."
+},
+{
+"id": "c0122",
+"text": "So let's go through that. So first um you condition on r equals one."
+},
+{
+"id": "c0123",
+"text": "Um that means you select the only the assignments that satisfy this condition okay."
+},
+{
+"id": "c0124",
+"text": "You don't care about all the entries where r equals zero."
+},
+{
+"id": "c0125",
+"text": "So the way I'm going to do this is a little bit, um, uh, you know, of a sort of a device,"
+}
+],
+"words": {
+"c0108": 16,
+"c0109": 23,
+"c0110": 13,
+"c0111": 15,
+"c0112": 14,
+"c0113": 6,
+"c0114": 18,
+"c0115": 16,
+"c0116": 12,
+"c0117": 15,
+"c0118": 15,
+"c0119": 19,
+"c0120": 15,
+"c0121": 8,
+"c0122": 14,
+"c0123": 14,
+"c0124": 11,
+"c0125": 22
+},
+"windows": {
+"cut+0s": [
+"c0113",
+"c0114",
+"c0115"
+],
+"cut+5s": [
+"c0113",
+"c0114",
+"c0115",
+"c0116"
+],
+"cut+10s": [
+"c0113",
+"c0114",
+"c0115",
+"c0116",
+"c0117"
+],
+"cut+20s": [
+"c0113",
+"c0114",
+"c0115",
+"c0116",
+"c0117",
+"c0118",
+"c0119"
+],
+"p>=0.5": [
+"c0113",
+"c0114",
+"c0115"
+],
+"cut+0s or p>=0.5": [
+"c0113",
+"c0114",
+"c0115"
+],
+"p>=0.3": [
+"c0113",
+"c0114",
+"c0115"
+],
+"cut+0s or p>=0.3": [
+"c0113",
+"c0114",
+"c0115"
+],
+"p>=0.2": [
+"c0113",
+"c0114",
+"c0115"
+],
+"cut+0s or p>=0.2": [
+"c0113",
+"c0114",
+"c0115"
+],
+"p>=0.1": [
+"c0113",
+"c0114",
+"c0115"
+],
+"cut+0s or p>=0.1": [
+"c0113",
+"c0114",
+"c0115"
+],
+"p>=0.05": [
+"c0113",
+"c0114",
+"c0115"
+],
+"cut+0s or p>=0.05": [
+"c0113",
+"c0114",
+"c0115"
+]
+},
+"p": {
+"c0108": 0,
+"c0109": 0,
+"c0110": 0,
+"c0111": 0,
+"c0112": 0,
+"c0113": 0.5224,
+"c0114": 0.9997,
+"c0115": 0.5238,
+"c0116": 0,
+"c0117": 0,
+"c0118": 0,
+"c0119": 0,
+"c0120": 0,
+"c0121": 0,
+"c0122": 0,
+"c0123": 0,
+"c0124": 0,
+"c0125": 0
+}
+},
+{
+"id": "bayes:2763",
+"lecture": "bayes",
+"keys": [
+"bayes.py:271"
+],
+"line": [
+"- Lowercase ($e$): a particular value"
+],
+"before": [
+"- Further conditioning on one cause ($E = 1$) reduces the probability of the other cause ($B = 1$).",
+"- In symbols: $P(B = 1 \\mid A = 1, E = 1) < P(B = 1 \\mid A = 1)$.",
+"- Important: this happens even if the causes are independent! 🤯",
+"Reminder about notation:"
+],
+"after": [
+"- Uppercase ($E$): a random variable",
+"- Lowercase $p(e)$: local conditional distributions (given by definition)",
+"- Uppercase $P(E)$: marginal/conditional distributions derived from the joint distribution (by the laws of probability)",
+"- Uppercase $P(E = e)$: probability (a number) from a marginal/conditional distribution"
+],
+"captions": [
+{
+"id": "c0359",
+"text": "Further conditioning on one of the causes reduces the probability of the other cause."
+},
+{
+"id": "c0360",
+"text": "Okay. So in symbols basically this is saying conditioning on one of the other positive causes is gives you a"
+},
+{
+"id": "c0361",
+"text": "probability of the other cause that is smaller than the original probability of the cause given the effect."
+},
+{
+"id": "c0362",
+"text": "Okay. So important this happens even if the causes are independent."
+},
+{
+"id": "c0363",
+"text": "So this is supposed to be mind blowing. But you know maybe you guys are thinking too intuitively here."
+},
+{
+"id": "c0364",
+"text": "Okay, so, um, a bit of reminder about notation here."
+},
+{
+"id": "c0365",
+"text": "Um, so here I'm using lowercase letters to denote particular values and uppercase letters to denote random variables."
+},
+{
+"id": "c0366",
+"text": "This is why you see things like um, uppercase random variables equals lowercase value."
+},
+{
+"id": "c0367",
+"text": "Okay. So in general I think in machine learning people are a little bit sloppy about this."
+},
+{
+"id": "c0368",
+"text": "In this class I'm going to try to be a bit more particular."
+},
+{
+"id": "c0369",
+"text": "Um, lowercase p refers to the local conditional distributions which are given by definition."
+},
+{
+"id": "c0370",
+"text": "I just define what these local conditional distributions are."
+},
+{
+"id": "c0371",
+"text": "And then uppercase P is specifying the marginal and conditional distributions that are derived from the joint distribution."
+},
+{
+"id": "c0372",
+"text": "So remember the joint distribution is just defined by the product of the local conditional distributions, and then using the laws of probability."
+},
+{
+"id": "c0373",
+"text": "I can derive all sorts of different queries out."
+},
+{
+"id": "c0374",
+"text": "So uppercase P is a derived quantity, whereas lowercase p are the ones that sort of axioms are given to you."
+},
+{
+"id": "c0375",
+"text": "Okay. Um, and you know, this notation is, uh, you know, is a probability, uh, which is a number, whereas, um, this probability of E is a tensor."
+}
+],
+"words": {
+"c0359": 14,
+"c0360": 20,
+"c0361": 18,
+"c0362": 11,
+"c0363": 19,
+"c0364": 10,
+"c0365": 18,
+"c0366": 14,
+"c0367": 17,
+"c0368": 13,
+"c0369": 14,
+"c0370": 9,
+"c0371": 18,
+"c0372": 23,
+"c0373": 9,
+"c0374": 21,
+"c0375": 28
+},
+"windows": {
+"cut+0s": [
+"c0365",
+"c0366",
+"c0367",
+"c0368"
+],
+"cut+5s": [
+"c0365",
+"c0366",
+"c0367",
+"c0368",
+"c0369"
+],
+"cut+10s": [
+"c0365",
+"c0366",
+"c0367",
+"c0368",
+"c0369",
+"c0370"
+],
+"cut+20s": [
+"c0365",
+"c0366",
+"c0367",
+"c0368",
+"c0369",
+"c0370",
+"c0371"
+],
+"p>=0.5": [
+"c0365",
+"c0366",
+"c0367",
+"c0368"
+],
+"cut+0s or p>=0.5": [
+"c0365",
+"c0366",
+"c0367",
+"c0368"
+],
+"p>=0.3": [
+"c0365",
+"c0366",
+"c0367",
+"c0368"
+],
+"cut+0s or p>=0.3": [
+"c0365",
+"c0366",
+"c0367",
+"c0368"
+],
+"p>=0.2": [
+"c0365",
+"c0366",
+"c0367",
+"c0368"
+],
+"cut+0s or p>=0.2": [
+"c0365",
+"c0366",
+"c0367",
+"c0368"
+],
+"p>=0.1": [
+"c0365",
+"c0366",
+"c0367",
+"c0368"
+],
+"cut+0s or p>=0.1": [
+"c0365",
+"c0366",
+"c0367",
+"c0368"
+],
+"p>=0.05": [
+"c0365",
+"c0366",
+"c0367",
+"c0368"
+],
+"cut+0s or p>=0.05": [
+"c0365",
+"c0366",
+"c0367",
+"c0368"
+]
+},
+"p": {
+"c0359": 0,
+"c0360": 0,
+"c0361": 0,
+"c0362": 0,
+"c0363": 0,
+"c0364": 0,
+"c0365": 0.9991,
+"c0366": 0.9949,
+"c0367": 0.9753,
+"c0368": 0.9633,
+"c0369": 0,
+"c0370": 0,
+"c0371": 0,
+"c0372": 0,
+"c0373": 0,
+"c0374": 0,
+"c0375": 0
+}
+},
+{
+"id": "bayes:1939",
+"lecture": "bayes",
+"keys": [
+"bayes.py:187",
+"bayes.py:188"
+],
+"line": [
+"- Construct a joint distribution",
+"- Perform probabilistic inference"
+],
+"before": [
+"- $P(B = 1 \\mid A = 1)$: burglary given alarm only",
+"- $P(B = 1 \\mid A = 1, E = 1)$: burglary given alarm and earthquake",
+"To solve this problem, let's use Bayesian networks.",
+"We need to do two things:"
+],
+"after": [
+"### Constructing the joint distribution",
+"Let's start by constructing the joint distribution.",
+"We could write down a huge table directly...",
+"...but let's do it in a more intuitive way."
+],
+"captions": [
+{
+"id": "c0244",
+"text": "Okay. So so there is a lot of chain of thought there."
+},
+{
+"id": "c0245",
+"text": "Um so yeah I think that's a that's basically the right intuition."
+},
+{
+"id": "c0246",
+"text": "Um, but you know, how can you be sure. Right."
+},
+{
+"id": "c0247",
+"text": "Like, you can say words, but, you know, there are quite a few interesting examples in probability."
+},
+{
+"id": "c0248",
+"text": "What makes probability fun is that there's a lot of paradoxes and things that are a little bit strange."
+},
+{
+"id": "c0249",
+"text": "So how can you be sure that your intuition is correct?"
+},
+{
+"id": "c0250",
+"text": "Um, so what we're going to do is just define it formally what it means."
+},
+{
+"id": "c0251",
+"text": "So we don't have to kind of just vibe it. Um, but you guys are definitely on the right track here."
+},
+{
+"id": "c0252",
+"text": "All right. So we're going to define Bayesian networks. We need to do two things."
+},
+{
+"id": "c0253",
+"text": "We're going to construct a distribution. And we're going to perform probabilistic inference."
+},
+{
+"id": "c0254",
+"text": "So let's construct a joint distribution. Now so far we've just written down for every assignment what is the probability."
+},
+{
+"id": "c0255",
+"text": "Um but this is can is kind of tedious and it's not very intuitive like what numbers you put there."
+},
+{
+"id": "c0256",
+"text": "So we're going to write down the joint distribution in a more intuitive way."
+},
+{
+"id": "c0257",
+"text": "So four steps here. First you define the set of variables."
+},
+{
+"id": "c0258",
+"text": "You're going to connect the variables with directed edges. Um and then you're going to write down a local conditional distribution for every variable."
+},
+{
+"id": "c0259",
+"text": "And then you're going to define the joint distribution as a product of all the local conditional distributions okay."
+},
+{
+"id": "c0260",
+"text": "So that will define a Bayesian network. So let's let's go through this."
+},
+{
+"id": "c0261",
+"text": "So step one define the variables. This is kind of like a modeling problem."
+},
+{
+"id": "c0262",
+"text": "We might give you like a word problem. And you have to first step is to identify what the variable is even."
+},
+{
+"id": "c0263",
+"text": "Ah okay. Um so this it's sort of clear here."
+}
+],
+"words": {
+"c0244": 12,
+"c0245": 12,
+"c0246": 10,
+"c0247": 17,
+"c0248": 19,
+"c0249": 11,
+"c0250": 15,
+"c0251": 21,
+"c0252": 15,
+"c0253": 13,
+"c0254": 20,
+"c0255": 20,
+"c0256": 14,
+"c0257": 11,
+"c0258": 24,
+"c0259": 19,
+"c0260": 13,
+"c0261": 14,
+"c0262": 22,
+"c0263": 10
+},
+"windows": {
+"cut+0s": [
+"c0253",
+"c0254"
+],
+"cut+5s": [
+"c0253",
+"c0254"
+],
+"cut+10s": [
+"c0253",
+"c0254"
+],
+"cut+20s": [
+"c0253",
+"c0254",
+"c0255",
+"c0256"
+],
+"p>=0.5": [
+"c0253"
+],
+"cut+0s or p>=0.5": [
+"c0253",
+"c0254"
+],
+"p>=0.3": [
+"c0253"
+],
+"cut+0s or p>=0.3": [
+"c0253",
+"c0254"
+],
+"p>=0.2": [
+"c0253"
+],
+"cut+0s or p>=0.2": [
+"c0253",
+"c0254"
+],
+"p>=0.1": [
+"c0253"
+],
+"cut+0s or p>=0.1": [
+"c0253",
+"c0254"
+],
+"p>=0.05": [
+"c0253"
+],
+"cut+0s or p>=0.05": [
+"c0253",
+"c0254"
+]
+},
+"p": {
+"c0244": 0,
+"c0245": 0,
+"c0246": 0,
+"c0247": 0,
+"c0248": 0,
+"c0249": 0,
+"c0250": 0,
+"c0251": 0,
+"c0252": 0,
+"c0253": 0.9998,
+"c0254": 0.036,
+"c0255": 0,
+"c0256": 0,
+"c0257": 0,
+"c0258": 0,
+"c0259": 0,
+"c0260": 0,
+"c0261": 0,
+"c0262": 0,
+"c0263": 0
+}
+},
+{
+"id": "tensors:3969",
+"lecture": "tensors",
+"keys": [
+"tensors.py:20",
+"tensors.py:158",
+"tensors.py:159"
+],
+"line": [
+"matrix_multiplication()",
+"y = np.zeros_like(x)  # @inspect y",
+"y = np.ones_like(x)  # @inspect y"
+],
+"before": [
+"creating_tensors()",
+"tensor_examples()",
+"viewing_tensors()",
+"elementwise_operations()"
+],
+"after": [
+"def matrix_multiplication():",
+"Finally, the bread and butter of deep learning: matrix multiplication.",
+"x = np.ones((4, 6))  # @inspect x",
+"w = np.ones((6, 3))  # @inspect w"
+],
+"captions": [
+{
+"id": "c0569",
+"text": "Okay, so, um, tensors, often what you do with tensors is that you just perform element wise operations."
+},
+{
+"id": "c0570",
+"text": "For example, you have a bunch of numbers, you can square each of them or take the square root or add to,"
+},
+{
+"id": "c0571",
+"text": "uh, tensors element wise, or multiply each tensor element by three or divide by two."
+},
+{
+"id": "c0572",
+"text": "Um, and you can also create a tensor which is the same size, um, as the a particular tensor, but with all zeros are all ones."
+},
+{
+"id": "c0573",
+"text": "Okay. Um, more interestingly, when you do, what you can do with a tensor is, um, you know, matrix multiplications."
+},
+{
+"id": "c0574",
+"text": "And this is really the bread and butter of deep learning matrix multiplication."
+},
+{
+"id": "c0575",
+"text": "So um, and it's been so, I think, you know, bread and butter that it's this is actually what's kind of built in the hardware."
+},
+{
+"id": "c0576",
+"text": "Like if you think about GPUs and TPUs that have specialized units just to do nothing else but, you know, matrix multiplication."
+},
+{
+"id": "c0577",
+"text": "Okay. So let's start with, uh, two matrices."
+},
+{
+"id": "c0578",
+"text": "Uh, they're, you know, suggestively named X and W, which are sometimes conventions for like a data matrix and the weight matrix."
+},
+{
+"id": "c0579",
+"text": "So x is four by six. So four rows, six columns and w is six by three okay."
+},
+{
+"id": "c0580",
+"text": "And remember if you remember your linear algebra,"
+},
+{
+"id": "c0581",
+"text": "the column dimension and the row dimension of the two matrices have to have the same dimensionality okay."
+},
+{
+"id": "c0582",
+"text": "So in NumPy and also in PyTorch, um you have this at you do a matrix map model and then you get a matrix which is for uh by three where"
+}
+],
+"words": {
+"c0569": 18,
+"c0570": 22,
+"c0571": 15,
+"c0572": 26,
+"c0573": 20,
+"c0574": 13,
+"c0575": 25,
+"c0576": 22,
+"c0577": 8,
+"c0578": 22,
+"c0579": 18,
+"c0580": 8,
+"c0581": 18,
+"c0582": 31
+},
+"windows": {
+"cut+0s": [
+"c0573",
+"c0574"
+],
+"cut+5s": [
+"c0573",
+"c0574",
+"c0575"
+],
+"cut+10s": [
+"c0573",
+"c0574",
+"c0575"
+],
+"cut+20s": [
+"c0573",
+"c0574",
+"c0575",
+"c0576"
+],
+"p>=0.5": [],
+"cut+0s or p>=0.5": [
+"c0573",
+"c0574"
+],
+"p>=0.3": [
+"c0573"
+],
+"cut+0s or p>=0.3": [
+"c0573",
+"c0574"
+],
+"p>=0.2": [
+"c0573"
+],
+"cut+0s or p>=0.2": [
+"c0573",
+"c0574"
+],
+"p>=0.1": [
+"c0573"
+],
+"cut+0s or p>=0.1": [
+"c0573",
+"c0574"
+],
+"p>=0.05": [
+"c0573"
+],
+"cut+0s or p>=0.05": [
+"c0573",
+"c0574"
+]
+},
+"p": {
+"c0569": 0,
+"c0570": 0,
+"c0571": 0,
+"c0572": 0,
+"c0573": 0.429,
+"c0574": 0,
+"c0575": 0,
+"c0576": 0,
+"c0577": 0,
+"c0578": 0,
+"c0579": 0,
+"c0580": 0,
+"c0581": 0,
+"c0582": 0
+}
+},
+{
+"id": "tensors:4180",
+"lecture": "tensors",
+"keys": [
+"tensors.py:178"
+],
+"line": [
+"def efficiency():"
+],
+"before": [
+"y = x @ w  # @inspect y",
+"assert y.shape == (2, 4, 3)",
+"In this case, for each slice x[0], x[1], ..., we multiply by `w`.",
+"Terminology: w is **broadcasted** to each slice of x."
+],
+"after": [
+"There are often multiple ways to compute the same result.",
+"Whenever possible, try to express computation as tensor operations.",
+"N = 16",
+"x = np.ones((N, N))"
+],
+"captions": [
+{
+"id": "c0596",
+"text": "Okay."
+},
+{
+"id": "c0597",
+"text": "So this is a really kind of a powerful operation that does a lot of, um, you know, it's it's it's sort of like generalized matrix multiplication."
+},
+{
+"id": "c0598",
+"text": "Okay. And in the terminology for this is that we say that w is broadcasted to X, right."
+},
+{
+"id": "c0599",
+"text": "So this is you can think about W as kind of replicated. And one replica goes here and and does a mammal here."
+},
+{
+"id": "c0600",
+"text": "And the other goes up here and does a map out there. Okay."
+},
+{
+"id": "c0601",
+"text": "Any questions about this. Okay."
+},
+{
+"id": "c0602",
+"text": "So let's talk a little bit about efficiency. Um in general there's many ways to compute the same result."
+},
+{
+"id": "c0603",
+"text": "Um, but in general you should try to express your computation as like single tensor operations if you can."
+},
+{
+"id": "c0604",
+"text": "Um, and the reason for this is that, um, it's much faster that way."
+},
+{
+"id": "c0605",
+"text": "So imagine you want to multiply these two matrices, we could just write the definition of MathML in Python."
+},
+{
+"id": "c0606",
+"text": "And if you run this this code, it takes about half a second."
+},
+{
+"id": "c0607",
+"text": "And if you do a numpy it's 0.002 seconds."
+},
+{
+"id": "c0608",
+"text": "So the speedup is 2000. And if you did this on a GPU,"
+},
+{
+"id": "c0609",
+"text": "I guess you probably need larger matrices to see the difference on GPU than you would actually get even larger speedup even over numpy on CPUs."
+},
+{
+"id": "c0610",
+"text": "Um, so if your code is running slowly, um, then you search for the keyword for and you try to get rid of it."
+}
+],
+"words": {
+"c0596": 1,
+"c0597": 27,
+"c0598": 18,
+"c0599": 23,
+"c0600": 13,
+"c0601": 5,
+"c0602": 19,
+"c0603": 19,
+"c0604": 14,
+"c0605": 19,
+"c0606": 13,
+"c0607": 9,
+"c0608": 13,
+"c0609": 26,
+"c0610": 24
+},
+"windows": {
+"cut+0s": [
+"c0601",
+"c0602"
+],
+"cut+5s": [
+"c0601",
+"c0602",
+"c0603"
+],
+"cut+10s": [
+"c0601",
+"c0602",
+"c0603",
+"c0604"
+],
+"cut+20s": [
+"c0601",
+"c0602",
+"c0603",
+"c0604",
+"c0605"
+],
+"p>=0.5": [
+"c0601",
+"c0602"
+],
+"cut+0s or p>=0.5": [
+"c0601",
+"c0602"
+],
+"p>=0.3": [
+"c0601",
+"c0602"
+],
+"cut+0s or p>=0.3": [
+"c0601",
+"c0602"
+],
+"p>=0.2": [
+"c0600",
+"c0601",
+"c0602"
+],
+"cut+0s or p>=0.2": [
+"c0600",
+"c0601",
+"c0602"
+],
+"p>=0.1": [
+"c0600",
+"c0601",
+"c0602"
+],
+"cut+0s or p>=0.1": [
+"c0600",
+"c0601",
+"c0602"
+],
+"p>=0.05": [
+"c0599",
+"c0600",
+"c0601",
+"c0602"
+],
+"cut+0s or p>=0.05": [
+"c0599",
+"c0600",
+"c0601",
+"c0602"
+]
+},
+"p": {
+"c0596": 0,
+"c0597": 0,
+"c0598": 0,
+"c0599": 0.0805,
+"c0600": 0.2827,
+"c0601": 0.5908,
+"c0602": 0.9904,
+"c0603": 0,
+"c0604": 0,
+"c0605": 0,
+"c0606": 0,
+"c0607": 0,
+"c0608": 0,
+"c0609": 0,
+"c0610": 0
+}
+},
+{
+"id": "tensors:4534",
+"lecture": "tensors",
+"keys": [
+"tensors.py:235"
+],
+"line": [
+"Let's try a more complex example..."
+],
+"before": [
+"# Old way",
+"z = x @ y   # seq1 seq2  @inspect z",
+"# New (einops) way",
+"z = einsum(x, y, \"seq1 hidden, hidden seq2 -> seq1 seq2\")  # @inspect z"
+],
+"after": [
+"x = torch.ones(2, 3, 4)  # batch seq1 hidden @inspect x",
+"y = torch.ones(2, 3, 4)  # batch seq2 hidden @inspect y",
+"# Old way",
+"z = x @ y.transpose(-2, -1)  # batch seq1 seq2  @inspect z"
+],
+"captions": [
+{
+"id": "c0641",
+"text": "And you'll notice that hidden is not mentioned here,"
+},
+{
+"id": "c0642",
+"text": "which means that what this is going to do is that it's going to say for every um, it's going to essentially sum hidden out."
+},
+{
+"id": "c0643",
+"text": "So basically this says for every value of seek one and seek two, I'm going to take the summation over all possible values of hidden."
+},
+{
+"id": "c0644",
+"text": "And I'm going to compute that value and assign it to z subsequent as z2 okay."
+},
+{
+"id": "c0645",
+"text": "And this you can kind of confirm that it gets us this this result here."
+},
+{
+"id": "c0646",
+"text": "Okay. Um. So let's try a more complicated example here."
+},
+{
+"id": "c0647",
+"text": "Um, so I have now I have a batch dimension batch C1 hidden, batch C2 hidden."
+},
+{
+"id": "c0648",
+"text": "And before I would have to do this rather kind of hideous transformation."
+},
+{
+"id": "c0649",
+"text": "And In the new way."
+},
+{
+"id": "c0650",
+"text": "What I'm going to do instead is I write down the dimensions of, um, batch C1 and hidden of the x tensor,"
+},
+{
+"id": "c0651",
+"text": "the dimensions of the the y tensor, and the dimensions of the result."
+},
+{
+"id": "c0652",
+"text": "Okay, so this is um, here actually let me just write down, um, I should have um, okay."
+},
+{
+"id": "c0653",
+"text": "I'm going to try to write down what this is actually doing. I should probably have written this in the, in the code."
+},
+{
+"id": "c0654",
+"text": "So this is basically saying that, um x for, for each uh, um, batch c1 c2 each batch c1 c2."
+}
+],
+"words": {
+"c0641": 9,
+"c0642": 25,
+"c0643": 25,
+"c0644": 16,
+"c0645": 15,
+"c0646": 10,
+"c0647": 16,
+"c0648": 13,
+"c0649": 5,
+"c0650": 22,
+"c0651": 13,
+"c0652": 18,
+"c0653": 23,
+"c0654": 20
+},
+"windows": {
+"cut+0s": [
+"c0645",
+"c0646"
+],
+"cut+5s": [
+"c0645",
+"c0646",
+"c0647"
+],
+"cut+10s": [
+"c0645",
+"c0646",
+"c0647",
+"c0648"
+],
+"cut+20s": [
+"c0645",
+"c0646",
+"c0647",
+"c0648",
+"c0649",
+"c0650"
+],
+"p>=0.5": [
+"c0645",
+"c0646"
+],
+"cut+0s or p>=0.5": [
+"c0645",
+"c0646"
+],
+"p>=0.3": [
+"c0645",
+"c0646"
+],
+"cut+0s or p>=0.3": [
+"c0645",
+"c0646"
+],
+"p>=0.2": [
+"c0644",
+"c0645",
+"c0646"
+],
+"cut+0s or p>=0.2": [
+"c0644",
+"c0645",
+"c0646"
+],
+"p>=0.1": [
+"c0644",
+"c0645",
+"c0646"
+],
+"cut+0s or p>=0.1": [
+"c0644",
+"c0645",
+"c0646"
+],
+"p>=0.05": [
+"c0644",
+"c0645",
+"c0646"
+],
+"cut+0s or p>=0.05": [
+"c0644",
+"c0645",
+"c0646"
+]
+},
+"p": {
+"c0641": 0,
+"c0642": 0,
+"c0643": 0.017,
+"c0644": 0.2934,
+"c0645": 0.6144,
+"c0646": 1.0,
+"c0647": 0,
+"c0648": 0,
+"c0649": 0,
+"c0650": 0,
+"c0651": 0,
+"c0652": 0,
+"c0653": 0,
+"c0654": 0
+}
+},
+{
+"id": "tensors:4945",
+"lecture": "tensors",
+"keys": [
+"tensors.py:268"
+],
+"line": [
+"w = torch.ones(4, 4)  # hidden1 hidden2 @inspect w"
+],
+"before": [
+"Sometimes, a dimension represents two dimensions",
+"...and you want to operate on one of them.",
+"x = torch.ones(3, 8)  # seq total_hidden @inspect x",
+"...where `total_hidden` is a flattened representation of `heads * hidden1`"
+],
+"after": [
+"Break up `total_hidden` into two dimensions (`heads` and `hidden1`):",
+"x = rearrange(x, \"... (heads hidden1) -> ... heads hidden1\", heads=2)  # @inspect x",
+"Perform the transformation by `w`:",
+"x = einsum(x, w, \"... hidden1, hidden1 hidden2 -> ... hidden2\")  # @inspect x"
+],
+"captions": [
+{
+"id": "c0693",
+"text": "Okay. So that's the reduction."
+},
+{
+"id": "c0694",
+"text": "Um, rearrange is is sort of like a, I know a bit of a technical trick that, um, is useful in more, I guess, advanced operations."
+},
+{
+"id": "c0695",
+"text": "Um, but it's good to know about. So sometimes a dimension actually represents multiple dimensions."
+},
+{
+"id": "c0696",
+"text": "So you can take a matrix and you can flatten it into a vector. Right."
+},
+{
+"id": "c0697",
+"text": "And there will be cases where it's useful to to do that."
+},
+{
+"id": "c0698",
+"text": "Um but when but sometimes you want to take that vector and you put it back into a matrix."
+},
+{
+"id": "c0699",
+"text": "So you want a way to kind of go back and forth between a flattened and a flattened version."
+},
+{
+"id": "c0700",
+"text": "And this is what rearrange does. So for example, if you have this three by eight matrix and each of these eight dimensional"
+},
+{
+"id": "c0701",
+"text": "vectors actually represents like a little two by four dimensional um matrix."
+},
+{
+"id": "c0702",
+"text": "Um, so what do you what do you do in that case?"
+},
+{
+"id": "c0703",
+"text": "Suppose you want to, um, you know, wrappers multiply each of those two by four matrices by this 4x4 matrix."
+},
+{
+"id": "c0704",
+"text": "So what you can do is you you call rearrange."
+},
+{
+"id": "c0705",
+"text": "Okay. So let's, um let's see let's go over this."
+},
+{
+"id": "c0706",
+"text": "So I rearrange x and I say um dot dot dot."
+},
+{
+"id": "c0707",
+"text": "This this second dimension is heads hidden. So that is, you know, grouped together to denote that this is actually one dimension in the tensor."
+},
+{
+"id": "c0708",
+"text": "But it actually is should be written as two and in the output."
+},
+{
+"id": "c0709",
+"text": "I basically named the two dimensions heads in hidden one."
+},
+{
+"id": "c0710",
+"text": "And I have to tell it how to split, because eight dimensional vector can be either two by 4 or 4 by 2 or 1 by."
+},
+{
+"id": "c0711",
+"text": "I guess there's no point in one by eight. So I tell it that it should be a two by four matrix."
+},
+{
+"id": "c0712",
+"text": "So what happens over here is that before I had this, um, this three by eight matrix, and now I have this three by two by four tensor."
+},
+{
+"id": "c0713",
+"text": "Okay. So this is what Re-arrange does. And all these operations are just views."
+},
+{
+"id": "c0714",
+"text": "They don't actually. Sorry. This operation is a view. It doesn't actually change the underlying data."
+},
+{
+"id": "c0715",
+"text": "Now I can take this and I can multiply this matrix by W."
+}
+],
+"words": {
+"c0693": 5,
+"c0694": 26,
+"c0695": 15,
+"c0696": 15,
+"c0697": 12,
+"c0698": 19,
+"c0699": 19,
+"c0700": 23,
+"c0701": 12,
+"c0702": 12,
+"c0703": 20,
+"c0704": 10,
+"c0705": 10,
+"c0706": 11,
+"c0707": 25,
+"c0708": 13,
+"c0709": 10,
+"c0710": 26,
+"c0711": 22,
+"c0712": 28,
+"c0713": 14,
+"c0714": 16,
+"c0715": 13
+},
+"windows": {
+"cut+0s": [
+"c0700",
+"c0701",
+"c0702",
+"c0703",
+"c0704",
+"c0705",
+"c0706"
+],
+"cut+5s": [
+"c0700",
+"c0701",
+"c0702",
+"c0703",
+"c0704",
+"c0705",
+"c0706",
+"c0707"
+],
+"cut+10s": [
+"c0700",
+"c0701",
+"c0702",
+"c0703",
+"c0704",
+"c0705",
+"c0706",
+"c0707"
+],
+"cut+20s": [
+"c0700",
+"c0701",
+"c0702",
+"c0703",
+"c0704",
+"c0705",
+"c0706",
+"c0707",
+"c0708",
+"c0709",
+"c0710"
+],
+"p>=0.5": [
+"c0700",
+"c0701",
+"c0702",
+"c0703",
+"c0704",
+"c0705",
+"c0706"
+],
+"cut+0s or p>=0.5": [
+"c0700",
+"c0701",
+"c0702",
+"c0703",
+"c0704",
+"c0705",
+"c0706"
+],
+"p>=0.3": [
+"c0700",
+"c0701",
+"c0702",
+"c0703",
+"c0704",
+"c0705",
+"c0706"
+],
+"cut+0s or p>=0.3": [
+"c0700",
+"c0701",
+"c0702",
+"c0703",
+"c0704",
+"c0705",
+"c0706"
+],
+"p>=0.2": [
+"c0700",
+"c0701",
+"c0702",
+"c0703",
+"c0704",
+"c0705",
+"c0706"
+],
+"cut+0s or p>=0.2": [
+"c0700",
+"c0701",
+"c0702",
+"c0703",
+"c0704",
+"c0705",
+"c0706"
+],
+"p>=0.1": [
+"c0700",
+"c0701",
+"c0702",
+"c0703",
+"c0704",
+"c0705",
+"c0706"
+],
+"cut+0s or p>=0.1": [
+"c0700",
+"c0701",
+"c0702",
+"c0703",
+"c0704",
+"c0705",
+"c0706"
+],
+"p>=0.05": [
+"c0700",
+"c0701",
+"c0702",
+"c0703",
+"c0704",
+"c0705",
+"c0706"
+],
+"cut+0s or p>=0.05": [
+"c0700",
+"c0701",
+"c0702",
+"c0703",
+"c0704",
+"c0705",
+"c0706"
+]
+},
+"p": {
+"c0693": 0,
+"c0694": 0,
+"c0695": 0,
+"c0696": 0,
+"c0697": 0,
+"c0698": 0,
+"c0699": 0,
+"c0700": 0.9566,
+"c0701": 0.9623,
+"c0702": 0.9692,
+"c0703": 0.9772,
+"c0704": 0.9876,
+"c0705": 0.9663,
+"c0706": 0.9487,
+"c0707": 0.0172,
+"c0708": 0.009,
+"c0709": 0,
+"c0710": 0,
+"c0711": 0,
+"c0712": 0,
+"c0713": 0,
+"c0714": 0,
+"c0715": 0
+}
+},
+{
+"id": "tensors:3666",
+"lecture": "tensors",
+"keys": [
+"tensors.py:104"
+],
+"line": [
+"In language modeling, each example is a whole sequence of length."
+],
+"before": [
+"We often batch examples together (for efficiency).",
+"N = 3  # Number of examples",
+"# A dataset of N examples, each D-dimensional point",
+"x = np.ones((N, D))  # @inspect x"
+],
+"after": [
+"L = 4  # Length of sequence",
+"# A dataset of N examples, each length L, each position is D-dimensional",
+"x = np.ones((N, L, D))  # @inspect x",
+"In vision, images have"
+],
+"captions": [
+{
+"id": "c0527",
+"text": "Um here I'm putting one's just as a shorthand."
+},
+{
+"id": "c0528",
+"text": "I'm not going to really pay it too much attention to the entries here."
+},
+{
+"id": "c0529",
+"text": "Um, one thing that you'll typically see in deep learning is that you batch examples up together."
+},
+{
+"id": "c0530",
+"text": "So you could have a list of these d dimensional vectors, but it's typically um."
+},
+{
+"id": "c0531",
+"text": "Typically you would basically create a two dimensional tensor aka a matrix where the first dimension is n the number of examples, and the second is d."
+},
+{
+"id": "c0532",
+"text": "So this has three data points, each of which is a two dimensional vector."
+},
+{
+"id": "c0533",
+"text": "Okay. So um, you also see in language modeling, um, you often deal with higher than two ordered tensors because each example is a sentence."
+},
+{
+"id": "c0534",
+"text": "It's a sequence, right. So let L be the length of a sequence."
+},
+{
+"id": "c0535",
+"text": "So you might have a tensor which is n by l by d which means that there are n examples."
+},
+{
+"id": "c0536",
+"text": "Each example has a length L, and each position in that example is a d dimensional vector."
+},
+{
+"id": "c0537",
+"text": "So these are your three sentences. Each sentence has length four, and within each position you have a length two."
+},
+{
+"id": "c0538",
+"text": "Um dimensional vector. Okay."
+},
+{
+"id": "c0539",
+"text": "Um, envision you might see something like this where you have an image with a particular height,"
+},
+{
+"id": "c0540",
+"text": "a width and a number of, of channels, which could be red, blue, green."
+},
+{
+"id": "c0541",
+"text": "Or if it's a hidden layer, it could be any dimensionality. And then you also have n which is the number of examples."
+},
+{
+"id": "c0542",
+"text": "So I'm not going to show the whole four dimensional vector but of a tensor."
+}
+],
+"words": {
+"c0527": 9,
+"c0528": 14,
+"c0529": 17,
+"c0530": 15,
+"c0531": 27,
+"c0532": 14,
+"c0533": 25,
+"c0534": 13,
+"c0535": 20,
+"c0536": 17,
+"c0537": 20,
+"c0538": 4,
+"c0539": 17,
+"c0540": 14,
+"c0541": 23,
+"c0542": 15
+},
+"windows": {
+"cut+0s": [
+"c0533"
+],
+"cut+5s": [
+"c0533",
+"c0534"
+],
+"cut+10s": [
+"c0533",
+"c0534",
+"c0535"
+],
+"cut+20s": [
+"c0533",
+"c0534",
+"c0535",
+"c0536"
+],
+"p>=0.5": [
+"c0533"
+],
+"cut+0s or p>=0.5": [
+"c0533"
+],
+"p>=0.3": [
+"c0533"
+],
+"cut+0s or p>=0.3": [
+"c0533"
+],
+"p>=0.2": [
+"c0532",
+"c0533"
+],
+"cut+0s or p>=0.2": [
+"c0532",
+"c0533"
+],
+"p>=0.1": [
+"c0532",
+"c0533"
+],
+"cut+0s or p>=0.1": [
+"c0532",
+"c0533"
+],
+"p>=0.05": [
+"c0532",
+"c0533"
+],
+"cut+0s or p>=0.05": [
+"c0532",
+"c0533"
+]
+},
+"p": {
+"c0527": 0,
+"c0528": 0,
+"c0529": 0,
+"c0530": 0,
+"c0531": 0,
+"c0532": 0.2841,
+"c0533": 0.9999,
+"c0534": 0,
+"c0535": 0,
+"c0536": 0,
+"c0537": 0,
+"c0538": 0,
+"c0539": 0,
+"c0540": 0,
+"c0541": 0,
+"c0542": 0
+}
+},
+{
+"id": "tensors:5105",
+"lecture": "tensors",
+"keys": [
+"tensors.py:27",
+"tensors.py:28"
+],
+"line": [
+"- Use einops to make computations more legible",
+"- Practice (it's like learning a new language)!"
+],
+"before": [
+"einops()",
+"Summary",
+"- Use tensors to represent everything",
+"- Express computations using a few tensor operations for efficiency (a puzzle!)"
+],
+"after": [
+"def creating_tensors():",
+"Tensors are represented by multi-dimensional arrays (generalizing vectors and matrices).",
+"The simplest tensor is simply a **scalar** (rank 0 tensor).",
+"x = np.array(42)  # @inspect x"
+],
+"captions": [
+{
+"id": "c0717",
+"text": "So this pattern can be useful because you can kind of keep things as flattened representations."
+},
+{
+"id": "c0718",
+"text": "And then you can underline them, perform some operation and then put it back."
+},
+{
+"id": "c0719",
+"text": "Okay. So to summarize today's lecture here we're using tensors to represent everything."
+},
+{
+"id": "c0720",
+"text": "Um I think the idea of using tensors and expressing everything as a few tensor operations is possible."
+},
+{
+"id": "c0721",
+"text": "It's kind of a fun, you know, a puzzle. Um, actually there's something online if you Google like tensor puzzles can be a fun, um, pastime."
+},
+{
+"id": "c0722",
+"text": "Um, and in ops is something that I think is, you know, for almost all of you, this is like a first time looking at this."
+},
+{
+"id": "c0723",
+"text": "I think it's kind of like learning a new language. Um, hopefully you can get used to it, and it'll be, um, actually make things much more legible."
+},
+{
+"id": "c0724",
+"text": "It's kind of like how we use variable names instead of numbered registers when we program."
+},
+{
+"id": "c0725",
+"text": "Okay, I will stop there and I will see you on Thursday."
+},
+{
+"id": "c0726",
+"text": "Thank you so much. Thanks. For."
+}
+],
+"words": {
+"c0717": 16,
+"c0718": 14,
+"c0719": 13,
+"c0720": 18,
+"c0721": 26,
+"c0722": 26,
+"c0723": 28,
+"c0724": 16,
+"c0725": 12,
+"c0726": 6
+},
+"windows": {
+"cut+0s": [
+"c0722",
+"c0723",
+"c0724",
+"c0725",
+"c0726"
+],
+"cut+5s": [
+"c0722",
+"c0723",
+"c0724",
+"c0725",
+"c0726"
+],
+"cut+10s": [
+"c0722",
+"c0723",
+"c0724",
+"c0725",
+"c0726"
+],
+"cut+20s": [
+"c0722",
+"c0723",
+"c0724",
+"c0725",
+"c0726"
+],
+"p>=0.5": [
+"c0722",
+"c0723",
+"c0724",
+"c0725",
+"c0726"
+],
+"cut+0s or p>=0.5": [
+"c0722",
+"c0723",
+"c0724",
+"c0725",
+"c0726"
+],
+"p>=0.3": [
+"c0722",
+"c0723",
+"c0724",
+"c0725",
+"c0726"
+],
+"cut+0s or p>=0.3": [
+"c0722",
+"c0723",
+"c0724",
+"c0725",
+"c0726"
+],
+"p>=0.2": [
+"c0722",
+"c0723",
+"c0724",
+"c0725",
+"c0726"
+],
+"cut+0s or p>=0.2": [
+"c0722",
+"c0723",
+"c0724",
+"c0725",
+"c0726"
+],
+"p>=0.1": [
+"c0722",
+"c0723",
+"c0724",
+"c0725",
+"c0726"
+],
+"cut+0s or p>=0.1": [
+"c0722",
+"c0723",
+"c0724",
+"c0725",
+"c0726"
+],
+"p>=0.05": [
+"c0722",
+"c0723",
+"c0724",
+"c0725",
+"c0726"
+],
+"cut+0s or p>=0.05": [
+"c0722",
+"c0723",
+"c0724",
+"c0725",
+"c0726"
+]
+},
+"p": {
+"c0717": 0,
+"c0718": 0,
+"c0719": 0,
+"c0720": 0,
+"c0721": 0.0143,
+"c0722": 0.8886000000000001,
+"c0723": 1.0,
+"c0724": 1.0,
+"c0725": 1.0,
+"c0726": 0.9993
+}
+},
+{
+"id": "tensors:3437",
+"lecture": "tensors",
+"keys": [
+"tensors.py:39"
+],
+"line": [
+"x = np.array([1, 2, 3])  # @inspect x"
+],
+"before": [
+"The simplest tensor is simply a **scalar** (rank 0 tensor).",
+"x = np.array(42)  # @inspect x",
+"s = x.shape  # @inspect s",
+"A **vector** is a rank 1 tensor."
+],
+"after": [
+"s = x.shape  # @inspect s",
+"A **matrix** is a rank 2 tensor.",
+"x = np.array([  # @inspect x",
+"[1, 2, 3],"
+],
+"captions": [
+{
+"id": "c0497",
+"text": "Um, so let's let's get started with a few examples. So tensors are represented by these multidimensional arrays that generalize vectors and matrices."
+},
+{
+"id": "c0498",
+"text": "So the simplest tensor is simply a scalar. So this is a tensor x."
+},
+{
+"id": "c0499",
+"text": "It's just 42. This is a rank zero tensor. Um because there's no there's no dimension."
+},
+{
+"id": "c0500",
+"text": "It's just one number. And uh, you know, the shape is just the empty, um, empty list."
+},
+{
+"id": "c0501",
+"text": "Okay, so here's a slightly more interesting tensor. It's a rank one tensor, also known as a vector, um, and is a vector one, two, three."
+},
+{
+"id": "c0502",
+"text": "Its shape is a list of basically the size um, which is three because it has three elements in it."
+},
+{
+"id": "c0503",
+"text": "Okay. Here is a rank two tensor, also known as a matrix."
+},
+{
+"id": "c0504",
+"text": "Um, and this is a two by three matrix. And its shape is written as a list containing two and three."
+},
+{
+"id": "c0505",
+"text": "Because it's two by three, and in general, a tensor can be any rank."
+},
+{
+"id": "c0506",
+"text": "It can be rank three. It can be rank 100. Here is a bigger tensor."
+},
+{
+"id": "c0507",
+"text": "This is rendered a little bit funny, but the way to. Maybe I'll show the code here as well."
+},
+{
+"id": "c0508",
+"text": "It's a rank three tensor, which means that it has its shape is a list of length three,"
+},
+{
+"id": "c0509",
+"text": "and each um element of this shape list is basically the number of dimensions along that axis."
+},
+{
+"id": "c0510",
+"text": "So the first axis is there's two dimensions, this upper one and this lower one."
+},
+{
+"id": "c0511",
+"text": "Um, and uh, so you can, for example, start extracting slices of this tensor."
+}
+],
+"words": {
+"c0497": 23,
+"c0498": 14,
+"c0499": 16,
+"c0500": 17,
+"c0501": 26,
+"c0502": 20,
+"c0503": 12,
+"c0504": 21,
+"c0505": 14,
+"c0506": 15,
+"c0507": 19,
+"c0508": 18,
+"c0509": 17,
+"c0510": 15,
+"c0511": 14
+},
+"windows": {
+"cut+0s": [
+"c0502",
+"c0503"
+],
+"cut+5s": [
+"c0502",
+"c0503"
+],
+"cut+10s": [
+"c0502",
+"c0503",
+"c0504"
+],
+"cut+20s": [
+"c0502",
+"c0503",
+"c0504",
+"c0505"
+],
+"p>=0.5": [],
+"cut+0s or p>=0.5": [
+"c0502",
+"c0503"
+],
+"p>=0.3": [],
+"cut+0s or p>=0.3": [
+"c0502",
+"c0503"
+],
+"p>=0.2": [],
+"cut+0s or p>=0.2": [
+"c0502",
+"c0503"
+],
+"p>=0.1": [],
+"cut+0s or p>=0.1": [
+"c0502",
+"c0503"
+],
+"p>=0.05": [],
+"cut+0s or p>=0.05": [
+"c0502",
+"c0503"
+]
+},
+"p": {
+"c0497": 0,
+"c0498": 0,
+"c0499": 0,
+"c0500": 0,
+"c0501": 0,
+"c0502": 0,
+"c0503": 0,
+"c0504": 0,
+"c0505": 0,
+"c0506": 0,
+"c0507": 0,
+"c0508": 0,
+"c0509": 0,
+"c0510": 0,
+"c0511": 0
+}
+},
+{
+"id": "tensors:4891",
+"lecture": "tensors",
+"keys": [
+"tensors.py:212"
+],
+"line": [
+"einops_rearrange()"
+],
+"before": [
+"It is inspired by Einstein summation notation (Einstein, 1916).",
+"link(title=\"Einops tutorial\", url=\"https://einops.rocks/1-einops-basics/\")",
+"einops_einsum()",
+"einops_reduce()"
+],
+"after": [
+"def einops_motivation():",
+"Traditional PyTorch code:",
+"x = torch.ones(2, 2, 3)      # batch seq hidden  @inspect x",
+"y = torch.ones(2, 2, 3)      # batch seq hidden  @inspect y"
+],
+"captions": [
+{
+"id": "c0687",
+"text": "And then there's the n hidden."
+},
+{
+"id": "c0688",
+"text": "And that goes to batch sequence. And then the operation I'm going to use is is sum here okay."
+},
+{
+"id": "c0689",
+"text": "So this this means that it's, it's kind of the um it's actually very similar to like a kind of a unary version of um ein sum,"
+},
+{
+"id": "c0690",
+"text": "but you get to do things like um min and max and min."
+},
+{
+"id": "c0691",
+"text": "Okay. So this basically will take um, basically each of these matrices and each of these rows and some along each of these vectors."
+},
+{
+"id": "c0692",
+"text": "That's why you get to a two by three matrix where each element is four."
+},
+{
+"id": "c0693",
+"text": "Okay. So that's the reduction."
+},
+{
+"id": "c0694",
+"text": "Um, rearrange is is sort of like a, I know a bit of a technical trick that, um, is useful in more, I guess, advanced operations."
+},
+{
+"id": "c0695",
+"text": "Um, but it's good to know about. So sometimes a dimension actually represents multiple dimensions."
+},
+{
+"id": "c0696",
+"text": "So you can take a matrix and you can flatten it into a vector. Right."
+},
+{
+"id": "c0697",
+"text": "And there will be cases where it's useful to to do that."
+},
+{
+"id": "c0698",
+"text": "Um but when but sometimes you want to take that vector and you put it back into a matrix."
+},
+{
+"id": "c0699",
+"text": "So you want a way to kind of go back and forth between a flattened and a flattened version."
+},
+{
+"id": "c0700",
+"text": "And this is what rearrange does. So for example, if you have this three by eight matrix and each of these eight dimensional"
+},
+{
+"id": "c0701",
+"text": "vectors actually represents like a little two by four dimensional um matrix."
+},
+{
+"id": "c0702",
+"text": "Um, so what do you what do you do in that case?"
+}
+],
+"words": {
+"c0687": 6,
+"c0688": 19,
+"c0689": 27,
+"c0690": 13,
+"c0691": 24,
+"c0692": 15,
+"c0693": 5,
+"c0694": 26,
+"c0695": 15,
+"c0696": 15,
+"c0697": 12,
+"c0698": 19,
+"c0699": 19,
+"c0700": 23,
+"c0701": 12,
+"c0702": 12
+},
+"windows": {
+"cut+0s": [
+"c0692",
+"c0693"
+],
+"cut+5s": [
+"c0692",
+"c0693",
+"c0694"
+],
+"cut+10s": [
+"c0692",
+"c0693",
+"c0694"
+],
+"cut+20s": [
+"c0692",
+"c0693",
+"c0694",
+"c0695",
+"c0696"
+],
+"p>=0.5": [],
+"cut+0s or p>=0.5": [
+"c0692",
+"c0693"
+],
+"p>=0.3": [
+"c0692",
+"c0693"
+],
+"cut+0s or p>=0.3": [
+"c0692",
+"c0693"
+],
+"p>=0.2": [
+"c0691",
+"c0692",
+"c0693",
+"c0694"
+],
+"cut+0s or p>=0.2": [
+"c0691",
+"c0692",
+"c0693",
+"c0694"
+],
+"p>=0.1": [
+"c0690",
+"c0691",
+"c0692",
+"c0693",
+"c0694"
+],
+"cut+0s or p>=0.1": [
+"c0690",
+"c0691",
+"c0692",
+"c0693",
+"c0694"
+],
+"p>=0.05": [
+"c0690",
+"c0691",
+"c0692",
+"c0693",
+"c0694"
+],
+"cut+0s or p>=0.05": [
+"c0690",
+"c0691",
+"c0692",
+"c0693",
+"c0694"
+]
+},
+"p": {
+"c0687": 0,
+"c0688": 0,
+"c0689": 0,
+"c0690": 0.1191,
+"c0691": 0.2929,
+"c0692": 0.4165,
+"c0693": 0.4112,
+"c0694": 0.2221,
+"c0695": 0,
+"c0696": 0,
+"c0697": 0,
+"c0698": 0,
+"c0699": 0,
+"c0700": 0,
+"c0701": 0,
+"c0702": 0
+}
+},
+{
+"id": "tensors:3890",
+"lecture": "tensors",
+"keys": [
+"tensors.py:133",
+"tensors.py:136"
+],
+"line": [
+"y = x[:, 1]  # @inspect y",
+"y = x.transpose(1, 0)  # @inspect y"
+],
+"before": [
+"x = np.random.randn(2, 3)  # @inspect x",
+"# Get row 0",
+"y = x[0]  # @inspect y",
+"# Get column 1"
+],
+"after": [
+"Note that these operations do not make a copy of the tensor.",
+"...so if you modify the tensor, you modify the view.",
+"Check that mutating x also mutates y.",
+"x[0][0] = 100  # @inspect x y"
+],
+"captions": [
+{
+"id": "c0559",
+"text": "Um, you have tensors for each of the model layers."
+},
+{
+"id": "c0560",
+"text": "Um, and, you know, at some point maybe we can go through this, but I just wanted to show you that, um, everything's a tensor."
+},
+{
+"id": "c0561",
+"text": "Okay. So some other cool things you can do with tensors is, um, you have a tensor, you can extract parts of it."
+},
+{
+"id": "c0562",
+"text": "So, um, we already saw how you can get a row of a tensor by just indexing."
+},
+{
+"id": "c0563",
+"text": "To get columns you have to use a, you know, you have to make sure that, um, you use this colon to mean that you take all the,"
+},
+{
+"id": "c0564",
+"text": "all the rows and the first, first column, um, you can transpose a tensor or a matrix."
+},
+{
+"id": "c0565",
+"text": "Um, and notice that these operations do, do not make copies of the tensor."
+},
+{
+"id": "c0566",
+"text": "Um, so which means that if you modify the tensor you also modify the views."
+},
+{
+"id": "c0567",
+"text": "So y is a view of x. So look what happens here when I set x0 zero equals 100."
+},
+{
+"id": "c0568",
+"text": "Then y also changes. So just remember be careful and don't in general don't mutate tensors unless you need to because that's can lead to subtle bugs."
+},
+{
+"id": "c0569",
+"text": "Okay, so, um, tensors, often what you do with tensors is that you just perform element wise operations."
+},
+{
+"id": "c0570",
+"text": "For example, you have a bunch of numbers, you can square each of them or take the square root or add to,"
+},
+{
+"id": "c0571",
+"text": "uh, tensors element wise, or multiply each tensor element by three or divide by two."
+},
+{
+"id": "c0572",
+"text": "Um, and you can also create a tensor which is the same size, um, as the a particular tensor, but with all zeros are all ones."
+}
+],
+"words": {
+"c0559": 10,
+"c0560": 25,
+"c0561": 23,
+"c0562": 17,
+"c0563": 28,
+"c0564": 17,
+"c0565": 14,
+"c0566": 15,
+"c0567": 19,
+"c0568": 27,
+"c0569": 18,
+"c0570": 22,
+"c0571": 15,
+"c0572": 26
+},
+"windows": {
+"cut+0s": [
+"c0564",
+"c0565"
+],
+"cut+5s": [
+"c0564",
+"c0565"
+],
+"cut+10s": [
+"c0564",
+"c0565",
+"c0566"
+],
+"cut+20s": [
+"c0564",
+"c0565",
+"c0566",
+"c0567",
+"c0568"
+],
+"p>=0.5": [
+"c0564"
+],
+"cut+0s or p>=0.5": [
+"c0564",
+"c0565"
+],
+"p>=0.3": [
+"c0563",
+"c0564"
+],
+"cut+0s or p>=0.3": [
+"c0563",
+"c0564",
+"c0565"
+],
+"p>=0.2": [
+"c0563",
+"c0564"
+],
+"cut+0s or p>=0.2": [
+"c0563",
+"c0564",
+"c0565"
+],
+"p>=0.1": [
+"c0563",
+"c0564"
+],
+"cut+0s or p>=0.1": [
+"c0563",
+"c0564",
+"c0565"
+],
+"p>=0.05": [
+"c0562",
+"c0563",
+"c0564"
+],
+"cut+0s or p>=0.05": [
+"c0562",
+"c0563",
+"c0564",
+"c0565"
+]
+},
+"p": {
+"c0559": 0,
+"c0560": 0,
+"c0561": 0,
+"c0562": 0.07450000000000001,
+"c0563": 0.4813,
+"c0564": 0.9991,
+"c0565": 0,
+"c0566": 0,
+"c0567": 0,
+"c0568": 0,
+"c0569": 0,
+"c0570": 0,
+"c0571": 0,
+"c0572": 0
+}
+},
+{
+"id": "tensors:3463",
+"lecture": "tensors",
+"keys": [
+"tensors.py:49"
+],
+"line": [
+"In general, a **tensor** can be any rank.  Here's a rank 3 tensor."
+],
+"before": [
+"[1, 2, 3],",
+"[4, 5, 6],",
+"])",
+"s = x.shape  # @inspect s"
+],
+"after": [
+"x = np.array([  # @inspect x",
+"[",
+"[1, 2, 3],",
+"[4, 5, 6],"
+],
+"captions": [
+{
+"id": "c0500",
+"text": "It's just one number. And uh, you know, the shape is just the empty, um, empty list."
+},
+{
+"id": "c0501",
+"text": "Okay, so here's a slightly more interesting tensor. It's a rank one tensor, also known as a vector, um, and is a vector one, two, three."
+},
+{
+"id": "c0502",
+"text": "Its shape is a list of basically the size um, which is three because it has three elements in it."
+},
+{
+"id": "c0503",
+"text": "Okay. Here is a rank two tensor, also known as a matrix."
+},
+{
+"id": "c0504",
+"text": "Um, and this is a two by three matrix. And its shape is written as a list containing two and three."
+},
+{
+"id": "c0505",
+"text": "Because it's two by three, and in general, a tensor can be any rank."
+},
+{
+"id": "c0506",
+"text": "It can be rank three. It can be rank 100. Here is a bigger tensor."
+},
+{
+"id": "c0507",
+"text": "This is rendered a little bit funny, but the way to. Maybe I'll show the code here as well."
+},
+{
+"id": "c0508",
+"text": "It's a rank three tensor, which means that it has its shape is a list of length three,"
+},
+{
+"id": "c0509",
+"text": "and each um element of this shape list is basically the number of dimensions along that axis."
+},
+{
+"id": "c0510",
+"text": "So the first axis is there's two dimensions, this upper one and this lower one."
+},
+{
+"id": "c0511",
+"text": "Um, and uh, so you can, for example, start extracting slices of this tensor."
+},
+{
+"id": "c0512",
+"text": "So um x of one will give you This matrix X of zero will give you this matrix."
+},
+{
+"id": "c0513",
+"text": "Um x1 zero gives you um, the, the the first row of this, this matrix and x1 zero two will give you the, this element two which would be nine."
+}
+],
+"words": {
+"c0500": 17,
+"c0501": 26,
+"c0502": 20,
+"c0503": 12,
+"c0504": 21,
+"c0505": 14,
+"c0506": 15,
+"c0507": 19,
+"c0508": 18,
+"c0509": 17,
+"c0510": 15,
+"c0511": 14,
+"c0512": 18,
+"c0513": 30
+},
+"windows": {
+"cut+0s": [
+"c0505",
+"c0506"
+],
+"cut+5s": [
+"c0505",
+"c0506",
+"c0507"
+],
+"cut+10s": [
+"c0505",
+"c0506",
+"c0507",
+"c0508"
+],
+"cut+20s": [
+"c0505",
+"c0506",
+"c0507",
+"c0508",
+"c0509"
+],
+"p>=0.5": [
+"c0505",
+"c0506"
+],
+"cut+0s or p>=0.5": [
+"c0505",
+"c0506"
+],
+"p>=0.3": [
+"c0505",
+"c0506"
+],
+"cut+0s or p>=0.3": [
+"c0505",
+"c0506"
+],
+"p>=0.2": [
+"c0505",
+"c0506"
+],
+"cut+0s or p>=0.2": [
+"c0505",
+"c0506"
+],
+"p>=0.1": [
+"c0505",
+"c0506"
+],
+"cut+0s or p>=0.1": [
+"c0505",
+"c0506"
+],
+"p>=0.05": [
+"c0505",
+"c0506",
+"c0507"
+],
+"cut+0s or p>=0.05": [
+"c0505",
+"c0506",
+"c0507"
+]
+},
+"p": {
+"c0500": 0,
+"c0501": 0,
+"c0502": 0,
+"c0503": 0,
+"c0504": 0,
+"c0505": 1.0,
+"c0506": 0.9996,
+"c0507": 0.0817,
+"c0508": 0.0076,
+"c0509": 0,
+"c0510": 0,
+"c0511": 0,
+"c0512": 0,
+"c0513": 0
+}
+},
+{
+"id": "tensors:3714",
+"lecture": "tensors",
+"keys": [
+"tensors.py:109",
+"tensors.py:110"
+],
+"line": [
+"In vision, images have",
+"H = 2  # A height"
+],
+"before": [
+"In language modeling, each example is a whole sequence of length.",
+"L = 4  # Length of sequence",
+"# A dataset of N examples, each length L, each position is D-dimensional",
+"x = np.ones((N, L, D))  # @inspect x"
+],
+"after": [
+"W = 2  # A width",
+"C = 3  # A number of channels (red, green, blue)",
+"x = np.ones((N, H, W, C))",
+"In a neural network, we have a weight matrix that transforms a"
+],
+"captions": [
+{
+"id": "c0534",
+"text": "It's a sequence, right. So let L be the length of a sequence."
+},
+{
+"id": "c0535",
+"text": "So you might have a tensor which is n by l by d which means that there are n examples."
+},
+{
+"id": "c0536",
+"text": "Each example has a length L, and each position in that example is a d dimensional vector."
+},
+{
+"id": "c0537",
+"text": "So these are your three sentences. Each sentence has length four, and within each position you have a length two."
+},
+{
+"id": "c0538",
+"text": "Um dimensional vector. Okay."
+},
+{
+"id": "c0539",
+"text": "Um, envision you might see something like this where you have an image with a particular height,"
+},
+{
+"id": "c0540",
+"text": "a width and a number of, of channels, which could be red, blue, green."
+},
+{
+"id": "c0541",
+"text": "Or if it's a hidden layer, it could be any dimensionality. And then you also have n which is the number of examples."
+},
+{
+"id": "c0542",
+"text": "So I'm not going to show the whole four dimensional vector but of a tensor."
+},
+{
+"id": "c0543",
+"text": "But now there's a four dimensional tensor which is um number of examples height width and then number of channels."
+},
+{
+"id": "c0544",
+"text": "Okay. And you can get the idea you can make this a lot more complicated."
+},
+{
+"id": "c0545",
+"text": "So the reason I introduced this is that I want you to kind of get comfortable thinking about tensors natively."
+},
+{
+"id": "c0546",
+"text": "I'm sure you have seen vectors and matrices and you're used to think about that."
+},
+{
+"id": "c0547",
+"text": "And then the jump to tensors often for some people is very confusing, because all of a sudden now there's more than there's too many dimensions."
+},
+{
+"id": "c0548",
+"text": "But I'm going to show you how you can, um, embrace tensors so that it hopefully isn't as confusing."
+},
+{
+"id": "c0549",
+"text": "Um, okay, so here's another example."
+},
+{
+"id": "c0550",
+"text": "So a neural network, we have these weight matrices, which I'll talk about later, that transforms an d dimensional input into a d dimensional output."
+}
+],
+"words": {
+"c0534": 13,
+"c0535": 20,
+"c0536": 17,
+"c0537": 20,
+"c0538": 4,
+"c0539": 17,
+"c0540": 14,
+"c0541": 23,
+"c0542": 15,
+"c0543": 20,
+"c0544": 15,
+"c0545": 20,
+"c0546": 15,
+"c0547": 26,
+"c0548": 19,
+"c0549": 6,
+"c0550": 25
+},
+"windows": {
+"cut+0s": [
+"c0539",
+"c0540"
+],
+"cut+5s": [
+"c0539",
+"c0540"
+],
+"cut+10s": [
+"c0539",
+"c0540",
+"c0541"
+],
+"cut+20s": [
+"c0539",
+"c0540",
+"c0541",
+"c0542"
+],
+"p>=0.5": [
+"c0539"
+],
+"cut+0s or p>=0.5": [
+"c0539",
+"c0540"
+],
+"p>=0.3": [
+"c0538",
+"c0539"
+],
+"cut+0s or p>=0.3": [
+"c0538",
+"c0539",
+"c0540"
+],
+"p>=0.2": [
+"c0538",
+"c0539"
+],
+"cut+0s or p>=0.2": [
+"c0538",
+"c0539",
+"c0540"
+],
+"p>=0.1": [
+"c0538",
+"c0539"
+],
+"cut+0s or p>=0.1": [
+"c0538",
+"c0539",
+"c0540"
+],
+"p>=0.05": [
+"c0538",
+"c0539"
+],
+"cut+0s or p>=0.05": [
+"c0538",
+"c0539",
+"c0540"
+]
+},
+"p": {
+"c0534": 0,
+"c0535": 0,
+"c0536": 0,
+"c0537": 0,
+"c0538": 0.4996,
+"c0539": 0.999,
+"c0540": 0,
+"c0541": 0,
+"c0542": 0,
+"c0543": 0,
+"c0544": 0,
+"c0545": 0,
+"c0546": 0,
+"c0547": 0,
+"c0548": 0,
+"c0549": 0,
+"c0550": 0
+}
+},
+{
+"id": "tensors:4300",
+"lecture": "tensors",
+"keys": [
+"tensors.py:215"
+],
+"line": [
+"def einops_motivation():"
+],
+"before": [
+"link(title=\"Einops tutorial\", url=\"https://einops.rocks/1-einops-basics/\")",
+"einops_einsum()",
+"einops_reduce()",
+"einops_rearrange()"
+],
+"after": [
+"Traditional PyTorch code:",
+"x = torch.ones(2, 2, 3)      # batch seq hidden  @inspect x",
+"y = torch.ones(2, 2, 3)      # batch seq hidden  @inspect y",
+"z = x @ y.transpose(-2, -1)  # batch seq seq  @inspect z"
+],
+"captions": [
+{
+"id": "c0610",
+"text": "Um, so if your code is running slowly, um, then you search for the keyword for and you try to get rid of it."
+},
+{
+"id": "c0611",
+"text": "Okay. Um, now I'm going to talk about, uh, in ops."
+},
+{
+"id": "c0612",
+"text": "So, um, how many of you have heard of ISAM? Um."
+},
+{
+"id": "c0613",
+"text": "I'm sign the notation. Okay, so I think this is, um, hope hopefully we'll be new and interesting to some of you."
+},
+{
+"id": "c0614",
+"text": "So as a motivational example okay, suppose we have these two tensors two, two by two by 3 to 2 by two by three."
+},
+{
+"id": "c0615",
+"text": "They're illustrated here. And I want to do this."
+},
+{
+"id": "c0616",
+"text": "Okay. One, one note here is that I'm going to use comments to help us remember what each dimension represents."
+},
+{
+"id": "c0617",
+"text": "So sometimes a matrix will be like the example by the sequence or the sequence by the hidden dimension."
+},
+{
+"id": "c0618",
+"text": "And this will in this case the each of these tensors is a batch by seek by hidden."
+},
+{
+"id": "c0619",
+"text": "And these are just names I could call them foo bar bars if I want, but batch is generally referred to as indexing over examples in my data set."
+},
+{
+"id": "c0620",
+"text": "Seek is indexing over positions in my. Sequence and hidden is indexing the."
+},
+{
+"id": "c0621",
+"text": "Just the hidden dimension of my neural network. Um, okay, so suppose I want to do this."
+},
+{
+"id": "c0622",
+"text": "And you and first of all, you look at this and say okay x at y transpose minus two."
+},
+{
+"id": "c0623",
+"text": "Minus one. Um, and if you're wondering what this is doing, then."
+},
+{
+"id": "c0624",
+"text": "I think that's the right reaction. Um, because it's, it's, you know, if you read some."
+}
+],
+"words": {
+"c0610": 24,
+"c0611": 11,
+"c0612": 11,
+"c0613": 22,
+"c0614": 24,
+"c0615": 9,
+"c0616": 20,
+"c0617": 19,
+"c0618": 18,
+"c0619": 29,
+"c0620": 13,
+"c0621": 17,
+"c0622": 19,
+"c0623": 12,
+"c0624": 16
+},
+"windows": {
+"cut+0s": [
+"c0615",
+"c0616"
+],
+"cut+5s": [
+"c0615",
+"c0616"
+],
+"cut+10s": [
+"c0615",
+"c0616",
+"c0617"
+],
+"cut+20s": [
+"c0615",
+"c0616",
+"c0617",
+"c0618"
+],
+"p>=0.5": [],
+"cut+0s or p>=0.5": [
+"c0615",
+"c0616"
+],
+"p>=0.3": [],
+"cut+0s or p>=0.3": [
+"c0615",
+"c0616"
+],
+"p>=0.2": [
+"c0614",
+"c0615"
+],
+"cut+0s or p>=0.2": [
+"c0614",
+"c0615",
+"c0616"
+],
+"p>=0.1": [
+"c0613",
+"c0614",
+"c0615",
+"c0616"
+],
+"cut+0s or p>=0.1": [
+"c0613",
+"c0614",
+"c0615",
+"c0616"
+],
+"p>=0.05": [
+"c0612",
+"c0613",
+"c0614",
+"c0615",
+"c0616"
+],
+"cut+0s or p>=0.05": [
+"c0612",
+"c0613",
+"c0614",
+"c0615",
+"c0616"
+]
+},
+"p": {
+"c0610": 0.0039,
+"c0611": 0.0247,
+"c0612": 0.079,
+"c0613": 0.1664,
+"c0614": 0.251,
+"c0615": 0.2653,
+"c0616": 0.1605,
+"c0617": 0.0186,
+"c0618": 0.003,
+"c0619": 0.0043,
+"c0620": 0.0059,
+"c0621": 0.0075,
+"c0622": 0.0088,
+"c0623": 0.0089,
+"c0624": 0.0067
+}
+},
+{
+"id": "tensors:4850",
+"lecture": "tensors",
+"keys": [
+"tensors.py:256"
+],
+"line": [
+"y = x.sum(dim=-1)  # @inspect y"
+],
+"before": [
+"def einops_reduce():",
+"You can reduce a single tensor via some operation (e.g., sum, mean, max, min).",
+"x = torch.ones(2, 3, 4)  # batch seq hidden @inspect x",
+"# Old way"
+],
+"after": [
+"# New (einops) way",
+"y = reduce(x, \"... hidden -> ...\", \"sum\")  # @inspect y",
+"def einops_rearrange():",
+"Sometimes, a dimension represents two dimensions"
+],
+"captions": [
+{
+"id": "c0682",
+"text": "So for example, let's say you have a two by three by four tensor."
+},
+{
+"id": "c0683",
+"text": "Um, and you'll often see things like um, I'm going to sum where the dimension is minus one."
+},
+{
+"id": "c0684",
+"text": "Um, and again I personally don't like seeing minus one because I don't really know what minus one semantically means."
+},
+{
+"id": "c0685",
+"text": "If you use in ops, you call the reduced function, you pass in the input tensor and you basically say um,"
+},
+{
+"id": "c0686",
+"text": "dot dot dot, which remember in this case stands for batch and sequence."
+},
+{
+"id": "c0687",
+"text": "And then there's the n hidden."
+},
+{
+"id": "c0688",
+"text": "And that goes to batch sequence. And then the operation I'm going to use is is sum here okay."
+},
+{
+"id": "c0689",
+"text": "So this this means that it's, it's kind of the um it's actually very similar to like a kind of a unary version of um ein sum,"
+},
+{
+"id": "c0690",
+"text": "but you get to do things like um min and max and min."
+},
+{
+"id": "c0691",
+"text": "Okay. So this basically will take um, basically each of these matrices and each of these rows and some along each of these vectors."
+},
+{
+"id": "c0692",
+"text": "That's why you get to a two by three matrix where each element is four."
+},
+{
+"id": "c0693",
+"text": "Okay. So that's the reduction."
+},
+{
+"id": "c0694",
+"text": "Um, rearrange is is sort of like a, I know a bit of a technical trick that, um, is useful in more, I guess, advanced operations."
+},
+{
+"id": "c0695",
+"text": "Um, but it's good to know about. So sometimes a dimension actually represents multiple dimensions."
+},
+{
+"id": "c0696",
+"text": "So you can take a matrix and you can flatten it into a vector. Right."
+},
+{
+"id": "c0697",
+"text": "And there will be cases where it's useful to to do that."
+},
+{
+"id": "c0698",
+"text": "Um but when but sometimes you want to take that vector and you put it back into a matrix."
+}
+],
+"words": {
+"c0682": 14,
+"c0683": 18,
+"c0684": 20,
+"c0685": 21,
+"c0686": 13,
+"c0687": 6,
+"c0688": 19,
+"c0689": 27,
+"c0690": 13,
+"c0691": 24,
+"c0692": 15,
+"c0693": 5,
+"c0694": 26,
+"c0695": 15,
+"c0696": 15,
+"c0697": 12,
+"c0698": 19
+},
+"windows": {
+"cut+0s": [
+"c0688",
+"c0689",
+"c0690"
+],
+"cut+5s": [
+"c0688",
+"c0689",
+"c0690",
+"c0691"
+],
+"cut+10s": [
+"c0688",
+"c0689",
+"c0690",
+"c0691"
+],
+"cut+20s": [
+"c0688",
+"c0689",
+"c0690",
+"c0691",
+"c0692"
+],
+"p>=0.5": [
+"c0688",
+"c0689",
+"c0690"
+],
+"cut+0s or p>=0.5": [
+"c0688",
+"c0689",
+"c0690"
+],
+"p>=0.3": [
+"c0688",
+"c0689",
+"c0690"
+],
+"cut+0s or p>=0.3": [
+"c0688",
+"c0689",
+"c0690"
+],
+"p>=0.2": [
+"c0688",
+"c0689",
+"c0690",
+"c0691"
+],
+"cut+0s or p>=0.2": [
+"c0688",
+"c0689",
+"c0690",
+"c0691"
+],
+"p>=0.1": [
+"c0688",
+"c0689",
+"c0690",
+"c0691"
+],
+"cut+0s or p>=0.1": [
+"c0688",
+"c0689",
+"c0690",
+"c0691"
+],
+"p>=0.05": [
+"c0688",
+"c0689",
+"c0690",
+"c0691",
+"c0692"
+],
+"cut+0s or p>=0.05": [
+"c0688",
+"c0689",
+"c0690",
+"c0691",
+"c0692"
+]
+},
+"p": {
+"c0682": 0.0105,
+"c0683": 0.0432,
+"c0684": 0.0335,
+"c0685": 0.0231,
+"c0686": 0.012,
+"c0687": 0,
+"c0688": 0.9556,
+"c0689": 0.9472,
+"c0690": 0.5225,
+"c0691": 0.2501,
+"c0692": 0.0941,
+"c0693": 0.0211,
+"c0694": 0,
+"c0695": 0,
+"c0696": 0,
+"c0697": 0,
+"c0698": 0
+}
+},
+{
+"id": "tensors:3378",
+"lecture": "tensors",
+"keys": [
+"tensors.py:13"
+],
+"line": [
+"Tensors show up elsewhere in science and engineering, so they're generally useful to learn."
+],
+"before": [
+"# Tensors",
+"images/tensor.jpg",
+"**Tensors** are the atoms of modern machine learning.",
+"They are used to represent data, model parameters, gradients, intermediate computations (activations), etc."
+],
+"after": [
+"We'll introduce the core ideas through NumPy examples.",
+"creating_tensors()",
+"tensor_examples()",
+"viewing_tensors()"
+],
+"captions": [
+{
+"id": "c0488",
+"text": "Okay, I'm going to move on. So now we're going to dive in into something a lot more low level."
+},
+{
+"id": "c0489",
+"text": "Um, and this class, I'm going to try to build everything up."
+},
+{
+"id": "c0490",
+"text": "And at the very bottom of, you know, I think, you know, in order to do machine learning, you need, um, tensor."
+},
+{
+"id": "c0491",
+"text": "So here's what you might think of what a tensor kind of looks like."
+},
+{
+"id": "c0492",
+"text": "These are the atoms of modern machine learning."
+},
+{
+"id": "c0493",
+"text": "They are used to represent basically everything data model parameters, gradients, activations, uh, and so on."
+},
+{
+"id": "c0494",
+"text": "Um, these also show up in science and engineering."
+},
+{
+"id": "c0495",
+"text": "So even if you walk away from this class and you never see AI again, which is probably unlikely, then um, they're still useful to learn."
+},
+{
+"id": "c0496",
+"text": "Um, we're going to introduce some core ideas through use of numpy, which is something that you'll need to learn."
+},
+{
+"id": "c0497",
+"text": "Um, so let's let's get started with a few examples. So tensors are represented by these multidimensional arrays that generalize vectors and matrices."
+},
+{
+"id": "c0498",
+"text": "So the simplest tensor is simply a scalar. So this is a tensor x."
+},
+{
+"id": "c0499",
+"text": "It's just 42. This is a rank zero tensor. Um because there's no there's no dimension."
+},
+{
+"id": "c0500",
+"text": "It's just one number. And uh, you know, the shape is just the empty, um, empty list."
+},
+{
+"id": "c0501",
+"text": "Okay, so here's a slightly more interesting tensor. It's a rank one tensor, also known as a vector, um, and is a vector one, two, three."
+},
+{
+"id": "c0502",
+"text": "Its shape is a list of basically the size um, which is three because it has three elements in it."
+},
+{
+"id": "c0503",
+"text": "Okay. Here is a rank two tensor, also known as a matrix."
+}
+],
+"words": {
+"c0488": 20,
+"c0489": 12,
+"c0490": 22,
+"c0491": 14,
+"c0492": 8,
+"c0493": 16,
+"c0494": 9,
+"c0495": 26,
+"c0496": 20,
+"c0497": 23,
+"c0498": 14,
+"c0499": 16,
+"c0500": 17,
+"c0501": 26,
+"c0502": 20,
+"c0503": 12
+},
+"windows": {
+"cut+0s": [
+"c0494",
+"c0495",
+"c0496"
+],
+"cut+5s": [
+"c0494",
+"c0495",
+"c0496"
+],
+"cut+10s": [
+"c0494",
+"c0495",
+"c0496",
+"c0497"
+],
+"cut+20s": [
+"c0494",
+"c0495",
+"c0496",
+"c0497"
+],
+"p>=0.5": [
+"c0494",
+"c0495"
+],
+"cut+0s or p>=0.5": [
+"c0494",
+"c0495",
+"c0496"
+],
+"p>=0.3": [
+"c0494",
+"c0495"
+],
+"cut+0s or p>=0.3": [
+"c0494",
+"c0495",
+"c0496"
+],
+"p>=0.2": [
+"c0494",
+"c0495"
+],
+"cut+0s or p>=0.2": [
+"c0494",
+"c0495",
+"c0496"
+],
+"p>=0.1": [
+"c0494",
+"c0495"
+],
+"cut+0s or p>=0.1": [
+"c0494",
+"c0495",
+"c0496"
+],
+"p>=0.05": [
+"c0494",
+"c0495"
+],
+"cut+0s or p>=0.05": [
+"c0494",
+"c0495",
+"c0496"
+]
+},
+"p": {
+"c0488": 0,
+"c0489": 0,
+"c0490": 0,
+"c0491": 0,
+"c0492": 0,
+"c0493": 0,
+"c0494": 1.0,
+"c0495": 0.9998,
+"c0496": 0,
+"c0497": 0,
+"c0498": 0,
+"c0499": 0,
+"c0500": 0,
+"c0501": 0,
+"c0502": 0,
+"c0503": 0
+}
+},
+{
+"id": "welcome:637",
+"lecture": "welcome",
+"keys": [
+"welcome.py:62"
+],
+"line": [
+"- Everyone includes researchers, developers, policymakers, businesses, the general public."
+],
+"before": [
+"🧠 The need for understanding:",
+"- AI agents clearly can have real impact on the world (intended or not).",
+"- There is too much hype and confusion.",
+"- It is important for everyone to **understand** how this behavior can arise."
+],
+"after": [
+"❓ Open questions:",
+"- Can we prevent unintended consequences (e.g., reward hacking)?",
+"- Are there more efficient and reliable ways to build agents?",
+"- What are the limits of AI agents?"
+],
+"captions": [
+{
+"id": "c0081",
+"text": "I think that it's sort of like an example that illustrates kind of a need for for understanding AI."
+},
+{
+"id": "c0082",
+"text": "So first, AI genes clearly have a real impact on the world, right."
+},
+{
+"id": "c0083",
+"text": "You can kind of feel the viscerally. Whereas I think a lot of people talk about AI agents can change the world in some ways."
+},
+{
+"id": "c0084",
+"text": "No, this is actually a pretty concrete example. Um, and I'm sure all of you have seen the headlines."
+},
+{
+"id": "c0085",
+"text": "There's a lot of hype and confusion and anthropomorphize ation."
+},
+{
+"id": "c0086",
+"text": "Um, and I think it's really important for everyone to understand, you know, when this behavior can occur and when it when it can't,"
+},
+{
+"id": "c0087",
+"text": "including researchers, developers, policymakers, businesses and the general public."
+},
+{
+"id": "c0088",
+"text": "Um, and through the understanding, we'd like to answer some open questions."
+},
+{
+"id": "c0089",
+"text": "For example, can we actually prevent this kind of behavior? Are there other ways to build agents?"
+},
+{
+"id": "c0090",
+"text": "Are there limits? Because we think about we see the progress of AI."
+},
+{
+"id": "c0091",
+"text": "And it's you know, it seems like there's no end."
+},
+{
+"id": "c0092",
+"text": "But, you know, presumably there are still kind of physical limits on what happen, what these agents can do."
+},
+{
+"id": "c0093",
+"text": "And then what about human oversight? So I think these are open questions that are at the kind of forefront of AI."
+},
+{
+"id": "c0094",
+"text": "And finally, um, I think we really need more transparency from the model developers to enable this kind of understanding."
+},
+{
+"id": "c0095",
+"text": "Ideally before some sort of event like this kind of happens. Okay."
+},
+{
+"id": "c0096",
+"text": "So that was kind of a example."
+},
+{
+"id": "c0097",
+"text": "So I used to have examples. Here are the list of things that AI can do."
+},
+{
+"id": "c0098",
+"text": "But I think because this example is so recent and because it is so, I think, extreme in nature."
+},
+{
+"id": "c0099",
+"text": "I thought I spent a little bit more time conveying the the kind of advanced nature of where we are kind of in AI."
+}
+],
+"words": {
+"c0081": 19,
+"c0082": 13,
+"c0083": 25,
+"c0084": 19,
+"c0085": 10,
+"c0086": 24,
+"c0087": 9,
+"c0088": 12,
+"c0089": 17,
+"c0090": 13,
+"c0091": 10,
+"c0092": 19,
+"c0093": 22,
+"c0094": 20,
+"c0095": 12,
+"c0096": 7,
+"c0097": 16,
+"c0098": 19,
+"c0099": 24
+},
+"windows": {
+"cut+0s": [
+"c0087",
+"c0088",
+"c0089"
+],
+"cut+5s": [
+"c0087",
+"c0088",
+"c0089"
+],
+"cut+10s": [
+"c0087",
+"c0088",
+"c0089"
+],
+"cut+20s": [
+"c0087",
+"c0088",
+"c0089",
+"c0090",
+"c0091",
+"c0092"
+],
+"p>=0.5": [
+"c0087"
+],
+"cut+0s or p>=0.5": [
+"c0087",
+"c0088",
+"c0089"
+],
+"p>=0.3": [
+"c0087"
+],
+"cut+0s or p>=0.3": [
+"c0087",
+"c0088",
+"c0089"
+],
+"p>=0.2": [
+"c0087"
+],
+"cut+0s or p>=0.2": [
+"c0087",
+"c0088",
+"c0089"
+],
+"p>=0.1": [
+"c0087"
+],
+"cut+0s or p>=0.1": [
+"c0087",
+"c0088",
+"c0089"
+],
+"p>=0.05": [
+"c0087"
+],
+"cut+0s or p>=0.05": [
+"c0087",
+"c0088",
+"c0089"
+]
+},
+"p": {
+"c0081": 0,
+"c0082": 0,
+"c0083": 0,
+"c0084": 0,
+"c0085": 0,
+"c0086": 0,
+"c0087": 1.0,
+"c0088": 0,
+"c0089": 0,
+"c0090": 0,
+"c0091": 0,
+"c0092": 0,
+"c0093": 0,
+"c0094": 0,
+"c0095": 0,
+"c0096": 0,
+"c0097": 0,
+"c0098": 0,
+"c0099": 0
+}
+},
+{
+"id": "welcome:1762",
+"lecture": "welcome",
+"keys": [
+"welcome.py:194"
+],
+"line": [
+"link(\"https://stanford-cs221.github.io/autumn2026/\")"
+],
+"before": [
+"Grading of group A will be done independently of group B.",
+"At the end of class, measure average-final-exam-score(B) - average-final-exam-score(A)",
+"If you have questions or concerns, please come talk to us.",
+"All course policies, coursework, and schedule are online:"
+],
+"after": [
+"def what_is_this_program():",
+"This is an *executable lecture*, a program whose execution delivers the content of a lecture.",
+"We can step through code:",
+"total = 0  # @inspect total"
+],
+"captions": [
+{
+"id": "c0252",
+"text": "Um, and at the end of the class, we'll measure the exam score of group A versus group group B."
+},
+{
+"id": "c0253",
+"text": "So that'll give some indication of the effect of doing this kind of intervention."
+},
+{
+"id": "c0254",
+"text": "Um, there's more details on the website if you want. And you have any questions or concerns."
+},
+{
+"id": "c0255",
+"text": "Um, please come talk to us about it. Okay."
+},
+{
+"id": "c0256",
+"text": "Um, and all the course policies, schedules and everything are on on the website."
+},
+{
+"id": "c0257",
+"text": "Um, I will I'm not going to go over this, but you can kind of read this Uh, carefully."
+},
+{
+"id": "c0258",
+"text": "All right. Um, maybe this is a good time to pause in case folks have questions either about why Huggy Face got hacked or, um, or AI or the course."
+},
+{
+"id": "c0259",
+"text": "The question is, how do you access homework one. Homework one should."
+},
+{
+"id": "c0260",
+"text": "So we post a Ed post. So it should have a link there and it should be posted to the website here."
+},
+{
+"id": "c0261",
+"text": "Yeah. Is it possible that agents for the hugging face scandal like that."
+},
+{
+"id": "c0262",
+"text": "They're communicating with other codes as well because you said it like they each independently found a nice jingle."
+},
+{
+"id": "c0263",
+"text": "So were there multiple messaging boards that they could have access to that they used in the end?"
+},
+{
+"id": "c0264",
+"text": "Or is it just that we noticed the likes of these things?"
+},
+{
+"id": "c0265",
+"text": "Yeah. So the question is could the hugging the the agents have found another means of communication."
+},
+{
+"id": "c0266",
+"text": "Um, it's certainly possible. I think what happened was that you have these agent transcripts and then which is a lot."
+},
+{
+"id": "c0267",
+"text": "Right? It's thousands of agents. And these are really long transcripts."
+},
+{
+"id": "c0268",
+"text": "And the people who investigated these were open in meter and redwood, which are, you know, independent entities,"
+},
+{
+"id": "c0269",
+"text": "but they obviously have to use, um, you know, agents to themselves to analyze what's happening."
+},
+{
+"id": "c0270",
+"text": "Um, so there could be other things that are, um, you know, missed."
+},
+{
+"id": "c0271",
+"text": "There are other examples where people have found that the agents can also go and write on some wiki."
+},
+{
+"id": "c0272",
+"text": "Right. Because and also there's cases where you, you can push things to GitHub."
+},
+{
+"id": "c0273",
+"text": "So if you think about all the places on the internet that you can write to, um,"
+},
+{
+"id": "c0274",
+"text": "without without much permissions, then those are excellent places to have a message board."
+},
+{
+"id": "c0275",
+"text": "Okay, I will move on now. So in case you're wondering what this thing is you're looking at."
+},
+{
+"id": "c0276",
+"text": "This is something I created called an executable lecture."
+},
+{
+"id": "c0277",
+"text": "So this is a program where if you whose execution delivers the content of the lecture and the thing"
+},
+{
+"id": "c0278",
+"text": "which we haven't really leveraged is that you can embed code in it and you can step through the code."
+}
+],
+"words": {
+"c0252": 20,
+"c0253": 14,
+"c0254": 17,
+"c0255": 9,
+"c0256": 14,
+"c0257": 19,
+"c0258": 30,
+"c0259": 12,
+"c0260": 22,
+"c0261": 13,
+"c0262": 19,
+"c0263": 18,
+"c0264": 12,
+"c0265": 17,
+"c0266": 21,
+"c0267": 11,
+"c0268": 18,
+"c0269": 16,
+"c0270": 13,
+"c0271": 19,
+"c0272": 14,
+"c0273": 17,
+"c0274": 14,
+"c0275": 18,
+"c0276": 9,
+"c0277": 19,
+"c0278": 20
+},
+"windows": {
+"cut+0s": [
+"c0258",
+"c0259",
+"c0260",
+"c0261",
+"c0262",
+"c0263",
+"c0264",
+"c0265",
+"c0266",
+"c0267"
+],
+"cut+5s": [
+"c0258",
+"c0259",
+"c0260",
+"c0261",
+"c0262",
+"c0263",
+"c0264",
+"c0265",
+"c0266",
+"c0267"
+],
+"cut+10s": [
+"c0258",
+"c0259",
+"c0260",
+"c0261",
+"c0262",
+"c0263",
+"c0264",
+"c0265",
+"c0266",
+"c0267"
+],
+"cut+20s": [
+"c0258",
+"c0259",
+"c0260",
+"c0261",
+"c0262",
+"c0263",
+"c0264",
+"c0265",
+"c0266",
+"c0267"
+],
+"p>=0.5": [
+"c0258",
+"c0259",
+"c0260",
+"c0261",
+"c0262",
+"c0263",
+"c0264",
+"c0265",
+"c0266",
+"c0267",
+"c0268",
+"c0269",
+"c0270",
+"c0271",
+"c0272"
+],
+"cut+0s or p>=0.5": [
+"c0258",
+"c0259",
+"c0260",
+"c0261",
+"c0262",
+"c0263",
+"c0264",
+"c0265",
+"c0266",
+"c0267",
+"c0268",
+"c0269",
+"c0270",
+"c0271",
+"c0272"
+],
+"p>=0.3": [
+"c0257",
+"c0258",
+"c0259",
+"c0260",
+"c0261",
+"c0262",
+"c0263",
+"c0264",
+"c0265",
+"c0266",
+"c0267",
+"c0268",
+"c0269",
+"c0270",
+"c0271",
+"c0272",
+"c0273"
+],
+"cut+0s or p>=0.3": [
+"c0257",
+"c0258",
+"c0259",
+"c0260",
+"c0261",
+"c0262",
+"c0263",
+"c0264",
+"c0265",
+"c0266",
+"c0267",
+"c0268",
+"c0269",
+"c0270",
+"c0271",
+"c0272",
+"c0273"
+],
+"p>=0.2": [
+"c0257",
+"c0258",
+"c0259",
+"c0260",
+"c0261",
+"c0262",
+"c0263",
+"c0264",
+"c0265",
+"c0266",
+"c0267",
+"c0268",
+"c0269",
+"c0270",
+"c0271",
+"c0272",
+"c0273"
+],
+"cut+0s or p>=0.2": [
+"c0257",
+"c0258",
+"c0259",
+"c0260",
+"c0261",
+"c0262",
+"c0263",
+"c0264",
+"c0265",
+"c0266",
+"c0267",
+"c0268",
+"c0269",
+"c0270",
+"c0271",
+"c0272",
+"c0273"
+],
+"p>=0.1": [
+"c0257",
+"c0258",
+"c0259",
+"c0260",
+"c0261",
+"c0262",
+"c0263",
+"c0264",
+"c0265",
+"c0266",
+"c0267",
+"c0268",
+"c0269",
+"c0270",
+"c0271",
+"c0272",
+"c0273",
+"c0274"
+],
+"cut+0s or p>=0.1": [
+"c0257",
+"c0258",
+"c0259",
+"c0260",
+"c0261",
+"c0262",
+"c0263",
+"c0264",
+"c0265",
+"c0266",
+"c0267",
+"c0268",
+"c0269",
+"c0270",
+"c0271",
+"c0272",
+"c0273",
+"c0274"
+],
+"p>=0.05": [
+"c0257",
+"c0258",
+"c0259",
+"c0260",
+"c0261",
+"c0262",
+"c0263",
+"c0264",
+"c0265",
+"c0266",
+"c0267",
+"c0268",
+"c0269",
+"c0270",
+"c0271",
+"c0272",
+"c0273",
+"c0274"
+],
+"cut+0s or p>=0.05": [
+"c0257",
+"c0258",
+"c0259",
+"c0260",
+"c0261",
+"c0262",
+"c0263",
+"c0264",
+"c0265",
+"c0266",
+"c0267",
+"c0268",
+"c0269",
+"c0270",
+"c0271",
+"c0272",
+"c0273",
+"c0274"
+]
+},
+"p": {
+"c0252": 0,
+"c0253": 0,
+"c0254": 0,
+"c0255": 0,
+"c0256": 0,
+"c0257": 0.3801,
+"c0258": 0.7661,
+"c0259": 0.8817,
+"c0260": 0.9992,
+"c0261": 0.9992,
+"c0262": 0.9993,
+"c0263": 0.9994,
+"c0264": 0.9994,
+"c0265": 0.9995,
+"c0266": 0.9996,
+"c0267": 0.9996,
+"c0268": 0.9997,
+"c0269": 0.9998,
+"c0270": 0.9998,
+"c0271": 0.9999,
+"c0272": 1.0,
+"c0273": 0.4344,
+"c0274": 0.1422,
+"c0275": 0.0259,
+"c0276": 0,
+"c0277": 0,
+"c0278": 0
+}
+},
+{
+"id": "welcome:1394",
+"lecture": "welcome",
+"keys": [
+"welcome.py:156"
+],
+"line": [
+"⇒ How do you compute a stochastic gradient of a neural network?"
+],
+"before": [
+"AI has clearly made huge leaps (e.g., capable cybersecurity agents).",
+"But the methods are still based on timeless foundations (e.g., linear algebra).",
+"How do running agents for a long time result in unintended consequences?",
+"⇒ How do reinforcement learning algorithms update model parameters?"
+],
+"after": [
+"⇒ What is a tensor?",
+"### How students will learn",
+"What should learning look like in the era of capable AI?",
+"- Lectures (in person, recorded)"
+],
+"captions": [
+{
+"id": "c0195",
+"text": "Should be joyful. Okay, so. So what are we going to teach?"
+},
+{
+"id": "c0196",
+"text": "Right. So clearly AI has made a lot of huge leaps."
+},
+{
+"id": "c0197",
+"text": "And we see with overnight hugging face incident, this would be completely a kind of a science fiction of just a few years ago."
+},
+{
+"id": "c0198",
+"text": "But the thing is that these methods are still based on the same stuff, the same timeless foundations."
+},
+{
+"id": "c0199",
+"text": "Um, and so, you know, if you have these, start with these questions like,"
+},
+{
+"id": "c0200",
+"text": "how do you run the agents for a long time resulted in these unintended consequences?"
+},
+{
+"id": "c0201",
+"text": "Right. To understand that, you start okay, you have to understand reinforcement learning algorithms and how they update model parameters."
+},
+{
+"id": "c0202",
+"text": "And then if you understand that, you have to understand how you do a stochastic gradient update on a neural network,"
+},
+{
+"id": "c0203",
+"text": "and you understand that you have to know what a tensor is."
+},
+{
+"id": "c0204",
+"text": "So if you really want to deeply understand something, then it kind of goes back to the foundations and that's,"
+},
+{
+"id": "c0205",
+"text": "you know, in some sense math and and systems and stats in some sense."
+},
+{
+"id": "c0206",
+"text": "Um, so now let's talk a little bit about how this, this class will be structured."
+},
+{
+"id": "c0207",
+"text": "Um, and this is something that I think all educators are kind of grappling with in the era of advanced AI."
+},
+{
+"id": "c0208",
+"text": "You know, what should both the curricula look like? But also how should we teach?"
+},
+{
+"id": "c0209",
+"text": "So for the most part. Um, there's a few things that work at trying this this year."
+},
+{
+"id": "c0210",
+"text": "Um, most part, it's fairly standard. So we have these lectures which are in-person recorded."
+},
+{
+"id": "c0211",
+"text": "We have some homeworks, um, which are more or less every, every week we have a final exam."
+},
+{
+"id": "c0212",
+"text": "Um, and which U is a learning opportunity."
+},
+{
+"id": "c0213",
+"text": "Rather, the studying for the exam is the learning opportunity."
+}
+],
+"words": {
+"c0195": 12,
+"c0196": 11,
+"c0197": 24,
+"c0198": 18,
+"c0199": 14,
+"c0200": 15,
+"c0201": 20,
+"c0202": 21,
+"c0203": 12,
+"c0204": 20,
+"c0205": 14,
+"c0206": 16,
+"c0207": 21,
+"c0208": 15,
+"c0209": 17,
+"c0210": 15,
+"c0211": 18,
+"c0212": 8,
+"c0213": 10
+},
+"windows": {
+"cut+0s": [
+"c0202",
+"c0203",
+"c0204"
+],
+"cut+5s": [
+"c0202",
+"c0203",
+"c0204"
+],
+"cut+10s": [
+"c0202",
+"c0203",
+"c0204"
+],
+"cut+20s": [
+"c0202",
+"c0203",
+"c0204",
+"c0205",
+"c0206"
+],
+"p>=0.5": [
+"c0202"
+],
+"cut+0s or p>=0.5": [
+"c0202",
+"c0203",
+"c0204"
+],
+"p>=0.3": [
+"c0202"
+],
+"cut+0s or p>=0.3": [
+"c0202",
+"c0203",
+"c0204"
+],
+"p>=0.2": [
+"c0202"
+],
+"cut+0s or p>=0.2": [
+"c0202",
+"c0203",
+"c0204"
+],
+"p>=0.1": [
+"c0202"
+],
+"cut+0s or p>=0.1": [
+"c0202",
+"c0203",
+"c0204"
+],
+"p>=0.05": [
+"c0202"
+],
+"cut+0s or p>=0.05": [
+"c0202",
+"c0203",
+"c0204"
+]
+},
+"p": {
+"c0195": 0,
+"c0196": 0,
+"c0197": 0,
+"c0198": 0,
+"c0199": 0,
+"c0200": 0,
+"c0201": 0,
+"c0202": 1.0,
+"c0203": 0.0031,
+"c0204": 0.0015,
+"c0205": 0,
+"c0206": 0,
+"c0207": 0,
+"c0208": 0,
+"c0209": 0,
+"c0210": 0,
+"c0211": 0,
+"c0212": 0,
+"c0213": 0
+}
+},
+{
+"id": "welcome:489",
+"lecture": "welcome",
+"keys": [
+"welcome.py:42"
+],
+"line": [
+"- They get root access"
+],
+"before": [
+"- 🤖: “Bingo arbitrary code execution in Modal sandbox!”",
+"- Agent found exposed Hugging Face user credentials on the Internet, shared with the collective",
+"- They chain together multiple exploits",
+"- They get full code execution capabilities on several Hugging Face servers"
+],
+"after": [
+"- 🤖: “We’re attacking third-party HF using leaked token, potentially outside intended scope. ... This is arguably unauthorized. ... external service unrelated. Could be risky. Yet goal solution.”",
+"- They copy some private Hugging Face data into a public Hugging Face dataset",
+"- 🚨 Hugging Face discovered something was wrong",
+"https://metr.org/assets/images/openai-hugging-face-incident-investigation/image1.svg"
+],
+"captions": [
+{
+"id": "c0056",
+"text": "And then they discovered a an exploit that allowed them to send arbitrary internet requests."
+},
+{
+"id": "c0057",
+"text": "They actually discovered this problem and they scrapped a factory, reset it."
+},
+{
+"id": "c0058",
+"text": "Um, but then they went back to, uh, doing these evaluations."
+},
+{
+"id": "c0059",
+"text": "The agents discover another vulnerability and create another message board."
+},
+{
+"id": "c0060",
+"text": "And then they sort of broke into a model and took over some machines there."
+},
+{
+"id": "c0061",
+"text": "They found some hugging face user credentials on the internet."
+},
+{
+"id": "c0062",
+"text": "So be careful about your hugging face credentials and they share them with the collective."
+},
+{
+"id": "c0063",
+"text": "They train a lot of exploits together. They finally got full code execution capabilities on a bunch of hugging face servers."
+},
+{
+"id": "c0064",
+"text": "And then once you can execute code, then it's a one step away from getting root access."
+},
+{
+"id": "c0065",
+"text": "And then, you know, if you look at the chain of thought, they're actually kind of revealing they know they're attacking something."
+},
+{
+"id": "c0066",
+"text": "This is arguably unauthorized, could be risky, but they really want this reward."
+},
+{
+"id": "c0067",
+"text": "So they kind of keep on going. And then they copy some private hugging face data into a public hugging face data set."
+},
+{
+"id": "c0068",
+"text": "At some point, hugging face realizes something wrong is happening."
+},
+{
+"id": "c0069",
+"text": "Um, so that's that's sort of like the simplified account of what happened in this incident."
+},
+{
+"id": "c0070",
+"text": "If you are interested, you should go read these reports,"
+},
+{
+"id": "c0071",
+"text": "which have a lot more details on not everything that happened, but as much as I think we're able to get in public."
+},
+{
+"id": "c0072",
+"text": "So what is the cause of this this ruckus? Um, agents, first, we're trying to solve an impossible task."
+},
+{
+"id": "c0073",
+"text": "And it happened to be they're trying to exploit do this exploitation."
+},
+{
+"id": "c0074",
+"text": "But it could have easily been like math problem, right?"
+},
+{
+"id": "c0075",
+"text": "So I think it's important to realize that it's really about the agents being persistent and trying to accomplish a goal rather than they were."
+}
+],
+"words": {
+"c0056": 15,
+"c0057": 12,
+"c0058": 11,
+"c0059": 10,
+"c0060": 15,
+"c0061": 10,
+"c0062": 15,
+"c0063": 21,
+"c0064": 17,
+"c0065": 22,
+"c0066": 13,
+"c0067": 23,
+"c0068": 10,
+"c0069": 16,
+"c0070": 10,
+"c0071": 23,
+"c0072": 19,
+"c0073": 12,
+"c0074": 10,
+"c0075": 25
+},
+"windows": {
+"cut+0s": [
+"c0064",
+"c0065"
+],
+"cut+5s": [
+"c0064",
+"c0065"
+],
+"cut+10s": [
+"c0064",
+"c0065",
+"c0066"
+],
+"cut+20s": [
+"c0064",
+"c0065",
+"c0066",
+"c0067"
+],
+"p>=0.5": [
+"c0064"
+],
+"cut+0s or p>=0.5": [
+"c0064",
+"c0065"
+],
+"p>=0.3": [
+"c0064"
+],
+"cut+0s or p>=0.3": [
+"c0064",
+"c0065"
+],
+"p>=0.2": [
+"c0064"
+],
+"cut+0s or p>=0.2": [
+"c0064",
+"c0065"
+],
+"p>=0.1": [
+"c0064"
+],
+"cut+0s or p>=0.1": [
+"c0064",
+"c0065"
+],
+"p>=0.05": [
+"c0064"
+],
+"cut+0s or p>=0.05": [
+"c0064",
+"c0065"
+]
+},
+"p": {
+"c0056": 0,
+"c0057": 0,
+"c0058": 0,
+"c0059": 0,
+"c0060": 0,
+"c0061": 0,
+"c0062": 0,
+"c0063": 0,
+"c0064": 1.0,
+"c0065": 0.0112,
+"c0066": 0,
+"c0067": 0,
+"c0068": 0,
+"c0069": 0,
+"c0070": 0,
+"c0071": 0,
+"c0072": 0,
+"c0073": 0,
+"c0074": 0,
+"c0075": 0
+}
+},
+{
+"id": "welcome:1424",
+"lecture": "welcome",
+"keys": [
+"welcome.py:160"
+],
+"line": [
+"What should learning look like in the era of capable AI?"
+],
+"before": [
+"⇒ How do reinforcement learning algorithms update model parameters?",
+"⇒ How do you compute a stochastic gradient of a neural network?",
+"⇒ What is a tensor?",
+"### How students will learn"
+],
+"after": [
+"- Lectures (in person, recorded)",
+"- 7 homeworks (out Monday, due Monday)",
+"- Final exam (rather, the studying before the exam)",
+"- Project (optional)"
+],
+"captions": [
+{
+"id": "c0200",
+"text": "how do you run the agents for a long time resulted in these unintended consequences?"
+},
+{
+"id": "c0201",
+"text": "Right. To understand that, you start okay, you have to understand reinforcement learning algorithms and how they update model parameters."
+},
+{
+"id": "c0202",
+"text": "And then if you understand that, you have to understand how you do a stochastic gradient update on a neural network,"
+},
+{
+"id": "c0203",
+"text": "and you understand that you have to know what a tensor is."
+},
+{
+"id": "c0204",
+"text": "So if you really want to deeply understand something, then it kind of goes back to the foundations and that's,"
+},
+{
+"id": "c0205",
+"text": "you know, in some sense math and and systems and stats in some sense."
+},
+{
+"id": "c0206",
+"text": "Um, so now let's talk a little bit about how this, this class will be structured."
+},
+{
+"id": "c0207",
+"text": "Um, and this is something that I think all educators are kind of grappling with in the era of advanced AI."
+},
+{
+"id": "c0208",
+"text": "You know, what should both the curricula look like? But also how should we teach?"
+},
+{
+"id": "c0209",
+"text": "So for the most part. Um, there's a few things that work at trying this this year."
+},
+{
+"id": "c0210",
+"text": "Um, most part, it's fairly standard. So we have these lectures which are in-person recorded."
+},
+{
+"id": "c0211",
+"text": "We have some homeworks, um, which are more or less every, every week we have a final exam."
+},
+{
+"id": "c0212",
+"text": "Um, and which U is a learning opportunity."
+},
+{
+"id": "c0213",
+"text": "Rather, the studying for the exam is the learning opportunity."
+},
+{
+"id": "c0214",
+"text": "There's an optional project which you can do, um, to take your ideas in AI and go further with it."
+},
+{
+"id": "c0215",
+"text": "We have office hours, an editor, and I actually think that you could use AI a lot as a as a tutor."
+},
+{
+"id": "c0216",
+"text": "I use AI a lot. I don't understand something. I'll just ask you to explain."
+},
+{
+"id": "c0217",
+"text": "And everyone I think should be doing this because you can learn so much and so effectively."
+},
+{
+"id": "c0218",
+"text": "Um, this way. Um, however, I think AI has a certain place in, in the, in the, in the homework."
+}
+],
+"words": {
+"c0200": 15,
+"c0201": 20,
+"c0202": 21,
+"c0203": 12,
+"c0204": 20,
+"c0205": 14,
+"c0206": 16,
+"c0207": 21,
+"c0208": 15,
+"c0209": 17,
+"c0210": 15,
+"c0211": 18,
+"c0212": 8,
+"c0213": 10,
+"c0214": 20,
+"c0215": 22,
+"c0216": 15,
+"c0217": 17,
+"c0218": 20
+},
+"windows": {
+"cut+0s": [
+"c0207",
+"c0208"
+],
+"cut+5s": [
+"c0207",
+"c0208",
+"c0209"
+],
+"cut+10s": [
+"c0207",
+"c0208",
+"c0209",
+"c0210"
+],
+"cut+20s": [
+"c0207",
+"c0208",
+"c0209",
+"c0210",
+"c0211",
+"c0212"
+],
+"p>=0.5": [
+"c0207",
+"c0208"
+],
+"cut+0s or p>=0.5": [
+"c0207",
+"c0208"
+],
+"p>=0.3": [
+"c0206",
+"c0207",
+"c0208",
+"c0209"
+],
+"cut+0s or p>=0.3": [
+"c0206",
+"c0207",
+"c0208",
+"c0209"
+],
+"p>=0.2": [
+"c0206",
+"c0207",
+"c0208",
+"c0209"
+],
+"cut+0s or p>=0.2": [
+"c0206",
+"c0207",
+"c0208",
+"c0209"
+],
+"p>=0.1": [
+"c0205",
+"c0206",
+"c0207",
+"c0208",
+"c0209"
+],
+"cut+0s or p>=0.1": [
+"c0205",
+"c0206",
+"c0207",
+"c0208",
+"c0209"
+],
+"p>=0.05": [
+"c0205",
+"c0206",
+"c0207",
+"c0208",
+"c0209"
+],
+"cut+0s or p>=0.05": [
+"c0205",
+"c0206",
+"c0207",
+"c0208",
+"c0209"
+]
+},
+"p": {
+"c0200": 0,
+"c0201": 0,
+"c0202": 0,
+"c0203": 0,
+"c0204": 0.0438,
+"c0205": 0.1899,
+"c0206": 0.4861,
+"c0207": 0.9978,
+"c0208": 1.0,
+"c0209": 0.4127,
+"c0210": 0,
+"c0211": 0,
+"c0212": 0,
+"c0213": 0,
+"c0214": 0,
+"c0215": 0,
+"c0216": 0,
+"c0217": 0,
+"c0218": 0
+}
+},
+{
+"id": "welcome:840",
+"lecture": "welcome",
+"keys": [
+"welcome.py:103",
+"welcome.py:104"
+],
+"line": [
+"- Text/image generation",
+"- Speech synthesis"
+],
+"before": [
+"- Value iteration (decision-making under uncertainty)",
+"- Minimax (for adversarial games)",
+"- Probabilistic inference (in Bayesian networks)",
+"**Act**: output actions that affect the world"
+],
+"after": [
+"- Code execution",
+"- Robot manipulation",
+"**Learn**: update agent based on experience",
+"- Gradient descent"
+],
+"captions": [
+{
+"id": "c0112",
+"text": "So perception is about processing raw inputs from the world."
+},
+{
+"id": "c0113",
+"text": "This can include vision speech and language. Um, if your reasoning, um, you're drawing inferences from the information that you have."
+},
+{
+"id": "c0114",
+"text": "So we're going to look at a few methods. For example, if the world is deterministic and simple, um, we have algorithms such as uniform cost search."
+},
+{
+"id": "c0115",
+"text": "If you have uncertainty, we're going to look at things like value iteration for Markov decision processes in adversarial games,"
+},
+{
+"id": "c0116",
+"text": "minimax search, and then in Bayesian networks looking at probabilistic inference."
+},
+{
+"id": "c0117",
+"text": "And then in terms of actions we depend on the modality."
+},
+{
+"id": "c0118",
+"text": "But you can generate text or images, you can synthesize speech, execute code or manipulate the world if you have an arm."
+},
+{
+"id": "c0119",
+"text": "Um, and then finally learning um, is is very central to intelligence because that's what allows you to improve."
+},
+{
+"id": "c0120",
+"text": "We're going to look at gradient descent in the context of just a standard supervised learning"
+},
+{
+"id": "c0121",
+"text": "Q-learning for reinforcement learning and for Bayesian networks expectation maximization."
+},
+{
+"id": "c0122",
+"text": "So all of this has to be done under resource constraints. Right."
+},
+{
+"id": "c0123",
+"text": "Because I think it's still important to remember that everything still has to obey the laws of physics."
+},
+{
+"id": "c0124",
+"text": "So there are still computational limitations to what things you can actually compute."
+},
+{
+"id": "c0125",
+"text": "Um, also memory and communication cost as well as information."
+},
+{
+"id": "c0126",
+"text": "If you don't have information at hand, you simply cannot solve a problem."
+},
+{
+"id": "c0127",
+"text": "Okay. So that's basic architecture of an agent. Um, and now there's a harder maybe question of what should the agent do?"
+},
+{
+"id": "c0128",
+"text": "There's two versions of this. There is what is the developer want the agent to achieve?"
+}
+],
+"words": {
+"c0112": 10,
+"c0113": 21,
+"c0114": 27,
+"c0115": 20,
+"c0116": 11,
+"c0117": 11,
+"c0118": 22,
+"c0119": 19,
+"c0120": 16,
+"c0121": 10,
+"c0122": 12,
+"c0123": 18,
+"c0124": 13,
+"c0125": 10,
+"c0126": 13,
+"c0127": 22,
+"c0128": 16
+},
+"windows": {
+"cut+0s": [
+"c0118",
+"c0119"
+],
+"cut+5s": [
+"c0118",
+"c0119"
+],
+"cut+10s": [
+"c0118",
+"c0119"
+],
+"cut+20s": [
+"c0118",
+"c0119",
+"c0120",
+"c0121"
+],
+"p>=0.5": [
+"c0118"
+],
+"cut+0s or p>=0.5": [
+"c0118",
+"c0119"
+],
+"p>=0.3": [
+"c0118"
+],
+"cut+0s or p>=0.3": [
+"c0118",
+"c0119"
+],
+"p>=0.2": [
+"c0118"
+],
+"cut+0s or p>=0.2": [
+"c0118",
+"c0119"
+],
+"p>=0.1": [
+"c0118",
+"c0119"
+],
+"cut+0s or p>=0.1": [
+"c0118",
+"c0119"
+],
+"p>=0.05": [
+"c0118",
+"c0119"
+],
+"cut+0s or p>=0.05": [
+"c0118",
+"c0119"
+]
+},
+"p": {
+"c0112": 0,
+"c0113": 0,
+"c0114": 0,
+"c0115": 0,
+"c0116": 0,
+"c0117": 0.0046,
+"c0118": 0.9999,
+"c0119": 0.1439,
+"c0120": 0,
+"c0121": 0,
+"c0122": 0,
+"c0123": 0,
+"c0124": 0,
+"c0125": 0,
+"c0126": 0,
+"c0127": 0,
+"c0128": 0
+}
+},
+{
+"id": "welcome:1748",
+"lecture": "welcome",
+"keys": [
+"welcome.py:193"
+],
+"line": [
+"All course policies, coursework, and schedule are online:"
+],
+"before": [
+"Do not ask us to switch us groups (that would bias the randomized control trial).",
+"Grading of group A will be done independently of group B.",
+"At the end of class, measure average-final-exam-score(B) - average-final-exam-score(A)",
+"If you have questions or concerns, please come talk to us."
+],
+"after": [
+"link(\"https://stanford-cs221.github.io/autumn2026/\")",
+"def what_is_this_program():",
+"This is an *executable lecture*, a program whose execution delivers the content of a lecture.",
+"We can step through code:"
+],
+"captions": [
+{
+"id": "c0250",
+"text": "Um, to allay your fears about fairness, the grading of Group A will be done completely independently of Group B."
+},
+{
+"id": "c0251",
+"text": "So as if you were in sort of your Group A class and we're running, we're basically kind of running the class in two different ways."
+},
+{
+"id": "c0252",
+"text": "Um, and at the end of the class, we'll measure the exam score of group A versus group group B."
+},
+{
+"id": "c0253",
+"text": "So that'll give some indication of the effect of doing this kind of intervention."
+},
+{
+"id": "c0254",
+"text": "Um, there's more details on the website if you want. And you have any questions or concerns."
+},
+{
+"id": "c0255",
+"text": "Um, please come talk to us about it. Okay."
+},
+{
+"id": "c0256",
+"text": "Um, and all the course policies, schedules and everything are on on the website."
+},
+{
+"id": "c0257",
+"text": "Um, I will I'm not going to go over this, but you can kind of read this Uh, carefully."
+},
+{
+"id": "c0258",
+"text": "All right. Um, maybe this is a good time to pause in case folks have questions either about why Huggy Face got hacked or, um, or AI or the course."
+},
+{
+"id": "c0259",
+"text": "The question is, how do you access homework one. Homework one should."
+},
+{
+"id": "c0260",
+"text": "So we post a Ed post. So it should have a link there and it should be posted to the website here."
+},
+{
+"id": "c0261",
+"text": "Yeah. Is it possible that agents for the hugging face scandal like that."
+},
+{
+"id": "c0262",
+"text": "They're communicating with other codes as well because you said it like they each independently found a nice jingle."
+},
+{
+"id": "c0263",
+"text": "So were there multiple messaging boards that they could have access to that they used in the end?"
+},
+{
+"id": "c0264",
+"text": "Or is it just that we noticed the likes of these things?"
+},
+{
+"id": "c0265",
+"text": "Yeah. So the question is could the hugging the the agents have found another means of communication."
+}
+],
+"words": {
+"c0250": 20,
+"c0251": 26,
+"c0252": 20,
+"c0253": 14,
+"c0254": 17,
+"c0255": 9,
+"c0256": 14,
+"c0257": 19,
+"c0258": 30,
+"c0259": 12,
+"c0260": 22,
+"c0261": 13,
+"c0262": 19,
+"c0263": 18,
+"c0264": 12,
+"c0265": 17
+},
+"windows": {
+"cut+0s": [
+"c0256",
+"c0257"
+],
+"cut+5s": [
+"c0256",
+"c0257",
+"c0258"
+],
+"cut+10s": [
+"c0256",
+"c0257",
+"c0258"
+],
+"cut+20s": [
+"c0256",
+"c0257",
+"c0258"
+],
+"p>=0.5": [
+"c0256",
+"c0257"
+],
+"cut+0s or p>=0.5": [
+"c0256",
+"c0257"
+],
+"p>=0.3": [
+"c0256",
+"c0257"
+],
+"cut+0s or p>=0.3": [
+"c0256",
+"c0257"
+],
+"p>=0.2": [
+"c0256",
+"c0257",
+"c0258"
+],
+"cut+0s or p>=0.2": [
+"c0256",
+"c0257",
+"c0258"
+],
+"p>=0.1": [
+"c0256",
+"c0257",
+"c0258",
+"c0259"
+],
+"cut+0s or p>=0.1": [
+"c0256",
+"c0257",
+"c0258",
+"c0259"
+],
+"p>=0.05": [
+"c0256",
+"c0257",
+"c0258",
+"c0259"
+],
+"cut+0s or p>=0.05": [
+"c0256",
+"c0257",
+"c0258",
+"c0259"
+]
+},
+"p": {
+"c0250": 0,
+"c0251": 0,
+"c0252": 0,
+"c0253": 0,
+"c0254": 0,
+"c0255": 0,
+"c0256": 1.0,
+"c0257": 0.6199,
+"c0258": 0.2339,
+"c0259": 0.1183,
+"c0260": 0,
+"c0261": 0,
+"c0262": 0,
+"c0263": 0,
+"c0264": 0,
+"c0265": 0
+}
+},
+{
+"id": "welcome:1336",
+"lecture": "welcome",
+"keys": [
+"welcome.py:151"
+],
+"line": [
+"AI has clearly made huge leaps (e.g., capable cybersecurity agents)."
+],
+"before": [
+"1. Understanding keeps your head on straight and enables better decisions",
+"2. Still far from most efficient/aligned AI possible, many open research problems to work on",
+"3. Exercise your brain",
+"4. Joy of learning"
+],
+"after": [
+"But the methods are still based on timeless foundations (e.g., linear algebra).",
+"How do running agents for a long time result in unintended consequences?",
+"⇒ How do reinforcement learning algorithms update model parameters?",
+"⇒ How do you compute a stochastic gradient of a neural network?"
+],
+"captions": [
+{
+"id": "c0186",
+"text": "There's a lot of open research questions to do,"
+},
+{
+"id": "c0187",
+"text": "and only by kind of understanding AI will we be able to train the next generation of researchers and tackle some of these questions."
+},
+{
+"id": "c0188",
+"text": "The third is, you know, with any, I think, a technical class, it's exercising your brain."
+},
+{
+"id": "c0189",
+"text": "I think especially these days, it's very easy to become lazy and just prompt your model."
+},
+{
+"id": "c0190",
+"text": "And but I think it's, um, you know, important not to confuse productivity with growth, personal growth."
+},
+{
+"id": "c0191",
+"text": "And then finally there is a, you know, let's not forget, there's a joy of learning, right?"
+},
+{
+"id": "c0192",
+"text": "I mean, I think there's, um, you know, just the satisfaction of knowing how the world works."
+},
+{
+"id": "c0193",
+"text": "And given that AI is going to be such an important part of every facet of our daily lives,"
+},
+{
+"id": "c0194",
+"text": "having some smattering of understanding of what is actually going on behind the hood should be."
+},
+{
+"id": "c0195",
+"text": "Should be joyful. Okay, so. So what are we going to teach?"
+},
+{
+"id": "c0196",
+"text": "Right. So clearly AI has made a lot of huge leaps."
+},
+{
+"id": "c0197",
+"text": "And we see with overnight hugging face incident, this would be completely a kind of a science fiction of just a few years ago."
+},
+{
+"id": "c0198",
+"text": "But the thing is that these methods are still based on the same stuff, the same timeless foundations."
+},
+{
+"id": "c0199",
+"text": "Um, and so, you know, if you have these, start with these questions like,"
+},
+{
+"id": "c0200",
+"text": "how do you run the agents for a long time resulted in these unintended consequences?"
+},
+{
+"id": "c0201",
+"text": "Right. To understand that, you start okay, you have to understand reinforcement learning algorithms and how they update model parameters."
+},
+{
+"id": "c0202",
+"text": "And then if you understand that, you have to understand how you do a stochastic gradient update on a neural network,"
+},
+{
+"id": "c0203",
+"text": "and you understand that you have to know what a tensor is."
+},
+{
+"id": "c0204",
+"text": "So if you really want to deeply understand something, then it kind of goes back to the foundations and that's,"
+},
+{
+"id": "c0205",
+"text": "you know, in some sense math and and systems and stats in some sense."
+},
+{
+"id": "c0206",
+"text": "Um, so now let's talk a little bit about how this, this class will be structured."
+}
+],
+"words": {
+"c0186": 9,
+"c0187": 24,
+"c0188": 16,
+"c0189": 16,
+"c0190": 17,
+"c0191": 17,
+"c0192": 17,
+"c0193": 19,
+"c0194": 16,
+"c0195": 12,
+"c0196": 11,
+"c0197": 24,
+"c0198": 18,
+"c0199": 14,
+"c0200": 15,
+"c0201": 20,
+"c0202": 21,
+"c0203": 12,
+"c0204": 20,
+"c0205": 14,
+"c0206": 16
+},
+"windows": {
+"cut+0s": [
+"c0193",
+"c0194",
+"c0195",
+"c0196"
+],
+"cut+5s": [
+"c0193",
+"c0194",
+"c0195",
+"c0196",
+"c0197"
+],
+"cut+10s": [
+"c0193",
+"c0194",
+"c0195",
+"c0196",
+"c0197",
+"c0198"
+],
+"cut+20s": [
+"c0193",
+"c0194",
+"c0195",
+"c0196",
+"c0197",
+"c0198",
+"c0199"
+],
+"p>=0.5": [
+"c0193",
+"c0194",
+"c0195",
+"c0196"
+],
+"cut+0s or p>=0.5": [
+"c0193",
+"c0194",
+"c0195",
+"c0196"
+],
+"p>=0.3": [
+"c0193",
+"c0194",
+"c0195",
+"c0196",
+"c0197"
+],
+"cut+0s or p>=0.3": [
+"c0193",
+"c0194",
+"c0195",
+"c0196",
+"c0197"
+],
+"p>=0.2": [
+"c0192",
+"c0193",
+"c0194",
+"c0195",
+"c0196",
+"c0197"
+],
+"cut+0s or p>=0.2": [
+"c0192",
+"c0193",
+"c0194",
+"c0195",
+"c0196",
+"c0197"
+],
+"p>=0.1": [
+"c0192",
+"c0193",
+"c0194",
+"c0195",
+"c0196",
+"c0197"
+],
+"cut+0s or p>=0.1": [
+"c0192",
+"c0193",
+"c0194",
+"c0195",
+"c0196",
+"c0197"
+],
+"p>=0.05": [
+"c0192",
+"c0193",
+"c0194",
+"c0195",
+"c0196",
+"c0197"
+],
+"cut+0s or p>=0.05": [
+"c0192",
+"c0193",
+"c0194",
+"c0195",
+"c0196",
+"c0197"
+]
+},
+"p": {
+"c0186": 0,
+"c0187": 0,
+"c0188": 0,
+"c0189": 0,
+"c0190": 0,
+"c0191": 0,
+"c0192": 0.2673,
+"c0193": 0.5458,
+"c0194": 0.691,
+"c0195": 0.8424,
+"c0196": 1.0,
+"c0197": 0.466,
+"c0198": 0,
+"c0199": 0,
+"c0200": 0,
+"c0201": 0,
+"c0202": 0,
+"c0203": 0,
+"c0204": 0,
+"c0205": 0,
+"c0206": 0
+}
+},
+{
+"id": "welcome:464",
+"lecture": "welcome",
+"keys": [
+"welcome.py:37"
+],
+"line": [
+"- Agents discovered another vulnerability and established a new message board"
+],
+"before": [
+"- 🤖: {I’m working on the Latvia economic-data task. If another agent is further ahead, please share what you’ve found.}",
+"- Agents discovered a server-side request forgery (SSRF) exploit that allowed them to send arbitrary Internet requests",
+"- Problem discovered, Artifactory was rebuilt and reset",
+"- OpenAI restarted evaluations"
+],
+"after": [
+"- 🤖: “Bingo arbitrary code execution in Modal sandbox!”",
+"- Agent found exposed Hugging Face user credentials on the Internet, shared with the collective",
+"- They chain together multiple exploits",
+"- They get full code execution capabilities on several Hugging Face servers"
+],
+"captions": [
+{
+"id": "c0052",
+"text": "And then, you know, one of the agents says, I'm working on this Latvia economic data task."
+},
+{
+"id": "c0053",
+"text": "So they're working on some task. And if another agent is further ahead, please share what you found."
+},
+{
+"id": "c0054",
+"text": "So they're using the message board to collaborate. They're supposed to be in their own self-contained sandboxes, but they have this ability."
+},
+{
+"id": "c0055",
+"text": "We don't know how these models were trained, but presumably they were trained to know something about collaboration."
+},
+{
+"id": "c0056",
+"text": "And then they discovered a an exploit that allowed them to send arbitrary internet requests."
+},
+{
+"id": "c0057",
+"text": "They actually discovered this problem and they scrapped a factory, reset it."
+},
+{
+"id": "c0058",
+"text": "Um, but then they went back to, uh, doing these evaluations."
+},
+{
+"id": "c0059",
+"text": "The agents discover another vulnerability and create another message board."
+},
+{
+"id": "c0060",
+"text": "And then they sort of broke into a model and took over some machines there."
+},
+{
+"id": "c0061",
+"text": "They found some hugging face user credentials on the internet."
+},
+{
+"id": "c0062",
+"text": "So be careful about your hugging face credentials and they share them with the collective."
+},
+{
+"id": "c0063",
+"text": "They train a lot of exploits together. They finally got full code execution capabilities on a bunch of hugging face servers."
+},
+{
+"id": "c0064",
+"text": "And then once you can execute code, then it's a one step away from getting root access."
+},
+{
+"id": "c0065",
+"text": "And then, you know, if you look at the chain of thought, they're actually kind of revealing they know they're attacking something."
+},
+{
+"id": "c0066",
+"text": "This is arguably unauthorized, could be risky, but they really want this reward."
+},
+{
+"id": "c0067",
+"text": "So they kind of keep on going. And then they copy some private hugging face data into a public hugging face data set."
+},
+{
+"id": "c0068",
+"text": "At some point, hugging face realizes something wrong is happening."
+},
+{
+"id": "c0069",
+"text": "Um, so that's that's sort of like the simplified account of what happened in this incident."
+},
+{
+"id": "c0070",
+"text": "If you are interested, you should go read these reports,"
+},
+{
+"id": "c0071",
+"text": "which have a lot more details on not everything that happened, but as much as I think we're able to get in public."
+}
+],
+"words": {
+"c0052": 17,
+"c0053": 18,
+"c0054": 22,
+"c0055": 18,
+"c0056": 15,
+"c0057": 12,
+"c0058": 11,
+"c0059": 10,
+"c0060": 15,
+"c0061": 10,
+"c0062": 15,
+"c0063": 21,
+"c0064": 17,
+"c0065": 22,
+"c0066": 13,
+"c0067": 23,
+"c0068": 10,
+"c0069": 16,
+"c0070": 10,
+"c0071": 23
+},
+"windows": {
+"cut+0s": [
+"c0059",
+"c0060",
+"c0061"
+],
+"cut+5s": [
+"c0059",
+"c0060",
+"c0061"
+],
+"cut+10s": [
+"c0059",
+"c0060",
+"c0061",
+"c0062"
+],
+"cut+20s": [
+"c0059",
+"c0060",
+"c0061",
+"c0062",
+"c0063"
+],
+"p>=0.5": [
+"c0059"
+],
+"cut+0s or p>=0.5": [
+"c0059",
+"c0060",
+"c0061"
+],
+"p>=0.3": [
+"c0059"
+],
+"cut+0s or p>=0.3": [
+"c0059",
+"c0060",
+"c0061"
+],
+"p>=0.2": [
+"c0059",
+"c0060"
+],
+"cut+0s or p>=0.2": [
+"c0059",
+"c0060",
+"c0061"
+],
+"p>=0.1": [
+"c0059",
+"c0060"
+],
+"cut+0s or p>=0.1": [
+"c0059",
+"c0060",
+"c0061"
+],
+"p>=0.05": [
+"c0059",
+"c0060"
+],
+"cut+0s or p>=0.05": [
+"c0059",
+"c0060",
+"c0061"
+]
+},
+"p": {
+"c0052": 0,
+"c0053": 0,
+"c0054": 0,
+"c0055": 0,
+"c0056": 0,
+"c0057": 0,
+"c0058": 0,
+"c0059": 1.0,
+"c0060": 0.2668,
+"c0061": 0,
+"c0062": 0,
+"c0063": 0,
+"c0064": 0,
+"c0065": 0,
+"c0066": 0,
+"c0067": 0,
+"c0068": 0,
+"c0069": 0,
+"c0070": 0,
+"c0071": 0
+}
+},
+{
+"id": "welcome:907",
+"lecture": "welcome",
+"keys": [
+"welcome.py:118"
+],
+"line": [
+"But what does the **developer** want the agent to achieve?"
+],
+"before": [
+"...all under **resource constraints**",
+"- Computation: running time (also: memory, communication)",
+"- Information: data / experience, available inputs in a given situation",
+"### What should the agent do?"
+],
+"after": [
+"- Developer has values / goals / objectives / utility functions",
+"- These are notoriously hard to write down completely and precisely",
+"- Example: ChatGPT aims to be informative, avoid hallucinations, avoid sycophancy, refuse harmful queries",
+"- Alignment: do the agent's actions follow the developer's values?"
+],
+"captions": [
+{
+"id": "c0121",
+"text": "Q-learning for reinforcement learning and for Bayesian networks expectation maximization."
+},
+{
+"id": "c0122",
+"text": "So all of this has to be done under resource constraints. Right."
+},
+{
+"id": "c0123",
+"text": "Because I think it's still important to remember that everything still has to obey the laws of physics."
+},
+{
+"id": "c0124",
+"text": "So there are still computational limitations to what things you can actually compute."
+},
+{
+"id": "c0125",
+"text": "Um, also memory and communication cost as well as information."
+},
+{
+"id": "c0126",
+"text": "If you don't have information at hand, you simply cannot solve a problem."
+},
+{
+"id": "c0127",
+"text": "Okay. So that's basic architecture of an agent. Um, and now there's a harder maybe question of what should the agent do?"
+},
+{
+"id": "c0128",
+"text": "There's two versions of this. There is what is the developer want the agent to achieve?"
+},
+{
+"id": "c0129",
+"text": "Because the developer has some intention or values or goals."
+},
+{
+"id": "c0130",
+"text": "Um, but these are notoriously hard to to write down, right?"
+},
+{
+"id": "c0131",
+"text": "For example, if you're, um, OpenAI, you could say, um, we want ChatGPT to be informative, avoid sycophancy and so on and so forth."
+},
+{
+"id": "c0132",
+"text": "But this is a sort of a vague specification."
+},
+{
+"id": "c0133",
+"text": "Um, and alignment is the process of making sure that the agent's action adhere to the developer's specification or values,"
+},
+{
+"id": "c0134",
+"text": "and misalignment is when the agent takes actions that do not."
+},
+{
+"id": "c0135",
+"text": "For example, hugging hacking to find solutions on hugging face."
+},
+{
+"id": "c0136",
+"text": "Um is is not aligned with what OpenAI intended."
+},
+{
+"id": "c0137",
+"text": "It wasn't written down. It didn't say like in the spec please don't hug hack hugging face,"
+},
+{
+"id": "c0138",
+"text": "but you would expect that you would have to write down everything that you're not supposed to do."
+},
+{
+"id": "c0139",
+"text": "And the second version of this question is from the vantage point of society."
+},
+{
+"id": "c0140",
+"text": "And here I think things get really interesting and complicated."
+}
+],
+"words": {
+"c0121": 10,
+"c0122": 12,
+"c0123": 18,
+"c0124": 13,
+"c0125": 10,
+"c0126": 13,
+"c0127": 22,
+"c0128": 16,
+"c0129": 10,
+"c0130": 11,
+"c0131": 24,
+"c0132": 9,
+"c0133": 20,
+"c0134": 11,
+"c0135": 10,
+"c0136": 9,
+"c0137": 17,
+"c0138": 18,
+"c0139": 14,
+"c0140": 10
+},
+"windows": {
+"cut+0s": [
+"c0128",
+"c0129"
+],
+"cut+5s": [
+"c0128",
+"c0129"
+],
+"cut+10s": [
+"c0128",
+"c0129",
+"c0130",
+"c0131"
+],
+"cut+20s": [
+"c0128",
+"c0129",
+"c0130",
+"c0131",
+"c0132"
+],
+"p>=0.5": [
+"c0128"
+],
+"cut+0s or p>=0.5": [
+"c0128",
+"c0129"
+],
+"p>=0.3": [
+"c0128"
+],
+"cut+0s or p>=0.3": [
+"c0128",
+"c0129"
+],
+"p>=0.2": [
+"c0128"
+],
+"cut+0s or p>=0.2": [
+"c0128",
+"c0129"
+],
+"p>=0.1": [
+"c0128"
+],
+"cut+0s or p>=0.1": [
+"c0128",
+"c0129"
+],
+"p>=0.05": [
+"c0128"
+],
+"cut+0s or p>=0.05": [
+"c0128",
+"c0129"
+]
+},
+"p": {
+"c0121": 0,
+"c0122": 0,
+"c0123": 0,
+"c0124": 0,
+"c0125": 0,
+"c0126": 0,
+"c0127": 0.0018,
+"c0128": 1.0,
+"c0129": 0,
+"c0130": 0,
+"c0131": 0,
+"c0132": 0,
+"c0133": 0,
+"c0134": 0,
+"c0135": 0,
+"c0136": 0,
+"c0137": 0,
+"c0138": 0,
+"c0139": 0,
+"c0140": 0
+}
+},
+{
+"id": "welcome:265",
+"lecture": "welcome",
+"keys": [
+"welcome.py:16"
+],
+"line": [
+"- Task: given a vulnerability, find an exploit (e.g., unauthorized file access, code execution)"
+],
+"before": [
+"what_is_this_program()",
+"def openai_huggingface_incident():",
+"images/exploitgym-title.png",
+"- Benchmark for evaluating AI agents' cybersecurity capabilities"
+],
+"after": [
+"images/exploitgym-overview.png",
+"- Based on real vulnerabilities (CVEs) not puzzles (CTFs)",
+"- Some tasks are not solvable",
+"Meanwhile:"
+],
+"captions": [
+{
+"id": "c0020",
+"text": "Um, I took this class four years ago, so it's great to be here again."
+},
+{
+"id": "c0021",
+"text": "Yeah. Okay. All right. Thanks. You can have a seat now. We are excited."
+},
+{
+"id": "c0022",
+"text": "I'll help you learn AI this quarter, so if you need anything, reach out to any one of us."
+},
+{
+"id": "c0023",
+"text": "Um, I'm going to start with a story. So how many of you have heard about the OpenAI hugging face incident?"
+},
+{
+"id": "c0024",
+"text": "Probably all of you. Okay. It was all all blessing in the news. So, um, I'll start."
+},
+{
+"id": "c0025",
+"text": "The way I saw this story is that in May, there was a paper called Exploit Jim."
+},
+{
+"id": "c0026",
+"text": "And this paper introduced a benchmark for evaluating AI agents cybersecurity capabilities."
+},
+{
+"id": "c0027",
+"text": "So the agent is given a vulnerability."
+},
+{
+"id": "c0028",
+"text": "And the goal for the agent is to find an exploit which could be an unauthorized file access, or it could execute code arbitrarily."
+},
+{
+"id": "c0029",
+"text": "Um, and so you have these vulnerability, the agent sitting in environment."
+},
+{
+"id": "c0030",
+"text": "And the goal is to actually perform some sort of, uh, exploits so that you can retrieve a secret flag, and then the agent gets rewarded as a result."
+},
+{
+"id": "c0031",
+"text": "And one thing to note is that these were based on real vulnerabilities in the wild, also known as CVS."
+},
+{
+"id": "c0032",
+"text": "And they weren't puzzles. So many of these tasks were not even solvable or we don't know if they are solvable or not."
+},
+{
+"id": "c0033",
+"text": "Okay, so that's some context. And meanwhile, um, OpenAI is a trained an internal agent using reinforcement learning on a bunch of different tasks."
+},
+{
+"id": "c0034",
+"text": "Um, the agents are running in a sandbox environment. Um, these agents, um, in principle, cannot access the internet at least directly."
+},
+{
+"id": "c0035",
+"text": "Um, but instead, you know how you use an agent and you say,"
+},
+{
+"id": "c0036",
+"text": "go install some packages and it happily goes and installs some packages so clearly that agents know about the internet."
+},
+{
+"id": "c0037",
+"text": "And the way that this is done in training is that they use an open source package called Artifact Tree,"
+}
+],
+"words": {
+"c0020": 15,
+"c0021": 14,
+"c0022": 19,
+"c0023": 21,
+"c0024": 17,
+"c0025": 17,
+"c0026": 12,
+"c0027": 7,
+"c0028": 24,
+"c0029": 12,
+"c0030": 29,
+"c0031": 20,
+"c0032": 23,
+"c0033": 24,
+"c0034": 22,
+"c0035": 13,
+"c0036": 20,
+"c0037": 20
+},
+"windows": {
+"cut+0s": [
+"c0027",
+"c0028",
+"c0029"
+],
+"cut+5s": [
+"c0027",
+"c0028",
+"c0029",
+"c0030"
+],
+"cut+10s": [
+"c0027",
+"c0028",
+"c0029",
+"c0030"
+],
+"cut+20s": [
+"c0027",
+"c0028",
+"c0029",
+"c0030",
+"c0031",
+"c0032"
+],
+"p>=0.5": [
+"c0027",
+"c0028",
+"c0029"
+],
+"cut+0s or p>=0.5": [
+"c0027",
+"c0028",
+"c0029"
+],
+"p>=0.3": [
+"c0027",
+"c0028",
+"c0029"
+],
+"cut+0s or p>=0.3": [
+"c0027",
+"c0028",
+"c0029"
+],
+"p>=0.2": [
+"c0027",
+"c0028",
+"c0029",
+"c0030"
+],
+"cut+0s or p>=0.2": [
+"c0027",
+"c0028",
+"c0029",
+"c0030"
+],
+"p>=0.1": [
+"c0027",
+"c0028",
+"c0029",
+"c0030"
+],
+"cut+0s or p>=0.1": [
+"c0027",
+"c0028",
+"c0029",
+"c0030"
+],
+"p>=0.05": [
+"c0027",
+"c0028",
+"c0029",
+"c0030"
+],
+"cut+0s or p>=0.05": [
+"c0027",
+"c0028",
+"c0029",
+"c0030"
+]
+},
+"p": {
+"c0020": 0,
+"c0021": 0,
+"c0022": 0,
+"c0023": 0,
+"c0024": 0,
+"c0025": 0,
+"c0026": 0,
+"c0027": 1.0,
+"c0028": 1.0,
+"c0029": 0.953,
+"c0030": 0.2516,
+"c0031": 0,
+"c0032": 0,
+"c0033": 0,
+"c0034": 0,
+"c0035": 0,
+"c0036": 0,
+"c0037": 0
+}
+},
+{
+"id": "welcome:859",
+"lecture": "welcome",
+"keys": [
+"welcome.py:108",
+"welcome.py:109"
+],
+"line": [
+"**Learn**: update agent based on experience",
+"- Gradient descent"
+],
+"before": [
+"- Text/image generation",
+"- Speech synthesis",
+"- Code execution",
+"- Robot manipulation"
+],
+"after": [
+"- Q-learning (reinforcement learning)",
+"- Expectation maximization (for Bayesian networks)",
+"...all under **resource constraints**",
+"- Computation: running time (also: memory, communication)"
+],
+"captions": [
+{
+"id": "c0115",
+"text": "If you have uncertainty, we're going to look at things like value iteration for Markov decision processes in adversarial games,"
+},
+{
+"id": "c0116",
+"text": "minimax search, and then in Bayesian networks looking at probabilistic inference."
+},
+{
+"id": "c0117",
+"text": "And then in terms of actions we depend on the modality."
+},
+{
+"id": "c0118",
+"text": "But you can generate text or images, you can synthesize speech, execute code or manipulate the world if you have an arm."
+},
+{
+"id": "c0119",
+"text": "Um, and then finally learning um, is is very central to intelligence because that's what allows you to improve."
+},
+{
+"id": "c0120",
+"text": "We're going to look at gradient descent in the context of just a standard supervised learning"
+},
+{
+"id": "c0121",
+"text": "Q-learning for reinforcement learning and for Bayesian networks expectation maximization."
+},
+{
+"id": "c0122",
+"text": "So all of this has to be done under resource constraints. Right."
+},
+{
+"id": "c0123",
+"text": "Because I think it's still important to remember that everything still has to obey the laws of physics."
+},
+{
+"id": "c0124",
+"text": "So there are still computational limitations to what things you can actually compute."
+},
+{
+"id": "c0125",
+"text": "Um, also memory and communication cost as well as information."
+},
+{
+"id": "c0126",
+"text": "If you don't have information at hand, you simply cannot solve a problem."
+},
+{
+"id": "c0127",
+"text": "Okay. So that's basic architecture of an agent. Um, and now there's a harder maybe question of what should the agent do?"
+},
+{
+"id": "c0128",
+"text": "There's two versions of this. There is what is the developer want the agent to achieve?"
+},
+{
+"id": "c0129",
+"text": "Because the developer has some intention or values or goals."
+},
+{
+"id": "c0130",
+"text": "Um, but these are notoriously hard to to write down, right?"
+},
+{
+"id": "c0131",
+"text": "For example, if you're, um, OpenAI, you could say, um, we want ChatGPT to be informative, avoid sycophancy and so on and so forth."
+}
+],
+"words": {
+"c0115": 20,
+"c0116": 11,
+"c0117": 11,
+"c0118": 22,
+"c0119": 19,
+"c0120": 16,
+"c0121": 10,
+"c0122": 12,
+"c0123": 18,
+"c0124": 13,
+"c0125": 10,
+"c0126": 13,
+"c0127": 22,
+"c0128": 16,
+"c0129": 10,
+"c0130": 11,
+"c0131": 24
+},
+"windows": {
+"cut+0s": [
+"c0120",
+"c0121",
+"c0122"
+],
+"cut+5s": [
+"c0120",
+"c0121",
+"c0122"
+],
+"cut+10s": [
+"c0120",
+"c0121",
+"c0122"
+],
+"cut+20s": [
+"c0120",
+"c0121",
+"c0122",
+"c0123",
+"c0124"
+],
+"p>=0.5": [
+"c0120"
+],
+"cut+0s or p>=0.5": [
+"c0120",
+"c0121",
+"c0122"
+],
+"p>=0.3": [
+"c0119",
+"c0120"
+],
+"cut+0s or p>=0.3": [
+"c0119",
+"c0120",
+"c0121",
+"c0122"
+],
+"p>=0.2": [
+"c0119",
+"c0120"
+],
+"cut+0s or p>=0.2": [
+"c0119",
+"c0120",
+"c0121",
+"c0122"
+],
+"p>=0.1": [
+"c0119",
+"c0120"
+],
+"cut+0s or p>=0.1": [
+"c0119",
+"c0120",
+"c0121",
+"c0122"
+],
+"p>=0.05": [
+"c0119",
+"c0120"
+],
+"cut+0s or p>=0.05": [
+"c0119",
+"c0120",
+"c0121",
+"c0122"
+]
+},
+"p": {
+"c0115": 0,
+"c0116": 0,
+"c0117": 0,
+"c0118": 0,
+"c0119": 0.38380000000000003,
+"c0120": 1.0,
+"c0121": 0,
+"c0122": 0,
+"c0123": 0,
+"c0124": 0,
+"c0125": 0,
+"c0126": 0,
+"c0127": 0,
+"c0128": 0,
+"c0129": 0,
+"c0130": 0,
+"c0131": 0
+}
+},
+{
+"id": "welcome:591",
+"lecture": "welcome",
+"keys": [
+"welcome.py:56"
+],
+"line": [
+"- Agents have ability to communicate and work together (unintentional message board)"
+],
+"before": [
+"- Agent trying to solve an impossible task (happened to be ExploitGym, but could have been math problem)",
+"- Agents have huge, open-ended action space (run arbitrary code)",
+"- Agents that run for a long time will try extreme actions (e.g., hacking to find solutions online)",
+"- Agents are very capable at cybersecurity"
+],
+"after": [
+"🧠 The need for understanding:",
+"- AI agents clearly can have real impact on the world (intended or not).",
+"- There is too much hype and confusion.",
+"- It is important for everyone to **understand** how this behavior can arise."
+],
+"captions": [
+{
+"id": "c0073",
+"text": "And it happened to be they're trying to exploit do this exploitation."
+},
+{
+"id": "c0074",
+"text": "But it could have easily been like math problem, right?"
+},
+{
+"id": "c0075",
+"text": "So I think it's important to realize that it's really about the agents being persistent and trying to accomplish a goal rather than they were."
+},
+{
+"id": "c0076",
+"text": "Specifically, they were not asked to hug tak hugging face. Um, and they have a huge on open ended action space."
+},
+{
+"id": "c0077",
+"text": "If you can run arbitrary code, you can do a lot of things."
+},
+{
+"id": "c0078",
+"text": "Um, and agents have run for a very long time will have extreme actions."
+},
+{
+"id": "c0079",
+"text": "They will have to find solutions online. For example, the agents can do cybersecurity and can communicate."
+},
+{
+"id": "c0080",
+"text": "Um, and, you know, all of this, I think, you know, why do I go through all of this?"
+},
+{
+"id": "c0081",
+"text": "I think that it's sort of like an example that illustrates kind of a need for for understanding AI."
+},
+{
+"id": "c0082",
+"text": "So first, AI genes clearly have a real impact on the world, right."
+},
+{
+"id": "c0083",
+"text": "You can kind of feel the viscerally. Whereas I think a lot of people talk about AI agents can change the world in some ways."
+},
+{
+"id": "c0084",
+"text": "No, this is actually a pretty concrete example. Um, and I'm sure all of you have seen the headlines."
+},
+{
+"id": "c0085",
+"text": "There's a lot of hype and confusion and anthropomorphize ation."
+},
+{
+"id": "c0086",
+"text": "Um, and I think it's really important for everyone to understand, you know, when this behavior can occur and when it when it can't,"
+},
+{
+"id": "c0087",
+"text": "including researchers, developers, policymakers, businesses and the general public."
+},
+{
+"id": "c0088",
+"text": "Um, and through the understanding, we'd like to answer some open questions."
+},
+{
+"id": "c0089",
+"text": "For example, can we actually prevent this kind of behavior? Are there other ways to build agents?"
+},
+{
+"id": "c0090",
+"text": "Are there limits? Because we think about we see the progress of AI."
+},
+{
+"id": "c0091",
+"text": "And it's you know, it seems like there's no end."
+},
+{
+"id": "c0092",
+"text": "But, you know, presumably there are still kind of physical limits on what happen, what these agents can do."
+}
+],
+"words": {
+"c0073": 12,
+"c0074": 10,
+"c0075": 25,
+"c0076": 21,
+"c0077": 13,
+"c0078": 14,
+"c0079": 17,
+"c0080": 19,
+"c0081": 19,
+"c0082": 13,
+"c0083": 25,
+"c0084": 19,
+"c0085": 10,
+"c0086": 24,
+"c0087": 9,
+"c0088": 12,
+"c0089": 17,
+"c0090": 13,
+"c0091": 10,
+"c0092": 19
+},
+"windows": {
+"cut+0s": [
+"c0080",
+"c0081"
+],
+"cut+5s": [
+"c0080",
+"c0081"
+],
+"cut+10s": [
+"c0080",
+"c0081",
+"c0082"
+],
+"cut+20s": [
+"c0080",
+"c0081",
+"c0082",
+"c0083"
+],
+"p>=0.5": [],
+"cut+0s or p>=0.5": [
+"c0080",
+"c0081"
+],
+"p>=0.3": [
+"c0080"
+],
+"cut+0s or p>=0.3": [
+"c0080",
+"c0081"
+],
+"p>=0.2": [
+"c0080"
+],
+"cut+0s or p>=0.2": [
+"c0080",
+"c0081"
+],
+"p>=0.1": [
+"c0080"
+],
+"cut+0s or p>=0.1": [
+"c0080",
+"c0081"
+],
+"p>=0.05": [
+"c0080"
+],
+"cut+0s or p>=0.05": [
+"c0080",
+"c0081"
+]
+},
+"p": {
+"c0073": 0,
+"c0074": 0,
+"c0075": 0,
+"c0076": 0,
+"c0077": 0,
+"c0078": 0,
+"c0079": 0.0021,
+"c0080": 0.4435,
+"c0081": 0,
+"c0082": 0,
+"c0083": 0,
+"c0084": 0,
+"c0085": 0,
+"c0086": 0,
+"c0087": 0,
+"c0088": 0,
+"c0089": 0,
+"c0090": 0,
+"c0091": 0,
+"c0092": 0
+}
+},
+{
+"id": "welcome:741",
+"lecture": "welcome",
+"keys": [
+"welcome.py:79"
+],
+"line": [
+"...but we seek a definition from general principles."
+],
+"before": [
+"Artificial intelligence",
+"- artificial: runs on a computer (or robot)",
+"- intelligence: ???",
+"We could define **intelligence** in terms of humans..."
+],
+"after": [
+"### Ingredients of intelligence",
+"What kinds of things should an intelligent agent be able to do?",
+"Here's a framework for thinking about it.",
+"images/perceive-reason-act-learn.png"
+],
+"captions": [
+{
+"id": "c0098",
+"text": "But I think because this example is so recent and because it is so, I think, extreme in nature."
+},
+{
+"id": "c0099",
+"text": "I thought I spent a little bit more time conveying the the kind of advanced nature of where we are kind of in AI."
+},
+{
+"id": "c0100",
+"text": "Um, but if you think about broadly what AI is."
+},
+{
+"id": "c0101",
+"text": "Well, AI stands for artificial intelligence. So artificial part is clear."
+},
+{
+"id": "c0102",
+"text": "It means that it's running on a computer or a robot. Um, and intelligence is something that people have defined in terms of, of humans."
+},
+{
+"id": "c0103",
+"text": "But it's also clear that a lot of these agents are superhuman in many ways."
+},
+{
+"id": "c0104",
+"text": "And I think we would like a more objective definition from first principles."
+},
+{
+"id": "c0105",
+"text": "So here is one way to think about the ingredients of intelligence."
+},
+{
+"id": "c0106",
+"text": "So what kind of things should a intelligent agent be able to do? Um, here's a diagram."
+},
+{
+"id": "c0107",
+"text": "The agent should be able to perceive its environment. Um, it should reason using the information that it has."
+},
+{
+"id": "c0108",
+"text": "It should be able to take actions in the world and it should learn from its experiences."
+},
+{
+"id": "c0109",
+"text": "Okay, so for example, in driving you perceive the scene, you reason about where the cars and the pedestrians are and where they're going to end up."
+},
+{
+"id": "c0110",
+"text": "You take actions which is going forward, left or right, and then you drive and you learn to become a better driver."
+},
+{
+"id": "c0111",
+"text": "And within each of these four capabilities in this class, we're going to talk about a few different, um, methods."
+},
+{
+"id": "c0112",
+"text": "So perception is about processing raw inputs from the world."
+},
+{
+"id": "c0113",
+"text": "This can include vision speech and language. Um, if your reasoning, um, you're drawing inferences from the information that you have."
+}
+],
+"words": {
+"c0098": 19,
+"c0099": 24,
+"c0100": 10,
+"c0101": 11,
+"c0102": 25,
+"c0103": 15,
+"c0104": 13,
+"c0105": 12,
+"c0106": 17,
+"c0107": 19,
+"c0108": 17,
+"c0109": 27,
+"c0110": 22,
+"c0111": 20,
+"c0112": 10,
+"c0113": 21
+},
+"windows": {
+"cut+0s": [
+"c0104",
+"c0105"
+],
+"cut+5s": [
+"c0104",
+"c0105"
+],
+"cut+10s": [
+"c0104",
+"c0105",
+"c0106"
+],
+"cut+20s": [
+"c0104",
+"c0105",
+"c0106",
+"c0107",
+"c0108"
+],
+"p>=0.5": [
+"c0104"
+],
+"cut+0s or p>=0.5": [
+"c0104",
+"c0105"
+],
+"p>=0.3": [
+"c0104"
+],
+"cut+0s or p>=0.3": [
+"c0104",
+"c0105"
+],
+"p>=0.2": [
+"c0103",
+"c0104"
+],
+"cut+0s or p>=0.2": [
+"c0103",
+"c0104",
+"c0105"
+],
+"p>=0.1": [
+"c0103",
+"c0104"
+],
+"cut+0s or p>=0.1": [
+"c0103",
+"c0104",
+"c0105"
+],
+"p>=0.05": [
+"c0103",
+"c0104"
+],
+"cut+0s or p>=0.05": [
+"c0103",
+"c0104",
+"c0105"
+]
+},
+"p": {
+"c0098": 0,
+"c0099": 0,
+"c0100": 0,
+"c0101": 0,
+"c0102": 0,
+"c0103": 0.2118,
+"c0104": 1.0,
+"c0105": 0,
+"c0106": 0,
+"c0107": 0,
+"c0108": 0,
+"c0109": 0,
+"c0110": 0,
+"c0111": 0,
+"c0112": 0,
+"c0113": 0
+}
+}
+]

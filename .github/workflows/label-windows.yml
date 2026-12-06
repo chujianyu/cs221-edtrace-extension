@@ -1,0 +1,31 @@
+# TEMPORARY (branch test/speech-windows only): blind caption labels for the speech-window study.
+name: label-windows
+on:
+  push:
+    branches: [test/speech-windows]
+    paths: [window_study.py, study/items.json, .github/workflows/label-windows.yml]
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ["deepseek-ai/DeepSeek-V4-Pro-0813", "moonshotai/Kimi-K3.1-Pro"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Label
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1' }}
+        run: python window_study.py label --out study --models "${{ matrix.model }}"
+      - name: Name
+        id: n
+        run: echo "name=labels-$(echo '${{ matrix.model }}' | tr '/' '_')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.n.outputs.name }}
+          path: study/labels.json
