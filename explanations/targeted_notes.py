@@ -431,7 +431,10 @@ def compare(run, method='qwen_selected', baseline=None, sweep=(), extra=None):
     Evidence availability is only meaningful against the run's own references: it asks whether each reference
     fact's exact source spans were in the writer's packet, and the two runs split the lecture differently."""
     out = _compare(Path(run), method, baseline, sweep, Path(baseline) if baseline else Path(run), 'metrics-targeted', extra)
-    if baseline:
+    if baseline and not (Path(run) / 'metrics' / 'references.json').exists():
+        (out / 'table.md').write_text((out / 'table.md').read_text() + '\n(No table against this run\'s own references: '
+                                      'its evaluation did not finish.)\n')
+    elif baseline:
         own = _compare(Path(run), method, baseline, sweep, Path(run), 'metrics-targeted-own-references', extra)
         (out / 'table.md').write_text((out / 'table.md').read_text() + '\n## Against this run\'s own references\n\n'
                                       + (own / 'table.md').read_text().replace('# Complete-lecture comparison', ''))
