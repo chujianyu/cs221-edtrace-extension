@@ -18,10 +18,11 @@ and every default stay as they are:
 
 3. Speech notes (`speech_notes`, needs the model): for each line the professor discussed, the captions from its
    timestamp up to the next line's timestamp (SEGMENT_MIN to SEGMENT_MAX seconds) are what was said while that line
-   was current. The writer gets the line, its neighbours and that speech, and writes one short note on what the
-   lecture adds about this line there, citing the captions it used. A note that mostly repeats the line is rejected
-   and retried; an empty answer is allowed (the professor only read the line). The speech note goes first on its
-   line, then the section notes fill the remaining places.
+   was current. The writer gets the line, its neighbours and that speech, anticipates the one question a student
+   would have about the line, and answers it from that speech only, citing the captions it used. The note is the
+   question followed by the answer. An answer that mostly repeats the line is rejected and retried; an empty answer
+   is allowed (the speech answers no question about the line). The speech note goes first on its line, then the
+   section notes fill the remaining places.
 
 `speech_coverage` measures whether a line's notes carry what was said at its moment: the share of the five most
 distinctive words of its speech segment (TF-IDF over the lecture's captions, not already on the slide) that its
@@ -55,7 +56,7 @@ NEAR_BONUS = 0.1        # the note cites the line's moment in the lecture or a s
 RESTATES = 0.5          # fresh=True: skip a note on a line when this share of its words is already on the line
 SMALL_CODE_RANGE = 15
 SEGMENT_MIN, SEGMENT_MAX = 12, 75   # speech that belongs to a line: its timestamp to the next line's (min 12 s if that is under 6 s, max 75 s)
-SPEECH_WORDS = 45                   # a speech note's length limit     # (a whole generation section is longer, so citing it is not "near")
+SPEECH_WORDS = 40                   # a speech note's answer length limit (plus a question of at most 15 words)     # (a whole generation section is longer, so citing it is not "near")
 
 
 # ---- 1. smaller sections for generation ----
@@ -103,17 +104,16 @@ def section_topics(prepared, contexts, size=SECTION_LINES):
 # ---- 3. speech notes: what was said while the line was current ----
 
 SPEECH_TASK = (
-    'Write one short note for a student reading THIS line of the lecture notes. Use only the supplied speech: it is '
-    'what the lecturer said while this line was on screen (automatic captions, so ignore obvious mis-transcriptions '
-    'and never quote a misheard word). Say what the lecture adds about this line: the reason, mechanism, example or '
-    'consequence the lecturer gives that the line itself does not state. Write the content itself as a statement '
-    'about the subject: never "The lecturer explains/notes/says...", and name the thing instead of writing "this" or '
-    '"this capability". Keep the technical terms the lecturer uses for the key idea (the method, operation or '
-    'quantity named in the speech). Do not repeat the line\'s wording, do not describe the slide, and add no facts '
-    'that are not in the speech. At most ' + str(SPEECH_WORDS) + ' words, one or two sentences. label is one of '
-    'Concept, Mechanism, Connection, Contrast, Trade-off, Example. If the lecturer only reads the line, only narrates '
-    'what is on screen, or talks about something else, return an empty note. '
-    'Return JSON {"label": "...", "note": "...", "sources": ["L:..."]} citing the speech ids you used.')
+    'A student is reading THIS line of the lecture notes. First write the one question they are most likely to have '
+    'about it (usually how or why it works, or what it means), at most 15 words, ending with "?". Then answer that '
+    'question using only the supplied speech: what the lecturer said while this line was on screen (automatic '
+    'captions, so ignore obvious mis-transcriptions and never quote a misheard word). The answer gives the mechanism, '
+    'reason or example the lecturer gives, keeps the lecturer\'s technical terms for the key idea, and is stated '
+    'directly (never "The lecturer explains..."). At most ' + str(SPEECH_WORDS) + ' words. Add no facts that are not '
+    'in the speech. If the speech does not answer a question a student would have about this line (the lecturer only '
+    'reads the line or narrates the screen), return empty strings. label is one of Concept, Mechanism, Connection, '
+    'Contrast, Trade-off, Example. '
+    'Return JSON {"label": "...", "question": "...", "answer": "...", "sources": ["L:..."]} citing the speech ids used.')
 SPEECH_LABELS = {'Concept', 'Mechanism', 'Connection', 'Contrast', 'Trade-off', 'Example'}
 
 
@@ -176,24 +176,27 @@ def speech_notes(runner, prepared, contexts, out, deadline=None):
                                   for c in seg['caption_ids']]}
 
             def check(value, ids=ids, displays=displays):
-                note = value.get('note')
-                if not isinstance(note, str):
-                    raise ValueError('Return {"label": ..., "note": ..., "sources": [...]}')
-                note = note.strip()
-                if not note:
+                question, answer = value.get('question'), value.get('answer')
+                if not isinstance(question, str) or not isinstance(answer, str):
+                    raise ValueError('Return {"label": ..., "question": ..., "answer": ..., "sources": [...]}')
+                question, answer = question.strip(), answer.strip()
+                if not answer:
                     return None
-                if len(note.split()) > SPEECH_WORDS:
-                    raise ValueError(f'At most {SPEECH_WORDS} words')
+                if not question.endswith('?') or len(question.split()) > 18:
+                    raise ValueError('question: one student question, at most 15 words, ending with "?"')
+                if len(answer.split()) > SPEECH_WORDS:
+                    raise ValueError(f'answer: at most {SPEECH_WORDS} words')
                 if value.get('label') not in SPEECH_LABELS:
                     raise ValueError('label must be one of ' + ', '.join(sorted(SPEECH_LABELS)))
                 sources = value.get('sources')
                 if not isinstance(sources, list) or not sources or any(x not in ids for x in sources):
                     raise ValueError('Cite one or more of the supplied speech ids')
-                if re.match(r'(?i)\s*(the )?(lecturer|lecture|professor|instructor|speaker)\b', note):
-                    raise ValueError('State the content directly, without "The lecturer..."')
-                if restates(' '.join(displays), note) >= RESTATES:
-                    raise ValueError('The note repeats the line; say what the lecturer adds')
-                return {'label': value['label'], 'text': note, 'sources': list(dict.fromkeys(sources))[:8]}
+                if re.match(r'(?i)\s*(the )?(lecturer|lecture|professor|instructor|speaker)\b', answer):
+                    raise ValueError('State the answer directly, without "The lecturer..."')
+                if restates(' '.join(displays), answer) >= RESTATES:
+                    raise ValueError('The answer repeats the line; give what the lecturer adds')
+                return {'label': value['label'], 'text': question + ' ' + answer,
+                        'sources': list(dict.fromkeys(sources))[:8]}
             try:
                 saved[tag] = checked_completion(runner, SPEECH_TASK, payload, 220, check)
             except ValueError:

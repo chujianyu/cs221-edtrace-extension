@@ -446,6 +446,7 @@ def execute(args, runner_factory=LocalRunner):
                 # At most 20 minutes, leaving 10 for evaluation and install; lines past the deadline get no speech note.
                 speech_deadline=Deadline(max(1,min(1200,overall_end-time.time()-600)))
                 speech_runner=runner_factory(args.writer_path,out/method/'speech',speech_deadline)
+                speech_runner.max_attempts=3
                 with call_scope(method,'speech'):
                     speech=speech_notes(speech_runner,prepared,read_json(finals[method]/'inputs.json')['contexts'],
                                         out/method/'speech',deadline=speech_deadline)
