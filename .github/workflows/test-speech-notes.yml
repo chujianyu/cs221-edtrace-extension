@@ -1,0 +1,85 @@
+# TEMPORARY (branch test/speech-notes only; never merged): the targeted pipeline with speech notes, not installed.
+# bayes: what the "heterogeneously missing information" line gets. tensors/ucs_astar/welcome: her five metrics + ours
+# against the saved run of her pipeline (test/targeted-notes-results), as in the earlier comparison.
+name: test-speech-notes
+on:
+  push:
+    branches: [test/speech-notes]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        lecture: [bayes, tensors, ucs_astar, welcome]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy scikit-learn
+      - name: Set up Alisha's generator (same as process-recordings.yml)
+        run: |
+          pip install -r explanations/requirements-local.txt huggingface-hub
+          python -m venv explanations/.cache/metrics-venv
+          explanations/.cache/metrics-venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+          explanations/.cache/metrics-venv/bin/pip install -r explanations/requirements-metrics.txt
+      - name: Cache tokenizers, the NLI model and the textbook library
+        uses: actions/cache@v4
+        with:
+          path: |
+            explanations/.cache/huggingface
+            explanations/.cache/textbooks
+          key: explanation-inputs-${{ hashFiles('explanations/local_pipeline.py', 'explanations/textbook_sources.py') }}
+      - name: Targeted pipeline with speech notes (not installed)
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'Qwen/Qwen3.5-9B' }}
+        run: |
+          python -c "import sys; sys.path.insert(0, 'recording_ingest_pipeline'); import explain_new_lectures as e; e.setup()"
+          args="--lecture ${{ matrix.lecture }} --source live --method qwen_selected --install-method qwen_selected --backend endpoint --endpoint-model $LLM_MODEL --no-install --targeted-notes --out $RUNNER_TEMP/run"
+          python -m explanations.run_lectures $args || python -m explanations.run_lectures $args --resume
+          grep -E "Speech notes|Targeted notes|wall_seconds" "$RUNNER_TEMP/run/${{ matrix.lecture }}.log" || true
+      - name: The bayes line
+        if: matrix.lecture == 'bayes'
+        run: |
+          python - <<'PY'
+          import json, os
+          run = os.path.join(os.environ["RUNNER_TEMP"], "run", "bayes", "qwen_selected")
+          inp = json.load(open(f"{run}/targeted/inputs.json"))
+          cards = json.load(open(f"{run}/targeted/explanations.json"))["lines"]
+          for key, ctx in inp["contexts"].items():
+              if "heterogeneously" in ctx.get("display", ""):
+                  print("line:", key, "anchor:", ctx.get("anchor"))
+                  for t in cards[key]["what"]:
+                      print("  NOTE:", t)
+          PY
+      - name: Saved run of her pipeline
+        if: matrix.lecture != 'bayes'
+        run: |
+          git fetch -q --depth 1 origin test/targeted-notes-results
+          git archive FETCH_HEAD "runs/${{ matrix.lecture }}/base" "runs/${{ matrix.lecture }}/base2" | tar -x -C "$RUNNER_TEMP"
+      - name: Her five metrics + ours
+        run: |
+          L=${{ matrix.lecture }}
+          extra=""
+          if [ "$L" != bayes ]; then extra="--baseline $RUNNER_TEMP/runs/$L/base --extra her-2nd-run=$RUNNER_TEMP/runs/$L/base2"; fi
+          explanations/.cache/metrics-venv/bin/python -m explanations.targeted_notes --run "$RUNNER_TEMP/run/$L" --compare $extra
+      - name: Sample for a blind review
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os, random
+          L = "${{ matrix.lecture }}"
+          run = os.path.join(os.environ["RUNNER_TEMP"], "run", L, "qwen_selected")
+          sp = json.load(open(f"{run}/speech/speech.json"))
+          print("speech report:", sp["report"])
+          units = sp["units"]
+          random.Random(221).shuffle(units)
+          for u in units[:12]:
+              print("SPEECH NOTE", u["id"], "|", u["label"], "|", u["text"])
+          PY
