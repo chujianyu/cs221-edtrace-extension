@@ -1,0 +1,1912 @@
+{
+  "149": null,
+  "180": {
+    "label": "Concept",
+    "text": "What will this lecture cover? This is the second lecture on search; we'll talk about uniform cost search and a star search.",
+    "sources": [
+      "L:c0005",
+      "L:c0006"
+    ]
+  },
+  "198": {
+    "label": "Concept",
+    "text": "What did the last unit cover? Last unit defined why we need search, not just learning, and talked about four search algorithms; two exact algorithms were exhaustive search and dynamic programming.",
+    "sources": [
+      "L:c0006",
+      "L:c0007",
+      "L:c0008",
+      "L:c0009"
+    ]
+  },
+  "208": {
+    "label": "Concept",
+    "text": "What did we introduce about search problems? Why we need search, not just learning; four algorithms for search, including two exact algorithms: exhaustive search and dynamic programming.",
+    "sources": [
+      "L:c0007",
+      "L:c0008",
+      "L:c0009"
+    ]
+  },
+  "212": {
+    "label": "Mechanism",
+    "text": "How is dynamic programming an exact search algorithm? It can be thought of as exhaustive search plus memoization, keeping track of intermediate computations.",
+    "sources": [
+      "L:c0009",
+      "L:c0010"
+    ]
+  },
+  "231": {
+    "label": "Mechanism",
+    "text": "How do best-of-n and beam search work? Best-of-n samples a bunch of different paths and takes the best one; beam search keeps a beam of potential candidates, pruning and updating each iteration to find minimum cost path.",
+    "sources": [
+      "L:c0012",
+      "L:c0013",
+      "L:c0014",
+      "L:c0015"
+    ]
+  },
+  "255": {
+    "label": "Connection",
+    "text": "Why does the graph have no cycles? That was the assumption for last lecture: none of the graphs we searched over had cycles. Today we'll cover UCS and A* and think about how to handle cycles.",
+    "sources": [
+      "L:c0016",
+      "L:c0020"
+    ]
+  },
+  "283": {
+    "label": "Example",
+    "text": "What does the travel graph represent? A tram example with locations you can walk or take the tram to another location, and you want to reach your destination.",
+    "sources": [
+      "L:c0018",
+      "L:c0019"
+    ]
+  },
+  "289": {
+    "label": "Concept",
+    "text": "Which exact algorithms allow for cycles? UCS and Astar are exact algorithms; we'll think about how to handle cycles and why existing methods don't handle cycles.",
+    "sources": [
+      "L:c0020",
+      "L:c0022"
+    ]
+  },
+  "306": null,
+  "317": {
+    "label": "Connection",
+    "text": "What is uniform cost search equivalent to? Uniform cost search is equivalent to Dijkstra's algorithm for people that have heard of this before.",
+    "sources": [
+      "L:c0023"
+    ]
+  },
+  "324": {
+    "label": "Concept",
+    "text": "What does review_search_problem() cover? It reviews the formal definition of a search problem, going over what was talked about last time.",
+    "sources": [
+      "L:c0025",
+      "L:c0026"
+    ]
+  },
+  "328": {
+    "label": "Concept",
+    "text": "What is the formal definition of a search problem? As a review, go over the formal definition: a search problem has a starting state.",
+    "sources": [
+      "L:c0025",
+      "L:c0026",
+      "L:c0027"
+    ]
+  },
+  "333": {
+    "label": "Concept",
+    "text": "What does the formal definition of a search problem include? A starting state; for each state, a set of actions we can take; each action leads to a successor state.",
+    "sources": [
+      "L:c0027",
+      "L:c0028",
+      "L:c0029"
+    ]
+  },
+  "343": {
+    "label": "Mechanism",
+    "text": "What happens when we take an action? Each action leads to a successor state, and we associate each action with going to a particular successor state.",
+    "sources": [
+      "L:c0029",
+      "L:c0030"
+    ]
+  },
+  "350": {
+    "label": "Concept",
+    "text": "What do Succ(s,a) and Cost(s,a) represent in the search problem? Each action leads to a successor state and has a cost associated with it. The search objective is a sequence of actions that minimizes total cost.",
+    "sources": [
+      "L:c0029",
+      "L:c0030",
+      "L:c0031",
+      "L:c0033"
+    ]
+  },
+  "362": {
+    "label": "Connection",
+    "text": "Why do we care about IsEnd(s)? We care about basically finding an end state.",
+    "sources": [
+      "L:c0031"
+    ]
+  },
+  "369": null,
+  "379": {
+    "label": "Example",
+    "text": "What example is being introduced here? Going back to the travel search problem; the problem start state is like the first state here.",
+    "sources": [
+      "L:c0035",
+      "L:c0036"
+    ]
+  },
+  "385": null,
+  "391": {
+    "failed": true
+  },
+  "399": {
+    "label": "Example",
+    "text": "What are the successors of the current state? The successors from here are walk to state two with cost one, and tram stays at two but costs two.",
+    "sources": [
+      "L:c0037",
+      "L:c0038",
+      "L:c0039"
+    ]
+  },
+  "412": {
+    "failed": true
+  },
+  "425": {
+    "label": "Mechanism",
+    "text": "How does dynamic_programming solve the search problem? It traverses the graph and computes the future cost of each state: from that state, the minimum cost and method to do.",
+    "sources": [
+      "L:c0041",
+      "L:c0042",
+      "L:c0043"
+    ]
+  },
+  "438": {
+    "label": "Mechanism",
+    "text": "What does draw_travel_graph visualize for the solution? It traverses the graph and computes each state's future cost: the minimum cost and method to get to the end state.",
+    "sources": [
+      "L:c0042",
+      "L:c0043",
+      "L:c0044"
+    ]
+  },
+  "446": null,
+  "453": null,
+  "460": {
+    "label": "Concept",
+    "text": "Why define ucs_motivation before the search concepts? Starting with some motivation, first try to define two mathematical concepts in search.",
+    "sources": [
+      "L:c0046"
+    ]
+  },
+  "463": {
+    "label": "Concept",
+    "text": "What are the two key concepts being defined? Future cost and past cost. Future cost is the cost of the minimum cost solution from a particular state to the end; past cost is defined analogously.",
+    "sources": [
+      "L:c0046",
+      "L:c0047",
+      "L:c0048",
+      "L:c0049"
+    ]
+  },
+  "475": null,
+  "484": {
+    "label": "Connection",
+    "text": "How does PastCost combine with FutureCost? They combine to form your full solution; they are the two partial solutions from a defined state, with past cost the best way from starting state to current state.",
+    "sources": [
+      "L:c0051",
+      "L:c0052",
+      "L:c0053"
+    ]
+  },
+  "501": {
+    "label": "Concept",
+    "text": "What are the two partial solutions from a defined state? They are the two partial solutions from a defined state; PastCost is the best way from the starting state to your current state.",
+    "sources": [
+      "L:c0052",
+      "L:c0053"
+    ]
+  },
+  "507": {
+    "label": "Concept",
+    "text": "What do past cost and future cost mean? Past cost is the best way from the starting state to your current state. Future cost is the minimum cost from this state to the end.",
+    "sources": [
+      "L:c0053",
+      "L:c0054"
+    ]
+  },
+  "518": {
+    "failed": true
+  },
+  "539": {
+    "label": "Mechanism",
+    "text": "Why must each successor's FutureCost be computed before the current state's? The future cost of a state depends on the future cost of all successor states, so each successor state's future cost must be computed before the current state's.",
+    "sources": [
+      "L:c0057",
+      "L:c0061"
+    ]
+  },
+  "573": {
+    "label": "Connection",
+    "text": "How is this like backpropagation? When you run dynamic programming, it's almost like backpropagation: start from the end, compute future cost of states toward the end first, then information propagates back up to the starting state.",
+    "sources": [
+      "L:c0063",
+      "L:c0064",
+      "L:c0065",
+      "L:c0066"
+    ]
+  },
+  "607": {
+    "label": "Mechanism",
+    "text": "Why does FutureCost fail if there are cycles? It would keep going in circles without realizing it's not making progress; if S' and S had a cycle, future cost of S' depends on S, keeps going, and cost is undefined.",
+    "sources": [
+      "L:c0070",
+      "L:c0072",
+      "L:c0073"
+    ]
+  },
+  "653": {
+    "label": "Mechanism",
+    "text": "Why are cycles, especially undirected edges, a problem? With undirected edges you can go A to B and B to A. It is unclear what order to process states, and there is no natural topological ordering.",
+    "sources": [
+      "L:c0076",
+      "L:c0077",
+      "L:c0078"
+    ]
+  },
+  "688": {
+    "label": "Concept",
+    "text": "In what order do we process states when cycles exist? It's unclear; there is no natural topological ordering because there are cycles, so run uniform cost search.",
+    "sources": [
+      "L:c0077",
+      "L:c0078",
+      "L:c0079",
+      "L:c0080"
+    ]
+  },
+  "706": {
+    "label": "Connection",
+    "text": "How is uniform cost search related to Dijkstra's algorithm? Dijkstra's algorithm or uniform cost search are equivalent; the key idea is the assumption that all costs are non-negative.",
+    "sources": [
+      "L:c0084",
+      "L:c0085",
+      "L:c0086"
+    ]
+  },
+  "740": null,
+  "759": {
+    "label": "Contrast",
+    "text": "What are the differences from dynamic programming? Instead of computing future costs, compute the past cost for each state: the minimum cost path to reach each state; can handle cycles.",
+    "sources": [
+      "L:c0088",
+      "L:c0089",
+      "L:c0090",
+      "L:c0091"
+    ]
+  },
+  "776": {
+    "label": "Concept",
+    "text": "What is a past cost, and how does it differ from future cost? It is the minimum cost path so far, the minimum cost path to reach each state, rather than the minimum cost path from that state to the end, the future cost.",
+    "sources": [
+      "L:c0091",
+      "L:c0092"
+    ]
+  },
+  "787": {
+    "label": "Mechanism",
+    "text": "Why process states by increasing past cost instead of topological order? Because cycles mean there is no natural topological ordering.",
+    "sources": [
+      "L:c0093"
+    ]
+  },
+  "813": {
+    "label": "Mechanism",
+    "text": "What is the high-level strategy for UCS? Compute the past cost for each state by bucketing states seen and/or not seen into three separate buckets.",
+    "sources": [
+      "L:c0096",
+      "L:c0097"
+    ]
+  },
+  "824": {
+    "label": "Mechanism",
+    "text": "How are states bucketed in the high-level strategy? Bucket states we've seen or not seen into three separate buckets; the first is explored states, which we've already found the minimum cost path to.",
+    "sources": [
+      "L:c0096",
+      "L:c0097",
+      "L:c0098"
+    ]
+  },
+  "833": {
+    "label": "Mechanism",
+    "text": "What can we do with explored states? We've already computed the past cost to everything explored, and can expand from this set into the frontier using the search algorithm.",
+    "sources": [
+      "L:c0099",
+      "L:c0100"
+    ]
+  },
+  "860": {
+    "label": "Connection",
+    "text": "How are frontier states related to explored states? They are connected to states already finished exploring, but the minimum cost path to reach them is still being figured out.",
+    "sources": [
+      "L:c0101",
+      "L:c0102"
+    ]
+  },
+  "874": {
+    "label": "Concept",
+    "text": "What does unexplored mean here? They are states we haven't seen yet; we keep expanding our frontier, adding explored states to the explored set until we reach an end state.",
+    "sources": [
+      "L:c0103",
+      "L:c0104",
+      "L:c0105",
+      "L:c0106"
+    ]
+  },
+  "891": {
+    "label": "Example",
+    "text": "What concrete example illustrates uniform-cost search? It's easier to understand with a more concrete example: go back to the diamond search problem.",
+    "sources": [
+      "L:c0108"
+    ]
+  },
+  "905": {
+    "label": "Example",
+    "text": "Why use the diamond search problem as a concrete example? It's easier to understand with a more concrete example; go back to the diamond search problem, where the graph makes it obvious you want A to B to C to D.",
+    "sources": [
+      "L:c0108",
+      "L:c0109"
+    ]
+  },
+  "912": {
+    "label": "Example",
+    "text": "What is the diamond search problem? A concrete example: looking at the graph, you want to go from A to B to C to D; these are cost one edges and the other two are cost 100.",
+    "sources": [
+      "L:c0108",
+      "L:c0109",
+      "L:c0110"
+    ]
+  },
+  "920": {
+    "label": "Example",
+    "text": "What does the diamond graph show? It shows start A, goal D; obvious path A to B to C to D; cost one edges and the other two are cost 100.",
+    "sources": [
+      "L:c0109",
+      "L:c0110",
+      "L:c0111"
+    ]
+  },
+  "927": null,
+  "931": {
+    "label": "Mechanism",
+    "text": "What is the first step when running UCS? The first thing when running UCS is define your frontier; it contains states we've seen but are still figuring out the best way to get to that state. Start from A, goal D.",
+    "sources": [
+      "L:c0111",
+      "L:c0113",
+      "L:c0114"
+    ]
+  },
+  "943": {
+    "label": "Mechanism",
+    "text": "What is the frontier in uniform cost search? The frontier contains states we've seen but are still figuring the best way to get to that state; it's a priority queue to easily find the minimum.",
+    "sources": [
+      "L:c0113",
+      "L:c0114",
+      "L:c0115"
+    ]
+  },
+  "952": {
+    "label": "Mechanism",
+    "text": "Why is the frontier a priority queue? It contains states we've seen but are still figuring out the best way to reach. A priority queue lets us easily find the minimum; each state's priority is the minimum cost path found so far to that state.",
+    "sources": [
+      "L:c0114",
+      "L:c0115",
+      "L:c0116",
+      "L:c0117"
+    ]
+  },
+  "976": {
+    "label": "Mechanism",
+    "text": "Why keep backpointers for each state? For each state, keep track of how we got there and where we came from; at the end, this gives the whole path from start to end, not just total cost.",
+    "sources": [
+      "L:c0118",
+      "L:c0119",
+      "L:c0120",
+      "L:c0121",
+      "L:c0122"
+    ]
+  },
+  "1007": {
+    "label": "Concept",
+    "text": "Why initialize num_explored to zero? So far we've explored zero states, so initialize num explored to zero; then start from the starting state and add it to the frontier.",
+    "sources": [
+      "L:c0123",
+      "L:c0124"
+    ]
+  },
+  "1054": null,
+  "1060": {
+    "label": "Mechanism",
+    "text": "Why add start_state to frontier with cost 0.0? We're starting from a; from a we look at all places we can go and update, keeping track of the minimum cost path to get to other states.",
+    "sources": [
+      "L:c0132",
+      "L:c0135",
+      "L:c0136"
+    ]
+  },
+  "1090": null,
+  "1098": null,
+  "1110": null,
+  "1165": null,
+  "1229": {
+    "label": "Mechanism",
+    "text": "Why increment num_explored when B is popped? We increment explored because we've now explored B in this loop. This is not an end state, so continue.",
+    "sources": [
+      "L:c0159",
+      "L:c0160"
+    ]
+  },
+  "1247": {
+    "label": "Mechanism",
+    "text": "What happens when the state is not an end state? This is not an end state, so we have to continue; from B the successors are A, C and D, but don't go back to A because it is already explored and path cost only increases.",
+    "sources": [
+      "L:c0160",
+      "L:c0161",
+      "L:c0162",
+      "L:c0163"
+    ]
+  },
+  "1257": {
+    "label": "Example",
+    "text": "What are the successors of a state? From B, the successors are A, C and D; A is skipped because it is already explored and the path will only increase in cost.",
+    "sources": [
+      "L:c0162",
+      "L:c0163"
+    ]
+  },
+  "1273": {
+    "label": "Mechanism",
+    "text": "Why does frontier.update trigger updating the backpointer? We found a better way to get there; C was updated from 100 to 2 because we found this new path, then update backpointer.",
+    "sources": [
+      "L:c0165",
+      "L:c0168",
+      "L:c0169"
+    ]
+  },
+  "1372": {
+    "label": "Example",
+    "text": "Why update backpointer when a better path is found? Previously best cost to D was 101 via A-B-D, but C to D costs one, so found better path costing three.",
+    "sources": [
+      "L:c0185",
+      "L:c0186"
+    ]
+  },
+  "1403": null,
+  "1422": null,
+  "1444": {
+    "label": "Mechanism",
+    "text": "How do we reconstruct the path using backpointers? Once you find your end state, exit the loop, then walk through the back pointers to go from, like, starting from D.",
+    "sources": [
+      "L:c0193",
+      "L:c0194"
+    ]
+  },
+  "1463": {
+    "label": "Mechanism",
+    "text": "Why prepend steps when tracing backpointers? You build this backwards: walk through back pointers from the end state, add each previous state to steps, and trace back the optimal path.",
+    "sources": [
+      "L:c0194",
+      "L:c0196",
+      "L:c0197"
+    ]
+  },
+  "1483": {
+    "label": "Mechanism",
+    "text": "How does backpointer.prev_state trace back the optimal path? Build backwards: once at C, the back pointer says you should have come from B, so add B to steps and trace back the optimal path from the end state.",
+    "sources": [
+      "L:c0196",
+      "L:c0197"
+    ]
+  },
+  "1490": {
+    "label": "Concept",
+    "text": "What do steps and num_explored represent? steps trace back the optimal path from the end state; num_explored tells how many states you explored to find the solution.",
+    "sources": [
+      "L:c0197",
+      "L:c0199"
+    ]
+  },
+  "1515": {
+    "label": "Concept",
+    "text": "What does this graph show? It shows the minimum cost path found successfully using UCS.",
+    "sources": [
+      "L:c0202"
+    ]
+  },
+  "1527": null,
+  "1531": null,
+  "1538": {
+    "label": "Concept",
+    "text": "What is a GridSearchProblem? A simple grid search problem: you have a start state, want to get to the end state, with walls on your graph or grid; it will show up later with Astar.",
+    "sources": [
+      "L:c0204",
+      "L:c0205",
+      "L:c0206",
+      "L:c0207"
+    ]
+  },
+  "1555": {
+    "label": "Concept",
+    "text": "What do the S and # symbols mean in this grid? You have a start state here; # are walls on your graph or grid, so you can't go from this state to this state and have to go around.",
+    "sources": [
+      "L:c0206",
+      "L:c0207",
+      "L:c0208"
+    ]
+  },
+  "1561": {
+    "label": "Mechanism",
+    "text": "How do walls affect movement on the grid? They are walls on your graph or grid, so you actually can't go from this state to this state; you have to go around.",
+    "sources": [
+      "L:c0207",
+      "L:c0208"
+    ]
+  },
+  "1569": {
+    "label": "Concept",
+    "text": "What is the start state in this grid problem? Your state, you can define this as like zero zero in your grid. You can only go to the right; each action is kind of constrained.",
+    "sources": [
+      "L:c0211",
+      "L:c0212"
+    ]
+  },
+  "1581": {
+    "label": "Mechanism",
+    "text": "What does problem.successors(state) return? Where you can go from the state: you can only go to the right; each action is constrained in this one.",
+    "sources": [
+      "L:c0212"
+    ]
+  },
+  "1590": {
+    "failed": true
+  },
+  "1598": {
+    "label": "Mechanism",
+    "text": "How does UCS run on this example? Start from start state, go to next, update minimum cost path so far to each state, add to frontier, update costs; find path from start to end, exploring 17 states.",
+    "sources": [
+      "L:c0214",
+      "L:c0215",
+      "L:c0216",
+      "L:c0217",
+      "L:c0218",
+      "L:c0219",
+      "L:c0220"
+    ]
+  },
+  "1663": {
+    "label": "Example",
+    "text": "What does the yellow represent in this larger example? The yellow is your frontier that you're keeping; start state is at the bottom, goal state at the upper right hand corner.",
+    "sources": [
+      "L:c0223",
+      "L:c0224"
+    ]
+  },
+  "1685": {
+    "label": "Example",
+    "text": "What does this UCS pathfinding example show? The yellow is the frontier; the goal state is upper right. UCS is running, uniformly expanding out from its start state without knowledge of the goal state; maybe a bit suboptimal. Revisited for A*.",
+    "sources": [
+      "L:c0224",
+      "L:c0225",
+      "L:c0226",
+      "L:c0227"
+    ]
+  },
+  "1715": null,
+  "1725": {
+    "label": "Concept",
+    "text": "What will ucs_correctness prove? We want to prove that UCS is guaranteed to actually find the minimum cost solution.",
+    "sources": [
+      "L:c0234"
+    ]
+  },
+  "1738": null,
+  "1757": {
+    "label": "Concept",
+    "text": "What are the priorities UCS updates for each state? The priority is the minimum cost path to each state we've found so far.",
+    "sources": [
+      "L:c0236",
+      "L:c0237"
+    ]
+  },
+  "1775": {
+    "label": "Connection",
+    "text": "How do explored and frontier states relate to past cost? Explored set has guaranteed minimum cost path, so past cost is known; frontier states are seen but not necessarily minimum cost path.",
+    "sources": [
+      "L:c0239",
+      "L:c0240",
+      "L:c0241",
+      "L:c0242"
+    ]
+  },
+  "1824": {
+    "label": "Concept",
+    "text": "Why is it called uniform cost? The uniform comes from like if you looked at our example.",
+    "sources": [
+      "L:c0247",
+      "L:c0249",
+      "L:c0251"
+    ]
+  },
+  "1850": null,
+  "1884": {
+    "label": "Mechanism",
+    "text": "Why must all costs be non-negative for this theorem? For this theorem to hold true for UCS to be correct, we require all costs are non-negative; we'll operate under that assumption.",
+    "sources": [
+      "L:c0262",
+      "L:c0263"
+    ]
+  },
+  "1931": {
+    "label": "Mechanism",
+    "text": "Why does priority(s) equal PastCost(s) after moving s to explored? Moving s from frontier to explored makes priority(s) equal PastCost(s): the priority is the minimum cost found so far, which is the minimum cost path.",
+    "sources": [
+      "L:c0267",
+      "L:c0268",
+      "L:c0269"
+    ]
+  },
+  "1982": null,
+  "1988": {
+    "label": "Mechanism",
+    "text": "What proof method is used here? Basically prove this by induction; in induction proofs, we'll have a base case.",
+    "sources": [
+      "L:c0274"
+    ]
+  },
+  "1995": {
+    "label": "Concept",
+    "text": "What is the base case in this induction proof? The base case says the theorem holds for the starting state: priority of the starting state equals its past cost, which equals zero.",
+    "sources": [
+      "L:c0274",
+      "L:c0275",
+      "L:c0276",
+      "L:c0277"
+    ]
+  },
+  "2004": {
+    "label": "Concept",
+    "text": "Why is the starting state's priority and past cost zero? The theorem holds for the starting state: its priority equals its past cost, which equals zero. This is true by definition.",
+    "sources": [
+      "L:c0276",
+      "L:c0277",
+      "L:c0278"
+    ]
+  },
+  "2019": {
+    "label": "Mechanism",
+    "text": "How does the inductive case work? In the inductive case, assuming an explored set of states, we assume the theorem holds true.",
+    "sources": [
+      "L:c0279",
+      "L:c0280"
+    ]
+  },
+  "2022": {
+    "label": "Mechanism",
+    "text": "How does the inductive assumption prove the next state? Assume priority equals past cost for explored states; show for next s popped from frontier into explored set, using blue path as minimum cost path so far.",
+    "sources": [
+      "L:c0280",
+      "L:c0281",
+      "L:c0283",
+      "L:c0284",
+      "L:c0286",
+      "L:c0287"
+    ]
+  },
+  "2071": {
+    "label": "Concept",
+    "text": "Why does removing s from the frontier correspond to the blue path? The blue path to s is the minimum cost path so far; we want to show any alternate red path to s is more costly.",
+    "sources": [
+      "L:c0287",
+      "L:c0288",
+      "L:c0289",
+      "L:c0290"
+    ]
+  },
+  "2101": {
+    "label": "Mechanism",
+    "text": "Why must the red path cross from explored t to frontier u? Starting from explored set and crossing into frontier, there must be an edge from inside explored, called t, to outside frontier, called u; u can equal s.",
+    "sources": [
+      "L:c0292",
+      "L:c0293",
+      "L:c0294",
+      "L:c0295"
+    ]
+  },
+  "2146": {
+    "failed": true
+  },
+  "2172": {
+    "failed": true
+  },
+  "2199": {
+    "label": "Mechanism",
+    "text": "Why is this at least priority(u)? When exploring t, the algorithm proposed a path to u equal to priority(t)+Cost(t,u); u remains in the frontier.",
+    "sources": [
+      "L:c0304",
+      "L:c0305",
+      "L:c0306",
+      "L:c0307",
+      "L:c0308",
+      "L:c0310"
+    ]
+  },
+  "2281": {
+    "label": "Connection",
+    "text": "What does s having minimum priority in the frontier show? It shows the cost of the blue line: priority of s equals the path cost of s.",
+    "sources": [
+      "L:c0317",
+      "L:c0318"
+    ]
+  },
+  "2286": {
+    "label": "Mechanism",
+    "text": "Why does priority(s) equal cost(blue)? This shows the cost of the blue line: priority of s equals the cost of s, because all alternative paths to get to s have been considered and the minimum found.",
+    "sources": [
+      "L:c0317",
+      "L:c0318",
+      "L:c0319"
+    ]
+  },
+  "2308": {
+    "label": "Concept",
+    "text": "What does uniform cost search compute and how? It computes path costs from each state in non-decreasing order, using a Q to efficiently find the state with the lowest priority.",
+    "sources": [
+      "L:c0323",
+      "L:c0324"
+    ]
+  },
+  "2327": {
+    "label": "Mechanism",
+    "text": "Why compute past costs in non-decreasing order? It lets a Q efficiently find the state with the lowest priority; this is proved to guarantee finding the minimum cost solution.",
+    "sources": [
+      "L:c0324",
+      "L:c0325"
+    ]
+  },
+  "2333": null,
+  "2341": {
+    "label": "Concept",
+    "text": "Why is the minimum cost solution guaranteed? It has been proved under the non-negative cost assumption; the algorithm can handle cycles.",
+    "sources": [
+      "L:c0325",
+      "L:c0326"
+    ]
+  },
+  "2357": {
+    "label": "Contrast",
+    "text": "How is astar() different from ucs()? It is essentially UCS, but we're trying to incorporate as discussed, since we're kind of uniformly expanding from our initial state.",
+    "sources": [
+      "L:c0329",
+      "L:c0330"
+    ]
+  },
+  "2365": {
+    "label": "Connection",
+    "text": "How is A* related to UCS? This is essentially UCS, but we're trying to incorporate as discussed, while uniformly expanding from our initial state.",
+    "sources": [
+      "L:c0329",
+      "L:c0330"
+    ]
+  },
+  "2370": {
+    "label": "Mechanism",
+    "text": "Why does UCS expand uniformly without using goal information? UCS uniformly expands from the initial state; no information about the goal state is incorporated, so it may waste time going left and has no way to incorporate prior knowledge.",
+    "sources": [
+      "L:c0330",
+      "L:c0331",
+      "L:c0332",
+      "L:c0333",
+      "L:c0335"
+    ]
+  },
+  "2406": {
+    "label": "Mechanism",
+    "text": "How does A* make search more targeted toward the goal? A* incorporates knowledge or prior into the search process, making it much more targeted toward the goal state and trying to make immediate progress toward there.",
+    "sources": [
+      "L:c0335",
+      "L:c0337",
+      "L:c0338"
+    ]
+  },
+  "2421": {
+    "label": "Contrast",
+    "text": "How does A* differ from UCS regarding the end state? A* is much more targeted towards our goal state, trying to make immediate progress towards there; all attempts are towards the end state we want to find.",
+    "sources": [
+      "L:c0337",
+      "L:c0338",
+      "L:c0340"
+    ]
+  },
+  "2433": {
+    "label": "Mechanism",
+    "text": "Why consider cost from a state to an end state? So attempts are towards the end state, and we're not wasting time exploring paths completely in the opposite direction.",
+    "sources": [
+      "L:c0340",
+      "L:c0341"
+    ]
+  },
+  "2456": null,
+  "2465": null,
+  "2470": {
+    "label": "Mechanism",
+    "text": "How do we define a heuristic, and what properties must it have? You have to be careful defining it; if the heuristic adheres to certain properties, A* will guarantee finding the minimum cost path. Later, we'll talk about nice ways to define it.",
+    "sources": [
+      "L:c0348",
+      "L:c0349",
+      "L:c0350",
+      "L:c0351"
+    ]
+  },
+  "2585": {
+    "label": "Mechanism",
+    "text": "How does A* explore in order of PastCost(s)+h(s)? A* is just UCS with modified costs: instead of exploring in order of just PastCost(s), explore in order of PastCost(s) plus this heuristic.",
+    "sources": [
+      "L:c0364",
+      "L:c0365",
+      "L:c0366",
+      "L:c0367"
+    ]
+  },
+  "2602": {
+    "label": "Mechanism",
+    "text": "How are costs modified to make A* run like UCS? A* is actually just UCS; you can think of it as UCS with modified costs, where modified cost equals original cost plus when going from a state to a successor state.",
+    "sources": [
+      "L:c0366",
+      "L:c0367",
+      "L:c0368",
+      "L:c0369"
+    ]
+  },
+  "2612": {
+    "label": "Concept",
+    "text": "How is the modified cost computed? The modified cost is the original cost plus the difference between the heuristic at the successor state and the heuristic at the current state.",
+    "sources": [
+      "L:c0368",
+      "L:c0369",
+      "L:c0370"
+    ]
+  },
+  "2623": {
+    "label": "Mechanism",
+    "text": "How does the heuristic difference penalize moving away from the goal? The heuristic estimates how far the successor state is from the goal; if it increases, cost is higher; if progress makes the term negative, cost is cheaper, biasing search by modifying costs.",
+    "sources": [
+      "L:c0373",
+      "L:c0377",
+      "L:c0378",
+      "L:c0380",
+      "L:c0381"
+    ]
+  },
+  "2683": null,
+  "2692": {
+    "label": "Example",
+    "text": "What is the line search problem? It is a simple example: just like a number line, and we want to go from 0 to 2.",
+    "sources": [
+      "L:c0383",
+      "L:c0384",
+      "L:c0385"
+    ]
+  },
+  "2714": {
+    "label": "Example",
+    "text": "What does this line search problem represent? We start from 0 and want to go to 2 on a number line; cost is one to go from 0 to 1 or 0 to -1.",
+    "sources": [
+      "L:c0384",
+      "L:c0385",
+      "L:c0386"
+    ]
+  },
+  "2780": null,
+  "2803": {
+    "label": "Mechanism",
+    "text": "What do we need to run A* on this example? First, to run A*, define a heuristic. Since we want to get to two, define a really simple heuristic for this example.",
+    "sources": [
+      "L:c0404",
+      "L:c0405"
+    ]
+  },
+  "2829": {
+    "label": "Example",
+    "text": "How do we define a heuristic for this example? Define a really simple heuristic: how far are we from two, so it is two minus s; at the end, heuristic is zero.",
+    "sources": [
+      "L:c0405",
+      "L:c0406",
+      "L:c0407"
+    ]
+  },
+  "2839": {
+    "label": "Concept",
+    "text": "Why does h(s)=2-s measure distance from end? It's just how far we are from two; at the end, the heuristic is zero.",
+    "sources": [
+      "L:c0406",
+      "L:c0407"
+    ]
+  },
+  "2843": {
+    "label": "Mechanism",
+    "text": "Why does this heuristic bias us to go towards the right? At the end heuristic is zero; as we go to negative numbers, estimated future cost from that state is very high, so it biases us towards the right.",
+    "sources": [
+      "L:c0407",
+      "L:c0410",
+      "L:c0411"
+    ]
+  },
+  "2860": {
+    "label": "Concept",
+    "text": "What does this heuristic estimate for a state? The estimated future cost from being at that state; for negative numbers it is very high, biasing us to go towards the right.",
+    "sources": [
+      "L:c0410",
+      "L:c0411"
+    ]
+  },
+  "2875": {
+    "label": "Concept",
+    "text": "What is different in the modified search problem? Everything is the same—start state, actions, successor states, whole graph—except the costs on the edges are modified exactly by the original cost.",
+    "sources": [
+      "L:c0412",
+      "L:c0413",
+      "L:c0414"
+    ]
+  },
+  "2882": {
+    "label": "Concept",
+    "text": "What stays the same in the modified search problem? The start state, actions, successor states. The whole graph is the same except for modified costs on edges: original cost plus heuristic difference between successor and current state.",
+    "sources": [
+      "L:c0413",
+      "L:c0414",
+      "L:c0415"
+    ]
+  },
+  "2888": {
+    "label": "Mechanism",
+    "text": "How is the cost modified in the transformed search problem? Costs are modified by the original cost plus the difference in the heuristic between the successor state and your current state; that's the only modification needed.",
+    "sources": [
+      "L:c0414",
+      "L:c0415",
+      "L:c0416"
+    ]
+  },
+  "2892": {
+    "label": "Concept",
+    "text": "Why is IsEnd unchanged in the modified search problem? Only the edge cost is modified in your search problem; that's the only thing you need to modify.",
+    "sources": [
+      "L:c0416"
+    ]
+  },
+  "2899": {
+    "label": "Mechanism",
+    "text": "Why add a penalty for going farther from an end state? If your heuristic is good, add a penalty when going away from the end state; in this case, penalize going to negative numbers.",
+    "sources": [
+      "L:c0417",
+      "L:c0418",
+      "L:c0419"
+    ]
+  },
+  "2921": {
+    "label": "Mechanism",
+    "text": "How does ModifiedSearchProblem use the heuristic to modify costs? It modifies the search problem by stepping through all states and their successors and updating the cost; the heuristic penalizes going to negative numbers.",
+    "sources": [
+      "L:c0419",
+      "L:c0421",
+      "L:c0422"
+    ]
+  },
+  "2933": {
+    "label": "Mechanism",
+    "text": "How does modified_problem.successors(0) work? We step through all the states and all the successors of this state and just update the cost.",
+    "sources": [
+      "L:c0422"
+    ]
+  },
+  "2940": {
+    "label": "Mechanism",
+    "text": "How does the successors method work? Step through all the states and all the successors of this state and update the cost; successor cost plus a difference in the heuristics.",
+    "sources": [
+      "L:c0422",
+      "L:c0423"
+    ]
+  },
+  "2950": {
+    "label": "Mechanism",
+    "text": "Why add the heuristic difference to the successor cost? It is successor cost plus a difference in the heuristics; this heuristic makes us favor going to the right.",
+    "sources": [
+      "L:c0423",
+      "L:c0426"
+    ]
+  },
+  "2957": null,
+  "2961": null,
+  "2964": {
+    "label": "Mechanism",
+    "text": "How does the heuristic make us favor going to the right? Do the difference in the heuristics: going to the right has modified cost zero; going toward the negative numbers has cost negative two. Each move costs one.",
+    "sources": [
+      "L:c0430",
+      "L:c0431",
+      "L:c0432",
+      "L:c0433"
+    ]
+  },
+  "3010": {
+    "label": "Mechanism",
+    "text": "How does running A* with this heuristic work? A* search is just taking this modified search problem and running UCS on this. Costs are two, so we'll never go left; always go right.",
+    "sources": [
+      "L:c0436",
+      "L:c0439",
+      "L:c0440"
+    ]
+  },
+  "3048": {
+    "label": "Mechanism",
+    "text": "Why skip running the actual A* function here? The costs are two; we'll never go left because it is costly, always go right, so I skip running the actual function.",
+    "sources": [
+      "L:c0439",
+      "L:c0440"
+    ]
+  },
+  "3056": null,
+  "3064": {
+    "label": "Mechanism",
+    "text": "What does wrapping the problem with the heuristic do? It creates a modified problem so UCS uses all the modified costs on the edges; then you just do bookkeeping.",
+    "sources": [
+      "L:c0444",
+      "L:c0445"
+    ]
+  },
+  "3074": {
+    "label": "Mechanism",
+    "text": "How do we recover original costs from modified_solution? UCS ran on the modified problem using modified edge costs, so path costs differ. Reverse the equation: using the known heuristic value, recompute the original cost from the modified cost.",
+    "sources": [
+      "L:c0444",
+      "L:c0445",
+      "L:c0446",
+      "L:c0447",
+      "L:c0448",
+      "L:c0449"
+    ]
+  },
+  "3094": {
+    "label": "Mechanism",
+    "text": "Why walk through modified_solution.steps? Reverse the equation; you already know the heuristic value, so walk through your solution and recompute the original cost from the modified cost.",
+    "sources": [
+      "L:c0447",
+      "L:c0448",
+      "L:c0449"
+    ]
+  },
+  "3098": {
+    "label": "Mechanism",
+    "text": "How do you recompute original cost from modified cost? Walk through the solution and recompute the original cost from the modified cost; basically just flipping this, using the heuristic value.",
+    "sources": [
+      "L:c0448",
+      "L:c0449",
+      "L:c0450"
+    ]
+  },
+  "3120": null,
+  "3139": null,
+  "3155": null,
+  "3221": null,
+  "3226": null,
+  "3237": {
+    "label": "Mechanism",
+    "text": "What must heuristic h satisfy to work? It needs to satisfy a condition; if your heuristic is consistent, introduce consistency. Define it so it's not wrong enough, otherwise you may miss a better solution.",
+    "sources": [
+      "L:c0472",
+      "L:c0473",
+      "L:c0480",
+      "L:c0483"
+    ]
+  },
+  "3335": {
+    "label": "Mechanism",
+    "text": "How does the modified edge cost become negative? The heuristic is super high, about a thousand, so the modified edge cost from D to C becomes super negative, -999.",
+    "sources": [
+      "L:c0488",
+      "L:c0489",
+      "L:c0490"
+    ]
+  },
+  "3367": {
+    "label": "Concept",
+    "text": "How do we tell if a heuristic is good or not? Use the concept of consistency; it will guarantee the correctness of your algorithm.",
+    "sources": [
+      "L:c0493",
+      "L:c0494"
+    ]
+  },
+  "3372": {
+    "label": "Concept",
+    "text": "What two properties must a consistent heuristic satisfy? Consistency requires two properties: the heuristic at the end state is zero, and modified costs everywhere are non-negative; this guarantees correctness of your algorithm.",
+    "sources": [
+      "L:c0496",
+      "L:c0497",
+      "L:c0499",
+      "L:c0494"
+    ]
+  },
+  "3397": {
+    "label": "Concept",
+    "text": "Why must the heuristic be zero at the end state? Your future cost, if you're already at your end state, should be zero; this is usually trivially true.",
+    "sources": [
+      "L:c0497",
+      "L:c0498",
+      "L:c0499"
+    ]
+  },
+  "3403": {
+    "label": "Concept",
+    "text": "What does this inequality mean? It defines how we're modifying costs: modified costs everywhere have to be non-negative, and it can be looked at as a triangle inequality.",
+    "sources": [
+      "L:c0499",
+      "L:c0500",
+      "L:c0501"
+    ]
+  },
+  "3420": {
+    "label": "Connection",
+    "text": "Why can this be depicted like a triangle inequality? It can be looked at as if it's like a triangle inequality; intuitively, h of S is the heuristic estimated future cost going from S.",
+    "sources": [
+      "L:c0501",
+      "L:c0502"
+    ]
+  },
+  "3423": {
+    "label": "Concept",
+    "text": "What does this consistency inequality mean? h(s) must be less than or equal to cost of going to a different state plus heuristic from that state to the end; it's a triangle inequality ensuring modified edge costs are non-negative.",
+    "sources": [
+      "L:c0502",
+      "L:c0503",
+      "L:c0504",
+      "L:c0505",
+      "L:c0506"
+    ]
+  },
+  "3444": {
+    "label": "Mechanism",
+    "text": "How does consistency ensure modified edge costs are non-negative? The heuristic must satisfy the triangle inequality; intuitively, the heuristic should be a valid distance.",
+    "sources": [
+      "L:c0505",
+      "L:c0508"
+    ]
+  },
+  "3458": null,
+  "3482": null,
+  "3654": {
+    "label": "Concept",
+    "text": "What does it mean for A* to be correct? Correct means finding the minimum cost solution. To prove it, consider any path from start to end and compute modified edge costs.",
+    "sources": [
+      "L:c0544",
+      "L:c0545",
+      "L:c0546"
+    ]
+  },
+  "3677": {
+    "label": "Mechanism",
+    "text": "How are modified edge costs computed along the path? Compute the modified edge costs: the cost from 0 to 1 is the original cost plus h(1) minus h(0).",
+    "sources": [
+      "L:c0546",
+      "L:c0547"
+    ]
+  },
+  "3685": null,
+  "3691": {
+    "failed": true
+  },
+  "3702": {
+    "label": "Mechanism",
+    "text": "Why do the h terms form a telescoping sum? As you keep going, h(1) cancels with h(1), h(2) cancels, leaving the sum of original costs plus h(end) zero minus h(start).",
+    "sources": [
+      "L:c0549",
+      "L:c0550",
+      "L:c0551",
+      "L:c0552"
+    ]
+  },
+  "3714": {
+    "failed": true
+  },
+  "3739": {
+    "label": "Mechanism",
+    "text": "Why can h(start) be ignored when comparing paths? All paths from start to end are shifted down by the heuristic evaluated at the start state, so every path is decreased by the same amount.",
+    "sources": [
+      "L:c0554",
+      "L:c0556"
+    ]
+  },
+  "3748": {
+    "label": "Mechanism",
+    "text": "Why is minimizing original edge costs equivalent to minimizing modified edge costs? Every path from start to end is decreased by the same amount, so the minimum path found is equivalent whether using modified or original costs, even if H is not consistent.",
+    "sources": [
+      "L:c0556",
+      "L:c0557",
+      "L:c0558",
+      "L:c0561"
+    ]
+  },
+  "3796": {
+    "label": "Mechanism",
+    "text": "Why is A* faster than UCS? Don't explore uniformly; want a more targeted search, which improves efficiency.",
+    "sources": [
+      "L:c0571",
+      "L:c0572"
+    ]
+  },
+  "3836": null,
+  "3840": {
+    "label": "Mechanism",
+    "text": "How does A* explore fewer states than UCS? A* explores states where path cost of s is less than or equal to past cost of end state minus the heuristic; a large heuristic means fewer states explored.",
+    "sources": [
+      "L:c0573",
+      "L:c0574",
+      "L:c0575"
+    ]
+  },
+  "3858": {
+    "label": "Mechanism",
+    "text": "Why does a larger heuristic mean fewer explored states? If the heuristic is large, you can prove exploring less states; if it's not very good, you can't prune as many and explore more.",
+    "sources": [
+      "L:c0575",
+      "L:c0576"
+    ]
+  },
+  "3867": {
+    "label": "Mechanism",
+    "text": "Why does larger h(s) mean fewer states explored? A large heuristic lets you prune more states; a poor heuristic can't prune as many, so you explore more. With h(s)=0, no heuristic, then UCS.",
+    "sources": [
+      "L:c0575",
+      "L:c0576",
+      "L:c0578"
+    ]
+  },
+  "3884": {
+    "label": "Contrast",
+    "text": "What do the two extreme cases show? With no heuristic, h(s)=0, it is UCS; with a perfect heuristic estimating future cost, you directly traverse the minimum cost path.",
+    "sources": [
+      "L:c0577",
+      "L:c0578",
+      "L:c0579"
+    ]
+  },
+  "3889": null,
+  "3897": {
+    "label": "Mechanism",
+    "text": "Why does a perfect heuristic explore only the minimum cost path? If your heuristic is perfect at estimating the future cost, you're just directly traversing the minimum cost path.",
+    "sources": [
+      "L:c0579"
+    ]
+  },
+  "3904": {
+    "label": "Concept",
+    "text": "What does it mean that h(s) is usually in between? You're somewhere usually in between, getting some efficiency gain hopefully by defining a good heuristic.",
+    "sources": [
+      "L:c0580"
+    ]
+  },
+  "3913": null,
+  "3920": null,
+  "3924": null,
+  "3935": {
+    "label": "Mechanism",
+    "text": "How do we choose a good heuristic h? Introduce the concept of relaxation: a principled way to get a good heuristic is thinking about ways to make the problem easier.",
+    "sources": [
+      "L:c0584",
+      "L:c0586"
+    ]
+  },
+  "3947": {
+    "label": "Concept",
+    "text": "What does relaxation mean for choosing h? A principled way to get a good heuristic is thinking about ways to make the problem easier.",
+    "sources": [
+      "L:c0586"
+    ]
+  },
+  "3951": {
+    "label": "Mechanism",
+    "text": "How does relaxing the problem help find a good heuristic? A principled way to get a good heuristic is thinking about ways to make the problem easier; examples show what a relaxed problem means.",
+    "sources": [
+      "L:c0586",
+      "L:c0588"
+    ]
+  },
+  "3958": {
+    "label": "Concept",
+    "text": "What is the winning recipe for making the problem easier? Define a relaxed problem of our original problem that's easier to solve; walk through examples to understand what a relaxed problem really means.",
+    "sources": [
+      "L:c0588",
+      "L:c0589"
+    ]
+  },
+  "3964": {
+    "label": "Concept",
+    "text": "What does a relaxed problem mean? Define a relaxed problem of the original problem that's easier to solve by getting rid of some constraints we care about, then compute its future cost.",
+    "sources": [
+      "L:c0589",
+      "L:c0590",
+      "L:c0591"
+    ]
+  },
+  "3982": {
+    "label": "Mechanism",
+    "text": "How do we compute the future cost of the relaxed problem? Use whatever algorithm you want; it is much easier to compute than the future cost in the original problem.",
+    "sources": [
+      "L:c0591",
+      "L:c0592",
+      "L:c0593"
+    ]
+  },
+  "4004": {
+    "label": "Concept",
+    "text": "Is the relaxed-problem future-cost heuristic automatically consistent? Yes, if the heuristic is the future cost of the relaxed problem, it is automatically consistent, and there is a proof.",
+    "sources": [
+      "L:c0596",
+      "L:c0597"
+    ]
+  },
+  "4022": null,
+  "4035": {
+    "label": "Connection",
+    "text": "How does closed_form_solution relate to defining the heuristic? It is like defining the heuristic; this leads to a consistent heuristic, and then A* will be correct.",
+    "sources": [
+      "L:c0598",
+      "L:c0599",
+      "L:c0600"
+    ]
+  },
+  "4043": {
+    "label": "Mechanism",
+    "text": "What is the closed form solution? In a relaxed problem, remove all of the walls; then we have a closed form solution.",
+    "sources": [
+      "L:c0603"
+    ]
+  },
+  "4056": {
+    "label": "Mechanism",
+    "text": "How does removing walls give a closed form solution? In a relaxed problem, remove all of the walls, then we have a closed form solution; we know we want to get from the start state to the end state.",
+    "sources": [
+      "L:c0602",
+      "L:c0603",
+      "L:c0604"
+    ]
+  },
+  "4063": {
+    "label": "Mechanism",
+    "text": "Why remove all the walls in the relaxed problem? Then we have a closed form solution: directly compute steps from start state to end state, approximating the cost to get to the end.",
+    "sources": [
+      "L:c0603",
+      "L:c0604",
+      "L:c0605",
+      "L:c0606"
+    ]
+  },
+  "4069": {
+    "label": "Concept",
+    "text": "Why remove all walls in the relaxed problem? It approximates the cost to get from the start state to the end state; we can directly compute how many steps are needed.",
+    "sources": [
+      "L:c0604",
+      "L:c0605",
+      "L:c0606"
+    ]
+  },
+  "4073": {
+    "label": "Mechanism",
+    "text": "How is the cost to the end approximated? You can directly compute how many steps you need to get there; it's an approximation of the cost to get to the end, defined by the Manhattan distance.",
+    "sources": [
+      "L:c0605",
+      "L:c0606",
+      "L:c0607"
+    ]
+  },
+  "4088": {
+    "label": "Mechanism",
+    "text": "What does this row of dots mean for the cost? Without any walls, define by Manhattan distance: cost at zero zero is eight because you need eight steps to get to E.",
+    "sources": [
+      "L:c0607",
+      "L:c0610"
+    ]
+  },
+  "4092": {
+    "label": "Example",
+    "text": "What is an example of the closed form future cost? At (0,0), the cost is eight because you need to move eight steps without any walls.",
+    "sources": [
+      "L:c0610"
+    ]
+  },
+  "4097": {
+    "label": "Mechanism",
+    "text": "Why is the cost at (0, 0) eight? At zero zero, the cost is eight because you need to move like eight steps to get to eat again without any walls.",
+    "sources": [
+      "L:c0610"
+    ]
+  },
+  "4098": {
+    "label": "Example",
+    "text": "Why is the cost at (0,0) eight? Because you need to move eight steps to get to the end without any walls; at (2,4), cost is two.",
+    "sources": [
+      "L:c0610",
+      "L:c0611"
+    ]
+  },
+  "4108": {
+    "label": "Mechanism",
+    "text": "Why won't the heuristic be perfect for (2,4)? At (2,4) cost is two; it looks close, but it's off because there's a wall, so you need to go around, so your heuristic won't be perfect.",
+    "sources": [
+      "L:c0611",
+      "L:c0612",
+      "L:c0613",
+      "L:c0614"
+    ]
+  },
+  "4114": {
+    "label": "Mechanism",
+    "text": "Why does this state seem so close if the heuristic is imperfect? It looks really close, but it's off because there's a wall; you need to go around, so the heuristic won't be perfect; intuition is favor exploring paths closer to end state.",
+    "sources": [
+      "L:c0612",
+      "L:c0613",
+      "L:c0614",
+      "L:c0615"
+    ]
+  },
+  "4121": {
+    "label": "Mechanism",
+    "text": "Why is the heuristic imperfect for state (3,0)? You actually need to go around, so the heuristic won't be perfect; it still lets you favor exploring paths closer to your end state.",
+    "sources": [
+      "L:c0614",
+      "L:c0615"
+    ]
+  },
+  "4125": {
+    "label": "Mechanism",
+    "text": "How does the heuristic favor states closer to E? This heuristic will allow you to favor exploring paths that are closer to your end state.",
+    "sources": [
+      "L:c0615"
+    ]
+  },
+  "4176": {
+    "label": "Mechanism",
+    "text": "Why does the future_cost_relaxed heuristic lead A* astray? Modified costs are higher—plus two instead of plus one—so it prefers going right, but you can't go that way and must go opposite; eventually it gets to the end.",
+    "sources": [
+      "L:c0623",
+      "L:c0624",
+      "L:c0625",
+      "L:c0626",
+      "L:c0627",
+      "L:c0628"
+    ]
+  },
+  "4191": {
+    "label": "Mechanism",
+    "text": "Why does A* not provide a benefit in this case? Because it's basically just one path to get there, so we don't really get any benefit from A*.",
+    "sources": [
+      "L:c0629"
+    ]
+  },
+  "4213": null,
+  "4221": {
+    "label": "Mechanism",
+    "text": "Why does the whole graph get complicated? We go back to the travel problem with ten locations; we also keep track of the number of tickets in our state, so the whole graph gets complicated.",
+    "sources": [
+      "L:c0631",
+      "L:c0632",
+      "L:c0633"
+    ]
+  },
+  "4229": {
+    "label": "Mechanism",
+    "text": "Why keep track of tickets in the state? We keep track of the number of tickets in our state. The graph scales based on locations times tickets. Relax by getting rid of tickets as a state, allowing unlimited tram, to compute future cost as heuristic.",
+    "sources": [
+      "L:c0632",
+      "L:c0634",
+      "L:c0635",
+      "L:c0639",
+      "L:c0641"
+    ]
+  },
+  "4276": {
+    "label": "Mechanism",
+    "text": "Why is the relaxed problem used as a heuristic? We want to compute the future cost of this relaxed problem as our heuristic, and we can solve this using dynamic programming by going through all the states computing.",
+    "sources": [
+      "L:c0641",
+      "L:c0642"
+    ]
+  },
+  "4279": {
+    "label": "Mechanism",
+    "text": "How do we compute future costs of the relaxed problem? Solve it using dynamic programming, going through all states, because that computes our future costs.",
+    "sources": [
+      "L:c0641",
+      "L:c0642",
+      "L:c0643"
+    ]
+  },
+  "4283": {
+    "failed": true
+  },
+  "4296": {
+    "label": "Concept",
+    "text": "What does the heuristic return for a state? At each state, the heuristic is the future cost of the relaxed problem that we've already solved, e.g. location four and tickets three.",
+    "sources": [
+      "L:c0644",
+      "L:c0645"
+    ]
+  },
+  "4301": {
+    "label": "Concept",
+    "text": "What does this heuristic for loc 4, tickets 3 compute? It is the future cost of the relaxed problem already solved. It evaluates the same for three, two, or one ticket because solving the relaxed problem got rid of the tickets.",
+    "sources": [
+      "L:c0645",
+      "L:c0649",
+      "L:c0650"
+    ]
+  },
+  "4331": {
+    "label": "Mechanism",
+    "text": "Why does the relaxed state use only loc and ignore tickets? Because the relaxed problem got rid of the tickets, so the heuristic evaluates to the same value for all of them.",
+    "sources": [
+      "L:c0649",
+      "L:c0650"
+    ]
+  },
+  "4334": {
+    "label": "Mechanism",
+    "text": "Why index future_costs_relaxed with state_relaxed? Because we got rid of the tickets when solving the relaxed problem.",
+    "sources": [
+      "L:c0650"
+    ]
+  },
+  "4344": {
+    "label": "Contrast",
+    "text": "How do UCS and A* compare on this problem? UCS explores 23 states; A* uses the heuristic from solving the dynamic programming problem.",
+    "sources": [
+      "L:c0652",
+      "L:c0653"
+    ]
+  },
+  "4349": {
+    "label": "Example",
+    "text": "How many states does uniform_cost_search explore here? Running UCS on this explores 23 states.",
+    "sources": [
+      "L:c0652"
+    ]
+  },
+  "4356": {
+    "label": "Mechanism",
+    "text": "Why include the cost of solving the relaxed problem? We also need to include the cost of solving the relaxed problem; it needed to explore ten states, so A star in total would explore 18 states.",
+    "sources": [
+      "L:c0655",
+      "L:c0656"
+    ]
+  },
+  "4376": {
+    "failed": true
+  },
+  "4387": {
+    "label": "Mechanism",
+    "text": "What can we do if dynamic programming cannot deal with cycles? If you have cycles, reverse your problem: reverse the graph, so for every A to B, go from B to A.",
+    "sources": [
+      "L:c0658",
+      "L:c0659",
+      "L:c0660"
+    ]
+  },
+  "4411": {
+    "label": "Mechanism",
+    "text": "How does reversing the problem handle cycles? Reverse every A to B edge to B to A; task costs in the reverse relaxed problem equal future cost in the original problem.",
+    "sources": [
+      "L:c0660",
+      "L:c0661",
+      "L:c0662"
+    ]
+  },
+  "4419": {
+    "label": "Mechanism",
+    "text": "Why do past costs in the reversed problem equal future costs? Invert the graph: going from B to A makes costs in the reverse relaxed problem equal future costs in the original problem. UCS computes past costs, so run UCS instead of dynamic programming if cycles.",
+    "sources": [
+      "L:c0661",
+      "L:c0662",
+      "L:c0663",
+      "L:c0664"
+    ]
+  },
+  "4439": {
+    "label": "Mechanism",
+    "text": "Why run UCS instead of dynamic programming here? You can run UCS instead of dynamic programming if you have cycles.",
+    "sources": [
+      "L:c0664"
+    ]
+  },
+  "4456": {
+    "label": "Connection",
+    "text": "What can the relaxed problem be used for? We can use this as the heuristic to guide a star search.",
+    "sources": [
+      "L:c0667"
+    ]
+  },
+  "4463": null,
+  "4470": {
+    "label": "Example",
+    "text": "What is the 8-puzzle motivating example? Imagine solving the eight puzzle, turning any start state into ordered 12345678 state; but the original problem, you have to move them one at a time.",
+    "sources": [
+      "L:c0669",
+      "L:c0670"
+    ]
+  },
+  "4476": {
+    "label": "Example",
+    "text": "What is the 8-puzzle problem? You turn a start state into ordered 12345678; originally move tiles one at a time, but a relaxed problem lets all tiles overlap.",
+    "sources": [
+      "L:c0669",
+      "L:c0670",
+      "L:c0671"
+    ]
+  },
+  "4484": {
+    "label": "Contrast",
+    "text": "How does the original problem differ from the relaxed problem? In the original problem, you have to move tiles one at a time; in the relaxed problem, all tiles can overlap, breaking it into eight independent subproblems with a closed form solution.",
+    "sources": [
+      "L:c0670",
+      "L:c0671",
+      "L:c0672"
+    ]
+  },
+  "4489": {
+    "label": "Mechanism",
+    "text": "Why can tiles overlap in the relaxed problem? In a relaxed problem, consider all tiles can overlap; then it breaks into eight independent subproblems with a closed form solution, estimating how far from the goal state.",
+    "sources": [
+      "L:c0671",
+      "L:c0672",
+      "L:c0673"
+    ]
+  },
+  "4494": {
+    "label": "Mechanism",
+    "text": "Why does relaxing the overlap constraint yield 8 independent subproblems? Without the constraint that tiles can't overlap, you can directly compute how far each tile is from its goal, giving eight independent subproblems with closed form solution.",
+    "sources": [
+      "L:c0672",
+      "L:c0673",
+      "L:c0674"
+    ]
+  },
+  "4500": {
+    "label": "Mechanism",
+    "text": "How can each subproblem be solved in closed form? Without the constraint that tiles can't overlap, directly compute how far each tile is from the goal state; for example, eight is three away.",
+    "sources": [
+      "L:c0673",
+      "L:c0674",
+      "L:c0675"
+    ]
+  },
+  "4505": {
+    "label": "Mechanism",
+    "text": "How is heuristic_value computed from tile distances? Without the constraint that tiles can't overlap, directly compute how far each needs to go: eight is three away, one is one away, two is two away, add up to estimate future cost from this state.",
+    "sources": [
+      "L:c0674",
+      "L:c0675",
+      "L:c0676",
+      "L:c0677"
+    ]
+  },
+  "4517": {
+    "label": "Mechanism",
+    "text": "What is the unifying principle for estimating future cost? Estimate future cost from this state by relaxing the problem, converting it into an easier relaxed form.",
+    "sources": [
+      "L:c0677",
+      "L:c0679"
+    ]
+  },
+  "4530": {
+    "label": "Concept",
+    "text": "What is the unifying principle for defining a consistent heuristic? Relaxation allows you to define a consistent heuristic by removing constraints and reducing costs of specific actions, like going through the wall.",
+    "sources": [
+      "L:c0680",
+      "L:c0681",
+      "L:c0682"
+    ]
+  },
+  "4551": {
+    "label": "Mechanism",
+    "text": "How are these examples relaxed problems? By removing constraints: costs of specific actions are reduced from infinity to finite, like going through the wall is now allowed.",
+    "sources": [
+      "L:c0681",
+      "L:c0682",
+      "L:c0683"
+    ]
+  },
+  "4555": {
+    "label": "Mechanism",
+    "text": "How does removing a constraint reduce action cost? Before, going through a wall costs infinity because it's not allowed; now you're able to do it, so you reduce the cost. A relaxation keeps everything the same but reduces costs.",
+    "sources": [
+      "L:c0682",
+      "L:c0683",
+      "L:c0684",
+      "L:c0685"
+    ]
+  },
+  "4572": {
+    "label": "Concept",
+    "text": "What changes in a relaxation of a search problem? Everything is the same—start state, actions, graph, end state—but you've reduced the costs; relaxed edge costs are less than or equal to original.",
+    "sources": [
+      "L:c0684",
+      "L:c0685",
+      "L:c0686"
+    ]
+  },
+  "4581": {
+    "label": "Concept",
+    "text": "What stays the same in a relaxed search problem? The start state, actions, graph, and end state are the same, but costs are reduced; relaxed cost for every edge is less than or equal to original cost.",
+    "sources": [
+      "L:c0685",
+      "L:c0686"
+    ]
+  },
+  "4589": {
+    "label": "Concept",
+    "text": "What does this inequality mean for relaxed costs? Your cost of your relaxed problem is always, for every edge, less than or equal to the original cost.",
+    "sources": [
+      "L:c0686"
+    ]
+  },
+  "4599": {
+    "label": "Concept",
+    "text": "What does this theorem let us do? It gives a systematic way to define a heuristic that will work for A*, rather than randomly defining whether it is consistent.",
+    "sources": [
+      "L:c0690",
+      "L:c0691",
+      "L:c0692"
+    ]
+  },
+  "4632": {
+    "label": "Concept",
+    "text": "What does h(s) represent in this proof? h(s) is equal to the future cost of the relaxed problem; we know that by the triangle inequality again.",
+    "sources": [
+      "L:c0695",
+      "L:c0696"
+    ]
+  },
+  "4636": {
+    "failed": true
+  },
+  "4675": {
+    "label": "Mechanism",
+    "text": "How does this inequality show the heuristic is consistent? Move h(s) and subtract it here; this is the modified edge cost, greater than zero, so the heuristic is consistent.",
+    "sources": [
+      "L:c0706",
+      "L:c0707",
+      "L:c0708"
+    ]
+  },
+  "4720": null,
+  "4727": {
+    "label": "Mechanism",
+    "text": "How are costs reduced in a structured way? Some ways are reducing the number of states, getting a closed form solution, like the grid problem where distance is estimated using just a formula.",
+    "sources": [
+      "L:c0711",
+      "L:c0712",
+      "L:c0713"
+    ]
+  },
+  "4750": {
+    "label": "Concept",
+    "text": "What is reducing the number of states a way to do? In relaxed problems, some ways to do this are reducing the number of states and getting a closed form solution.",
+    "sources": [
+      "L:c0712"
+    ]
+  },
+  "4759": {
+    "label": "Example",
+    "text": "What is an example of getting a closed form solution? For example, in the grid problem you can estimate distance using just a formula.",
+    "sources": [
+      "L:c0713"
+    ]
+  },
+  "4765": {
+    "label": "Example",
+    "text": "How can you break a harder problem into independent subproblems? Break a harder problem into independent subproblems, as in the eight puzzle example.",
+    "sources": [
+      "L:c0714"
+    ]
+  },
+  "4775": {
+    "label": "Mechanism",
+    "text": "What is the idea behind combining heuristics? Come up with a bunch of different relaxations; different ways to remove constraints from our problem.",
+    "sources": [
+      "L:c0716",
+      "L:c0717"
+    ]
+  },
+  "4781": {
+    "label": "Mechanism",
+    "text": "How do we combine different relaxations into a heuristic? Come up with different relaxations by removing constraints. If you have two consistent heuristics, you can define a heuristic that is just the max of the two.",
+    "sources": [
+      "L:c0716",
+      "L:c0717",
+      "L:c0718",
+      "L:c0719"
+    ]
+  },
+  "4791": {
+    "label": "Mechanism",
+    "text": "How can you use both heuristics together? If you have two consistent heuristics, define a heuristic that is just the max of the two of them; this is consistent.",
+    "sources": [
+      "L:c0719",
+      "L:c0720"
+    ]
+  },
+  "4796": {
+    "label": "Mechanism",
+    "text": "Why is the max of two consistent heuristics consistent? You can define a heuristic as just the max of the two; show it is consistent by following through the inequalities.",
+    "sources": [
+      "L:c0719",
+      "L:c0720",
+      "L:c0721"
+    ]
+  },
+  "4804": {
+    "label": "Mechanism",
+    "text": "How do we show that h is consistent? By following through with the inequalities and showing; if you combine heuristics together, that heuristic is still consistent.",
+    "sources": [
+      "L:c0720",
+      "L:c0721",
+      "L:c0722"
+    ]
+  },
+  "4823": {
+    "label": "Concept",
+    "text": "What is the summary of this lecture? We talked about UCS and A*; two exact algorithms to find minimum cost even if our graph has cycles.",
+    "sources": [
+      "L:c0723",
+      "L:c0724"
+    ]
+  },
+  "4833": {
+    "label": "Mechanism",
+    "text": "How do UCS and A* find the minimum cost? They order and explore states by increasing past cost, and they can find minimum cost even if the graph has cycles.",
+    "sources": [
+      "L:c0724",
+      "L:c0726",
+      "L:c0727"
+    ]
+  },
+  "4848": {
+    "label": "Mechanism",
+    "text": "What does ordering states by increasing past cost mean? It means exploring states in order of increasing past cost; without a heuristic or prior, you can't do better than UCS.",
+    "sources": [
+      "L:c0727",
+      "L:c0728"
+    ]
+  },
+  "4860": {
+    "label": "Contrast",
+    "text": "Why can't we do better than UCS in general? If you don't have any heuristic or prior, you can't really do better than UCS; A* incorporates domain knowledge via a heuristic to speed up search.",
+    "sources": [
+      "L:c0728",
+      "L:c0729",
+      "L:c0730"
+    ]
+  },
+  "4865": {
+    "label": "Mechanism",
+    "text": "How do heuristics incorporate domain knowledge to speed up A*? Heuristics like consistency; defining relaxed problems is guaranteed to give a consistent heuristic.",
+    "sources": [
+      "L:c0731",
+      "L:c0732"
+    ]
+  },
+  "4885": {
+    "label": "Concept",
+    "text": "How do relaxed problems produce a heuristic? Some ways to define relaxed problems are guaranteed to give you a consistent heuristic.",
+    "sources": [
+      "L:c0732"
+    ]
+  },
+  "4898": null
+}

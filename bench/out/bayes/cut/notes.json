@@ -1,0 +1,1799 @@
+{
+  "231": null,
+  "236": {
+    "label": "Concept",
+    "text": "What are Bayesian networks? It's a new modeling paradigm, and it's kind of what you do if you take modeling seriously.",
+    "sources": [
+      "L:c0002"
+    ]
+  },
+  "244": {
+    "label": "Concept",
+    "text": "What does \"new modeling paradigm\" mean here? It's what you do if you take modeling seriously.",
+    "sources": [
+      "L:c0002"
+    ]
+  },
+  "308": {
+    "label": "Concept",
+    "text": "What does model-based motivation mean? It means taking modeling seriously; recall the ingredients of intelligence. Machine learning takes perceptions of an agent and predicts actions.",
+    "sources": [
+      "L:c0010",
+      "L:c0011"
+    ]
+  },
+  "318": {
+    "label": "Concept",
+    "text": "What does machine learning mean here? Machine learning is taking perceptions of an agent and predicting actions.",
+    "sources": [
+      "L:c0011"
+    ]
+  },
+  "333": {
+    "label": "Concept",
+    "text": "What were state-based models for reasoning? They covered ways an agent could reason: search problems where actions have deterministic outcomes, and reasoning meant planning a minimum cost path.",
+    "sources": [
+      "L:c0013",
+      "L:c0014",
+      "L:c0015"
+    ]
+  },
+  "339": {
+    "label": "Concept",
+    "text": "What does reasoning mean for search problems? Reasoning meant that you plan a minimum cost path.",
+    "sources": [
+      "L:c0015"
+    ]
+  },
+  "349": {
+    "label": "Mechanism",
+    "text": "How do we solve MDPs with stochastic outcomes? Reasoning meant solving: doing value iteration to find the optimal policy.",
+    "sources": [
+      "L:c0016",
+      "L:c0017"
+    ]
+  },
+  "356": {
+    "label": "Mechanism",
+    "text": "How do we reason in games with an adversary? Reasoning means computing the optimal policy or minimax policy when there are adversaries in the environment or you don't know your opponent's strategy.",
+    "sources": [
+      "L:c0017",
+      "L:c0018",
+      "L:c0019"
+    ]
+  },
+  "375": {
+    "label": "Concept",
+    "text": "What does model-free mean in reinforcement learning? In reinforcement learning, these methods directly learn what actions to take or how much utility they produce.",
+    "sources": [
+      "L:c0020",
+      "L:c0021"
+    ]
+  },
+  "380": null,
+  "387": {
+    "label": "Concept",
+    "text": "What do these examples have in common? They are just ways of producing the final outcome directly.",
+    "sources": [
+      "L:c0023"
+    ]
+  },
+  "398": {
+    "label": "Concept",
+    "text": "What is the philosophy of model-based methods? The philosophy is a bit different: we need to understand how the world works, and if we can do that, we're going to reason over that world.",
+    "sources": [
+      "L:c0024",
+      "L:c0025",
+      "L:c0026"
+    ]
+  },
+  "404": {
+    "label": "Example",
+    "text": "What are examples of model-based methods? Search algorithms, value iteration, and minimax in games had a model of the world.",
+    "sources": [
+      "L:c0027"
+    ]
+  },
+  "413": {
+    "label": "Connection",
+    "text": "What do these examples have in common? They are cases where we had a model of the world, like last week's game tree search.",
+    "sources": [
+      "L:c0027",
+      "L:c0028"
+    ]
+  },
+  "420": {
+    "label": "Mechanism",
+    "text": "How are optimal actions computed in this game tree? We assume we knew the rules of the game, consider actions that either the agent or the opponent could take, and then compute the optimal actions.",
+    "sources": [
+      "L:c0028",
+      "L:c0029",
+      "L:c0030"
+    ]
+  },
+  "441": {
+    "label": "Mechanism",
+    "text": "Why are model-free methods more direct and cheaper? They're the thing you'd go to automatically: you have an input, want an output, just go get what you need.",
+    "sources": [
+      "L:c0032"
+    ]
+  },
+  "452": {
+    "label": "Mechanism",
+    "text": "What does it mean that model-based methods are more modular? Model-based reinforcement learning learns MDP first, then optimizes MDP; imagine you have an MDP.",
+    "sources": [
+      "L:c0034",
+      "L:c0035"
+    ]
+  },
+  "475": {
+    "label": "Mechanism",
+    "text": "Why can reward change without transitions? It’s an advantage of having a model of the MDP: you can decide to change the reward function independent of the transitions. Without a model, there’s no reward function or transitions to speak of.",
+    "sources": [
+      "L:c0036",
+      "L:c0037"
+    ]
+  },
+  "492": {
+    "failed": true
+  },
+  "511": {
+    "label": "Concept",
+    "text": "What tool allows us to represent the state of the world? Bayesian Networks, a tool that allows you to model the world.",
+    "sources": [
+      "L:c0041"
+    ]
+  },
+  "520": {
+    "label": "Connection",
+    "text": "Why review probability before Bayesian networks? Before we get to Bayesian networks, I want to just review probability.",
+    "sources": [
+      "L:c0043"
+    ]
+  },
+  "534": {
+    "label": "Connection",
+    "text": "Why are we reviewing probability here? Bayesian networks are basically probability plus graph theory. This is a review for folks, introduced aligned with how we use probability, not a whole lecture.",
+    "sources": [
+      "L:c0044",
+      "L:c0045",
+      "L:c0046"
+    ]
+  },
+  "553": {
+    "failed": true
+  },
+  "574": {
+    "label": "Example",
+    "text": "What is a random variable? A random variable takes on values, such as S being 0 or 1, true or false, representing whether the sun is out; R represents whether it's raining.",
+    "sources": [
+      "L:c0050",
+      "L:c0051",
+      "L:c0052"
+    ]
+  },
+  "607": {
+    "failed": true
+  },
+  "632": {
+    "failed": true
+  },
+  "640": null,
+  "650": {
+    "label": "Concept",
+    "text": "How does the table represent the joint distribution? Each row represents one assignment to each variable; the last column is the probability of that joint assignment. For example, S equals 1 and R equals 0 is 0.7.",
+    "sources": [
+      "L:c0061",
+      "L:c0062",
+      "L:c0063"
+    ]
+  },
+  "680": {
+    "label": "Connection",
+    "text": "What does it mean that probability tables are just tensors? It's a cool connection to the first lecture: probability tables are actually just tensors, and tensors are the building block, the atoms.",
+    "sources": [
+      "L:c0064",
+      "L:c0065"
+    ]
+  },
+  "693": {
+    "label": "Concept",
+    "text": "What does order-2 tensor mean here? The number of random variables is the order of the tensor. The tensor here actually is this matrix; order two tensor, which is a matrix.",
+    "sources": [
+      "L:c0067",
+      "L:c0069",
+      "L:c0070"
+    ]
+  },
+  "724": {
+    "label": "Concept",
+    "text": "How is a joint probability distribution represented as a tensor? A joint probability distribution over discrete random variables can be represented just as a tensor; the probability table says zero comma one is 0.08.",
+    "sources": [
+      "L:c0071",
+      "L:c0072",
+      "L:c0073"
+    ]
+  },
+  "755": {
+    "label": "Concept",
+    "text": "What does marginalization mean here? Once you have a joint distribution, marginalization is one of two things to do with it; it says I don't care about all the variables.",
+    "sources": [
+      "L:c0074",
+      "L:c0075"
+    ]
+  },
+  "770": {
+    "label": "Example",
+    "text": "Why is probability of sun a motivation for marginalization? I care about some variables, for example probability of it being sunny; given joint distribution, compute marginal distribution p of S.",
+    "sources": [
+      "L:c0076",
+      "L:c0078"
+    ]
+  },
+  "777": {
+    "label": "Concept",
+    "text": "What does marginalizing out R mean? Given the joint probability table/distribution, compute the marginal distribution P(S); you're ignoring R because R doesn't show up in P(S).",
+    "sources": [
+      "L:c0078",
+      "L:c0079"
+    ]
+  },
+  "805": {
+    "label": "Mechanism",
+    "text": "Why accumulate assignments that only differ in R? Marginalization accumulates all assignments, all rows that differ only in the variables being marginalized out.",
+    "sources": [
+      "L:c0082",
+      "L:c0083"
+    ]
+  },
+  "824": {
+    "label": "Mechanism",
+    "text": "How does prob_einsum marginalize out R? Visually scan rows: for S=0, take 0,0 = 0.2 and 0,1 = 0.08, dump both into the bucket as you ignore R.",
+    "sources": [
+      "L:c0084",
+      "L:c0085"
+    ]
+  },
+  "832": {
+    "label": "Mechanism",
+    "text": "How do we get P(S = 0) from the joint probabilities? Ignore R and dump each joint probability into the same S=0 bucket, then add 0.2 and 0.08.",
+    "sources": [
+      "L:c0085",
+      "L:c0086"
+    ]
+  },
+  "847": {
+    "label": "Mechanism",
+    "text": "How do we get P(S=1) from the joint probabilities? For s equals one, add the 0.7 and 0.02 in that bucket; that's how we get this marginal distribution.",
+    "sources": [
+      "L:c0087",
+      "L:c0088"
+    ]
+  },
+  "862": {
+    "label": "Mechanism",
+    "text": "Why is P(S=s) the sum over r of P(S=s,R=r)? The marginal distribution is the sum over these two joint probabilities; in general, for every assignment to the marginal variables.",
+    "sources": [
+      "L:c0090",
+      "L:c0092"
+    ]
+  },
+  "891": {
+    "label": "Mechanism",
+    "text": "How does einsum express this marginalization? Specify the input tensor axes s and r and the output tensor only s; it sums over the variable marginalized out, producing this tensor.",
+    "sources": [
+      "L:c0093",
+      "L:c0103",
+      "L:c0104",
+      "L:c0105"
+    ]
+  },
+  "975": {
+    "label": "Mechanism",
+    "text": "What do the arguments to prob_einsum mean? prob_einsum is a helper function; the string tells how to perform the operation, and P_SR is the input tensor.",
+    "sources": [
+      "L:c0109",
+      "L:c0111",
+      "L:c0112"
+    ]
+  },
+  "1025": {
+    "label": "Concept",
+    "text": "What is conditioning motivated by? The motivation in conditioning is you observed something happening in the world, for example you saw it's raining or you have a sensor.",
+    "sources": [
+      "L:c0114",
+      "L:c0115"
+    ]
+  },
+  "1044": {
+    "label": "Concept",
+    "text": "What does probability of sun given rain mean? You detect rain and are interested in the probability of sun; in math, you are given the joint probability table PSR.",
+    "sources": [
+      "L:c0116",
+      "L:c0117"
+    ]
+  },
+  "1050": {
+    "label": "Concept",
+    "text": "What does conditioning on R=1 mean? It means treating R=1 as evidence that it is raining.",
+    "sources": [
+      "L:c0119"
+    ]
+  },
+  "1069": {
+    "failed": true
+  },
+  "1081": {
+    "label": "Concept",
+    "text": "What does conditioning on R = 1 mean? Condition on R equals one: select only the assignments that satisfy this condition; don't care about entries where R equals zero.",
+    "sources": [
+      "L:c0122",
+      "L:c0123",
+      "L:c0124"
+    ]
+  },
+  "1099": null,
+  "1113": {
+    "label": "Mechanism",
+    "text": "How does this einsum select r = 1? It acts like a mask, putting zero in positions I don't care about; R=0 is 0 and R=1 is 1. Multiplying the joint distribution by this selector produces the tensor where R=1.",
+    "sources": [
+      "L:c0127",
+      "L:c0128",
+      "L:c0129"
+    ]
+  },
+  "1123": {
+    "label": "Mechanism",
+    "text": "How does selecting r = 1 give P(S = 0, R = 1)? Multiplying the joint distribution tensor with this selector produces a tensor where r equals one; here you're only looking at these two rows.",
+    "sources": [
+      "L:c0129",
+      "L:c0130"
+    ]
+  },
+  "1145": null,
+  "1154": {
+    "label": "Mechanism",
+    "text": "How is the probability of the evidence computed? It is just marginalization: S is either 0 or 1; sum both up to get probability of R equals one.",
+    "sources": [
+      "L:c0134",
+      "L:c0135",
+      "L:c0136"
+    ]
+  },
+  "1241": {
+    "label": "Concept",
+    "text": "Why is P(R = 1) the normalization factor? This is basically the normalization factor. And then I divide by that normalization factor.",
+    "sources": [
+      "L:c0144",
+      "L:c0145"
+    ]
+  },
+  "1244": {
+    "label": "Mechanism",
+    "text": "Why divide by the probability of the evidence? And then I divide by that normalization factor.",
+    "sources": [
+      "L:c0145"
+    ]
+  },
+  "1256": null,
+  "1283": null,
+  "1290": null,
+  "1295": {
+    "label": "Concept",
+    "text": "What does calling the joint distribution a source of truth mean? It is not just a bunch of symbols; think of the joint distribution as a source of truth, kind of like a database of facts.",
+    "sources": [
+      "L:c0153",
+      "L:c0154"
+    ]
+  },
+  "1301": {
+    "label": "Mechanism",
+    "text": "How does marginalization accumulate assignments that differ only in marginalized variables? Erase the variables marginalized out, then sum the assignments, basically bucket by the remaining assignments.",
+    "sources": [
+      "L:c0155",
+      "L:c0156"
+    ]
+  },
+  "1332": {
+    "failed": true
+  },
+  "1341": null,
+  "1355": null,
+  "1360": {
+    "label": "Example",
+    "text": "What are the random variables in this example? A set of random variables: sunshine, rain, traffic, autumn.",
+    "sources": [
+      "L:c0162"
+    ]
+  },
+  "1365": null,
+  "1371": null,
+  "1377": {
+    "label": "Concept",
+    "text": "What does 'source of truth' mean for the joint distribution? It is a joint probability table giving the joint probability for every possible assignment.",
+    "sources": [
+      "L:c0164"
+    ]
+  },
+  "1391": {
+    "label": "Example",
+    "text": "What can P_SRTA be used to ask? There are 16 possible assignments; suppose you're interested in the probability it is raining given that there's traffic and it is autumn.",
+    "sources": [
+      "L:c0165",
+      "L:c0166"
+    ]
+  },
+  "1401": null,
+  "1409": {
+    "failed": true
+  },
+  "1432": {
+    "label": "Connection",
+    "text": "How is probabilistic inference like SQL queries on a database? The database specifies information about how the world works; given it, you can ask a question, and each SQL query operates on the database and gives an answer.",
+    "sources": [
+      "L:c0170",
+      "L:c0171",
+      "L:c0172",
+      "L:c0173"
+    ]
+  },
+  "1455": null,
+  "1471": {
+    "label": "Concept",
+    "text": "What does conditioning on evidence T=1, A=1 mean? It is a partial assignment to a subset of variables; for example, T=1, A=1 means traffic and autumn.",
+    "sources": [
+      "L:c0176",
+      "L:c0177",
+      "L:c0178"
+    ]
+  },
+  "1487": {
+    "label": "Concept",
+    "text": "What does the query variable R mean here? It's the query variable or set of variables; in this case r means you're interested in whether it's raining or not.",
+    "sources": [
+      "L:c0179",
+      "L:c0180"
+    ]
+  },
+  "1498": {
+    "label": "Concept",
+    "text": "What does this probability notation represent? It represents the probability of the query condition on the evidence.",
+    "sources": [
+      "L:c0181"
+    ]
+  },
+  "1509": {
+    "label": "Concept",
+    "text": "What does P(R | T=1, A=1) mean? It means it's likely that it's raining given that we're in the autumn and there's traffic.",
+    "sources": [
+      "L:c0183"
+    ]
+  },
+  "1513": null,
+  "1526": {
+    "label": "Concept",
+    "text": "Why marginalize out variables not in evidence or query? Variables are broken into evidence, query, and others you didn't bother to talk about; those others are marginalized out.",
+    "sources": [
+      "L:c0185",
+      "L:c0187",
+      "L:c0188"
+    ]
+  },
+  "1559": {
+    "label": "Mechanism",
+    "text": "What is the general structure of a probabilistic inference query? You define a joint distribution, give a query, and probabilistic inference gives the answer to that query.",
+    "sources": [
+      "L:c0198"
+    ]
+  },
+  "1631": {
+    "label": "Example",
+    "text": "What is the alarm network? An example used to introduce Bayesian networks; I'm going to spend quite a bit of time on the alarm network.",
+    "sources": [
+      "L:c0199",
+      "L:c0200"
+    ]
+  },
+  "1638": {
+    "label": "Concept",
+    "text": "What is the alarm network? There's this alarm network; it's very simple, probably the simplest Bayesian network that is interesting. Here is the setup.",
+    "sources": [
+      "L:c0200",
+      "L:c0201",
+      "L:c0202"
+    ]
+  },
+  "1649": {
+    "label": "Example",
+    "text": "What is the classic example with earthquakes, burglaries, and alarms? It's a very classic example: there are earthquakes, burglaries, then alarms; earthquakes and burglaries are assumed independent events.",
+    "sources": [
+      "L:c0203",
+      "L:c0204"
+    ]
+  },
+  "1660": {
+    "label": "Concept",
+    "text": "Why is the probability 0.05? It is just a chosen value; the lecturer notes it is probably too high.",
+    "sources": [
+      "L:c0205"
+    ]
+  },
+  "1677": {
+    "label": "Mechanism",
+    "text": "What does \"either\" refer to in this line? You bought an alarm; it detects earthquakes or burglaries, so either one will cause your alarm to go off.",
+    "sources": [
+      "L:c0207",
+      "L:c0208"
+    ]
+  },
+  "1694": null,
+  "1709": null,
+  "1721": {
+    "label": "Concept",
+    "text": "What does the joint distribution P(B,E,A) represent? The probability of burglary, earthquake, and alarm together; that's your kind of model of the world.",
+    "sources": [
+      "L:c0215",
+      "L:c0216"
+    ]
+  },
+  "1726": {
+    "label": "Contrast",
+    "text": "Which two probabilities are being compared? Probability of burglary given alarm went off versus given alarm went off and earthquake.",
+    "sources": [
+      "L:c0217",
+      "L:c0218"
+    ]
+  },
+  "1805": {
+    "failed": true
+  },
+  "1822": {
+    "label": "Mechanism",
+    "text": "Why is burglary less likely given alarm and earthquake? If you already have a reason for the alarm to be on, you no longer necessarily need a reason; attribute the alarm to the earthquake, so burglary odds are not increased and it is lower.",
+    "sources": [
+      "L:c0234",
+      "L:c0237",
+      "L:c0239"
+    ]
+  },
+  "1894": null,
+  "1904": null,
+  "1939": {
+    "label": "Mechanism",
+    "text": "How do we construct a joint distribution? By writing down for every assignment what the probability is.",
+    "sources": [
+      "L:c0254"
+    ]
+  },
+  "1943": {
+    "label": "Mechanism",
+    "text": "How do we construct the joint distribution? So far we've just written down for every assignment what is the probability.",
+    "sources": [
+      "L:c0254"
+    ]
+  },
+  "1953": {
+    "label": "Contrast",
+    "text": "Why not write the huge table directly? It is tedious and not very intuitive, like what numbers you put there, so write the joint distribution more intuitively.",
+    "sources": [
+      "L:c0255",
+      "L:c0256"
+    ]
+  },
+  "1967": {
+    "label": "Mechanism",
+    "text": "What are the four steps? First define the set of variables; connect variables with directed edges; write a local conditional distribution for every variable.",
+    "sources": [
+      "L:c0257",
+      "L:c0258"
+    ]
+  },
+  "1973": null,
+  "1982": {
+    "label": "Connection",
+    "text": "What does defining the joint as a product accomplish? It defines a Bayesian network.",
+    "sources": [
+      "L:c0260"
+    ]
+  },
+  "1988": {
+    "label": "Concept",
+    "text": "What does defining the variables mean here? It is a modeling problem: from a word problem, first identify what the variables are.",
+    "sources": [
+      "L:c0261",
+      "L:c0262"
+    ]
+  },
+  "2006": {
+    "label": "Contrast",
+    "text": "Why say direct influence instead of cause? I'm not using the word cause, even though it's very suggestive of cause.",
+    "sources": [
+      "L:c0265"
+    ]
+  },
+  "2025": {
+    "label": "Mechanism",
+    "text": "Why do the edges go this way? Alarm depends on burglary and earthquake, so edges go this way; no edge between burglary and earthquake because they’re independent.",
+    "sources": [
+      "L:c0266",
+      "L:c0267"
+    ]
+  },
+  "2065": {
+    "label": "Concept",
+    "text": "What does local conditional distribution mean? Go through each variable and specify the probability it equals some value conditioned on its parents.",
+    "sources": [
+      "L:c0280",
+      "L:c0281",
+      "L:c0282"
+    ]
+  },
+  "2140": {
+    "failed": true
+  },
+  "2176": {
+    "label": "Concept",
+    "text": "What does prob_table specify for B? For every partial assignment to B, E and A, the probability of a given b and e is specified; here it is deterministic and straightforward.",
+    "sources": [
+      "L:c0289",
+      "L:c0290"
+    ]
+  },
+  "2185": null,
+  "2190": {
+    "label": "Example",
+    "text": "What probabilities does this line assign when B and E are false? The probability the alarm doesn't go off given no burglary and no earthquake is one; the probability it goes off given nothing happened is zero.",
+    "sources": [
+      "L:c0291",
+      "L:c0292"
+    ]
+  },
+  "2202": {
+    "label": "Mechanism",
+    "text": "How do local conditional distributions give the joint distribution? The joint probability equals the product of the local conditional probabilities, e.g. probability of burglary times earthquake times alarm given burglary and earthquake.",
+    "sources": [
+      "L:c0296",
+      "L:c0297"
+    ]
+  },
+  "2254": {
+    "label": "Example",
+    "text": "How do we compute it for specific b, e, a? For b equals zero, E equals zero, and a equals zero, it is 0.95 times 0.95 times one, about 0.9.",
+    "sources": [
+      "L:c0301",
+      "L:c0302"
+    ]
+  },
+  "2264": {
+    "label": "Mechanism",
+    "text": "Why is the joint probability the product of these factors? Each entry is the product of a certain combination of rows of the local conditional distributions.",
+    "sources": [
+      "L:c0305"
+    ]
+  },
+  "2319": null,
+  "2332": {
+    "label": "Concept",
+    "text": "What kind of probability is P(B=1)? It is kind of the prior probability of burglary.",
+    "sources": [
+      "L:c0313"
+    ]
+  },
+  "2347": {
+    "label": "Mechanism",
+    "text": "How does prob_einsum compute the marginal P(B)? It sums over all assignments consistent with a particular marginal assignment; get 0.95 and 0.05 for B equals one.",
+    "sources": [
+      "L:c0314",
+      "L:c0315"
+    ]
+  },
+  "2367": {
+    "label": "Mechanism",
+    "text": "Why does marginal P(B=b) match local conditional p(b)? The probability of burglary is 0.05, which makes sense because the local conditional distribution is defined as 0.05; when calculated, it's consistent.",
+    "sources": [
+      "L:c0316",
+      "L:c0317"
+    ]
+  },
+  "2395": null,
+  "2421": {
+    "label": "Mechanism",
+    "text": "How is evidence selection and marginalizing out E done? Only consider rows where a equals one; then marginalize out e in the same step.",
+    "sources": [
+      "L:c0321",
+      "L:c0322"
+    ]
+  },
+  "2435": null,
+  "2453": {
+    "label": "Concept",
+    "text": "Why don't these probabilities sum to one? Because you're only looking at the slice where A equals one. To compute the probability of the evidence, just sum the rows.",
+    "sources": [
+      "L:c0325",
+      "L:c0326"
+    ]
+  },
+  "2464": {
+    "label": "Mechanism",
+    "text": "How do I compute the probability of the evidence A = 1? Just sum the rows; P(A = 1) is the sum of these two guys.",
+    "sources": [
+      "L:c0326",
+      "L:c0327"
+    ]
+  },
+  "2470": {
+    "label": "Mechanism",
+    "text": "How is P(A = 1) computed from P_BA1? I get the probability of A equals one, which is the sum of these two guys.",
+    "sources": [
+      "L:c0327"
+    ]
+  },
+  "2477": {
+    "failed": true
+  },
+  "2491": {
+    "label": "Example",
+    "text": "What is P(B | A = 1)? The probability of a burglary given that the alarm is a bit over 50%.",
+    "sources": [
+      "L:c0330",
+      "L:c0331"
+    ]
+  },
+  "2499": {
+    "label": "Concept",
+    "text": "How likely is burglary given the alarm? A burglary given that the alarm is a bit over 50%; your intuition was right that it's about half and half.",
+    "sources": [
+      "L:c0331",
+      "L:c0332"
+    ]
+  },
+  "2505": {
+    "label": "Concept",
+    "text": "What does P(B=1|A=1)=0.5128 mean? Your intuition was right that it's about kind of half and half.",
+    "sources": [
+      "L:c0332"
+    ]
+  },
+  "2513": {
+    "label": "Mechanism",
+    "text": "How do we compute burglary given alarm and earthquake? Now there are two pieces of evidence: A has to be one and E has to be one. When multiplying, effectively only pay attention to...",
+    "sources": [
+      "L:c0333",
+      "L:c0334",
+      "L:c0335"
+    ]
+  },
+  "2518": {
+    "label": "Mechanism",
+    "text": "How do I select based on the evidence? A has to be one and E has to be one; when multiplying, only pay attention to those.",
+    "sources": [
+      "L:c0334",
+      "L:c0335"
+    ]
+  },
+  "2522": {
+    "label": "Mechanism",
+    "text": "Why only pay attention to rows where A=1 and E=1? A has to be one and E has to be one. When multiplying, effectively only pay attention to these two rows where equals one and equals one.",
+    "sources": [
+      "L:c0335",
+      "L:c0336"
+    ]
+  },
+  "2532": {
+    "label": "Mechanism",
+    "text": "How do we compute the probability of the evidence? Sum the two probabilities for the rows where the variables equal one; summing those two probabilities gives the probability of the evidence.",
+    "sources": [
+      "L:c0336",
+      "L:c0337"
+    ]
+  },
+  "2538": {
+    "label": "Mechanism",
+    "text": "How is P(A = 1, E = 1) computed? Sum these two probabilities up to get the probability of the evidence.",
+    "sources": [
+      "L:c0337"
+    ]
+  },
+  "2552": {
+    "label": "Mechanism",
+    "text": "How is P(B | A=1, E=1) computed? The evidence is 0.05; divide by the probability of evidence to get the answer. The probability of burglary given A=1 E=1 is 0.05.",
+    "sources": [
+      "L:c0338",
+      "L:c0339"
+    ]
+  },
+  "2562": null,
+  "2573": {
+    "label": "Concept",
+    "text": "Why does observing the earthquake explain away the alarm? When you observe the earthquake, it explains away the alarm; if you have a 100% causal relationship, you get exactly 0.05 back.",
+    "sources": [
+      "L:c0342",
+      "L:c0346",
+      "L:c0347"
+    ]
+  },
+  "2667": {
+    "label": "Mechanism",
+    "text": "How does explaining away work? Two are independent, but when you observe a condition on a, they are no longer independent, so changing one can affect the other.",
+    "sources": [
+      "L:c0353",
+      "L:c0354"
+    ]
+  },
+  "2704": null,
+  "2718": null,
+  "2725": {
+    "label": "Concept",
+    "text": "What does this inequality mean? Conditioning on one of the other positive causes gives a probability of the other cause smaller than the original probability of the cause given the effect.",
+    "sources": [
+      "L:c0360",
+      "L:c0361"
+    ]
+  },
+  "2732": null,
+  "2746": null,
+  "2763": {
+    "label": "Concept",
+    "text": "What does lowercase e denote here? Lowercase letters denote particular values; uppercase letters denote random variables, which is why you see uppercase random variables equals lowercase value.",
+    "sources": [
+      "L:c0365",
+      "L:c0366"
+    ]
+  },
+  "2790": null,
+  "2802": {
+    "label": "Mechanism",
+    "text": "How are uppercase P distributions derived from the joint distribution? The joint distribution is defined by the product of the local conditional distributions, and using the laws of probability, I can derive all sorts of different queries out.",
+    "sources": [
+      "L:c0372",
+      "L:c0373"
+    ]
+  },
+  "2822": {
+    "failed": true
+  },
+  "2857": {
+    "failed": true
+  },
+  "2872": null,
+  "2888": {
+    "label": "Concept",
+    "text": "What is explaining away? It captures a particular qualitative reasoning pattern that simply follows out of the math; Bayesian networks use probability to ground intuitive reasoning patterns mathematically.",
+    "sources": [
+      "L:c0383",
+      "L:c0390",
+      "L:c0391"
+    ]
+  },
+  "3000": null,
+  "3020": {
+    "label": "Example",
+    "text": "What is this medical diagnosis example? It's another example, an extension of alarm but trickier: a very toy medical diagnostics example with completely made-up numbers.",
+    "sources": [
+      "L:c0402",
+      "L:c0403"
+    ]
+  },
+  "3043": {
+    "label": "Example",
+    "text": "What does this medical diagnosis example ask us to decide? This is not medical advice; the question is whether it is a cold or something else.",
+    "sources": [
+      "L:c0404",
+      "L:c0405"
+    ]
+  },
+  "3051": {
+    "label": "Concept",
+    "text": "What question are we trying to answer? The question is whether you have a cold or something else. Or just say do you have a cold? Then model this problem using a Bayesian network.",
+    "sources": [
+      "L:c0405",
+      "L:c0406",
+      "L:c0407"
+    ]
+  },
+  "3060": {
+    "label": "Mechanism",
+    "text": "How do we model this problem using a Bayesian network? To define a Bayesian network, first there are four steps. First define the random variables: whether you have a cold or allergies.",
+    "sources": [
+      "L:c0408",
+      "L:c0409"
+    ]
+  },
+  "3068": {
+    "label": "Example",
+    "text": "What random variables do we define in step 1? Define whether you have a cold, allergies, cough, or itchy eyes, for binary random variables. Step two connects variables with direct edges.",
+    "sources": [
+      "L:c0409",
+      "L:c0410",
+      "L:c0411"
+    ]
+  },
+  "3089": {
+    "label": "Connection",
+    "text": "How is Cold related to Allergies and cough? C and A are independent; cough depends on cold and allergies.",
+    "sources": [
+      "L:c0413",
+      "L:c0414"
+    ]
+  },
+  "3110": {
+    "label": "Concept",
+    "text": "What does A ∈ {0,1} mean for allergies? It is the zero-and-one situation; the probability of allergies is assumed to be 0.2, and now it is made more probabilistic.",
+    "sources": [
+      "L:c0419",
+      "L:c0420",
+      "L:c0421"
+    ]
+  },
+  "3171": {
+    "label": "Mechanism",
+    "text": "How is Cough determined from the two variables? It's a noisy or of these two, flipped with probability 0.1. If no causes, probability 0.9 no cough condition; probability 0.1 you just have a cough for no particular reason.",
+    "sources": [
+      "L:c0423",
+      "L:c0424",
+      "L:c0425"
+    ]
+  },
+  "3201": {
+    "label": "Concept",
+    "text": "What does I ∈ {0,1} mean for itchy eyes? Itchy eyes is binary; its probability given allergy follows the same structure: 0.9 for I given allergy and 0.9 for not I given not allergy.",
+    "sources": [
+      "L:c0426",
+      "L:c0427"
+    ]
+  },
+  "3211": {
+    "label": "Example",
+    "text": "What does a local conditional distribution look like? For example, the probability of hives given allergy is 0.9 and of not hives given not allergy is also 0.9.",
+    "sources": [
+      "L:c0427"
+    ]
+  },
+  "3223": {
+    "label": "Mechanism",
+    "text": "How does this local conditional distribution form the joint distribution? Define the joint distribution as the product of the local conditional distributions; joint probabilities are just the product of the selection of the local conditional distributions.",
+    "sources": [
+      "L:c0428",
+      "L:c0432"
+    ]
+  },
+  "3257": {
+    "label": "Mechanism",
+    "text": "How do we answer a question like cold given cough? Ask the probability of cold given cough; select based on the evidence; cough is one, so only look at rows with h equals one.",
+    "sources": [
+      "L:c0433",
+      "L:c0434",
+      "L:c0435"
+    ]
+  },
+  "3263": {
+    "label": "Mechanism",
+    "text": "How do we compute P(C=1 | H=1)? Select based on the evidence: cough is one, so only look at rows with h equals one, accumulate, and marginalize out allergies.",
+    "sources": [
+      "L:c0434",
+      "L:c0435",
+      "L:c0436"
+    ]
+  },
+  "3284": {
+    "label": "Mechanism",
+    "text": "What does this line compute for evidence H = 1? It gives probability of cold equals various values and Cough equals one; then sum these two numbers to compute the probability of the evidence.",
+    "sources": [
+      "L:c0437",
+      "L:c0438"
+    ]
+  },
+  "3290": {
+    "label": "Mechanism",
+    "text": "How is the probability of the evidence computed? Sum these two numbers up to compute the probability of the evidence, then divide by it to get the probability of my query, probability of cold given cough.",
+    "sources": [
+      "L:c0438",
+      "L:c0439"
+    ]
+  },
+  "3299": {
+    "label": "Connection",
+    "text": "Why compute P(H=1)? To divide by the probability of the evidence to get the probability of the query, probability of cold given cough.",
+    "sources": [
+      "L:c0439"
+    ]
+  },
+  "3311": {
+    "label": "Example",
+    "text": "What does P(C | H = 1) evaluate to? The probability of cold given cough is 0.2778.",
+    "sources": [
+      "L:c0440"
+    ]
+  },
+  "3320": {
+    "label": "Mechanism",
+    "text": "How do we compute cold given cough and itchy eyes? Select based on evidence: only select the rows where H equals 1 and I equals 1.",
+    "sources": [
+      "L:c0446",
+      "L:c0447"
+    ]
+  },
+  "3369": {
+    "label": "Mechanism",
+    "text": "What does i1 do for evidence I = 1? It picks out those values and builds the probability tensor; then sum values to get probability of the evidence.",
+    "sources": [
+      "L:c0448",
+      "L:c0449"
+    ]
+  },
+  "3378": {
+    "label": "Mechanism",
+    "text": "Why compute P(C, H=1, I=1)? These values are summed to get the probability of the evidence, then divided by that evidence probability to get the final answer.",
+    "sources": [
+      "L:c0449",
+      "L:c0450"
+    ]
+  },
+  "3385": {
+    "label": "Connection",
+    "text": "Why compute P(H = 1, I = 1)? Divide by the probability of that evidence to get the final answer.",
+    "sources": [
+      "L:c0450"
+    ]
+  },
+  "3392": {
+    "label": "Mechanism",
+    "text": "Why is the probability of a cold lower if you also have itchy eyes? The probability of the cold has gone down from 0.27 to 0.13. This is another example of explaining away.",
+    "sources": [
+      "L:c0451",
+      "L:c0452"
+    ]
+  },
+  "3403": {
+    "label": "Mechanism",
+    "text": "What makes this an example of explaining away? Effect H has two causes, C and A.",
+    "sources": [
+      "L:c0453"
+    ]
+  },
+  "3407": null,
+  "3416": {
+    "label": "Mechanism",
+    "text": "How can itchy eyes matter if it is not a cause? Observing itchy eyes increases the probability that you actually have allergies, which is a cause.",
+    "sources": [
+      "L:c0455"
+    ]
+  },
+  "3427": {
+    "label": "Mechanism",
+    "text": "How does observing itchy eyes explain away the cough? It increases the probability that you actually have allergies, which is a cause that then explains away the cough and decreases the probability of cold.",
+    "sources": [
+      "L:c0455",
+      "L:c0456"
+    ]
+  },
+  "3436": {
+    "label": "Mechanism",
+    "text": "Why does explaining away the cough decrease the probability of a cold? Observing itchy eyes increases allergies, which is a cause that then explains away the cough and decreases the probability of cold; information propagates through the network from I to C.",
+    "sources": [
+      "L:c0456",
+      "L:c0457"
+    ]
+  },
+  "3445": {
+    "label": "Mechanism",
+    "text": "How does information propagate through the network? In this more complex reasoning chain, information intuitively propagates through the network from I to C; it is backed by hard math and probability.",
+    "sources": [
+      "L:c0457",
+      "L:c0458"
+    ]
+  },
+  "3473": {
+    "label": "Connection",
+    "text": "What does 'same recipe' mean here? Basically the same recipe as before, but another example of explaining away showing up in slightly more complex ways.",
+    "sources": [
+      "L:c0459",
+      "L:c0460"
+    ]
+  },
+  "3476": null,
+  "3499": {
+    "failed": true
+  },
+  "3505": {
+    "label": "Concept",
+    "text": "What is the general case for Bayesian networks? Here's the Bayesian network for medical diagnostics. Here's the general case: we have a set of random variables.",
+    "sources": [
+      "L:c0464",
+      "L:c0465"
+    ]
+  },
+  "3519": null,
+  "3529": {
+    "label": "Concept",
+    "text": "What does x_Parents(i) mean? They are the variables that point to i directly.",
+    "sources": [
+      "L:c0468",
+      "L:c0469"
+    ]
+  },
+  "3540": {
+    "label": "Concept",
+    "text": "How is the joint distribution defined from local conditionals? It is equal to the product from i equals one to n of all the local conditional probabilities.",
+    "sources": [
+      "L:c0470"
+    ]
+  },
+  "3563": {
+    "label": "Concept",
+    "text": "How many local conditional distributions does this factorization use? There is one local conditional distribution per variable.",
+    "sources": [
+      "L:c0472"
+    ]
+  },
+  "3568": {
+    "label": "Contrast",
+    "text": "Why one local conditional distribution per variable, not per edge? Write probability of H given C and A, not probability of H given C times probability of H given A, because these could interact in a joint way.",
+    "sources": [
+      "L:c0474",
+      "L:c0475"
+    ]
+  },
+  "3595": {
+    "label": "Mechanism",
+    "text": "Why can't the probabilities be multiplied separately? You can't multiply the probabilities separately; it's not even defined. The local distributions depend on all the parents at once, so one probability per node, not per edge.",
+    "sources": [
+      "L:c0476",
+      "L:c0477",
+      "L:c0478"
+    ]
+  },
+  "3615": {
+    "label": "Contrast",
+    "text": "What is the difference between p and big p? There is a difference between the local conditional distributions, given by definition, and the big p, which is the joint distribution.",
+    "sources": [
+      "L:c0480"
+    ]
+  },
+  "3626": null,
+  "3634": {
+    "label": "Concept",
+    "text": "What is probabilistic inference? You're given a Bayesian network which gives the joint distribution, and evidence, a subset of variables, for example x3 x7 observed.",
+    "sources": [
+      "L:c0482",
+      "L:c0483",
+      "L:c0484"
+    ]
+  },
+  "3640": {
+    "label": "Concept",
+    "text": "What does evidence E ⊆ X mean? Evidence is generally a subset of the variables; for example X3, X7, observed to be a concrete set of variables.",
+    "sources": [
+      "L:c0483",
+      "L:c0484"
+    ]
+  },
+  "3644": {
+    "label": "Example",
+    "text": "What does E = (X3, X7) mean here? For example, X3 and X7 are E, observed to be a concrete set of variables.",
+    "sources": [
+      "L:c0484"
+    ]
+  },
+  "3653": {
+    "label": "Concept",
+    "text": "What is the query variable Q? The query variable is another set of variables; output the probability of the query variables conditioned on the evidence, and any variable not mentioned is marginalized out.",
+    "sources": [
+      "L:c0485",
+      "L:c0486",
+      "L:c0487"
+    ]
+  },
+  "3663": {
+    "label": "Mechanism",
+    "text": "What happens to variables not in Q? Any variable that is not mentioned is marginalized out.",
+    "sources": [
+      "L:c0487"
+    ]
+  },
+  "3681": {
+    "label": "Connection",
+    "text": "How are language models Bayesian networks? A lot of things, if you have the language of Bayesian networks, are actually a Bayesian network, or you can think about it that way; for example autoregressive language models.",
+    "sources": [
+      "L:c0491",
+      "L:c0492"
+    ]
+  },
+  "3686": {
+    "label": "Example",
+    "text": "How are autoregressive language models secretly Bayesian networks? Here the random variables are the tokens x1 through x t that are generated; you can think about autoregressive language models that way.",
+    "sources": [
+      "L:c0491",
+      "L:c0492",
+      "L:c0493"
+    ]
+  },
+  "3692": {
+    "label": "Example",
+    "text": "What are the random variables in autoregressive language models? The random variables are the tokens x1 through xT that are generated.",
+    "sources": [
+      "L:c0493"
+    ]
+  },
+  "3697": {
+    "label": "Concept",
+    "text": "What do the random variables represent? They are the tokens X1 through Xt that are generated.",
+    "sources": [
+      "L:c0493"
+    ]
+  },
+  "3705": {
+    "failed": true
+  },
+  "3718": {
+    "label": "Concept",
+    "text": "What is the local conditional distribution in the Transformer? It's a distribution over a next token, given all the previous tokens; the transformer gives exactly this local conditional distribution.",
+    "sources": [
+      "L:c0496",
+      "L:c0497"
+    ]
+  },
+  "3725": {
+    "label": "Mechanism",
+    "text": "How does the joint distribution factor into conditional probabilities? The probability of a sequence of tokens is the probability of each token given its past: p(x1) times p(x2|x1) times p(x3|x1,x2), and so on.",
+    "sources": [
+      "L:c0499",
+      "L:c0501"
+    ]
+  },
+  "3760": {
+    "label": "Contrast",
+    "text": "Why don't we think of this as a Bayesian network? Typically you don't think about this as a Bayesian network because it doesn't buy you anything; in regular language models all you're doing is having a prompt.",
+    "sources": [
+      "L:c0502",
+      "L:c0503"
+    ]
+  },
+  "3768": {
+    "label": "Concept",
+    "text": "What do prompt and response correspond to? In regular language models, the prompt is a prefix of the random variables, and you generate the response, the rest of the sequence.",
+    "sources": [
+      "L:c0503",
+      "L:c0504"
+    ]
+  },
+  "3782": {
+    "label": "Concept",
+    "text": "What would probabilistic inference mean here? Once you have the joint distribution, you can ask any question; e.g., given X4 X5 X6, what is the distribution of X1 X2 X3, unlike language models.",
+    "sources": [
+      "L:c0506",
+      "L:c0507"
+    ]
+  },
+  "3792": {
+    "label": "Concept",
+    "text": "What does this response-to-prompt notation mean? It is the probability of the prompt given the response: given X4, X5, X6, what is the distribution of X1, X2, X3, something you don't do in language models.",
+    "sources": [
+      "L:c0507",
+      "L:c0509"
+    ]
+  },
+  "3817": {
+    "label": "Example",
+    "text": "What is this reverse conditional probability used for? A paper gives one application of this sort of reverse probabilistic inference.",
+    "sources": [
+      "L:c0510"
+    ]
+  },
+  "3829": {
+    "label": "Connection",
+    "text": "How does going backwards apply to jailbreaking language models? Here we're going backwards. The goal is to find prompts that elicit bad behavior.",
+    "sources": [
+      "L:c0512",
+      "L:c0513"
+    ]
+  },
+  "3851": {
+    "label": "Mechanism",
+    "text": "How do you find prompts likely to generate a given response? Ask what is the probability; what is the most likely prompts such that, when you condition on them, you get the response that you want.",
+    "sources": [
+      "L:c0516"
+    ]
+  },
+  "3855": {
+    "label": "Mechanism",
+    "text": "How do we find prompts likely to have generated a response? Ask what is the probability; find the most likely prompts such that conditioning on them gives the response you want. You can't compute this exactly, so use approximations.",
+    "sources": [
+      "L:c0516",
+      "L:c0517"
+    ]
+  },
+  "3873": null,
+  "3885": null,
+  "3894": {
+    "label": "Concept",
+    "text": "What have we done so far? So far we've defined Bayesian networks through the lens of probability.",
+    "sources": [
+      "L:c0521"
+    ]
+  },
+  "3908": null,
+  "3916": null,
+  "3926": null,
+  "3934": null,
+  "3943": {
+    "label": "Concept",
+    "text": "What is a Bernoulli random variable? A Bernoulli random variable has some probability of one and probability of zero. I'm going to represent this as a Python function.",
+    "sources": [
+      "L:c0526",
+      "L:c0527"
+    ]
+  },
+  "3950": {
+    "label": "Mechanism",
+    "text": "What does Bernoulli(0.2) return? Bernoulli 0.2 returns a sample from a Bernoulli distribution with parameter 0.2; it is represented as a Python function.",
+    "sources": [
+      "L:c0528",
+      "L:c0527"
+    ]
+  },
+  "3955": {
+    "label": "Mechanism",
+    "text": "How does Bernoulli(prob) generate its return value? It samples 0 with probability one minus prob and 1 with probability prob. Bernoulli 0.2 returns a sample from a Bernoulli distribution with parameter 0.2.",
+    "sources": [
+      "L:c0529",
+      "L:c0528"
+    ]
+  },
+  "3962": {
+    "label": "Mechanism",
+    "text": "How does this line sample 0 or 1 with given probabilities? It samples zero with probability one minus prob and one with probability prob. Calling the function multiple times gives different responses.",
+    "sources": [
+      "L:c0529",
+      "L:c0530"
+    ]
+  },
+  "3972": {
+    "label": "Concept",
+    "text": "What does Bernoulli(0.2) return? Calling it multiple times gives different responses; on average 20% are one and 80% zero.",
+    "sources": [
+      "L:c0530",
+      "L:c0531"
+    ]
+  },
+  "3990": {
+    "label": "Concept",
+    "text": "How is the old alarm example represented in code? It is defined as a probabilistic program; critically, a Bayesian network is just a Python program that returns an assignment to",
+    "sources": [
+      "L:c0532",
+      "L:c0533"
+    ]
+  },
+  "3998": {
+    "failed": true
+  },
+  "4014": {
+    "label": "Mechanism",
+    "text": "What does alarm() do? It's very simple, three or four lines: call Bernoulli on 0.05 to get the assignment of B.",
+    "sources": [
+      "L:c0535",
+      "L:c0536",
+      "L:c0537"
+    ]
+  },
+  "4017": {
+    "failed": true
+  },
+  "4033": null,
+  "4039": {
+    "label": "Mechanism",
+    "text": "What does returning this dictionary do? It returns the assignment; every time the program runs, it gives an assignment to all the random variables.",
+    "sources": [
+      "L:c0539"
+    ]
+  },
+  "4057": null,
+  "4073": {
+    "label": "Concept",
+    "text": "What does writing down a distribution as a program mean? It is an implicit definition: you do not write probabilities; the program itself generates things with particular probabilities.",
+    "sources": [
+      "L:c0542",
+      "L:c0543"
+    ]
+  },
+  "4159": {
+    "label": "Concept",
+    "text": "What is the natural way to do approximate probabilistic inference? There's a natural way to do this, and it's called rejection sampling.",
+    "sources": [
+      "L:c0560"
+    ]
+  },
+  "4209": {
+    "label": "Mechanism",
+    "text": "How does rejection sampling work? Draw a lot of samples from the program, choose the ones that match the evidence, record the query, and look at the histogram over query values.",
+    "sources": [
+      "L:c0561",
+      "L:c0562",
+      "L:c0563"
+    ]
+  },
+  "4216": null,
+  "4219": {
+    "label": "Mechanism",
+    "text": "What does it mean to record the query? Just record the query and look at the histogram over query values; that's it.",
+    "sources": [
+      "L:c0563"
+    ]
+  },
+  "4234": {
+    "failed": true
+  },
+  "4250": {
+    "label": "Mechanism",
+    "text": "What does the query lambda do? It takes a sample and returns one here and zero here.",
+    "sources": [
+      "L:c0567"
+    ]
+  },
+  "4257": {
+    "label": "Mechanism",
+    "text": "How does the evidence lambda decide whether to keep a sample? It takes a sample and returns whether it satisfies the evidence; here evidence is alarm goes off, so check whether A is one, rejecting or keeping samples.",
+    "sources": [
+      "L:c0568",
+      "L:c0569",
+      "L:c0570",
+      "L:c0571"
+    ]
+  },
+  "4300": {
+    "label": "Concept",
+    "text": "What does rejection_sampling take as input? It takes alarm, a probabilistic program/function representing the Bayesian network; query is also a function.",
+    "sources": [
+      "L:c0573",
+      "L:c0574",
+      "L:c0575"
+    ]
+  },
+  "4307": {
+    "failed": true
+  },
+  "4332": null,
+  "4337": {
+    "label": "Mechanism",
+    "text": "What does this loop do? Repeat number of samples times: call the program to get a sample, and see this satisfy my evidence.",
+    "sources": [
+      "L:c0579",
+      "L:c0580"
+    ]
+  },
+  "4341": {
+    "label": "Mechanism",
+    "text": "Why call program() to get a sample? Call the program to get a sample, see if it satisfies evidence; if it did, call the query.",
+    "sources": [
+      "L:c0580",
+      "L:c0581"
+    ]
+  },
+  "4349": {
+    "label": "Mechanism",
+    "text": "What does query(sample) do in the counter update? Call query, the part of the sample to record, then increment the counter.",
+    "sources": [
+      "L:c0581",
+      "L:c0582"
+    ]
+  },
+  "4362": null,
+  "4366": {
+    "label": "Mechanism",
+    "text": "How are the probabilities calculated from the counts? Look at how many accounts there were and divide to get the probabilities.",
+    "sources": [
+      "L:c0585"
+    ]
+  },
+  "4383": {
+    "label": "Concept",
+    "text": "What does return probs represent? It returns the approximation of probability of b given a equals one.",
+    "sources": [
+      "L:c0586",
+      "L:c0587"
+    ]
+  },
+  "4398": {
+    "label": "Connection",
+    "text": "What happens when num_samples is increased to 3000? If I do this 3000 times, you'll see this is the result; the actual exact value calculated before was close to 5050 as well.",
+    "sources": [
+      "L:c0588",
+      "L:c0589"
+    ]
+  },
+  "4403": {
+    "label": "Connection",
+    "text": "How close is the exact value to the sampling result? The actual exact value calculated before was close as well, so not too bad.",
+    "sources": [
+      "L:c0589"
+    ]
+  },
+  "4419": {
+    "label": "Trade-off",
+    "text": "What is the downside of this convergence guarantee? If the evidence is rare, this is very inefficient.",
+    "sources": [
+      "L:c0592"
+    ]
+  },
+  "4426": {
+    "label": "Trade-off",
+    "text": "Why is rare evidence inefficient? Because most samples get rejected. In this case this is not too bad, but it could be a lot worse.",
+    "sources": [
+      "L:c0592",
+      "L:c0593"
+    ]
+  },
+  "4437": {
+    "label": "Mechanism",
+    "text": "Why does P(A=1)=0.0975 mean 90% of samples are rejected? Probability of A equals one is about 10%, which means 90% of the samples are being rejected. For larger networks this could be exponentially small, like ten to the -20.",
+    "sources": [
+      "L:c0594",
+      "L:c0595"
+    ]
+  },
+  "4463": {
+    "label": "Mechanism",
+    "text": "How does rejection sampling work for medical diagnosis? You have a program that generates a Bayesian network, and functions test whether it satisfies the evidence and query; in a few lines it works for all Bayesian networks.",
+    "sources": [
+      "L:c0599",
+      "L:c0600",
+      "L:c0601"
+    ]
+  },
+  "4531": {
+    "label": "Mechanism",
+    "text": "How does P(C | H=1) work? It is basically the same idea: generate things, then filter out things.",
+    "sources": [
+      "L:c0606"
+    ]
+  },
+  "4541": {
+    "label": "Mechanism",
+    "text": "Why use rejection sampling for this sample? Using rejection sampling in a very specific way to estimate some probabilities, not typically to generate good trajectories; people use this idea to estimate expectations over random variables.",
+    "sources": [
+      "L:c0608",
+      "L:c0609",
+      "L:c0611"
+    ]
+  },
+  "4576": {
+    "label": "Example",
+    "text": "What does this medical diagnosis function compute? It asks the probability of a cold given a cough.",
+    "sources": [
+      "L:c0613",
+      "L:c0614"
+    ]
+  },
+  "4595": {
+    "label": "Concept",
+    "text": "What do Bernoulli(0.1) and Bernoulli(0.2) represent? They represent a 10% probability of cold and a 20% probability of allergies.",
+    "sources": [
+      "L:c0615"
+    ]
+  },
+  "4600": {
+    "label": "Concept",
+    "text": "What does 0.9 if C or A else 0.1 mean? The probability that a cough is 90% if C or A and 10% otherwise.",
+    "sources": [
+      "L:c0616"
+    ]
+  },
+  "4610": null,
+  "4617": {
+    "label": "Concept",
+    "text": "What does returning this assignment mean? It returns the assignment: a very compact interpretable definition of a Bayesian network. The query of interest is Do I have a cold?",
+    "sources": [
+      "L:c0618",
+      "L:c0619"
+    ]
+  },
+  "4624": {
+    "failed": true
+  },
+  "4632": {
+    "label": "Concept",
+    "text": "What does the evidence lambda check? It checks whether I have a cough: H equals one. I do have a cough. Rejection sampling uses the same function as before, passed in completely different Bayesian.",
+    "sources": [
+      "L:c0620",
+      "L:c0621"
+    ]
+  },
+  "4645": {
+    "label": "Example",
+    "text": "What estimate does rejection_sampling produce for P(C | H=1)? It gives an estimate of probability of cold given cough is 0.3; exact probability computed before is 0.277.",
+    "sources": [
+      "L:c0622",
+      "L:c0623"
+    ]
+  },
+  "4654": {
+    "label": "Contrast",
+    "text": "How close is the rejection sampling result to the exact probability? The exact probability computed before is 0.277. So pretty close.",
+    "sources": [
+      "L:c0623",
+      "L:c0624"
+    ]
+  },
+  "4658": null,
+  "4678": {
+    "label": "Mechanism",
+    "text": "What happens the other half of the time? It stays the same with probability half.",
+    "sources": [
+      "L:c0630"
+    ]
+  },
+  "4694": {
+    "failed": true
+  },
+  "4708": {
+    "label": "Concept",
+    "text": "What does hidden mean for H_t? It is introduced as a random variable for the object's position at time t; E_t is the sensor reading at time step t, which is observed.",
+    "sources": [
+      "L:c0634",
+      "L:c0635"
+    ]
+  },
+  "4717": {
+    "label": "Mechanism",
+    "text": "How is the sensor reading E_t generated from the hidden state? Each hidden state emits a particular sensor reading, which only depends on that hidden state; shaded nodes are observed, unshaded are not.",
+    "sources": [
+      "L:c0638",
+      "L:c0639"
+    ]
+  },
+  "4752": null,
+  "4764": {
+    "label": "Concept",
+    "text": "What does hidden_markov_model() compute? It gives the probability distribution over the positions at time step three.",
+    "sources": [
+      "L:c0643"
+    ]
+  },
+  "4769": null,
+  "4773": null,
+  "4785": {
+    "label": "Concept",
+    "text": "What is num_steps set to? I'm going to go for five steps.",
+    "sources": [
+      "L:c0647"
+    ]
+  },
+  "4790": {
+    "label": "Mechanism",
+    "text": "Why loop over num_steps? It goes for five steps and builds up arrays of random variables for the Hidden Markov model probabilistic program.",
+    "sources": [
+      "L:c0647",
+      "L:c0648"
+    ]
+  },
+  "4805": {
+    "failed": true
+  },
+  "4812": {
+    "label": "Concept",
+    "text": "What does Bernoulli(0.5) mean in this line? It is either 0 or 1 with probability one half.",
+    "sources": [
+      "L:c0650"
+    ]
+  },
+  "4817": {
+    "label": "Concept",
+    "text": "What does E represent in the returned dictionary? An observation: my corresponding location plus 0 or 1 with probability one half each.",
+    "sources": [
+      "L:c0653"
+    ]
+  },
+  "4838": {
+    "label": "Concept",
+    "text": "What does this query compute? Construct the query: probability of h3.",
+    "sources": [
+      "L:c0657"
+    ]
+  },
+  "4863": {
+    "label": "Concept",
+    "text": "Why does E_5 use sample[\"E\"][4] instead of index 5? It's one-based but encoded at zero base, so that's why there's a discrepancy; evidence is E5 equals two.",
+    "sources": [
+      "L:c0658",
+      "L:c0659"
+    ]
+  },
+  "4877": {
+    "label": "Concept",
+    "text": "What does rejection_sampling return? It gives my approximation of my distribution, uncertainty quantification over positions with basically no work.",
+    "sources": [
+      "L:c0660",
+      "L:c0666"
+    ]
+  },
+  "4927": {
+    "label": "Trade-off",
+    "text": "Why is rejection sampling flexible but slow? It is a simple algorithm, very powerful, handles everything, but can be very slow.",
+    "sources": [
+      "L:c0669",
+      "L:c0670"
+    ]
+  },
+  "4944": null,
+  "4950": null,
+  "4964": {
+    "label": "Contrast",
+    "text": "Why not just train a predictor to predict cold given cough? Bayesian network says no, don't do that. Let's instead imagine how the world works: cough is a symptom caused by whatever's going on inside your body, whether you have a cold or not.",
+    "sources": [
+      "L:c0677",
+      "L:c0678"
+    ]
+  },
+  "5002": null,
+  "5038": {
+    "label": "Mechanism",
+    "text": "How does it handle heterogeneously missing information? You might have variables you didn't observe; those are just marginalize out. There's a natural probabilistic way of dealing with that.",
+    "sources": [
+      "L:c0685",
+      "L:c0686"
+    ]
+  },
+  "5048": {
+    "label": "Mechanism",
+    "text": "How can prior knowledge be incorporated into the model? You can write what you know about genes and inheritance into the probabilistic model, for example in computational biology.",
+    "sources": [
+      "L:c0687",
+      "L:c0688",
+      "L:c0689"
+    ]
+  },
+  "5070": {
+    "label": "Mechanism",
+    "text": "How can we interpret all intermediate variables? All variables in a Bayesian network are typically interpretable, so you can inspect distributions of the intermediate variables.",
+    "sources": [
+      "L:c0690"
+    ]
+  },
+  "5079": {
+    "label": "Connection",
+    "text": "Why are Bayesian networks a precursor to causal models? In order to do causality, you basically need Bayesian networks to even define what causality means.",
+    "sources": [
+      "L:c0691"
+    ]
+  },
+  "5091": {
+    "label": "Mechanism",
+    "text": "Why are Bayesian networks not the main thing people use today? Bayesian networks are not the main thing today; they take a lot, are useful with high conviction, but messy worlds make sensible networks hard, so black box/model free methods are needed.",
+    "sources": [
+      "L:c0692",
+      "L:c0693",
+      "L:c0694",
+      "L:c0695",
+      "L:c0696",
+      "L:c0697"
+    ]
+  },
+  "5136": null,
+  "5159": null,
+  "5184": {
+    "label": "Concept",
+    "text": "What can Bayesian networks be used for? You can define probability distributions using Bayesian networks. Once you define a network, you can answer any query question using probabilistic inference.",
+    "sources": [
+      "L:c0703",
+      "L:c0704"
+    ]
+  },
+  "5188": {
+    "failed": true
+  },
+  "5195": {
+    "label": "Concept",
+    "text": "What is probabilistic programming? Probabilistic programs are a refreshingly simple way of representing probability; they come with rejection sampling to do probabilistic inference.",
+    "sources": [
+      "L:c0705",
+      "L:c0706"
+    ]
+  },
+  "5202": {
+    "label": "Trade-off",
+    "text": "Is rejection sampling efficient? It is very slow; next time we'll see how to make it faster.",
+    "sources": [
+      "L:c0707"
+    ]
+  }
+}

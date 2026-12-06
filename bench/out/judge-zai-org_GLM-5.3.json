@@ -1,0 +1,4216 @@
+{
+"bayes:2532": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "How do we compute the probability of the evidence? Sum the two probabilities for the rows where the variables equal one; summing those two probabilities gives the probability of the evidence.",
+"slack": "FAILED",
+"pick": "How is the probability of the evidence computed? A and E must be one; pay attention to the two rows where both equal one, then sum those two probabilities to get the probability of the evidence."
+}
+},
+"bayes:3998": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "FAILED",
+"slack": "How does the Python program return an assignment with the desired probability? It is a very simple three- or four-line program: alarm calls Bernoulli on 0.05 to get the assignment of B, returning an assignment with the desired probability according to the Bayesian network.",
+"pick": "What probability does the returned assignment have? The desired probability according to that Bayesian network."
+}
+},
+"bayes:1099": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": null,
+"slack": "Why is R1 [0, 1] for evidence R = 1? It is a mask tensor: zero in positions I don't care about; R equals zero is zero and R equals one is one.",
+"pick": "How does [0, 1] mask evidence for R = 1? It is a mask: zero where r=0 and one where r=1, putting zero in positions you don't care about."
+}
+},
+"bayes:4610": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"bayes:3000": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": "How is medical diagnosis related to the alarm example? It\u2019s another example, an extension of alarm, but a little bit trickier.",
+"pick": "What is the medical diagnosis example? It's another example, an extension of alarm but a little trickier: a very toy medical diagnostics example with completely made-up numbers."
+}
+},
+"bayes:5159": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"bayes:2477": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "FAILED",
+"slack": "Why divide by the probability of the evidence? Divide each joint probability by this marginal probability; then the probability of burglary given the alarm is a bit over 50%.",
+"pick": "Why divide by the probability of the evidence? Divide each joint probability by this marginal probability to get the conditional distribution; e.g., probability of burglary given alarm is a bit over 50%."
+}
+},
+"bayes:3595": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why can't the probabilities be multiplied separately? You can't multiply the probabilities separately; it's not even defined. The local distributions depend on all the parents at once, so one probability per node, not per edge.",
+"slack": "What does depending on all parents at once mean? You can't multiply the probabilities separately; it's not even defined. The local distributions depend on all the parents at once, so one probability per node, not per edge.",
+"pick": "Why depend on all parents at once rather than separately? Because parents can interact in a joint way; write probability of H given c and A. You can't multiply probabilities separately."
+}
+},
+"bayes:5091": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why are Bayesian networks not the main thing people use today? Bayesian networks are not the main thing today; they take a lot, are useful with high conviction, but messy worlds make sensible networks hard, so black box/model free methods are needed.",
+"slack": "What are the main takeaways being summarized? Bayesian networks aren't main today; hard to write sensible ones for messy world, so use model-free methods when too hard to model; model-based increasingly interesting.",
+"pick": "FAILED"
+}
+},
+"bayes:4300": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What does rejection_sampling take as input? It takes alarm, a probabilistic program/function representing the Bayesian network; query is also a function.",
+"slack": "What does rejection_sampling take as arguments? Rejection sampling algorithm takes alarm, a probabilistic program/function representing the Bayesian network; query is also a function.",
+"pick": "FAILED"
+}
+},
+"bayes:770": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why is probability of sun a motivation for marginalization? I care about some variables, for example probability of it being sunny; given joint distribution, compute marginal distribution p of S.",
+"slack": "Why is the probability of sun relevant to marginalization? You care about some variables; for example, interested in probability of it being sunny. In math, given joint distribution, compute marginal distribution p of S.",
+"pick": "Why is the probability of sun relevant here? You may care about some variables; for example, you are just interested in the probability of it being sunny."
+}
+},
+"bayes:452": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What does it mean that model-based methods are more modular? Model-based reinforcement learning learns MDP first, then optimizes MDP; imagine you have an MDP.",
+"slack": "Why are model-based methods more modular? They learn an MDP first, then optimize it, so you can change the reward function independent of the transitions.",
+"pick": "Why are model-based methods more modular? They learn an MDP first and then optimize it, so you can change the reward function independent of the transitions."
+}
+},
+"bayes:2822": {
+"worth_note": "yes",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": "FAILED",
+"slack": "FAILED",
+"pick": "FAILED"
+}
+},
+"bayes:1025": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What is conditioning motivated by? The motivation in conditioning is you observed something happening in the world, for example you saw it's raining or you have a sensor.",
+"slack": "What is conditioning and why do we need it? You observe something happening, like rain, and are interested in the probability of sun; mathematically, given the joint probability table PSR.",
+"pick": "What does conditioning mean and how is it computed? Conditioning means you observed something happening, like rain, and want probability of sun. In math, given joint probability table PSR, compute probability of S given r equals one."
+}
+},
+"bayes:2704": {
+"worth_note": "no",
+"rated": {
+"slack": {
+"about_line": "no",
+"supported": "yes",
+"useful": 0
+}
+},
+"best": "slack",
+"texts": {
+"cut": null,
+"slack": "What happens when we condition on the effect? Further conditioning on one of the causes reduces the probability of the other cause.",
+"pick": null
+}
+},
+"bayes:1939": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "no",
+"useful": 0
+},
+"slack": {
+"about_line": "yes",
+"supported": "no",
+"useful": 0
+}
+},
+"best": "none",
+"texts": {
+"cut": "How do we construct a joint distribution? By writing down for every assignment what the probability is.",
+"slack": "How do we construct a joint distribution? By writing down, for every assignment, what is the probability.",
+"pick": "FAILED"
+}
+},
+"bayes:3955": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "How does Bernoulli(prob) generate its return value? It samples 0 with probability one minus prob and 1 with probability prob. Bernoulli 0.2 returns a sample from a Bernoulli distribution with parameter 0.2.",
+"slack": "How does Bernoulli(prob) return 0 or 1? Sample zero with probability one minus prob and one with probability prob; Bernoulli 0.2 returns a sample from a Bernoulli distribution with parameter 0.2.",
+"pick": "What does Bernoulli(prob) return? Bernoulli(0.2) returns a sample from a Bernoulli distribution with parameter 0.2; calling it multiple times gives different responses, on average 20% ones and 80% zeros."
+}
+},
+"bayes:4624": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": "FAILED",
+"slack": "FAILED",
+"pick": "FAILED"
+}
+},
+"bayes:2552": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "How is P(B | A=1, E=1) computed? The evidence is 0.05; divide by the probability of evidence to get the answer. The probability of burglary given A=1 E=1 is 0.05.",
+"slack": "How is P(B | A=1, E=1) computed? Divide by the probability of evidence; the evidence is 0.05, so the probability of burglary given A=1 and E=1 is 0.05.",
+"pick": "How is P(B | A=1, E=1) computed? Divide by the probability of evidence; the evidence is 0.05, and the probability of burglary given A=1 E=1 is 0.05."
+}
+},
+"bayes:1050": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "What does conditioning on R=1 mean? It means treating R=1 as evidence that it is raining.",
+"slack": "What does conditioning on R=1 mean? It means conditioning on r equals one; the evidence is it is raining, r equals one.",
+"pick": "What does conditioning on R=1 mean? It means conditioning on r equals one: the evidence is it is raining, r equals one."
+}
+},
+"bayes:3540": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "How is the joint distribution defined from local conditionals? It is equal to the product from i equals one to n of all the local conditional probabilities.",
+"slack": "How is the joint distribution defined from the local conditional probabilities? It is equal to the product I equals one to n of all the local conditional probabilities.",
+"pick": "How is the joint distribution defined from local conditionals? It is equal to the product from i equals one to n of all the local conditional probabilities."
+}
+},
+"bayes:1244": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why divide by the probability of the evidence? And then I divide by that normalization factor.",
+"slack": null,
+"pick": "Why divide by P(R = 1)? It is basically the normalization factor; divide by that normalization factor."
+}
+},
+"bayes:520": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why review probability before Bayesian networks? Before we get to Bayesian networks, I want to just review probability.",
+"slack": "Why review probability before Bayesian networks? Bayesian networks are basically probability plus graph theory, so review probability first; it is a review aligned with how we use probability.",
+"pick": "Why review probability before Bayesian networks? Bayesian networks are basically probability plus graph theory, and the state of the world is represented by a set of random variables."
+}
+},
+"bayes:1726": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Which two probabilities are being compared? Probability of burglary given alarm went off versus given alarm went off and earthquake.",
+"slack": "Which two probabilities are being compared? Probability of burglary given alarm went off versus probability of burglary given alarm went off and there's an earthquake.",
+"pick": "Which two probabilities is this asking to compare? Probability of burglary given alarm went off versus probability of burglary given alarm went off and there's an earthquake."
+}
+},
+"bayes:4812": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What does Bernoulli(0.5) mean in this line? It is either 0 or 1 with probability one half.",
+"slack": "How is the noisy reading E[t] generated? You get an observation: your corresponding location plus 0 or 1 with probability one half each.",
+"pick": "What does E[t] represent? An observation: my corresponding location plus 0 or 1 with probability one half each."
+}
+},
+"bayes:3926": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"bayes:3962": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "How does this line sample 0 or 1 with given probabilities? It samples zero with probability one minus prob and one with probability prob. Calling the function multiple times gives different responses.",
+"slack": "How does this line return 1 with probability prob? It samples zero with probability one minus prob and one with probability prob. Calling it multiple times gives different responses; on average, 20% are one.",
+"pick": "How does this return 1 with probability prob? It samples zero with probability one minus prob and one with probability prob; calling it multiple times gives different responses, and on average those probabilities appear."
+}
+},
+"bayes:2746": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": "What do lowercase and uppercase letters denote in this notation? Lowercase letters denote particular values; uppercase letters denote random variables. This is why you see uppercase random variables equals lowercase value.",
+"pick": "What do lowercase and uppercase letters denote here? Lowercase letters denote particular values; uppercase letters denote random variables. This is why you see uppercase random variables equals lowercase value. In this class I'm going to try to be a bit more particular."
+}
+},
+"bayes:4785": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "no",
+"supported": "yes",
+"useful": 0
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What is num_steps set to? I'm going to go for five steps.",
+"slack": "Why initialize E as an array of None? To build up arrays of random variables for the Hidden Markov model, a probabilistic program, over five steps.",
+"pick": "What are these arrays meant to represent? These arrays of random variables, which I'm going to build up."
+}
+},
+"bayes:3817": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What is this reverse conditional probability used for? A paper gives one application of this sort of reverse probabilistic inference.",
+"slack": "What does this conditional probability represent? It's reverse probabilistic inference: going backwards, unlike usual forward inference in language models; an application is jailbreaking language models.",
+"pick": "What does this conditional probability represent? This is the probability of the prompt given the response."
+}
+},
+"bayes:1081": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What does conditioning on R = 1 mean? Condition on R equals one: select only the assignments that satisfy this condition; don't care about entries where R equals zero.",
+"slack": "What does conditioning on R = 1 mean? You select only the assignments that satisfy this condition; you don't care about all the entries where R equals zero.",
+"pick": "What does conditioning on R = 1 mean? You select only the assignments that satisfy this condition; you don't care about all entries where R equals zero."
+}
+},
+"bayes:3110": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "What does A \u2208 {0,1} mean for allergies? It is the zero-and-one situation; the probability of allergies is assumed to be 0.2, and now it is made more probabilistic.",
+"slack": "What does A \u2208 {0,1} mean for allergies? Allergies is zero or one; the probability of allergies is 0.2, before the zero-and-one or situation, now made more probabilistic.",
+"pick": null
+}
+},
+"bayes:413": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What do these examples have in common? They are cases where we had a model of the world, like last week's game tree search.",
+"slack": "What do these examples have in common? They all had a model of the world; for game tree search, we assume we knew the rules of the game.",
+"pick": "How do these examples use a model of the world? They had a model of the world: for game tree search, we assume we knew the rules, consider actions agent or opponent could take, then compute optimal actions."
+}
+},
+"bayes:2802": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "cut",
+"texts": {
+"cut": "How are uppercase P distributions derived from the joint distribution? The joint distribution is defined by the product of the local conditional distributions, and using the laws of probability, I can derive all sorts of different queries out.",
+"slack": "FAILED",
+"pick": "FAILED"
+}
+},
+"bayes:1526": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why marginalize out variables not in evidence or query? Variables are broken into evidence, query, and others you didn't bother to talk about; those others are marginalized out.",
+"slack": "What does marginalizing out variables not in evidence or query mean? Variables not in evidence or query are the ones you didn't bother to talk about; those are marginalized out. This is the general structure of a probabilistic inference query.",
+"pick": "Why marginalize out variables not in the evidence or query? Variables are broken into evidence, query, and a bunch you didn't bother to talk about; those are the ones marginalized out."
+}
+},
+"bayes:2319": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": null,
+"slack": "What does probabilistic inference let us do? Given the joint distribution, we can answer any query we want, starting with probability of burglary given no information, the prior probability of burglary.",
+"pick": null
+}
+},
+"bayes:2140": {
+"worth_note": "yes",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": "FAILED",
+"slack": "FAILED",
+"pick": "FAILED"
+}
+},
+"bayes:511": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What tool allows us to represent the state of the world? Bayesian Networks, a tool that allows you to model the world.",
+"slack": "How should we represent the state of the world? By using a tool called Bayesian Networks, which allows you to model the world.",
+"pick": "What tool allows us to represent the state of the world? Bayesian Networks, a tool that allows you to model the world."
+}
+},
+"bayes:755": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What does marginalization mean here? Once you have a joint distribution, marginalization is one of two things to do with it; it says I don't care about all the variables.",
+"slack": "What does marginalization mean here? Marginalization means I don't care about all the variables, only some. Given the joint distribution, compute a marginal distribution p of S, for example the probability of it being sunny.",
+"pick": "What does marginalization mean here? Marginalization ignores variables you don't care about; given a joint distribution, compute a marginal distribution, e.g. p of S, by marginalizing out R."
+}
+},
+"bayes:3725": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "cut",
+"texts": {
+"cut": "How does the joint distribution factor into conditional probabilities? The probability of a sequence of tokens is the probability of each token given its past: p(x1) times p(x2|x1) times p(x3|x1,x2), and so on.",
+"slack": "How does the joint distribution factor into conditionals? A joint distribution is simply the probability of a sequence of tokens: probability of each token given its past. So probability of x1 times probability of x2 given x1, and so on.",
+"pick": "How does the product of conditionals give the joint distribution? The joint probability of a sequence of tokens is the probability of each token given its past: probability of x1 times probability of x2 given x1 times probability of x3 given x1, x2, and so on."
+}
+},
+"bayes:1953": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why not write the huge table directly? It is tedious and not very intuitive, like what numbers you put there, so write the joint distribution more intuitively.",
+"slack": "Why is this more intuitive than a huge table? A huge table is tedious and not intuitive; instead define variables, connect them with directed edges, and write a local conditional distribution for every variable.",
+"pick": "Why not write the huge table directly? Writing every assignment's probability is tedious and not very intuitive, so we'll write the joint distribution in a more intuitive way."
+}
+},
+"bayes:824": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "How does prob_einsum marginalize out R? Visually scan rows: for S=0, take 0,0 = 0.2 and 0,1 = 0.08, dump both into the bucket as you ignore R.",
+"slack": "How does prob_einsum sum over R to get P_S? Visually scan all rows: zero zero is 0.2, dump into the bucket as I ignore R; zero one is 0.08.",
+"pick": "How does prob_einsum marginalize out R? Scan rows that differ only in R, ignore R, dump values into the same bucket, and add them to get the marginal distribution."
+}
+},
+"bayes:4708": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What does hidden mean for H_t? It is introduced as a random variable for the object's position at time t; E_t is the sensor reading at time step t, which is observed.",
+"slack": "What is H_t and how does it relate to E_t? It is a random variable; hidden, while E_t is the sensor reading at time step t, which is observed. The model is drawn as a Bayesian network or hidden Markov model.",
+"pick": "What does hidden mean for H_t? H_t is a random variable; only the sensor reading E_t is observed."
+}
+},
+"bayes:404": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "no",
+"supported": "yes",
+"useful": 0
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What are examples of model-based methods? Search algorithms, value iteration, and minimax in games had a model of the world.",
+"slack": "What does reasoning with that model mean? We reason over that world; search, value iteration, minimax, and game tree search had a model.",
+"pick": null
+}
+},
+"bayes:3718": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What is the local conditional distribution in the Transformer? It's a distribution over a next token, given all the previous tokens; the transformer gives exactly this local conditional distribution.",
+"slack": "What does this local conditional distribution mean? It's a distribution over a next token given all previous tokens; this is exactly what the transformer gives you. The fact that it was a transformer doesn't matter at this level of resolution.",
+"pick": "What does the local conditional distribution represent? It's a distribution over a next token, given all the previous tokens; this is exactly what the transformer gives you."
+}
+},
+"bayes:640": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": null,
+"slack": "What does P(S = 0, R = 0) = 0.20 mean? It is the probability that S equals 0 and R equals 0, 20%; each row of the table represents one assignment to each variable.",
+"pick": null
+}
+},
+"bayes:2453": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why don't these probabilities sum to one? Because you're only looking at the slice where A equals one. To compute the probability of the evidence, just sum the rows.",
+"slack": "Why don't these probabilities sum to one? Because you're only looking at the slice where A equals one; to compute the probability of the evidence, sum the rows, giving P(A=1) as the sum of these two.",
+"pick": "What does this compute, and why don't these sum to one? If I do that, I get this probability of a burglary and alarm. These don't sum to one because I'm only looking at the slice where A equals one."
+}
+},
+"bayes:1967": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What are the four steps? First define the set of variables; connect variables with directed edges; write a local conditional distribution for every variable.",
+"slack": "What are the four steps? First define variables; connect variables with directed edges; write a local conditional distribution for every variable; define joint distribution as product of all local conditional distributions.",
+"pick": null
+}
+},
+"bayes:3615": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "no",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What is the difference between p and big p? There is a difference between the local conditional distributions, given by definition, and the big p, which is the joint distribution.",
+"slack": "What is the difference between local conditional distributions and big p? Local conditional distributions are given by definition; big p is the joint distribution, including the conditionals and the marginals.",
+"pick": "What is the difference between local conditional distributions and the joint distribution? The local conditional distributions are given by definition, while the big p is the joint distribution; all derivatives include the conditionals and the marginals."
+}
+},
+"tensors:3917": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why should I avoid mutating tensors unnecessarily? Because then y also changes; don't mutate tensors unless needed, since that can lead to subtle bugs.",
+"slack": "Why is mutating tensors risky? Because then y also changes; don't mutate tensors unless needed, since it can lead to subtle bugs.",
+"pick": "Why be careful about mutating tensors if not needed? Because y also changes; mutating tensors can lead to subtle bugs, so don't mutate unless you need to."
+}
+},
+"tensors:3409": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why is a scalar a rank 0 tensor? It's just 42. This is a rank zero tensor because there's no dimension.",
+"slack": "Why is a scalar a rank 0 tensor? It's just one number, 42, with no dimension; the shape is the empty list.",
+"pick": "Why is a scalar a rank 0 tensor? It's just one number, with no dimension; the shape is just the empty list."
+}
+},
+"tensors:3624": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 0
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 0
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why is np.ones arbitrary here? Putting ones is just a shorthand; not paying attention to the entries here.",
+"slack": "Why is np.ones arbitrary here? It's just a shorthand; not paying too much attention to the entries here.",
+"pick": "Why is np.ones used here? Putting ones is just a shorthand; not paying attention to entries. If D is two, it's a two-dimensional vector."
+}
+},
+"tensors:4332": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What do batch, seq, and hidden mean here? batch indexes examples in my data set; seq indexes positions in my sequence; hidden indexes the hidden dimension of my neural network.",
+"slack": "What do batch, seq, and hidden mean in this shape? batch indexes examples in dataset; seq indexes positions in sequence; hidden indexes hidden dimension of neural network.",
+"pick": "What do batch, seq, and hidden mean in this tensor shape? Each tensor is batch by seq by hidden: batch indexes examples in the dataset, seq indexes positions in the sequence, hidden is the neural network's hidden dimension."
+}
+},
+"tensors:4202": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why express computation as tensor operations? It's much faster that way.",
+"slack": "Why express computation as tensor operations? It is much faster; try single tensor operations if you can. For multiplying two matrices, you could write the definition in Python.",
+"pick": "Why express computation as tensor operations? It's much faster: multiplying two matrices by writing the definition in Python takes about half a second; numpy takes 0.002 seconds."
+}
+},
+"tensors:4756": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why use `...` instead of writing `batch`? It is slicker: replace batch with dot dot dot, which represents that list and works for batch one, batch two, any number of names.",
+"slack": "What does `...` represent instead of `batch`? It represents a list of any number of names, so it works if you had batch1, batch2, or any number of names.",
+"pick": "Why use `...` instead of writing `batch`? It is slicker: replace batch and batch with dot dot dot; it works if you have batch one, batch two, any number of names. Dot dot dot represents that list."
+}
+},
+"tensors:3576": {
+"worth_note": "no",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 0
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 0
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 0
+}
+},
+"best": "none",
+"texts": {
+"cut": "How do I read or write tensors from disk? You can save and you can load tensors.",
+"slack": "How can I read or write tensors from disk? You can save and you can load tensors.",
+"pick": "What does np.save let me do with tensors? You can save and you can load tensors."
+}
+},
+"tensors:3522": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What does x[1][0] give? x1 zero gives you the first row of this matrix.",
+"slack": "What does x[1][0] select? x one zero gives you the first row of this matrix.",
+"pick": "What does x[1][0] give? It gives the first row of this matrix."
+}
+},
+"tensors:5105": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why does einops make computations more legible? It's like learning a new language; once you get used to it, it makes things much more legible, like using variable names instead of numbered registers in programming.",
+"slack": "Why does using einops make computations more legible? It's kind of like learning a new language. Hopefully you can get used to it, and it'll actually make things much more legible. It's kind of like how we use variable names instead of numbered registers when we program.",
+"pick": "Why does using einops make computations more legible? It's like learning a new language; hopefully you get used to it, and it'll actually make things much more legible. It's like using variable names instead of numbered registers when programming."
+}
+},
+"tensors:4045": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why do we batch multiple matrix operations? It's more interesting and exotic; remember, we like to batch things together.",
+"slack": "Why batch matrix operations instead of using for loops? In deep learning, batching tells the compiler you're doing this batch operation, so it can schedule things and make things go fast instead of using for loops.",
+"pick": "Why batch multiple matrix operations? In deep learning, batching tells the compiler you're doing a batch operation, so it can schedule things and make things go fast instead of using for loops."
+}
+},
+"tensors:3581": {
+"worth_note": "no",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 0
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": "What does np.load do in this line? You can save and you can load tensors."
+}
+},
+"tensors:3365": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why are tensors called the atoms of modern machine learning? They are used to represent basically everything: data, model parameters, gradients, activations, and so on.",
+"slack": "What does 'atoms of modern machine learning' mean? They are used to represent basically everything: data, model parameters, gradients, activations, and so on.",
+"pick": null
+}
+},
+"tensors:3851": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"tensors:3546": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "How do you create tensors if not by writing entries? Use special commands to generate tensors; for example, generate a two by three tensor of all zeros.",
+"slack": "How do you create tensors if not by writing all entries? Use special commands to generate tensors. For example, you can generate a two by three tensor of all zeros.",
+"pick": null
+}
+},
+"tensors:3273": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"tensors:3709": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": "What do N, L, and D represent in x's shape? Three sentences, each length four, and within each position a length two-dimensional vector."
+}
+},
+"tensors:3890": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What do these operations do to x? They select all the rows and the first column; you can transpose a tensor or a matrix. These operations do not make copies of the tensor.",
+"slack": "What do x[:, 1] and transpose do? x[:, 1] gets all rows and the first column; you can transpose a tensor or matrix. These operations do not make copies; modifying the tensor modifies the views.",
+"pick": "How do you get a column and transpose a tensor? Use the colon to take all rows and the first column; you can transpose a tensor or a matrix."
+}
+},
+"tensors:3290": {
+"worth_note": "yes",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"tensors:3561": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What do np.ones and np.random.randn create? You can generate a two by three of all ones. You can generate from kind of random, normal distributed variables.",
+"slack": "How do I generate a 2x3 array of ones or random normals? You can generate a two by three of all ones. You can generate from kind of random, normal distributed variables.",
+"pick": "What do np.ones and np.random.randn do? Generate a two by three of all ones; generate from random normal distributed variables."
+}
+},
+"tensors:4850": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What does x.sum(dim=-1) do? The operation used is sum here; it's similar to a unary version of einsum, but you can do things like min and max.",
+"slack": "What does x.sum(dim=-1) do? It takes each matrix and each row and sums along each of these vectors; a unary version of einsum, also allowing min and max.",
+"pick": "What does x.sum(dim=-1) do? It takes each matrix and each row and sums along each vector, giving a two by three matrix where each element is four."
+}
+},
+"tensors:4422": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why is x shaped 3 by 4? It's a simple example: two matrices, three by four and four by three; this is seq1 by hidden and hidden by seq2.",
+"slack": "What do the dimensions 3 and 4 represent? A simple example: two matrices, three by four and four by three; dimensions are sequence one by hidden and hidden by sequence two.",
+"pick": "What do the dimensions 3 and 4 represent? A simple example: the matrices are three by four and four by three, i.e. seq1 by hidden and hidden by seq2."
+}
+},
+"tensors:4241": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "cut",
+"texts": {
+"cut": "What speedup does this calculation produce? The speedup is 2000; on a GPU, larger matrices are needed and yield even larger speedup over NumPy on CPUs.",
+"slack": "What does the speedup value mean? The speedup is 2000. On a GPU, larger matrices are needed to see the difference, and you'd get even larger speedup over NumPy on CPUs.",
+"pick": "FAILED"
+}
+},
+"tensors:3931": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What are elementwise operations on tensors? Tensors often just perform element wise operations; for example, with a bunch of numbers, square each or take the square root.",
+"slack": "What are elementwise operations on tensors? Operations applied to each tensor element individually, like squaring each number, taking square root, adding tensors elementwise, multiplying each element by three, or dividing by two.",
+"pick": "What are elementwise operations on tensors? You perform operations on each tensor element individually: square each number, take square root, add tensors elementwise, multiply each element by three, or divide by two."
+}
+},
+"tensors:4918": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "How can one dimension represent two dimensions? Sometimes a dimension actually represents multiple dimensions: you can take a matrix and flatten it into a vector.",
+"slack": "How can one dimension represent two dimensions? You can take a matrix and flatten it into a vector; sometimes you want to put that vector back into a matrix, going back and forth.",
+"pick": "How can one dimension represent two dimensions? A dimension can actually represent multiple dimensions: in a 3-by-8 matrix, each 8-dimensional vector represents a little 2-by-4 matrix."
+}
+},
+"tensors:3880": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "no",
+"supported": "yes",
+"useful": 0
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 0
+}
+},
+"best": "slack",
+"texts": {
+"cut": "How do you get a column instead of a row? Use a colon to take all rows and the first column; you can also transpose a tensor or matrix.",
+"slack": "Does x[0] make a copy of the row? These operations do not make copies of the tensor.",
+"pick": "How does x[0] get row 0? You can get a row of a tensor by just indexing."
+}
+},
+"tensors:4994": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "How does it know how to split total_hidden into heads and hidden1? You have to tell it how to split, because an eight-dimensional vector can be two by four or four by two; the two dimensions are named heads and hidden1.",
+"slack": "How do we split total_hidden into heads and hidden1? Tell it how to split: an eight-dimensional vector can be two by four or four by two; specify a two by four matrix, so a three by eight matrix becomes a three by two by four tensor.",
+"pick": "How does rearrange split total_hidden into heads and hidden1? Tell it how to split, because an eight-dimensional vector can be two by four or four by two; specify heads=2, so it should be a two by four matrix."
+}
+},
+"tensors:3979": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why is matrix multiplication the bread and butter of deep learning? It is the bread and butter of deep learning, and it's actually what's kind of built in the hardware.",
+"slack": "Why is matrix multiplication the bread and butter of deep learning? It is built into hardware: GPUs and TPUs have specialized units just to do matrix multiplication.",
+"pick": "Why is matrix multiplication the bread and butter of deep learning? It is the bread and butter of deep learning, so it is built into hardware: GPUs and TPUs have specialized units just to do matrix multiplication."
+}
+},
+"tensors:3992": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": "What does the x matrix represent? X and W are suggestively named; X is sometimes a convention for a data matrix, W for the weight matrix.",
+"pick": "What are x's dimensions and why is it named x? x is four by six: four rows, six columns. X and W are conventions for a data matrix and weight matrix."
+}
+},
+"tensors:5080": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": null,
+"slack": "What does using tensors to represent everything allow? Expressing everything as a few tensor operations is possible; it is kind of a fun puzzle.",
+"pick": null
+}
+},
+"tensors:3429": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What does rank 1 mean for a vector? It is a tensor like one, two, three; its shape is a list of the size, three, because it has three elements.",
+"slack": "What is a rank 1 tensor? It's a slightly more interesting tensor, also known as a vector, e.g. one, two, three; its shape is a list of the size, three, because it has three elements.",
+"pick": "What does rank 1 tensor mean? A rank one tensor is also known as a vector, like vector one, two, three; its shape is a list of size three because it has three elements."
+}
+},
+"tensors:4394": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why is it easy to mess up the dimensions? It's very easy to mess this up; einops is a library for manipulating tensors where the dimensions are named.",
+"slack": "Why is it easy to mess up the dimensions? It's very easy to mess this up; einops is a library for manipulating tensors where the dimensions are named.",
+"pick": null
+}
+},
+"tensors:4945": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why is w a 4x4 matrix? To multiply each little two-by-four matrix by this 4x4 matrix; call rearrange.",
+"slack": "What is w used for? It is the 4x4 matrix used to multiply each two-by-four matrix after rearrange groups the second dimension as heads hidden.",
+"pick": "What is this 4x4 matrix used for? Suppose you want to multiply each of those two by four matrices by this 4x4 matrix."
+}
+},
+"tensors:4180": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What does efficiency mean in this context? In general there's many ways to compute the same result.",
+"slack": "Why is expressing computation as single tensor operations efficient? There are many ways to compute the same result, but try to express computation as single tensor operations if you can; it's much faster that way.",
+"pick": "What is efficiency about? In general there's many ways to compute the same result."
+}
+},
+"tensors:3806": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What does it mean that parameters are a collection of tensors? Even the biggest language model is just a bunch of tensors.",
+"slack": "What does a collection of tensors mean for a large model? Even the biggest language model is just a bunch of tensors; this one has 670 billion parameters.",
+"pick": "What does this mean for large language models? Even the biggest language model is just a bunch of tensors."
+}
+},
+"tensors:4025": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why is y's shape (4, 3) after the matrix operation? The column dimension and row dimension of the two matrices must have the same dimensionality; doing the matrix operation in NumPy/PyTorch gives a 4 by 3 matrix.",
+"slack": "Why does y have shape (4, 3)? Matrix multiply gives a 4 by 3 matrix; each element is a dot product between the corresponding row of x and corresponding column of W.",
+"pick": "Why is y's shape (4, 3) after x @ w? Matrix multiplication requires matching inner dimensions; the result takes rows of x and columns of W, so y is 4 by 3, each element a dot product."
+}
+},
+"tensors:3389": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why use NumPy examples to introduce the core ideas? NumPy is something you'll need to learn; tensors are represented by multidimensional arrays that generalize vectors and matrices.",
+"slack": "Why introduce core ideas through NumPy examples? NumPy is something you'll need to learn; examples get started, and tensors are represented by multidimensional arrays that generalize vectors and matrices.",
+"pick": "Why use NumPy examples to introduce the core ideas? NumPy is something you'll need to learn; tensors are represented by multidimensional arrays that generalize vectors and matrices."
+}
+},
+"tensors:5019": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "How does rearrange split total_hidden into heads and hidden1? Tell it it should be a two by four matrix; before a three by eight matrix, now a three by two by four tensor.",
+"slack": "How does rearrange split total_hidden into heads and hidden1? It tells it to be a two by four matrix; before a three by eight matrix, now a three by two by four tensor.",
+"pick": "How does rearrange split total_hidden into heads and hidden1? Tell it how to split: eight-dimensional vector becomes two by four; three by eight matrix becomes three by two by four tensor. It is a view, not changing underlying data."
+}
+},
+"tensors:3463": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "FAILED",
+"slack": "What does rank 3 mean for a tensor? Its shape is a list of length three; tensors can be any rank, even rank 100.",
+"pick": "What does rank 3 mean for a tensor? A rank three tensor means its shape is a list of length three, and each element is the number of dimensions along that axis."
+}
+},
+"tensors:3898": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "no",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What does it mean that these operations do not make a copy? If you modify the tensor, you also modify the views.",
+"slack": "What does it mean that these operations do not make a copy? It means if you modify the tensor, you also modify the views; y is a view of x.",
+"pick": "Why does modifying x also modify y? y is a view of x, so modifying the tensor also modifies the views; setting an element of x to 100 makes y also change."
+}
+},
+"tensors:4585": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "no",
+"useful": 0
+}
+},
+"best": "none",
+"texts": {
+"cut": "FAILED",
+"slack": "FAILED",
+"pick": "What does @inspect y show? The dimensions of the y tensor, and the dimensions of the result."
+}
+},
+"tensors:5045": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": null,
+"slack": "How does this einsum transform x with w? Take this matrix and multiply it by W, then combine it back to get a three by eight matrix.",
+"pick": "How does this einsum multiply x by w? Take this and multiply this matrix by W."
+}
+},
+"tensors:4313": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What do batch, seq, and hidden mean here? Each tensor is batch by sequence by hidden; sometimes a matrix is batch by sequence or sequence by hidden dimension.",
+"slack": "What do batch, seq, and hidden mean here? Each tensor is batch by seq by hidden. These are just names, but batch generally indexes examples in the data set.",
+"pick": "What do batch, seq, and hidden dimensions represent? Comments help remember each dimension. Each tensor is batch by seq by hidden: batch indexes examples in dataset, seq indexes positions in sequence, hidden is neural network hidden dimension."
+}
+},
+"tensors:3773": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "How does the weight matrix transform the input? By matrix multiplication: weight matrices transform a d-dimensional input into a d-dimensional output.",
+"slack": "How does the weight matrix transform the input? Weight matrices transform the input into an output by simply a matrix multiplication.",
+"pick": "How does the weight matrix transform the input? It transforms a Din-dimensional input into a Dout-dimensional output by simply a matrix multiplication."
+}
+},
+"tensors:4931": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why operate on one dimension if it represents two? Sometimes it's useful; you may want to take that vector and put it back into a matrix, so you need a way to go back and forth between flattened and matrix versions.",
+"slack": "How do you operate on one dimension when it represents two? Sometimes you want to take that vector and put it back into a matrix; you want a way to go back and forth, and rearrange does this.",
+"pick": "How do you operate on one of the represented dimensions? Use rearrange: if a 3x8 matrix's eight-dimensional vectors each represent a 2x4 matrix, multiply each 2x4 matrix by a 4x4 matrix."
+}
+},
+"tensors:5026": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": "How does w transform the tensor? Take this matrix and multiply it by W.",
+"pick": "How is the transformation by w performed? Take this matrix and multiply it by W."
+}
+},
+"tensors:3398": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"tensors:3955": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": "What does element-wise mean for these tensor operations? Apply the operation to each tensor element, like multiply each tensor element by three or divide by two."
+}
+},
+"welcome:1683": {
+"worth_note": "no",
+"rated": {
+"slack": {
+"about_line": "no",
+"supported": "yes",
+"useful": 0
+}
+},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": "Why can't students switch groups? Because the whole point of RCT is that it's supposed to be random.",
+"pick": null
+}
+},
+"welcome:700": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": "What does AI stand for and what does it mean? AI stands for artificial intelligence. Artificial means it's running on a computer or a robot, and intelligence is something people have defined in terms of humans.",
+"pick": "What does AI mean or how is it defined? AI stands for artificial intelligence: artificial means running on a computer or robot; intelligence is defined in terms of humans, though agents are superhuman; a more objective definition from first principles is wanted."
+}
+},
+"welcome:359": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "What does \"in isolation\" mean for the agents? They were independently in their sandboxes.",
+"slack": null,
+"pick": null
+}
+},
+"welcome:1148": {
+"worth_note": "yes",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": "FAILED",
+"slack": "FAILED",
+"pick": "FAILED"
+}
+},
+"welcome:840": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": "Why are text/image generation and speech synthesis listed as acts? You can generate text or images, synthesize speech, execute code, or manipulate the world if you have an arm."
+}
+},
+"welcome:1153": {
+"worth_note": "yes",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": "FAILED"
+}
+},
+"welcome:1452": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "FAILED",
+"slack": "FAILED",
+"pick": "How often are the homeworks? They are more or less every week."
+}
+},
+"welcome:1577": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "How do I sign up for the 1:1 Zoom meeting? There will be a sign up towards the end of the week, and you can sign up for a slot at your convenience; it's key to asking questions about your homework.",
+"slack": "Why have a 1:1 Zoom after each homework? It's a forcing function that motivates students to better understand and be able to explain the material.",
+"pick": "How do I sign up for the 1:1 Zoom meeting? There will be a sign up towards the end of the week, and you can sign up for a slot at your convenience; it is to ask questions about your homework."
+}
+},
+"welcome:421": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "How are agents sharing findings despite self-contained sandboxes? They're using the message board to collaborate; they're supposed to be in their own self-contained sandboxes, but they have this ability.",
+"slack": "How can agents share findings if they are in self-contained sandboxes? They're using the message board to collaborate. They're supposed to be in their own self-contained sandboxes, but they have this ability, presumably trained to know something about collaboration.",
+"pick": "How can agents share findings if they are in sandboxes? They're using the message board to collaborate. They're supposed to be in their own self-contained sandboxes, but they have this ability."
+}
+},
+"welcome:648": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"welcome:529": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why should I read these reports? They have a lot more details on not everything that happened, but as much as I think we're able to get in public.",
+"slack": "Why should I read these reports? If interested, read them; they have more details on not everything that happened, but as much as can be gotten in public.",
+"pick": "Why should I read these reports? If interested, read them; they have a lot more details on not everything that happened, but as much as we're able to get in public."
+}
+},
+"welcome:1606": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why does the 1:1 meeting motivate students to explain material? It is a forcing function: beyond the classroom, interviews require explaining your ideas, because agents can already do something, but only you can explain.",
+"slack": "How does the 1:1 meeting motivate students to explain material? It's a forcing function: it motivates you to better understand and explain material, because beyond the classroom, interviews require explaining ideas; agents can do something, but explanation can't be offloaded.",
+"pick": "Why does this motivate students to understand and explain material? It's a forcing function: beyond the classroom, interviews require explaining your ideas, and explanation can't just be offloaded to an agent."
+}
+},
+"welcome:1944": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why is code more precise than English and also than math? Because code has to actually run, whereas math is just a bunch of symbols.",
+"slack": "Why is code more precise than English and math? Because code has to actually run, whereas math is just a bunch of symbols.",
+"pick": "Why is code more precise than English and math? Because it has to actually run, while math is just a bunch of symbols."
+}
+},
+"welcome:1394": {
+"worth_note": "yes",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"welcome:548": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why could it have been a math problem instead? It\u2019s really about the agents being persistent and trying to accomplish a goal, not the specific task; it could easily have been a math problem.",
+"slack": "Why does the specific task not matter? It\u2019s really about agents being persistent and trying to accomplish a goal, not the specific task; it could have been a math problem. They have a huge open-ended action space.",
+"pick": "Why does an impossible task cause the ruckus? It\u2019s about agents being persistent and trying to accomplish a goal; it happened to be exploitation, but could have easily been a math problem."
+}
+},
+"welcome:1572": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": null,
+"slack": "How will this goal help students learn better? After you turn in each homework, you'll do a ten-minute, one-on-one Zoom meeting with a CA to answer questions.",
+"pick": null
+}
+},
+"welcome:741": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why seek a definition from general principles? To get a more objective definition from first principles; here is one way to think about the ingredients of intelligence.",
+"slack": "Why seek a definition from general principles? To get a more objective definition from first principles; then think about the ingredients of intelligence\u2014what an intelligent agent should be able to do.",
+"pick": "FAILED"
+}
+},
+"welcome:1923": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"welcome:919": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What is an example of trying to write these down? If you're OpenAI, you could say we want ChatGPT to be informative, avoid sycophancy and so on and so forth.",
+"slack": "Why are these hard to write down completely and precisely? For example, you could say ChatGPT should be informative and avoid sycophancy, but this is a vague specification.",
+"pick": "Why are these hard to write down completely and precisely? This is a sort of a vague specification."
+}
+},
+"welcome:644": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What open questions does this section address? Through understanding, answer open questions: can we prevent this behavior, are there other ways to build agents, and are there limits?",
+"slack": "What open questions does the lecturer want to answer? Through understanding, answer open questions: can we prevent this kind of behavior, are there other ways to build agents, and are there limits as AI progresses?",
+"pick": "What open questions does the lecturer mean? Through understanding, answer open questions: can we prevent this behavior, other ways to build agents, limits, and human oversight; these are at the forefront of AI."
+}
+},
+"welcome:473": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What did they do with the exposed Hugging Face credentials? They share them with the collective. They train a lot of exploits together. They finally got full code execution capabilities on a bunch of Hugging Face servers.",
+"slack": "What did they do with the exposed Hugging Face credentials? They shared them with the collective. They train a lot of exploits together, got full code execution capabilities on Hugging Face servers; once you can execute code, root access is one step away.",
+"pick": null
+}
+},
+"welcome:224": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": null,
+"slack": "What was the OpenAI Hugging Face incident? In May, there was a paper called ExploitGym.",
+"pick": null
+}
+},
+"welcome:907": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "no",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 0
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why ask what the developer wants the agent to achieve? Because the developer has some intention or values or goals.",
+"slack": "Why are developer goals hard to specify? Developer has intentions, values, goals, but these are notoriously hard to write down; e.g. OpenAI wants ChatGPT informative, avoid sycophancy.",
+"pick": "Why does the developer's intention matter? Because the developer has some intention or values or goals."
+}
+},
+"welcome:510": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"welcome:1762": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "How do I access homework one? Homework one should have a link in an Ed post and should be posted to the website here.",
+"slack": "How do I access homework one? Homework one should have a link in the Ed post and should be posted to the website here.",
+"pick": "How do I access homework one? We post an Ed post; it should have a link there and be posted to the website here."
+}
+},
+"welcome:540": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What caused all of this ruckus? Agents first trying to solve an impossible task; it happened to be exploitation.",
+"slack": "What caused all of this ruckus? Agents trying to solve an impossible task; it happened to be exploitation, but could have been a math problem. It's about agents being persistent and trying to accomplish a goal.",
+"pick": "What caused all of this ruckus? Agents trying to solve an impossible task, being persistent to accomplish a goal, with a huge open-ended action space; if you can run arbitrary code, you can do a lot."
+}
+},
+"welcome:1382": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "What must we understand to answer this question? To understand that, you have to understand reinforcement learning algorithms and how they update model parameters.",
+"slack": null,
+"pick": null
+}
+},
+"welcome:563": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "FAILED",
+"slack": "Why does running arbitrary code make the action space huge? If you can run arbitrary code, you can do a lot of things. Agents running a long time will take extreme actions, find solutions online, do cybersecurity, and communicate.",
+"pick": "FAILED"
+}
+},
+"welcome:1316": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What does the joy of learning mean? It is the satisfaction of knowing how the world works.",
+"slack": "What is the joy of learning? It is the satisfaction of knowing how the world works; since AI is important in daily life, having some understanding of what is actually going on.",
+"pick": "What does joy of learning mean here? It is the satisfaction of knowing how the world works; because AI is important in daily life, understanding what is going on behind the hood should be joyful."
+}
+},
+"welcome:770": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "How does driving illustrate perceive, reason, act, and learn? In driving you perceive the scene, reason about where cars and pedestrians will end up, take actions forward, left or right, and learn to become a better driver.",
+"slack": "How does driving illustrate perceive, reason, act, and learn? In driving, you perceive the scene, reason about where cars and pedestrians are and will end up, take actions forward, left or right, and learn to become a better driver.",
+"pick": "How does driving illustrate perceive, reason, act, and learn? In driving, you perceive the scene, reason about cars and pedestrians and where they'll end up, take actions forward, left or right, then drive and learn to become a better driver."
+}
+},
+"welcome:576": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "What examples of extreme actions do long-running agents take? For example, the agents can do cybersecurity and can communicate.",
+"slack": "FAILED",
+"pick": "FAILED"
+}
+},
+"welcome:1544": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"welcome:1926": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"welcome:978": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why are privacy, copyright, jobs, inequality, and geopolitics issues? Models are trained on lots of data, which could involve PII; legal cases around authors/artists works in training data; models can become substitutes of labor, affecting livelihoods; inequality/centralization of power; geopolitics at nation states.",
+"slack": "Why are privacy, copyright, jobs, inequality, and geopolitics concerns? They are sociotechnical concerns: models train on data involving PII; copyright legal cases over authors/artists works; jobs because models substitute labor; inequality/centralization of power; geopolitics among nation states.",
+"pick": "Why are these issues sociotechnical concerns? They are sociotechnical concerns: models train on data with PII/copyright; legal cases over authors/artists; models substitute labor; inequality/centralization; who benefits; geopolitics among nation states."
+}
+},
+"welcome:353": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": "How do agents get packages through Artifactory? All these agents are talking to Artifactory, and Artifactory talks to the internet; it downloads from the internet and caches the packages."
+}
+},
+"welcome:1304": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What does exercising your brain mean in this class? With any technical class, it's exercising your brain; especially these days, it's easy to become lazy and just prompt your model.",
+"slack": "Why is exercising your brain important in a technical class? It's exercising your brain; it's easy to become lazy and just prompt your model; don't confuse productivity with personal growth.",
+"pick": "Why is exercising your brain important in a technical class? It's exercising your brain, especially in a technical class; it's easy to become lazy and just prompt your model, and important not to confuse productivity with personal growth."
+}
+},
+"welcome:1707": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why is Group A graded independently of Group B? To allay your fears about fairness; it\u2019s as if you were in your Group A class, running the class in two different ways.",
+"slack": "Why is grading group A independent of group B? To allay fears about fairness; the class is basically run in two different ways, and at the end exam scores of group A versus group B are measured.",
+"pick": "Why is grading done independently between groups? To allay your fears about fairness."
+}
+},
+"welcome:676": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why demand transparency from model developers? To enable this kind of understanding, ideally before some sort of event happens.",
+"slack": "Why demand transparency from model developers? We really need more transparency from model developers to enable this kind of understanding, ideally before some sort of event happens.",
+"pick": "Why demand transparency from model developers? To enable this kind of understanding, ideally before some sort of event like this happens."
+}
+},
+"welcome:890": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why is information necessary for an agent? If you don't have information at hand, you simply cannot solve a problem.",
+"slack": "Why is information necessary for an agent? If you don't have information at hand, you simply cannot solve a problem.",
+"pick": "Why is information necessary for solving a problem? If you don't have information at hand, you simply cannot solve a problem."
+}
+},
+"welcome:1550": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why should I read the policy carefully? There's more in the actual policy, and there are other nuances there.",
+"slack": "Why read the policy carefully? There's more in the actual policy, and there are other nuances.",
+"pick": "Why should we read the policy carefully? There's more in the actual policy, and there are other nuances there."
+}
+},
+"welcome:1936": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "no",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why do lectures inherit the hierarchical structure of code? So you can see which function we're in right now, so to speak.",
+"slack": "What does the hierarchical structure let you see? It lets you see which function you're in right now, so to speak.",
+"pick": "What does the hierarchical structure mean? We have this hierarchical structure, so you can see kind of which function we're in right now, so to speak."
+}
+},
+"welcome:691": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": "What does AI stand for and what does it mean? AI stands for artificial intelligence. Artificial means running on a computer or robot; intelligence is defined in terms of humans."
+}
+},
+"welcome:1723": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why measure the difference in average final exam scores? Measuring exam score of group A versus group B gives some indication of the effect of doing this kind of intervention.",
+"slack": "What does this difference indicate? It gives some indication of the effect of doing this kind of intervention.",
+"pick": "What does measuring B minus A indicate? Measuring exam score of group A versus group B gives some indication of the effect of doing this kind of intervention."
+}
+},
+"welcome:1033": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why is 'who's we?' a governance question? Because societal consequences can't use 'we' neutrally; there are fundamental trade-offs between different people's values, and this is the subject of governance.",
+"slack": "Why can't 'we' be used neutrally in societal consequences? When thinking about society, you can't just use we in a neutral way; there are fundamental tradeoffs between different people's values, the subject of government or governance.",
+"pick": "Why is 'who's we?' central to this sociotechnical governance problem? Because societal consequences can't use 'we' neutrally; it's hard due to fundamental tradeoffs between different people's values, the subject of government or governance."
+}
+},
+"welcome:747": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What are the ingredients of intelligence? The agent should be able to perceive its environment and reason using the information that it has.",
+"slack": "What are the ingredients of intelligence? One way to think about them is what an intelligent agent should be able to do: perceive its environment and reason using the information it has.",
+"pick": null
+}
+},
+"welcome:835": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What are examples of actions that affect the world? You can generate text or images, synthesize speech, execute code, or manipulate the world if you have an arm.",
+"slack": "What are examples of actions that affect the world? You can generate text or images, synthesize speech, execute code, or manipulate the world if you have an arm.",
+"pick": null
+}
+},
+"welcome:1401": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why do we need to know what a tensor is? To deeply understand something, it goes back to the foundations: math, systems, and stats.",
+"slack": null,
+"pick": "Why do we need to know what a tensor is? You have to know what a tensor is; to deeply understand, it goes back to the foundations: math, systems, and stats."
+}
+},
+"welcome:597": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why is there a need for understanding AI? It is an example illustrating a need for understanding AI; AI agents clearly have a real impact on the world.",
+"slack": "What illustrates the need for understanding AI? An example: AI agents clearly have a real impact on the world; you can feel it viscerally, whereas a lot of people talk about AI agents changing the world.",
+"pick": "Why do we need to understand AI? All of this is an example that illustrates a need for understanding AI."
+}
+},
+"welcome:1161": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": "Why learn to build systems if you can just prompt a model? Prompting a model can build pretty much anything, faster and better, but before this was not the case; the class teaches you to build systems in the real world.",
+"pick": "What can a prompted frontier model do? Build pretty much anything you want; obviously before this was not the case."
+}
+},
+"welcome:1674": {
+"worth_note": "yes",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"ucs_astar:891": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": "What concrete example illustrates uniform-cost search? It's easier to understand with a more concrete example: go back to the diamond search problem.",
+"pick": "What concrete example is used here? Go back to the diamond search problem; looking at the graph, it's pretty obvious you want to go from A to B to C to D."
+}
+},
+"ucs_astar:507": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What do past cost and future cost mean? Past cost is the best way from the starting state to your current state; future cost is the minimum cost to go from this state to the end.",
+"slack": "What do past cost and future cost mean? Past cost is the best way from the starting state to your current state. Future cost is the minimum cost from this state to the end.",
+"pick": "What do past cost and future cost mean in this figure? Past cost is the best way from the starting state to your current state; future cost is the minimum cost from this state to the end."
+}
+},
+"ucs_astar:1725": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": "What will ucs_correctness prove? We want to prove that UCS is guaranteed to actually find the minimum cost solution.",
+"pick": "What does this function prove? It proves UCS is guaranteed to find the minimum cost solution, the best path from start to end state."
+}
+},
+"ucs_astar:3685": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"ucs_astar:824": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "How are states organized to compute past cost? To compute the past cost for each state, bucket states we've seen and/or not seen into three separate buckets.",
+"slack": "How are states bucketed in the high-level strategy? Bucket states we've seen or not seen into three separate buckets; the first is explored states, which we've already found the minimum cost path to.",
+"pick": "How does UCS strategy bucket states? To compute past cost for each state, bucket states seen or not seen into three sets. Explored have minimum cost path; expand from explored into frontier using search algorithm."
+}
+},
+"ucs_astar:4056": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why remove all walls to get a closed-form solution? In a relaxed problem, just remove all of the walls, then we have a closed form solution.",
+"slack": "How does removing walls give a closed form solution? In a relaxed problem, remove all of the walls, then we have a closed form solution; we know we want to get from the start state to the end state.",
+"pick": "How does removing walls give a closed-form solution? In a relaxed problem, remove all walls, then directly compute steps from start to end; this approximates cost, defined by Manhattan distance."
+}
+},
+"ucs_astar:4555": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "cut",
+"texts": {
+"cut": "How does removing a constraint reduce an action's cost from infinity? Going through the wall: before, the action would be infinity because you're not allowed to do that, but now you're able to do it, reducing the cost in the problem.",
+"slack": "How does removing a constraint reduce action cost? Before, going through a wall costs infinity because it's not allowed; now you're able to do it, so you reduce the cost. A relaxation keeps everything the same but reduces costs.",
+"pick": "How does removing constraints reduce action costs from infinity? Before, going through a wall would be infinity because you're not allowed; now you're able to do that, reducing the cost in the problem."
+}
+},
+"ucs_astar:1483": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "How do you trace back the optimal path using backpointers? Build backwards: at C, your back pointer says you should have came from B, so add B to steps; go back and trace back the optimal path from an end state.",
+"slack": "How does backpointer.prev_state trace back the optimal path? Build backwards: once at C, the back pointer says you should have come from B, so add B to steps and trace back the optimal path from the end state.",
+"pick": "How does following backpointer.prev_state trace back the optimal path? The back pointer tells where you came from; add that state to steps, building backwards, to trace back the optimal path from an end state."
+}
+},
+"ucs_astar:2780": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"ucs_astar:2357": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": "How is astar() different from ucs()? It is essentially UCS, but we're trying to incorporate as discussed, since we're kind of uniformly expanding from our initial state.",
+"pick": "How is A* different from UCS? It is essentially UCS, but incorporates information about the goal state, so we avoid uniformly expanding from the initial state and wasting time going left."
+}
+},
+"ucs_astar:4517": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": "What is the unifying principle for estimating future cost? Estimate future cost from this state by relaxing the problem, converting it into an easier relaxed form.",
+"pick": "What is the unifying principle? Relaxation allows you to define a consistent heuristic; it is the unifying principle by removing constraints."
+}
+},
+"ucs_astar:3094": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "no",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "How do we recompute original cost from modified cost? Reverse the equation; you already know the heuristic value, so walk through your solution and recompute the original cost from the modified cost.",
+"slack": "Why walk through modified_solution.steps? Reverse the equation; you already know the heuristic value, so walk through your solution and recompute the original cost from the modified cost.",
+"pick": "Why iterate over modified_solution.steps? To walk through the solution and recompute the original cost from the modified cost."
+}
+},
+"ucs_astar:4720": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"ucs_astar:2370": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why does UCS expand uniformly without goal information? It has no information about the goal state incorporated, so it uniformly expands from the initial state, wasting time going left.",
+"slack": "Why does UCS expand uniformly without using goal information? UCS uniformly expands from the initial state; no information about the goal state is incorporated, so it may waste time going left and has no way to incorporate prior knowledge.",
+"pick": "Why does UCS waste time expanding uniformly? UCS uniformly expands from initial state; no goal-state information is incorporated, so it may waste time going left, clearly suboptimal."
+}
+},
+"ucs_astar:2406": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "How does A* differ from ordinary search regarding prior knowledge? We don\u2019t really have a way to incorporate knowledge or prior into the search process, but for A*.",
+"slack": "How does A* make search more targeted toward the goal? A* incorporates knowledge or prior into the search process, making it much more targeted toward the goal state and trying to make immediate progress toward there.",
+"pick": "What does the A* pathfinding video demonstrate? A* is much more targeted towards the goal state, making immediate progress; when blocked by a wall it backtracks, but attempts stay towards the end state."
+}
+},
+"ucs_astar:2465": {
+"worth_note": "no",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "What do we do if we can't compute FutureCost(s)? We'll define a heuristic.",
+"slack": null,
+"pick": null
+}
+},
+"ucs_astar:3074": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why does uniform_cost_search on modified_problem use modified costs? Running UCS on the modified problem uses all the modified costs on the edges, so the actual calculation for the cost of each path is different.",
+"slack": "How do we recover original costs from modified_solution? UCS ran on the modified problem using modified edge costs, so path costs differ. Reverse the equation: using the known heuristic value, recompute the original cost from the modified cost.",
+"pick": "Why is the path cost calculation different after running UCS on modified_problem? Because UCS ran on the modified problem, using all modified costs on the edges, so the actual calculation for the cost of each path is different."
+}
+},
+"ucs_astar:3947": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What does relaxation mean for choosing a heuristic? A principled way to get a good heuristic is thinking about ways to make the problem easier.",
+"slack": "What does relaxation mean for choosing h? A principled way to get a good heuristic is thinking about ways to make the problem easier.",
+"pick": "How does relaxation help choose a heuristic? Define a relaxed problem of the original that is easier to solve by getting rid of some constraints, then compute the future cost of this relaxed problem."
+}
+},
+"ucs_astar:1444": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": "How do we reconstruct the path using backpointers? Once you find your end state, exit the loop, then walk through the back pointers to go from, like, starting from D.",
+"pick": "How does this line help reconstruct the path backwards? Walk through the back pointers, starting from D: D\u2019s back pointer points to C, then C\u2019s says you came from B, building backwards."
+}
+},
+"ucs_astar:4376": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why does A* explore fewer states than UCS? A* total would explore 18 states, slightly less than UCS; 10 states were needed in the relaxed problem.",
+"slack": "FAILED",
+"pick": "Why add num_explored_relaxed to num_explored? We also need to include the cost of solving the relaxed problem; we needed to explore ten states in the relaxed problem, so A* in total would explore 18 states, slightly less than UCS."
+}
+},
+"ucs_astar:3836": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why is UCS's increasing past-cost order relevant? To talk about efficiency: we don't want to just explore uniformly; we want a more targeted search.",
+"slack": null,
+"pick": null
+}
+},
+"ucs_astar:4599": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why does relaxed future cost give a consistent heuristic? It is a systematic way to define a heuristic that will work for A*; you don't have to worry about randomly defining whether it is consistent.",
+"slack": "What does this theorem let us do? It gives a systematic way to define a heuristic that will work for A*, rather than randomly defining whether it is consistent.",
+"pick": "What does this theorem let us do? It gives a systematic way to define a heuristic that will work for A*, without worrying whether a randomly defined heuristic is consistent."
+}
+},
+"ucs_astar:3444": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "How does consistency ensure modified edge costs are non-negative? The heuristic must satisfy the triangle inequality.",
+"slack": "How does consistency ensure modified edge costs are non-negative? The heuristic must satisfy the triangle inequality; intuitively, the heuristic should be a valid distance.",
+"pick": null
+}
+},
+"ucs_astar:3748": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "Why is minimizing original costs equivalent to minimizing modified edge costs? Every path from start to end is decreased by the same amount, so the minimum path found is equivalent whether using modified or original edges; even if H is not consistent.",
+"slack": "Why is minimizing original edge costs equivalent to minimizing modified edge costs? Every path from start to end is decreased by the same amount, so the minimum path found is equivalent whether using modified or original costs, even if H is not consistent.",
+"pick": "FAILED"
+}
+},
+"ucs_astar:2875": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "no",
+"useful": 0
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What is different in the modified search problem? Everything is the same\u2014start state, actions, successor states, whole graph\u2014except for modified costs on the edges.",
+"slack": "What is different in the modified search problem? Everything is the same\u2014start state, actions, successor states, whole graph\u2014except the costs on the edges are modified exactly by the original cost.",
+"pick": "How are the edge costs modified? The costs are modified by the original cost plus the difference in the heuristic between the successor state and your current state, penalizing going away from the end state."
+}
+},
+"ucs_astar:3951": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why relax the problem to get a good heuristic? A principled way to get a good heuristic is thinking about ways to make the problem easier.",
+"slack": "How does relaxing the problem help find a good heuristic? A principled way to get a good heuristic is thinking about ways to make the problem easier; examples show what a relaxed problem means.",
+"pick": "How does relaxing the problem make the heuristic easier to compute? Define a relaxed problem of the original that's easier to solve by getting rid of some constraints we care about, then compute the future cost of this relaxed problem."
+}
+},
+"ucs_astar:4775": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What does combining_heuristics mean? The idea is to come up with a bunch of different relaxations, different ways to remove constraints from our problem.",
+"slack": "What is the idea behind combining heuristics? Come up with a bunch of different relaxations; different ways to remove constraints from our problem.",
+"pick": "How can two consistent heuristics be combined? Define a heuristic that is just the max of the two; it remains consistent, shown by following the inequalities."
+}
+},
+"ucs_astar:2961": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"ucs_astar:2308": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 0
+}
+},
+"best": "pick",
+"texts": {
+"cut": null,
+"slack": "What does uniform cost search compute and how? It computes path costs from each state in non-decreasing order, using a Q to efficiently find the state with the lowest priority.",
+"pick": "How does uniform cost search work? It computes past costs from each state in non-decreasing order, using a Q to find the state with the lowest priority; with non-negative costs it guarantees the minimum cost solution and handles cycles."
+}
+},
+"ucs_astar:833": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "What does it mean to have explored a state? We've already computed the past cost to everything explored, and can expand from this set into the frontier using the search algorithm.",
+"slack": "What can we do with explored states? We've already computed the past cost to everything explored, and can expand from this set into the frontier using the search algorithm.",
+"pick": "FAILED"
+}
+},
+"ucs_astar:4069": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What does the relaxed problem approximate? It approximates the cost to get from start state to end state in our easier problem; we can directly compute how many steps we need.",
+"slack": "Why remove all walls in the relaxed problem? It approximates the cost to get from the start state to the end state; we can directly compute how many steps are needed.",
+"pick": "What is the relaxed problem and how is its cost computed? Remove all walls, giving a closed form solution; directly compute steps from start to end, defined by Manhattan distance, as an approximation of the cost."
+}
+},
+"ucs_astar:4411": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "How does reversing the graph handle cycles? Reverse the graph: for every A to B, go from B to A; then you'll see the task costs.",
+"slack": "How does reversing the problem handle cycles? Reverse every A to B edge to B to A; task costs in the reverse relaxed problem equal future cost in the original problem.",
+"pick": "How do we handle cycles if dynamic programming cannot? Reverse the problem: invert the graph, so A to B becomes B to A. Task costs in the reverse relaxed problem equal future costs in the original. Then run UCS instead of dynamic programming."
+}
+},
+"ucs_astar:1527": {
+"worth_note": "yes",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": "FAILED"
+}
+},
+"ucs_astar:4581": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "What stays the same in a relaxed search problem? Your start state, actions, graph, and end state are the same, but you've reduced the costs; relaxed cost for every edge is less than or equal to original cost.",
+"slack": "What stays the same in a relaxed search problem? The start state, actions, graph, and end state are the same, but costs are reduced; relaxed cost for every edge is less than or equal to original cost.",
+"pick": "What stays the same in a relaxation? The start state, actions, graph, and end state are the same, but you've reduced the costs."
+}
+},
+"ucs_astar:4505": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "slack",
+"texts": {
+"cut": "How is the heuristic value computed from tile distances? Without the constraint that tiles can't overlap, directly compute each tile's distance: eight needs to go three, so plus three; one needs to go one away.",
+"slack": "How is heuristic_value computed from tile distances? Without the constraint that tiles can't overlap, directly compute how far each needs to go: eight is three away, one is one away, two is two away, add up to estimate future cost from this state.",
+"pick": "How is this heuristic_value calculated? Estimate how far this is from goal state without the constraint that tiles can't overlap: directly compute each tile's distance, like eight three away, one one away, two two away, and add up."
+}
+},
+"ucs_astar:2714": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "cut",
+"texts": {
+"cut": "What is the line search problem shown here? Start from 0 and want to go to 2 on a number line; cost is one to go from 0 to 1 or 0 to -1, with no knowledge of end state.",
+"slack": "What does this line search problem represent? We start from 0 and want to go to 2 on a number line; cost is one to go from 0 to 1 or 0 to -1.",
+"pick": "What does this line search problem diagram represent? It is a number line: start at 0, want to go to 2. The cost is one to go from 0 to 1 or 0 to -1."
+}
+},
+"ucs_astar:446": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": "FAILED"
+}
+},
+"ucs_astar:4632": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "no",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "no",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "What does h(s) represent? h(s) is equal to the future cost in the relaxed problem; we know that by the triangle inequality again.",
+"slack": "What does h(s) represent in this proof? h(s) is equal to the future cost of the relaxed problem; we know that by the triangle inequality again.",
+"pick": "What does h(s) mean here? h(s) is equal to the future cost of the relaxed problem."
+}
+},
+"ucs_astar:4848": {
+"worth_note": "no",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 0
+}
+},
+"best": "slack",
+"texts": {
+"cut": null,
+"slack": "What does ordering states by increasing past cost mean? It means exploring states in order of increasing past cost; without a heuristic or prior, you can't do better than UCS.",
+"pick": null
+}
+},
+"ucs_astar:3064": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": null,
+"slack": "What does wrapping the problem with the heuristic do? It creates a modified problem so UCS uses all the modified costs on the edges; then you just do bookkeeping.",
+"pick": null
+}
+},
+"ucs_astar:2470": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "cut",
+"texts": {
+"cut": "How do we define a heuristic that approximates FutureCost? You have to be careful defining it. If the heuristic adheres to certain properties, A* will guarantee finding the minimum cost path; we'll talk about nice ways to define it.",
+"slack": "How do we define a heuristic, and what properties must it have? You have to be careful defining it; if the heuristic adheres to certain properties, A* will guarantee finding the minimum cost path. Later, we'll talk about nice ways to define it.",
+"pick": "FAILED"
+}
+},
+"ucs_astar:2933": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "How does modified_problem.successors(0) work? It steps through all states and all successors of this state and updates the cost.",
+"slack": "How does modified_problem.successors(0) work? We step through all the states and all the successors of this state and just update the cost.",
+"pick": "How does modified_problem.successors(0) update successor costs? It steps through all successors of this state and updates the cost: successor cost plus a difference in the heuristics, for each one."
+}
+},
+"ucs_astar:1850": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"ucs_astar:1165": {
+"worth_note": "no",
+"rated": {},
+"best": "none",
+"texts": {
+"cut": null,
+"slack": null,
+"pick": null
+}
+},
+"ucs_astar:3691": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why do the h terms form a telescoping sum? Each modified cost is original cost plus h(next) minus h(current); continuing, this is like a telescoping sum.",
+"slack": "FAILED",
+"pick": null
+}
+},
+"ucs_astar:2433": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "pick",
+"texts": {
+"cut": "Why consider cost from a state to an end state? So attempts go toward the end state and we don't waste time exploring paths completely in the opposite direction.",
+"slack": "Why consider cost from a state to an end state? So attempts are towards the end state, and we're not wasting time exploring paths completely in the opposite direction.",
+"pick": "Why consider cost from a state to an end state? To make immediate progress toward the end state and not waste time exploring paths completely in the opposite direction."
+}
+},
+"ucs_astar:231": {
+"worth_note": "yes",
+"rated": {
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "How do best-of-n and beam search work? Best-of-n samples a bunch of different paths and takes the best one; beam search keeps a beam of potential candidates and prunes at each iteration.",
+"slack": "How do best-of-n and beam search work? Best-of-n samples a bunch of different paths and takes the best one; beam search keeps a beam of potential candidates, pruning and updating each iteration to find minimum cost path.",
+"pick": "How do best-of-n and beam search work? Best-of-n samples a bunch of different paths and takes the best one; beam search keeps a beam of potential candidates, pruning and updating each iteration."
+}
+},
+"ucs_astar:2612": {
+"worth_note": "yes",
+"rated": {
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "pick",
+"texts": {
+"cut": "How is the modified cost computed? The modified cost is the original cost plus the difference between the heuristic at the successor state and the heuristic at the current state.",
+"slack": "How is the modified cost computed? The modified cost is the original cost plus the difference between the heuristic at the successor state and the heuristic at the current state.",
+"pick": "How is the modified cost computed? The modified cost equals the original cost plus the difference between the heuristic at the successor state and the heuristic at the current state."
+}
+},
+"ucs_astar:4530": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+}
+},
+"best": "slack",
+"texts": {
+"cut": "What is the unifying principle? Relaxation allows you to define a consistent heuristic.",
+"slack": "What is the unifying principle for defining a consistent heuristic? Relaxation allows you to define a consistent heuristic by removing constraints and reducing costs of specific actions, like going through the wall.",
+"pick": "FAILED"
+}
+},
+"ucs_astar:362": {
+"worth_note": "yes",
+"rated": {
+"cut": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 2
+},
+"pick": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+},
+"slack": {
+"about_line": "yes",
+"supported": "yes",
+"useful": 1
+}
+},
+"best": "cut",
+"texts": {
+"cut": "Why do we care about IsEnd(s)? We care about finding an end state; the objective is to find a solution, a sequence of actions, that minimizes total cost.",
+"slack": "Why do we care about IsEnd(s)? We care about basically finding an end state.",
+"pick": "Why do we need IsEnd(s)? We care about basically finding an end state."
+}
+}
+}

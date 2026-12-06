@@ -1,0 +1,4974 @@
+{
+  "units": [
+    {
+      "id": "speech:180",
+      "label": "Concept",
+      "text": "What are UCS and A*? Uniform cost search and a star search; this is the second lecture on search.",
+      "sources": [
+        "L:c0005",
+        "L:c0006"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:198",
+      "label": "Concept",
+      "text": "What did last unit cover? Last unit defined why we need search, not just learning, and covered four algorithms: two exact—exhaustive search and dynamic programming, like exhaustive search plus memoization—and two approximate algorithms.",
+      "sources": [
+        "L:c0006",
+        "L:c0007",
+        "L:c0008",
+        "L:c0009",
+        "L:c0010",
+        "L:c0011"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:208",
+      "label": "Connection",
+      "text": "Why introduce search problems for reasoning? Last unit defined why we need search, not just learning.",
+      "sources": [
+        "L:c0006",
+        "L:c0007"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:212",
+      "label": "Connection",
+      "text": "How is dynamic programming related to exhaustive search? Dynamic programming can be thought of as exhaustive search plus memoization, keeping track of intermediate computations.",
+      "sources": [
+        "L:c0009",
+        "L:c0010"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:231",
+      "label": "Mechanism",
+      "text": "How do best-of-n and beam search work? Best-of-n samples a bunch of different paths and takes the best one; beam search keeps a beam of potential candidates, pruning and updating each iteration.",
+      "sources": [
+        "L:c0012",
+        "L:c0013",
+        "L:c0014"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:283",
+      "label": "Example",
+      "text": "What is this travel graph example? A tram example with a bunch of locations you can walk or take the tram to get to another location, and you want to reach your destination.",
+      "sources": [
+        "L:c0018",
+        "L:c0019"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:289",
+      "label": "Concept",
+      "text": "Which exact algorithms allow for cycles? UCS and A* are exact algorithms; we'll think about how to handle cycles.",
+      "sources": [
+        "L:c0020"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:317",
+      "label": "Connection",
+      "text": "What is uniform cost search equivalent to? Uniform cost search is equivalent to Dijkstra's algorithm for people that have heard of this before.",
+      "sources": [
+        "L:c0023"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:324",
+      "label": "Concept",
+      "text": "What is the formal definition of a search problem? A search problem has a starting state; each state has actions leading to successor states with costs; goal is finding an end state.",
+      "sources": [
+        "L:c0026",
+        "L:c0027",
+        "L:c0028",
+        "L:c0029",
+        "L:c0030",
+        "L:c0031"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:328",
+      "label": "Connection",
+      "text": "What is this for? It's a review of what we talked about last time.",
+      "sources": [
+        "L:c0025"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:333",
+      "label": "Concept",
+      "text": "What are the components of a formal search problem? A starting state; for each state, a set of actions leading to successor states with costs; objective is finding a solution, a sequence of actions minimizing total cost.",
+      "sources": [
+        "L:c0027",
+        "L:c0028",
+        "L:c0029",
+        "L:c0030",
+        "L:c0031",
+        "L:c0032",
+        "L:c0033"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:343",
+      "label": "Concept",
+      "text": "What do s_start and Actions(s) mean? For a search problem, we have a starting state, and for each state a set of actions we can take from it.",
+      "sources": [
+        "L:c0027",
+        "L:c0028"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:350",
+      "label": "Concept",
+      "text": "What do Succ(s,a) and Cost(s,a) represent? Each action leads to a successor state; we associate each action going to a particular successor state, and have a cost associated with this.",
+      "sources": [
+        "L:c0029",
+        "L:c0030",
+        "L:c0031"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:362",
+      "label": "Concept",
+      "text": "Why do we need IsEnd(s)? We care about basically finding an end state.",
+      "sources": [
+        "L:c0031"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:369",
+      "label": "Concept",
+      "text": "What counts as the solution we want to find? A solution is a sequence of actions that minimizes total cost, going from your start state to your end state or to an end state.",
+      "sources": [
+        "L:c0033",
+        "L:c0034"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:379",
+      "label": "Example",
+      "text": "What is the travel search problem example? Start state is the first state; successors: walk to state two costs one, and tram stays at two but costs two.",
+      "sources": [
+        "L:c0035",
+        "L:c0036",
+        "L:c0037",
+        "L:c0038",
+        "L:c0039"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:399",
+      "label": "Example",
+      "text": "What are the successors of the current state? From here, successors are taking walk to state two with cost one, and taking tram to stay two with cost two.",
+      "sources": [
+        "L:c0037",
+        "L:c0038",
+        "L:c0039"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:425",
+      "label": "Mechanism",
+      "text": "How does dynamic_programming solve the search problem? You can solve this with dynamic programming: traverse the graph and compute the future cost each state—the minimum cost and method to get to the end state.",
+      "sources": [
+        "L:c0041",
+        "L:c0042",
+        "L:c0043",
+        "L:c0044"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:438",
+      "label": "Mechanism",
+      "text": "What does draw_travel_graph show about the solution? Dynamic programming traverses the graph and computes future cost for each state: from a state, the minimum cost and method to get to the end state.",
+      "sources": [
+        "L:c0042",
+        "L:c0043",
+        "L:c0044"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:460",
+      "label": "Concept",
+      "text": "Why start with ucs_motivation? Starting with some motivation, first try to define two mathematical concepts in search.",
+      "sources": [
+        "L:c0046"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:463",
+      "label": "Concept",
+      "text": "What are the two key concepts in search? FutureCost: cost of the minimum cost solution from a particular state to the end. PastCost: analogously, cost of the minimum cost solution from the start state to some state.",
+      "sources": [
+        "L:c0046",
+        "L:c0047",
+        "L:c0048",
+        "L:c0049",
+        "L:c0050"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:484",
+      "label": "Example",
+      "text": "What does PastCost(s) mean in the figure? In the figure, it is like the best way you can get from the starting state to your current state.",
+      "sources": [
+        "L:c0053"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:501",
+      "label": "Concept",
+      "text": "What are the two costs of partial solutions? Past cost is the best way from the starting state to the current state; future cost is the minimum cost from this state to the end. They combine to form the full solution.",
+      "sources": [
+        "L:c0053",
+        "L:c0054",
+        "L:c0051"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:507",
+      "label": "Concept",
+      "text": "What do past cost and future cost mean in this figure? Past cost is the best way from the starting state to your current state; future cost is the minimum cost from this state to the end.",
+      "sources": [
+        "L:c0053",
+        "L:c0054"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:539",
+      "label": "Mechanism",
+      "text": "Why must FutureCost(s) be computed after each successor's FutureCost? FutureCost(s) depends on all successor states: take the minimum over actions to next state and future cost of those successors, so each successor's future cost must be computed before current state.",
+      "sources": [
+        "L:c0057",
+        "L:c0058",
+        "L:c0059",
+        "L:c0061"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:573",
+      "label": "Mechanism",
+      "text": "Why compute FutureCost from end states to start state? Dynamic programming is almost like backpropagation: start from the end, compute future cost of states towards the end first, then information propagates back up to solve the starting state.",
+      "sources": [
+        "L:c0063",
+        "L:c0064",
+        "L:c0065",
+        "L:c0066"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:607",
+      "label": "Mechanism",
+      "text": "Why does FutureCost fail if there are cycles? Because it would keep going in circles without realizing it's not making progress; future cost of S' depends on future cost of S, so cost is undefined.",
+      "sources": [
+        "L:c0070",
+        "L:c0072",
+        "L:c0073"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:653",
+      "label": "Mechanism",
+      "text": "What happens if there are cycles, like undirected edges? If S prime and S had a cycle, future cost of S prime depends on future cost of S, keeps going, so cost is undefined. Undirected edges let you go A to B and B to A.",
+      "sources": [
+        "L:c0072",
+        "L:c0073",
+        "L:c0076"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:688",
+      "label": "Mechanism",
+      "text": "How do we decide the order to process states? It's unclear; there is no natural topological ordering because the graph has cycles, so A,B,C,D or A,C,D are possible.",
+      "sources": [
+        "L:c0077",
+        "L:c0078",
+        "L:c0079"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:740",
+      "label": "Concept",
+      "text": "What does this assumption mean for the search? The key idea is to operate under the assumption that all costs associated with edges are non-negative.",
+      "sources": [
+        "L:c0085",
+        "L:c0086",
+        "L:c0087"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:759",
+      "label": "Contrast",
+      "text": "How is this different from dynamic programming? Instead of computing future costs, compute past cost for each state: the minimum cost path so far to reach each state, rather than the minimum cost path from that state to the end.",
+      "sources": [
+        "L:c0089",
+        "L:c0090",
+        "L:c0091",
+        "L:c0092"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:776",
+      "label": "Concept",
+      "text": "What does past cost mean here? The minimum cost path to reach each state, kept track of rather than the minimum cost path from that state to the end (future cost).",
+      "sources": [
+        "L:c0091",
+        "L:c0092"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:787",
+      "label": "Mechanism",
+      "text": "Why process states by increasing past cost instead of topological order? There is no natural topological ordering with cycles.",
+      "sources": [
+        "L:c0093"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:813",
+      "label": "Mechanism",
+      "text": "How does the high-level strategy compute and expand past costs? Compute the past cost for each state by bucketing seen or not seen states into three separate buckets. Explored states already have minimum cost path; expand from explored into frontier using search algorithm.",
+      "sources": [
+        "L:c0096",
+        "L:c0097",
+        "L:c0098",
+        "L:c0099",
+        "L:c0100"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:824",
+      "label": "Mechanism",
+      "text": "How does UCS strategy bucket states? To compute past cost for each state, bucket states seen or not seen into three sets. Explored have minimum cost path; expand from explored into frontier using search algorithm.",
+      "sources": [
+        "L:c0096",
+        "L:c0097",
+        "L:c0098",
+        "L:c0100",
+        "L:c0101"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:860",
+      "label": "Concept",
+      "text": "What is the frontier in the search algorithm? We expand from explored states into the frontier using our search algorithm; these are seen states connected to explored states, but we're still figuring out the minimum cost path to them.",
+      "sources": [
+        "L:c0100",
+        "L:c0101",
+        "L:c0102"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:874",
+      "label": "Connection",
+      "text": "How do unexplored states relate to expanding the frontier? The intuition is that we can keep expanding and keep expanding our frontier.",
+      "sources": [
+        "L:c0104"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:891",
+      "label": "Example",
+      "text": "What concrete example is used here? Go back to the diamond search problem; looking at the graph, it's pretty obvious you want to go from A to B to C to D.",
+      "sources": [
+        "L:c0108",
+        "L:c0109"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:905",
+      "label": "Example",
+      "text": "What is the simple search problem being considered? It is the diamond search problem: start A, goal D; A-B-C-D edges cost 1, other two edges cost 100.",
+      "sources": [
+        "L:c0108",
+        "L:c0109",
+        "L:c0110",
+        "L:c0111"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:912",
+      "label": "Example",
+      "text": "Why use DiamondSearchProblem here? It's easier to understand with a more concrete example; we'll go back to this sort of diamond search problem.",
+      "sources": [
+        "L:c0108"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:920",
+      "label": "Example",
+      "text": "What does drawing the diamond graph show? It's a concrete diamond search problem; looking at the graph, you want to go from A to B to C to D. These are cost one edges and the other two are cost 100.",
+      "sources": [
+        "L:c0108",
+        "L:c0109",
+        "L:c0110"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:931",
+      "label": "Mechanism",
+      "text": "How does UCS run on this example? Start from A, goal D; first define the frontier, which contains seen states whose best path is still unknown, as a priority queue to find the minimum.",
+      "sources": [
+        "L:c0111",
+        "L:c0113",
+        "L:c0114",
+        "L:c0115"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:943",
+      "label": "Mechanism",
+      "text": "How does uniform_cost_search use the frontier to find the solution? It defines a frontier of seen states; as a priority queue, its priority is the minimum cost path found so far, and it tracks how you got there.",
+      "sources": [
+        "L:c0113",
+        "L:c0114",
+        "L:c0115",
+        "L:c0116",
+        "L:c0117",
+        "L:c0118"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:952",
+      "label": "Mechanism",
+      "text": "Why is the frontier defined as a priority queue? It contains states we've seen but are still figuring out the best way to reach; priority queue lets us easily find the minimum, representing minimum cost path found so far.",
+      "sources": [
+        "L:c0114",
+        "L:c0115",
+        "L:c0116",
+        "L:c0117"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:976",
+      "label": "Mechanism",
+      "text": "Why do we need backpointers for each state? To keep track of how we got there: for each state, where we came from, so at the end you get the whole path from start to end, not just total cost.",
+      "sources": [
+        "L:c0118",
+        "L:c0120",
+        "L:c0121",
+        "L:c0122"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1007",
+      "label": "Concept",
+      "text": "Why initialize num_explored to zero? So far we've explored zero states, so initialize num explored to zero.",
+      "sources": [
+        "L:c0123",
+        "L:c0124"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1247",
+      "label": "Example",
+      "text": "What happens if the state is not an end state? This is not an end state, so we have to continue. Now what can we do from B.",
+      "sources": [
+        "L:c0160",
+        "L:c0161"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1257",
+      "label": "Example",
+      "text": "What happens for each successor of the state? From B, successors are A, C and D; you wouldn't go back to A because it's already explored and path cost only increases, so don't update anything.",
+      "sources": [
+        "L:c0162",
+        "L:c0163",
+        "L:c0164"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1273",
+      "label": "Mechanism",
+      "text": "Why update frontier with past_cost + successor.cost? We found a better way to get there; cost from A to B plus B to C is two, so C was updated from 100 to 2 because of this new path.",
+      "sources": [
+        "L:c0165",
+        "L:c0166",
+        "L:c0167",
+        "L:c0168"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1372",
+      "label": "Mechanism",
+      "text": "Why update the backpointer for successor.state? A better path to D was found, so update the backpointer to say we should go from C to D; previously best cost to D was 101 via A to B to D.",
+      "sources": [
+        "L:c0185",
+        "L:c0187"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1444",
+      "label": "Mechanism",
+      "text": "How does this line help reconstruct the path backwards? Walk through the back pointers, starting from D: D’s back pointer points to C, then C’s says you came from B, building backwards.",
+      "sources": [
+        "L:c0194",
+        "L:c0195",
+        "L:c0196"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1463",
+      "label": "Mechanism",
+      "text": "Why prepend the step to steps? You build this backwards; once at C, the back pointer says you came from B, so add B to steps and trace back the optimal path from an end state.",
+      "sources": [
+        "L:c0196",
+        "L:c0197"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1483",
+      "label": "Mechanism",
+      "text": "How does following backpointer.prev_state trace back the optimal path? The back pointer tells where you came from; add that state to steps, building backwards, to trace back the optimal path from an end state.",
+      "sources": [
+        "L:c0196",
+        "L:c0197"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1490",
+      "label": "Concept",
+      "text": "What do steps and num_explored represent? steps trace back the optimal path from an end state; num_explored tells how many states you explored to find the solution.",
+      "sources": [
+        "L:c0197",
+        "L:c0199"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1538",
+      "label": "Concept",
+      "text": "What is this GridSearchProblem and what does it involve? It's a simple grid search problem with a start state, end state, and walls; you can't go directly and must go around, following the same procedure.",
+      "sources": [
+        "L:c0205",
+        "L:c0206",
+        "L:c0207",
+        "L:c0208",
+        "L:c0209"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1555",
+      "label": "Mechanism",
+      "text": "How do walls constrain movement in this grid search? You have walls on your grid, so you can't go from this state to this state; you have to go around. State is zero zero, and each action is constrained.",
+      "sources": [
+        "L:c0206",
+        "L:c0207",
+        "L:c0208",
+        "L:c0211",
+        "L:c0212"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1561",
+      "label": "Concept",
+      "text": "What do the # symbols represent in the grid? They are walls on your graph or grid, so you can't go from this state to this state; you have to go around.",
+      "sources": [
+        "L:c0207",
+        "L:c0208"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1569",
+      "label": "Concept",
+      "text": "What is the start state in the grid? Your state, you can define this as like zero zero in your grid.",
+      "sources": [
+        "L:c0211"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1581",
+      "label": "Example",
+      "text": "What does problem.successors(state) return? Where you can go: you can only go to the right; each action is kind of like constrained in this one.",
+      "sources": [
+        "L:c0212"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1598",
+      "label": "Mechanism",
+      "text": "How does UCS find the path in this example? Start from start state, go to next, update minimum cost path so far to that state, keep traversing states, adding to frontier, updating costs, find path from starting state to end state; explored 17 states.",
+      "sources": [
+        "L:c0214",
+        "L:c0215",
+        "L:c0216",
+        "L:c0217",
+        "L:c0218",
+        "L:c0219",
+        "L:c0220"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1663",
+      "label": "Example",
+      "text": "What does this larger grid example show? A grid search problem visualizing how UCS runs: start at bottom, goal upper right, yellow is the frontier, and UCS uniformly expands out from start without knowledge of goal.",
+      "sources": [
+        "L:c0222",
+        "L:c0223",
+        "L:c0224",
+        "L:c0225",
+        "L:c0226"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1685",
+      "label": "Example",
+      "text": "What does the video show about UCS? UCS starts at the bottom start state; yellow is the frontier; goal is upper right. It uniformly expands from start without goal knowledge, eventually exploring the whole search space.",
+      "sources": [
+        "L:c0223",
+        "L:c0224",
+        "L:c0225",
+        "L:c0226",
+        "L:c0230"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1715",
+      "label": "Concept",
+      "text": "What does ucs_correctness() prove about UCS? It proves UCS is guaranteed to actually find the minimum cost solution.",
+      "sources": [
+        "L:c0234"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1725",
+      "label": "Concept",
+      "text": "What does this function prove? It proves UCS is guaranteed to find the minimum cost solution, the best path from start to end state.",
+      "sources": [
+        "L:c0234",
+        "L:c0235"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1757",
+      "label": "Concept",
+      "text": "What are the priorities UCS updates? The priority is like the minimum cost path to each state we've found so far.",
+      "sources": [
+        "L:c0236",
+        "L:c0237"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1775",
+      "label": "Connection",
+      "text": "How do explored and frontier relate to past cost? Explored set states have guaranteed minimum cost path, so we've already had the past cost; frontier states have been seen but not necessarily found minimum cost path.",
+      "sources": [
+        "L:c0240",
+        "L:c0241",
+        "L:c0242"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1884",
+      "label": "Concept",
+      "text": "Why must all costs be non-negative? For this theorem to hold true for UCS to be correct, we require all costs are non-negative; we'll operate under that assumption.",
+      "sources": [
+        "L:c0262",
+        "L:c0263"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1931",
+      "label": "Concept",
+      "text": "What do we want to show when UCS moves s to explored? When popping a state from the queue and moving it from frontier to explored set, we want to show priority of S equals past cost of S.",
+      "sources": [
+        "L:c0265",
+        "L:c0266",
+        "L:c0267"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:1995",
+      "label": "Concept",
+      "text": "What does proving by induction involve? In induction proofs, we'll have a base case.",
+      "sources": [
+        "L:c0274"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2004",
+      "label": "Concept",
+      "text": "Why is the start's priority and past cost zero? The base case says the theorem holds for the starting state: its priority equals its past cost, which equals zero, by definition.",
+      "sources": [
+        "L:c0276",
+        "L:c0277",
+        "L:c0278"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2022",
+      "label": "Mechanism",
+      "text": "Why assume priority equals PastCost for all explored states? In induction, we assume the theorem holds true for the current explored set; we want to show it in the inductive case.",
+      "sources": [
+        "L:c0279",
+        "L:c0280",
+        "L:c0281"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2071",
+      "label": "Concept",
+      "text": "What does removing s from the frontier mean? s moves from the frontier to the explored set; the blue path is the minimum cost path so far that we know of to s.",
+      "sources": [
+        "L:c0286",
+        "L:c0287"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2101",
+      "label": "Mechanism",
+      "text": "Why does the red path cross from explored t to frontier u? Starting from the explored set and crossing into the frontier, there must be an edge from inside explored to outside; call its states t and u.",
+      "sources": [
+        "L:c0292",
+        "L:c0293",
+        "L:c0294",
+        "L:c0295"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2286",
+      "label": "Mechanism",
+      "text": "Why does priority(s) equal cost(blue)? Priority of s equals the past cost of s because all alternative paths to s were considered and the minimum was already found.",
+      "sources": [
+        "L:c0318",
+        "L:c0319"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2308",
+      "label": "Mechanism",
+      "text": "How does uniform cost search work? It computes past costs from each state in non-decreasing order, using a Q to find the state with the lowest priority; with non-negative costs it guarantees the minimum cost solution and handles cycles.",
+      "sources": [
+        "L:c0323",
+        "L:c0324",
+        "L:c0325",
+        "L:c0326"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2327",
+      "label": "Mechanism",
+      "text": "How does UCS compute past costs in non-decreasing order? The goal is to compute past costs from each state; a queue efficiently finds the state with the lowest priority.",
+      "sources": [
+        "L:c0323",
+        "L:c0324"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2357",
+      "label": "Contrast",
+      "text": "How is A* different from UCS? It is essentially UCS, but incorporates information about the goal state, so we avoid uniformly expanding from the initial state and wasting time going left.",
+      "sources": [
+        "L:c0329",
+        "L:c0330",
+        "L:c0332",
+        "L:c0333"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2370",
+      "label": "Mechanism",
+      "text": "Why does UCS waste time expanding uniformly? UCS uniformly expands from initial state; no goal-state information is incorporated, so it may waste time going left, clearly suboptimal.",
+      "sources": [
+        "L:c0330",
+        "L:c0331",
+        "L:c0332",
+        "L:c0333",
+        "L:c0334"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2406",
+      "label": "Example",
+      "text": "What does the A* pathfinding video demonstrate? A* is much more targeted towards the goal state, making immediate progress; when blocked by a wall it backtracks, but attempts stay towards the end state.",
+      "sources": [
+        "L:c0337",
+        "L:c0338",
+        "L:c0339",
+        "L:c0340"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2433",
+      "label": "Mechanism",
+      "text": "Why consider cost from a state to an end state? To make immediate progress toward the end state and not waste time exploring paths completely in the opposite direction.",
+      "sources": [
+        "L:c0338",
+        "L:c0340",
+        "L:c0341"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2456",
+      "label": "Mechanism",
+      "text": "Why explore in order of PastCost(s) + FutureCost(s)? We're not really wasting time exploring paths that are completely in the opposite direction.",
+      "sources": [
+        "L:c0341"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2585",
+      "label": "Mechanism",
+      "text": "Why add h(s) to PastCost(s) for A* exploration? A* instead of exploring just in order of past cost of s, explores in order of past cost plus this heuristic.",
+      "sources": [
+        "L:c0364",
+        "L:c0365"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2602",
+      "label": "Connection",
+      "text": "How does A* relate to UCS? A* is actually just UCS.",
+      "sources": [
+        "L:c0366"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2612",
+      "label": "Mechanism",
+      "text": "How is the modified cost computed? The modified cost equals the original cost plus the difference between the heuristic at the successor state and the heuristic at the current state.",
+      "sources": [
+        "L:c0368",
+        "L:c0369",
+        "L:c0370"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2623",
+      "label": "Mechanism",
+      "text": "How does the penalty change the action cost? If the heuristic increases for the successor state, cost is higher than original; if you make progress, the term is negative, making cost cheaper, biasing search toward the end state.",
+      "sources": [
+        "L:c0377",
+        "L:c0378",
+        "L:c0380",
+        "L:c0381",
+        "L:c0382"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2683",
+      "label": "Example",
+      "text": "What is the simple example? A line search problem: start on a number line and go from 0 to 2.",
+      "sources": [
+        "L:c0383",
+        "L:c0384",
+        "L:c0385"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2692",
+      "label": "Example",
+      "text": "What is the line search problem in this example? It starts on a number line, wants to go from 0 to 2; cost is one to go from 0 to 1 or 0 to -1.",
+      "sources": [
+        "L:c0383",
+        "L:c0384",
+        "L:c0385",
+        "L:c0386"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2714",
+      "label": "Example",
+      "text": "What does this line search problem diagram represent? It is a number line: start at 0, want to go to 2. The cost is one to go from 0 to 1 or 0 to -1.",
+      "sources": [
+        "L:c0384",
+        "L:c0385",
+        "L:c0386"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2829",
+      "label": "Mechanism",
+      "text": "Why do we need to define a heuristic for A*? To run A*, we need to define a heuristic; since we want to get to two, we can define a really simple heuristic for this example.",
+      "sources": [
+        "L:c0404",
+        "L:c0405"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2839",
+      "label": "Mechanism",
+      "text": "Why is h(s)=2-s larger farther from s=2? It measures how far we are from two; at the end it is zero, and for negative states the estimated future cost is high, biasing us to go right.",
+      "sources": [
+        "L:c0406",
+        "L:c0407",
+        "L:c0410",
+        "L:c0411"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2843",
+      "label": "Mechanism",
+      "text": "Why does this heuristic bias us toward the right? It estimates future cost from a state; at the end h is zero, and for negative numbers it is very high, so it biases us to go towards the right.",
+      "sources": [
+        "L:c0407",
+        "L:c0410",
+        "L:c0411"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2860",
+      "label": "Concept",
+      "text": "What does line_heuristic estimate for a state? The estimated future cost from being at that state; for negative numbers it is very high, biasing us to go towards the right.",
+      "sources": [
+        "L:c0410",
+        "L:c0411"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2875",
+      "label": "Mechanism",
+      "text": "How are the edge costs modified? The costs are modified by the original cost plus the difference in the heuristic between the successor state and your current state, penalizing going away from the end state.",
+      "sources": [
+        "L:c0414",
+        "L:c0415",
+        "L:c0417"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2882",
+      "label": "Concept",
+      "text": "What is the same in the modified search problem? The start state, actions, successor states; the whole graph is the same except for the modified costs on the edges.",
+      "sources": [
+        "L:c0413"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2888",
+      "label": "Mechanism",
+      "text": "How are the edge costs modified? The costs are modified by the original cost plus the difference in the heuristic between the successor state and your current state, penalizing if you're going away from the end state.",
+      "sources": [
+        "L:c0414",
+        "L:c0415",
+        "L:c0417",
+        "L:c0418"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2899",
+      "label": "Mechanism",
+      "text": "How does the modified edge cost penalize going away from an end state? It penalizes if you're going away from your end state, especially if your heuristic is good; here it penalizes going to negative numbers.",
+      "sources": [
+        "L:c0417",
+        "L:c0418",
+        "L:c0419"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2921",
+      "label": "Mechanism",
+      "text": "How does ModifiedSearchProblem modify the search problem? It modifies the search problem by stepping through all states and successors and updating cost: successor cost plus a difference in the heuristics.",
+      "sources": [
+        "L:c0421",
+        "L:c0422",
+        "L:c0423"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2933",
+      "label": "Mechanism",
+      "text": "How does modified_problem.successors(0) update successor costs? It steps through all successors of this state and updates the cost: successor cost plus a difference in the heuristics, for each one.",
+      "sources": [
+        "L:c0422",
+        "L:c0423",
+        "L:c0425"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2940",
+      "label": "Mechanism",
+      "text": "How does successors update each successor's cost? Step through all states and all successors of this state and update the cost: successor cost plus a difference in the heuristics, for each one.",
+      "sources": [
+        "L:c0422",
+        "L:c0423",
+        "L:c0425"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2950",
+      "label": "Mechanism",
+      "text": "Why add heuristic difference to successor cost? Step through successors and update the cost: successor cost plus a difference in the heuristics; this heuristic makes us favor going to the right.",
+      "sources": [
+        "L:c0422",
+        "L:c0423",
+        "L:c0426"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:2964",
+      "label": "Example",
+      "text": "Why does the heuristic favor going to the right? With each move costing one, comparing heuristic differences shows going right has modified cost zero; going toward negative numbers has cost negative two.",
+      "sources": [
+        "L:c0430",
+        "L:c0431",
+        "L:c0432",
+        "L:c0433"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3010",
+      "label": "Mechanism",
+      "text": "How does A* use this heuristic? A* search is just taking the modified search problem and running UCS on it; costs are two, so it never goes left and always goes right, finding path 0 to 1 to 2.",
+      "sources": [
+        "L:c0436",
+        "L:c0439",
+        "L:c0442"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3074",
+      "label": "Mechanism",
+      "text": "Why is the path cost calculation different after running UCS on modified_problem? Because UCS ran on the modified problem, using all modified costs on the edges, so the actual calculation for the cost of each path is different.",
+      "sources": [
+        "L:c0444",
+        "L:c0445",
+        "L:c0446"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3094",
+      "label": "Mechanism",
+      "text": "Why iterate over modified_solution.steps? To walk through the solution and recompute the original cost from the modified cost.",
+      "sources": [
+        "L:c0449"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3098",
+      "label": "Mechanism",
+      "text": "How do we recompute original_cost from modified_cost? Reverse the equation: walk through the solution and recompute the original cost from the modified cost, since you already know the heuristic value.",
+      "sources": [
+        "L:c0447",
+        "L:c0448",
+        "L:c0449"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3335",
+      "label": "Mechanism",
+      "text": "Why can't UCS handle this negative modified edge cost? The heuristic for being in C is super high, making the modified edge cost from D to C super negative; UCS can't support negative edge weights.",
+      "sources": [
+        "L:c0488",
+        "L:c0489",
+        "L:c0491"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3372",
+      "label": "Concept",
+      "text": "What two properties must a heuristic satisfy to be consistent? Consistency says two properties: heuristic evaluated at end state is zero, and modified costs everywhere are non-negative; this guarantees correctness.",
+      "sources": [
+        "L:c0496",
+        "L:c0497",
+        "L:c0499",
+        "L:c0494"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3397",
+      "label": "Concept",
+      "text": "Why must the heuristic at the end state be zero? Your future cost, if you're already at your end state, should be zero; it's usually just trivially true.",
+      "sources": [
+        "L:c0497",
+        "L:c0498",
+        "L:c0499"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3403",
+      "label": "Concept",
+      "text": "What does this inequality define about modified costs? This is the definition of how we're modifying our costs; modified costs everywhere also have to be non-negative.",
+      "sources": [
+        "L:c0499",
+        "L:c0500"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3420",
+      "label": "Concept",
+      "text": "Why can this be depicted as a triangle inequality? h(S), the heuristic estimated future cost from S to the end, must be less than or equal to the cost of going to a different state, then the heuristic from that state to the end.",
+      "sources": [
+        "L:c0501",
+        "L:c0502",
+        "L:c0503",
+        "L:c0504",
+        "L:c0505"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3423",
+      "label": "Concept",
+      "text": "What does this triangle inequality mean for the heuristic? The heuristic must satisfy the triangle inequality: h(s) is less than or equal to the cost to s' plus the heuristic from s' to the end; it should be like a valid distance.",
+      "sources": [
+        "L:c0502",
+        "L:c0503",
+        "L:c0504",
+        "L:c0505",
+        "L:c0508"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3654",
+      "label": "Concept",
+      "text": "What does it mean for A* to be correct? It means we are finding the minimum cost solution.",
+      "sources": [
+        "L:c0544"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3677",
+      "label": "Mechanism",
+      "text": "Why do the modified edge costs telescope to the original path cost? Compute each modified edge cost as original cost plus h(next) minus h(current); along the path, h terms cancel telescopically, leaving just the sum of original costs.",
+      "sources": [
+        "L:c0545",
+        "L:c0546",
+        "L:c0547",
+        "L:c0548",
+        "L:c0549",
+        "L:c0550",
+        "L:c0551"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3702",
+      "label": "Mechanism",
+      "text": "How do the h terms form a telescoping sum? As you keep going, h(1) cancels with h(1), h(2) cancels out, and you're left with just the sum of your original costs.",
+      "sources": [
+        "L:c0549",
+        "L:c0550",
+        "L:c0551"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3739",
+      "label": "Mechanism",
+      "text": "Why does h(start) not depend on the solution? Every path from start to end state is shifted down by the heuristic evaluated at your start state, so it is constant across paths.",
+      "sources": [
+        "L:c0553",
+        "L:c0554"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3796",
+      "label": "Mechanism",
+      "text": "Why is A* faster than UCS? A* does not explore uniformly; it does a more targeted search, exploring all states satisfying path cost of s <= past cost of end state minus heuristic.",
+      "sources": [
+        "L:c0572",
+        "L:c0573",
+        "L:c0574"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3840",
+      "label": "Mechanism",
+      "text": "Why does A* explore fewer states than UCS? A* explores all states satisfying path cost of s <= past cost of end state minus heuristic, so search is more targeted instead of exploring uniformly.",
+      "sources": [
+        "L:c0572",
+        "L:c0573",
+        "L:c0574"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3858",
+      "label": "Concept",
+      "text": "What does this inequality say A* explores? A* explores all states satisfying this equation: the path cost of s is less than or equal to the past cost of the end state minus the heuristic.",
+      "sources": [
+        "L:c0573",
+        "L:c0574"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3867",
+      "label": "Mechanism",
+      "text": "Why does a larger h(s) mean fewer states explored? If the heuristic is large, you can prune more and explore fewer states; if it is not good, you can't prune as many and explore more. A perfect heuristic directly traverses the minimum cost path.",
+      "sources": [
+        "L:c0575",
+        "L:c0576",
+        "L:c0579"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3897",
+      "label": "Mechanism",
+      "text": "Why does a perfect heuristic make A* follow only the minimum cost path? If your heuristic is perfect at estimating the future cost, then you're just directly traversing the minimum cost path.",
+      "sources": [
+        "L:c0579"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3904",
+      "label": "Concept",
+      "text": "What does 'somewhere in between' mean for h(s)? You're somewhere usually in between, so you're getting some efficiency gain hopefully by defining a good heuristic.",
+      "sources": [
+        "L:c0580"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3935",
+      "label": "Mechanism",
+      "text": "How do we choose a good heuristic h? Use relaxation: a principled way to get a good heuristic is thinking about ways to make the problem easier; examples show what a relaxed problem means.",
+      "sources": [
+        "L:c0584",
+        "L:c0586",
+        "L:c0588"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3947",
+      "label": "Mechanism",
+      "text": "How does relaxation help choose a heuristic? Define a relaxed problem of the original that is easier to solve by getting rid of some constraints, then compute the future cost of this relaxed problem.",
+      "sources": [
+        "L:c0589",
+        "L:c0590",
+        "L:c0591"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3951",
+      "label": "Mechanism",
+      "text": "How does relaxing the problem make the heuristic easier to compute? Define a relaxed problem of the original that's easier to solve by getting rid of some constraints we care about, then compute the future cost of this relaxed problem.",
+      "sources": [
+        "L:c0589",
+        "L:c0590",
+        "L:c0591"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3958",
+      "label": "Mechanism",
+      "text": "What is the winning recipe for the relaxed problem? Define a relaxed problem of the original that is easier to solve by getting rid of constraints, then compute its future cost with any algorithm.",
+      "sources": [
+        "L:c0589",
+        "L:c0590",
+        "L:c0591",
+        "L:c0592"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:3964",
+      "label": "Mechanism",
+      "text": "Why define a relaxed problem? To make the original problem easier to solve by getting rid of some constraints we care about.",
+      "sources": [
+        "L:c0589",
+        "L:c0590"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4004",
+      "label": "Mechanism",
+      "text": "Is FutureCost_relaxed automatically a consistent heuristic? Yes. Defining the heuristic this way leads to a consistent heuristic. It is much easier to compute than the future cost in the original problem.",
+      "sources": [
+        "L:c0593",
+        "L:c0596",
+        "L:c0597",
+        "L:c0598",
+        "L:c0599"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4035",
+      "label": "Mechanism",
+      "text": "How does removing walls give a closed form solution? In a relaxed problem, remove all walls; then directly compute how many steps from start state to end state.",
+      "sources": [
+        "L:c0603",
+        "L:c0604",
+        "L:c0605"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4056",
+      "label": "Mechanism",
+      "text": "How does removing walls give a closed-form solution? In a relaxed problem, remove all walls, then directly compute steps from start to end; this approximates cost, defined by Manhattan distance.",
+      "sources": [
+        "L:c0603",
+        "L:c0605",
+        "L:c0606",
+        "L:c0607"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4063",
+      "label": "Mechanism",
+      "text": "Why remove all the walls in the relaxed problem? Removing all walls gives a closed form solution: directly compute steps from start to end. It approximates the cost to reach the end, defined by Manhattan distance.",
+      "sources": [
+        "L:c0603",
+        "L:c0604",
+        "L:c0605",
+        "L:c0606",
+        "L:c0607"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4069",
+      "label": "Mechanism",
+      "text": "What is the relaxed problem and how is its cost computed? Remove all walls, giving a closed form solution; directly compute steps from start to end, defined by Manhattan distance, as an approximation of the cost.",
+      "sources": [
+        "L:c0603",
+        "L:c0604",
+        "L:c0605",
+        "L:c0606",
+        "L:c0607"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4092",
+      "label": "Concept",
+      "text": "What is the closed form for future cost? It is the Manhattan distance: (0,0) costs eight, (2,4) costs two. It ignores walls, so the heuristic isn't perfect but favors paths closer to the end.",
+      "sources": [
+        "L:c0607",
+        "L:c0610",
+        "L:c0611",
+        "L:c0613",
+        "L:c0614",
+        "L:c0615"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4097",
+      "label": "Example",
+      "text": "What is the cost for state (0, 0)? The cost at (0,0) is eight because you need to move like eight steps without any walls.",
+      "sources": [
+        "L:c0610"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4108",
+      "label": "Example",
+      "text": "What does future_cost_relaxed measure? The cost at zero zero is eight because you need to move like eight steps to get to eat again without any walls.",
+      "sources": [
+        "L:c0610"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4114",
+      "label": "Mechanism",
+      "text": "Why does (2,4) seem close but the heuristic is imperfect? At (2,4), cost is two; it looks really close, but it's off because there's a wall, so you need to go around and heuristic won't be perfect.",
+      "sources": [
+        "L:c0611",
+        "L:c0612",
+        "L:c0613",
+        "L:c0614"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4121",
+      "label": "Mechanism",
+      "text": "Why is the heuristic imperfect for this state? Because there's a wall here, so you actually need to go around; your heuristic won't be perfect.",
+      "sources": [
+        "L:c0613",
+        "L:c0614"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4125",
+      "label": "Mechanism",
+      "text": "How does favoring states closer to E work? The heuristic allows you to favor exploring paths that are closer to your end state.",
+      "sources": [
+        "L:c0615"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4176",
+      "label": "Mechanism",
+      "text": "How does future_cost_relaxed affect A* search? It assigns zero costs along some path, so the algorithm prefers going right, but you can't go that way; modified costs are higher, plus two instead of plus one, though it eventually reaches the end.",
+      "sources": [
+        "L:c0622",
+        "L:c0623",
+        "L:c0624",
+        "L:c0625",
+        "L:c0627",
+        "L:c0628"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4191",
+      "label": "Mechanism",
+      "text": "Why does A* not provide a benefit in this case? Because it's basically just one path to get there, so we don't really get any benefit from A*.",
+      "sources": [
+        "L:c0629"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4213",
+      "label": "Mechanism",
+      "text": "How can we search fewer states in the travel problem? Consider getting rid of the tickets as a state; the graph scales by locations times tickets, so removing tickets relaxes it.",
+      "sources": [
+        "L:c0632",
+        "L:c0634",
+        "L:c0635"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4276",
+      "label": "Mechanism",
+      "text": "Why is the relaxed problem easier and faster to solve? We can take the tram as many times as we want, and solve this easier problem faster because there's only ten states.",
+      "sources": [
+        "L:c0639"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4279",
+      "label": "Mechanism",
+      "text": "How do we compute future costs for the heuristic? Solve the relaxed problem using dynamic programming, going through all states; the heuristic at each state is the future cost of that solved relaxed problem.",
+      "sources": [
+        "L:c0641",
+        "L:c0642",
+        "L:c0643",
+        "L:c0645"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4296",
+      "label": "Mechanism",
+      "text": "How is the heuristic value for a state computed? The heuristic at each state is the future cost of the relaxed problem that we've already solved.",
+      "sources": [
+        "L:c0644",
+        "L:c0645"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4301",
+      "label": "Mechanism",
+      "text": "What does heuristic(TravelState(loc=4, tickets=3)) compute? The heuristic at location four and tickets three is the future cost of the relaxed problem already solved. It evaluates same for three, two, or one ticket because tickets were removed in the relaxed problem.",
+      "sources": [
+        "L:c0645",
+        "L:c0649",
+        "L:c0650"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4331",
+      "label": "Mechanism",
+      "text": "Why does the relaxed state ignore tickets and use only loc? The heuristic evaluates to the same value for all ticket counts, because we got rid of the tickets when solving the relaxed problem.",
+      "sources": [
+        "L:c0649",
+        "L:c0650"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4334",
+      "label": "Mechanism",
+      "text": "Why does the relaxed cost depend only on location? The heuristic evaluates to the same value for all of them because we got rid of the tickets when solving the relaxed problem.",
+      "sources": [
+        "L:c0649",
+        "L:c0650"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4344",
+      "label": "Contrast",
+      "text": "How do UCS and A* compare in states explored? UCS explores 23 states. A* with the heuristic explores 8 states, but including solving the relaxed problem's 10 states, A* totals 18, slightly less than UCS.",
+      "sources": [
+        "L:c0652",
+        "L:c0653",
+        "L:c0654",
+        "L:c0655",
+        "L:c0656"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4349",
+      "label": "Example",
+      "text": "How many states does UCS explore on this? If you run UCS on this, we'll explore 23 states.",
+      "sources": [
+        "L:c0652"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4356",
+      "label": "Mechanism",
+      "text": "Why include the cost of solving the relaxed problem? A* with the heuristic explores eight states, but solving the relaxed problem explored ten; total A* would explore 18 states.",
+      "sources": [
+        "L:c0654",
+        "L:c0655",
+        "L:c0656"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4376",
+      "label": "Mechanism",
+      "text": "Why add num_explored_relaxed to num_explored? We also need to include the cost of solving the relaxed problem; we needed to explore ten states in the relaxed problem, so A* in total would explore 18 states, slightly less than UCS.",
+      "sources": [
+        "L:c0655",
+        "L:c0656"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4411",
+      "label": "Mechanism",
+      "text": "How do we handle cycles if dynamic programming cannot? Reverse the problem: invert the graph, so A to B becomes B to A. Task costs in the reverse relaxed problem equal future costs in the original. Then run UCS instead of dynamic programming.",
+      "sources": [
+        "L:c0659",
+        "L:c0660",
+        "L:c0661",
+        "L:c0662",
+        "L:c0663",
+        "L:c0664"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4439",
+      "label": "Contrast",
+      "text": "Why run UCS instead of dynamic programming? You can run UCS instead of dynamic programming if you have cycles.",
+      "sources": [
+        "L:c0664"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4456",
+      "label": "Mechanism",
+      "text": "Why are relaxed problems faster to solve? Getting rid of constraints or decreasing the number of states turns it into a much easier problem, ideally much faster to solve than the original.",
+      "sources": [
+        "L:c0665",
+        "L:c0666"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4463",
+      "label": "Mechanism",
+      "text": "How does relaxing the eight puzzle create independent subproblems? In a relaxed problem, if all tiles can just overlap, it breaks down into eight independent subproblems with a closed form solution, estimating how far from the goal state.",
+      "sources": [
+        "L:c0671",
+        "L:c0672",
+        "L:c0673"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4470",
+      "label": "Mechanism",
+      "text": "How does the 8-puzzle become eight independent subproblems? In a relaxed problem, allow all tiles to overlap; this breaks it into eight independent subproblems with a closed form solution, estimating distance to goal without the no-overlap constraint.",
+      "sources": [
+        "L:c0671",
+        "L:c0672",
+        "L:c0674"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4476",
+      "label": "Example",
+      "text": "What is the goal in the 8-puzzle? Turn any start state into the ordered 12345678.",
+      "sources": [
+        "L:c0669"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4484",
+      "label": "Mechanism",
+      "text": "Why can't tiles overlap in the original problem? In the original problem, you kind of have to move them like one at a time.",
+      "sources": [
+        "L:c0670"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4489",
+      "label": "Concept",
+      "text": "What does it mean that tiles can overlap in the relaxed problem? In a relaxed problem, consider all tiles can just overlap; without the constraint that tiles can't overlap, you can directly compute.",
+      "sources": [
+        "L:c0671",
+        "L:c0674"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4505",
+      "label": "Mechanism",
+      "text": "How is this heuristic_value calculated? Estimate how far this is from goal state without the constraint that tiles can't overlap: directly compute each tile's distance, like eight three away, one one away, two two away, and add up.",
+      "sources": [
+        "L:c0673",
+        "L:c0674",
+        "L:c0675",
+        "L:c0676",
+        "L:c0677"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4517",
+      "label": "Mechanism",
+      "text": "What is the unifying principle? Relaxation allows you to define a consistent heuristic; it is the unifying principle by removing constraints.",
+      "sources": [
+        "L:c0680",
+        "L:c0681"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4555",
+      "label": "Mechanism",
+      "text": "How does removing constraints reduce action costs from infinity? Before, going through a wall would be infinity because you're not allowed; now you're able to do that, reducing the cost in the problem.",
+      "sources": [
+        "L:c0682",
+        "L:c0683"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4572",
+      "label": "Mechanism",
+      "text": "How does a relaxation modify a search problem? Everything—start state, actions, graph, end state—is the same, but you've reduced the costs; every relaxed edge cost is less than or equal to the original cost.",
+      "sources": [
+        "L:c0684",
+        "L:c0685",
+        "L:c0686"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4581",
+      "label": "Concept",
+      "text": "What stays the same in a relaxation? The start state, actions, graph, and end state are the same, but you've reduced the costs.",
+      "sources": [
+        "L:c0684",
+        "L:c0685"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4589",
+      "label": "Concept",
+      "text": "What does this inequality mean? Your cost of your relaxed problem is always, for every edge, less than or equal to the original cost.",
+      "sources": [
+        "L:c0686"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4599",
+      "label": "Concept",
+      "text": "What does this theorem let us do? It gives a systematic way to define a heuristic that will work for A*, without worrying whether a randomly defined heuristic is consistent.",
+      "sources": [
+        "L:c0689",
+        "L:c0690",
+        "L:c0691",
+        "L:c0692"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4632",
+      "label": "Concept",
+      "text": "What does h(s) mean here? h(s) is equal to the future cost of the relaxed problem.",
+      "sources": [
+        "L:c0695"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4636",
+      "label": "Mechanism",
+      "text": "Why is h(s) bounded by relaxed cost plus successor h? By triangle inequality, it is less than or equal to cost to any other state plus the heuristic evaluated there, the future cost from that point to the end.",
+      "sources": [
+        "L:c0696",
+        "L:c0697",
+        "L:c0698",
+        "L:c0699"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4675",
+      "label": "Mechanism",
+      "text": "Why does relaxation imply this inequality? Relaxation only reduces costs; this matches the consistency equation for modified edge costs, which are non-negative.",
+      "sources": [
+        "L:c0703",
+        "L:c0706",
+        "L:c0708",
+        "L:c0709"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4759",
+      "label": "Example",
+      "text": "What does getting a closed form solution look like? In the grid problem, you can estimate distance using just a formula.",
+      "sources": [
+        "L:c0713"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4765",
+      "label": "Example",
+      "text": "How can you break a harder problem into independent subproblems? Break a harder problem into independent subproblems, as in the eight puzzle example.",
+      "sources": [
+        "L:c0714"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4775",
+      "label": "Mechanism",
+      "text": "How can two consistent heuristics be combined? Define a heuristic that is just the max of the two; it remains consistent, shown by following the inequalities.",
+      "sources": [
+        "L:c0719",
+        "L:c0720",
+        "L:c0721"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4781",
+      "label": "Mechanism",
+      "text": "How can different relaxations be combined into one heuristic? You can combine them together. If you have two consistent heuristics, define a heuristic that is just the max of the two; show it is consistent by following inequalities.",
+      "sources": [
+        "L:c0718",
+        "L:c0719",
+        "L:c0720",
+        "L:c0721"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4791",
+      "label": "Mechanism",
+      "text": "How can you use all of the heuristics? You can actually combine these together.",
+      "sources": [
+        "L:c0718"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4796",
+      "label": "Mechanism",
+      "text": "Why is the max of two consistent heuristics consistent? Define a heuristic as the max of the two; following the inequalities shows it remains consistent.",
+      "sources": [
+        "L:c0719",
+        "L:c0720",
+        "L:c0721",
+        "L:c0722"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4804",
+      "label": "Mechanism",
+      "text": "How do we know the combined heuristic h is consistent? By following through with the inequalities, showing you can combine heuristics together and that heuristic is still consistent.",
+      "sources": [
+        "L:c0720",
+        "L:c0721",
+        "L:c0722"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4823",
+      "label": "Concept",
+      "text": "What are the main takeaways from this lecture? UCS and A* are exact algorithms for minimum cost even with cycles, requiring non-negative edge costs; UCS orders states by increasing past cost, and without a heuristic you can't do better than UCS.",
+      "sources": [
+        "L:c0723",
+        "L:c0724",
+        "L:c0725",
+        "L:c0726",
+        "L:c0727",
+        "L:c0728"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4860",
+      "label": "Mechanism",
+      "text": "Why can't we do better than UCS in general? You can't really do better than UCS if you don't have any sort of heuristic or prior.",
+      "sources": [
+        "L:c0728"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4865",
+      "label": "Mechanism",
+      "text": "How does A* use heuristics to incorporate domain knowledge? It incorporates knowledge of the start and state, like what direction we want to go in, through a heuristic.",
+      "sources": [
+        "L:c0729",
+        "L:c0730"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4885",
+      "label": "Mechanism",
+      "text": "How do relaxed problems produce a heuristic? Some ways to define relaxed problems are guaranteed to give you a consistent heuristic.",
+      "sources": [
+        "L:c0732"
+      ],
+      "speech_note": true
+    },
+    {
+      "id": "speech:4898",
+      "label": "Concept",
+      "text": "What will next lecture cover? Next lecture, Percy will start a unit on MDPs and talk about what happens when actions have non-deterministic outcomes.",
+      "sources": [
+        "L:c0733",
+        "L:c0734"
+      ],
+      "speech_note": true
+    }
+  ],
+  "evidence": {
+    "L:c0005": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0005"
+      ],
+      "t": 192,
+      "text": "Okay. Awesome. Okay, so for today, um, this will be our second lecture on search."
+    },
+    "L:c0006": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0006"
+      ],
+      "t": 198,
+      "text": "Um, so we'll talk about uniform cost search and a star search. Um, so last unit, um, we kind of defined, um, like, why we need."
+    },
+    "L:c0007": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0007"
+      ],
+      "t": 208,
+      "text": "We kind of thought about, like, why we need search. Um, not just learning."
+    },
+    "L:c0008": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0008"
+      ],
+      "t": 212,
+      "text": "Um, and we kind of talked about four algorithms for search."
+    },
+    "L:c0009": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0009"
+      ],
+      "t": 216,
+      "text": "So there were two exact algorithms. Um, exhaustive search and dynamic programing, which can kind of be thought of as like exhaustive search plus,"
+    },
+    "L:c0010": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0010"
+      ],
+      "t": 226,
+      "text": "um, sort of like memoization, where you're keeping track of sort of like intermediate computations."
+    },
+    "L:c0011": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0011"
+      ],
+      "t": 231,
+      "text": "Um, so these are the two exact algorithms that we covered. Um, and then we also talked about, um, two approximate algorithms."
+    },
+    "L:c0012": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0012"
+      ],
+      "t": 240,
+      "text": "Um, so best event where you just basically sample, um,"
+    },
+    "L:c0013": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0013"
+      ],
+      "t": 245,
+      "text": "a bunch of different paths and take the best one and beam search where you kind of keep track of like a beam of potential candidates."
+    },
+    "L:c0014": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0014"
+      ],
+      "t": 252,
+      "text": "And at each iteration, you're kind of pruning."
+    },
+    "L:c0018": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0018"
+      ],
+      "t": 283,
+      "text": "we went through this like tram example where there's a bunch of locations you can walk or take the tram to get to another location,"
+    },
+    "L:c0019": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0019"
+      ],
+      "t": 289,
+      "text": "and you want to reach your destination."
+    },
+    "L:c0020": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0020"
+      ],
+      "t": 292,
+      "text": "Um, so today we'll cover UCS and Astar, which are exact algorithms, and we'll think about how to handle cycles."
+    },
+    "L:c0023": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0023"
+      ],
+      "t": 317,
+      "text": "We'll introduce like uniform cost search or this is equivalent to like Dijkstra's algorithm for people that have heard of this before."
+    },
+    "L:c0026": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0026"
+      ],
+      "t": 333,
+      "text": "Just wanted to go over sort of like the formal definition of search of like of a search problem."
+    },
+    "L:c0027": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0027"
+      ],
+      "t": 338,
+      "text": "So for a search problem, we have a starting state."
+    },
+    "L:c0028": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0028"
+      ],
+      "t": 343,
+      "text": "And we also for each state have a set of actions. So this is a set of actions that we can take from state's um."
+    },
+    "L:c0029": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0029"
+      ],
+      "t": 350,
+      "text": "And each action will lead us to a successor state."
+    },
+    "L:c0030": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0030"
+      ],
+      "t": 354,
+      "text": "Um, and we also associate with each action going to a particular, uh, successor state."
+    },
+    "L:c0031": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0031"
+      ],
+      "t": 362,
+      "text": "We also have a cost associated with this. Um, and then we care about basically finding an end state."
+    },
+    "L:c0025": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0025"
+      ],
+      "t": 328,
+      "text": "Um, sort of as like a review, um, of what we talked about last time."
+    },
+    "L:c0032": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0032"
+      ],
+      "t": 369,
+      "text": "So we want to find a solution."
+    },
+    "L:c0033": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0033"
+      ],
+      "t": 371,
+      "text": "Um, basically the search problem, uh, the objective is that we want to find a solution or a sequence of actions that minimizes the total cost."
+    },
+    "L:c0034": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0034"
+      ],
+      "t": 379,
+      "text": "Going from your start state to your end state or to a end state."
+    },
+    "L:c0035": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0035"
+      ],
+      "t": 385,
+      "text": "Okay. And then going back to sort of this travel search problem."
+    },
+    "L:c0036": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0036"
+      ],
+      "t": 391,
+      "text": "Um, just as a review, um, our problem start state, um, is like the first state here."
+    },
+    "L:c0037": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0037"
+      ],
+      "t": 399,
+      "text": "Um, and the successors from here are we can take an action of walk to get to two."
+    },
+    "L:c0038": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0038"
+      ],
+      "t": 406,
+      "text": "Um, and this action will take you to state two associated with a cost of one,"
+    },
+    "L:c0039": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0039"
+      ],
+      "t": 412,
+      "text": "and we can also take the tram, which will in this case get used still to stay two, but this will cost two."
+    },
+    "L:c0041": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0041"
+      ],
+      "t": 425,
+      "text": "We want to get to the state here. And last time we showed that you can kind of solve this with dynamic programing and kind"
+    },
+    "L:c0042": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0042"
+      ],
+      "t": 438,
+      "text": "of like traverse this like basically graph and like compute like the effect of like cost,"
+    },
+    "L:c0043": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0043"
+      ],
+      "t": 446,
+      "text": "the future cost each state essentially like how from this state what is the minimum cost and method we should do,"
+    },
+    "L:c0044": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0044"
+      ],
+      "t": 453,
+      "text": "we should take to get to our end state. Um, okay."
+    },
+    "L:c0046": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0046"
+      ],
+      "t": 463,
+      "text": "Um, so I guess starting with some motivation, um, Well, first try to define like two, sort of like mathematical concepts in search."
+    },
+    "L:c0047": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0047"
+      ],
+      "t": 475,
+      "text": "We've already seen the future cost. So this is the cost of the minimum cost solution."
+    },
+    "L:c0048": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0048"
+      ],
+      "t": 480,
+      "text": "Um from your from a particular state to the end."
+    },
+    "L:c0049": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0049"
+      ],
+      "t": 484,
+      "text": "And then kind of analogously we can define the past cost."
+    },
+    "L:c0050": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0050"
+      ],
+      "t": 489,
+      "text": "So this is the cost of the minimum cost solution from the start state to some state's."
+    },
+    "L:c0053": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0053"
+      ],
+      "t": 507,
+      "text": "So in this like figure let's say your state's then the past cost is like the best way you can get from the starting state to your current state."
+    },
+    "L:c0054": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0054"
+      ],
+      "t": 518,
+      "text": "And the future cost is how do you go from the minimum cost to go from this state to the end?"
+    },
+    "L:c0051": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0051"
+      ],
+      "t": 496,
+      "text": "So these kind of combine to form like your full solution."
+    },
+    "L:c0057": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0057"
+      ],
+      "t": 539,
+      "text": "And one thing to note in dynamic programing is that the future cost of a state actually depends on the future cost of all the successor states."
+    },
+    "L:c0058": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0058"
+      ],
+      "t": 549,
+      "text": "Right. So we want to kind of take like the minimum over like all the actions that"
+    },
+    "L:c0059": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0059"
+      ],
+      "t": 553,
+      "text": "take you to the next state and then the future cost of those successor states."
+    },
+    "L:c0061": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0061"
+      ],
+      "t": 563,
+      "text": "is that each successor state must be computed like the future cost of that must be computed before your the future cost of your current state."
+    },
+    "L:c0063": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0063"
+      ],
+      "t": 582,
+      "text": "When you run dynamic programing, it's sort of almost like backpropagation here,"
+    },
+    "L:c0064": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0064"
+      ],
+      "t": 585,
+      "text": "where you kind of start from the end, it's easiest to compute the future cost towards the end."
+    },
+    "L:c0065": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0065"
+      ],
+      "t": 591,
+      "text": "Um, and you have to compute those. Basically the future cost of those states towards the end of your graph first,"
+    },
+    "L:c0066": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0066"
+      ],
+      "t": 598,
+      "text": "and then that information sort of propagates back up until you, you're able to solve for the future cost of your starting state."
+    },
+    "L:c0070": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0070"
+      ],
+      "t": 631,
+      "text": "Um, because essentially it would just keep going in circles without realizing that it's not making progress."
+    },
+    "L:c0072": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0072"
+      ],
+      "t": 648,
+      "text": "Let's say S prime and S had a cycle, then the future cost of s prime will depend on the future cost of s."
+    },
+    "L:c0073": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0073"
+      ],
+      "t": 653,
+      "text": "And this kind of will keep going. And sort of this cost is just undefined."
+    },
+    "L:c0076": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0076"
+      ],
+      "t": 681,
+      "text": "And this graph has like basically undirected edges. So you can go from A to B and as well as B to a."
+    },
+    "L:c0077": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0077"
+      ],
+      "t": 688,
+      "text": "Um so in general it's like kind of unclear like sort of what order we want to process these states in when we're conducting our search algorithm."
+    },
+    "L:c0078": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0078"
+      ],
+      "t": 696,
+      "text": "Like should we do like a, B, C, d, or we can also do like ACD. Um, there is like sort of like, uh, no, like natural topological ordering."
+    },
+    "L:c0079": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0079"
+      ],
+      "t": 706,
+      "text": "Um, because there are like cycles in this graph."
+    },
+    "L:c0085": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0085"
+      ],
+      "t": 740,
+      "text": "Um, and the key idea here is that we have to operate under the assumption that all costs are negative."
+    },
+    "L:c0086": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0086"
+      ],
+      "t": 748,
+      "text": "So like all costs associated with these like edges are negative or non-negative."
+    },
+    "L:c0087": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0087"
+      ],
+      "t": 753,
+      "text": "Um, and um, so this is an assumption we need to operate under."
+    },
+    "L:c0089": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0089"
+      ],
+      "t": 763,
+      "text": "So to highlight two differences between UX and dynamic programing is that instead of computing like future costs,"
+    },
+    "L:c0090": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0090"
+      ],
+      "t": 776,
+      "text": "um, we're actually computing the past cost for each state."
+    },
+    "L:c0091": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0091"
+      ],
+      "t": 779,
+      "text": "So again, the past cost is like what is the minimum cost path so far that like the minimum cost path to reach each state,"
+    },
+    "L:c0092": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0092"
+      ],
+      "t": 787,
+      "text": "and we're keeping track of that rather than, um, given a state, what is the minimum cost path from that state to the end, which is the future cost?"
+    },
+    "L:c0093": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0093"
+      ],
+      "t": 798,
+      "text": "And the intuition here is that we need like instead of, um, we don't have like a natural topological ordering with cycles."
+    },
+    "L:c0096": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0096"
+      ],
+      "t": 824,
+      "text": "Okay. Um, so kind of like, if we want to compute the past cost for each state, we, um, essentially bucket,"
+    },
+    "L:c0097": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0097"
+      ],
+      "t": 833,
+      "text": "um, like our states that we've seen and or not seen into, like three separate buckets."
+    },
+    "L:c0098": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0098"
+      ],
+      "t": 840,
+      "text": "So the first is a set of explored states, which are states that we've already found the minimum cost path to."
+    },
+    "L:c0099": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0099"
+      ],
+      "t": 847,
+      "text": "So we've already computed the past cost, um, to everything we've already explored."
+    },
+    "L:c0100": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0100"
+      ],
+      "t": 852,
+      "text": "And then the idea is like, we can expand from this set of explored states and expand into, like this frontier, um, using in our search algorithm."
+    },
+    "L:c0101": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0101"
+      ],
+      "t": 860,
+      "text": "So these will be like states that we've seen are connected to the states that we've already finished exploring,"
+    },
+    "L:c0102": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0102"
+      ],
+      "t": 867,
+      "text": "but we're still trying to figure out the best way, the minimum cost path to get to the the states in our frontier."
+    },
+    "L:c0104": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0104"
+      ],
+      "t": 877,
+      "text": "Um, so states that we haven't seen yet and kind of the intuition here is that we can keep expanding and keep expanding our frontier,"
+    },
+    "L:c0108": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0108"
+      ],
+      "t": 912,
+      "text": "I think it's easier to understand with like a more concrete example. Um, so we'll go back to this sort of diamond search problem."
+    },
+    "L:c0109": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0109"
+      ],
+      "t": 920,
+      "text": "Um, I guess looking at the graph, it's like pretty obvious that you want to go from A to B to C to D."
+    },
+    "L:c0110": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0110"
+      ],
+      "t": 927,
+      "text": "Um, so these are like cost one edges and the other two are cost 100."
+    },
+    "L:c0111": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0111"
+      ],
+      "t": 931,
+      "text": "So how would you see us work. We'll start from a and the goal is to get to D."
+    },
+    "L:c0113": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0113"
+      ],
+      "t": 943,
+      "text": "Um, so stepping through this. Um, the first thing you do when running UCS is that you define like your frontier, right?"
+    },
+    "L:c0114": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0114"
+      ],
+      "t": 952,
+      "text": "So this frontier, um, contains the states that we've seen, but we're still trying to figure out, like, what is the best way to get to that state."
+    },
+    "L:c0115": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0115"
+      ],
+      "t": 959,
+      "text": "So, um. Like, well, this is like, defined as, like a priority queue where we're able to, like, easily find the minimum of this queue."
+    },
+    "L:c0116": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0116"
+      ],
+      "t": 969,
+      "text": "Um, so this priority for each state in this priority queue in our frontier will represent like so far,"
+    },
+    "L:c0117": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0117"
+      ],
+      "t": 976,
+      "text": "what is the minimum cost path we found to get to this state?"
+    },
+    "L:c0118": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0118"
+      ],
+      "t": 980,
+      "text": "And then, um, not only do we need to keep track of that, we also want to keep track of how we got there."
+    },
+    "L:c0120": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0120"
+      ],
+      "t": 995,
+      "text": "the minimum cost to get to that state, but also like where we came from."
+    },
+    "L:c0121": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0121"
+      ],
+      "t": 1000,
+      "text": "And this will like basically at the end we'll show that like if you keep track of this, you'll get the whole path from start to end,"
+    },
+    "L:c0122": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0122"
+      ],
+      "t": 1007,
+      "text": "rather than just like getting the total cost at the end of your algorithm, which might not be as informative because you want the actual path."
+    },
+    "L:c0123": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0123"
+      ],
+      "t": 1016,
+      "text": "Okay, um, and then so far we've explored zero states."
+    },
+    "L:c0124": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0124"
+      ],
+      "t": 1022,
+      "text": "So we'll initialize num explored to be zero. Um, and we'll start from our starting state and add this to our frontier."
+    },
+    "L:c0160": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0160"
+      ],
+      "t": 1247,
+      "text": "B or we will explore B in this loop. This is not an end state."
+    },
+    "L:c0161": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0161"
+      ],
+      "t": 1251,
+      "text": "So we have to continue. Um and now what can we do from B."
+    },
+    "L:c0162": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0162"
+      ],
+      "t": 1257,
+      "text": "Um so from B we can um the successors are A, C and D,"
+    },
+    "L:c0163": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0163"
+      ],
+      "t": 1264,
+      "text": "so you wouldn't go back to A because like this is already explored and your path will only increase in cost if you go back to a."
+    },
+    "L:c0164": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0164"
+      ],
+      "t": 1273,
+      "text": "So we don't update anything. Um, then the next thing we'll look at is B2C."
+    },
+    "L:c0165": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0165"
+      ],
+      "t": 1281,
+      "text": "Um, so we found, um, going from B2C, we've actually found a better way to get there, right?"
+    },
+    "L:c0166": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0166"
+      ],
+      "t": 1288,
+      "text": "So it costs one one to get from A to B, and now we find that we can get from B to C, essentially computing this task."
+    },
+    "L:c0167": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0167"
+      ],
+      "t": 1297,
+      "text": "Cost plus the cost from B to C is two."
+    },
+    "L:c0168": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0168"
+      ],
+      "t": 1302,
+      "text": "So we can update our frontier. So C was updated from 100 to 2 because we found this new path."
+    },
+    "L:c0185": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0185"
+      ],
+      "t": 1403,
+      "text": "Right. Previously the cost, the best cost to get to D was 101 because we had to go from A to B to D, but now we found this better path."
+    },
+    "L:c0187": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0187"
+      ],
+      "t": 1422,
+      "text": "and then update our back pointer saying that we should go from C to D. Um."
+    },
+    "L:c0194": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0194"
+      ],
+      "t": 1468,
+      "text": "And the idea is like as we mentioned, you can walk through sort of the back pointers to go from like your uh, like starting from D."
+    },
+    "L:c0195": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0195"
+      ],
+      "t": 1478,
+      "text": "Your back pointer is pointing to C. Um, so the step should be like start."
+    },
+    "L:c0196": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0196"
+      ],
+      "t": 1483,
+      "text": "You kind of like build this like backwards. Um, and then once you're at C, your back pointer says you should have came from B."
+    },
+    "L:c0197": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0197"
+      ],
+      "t": 1490,
+      "text": "So we'll add B to your steps. Um, and this is sort of how you can just like go back and trace back the optimal path from once you reach an end state."
+    },
+    "L:c0199": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0199"
+      ],
+      "t": 1505,
+      "text": "And we'll also tell you like, um, how many states that you explored to find the solution."
+    },
+    "L:c0205": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0205"
+      ],
+      "t": 1549,
+      "text": "But this will be just like a simple grid search problem. Um, where, let's say, like, you have a start."
+    },
+    "L:c0206": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0206"
+      ],
+      "t": 1555,
+      "text": "Um, you have a start state here, and you want to get to the end state."
+    },
+    "L:c0207": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0207"
+      ],
+      "t": 1561,
+      "text": "So it's, um, but you have like, like these, like, walls, um, on your graph or on your grid."
+    },
+    "L:c0208": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0208"
+      ],
+      "t": 1569,
+      "text": "So you actually can't go from, like, this state to this state. You have to go around."
+    },
+    "L:c0209": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0209"
+      ],
+      "t": 1573,
+      "text": "Um, so what would this look like? Um, so you can sort of follow the same procedure."
+    },
+    "L:c0211": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0211"
+      ],
+      "t": 1586,
+      "text": "Yeah. So your state, you can define this as like zero zero in your grid."
+    },
+    "L:c0212": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0212"
+      ],
+      "t": 1590,
+      "text": "Um, and where can you go? You can only go to the right. So, um, like each action is kind of like constrained in this one."
+    },
+    "L:c0214": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0214"
+      ],
+      "t": 1611,
+      "text": "Um, you can run UCS on this example in the same way. So you kind of like start from your start state."
+    },
+    "L:c0215": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0215"
+      ],
+      "t": 1617,
+      "text": "Um, and then you can basically go to your next one and then update like sort of like the path,"
+    },
+    "L:c0216": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0216"
+      ],
+      "t": 1626,
+      "text": "the minimum um, cost path so far that you've found to get to that state."
+    },
+    "L:c0217": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0217"
+      ],
+      "t": 1630,
+      "text": "And then you kind of keep going, um, and you update that one, and then you kind of keep traversing all of your states and finding them,"
+    },
+    "L:c0218": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0218"
+      ],
+      "t": 1637,
+      "text": "adding them to your frontier, updating their costs and things like that. Um, I'm probably going to jump out of this example."
+    },
+    "L:c0219": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0219"
+      ],
+      "t": 1644,
+      "text": "Um, okay. But the idea is that if you run this, like, you're able to find this path that goes from the starting state to your end state."
+    },
+    "L:c0220": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0220"
+      ],
+      "t": 1657,
+      "text": "Okay. Um, yes. And you'll see that UX has explored, like, 17 states to get there."
+    },
+    "L:c0222": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0222"
+      ],
+      "t": 1668,
+      "text": "And then a much larger example, sort of like of a grid search problem."
+    },
+    "L:c0223": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0223"
+      ],
+      "t": 1675,
+      "text": "Um, to visualize sort of how UX is running. Um, you can this is like basically starting from your start state at the bottom here."
+    },
+    "L:c0224": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0224"
+      ],
+      "t": 1685,
+      "text": "The yellow is sort of your frontier that you're keeping. Um, and your goal state is like at the upper right hand corner over here."
+    },
+    "L:c0225": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0225"
+      ],
+      "t": 1694,
+      "text": "And you can kind of see UX like running, but it's like maybe a bit suboptimal."
+    },
+    "L:c0226": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0226"
+      ],
+      "t": 1699,
+      "text": "It's kind of uniformly expanding, um, like out from its start state without really any knowledge of your goal state."
+    },
+    "L:c0230": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0230"
+      ],
+      "t": 1725,
+      "text": "But eventually we get there and we pretty much explored, like, the whole search space here."
+    },
+    "L:c0234": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0234"
+      ],
+      "t": 1743,
+      "text": "Um, and, um, so the next thing we want to show is basically like, we want to prove that UX is guaranteed to actually find the minimum cost solution."
+    },
+    "L:c0235": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0235"
+      ],
+      "t": 1757,
+      "text": "So the best path from your start to your end state."
+    },
+    "L:c0236": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0236"
+      ],
+      "t": 1763,
+      "text": "Okay. Um, so recall that UX, um, we will update our priorities, which is um, again,"
+    },
+    "L:c0237": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0237"
+      ],
+      "t": 1771,
+      "text": "like the priority is like sort of the minimum cost path to each state we've found so far."
+    },
+    "L:c0240": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0240"
+      ],
+      "t": 1787,
+      "text": "We have this explored set, um, where we have already basically guaranteed that we found."
+    },
+    "L:c0241": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0241"
+      ],
+      "t": 1793,
+      "text": "Um, so basically we found in our exports that we found the minimum cost path to that."
+    },
+    "L:c0242": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0242"
+      ],
+      "t": 1798,
+      "text": "So we've already had the past cost and this frontier that of like states that we've seen, but we haven't necessarily found the minimum cost path to."
+    },
+    "L:c0262": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0262"
+      ],
+      "t": 1919,
+      "text": "Um, so, right for this theorem to hold true for UX to be correct, we do require that all the costs are non-negative."
+    },
+    "L:c0263": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0263"
+      ],
+      "t": 1927,
+      "text": "So we'll operate under that assumption. Um,"
+    },
+    "L:c0265": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0265"
+      ],
+      "t": 1937,
+      "text": "like popping like a state from our queue and moving that from the frontier to our explore set,"
+    },
+    "L:c0266": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0266"
+      ],
+      "t": 1943,
+      "text": "the thing we want to show is that when we do that,"
+    },
+    "L:c0267": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0267"
+      ],
+      "t": 1946,
+      "text": "when we move that state's from our frontier to the export set, then priority of S is equal to the past cost of S,"
+    },
+    "L:c0274": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0274"
+      ],
+      "t": 1995,
+      "text": "So well basically prove this by induction. And in this in sort of like induction proofs, we'll have a base case."
+    },
+    "L:c0276": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0276"
+      ],
+      "t": 2008,
+      "text": "This theorem holds true for like our starting state."
+    },
+    "L:c0277": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0277"
+      ],
+      "t": 2013,
+      "text": "So the priority of our starting state, uh, is equal to the past cost of this, which is equal to zero."
+    },
+    "L:c0278": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0278"
+      ],
+      "t": 2019,
+      "text": "This is sort of just like by definition, this is true."
+    },
+    "L:c0279": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0279"
+      ],
+      "t": 2022,
+      "text": "Um, and then in the inductive case, we want to show that, um, assuming that we have an explored, uh,"
+    },
+    "L:c0280": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0280"
+      ],
+      "t": 2030,
+      "text": "like set of states, um, that we can basically like in induction, we assume that this theorem holds true."
+    },
+    "L:c0281": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0281"
+      ],
+      "t": 2038,
+      "text": "Um, so priority of s prime is equal to the past cost of s prime for all states in this current export set."
+    },
+    "L:c0286": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0286"
+      ],
+      "t": 2068,
+      "text": "Like s is the one where moving from the frontier to the explored set."
+    },
+    "L:c0287": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0287"
+      ],
+      "t": 2071,
+      "text": "And currently we found a path, this blue path to s um, so this is sort of like the minimum cost path so far that we know of to s."
+    },
+    "L:c0292": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0292"
+      ],
+      "t": 2112,
+      "text": "We are starting from an export set and crossing into the frontier."
+    },
+    "L:c0293": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0293"
+      ],
+      "t": 2117,
+      "text": "So there must be an edge or like a point at which we go from inside the explored set."
+    },
+    "L:c0294": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0294"
+      ],
+      "t": 2122,
+      "text": "And we'll call this state T to outside and into the frontier."
+    },
+    "L:c0295": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0295"
+      ],
+      "t": 2127,
+      "text": "And we'll call this point call the state U. And you can actually be equal to S for this argument."
+    },
+    "L:c0318": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0318"
+      ],
+      "t": 2289,
+      "text": "Um, which is like, yeah, the priority of s, um, going back to the priority of S is equal to the past cost of S,"
+    },
+    "L:c0319": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0319"
+      ],
+      "t": 2299,
+      "text": "because this is we've kind of considered all alternative paths to get to S, and we've already found the minimum."
+    },
+    "L:c0323": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0323"
+      ],
+      "t": 2327,
+      "text": "Um, sort of like the goal is to compute the past costs from each state."
+    },
+    "L:c0324": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0324"
+      ],
+      "t": 2333,
+      "text": "And we do this in non-decreasing order. Um, and we use a Q to efficiently find the state with the lowest priority."
+    },
+    "L:c0325": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0325"
+      ],
+      "t": 2341,
+      "text": "Um, and then we've proved that, um, we actually are guaranteed to find the minimum cost solution."
+    },
+    "L:c0326": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0326"
+      ],
+      "t": 2347,
+      "text": "Um, as long as we assume that the costs are non-negative. And this algorithm can handle cycles."
+    },
+    "L:c0329": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0329"
+      ],
+      "t": 2370,
+      "text": "So this is essentially UCS."
+    },
+    "L:c0330": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0330"
+      ],
+      "t": 2373,
+      "text": "Um, but we're trying to incorporate like as we discussed, like already there might be like we're kind of uniformly expanding from our initial state."
+    },
+    "L:c0332": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0332"
+      ],
+      "t": 2385,
+      "text": "Um, sort of no information about like, our goal state, um, has been incorporated into our search process."
+    },
+    "L:c0333": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0333"
+      ],
+      "t": 2394,
+      "text": "So we're actually, like, wasting a lot of time, maybe going, like, to the left here."
+    },
+    "L:c0331": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0331"
+      ],
+      "t": 2382,
+      "text": "Like, we don't really have any information incorporated."
+    },
+    "L:c0334": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0334"
+      ],
+      "t": 2399,
+      "text": "Um, these are just, like, clearly suboptimal. If we didn't know, like, kind of what direction we wanted to go in, but for UCS,"
+    },
+    "L:c0337": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0337"
+      ],
+      "t": 2421,
+      "text": "But for a star, as an example, um, you'll see that this is actually much more targeted towards our goal state."
+    },
+    "L:c0338": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0338"
+      ],
+      "t": 2428,
+      "text": "Um, so we're trying to like already make like immediate progress towards there."
+    },
+    "L:c0339": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0339"
+      ],
+      "t": 2433,
+      "text": "We're kind of blocked by this wall and we kind of almost like backtrack a bit, but, um, yeah, as you like keep running."
+    },
+    "L:c0340": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0340"
+      ],
+      "t": 2441,
+      "text": "You can see kind of like all of our attempts are sort of towards this, like, um, like end state that we want to find."
+    },
+    "L:c0341": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0341"
+      ],
+      "t": 2448,
+      "text": "And we're not really wasting time by exploring state by exploring paths like that are completely in the opposite direction."
+    },
+    "L:c0364": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0364"
+      ],
+      "t": 2585,
+      "text": "Um, and then, uh, yeah, we'll see that a star, instead of exploring just in order of just past cost of s,"
+    },
+    "L:c0365": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0365"
+      ],
+      "t": 2593,
+      "text": "we'll explore, um, uh, like in order of past cost plus sort of this heuristic."
+    },
+    "L:c0366": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0366"
+      ],
+      "t": 2602,
+      "text": "Okay. So the Astar algorithm is actually just UCS."
+    },
+    "L:c0368": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0368"
+      ],
+      "t": 2612,
+      "text": "So the modified cost is equal to the original cost plus."
+    },
+    "L:c0369": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0369"
+      ],
+      "t": 2618,
+      "text": "Um, let's say you're going from like some state's to a successor state."
+    },
+    "L:c0370": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0370"
+      ],
+      "t": 2623,
+      "text": "Plus the difference between the heuristics of the two, uh, the heuristic evaluated at that successor state minus the heuristic at your current state."
+    },
+    "L:c0377": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0377"
+      ],
+      "t": 2670,
+      "text": "so like the um, heuristic will kind of increase for the successor state if you took that action."
+    },
+    "L:c0378": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0378"
+      ],
+      "t": 2677,
+      "text": "And this cost will be higher than the original cost of that action, and vice versa."
+    },
+    "L:c0380": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0380"
+      ],
+      "t": 2687,
+      "text": "Then you would want this term to be negative. So you're modifying that cost to be cheaper."
+    },
+    "L:c0381": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0381"
+      ],
+      "t": 2692,
+      "text": "And this is like a natural way that we can bias like our search by modifying our costs."
+    },
+    "L:c0382": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0382"
+      ],
+      "t": 2697,
+      "text": "Um, so we sort of push the search algorithm towards the end state."
+    },
+    "L:c0383": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0383"
+      ],
+      "t": 2707,
+      "text": "Okay, awesome. Um, so starting with a simple example of a line search problem."
+    },
+    "L:c0384": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0384"
+      ],
+      "t": 2714,
+      "text": "So this problem is we're just starting from, like, um, like it's just like a number line."
+    },
+    "L:c0385": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0385"
+      ],
+      "t": 2720,
+      "text": "Um, and we want to go from 0 to 2 currently."
+    },
+    "L:c0386": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0386"
+      ],
+      "t": 2725,
+      "text": "Um, the cost, let's say, is just one to go from 0 to 1 or 0 to -1."
+    },
+    "L:c0404": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0404"
+      ],
+      "t": 2829,
+      "text": "Um, so first, to run a star, we need to define a heuristic, right?"
+    },
+    "L:c0405": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0405"
+      ],
+      "t": 2834,
+      "text": "So we know we want to get to two. So we can just define a really simple heuristic for this example."
+    },
+    "L:c0406": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0406"
+      ],
+      "t": 2839,
+      "text": "That's just like how far are we from two. So this will be two minus s."
+    },
+    "L:c0407": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0407"
+      ],
+      "t": 2843,
+      "text": "So um if we're at the end like our heuristic um is like zero."
+    },
+    "L:c0410": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0410"
+      ],
+      "t": 2860,
+      "text": "So as we go like to negative numbers, um, the heuristic so like the estimated like future cost from being at that state is very high."
+    },
+    "L:c0411": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0411"
+      ],
+      "t": 2869,
+      "text": "Um, so you'll see that this sort of like, biases us to go towards the right."
+    },
+    "L:c0414": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0414"
+      ],
+      "t": 2888,
+      "text": "So the costs are modified exactly by like the original cost."
+    },
+    "L:c0415": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0415"
+      ],
+      "t": 2892,
+      "text": "Plus like the difference in the um, heuristic between like, uh, like the successor state and your current state."
+    },
+    "L:c0417": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0417"
+      ],
+      "t": 2907,
+      "text": "Okay. So yeah, so intuitively we want to like have this sort of modified like edge cost like penalize if you're going away from your end state,"
+    },
+    "L:c0413": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0413"
+      ],
+      "t": 2882,
+      "text": "The start state actions, the successor states. The whole graph is the same except for the modified costs on the edges."
+    },
+    "L:c0418": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0418"
+      ],
+      "t": 2915,
+      "text": "like if your heuristic is good and like yeah, basically adding a penalty if you're going away from the end state."
+    },
+    "L:c0419": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0419"
+      ],
+      "t": 2921,
+      "text": "So like your heuristic is uh, like penalizing if you're going to the negative numbers in this case."
+    },
+    "L:c0421": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0421"
+      ],
+      "t": 2933,
+      "text": "And then, um, essentially, we can run like this, uh, function that modifies our search problem."
+    },
+    "L:c0422": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0422"
+      ],
+      "t": 2940,
+      "text": "Um, and essentially what we do is we'll just step through all the, like, states and all the successors of this state and just update the cost."
+    },
+    "L:c0423": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0423"
+      ],
+      "t": 2950,
+      "text": "So to be this function or sorry, successor cost like plus a difference in the heuristics."
+    },
+    "L:c0425": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0425"
+      ],
+      "t": 2961,
+      "text": "For each one. And then um, yeah."
+    },
+    "L:c0426": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0426"
+      ],
+      "t": 2964,
+      "text": "Again we'll see that this heuristic makes us favor going to the right."
+    },
+    "L:c0430": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0430"
+      ],
+      "t": 2990,
+      "text": "Like, the cost of each move is one."
+    },
+    "L:c0431": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0431"
+      ],
+      "t": 2993,
+      "text": "Um, and if you do like the difference in the heuristics, you'll see that like going to the right, well modified cost, um, going to the, uh."
+    },
+    "L:c0432": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0432"
+      ],
+      "t": 3005,
+      "text": "Right. Sorry. We'll cost zero. Um, so if you go this way, the cost is actually zero."
+    },
+    "L:c0433": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0433"
+      ],
+      "t": 3010,
+      "text": "And it'll show that, like if you go from if you go towards the negative numbers, um, the this will be like a cost of like negative two."
+    },
+    "L:c0436": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0436"
+      ],
+      "t": 3029,
+      "text": "like a star search is just taking this modified search problem that we've already modified, um, and running UCS on this."
+    },
+    "L:c0439": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0439"
+      ],
+      "t": 3048,
+      "text": "Not negative. Um, the costs are two. Um, then, like, we'll never go to the left because that is, like, costly."
+    },
+    "L:c0442": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0442"
+      ],
+      "t": 3068,
+      "text": "Yeah, after you do UCS, you'll find like the path that goes from zero to 1 to 2."
+    },
+    "L:c0444": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0444"
+      ],
+      "t": 3076,
+      "text": "just like a little bit of bookkeeping because we've like ran um, UCS on like this modified problem."
+    },
+    "L:c0445": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0445"
+      ],
+      "t": 3083,
+      "text": "We're using all the modified costs on the edges."
+    },
+    "L:c0446": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0446"
+      ],
+      "t": 3086,
+      "text": "So our actual like calculation for like the cost of each path is different because we're using these modified costs."
+    },
+    "L:c0449": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0449"
+      ],
+      "t": 3100,
+      "text": "So you can just kind of walk through in your solution and recompute the original cost from the modified cost."
+    },
+    "L:c0447": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0447"
+      ],
+      "t": 3094,
+      "text": "Um, so you kind of just need to like reverse this um, equation."
+    },
+    "L:c0448": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0448"
+      ],
+      "t": 3098,
+      "text": "So like, you already know, like the heuristic value."
+    },
+    "L:c0488": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0488"
+      ],
+      "t": 3335,
+      "text": "And we gave this a modified edge, like a modified like a heuristic of being in like Stacy is like super, super high."
+    },
+    "L:c0489": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0489"
+      ],
+      "t": 3343,
+      "text": "So, like, the cost is like a thousand. Um, this would mean that, um, your modified edge cost to go from D to C is super negative, right?"
+    },
+    "L:c0491": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0491"
+      ],
+      "t": 3357,
+      "text": "So um, this means that we actually can't run UCS on this because we can't support negative uh, like edge weights."
+    },
+    "L:c0496": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0496"
+      ],
+      "t": 3388,
+      "text": "Um, cool. So what does consistency say? Um, consistency says that there's two properties that need to be true."
+    },
+    "L:c0497": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0497"
+      ],
+      "t": 3397,
+      "text": "First is that the heuristic evaluated at your end state is zero."
+    },
+    "L:c0499": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0499"
+      ],
+      "t": 3403,
+      "text": "Like your future cost, if you're already at your end state should be zero and that your modified costs everywhere, um, also have to be non-negative."
+    },
+    "L:c0494": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0494"
+      ],
+      "t": 3379,
+      "text": "Um, and we'll actually show that this will guarantee the correctness of your algorithm."
+    },
+    "L:c0498": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0498"
+      ],
+      "t": 3401,
+      "text": "This is usually just like trivially true."
+    },
+    "L:c0500": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0500"
+      ],
+      "t": 3415,
+      "text": "Um, so, uh, so this is the definition of how we're modifying our costs."
+    },
+    "L:c0501": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0501"
+      ],
+      "t": 3420,
+      "text": "And we can look at this as if it's like a triangle inequality."
+    },
+    "L:c0502": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0502"
+      ],
+      "t": 3423,
+      "text": "So intuitively what this is saying is um, let's say h of S is basically our heuristic estimated um future cost going from S to the n must be um,"
+    },
+    "L:c0503": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0503"
+      ],
+      "t": 3435,
+      "text": "less than or equal to the cost of going to like a different state."
+    },
+    "L:c0504": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0504"
+      ],
+      "t": 3439,
+      "text": "And then the heuristic, um, evaluated from that different state to the end."
+    },
+    "L:c0505": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0505"
+      ],
+      "t": 3444,
+      "text": "So kind of like, uh, what this means is that, like our heuristic must satisfy sort of this triangle inequality,"
+    },
+    "L:c0508": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0508"
+      ],
+      "t": 3466,
+      "text": "So I guess you can kind of intuitively think about this as like your heuristic should kind of be like a sort of valid distance in a way."
+    },
+    "L:c0544": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0544"
+      ],
+      "t": 3668,
+      "text": "So what do we need to show? Um, if we wanted to prove that a star is correct by correct means that, like, we are finding the minimum cost solution."
+    },
+    "L:c0545": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0545"
+      ],
+      "t": 3677,
+      "text": "Um, so consider like any path from, like, the start state to the end state so we can go from zero, 1 or 2."
+    },
+    "L:c0546": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0546"
+      ],
+      "t": 3685,
+      "text": "Um, just like stepping through this really quickly. Um, basically like you can kind of compute the modified edge costs."
+    },
+    "L:c0547": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0547"
+      ],
+      "t": 3691,
+      "text": "Um, basically the cost from 0 to 1 modified is like the cost. The original cost plus h of one minus h of zero."
+    },
+    "L:c0548": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0548"
+      ],
+      "t": 3698,
+      "text": "And then if you go from 1 to 2, it's like the cost plus h of two minus h of one."
+    },
+    "L:c0549": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0549"
+      ],
+      "t": 3702,
+      "text": "And then if you keep going you kind of see that this is like a telescoping sum where like like as you can see,"
+    },
+    "L:c0550": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0550"
+      ],
+      "t": 3708,
+      "text": "like h of one cancels out with like this H of one. And if you keep going like h of two will cancel out."
+    },
+    "L:c0551": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0551"
+      ],
+      "t": 3714,
+      "text": "And what you're left with at the end is like just the sum of your original costs."
+    },
+    "L:c0553": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0553"
+      ],
+      "t": 3729,
+      "text": "Um, so what this means is that from every, uh, path, from your start to the end state, you're kind of shifting both, um, in your modified graph,"
+    },
+    "L:c0554": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0554"
+      ],
+      "t": 3739,
+      "text": "both are like, so all of them are shifted, like the cost of that is shifted down by like, the heuristic evaluated at your start state."
+    },
+    "L:c0572": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0572"
+      ],
+      "t": 3844,
+      "text": "Like how we don't want to just, like, explore, like, uniformly and like, um, we want to, like, more targeted search."
+    },
+    "L:c0573": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0573"
+      ],
+      "t": 3851,
+      "text": "And what a star says is that, like, we'll actually explore all states satisfying this equation."
+    },
+    "L:c0574": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0574"
+      ],
+      "t": 3858,
+      "text": "So the path cost of s, uh, will explore a state's if it's less than or equal to the past cost, um, of your end state minus this heuristic."
+    },
+    "L:c0575": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0575"
+      ],
+      "t": 3867,
+      "text": "So the idea is that like if you're heuristic is like. Like large, then you can kind of prove or like you're exploring less states."
+    },
+    "L:c0576": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0576"
+      ],
+      "t": 3876,
+      "text": "Um, and if you're heuristics, maybe it's like not very good. You can't like prune like as many out of this and you have to explore more."
+    },
+    "L:c0579": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0579"
+      ],
+      "t": 3897,
+      "text": "But if your heuristic is perfect at estimating the future cost, then you're just directly traversing the minimum cost path."
+    },
+    "L:c0580": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0580"
+      ],
+      "t": 3904,
+      "text": "Um, and the idea is that you're somewhere usually in between. So you're getting some efficiency gain hopefully by, um, defining a good heuristic."
+    },
+    "L:c0584": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0584"
+      ],
+      "t": 3935,
+      "text": "And how do we choose this heuristic? Um, and the idea is, um, we'll introduce like sort of this like concept of relaxation."
+    },
+    "L:c0586": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0586"
+      ],
+      "t": 3951,
+      "text": "like a principled way to kind of like get a good heuristic is like thinking about ways to make the problem easier."
+    },
+    "L:c0588": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0588"
+      ],
+      "t": 3964,
+      "text": "maybe like three examples of this to kind of understand what, like, like a relaxed problem really means."
+    },
+    "L:c0589": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0589"
+      ],
+      "t": 3970,
+      "text": "Um, but the idea is we'll define a relaxed problem of our original problem that's sort of like easier to solve."
+    },
+    "L:c0590": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0590"
+      ],
+      "t": 3976,
+      "text": "Um, and we make it easier by, let's say, like getting rid of some constraints that we care about."
+    },
+    "L:c0591": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0591"
+      ],
+      "t": 3982,
+      "text": "So like this is like a much easier problem. Um, and we compute the future cost of this relaxed problem."
+    },
+    "L:c0592": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0592"
+      ],
+      "t": 3989,
+      "text": "So the future cost can be like we can use whatever algorithm we want to compute the future cost of this relaxed problem."
+    },
+    "L:c0593": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0593"
+      ],
+      "t": 3997,
+      "text": "And the idea is that this is much easier to compute than like the future cost in our original problem."
+    },
+    "L:c0596": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0596"
+      ],
+      "t": 4022,
+      "text": "like I guess if your heuristic is like the future cost of your relaxed problem, then is it automatically consistent?"
+    },
+    "L:c0597": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0597"
+      ],
+      "t": 4030,
+      "text": "Yeah. Yes. And we have a proof in this. Oh, I get it."
+    },
+    "L:c0598": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0598"
+      ],
+      "t": 4035,
+      "text": "Yeah. Um, we'll show that that is like defining the heuristic."
+    },
+    "L:c0599": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0599"
+      ],
+      "t": 4039,
+      "text": "This way we'll lead to a consistent. Um, yeah, it will be consistent."
+    },
+    "L:c0603": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0603"
+      ],
+      "t": 4063,
+      "text": "Like what if like in a relaxed problem, we just remove all of the walls, then we have a closed form solution."
+    },
+    "L:c0604": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0604"
+      ],
+      "t": 4069,
+      "text": "We know, like we want to get to s the start state to the end state."
+    },
+    "L:c0605": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0605"
+      ],
+      "t": 4073,
+      "text": "Um, and we can just directly compute like how many steps we need to get there."
+    },
+    "L:c0606": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0606"
+      ],
+      "t": 4078,
+      "text": "And sort of this is like approximation of a in our easier problem, like an approximation of the cost that it will take us to get to the end."
+    },
+    "L:c0607": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0607"
+      ],
+      "t": 4088,
+      "text": "Okay. Awesome. So you can define this sort of by like the Manhattan distance."
+    },
+    "L:c0610": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0610"
+      ],
+      "t": 4098,
+      "text": "Um, and we can see that the cost at zero zero at zero zero is eight because you need to move like eight steps to get to eat again without any walls."
+    },
+    "L:c0611": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0611"
+      ],
+      "t": 4108,
+      "text": "Um, and if you are at, let's say two four, the cost is two."
+    },
+    "L:c0613": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0613"
+      ],
+      "t": 4118,
+      "text": "But this is actually kind of like off because there's like this wall here."
+    },
+    "L:c0614": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0614"
+      ],
+      "t": 4121,
+      "text": "So you actually need to go around so your heuristic won't be perfect."
+    },
+    "L:c0615": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0615"
+      ],
+      "t": 4125,
+      "text": "Um, but the intuition is this heuristic will allow you to favor exploring paths that are closer to your end state."
+    },
+    "L:c0612": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0612"
+      ],
+      "t": 4114,
+      "text": "But this is actually like, um, like it looks like it's like really close."
+    },
+    "L:c0622": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0622"
+      ],
+      "t": 4168,
+      "text": "So going from here to here it costs zero. And we can keep doing this once we get to."
+    },
+    "L:c0623": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0623"
+      ],
+      "t": 4176,
+      "text": "So these are still zero. Once we get to this node we actually kind of prefer going to the right."
+    },
+    "L:c0624": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0624"
+      ],
+      "t": 4182,
+      "text": "So this will be zero. But we actually like find that like you can't go that way."
+    },
+    "L:c0625": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0625"
+      ],
+      "t": 4187,
+      "text": "So you actually have to go in the other direction. So this sort of leads you astray a little bit."
+    },
+    "L:c0627": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0627"
+      ],
+      "t": 4195,
+      "text": "You can kind of see that the modified costs are higher."
+    },
+    "L:c0628": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0628"
+      ],
+      "t": 4198,
+      "text": "So there are plus two instead of plus one, but eventually you also are able to run this algorithm and get to the end."
+    },
+    "L:c0629": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0629"
+      ],
+      "t": 4205,
+      "text": "Um, but yeah. So in this case, because it's like basically just one path to get there, we don't really get any benefit from a star,"
+    },
+    "L:c0632": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0632"
+      ],
+      "t": 4229,
+      "text": "And also we have this in our state. We also keep track of the number of tickets."
+    },
+    "L:c0634": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0634"
+      ],
+      "t": 4242,
+      "text": "scales based on the number of locations times the number of tickets that you have."
+    },
+    "L:c0635": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0635"
+      ],
+      "t": 4246,
+      "text": "Um, and a way to relax. This is consider if we just got rid of like the tickets as a state."
+    },
+    "L:c0639": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0639"
+      ],
+      "t": 4266,
+      "text": "Now we can take the tram as many times as we want. Um, and then we can solve this easier problem a lot faster because there's only ten states."
+    },
+    "L:c0641": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0641"
+      ],
+      "t": 4279,
+      "text": "Right. So we kind of want to compute the future cost of this relaxed problem as our heuristic."
+    },
+    "L:c0642": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0642"
+      ],
+      "t": 4283,
+      "text": "And we can solve this using dynamic programing by just like going through all the state's computing."
+    },
+    "L:c0643": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0643"
+      ],
+      "t": 4289,
+      "text": "Um, and like, yeah, computing this with dynamic programing because that computes our future costs."
+    },
+    "L:c0645": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0645"
+      ],
+      "t": 4301,
+      "text": "let's say our heuristic at location four and tickets three will be the future cost of this relaxed problem that we've already solved."
+    },
+    "L:c0644": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0644"
+      ],
+      "t": 4296,
+      "text": "And the idea is our heuristic at each state will,"
+    },
+    "L:c0649": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0649"
+      ],
+      "t": 4331,
+      "text": "The heuristic will evaluate to the same value for all of them,"
+    },
+    "L:c0650": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0650"
+      ],
+      "t": 4334,
+      "text": "because we can kind of just like we got rid of the tickets When solving this original problem or when solving the relaxed problem okay."
+    },
+    "L:c0652": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0652"
+      ],
+      "t": 4349,
+      "text": "If you run. UX on this, we'll explore 23 states."
+    },
+    "L:c0653": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0653"
+      ],
+      "t": 4356,
+      "text": "And then if we run a star with this heuristic that we already got from solving the dynamic programing problem,"
+    },
+    "L:c0654": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0654"
+      ],
+      "t": 4364,
+      "text": "we'll actually be able to only like we actually only need to explore eight states."
+    },
+    "L:c0655": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0655"
+      ],
+      "t": 4369,
+      "text": "But this is a sort of like we also need to include sort of the cost of solving the relaxed problem,"
+    },
+    "L:c0656": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0656"
+      ],
+      "t": 4376,
+      "text": "which we needed to explore ten states in the relaxed problem. So a star in total would explore 18 states so slightly less than UX."
+    },
+    "L:c0659": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0659"
+      ],
+      "t": 4405,
+      "text": "Just like as kind of a side note, what you can do is sort of like you can reverse your problem."
+    },
+    "L:c0660": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0660"
+      ],
+      "t": 4411,
+      "text": "Like imagine like all of your uh, like your graph and you basically reverse like for every like A to B,"
+    },
+    "L:c0661": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0661"
+      ],
+      "t": 4419,
+      "text": "you go from B to A and sort of like you'll see that like the task costs in this"
+    },
+    "L:c0662": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0662"
+      ],
+      "t": 4425,
+      "text": "reverse relaxed problem is equal to the future cost in your original problem."
+    },
+    "L:c0663": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0663"
+      ],
+      "t": 4429,
+      "text": "So you can just like literally invert your graph. Um, and then um, we know we have an algorithm already that computes past costs already."
+    },
+    "L:c0664": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0664"
+      ],
+      "t": 4439,
+      "text": "So this is UCS. So you can run UCS instead of like dynamic programing if you have cycles."
+    },
+    "L:c0665": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0665"
+      ],
+      "t": 4448,
+      "text": "Okay. So as a summary here, um, we kind of thought about like ways to get rid of constraints um, or like decrease the number of states."
+    },
+    "L:c0666": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0666"
+      ],
+      "t": 4456,
+      "text": "So this turns into a much easier problem. Um, and that they're like ideally much faster to solve than the original problem."
+    },
+    "L:c0671": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0671"
+      ],
+      "t": 4489,
+      "text": "but in a relaxed problem you can consider like, oh, what if like all the tiles can just overlap?"
+    },
+    "L:c0672": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0672"
+      ],
+      "t": 4494,
+      "text": "Um, then this kind of breaks down your problem into eight independent subproblems with like a closed form solution."
+    },
+    "L:c0673": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0673"
+      ],
+      "t": 4500,
+      "text": "So this is kind of like estimating again, how far is this from this goal state."
+    },
+    "L:c0674": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0674"
+      ],
+      "t": 4505,
+      "text": "But without the constraint that your tiles can't overlap. So you can directly compute sort of like eight needs to go like three."
+    },
+    "L:c0669": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0669"
+      ],
+      "t": 4476,
+      "text": "imagine you want to solve like this eight puzzle where you want to turn like any sort of like start state into like this ordered like 12345678,"
+    },
+    "L:c0670": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0670"
+      ],
+      "t": 4484,
+      "text": "um, state. But the original problem, you kind of have to move them like one at a time,"
+    },
+    "L:c0675": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0675"
+      ],
+      "t": 4511,
+      "text": "So three away. So this is plus three and everything else you can see like one needs to go one away."
+    },
+    "L:c0676": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0676"
+      ],
+      "t": 4517,
+      "text": "Two needs to go two away and add this up and get like kind of an estimate."
+    },
+    "L:c0677": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0677"
+      ],
+      "t": 4521,
+      "text": "Estimate um future cost from this state. Okay."
+    },
+    "L:c0680": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0680"
+      ],
+      "t": 4542,
+      "text": "Um, and I guess, like the unifying sort of principle and like, we'll show that like relaxation allows you to define like a consistent heuristic."
+    },
+    "L:c0681": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0681"
+      ],
+      "t": 4551,
+      "text": "Um, is that like, we're kind of removing these constraints, right?"
+    },
+    "L:c0682": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0682"
+      ],
+      "t": 4555,
+      "text": "Like we're always reducing costs of specific actions. Like you can think of, like going through the wall, um, is like we're able to do that now."
+    },
+    "L:c0683": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0683"
+      ],
+      "t": 4563,
+      "text": "Um, so before the action, like would be infinity because you're not allowed to do that, but we're essentially reducing the cost in our problem."
+    },
+    "L:c0684": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0684"
+      ],
+      "t": 4572,
+      "text": "And so formerly a relaxation of a search problem is a problem where everything is the same."
+    },
+    "L:c0685": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0685"
+      ],
+      "t": 4581,
+      "text": "Like your start state, your actions, your graph, like everything on your end state are the same, but you've reduced the costs."
+    },
+    "L:c0686": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0686"
+      ],
+      "t": 4589,
+      "text": "So your cost of your relaxed problem is always for every edge is less than or equal to the original cost."
+    },
+    "L:c0689": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0689"
+      ],
+      "t": 4608,
+      "text": "The future cost of this relaxed problem is a consistent heuristic."
+    },
+    "L:c0690": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0690"
+      ],
+      "t": 4612,
+      "text": "So this is like a really nice way to think about like you don't have to worry about like, oh am I is like the heuristic."
+    },
+    "L:c0691": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0691"
+      ],
+      "t": 4617,
+      "text": "I'm like randomly defining like consistent or not."
+    },
+    "L:c0692": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0692"
+      ],
+      "t": 4621,
+      "text": "This is just like a systematic way you can think about defining, um, a heuristic that will work for a star."
+    },
+    "L:c0695": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0695"
+      ],
+      "t": 4636,
+      "text": "Okay. Um, so HMS is equal, like to the future cost of, um, you have a relaxed problem."
+    },
+    "L:c0696": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0696"
+      ],
+      "t": 4643,
+      "text": "So we know that like, per that, like triangle inequality again."
+    },
+    "L:c0697": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0697"
+      ],
+      "t": 4647,
+      "text": "Um, this is less than or equal to the cost."
+    },
+    "L:c0698": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0698"
+      ],
+      "t": 4650,
+      "text": "Um, if to go to like any other like state plus um, like, uh, the heuristic evaluated there to like, um, yeah."
+    },
+    "L:c0699": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0699"
+      ],
+      "t": 4662,
+      "text": "Like basically the future cost from that point, like to the end."
+    },
+    "L:c0703": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0703"
+      ],
+      "t": 4679,
+      "text": "And then by like the definition of relaxation, um, we know that like uh, we're only reducing costs."
+    },
+    "L:c0706": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0706"
+      ],
+      "t": 4707,
+      "text": "And if you remember like the definition of consistency this is exactly the equation for our modified edge costs."
+    },
+    "L:c0708": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0708"
+      ],
+      "t": 4720,
+      "text": "And that is greater than zero. So that means that uh our heuristic is consistent."
+    },
+    "L:c0709": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0709"
+      ],
+      "t": 4727,
+      "text": "And and by that it's like again, like the modified edge costs of this problem are, uh, non-negative."
+    },
+    "L:c0713": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0713"
+      ],
+      "t": 4759,
+      "text": "So like, um, like that grid problem where we're able to estimate distance using just like a formula."
+    },
+    "L:c0714": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0714"
+      ],
+      "t": 4765,
+      "text": "Um, and also thinking about how you can break like a harder problem into independent subproblems, as in like the eight puzzle example."
+    },
+    "L:c0719": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0719"
+      ],
+      "t": 4796,
+      "text": "So if you have two consistent heuristics, then your you can define a heuristic that is just the max of the two of them."
+    },
+    "L:c0720": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0720"
+      ],
+      "t": 4804,
+      "text": "And we can show that this is consistent."
+    },
+    "L:c0721": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0721"
+      ],
+      "t": 4808,
+      "text": "Just by like, following through with, like the inequalities, um, and showing."
+    },
+    "L:c0718": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0718"
+      ],
+      "t": 4791,
+      "text": "Um, and like the idea is that you can actually, like, combine these together."
+    },
+    "L:c0722": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0722"
+      ],
+      "t": 4814,
+      "text": "Yeah. I'll skip over this, but yeah, if you can show that you can basically combine heuristics together and that heuristic is still consistent."
+    },
+    "L:c0723": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0723"
+      ],
+      "t": 4823,
+      "text": "Okay. Awesome. Um, well, I guess in summary, um, we talked about UCS and Astar in this lecture."
+    },
+    "L:c0724": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0724"
+      ],
+      "t": 4833,
+      "text": "These are like two exact algorithms that we can solve, or we can use, um, to find the minimum cost, even if our graph has cycles."
+    },
+    "L:c0725": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0725"
+      ],
+      "t": 4843,
+      "text": "But we do require that, um, every edge has a non-negative cost."
+    },
+    "L:c0726": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0726"
+      ],
+      "t": 4848,
+      "text": "Um, and yeah, UX, we talked about how we are ordering states and kind of, uh,"
+    },
+    "L:c0727": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0727"
+      ],
+      "t": 4855,
+      "text": "exploring them in order of increasing past cost and in like the general sense,"
+    },
+    "L:c0728": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0728"
+      ],
+      "t": 4860,
+      "text": "you can't really do better than UX if you don't have any sort of like heuristic or prior."
+    },
+    "L:c0729": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0729"
+      ],
+      "t": 4865,
+      "text": "and then a star. We kind of talked about how we're able to incorporate, um, sort of like knowledge of like art and state,"
+    },
+    "L:c0730": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0730"
+      ],
+      "t": 4872,
+      "text": "like what direction we want to go in sort of this domain knowledge via some heuristic to speed up the search algorithm."
+    },
+    "L:c0732": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0732"
+      ],
+      "t": 4885,
+      "text": "Um, and as well as talking about like some ways to define relaxed problems, which are sort of like guaranteed to give you a, um, consistent heuristic."
+    },
+    "L:c0733": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0733"
+      ],
+      "t": 4898,
+      "text": "Um, cool. And then for next lecture, um, I think Percy will talk about we'll start like a unit on MDPs and talk about,"
+    },
+    "L:c0734": {
+      "kind": "lecture",
+      "caption_ids": [
+        "c0734"
+      ],
+      "t": 4906,
+      "text": "um, what happens when actions have like non-deterministic outcomes."
+    }
+  },
+  "bindings": {
+    "ucs_astar.py:11": "speech:180",
+    "ucs_astar.py:12": "speech:198",
+    "ucs_astar.py:13": "speech:208",
+    "ucs_astar.py:14": "speech:212",
+    "ucs_astar.py:15": "speech:231",
+    "ucs_astar.py:17": "speech:283",
+    "ucs_astar.py:19": "speech:289",
+    "ucs_astar.py:21": "speech:317",
+    "ucs_astar.py:22": "speech:317",
+    "ucs_astar.py:24": "speech:324",
+    "ucs_astar.py:40": "speech:328",
+    "ucs_astar.py:41": "speech:333",
+    "ucs_astar.py:42": "speech:343",
+    "ucs_astar.py:43": "speech:343",
+    "ucs_astar.py:44": "speech:350",
+    "ucs_astar.py:45": "speech:350",
+    "ucs_astar.py:46": "speech:362",
+    "ucs_astar.py:47": "speech:369",
+    "ucs_astar.py:49": "speech:379",
+    "ucs_astar.py:53": "speech:399",
+    "ucs_astar.py:57": "speech:425",
+    "ucs_astar.py:58": "speech:438",
+    "ucs_astar.py:133": "speech:460",
+    "ucs_astar.py:143": "speech:460",
+    "ucs_astar.py:144": "speech:463",
+    "ucs_astar.py:146": "speech:484",
+    "ucs_astar.py:147": "speech:501",
+    "ucs_astar.py:148": "speech:507",
+    "ucs_astar.py:151": "speech:539",
+    "ucs_astar.py:152": "speech:573",
+    "ucs_astar.py:153": "speech:607",
+    "ucs_astar.py:155": "speech:653",
+    "ucs_astar.py:156": "speech:688",
+    "ucs_astar.py:157": "speech:688",
+    "ucs_astar.py:158": "speech:688",
+    "ucs_astar.py:159": "speech:688",
+    "ucs_astar.py:162": "speech:740",
+    "ucs_astar.py:163": "speech:759",
+    "ucs_astar.py:164": "speech:776",
+    "ucs_astar.py:165": "speech:787",
+    "ucs_astar.py:167": "speech:813",
+    "ucs_astar.py:168": "speech:824",
+    "ucs_astar.py:170": "speech:860",
+    "ucs_astar.py:171": "speech:874",
+    "ucs_astar.py:134": "speech:891",
+    "ucs_astar.py:265": "speech:905",
+    "ucs_astar.py:266": "speech:905",
+    "ucs_astar.py:267": "speech:912",
+    "ucs_astar.py:268": "speech:920",
+    "ucs_astar.py:272": "speech:931",
+    "ucs_astar.py:273": "speech:943",
+    "ucs_astar.py:295": "speech:943",
+    "ucs_astar.py:182": "speech:952",
+    "ucs_astar.py:189": "speech:952",
+    "ucs_astar.py:192": "speech:976",
+    "ucs_astar.py:193": "speech:1007",
+    "ucs_astar.py:210": "speech:1247",
+    "ucs_astar.py:220": "speech:1257",
+    "ucs_astar.py:221": "speech:1273",
+    "ucs_astar.py:223": "speech:1372",
+    "ucs_astar.py:214": "speech:1444",
+    "ucs_astar.py:215": "speech:1463",
+    "ucs_astar.py:216": "speech:1483",
+    "ucs_astar.py:217": "speech:1490",
+    "ucs_astar.py:280": "speech:1538",
+    "ucs_astar.py:519": "speech:1538",
+    "ucs_astar.py:282": "speech:1555",
+    "ucs_astar.py:283": "speech:1555",
+    "ucs_astar.py:284": "speech:1555",
+    "ucs_astar.py:521": "speech:1555",
+    "ucs_astar.py:522": "speech:1555",
+    "ucs_astar.py:523": "speech:1555",
+    "ucs_astar.py:531": "speech:1555",
+    "ucs_astar.py:533": "speech:1555",
+    "ucs_astar.py:285": "speech:1561",
+    "ucs_astar.py:286": "speech:1561",
+    "ucs_astar.py:288": "speech:1561",
+    "ucs_astar.py:524": "speech:1561",
+    "ucs_astar.py:525": "speech:1561",
+    "ucs_astar.py:535": "speech:1561",
+    "ucs_astar.py:290": "speech:1569",
+    "ucs_astar.py:354": "speech:1569",
+    "ucs_astar.py:460": "speech:1569",
+    "ucs_astar.py:291": "speech:1581",
+    "ucs_astar.py:355": "speech:1581",
+    "ucs_astar.py:294": "speech:1598",
+    "ucs_astar.py:358": "speech:1598",
+    "ucs_astar.py:296": "speech:1663",
+    "ucs_astar.py:298": "speech:1663",
+    "ucs_astar.py:299": "speech:1685",
+    "ucs_astar.py:135": "speech:1715",
+    "ucs_astar.py:302": "speech:1725",
+    "ucs_astar.py:304": "speech:1757",
+    "ucs_astar.py:305": "speech:1775",
+    "ucs_astar.py:309": "speech:1884",
+    "ucs_astar.py:310": "speech:1931",
+    "ucs_astar.py:314": "speech:1995",
+    "ucs_astar.py:315": "speech:2004",
+    "ucs_astar.py:318": "speech:2022",
+    "ucs_astar.py:319": "speech:2071",
+    "ucs_astar.py:320": "speech:2101",
+    "ucs_astar.py:321": "speech:2101",
+    "ucs_astar.py:322": "speech:2101",
+    "ucs_astar.py:327": "speech:2286",
+    "ucs_astar.py:137": "speech:2308",
+    "ucs_astar.py:138": "speech:2327",
+    "ucs_astar.py:27": "speech:2357",
+    "ucs_astar.py:335": "speech:2370",
+    "ucs_astar.py:337": "speech:2406",
+    "ucs_astar.py:340": "speech:2433",
+    "ucs_astar.py:342": "speech:2456",
+    "ucs_astar.py:345": "speech:2585",
+    "ucs_astar.py:347": "speech:2602",
+    "ucs_astar.py:348": "speech:2612",
+    "ucs_astar.py:349": "speech:2623",
+    "ucs_astar.py:351": "speech:2683",
+    "ucs_astar.py:352": "speech:2692",
+    "ucs_astar.py:353": "speech:2714",
+    "ucs_astar.py:362": "speech:2829",
+    "ucs_astar.py:363": "speech:2839",
+    "ucs_astar.py:364": "speech:2843",
+    "ucs_astar.py:365": "speech:2860",
+    "ucs_astar.py:368": "speech:2875",
+    "ucs_astar.py:369": "speech:2882",
+    "ucs_astar.py:370": "speech:2882",
+    "ucs_astar.py:371": "speech:2888",
+    "ucs_astar.py:372": "speech:2888",
+    "ucs_astar.py:374": "speech:2899",
+    "ucs_astar.py:375": "speech:2921",
+    "ucs_astar.py:376": "speech:2933",
+    "ucs_astar.py:481": "speech:2940",
+    "ucs_astar.py:483": "speech:2950",
+    "ucs_astar.py:484": "speech:2950",
+    "ucs_astar.py:486": "speech:2950",
+    "ucs_astar.py:377": "speech:2964",
+    "ucs_astar.py:379": "speech:3010",
+    "ucs_astar.py:456": "speech:3074",
+    "ucs_astar.py:461": "speech:3094",
+    "ucs_astar.py:462": "speech:3094",
+    "ucs_astar.py:463": "speech:3098",
+    "ucs_astar.py:465": "speech:3098",
+    "ucs_astar.py:384": "speech:3335",
+    "ucs_astar.py:385": "speech:3335",
+    "ucs_astar.py:386": "speech:3335",
+    "ucs_astar.py:387": "speech:3335",
+    "ucs_astar.py:391": "speech:3372",
+    "ucs_astar.py:392": "speech:3397",
+    "ucs_astar.py:393": "speech:3403",
+    "ucs_astar.py:394": "speech:3420",
+    "ucs_astar.py:395": "speech:3423",
+    "ucs_astar.py:396": "speech:3423",
+    "ucs_astar.py:402": "speech:3654",
+    "ucs_astar.py:403": "speech:3677",
+    "ucs_astar.py:404": "speech:3677",
+    "ucs_astar.py:629": "speech:3677",
+    "ucs_astar.py:654": "speech:3677",
+    "ucs_astar.py:407": "speech:3702",
+    "ucs_astar.py:409": "speech:3739",
+    "ucs_astar.py:410": "speech:3739",
+    "ucs_astar.py:413": "speech:3796",
+    "ucs_astar.py:415": "speech:3840",
+    "ucs_astar.py:417": "speech:3840",
+    "ucs_astar.py:418": "speech:3858",
+    "ucs_astar.py:419": "speech:3867",
+    "ucs_astar.py:429": "speech:3897",
+    "ucs_astar.py:430": "speech:3904",
+    "ucs_astar.py:497": "speech:3935",
+    "ucs_astar.py:499": "speech:3947",
+    "ucs_astar.py:500": "speech:3951",
+    "ucs_astar.py:501": "speech:3951",
+    "ucs_astar.py:503": "speech:3958",
+    "ucs_astar.py:504": "speech:3964",
+    "ucs_astar.py:506": "speech:4004",
+    "ucs_astar.py:509": "speech:4035",
+    "ucs_astar.py:517": "speech:4056",
+    "ucs_astar.py:528": "speech:4063",
+    "ucs_astar.py:529": "speech:4069",
+    "ucs_astar.py:537": "speech:4092",
+    "ucs_astar.py:539": "speech:4092",
+    "ucs_astar.py:540": "speech:4097",
+    "ucs_astar.py:547": "speech:4097",
+    "ucs_astar.py:544": "speech:4108",
+    "ucs_astar.py:545": "speech:4108",
+    "ucs_astar.py:548": "speech:4108",
+    "ucs_astar.py:549": "speech:4114",
+    "ucs_astar.py:550": "speech:4121",
+    "ucs_astar.py:551": "speech:4125",
+    "ucs_astar.py:556": "speech:4176",
+    "ucs_astar.py:557": "speech:4191",
+    "ucs_astar.py:510": "speech:4213",
+    "ucs_astar.py:564": "speech:4276",
+    "ucs_astar.py:565": "speech:4276",
+    "ucs_astar.py:567": "speech:4276",
+    "ucs_astar.py:568": "speech:4276",
+    "ucs_astar.py:569": "speech:4279",
+    "ucs_astar.py:571": "speech:4279",
+    "ucs_astar.py:573": "speech:4296",
+    "ucs_astar.py:578": "speech:4301",
+    "ucs_astar.py:575": "speech:4331",
+    "ucs_astar.py:576": "speech:4334",
+    "ucs_astar.py:580": "speech:4344",
+    "ucs_astar.py:581": "speech:4349",
+    "ucs_astar.py:582": "speech:4356",
+    "ucs_astar.py:584": "speech:4356",
+    "ucs_astar.py:585": "speech:4376",
+    "ucs_astar.py:586": "speech:4376",
+    "ucs_astar.py:589": "speech:4411",
+    "ucs_astar.py:590": "speech:4411",
+    "ucs_astar.py:593": "speech:4439",
+    "ucs_astar.py:596": "speech:4456",
+    "ucs_astar.py:597": "speech:4456",
+    "ucs_astar.py:598": "speech:4456",
+    "ucs_astar.py:511": "speech:4463",
+    "ucs_astar.py:601": "speech:4470",
+    "ucs_astar.py:602": "speech:4470",
+    "ucs_astar.py:603": "speech:4476",
+    "ucs_astar.py:605": "speech:4484",
+    "ucs_astar.py:606": "speech:4489",
+    "ucs_astar.py:610": "speech:4505",
+    "ucs_astar.py:512": "speech:4517",
+    "ucs_astar.py:620": "speech:4555",
+    "ucs_astar.py:622": "speech:4555",
+    "ucs_astar.py:624": "speech:4572",
+    "ucs_astar.py:625": "speech:4581",
+    "ucs_astar.py:626": "speech:4589",
+    "ucs_astar.py:628": "speech:4599",
+    "ucs_astar.py:630": "speech:4632",
+    "ucs_astar.py:631": "speech:4636",
+    "ucs_astar.py:632": "speech:4675",
+    "ucs_astar.py:638": "speech:4759",
+    "ucs_astar.py:639": "speech:4765",
+    "ucs_astar.py:513": "speech:4775",
+    "ucs_astar.py:642": "speech:4781",
+    "ucs_astar.py:643": "speech:4781",
+    "ucs_astar.py:644": "speech:4791",
+    "ucs_astar.py:645": "speech:4791",
+    "ucs_astar.py:647": "speech:4791",
+    "ucs_astar.py:648": "speech:4791",
+    "ucs_astar.py:650": "speech:4796",
+    "ucs_astar.py:651": "speech:4796",
+    "ucs_astar.py:652": "speech:4796",
+    "ucs_astar.py:655": "speech:4796",
+    "ucs_astar.py:656": "speech:4796",
+    "ucs_astar.py:657": "speech:4804",
+    "ucs_astar.py:658": "speech:4804",
+    "ucs_astar.py:659": "speech:4804",
+    "ucs_astar.py:660": "speech:4804",
+    "ucs_astar.py:30": "speech:4823",
+    "ucs_astar.py:595": "speech:4823",
+    "ucs_astar.py:33": "speech:4860",
+    "ucs_astar.py:34": "speech:4865",
+    "ucs_astar.py:35": "speech:4885",
+    "ucs_astar.py:37": "speech:4898"
+  },
+  "report": {
+    "segments": 270,
+    "notes": 180,
+    "empty": 60,
+    "failed": 30,
+    "skipped_deadline": 0,
+    "nothing_picked": 30
+  }
+}
