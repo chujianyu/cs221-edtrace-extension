@@ -1,0 +1,63 @@
+# TEMPORARY (branch test/bayes-targeted only; never merged): run the shipped --targeted-notes pipeline on the Bayes
+# lecture, unchanged, without installing anything, and print what the "heterogeneously missing information" line gets.
+name: test-bayes-targeted
+on:
+  push:
+    branches: [test/bayes-targeted]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy scikit-learn
+      - name: Set up Alisha's generator (same as process-recordings.yml)
+        run: |
+          pip install -r explanations/requirements-local.txt huggingface-hub
+          python -m venv explanations/.cache/metrics-venv
+          explanations/.cache/metrics-venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+          explanations/.cache/metrics-venv/bin/pip install -r explanations/requirements-metrics.txt
+      - name: Cache tokenizers, the NLI model and the textbook library
+        uses: actions/cache@v4
+        with:
+          path: |
+            explanations/.cache/huggingface
+            explanations/.cache/textbooks
+          key: explanation-inputs-${{ hashFiles('explanations/local_pipeline.py', 'explanations/textbook_sources.py') }}
+      - name: Targeted pipeline on bayes (not installed)
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL || 'https://cs221-proxy-stanford.northcentralus.cloudapp.azure.com/v1' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'Qwen/Qwen3.5-9B' }}
+        run: |
+          python -c "import sys; sys.path.insert(0, 'recording_ingest_pipeline'); import explain_new_lectures as e; e.setup()"
+          args="--lecture bayes --source live --method qwen_selected --install-method qwen_selected --backend endpoint --endpoint-model $LLM_MODEL --no-install --targeted-notes --out $RUNNER_TEMP/run"
+          python -m explanations.run_lectures $args || python -m explanations.run_lectures $args --resume
+      - name: What the line gets
+        run: |
+          python - <<'PY'
+          import json, os
+          run = os.path.join(os.environ["RUNNER_TEMP"], "run", "bayes")
+          inp = json.load(open(f"{run}/qwen_selected/targeted/inputs.json"))
+          for stage in ("repaired", "targeted"):
+              cards = json.load(open(f"{run}/qwen_selected/{stage}/explanations.json"))["lines"]
+              units = json.load(open(f"{run}/qwen_selected/{stage}/units.json"))
+              for key, ctx in inp["contexts"].items():
+                  if "heterogeneously" in ctx.get("display", "") + ctx.get("code", ""):
+                      print(f"=== {stage} ({'her binding on 20-line sections' if stage == 'repaired' else 'targeted, what would ship'})")
+                      print("line:", key, "| topic:", units["lines"][key].get("teaching_topic"), "| anchor:", ctx.get("anchor"))
+                      for t in cards[key]["what"]:
+                          print("  NOTE:", t)
+                      if stage == "targeted":
+                          topic = units["lines"][key].get("teaching_topic")
+                          full = json.load(open(f"{run}/qwen_selected/repaired/units.json"))
+                          ids = {u for k, r in full["lines"].items() if r.get("teaching_topic") == topic for u in r["unit_ids"]}
+                          print(f"  -- all {len(ids)} notes written for this line's section:")
+                          for u in full["units"]:
+                              if u["id"] in ids:
+                                  print("   *", u["text"])
+          print(open(f"{run}/metrics/table.md").read() if os.path.exists(f"{run}/metrics/table.md") else "no metrics table")
+          PY
