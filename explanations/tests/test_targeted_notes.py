@@ -222,10 +222,32 @@ class FakeRunner:
 class SpeechTests(unittest.TestCase):
     def test_a_lines_speech_runs_from_its_timestamp_to_the_next_lines(self):
         prepared, contexts = speech_lecture()
-        segs = {s['keys'][0]: s['caption_ids'] for s in speech_segments(prepared, contexts)}
-        self.assertEqual(segs['b.py:10'], ['c2', 'c3', 'c4'])    # 104 s to line 11's 114 s, plus 10 s of slack
-        self.assertEqual(segs['b.py:11'], ['c4'])                # at least 12 s, not into the next line's 300 s
-        self.assertNotIn('b.py:12', segs)                        # "Okay." is not speech worth a note
+        segs = lambda w: {s['keys'][0]: s['caption_ids'] for s in speech_segments(prepared, contexts, w)}
+        self.assertEqual(segs('cut')['b.py:10'], ['c2', 'c3', 'c4'])    # 104 s up to line 11's 114 s, but at least 12 s
+        self.assertEqual(segs('cut')['b.py:11'], ['c4'])
+        self.assertEqual(segs('slack')['b.py:10'], ['c2', 'c3', 'c4'])  # ...plus 10 s of slack
+        self.assertEqual(segs('slack')['b.py:11'], ['c4'])           # at least 12 s, not into the next line's 300 s
+        self.assertNotIn('b.py:12', segs('slack'))                   # "Okay." is not speech worth a note
+        # pick: candidates from one caption earlier to 30 s past the last caption of the cut
+        self.assertEqual(segs('pick')['b.py:10'], ['c1', 'c2', 'c3', 'c4'])
+        self.assertEqual(segs('pick')['b.py:11'], ['c3', 'c4'])
+
+    def test_pick_writes_only_from_the_picked_captions(self):
+        prepared, contexts = speech_lecture()
+        picks = [{'labels': {'1': 'O', '2': 'T', '3': 'T', '4': 'O'}},        # line 10: c2, c3
+                 {'labels': {'1': 'O', '2': 'O'}}]                            # line 11: nothing about it
+        note = {'label': 'Mechanism', 'question': 'How?', 'answer': 'Unobserved variables are marginalized out.',
+                'sources': ['L:c3']}
+        picker, writer = FakeRunner(picks), FakeRunner([note])
+        with tempfile.TemporaryDirectory() as t:
+            got = speech_notes(writer, prepared, contexts, t, window='pick', picker=picker)
+        self.assertEqual(picker.calls[0]['TARGET'], ['- Handle heterogeneously missing information, both at training and test time'])
+        self.assertEqual(picker.calls[0]['notes_after'], ['- Incorporate prior knowledge', '- Something said with no speech'])
+        self.assertEqual([s['id'] for s in writer.calls[0]['speech']], ['L:c2', 'L:c3'])
+        self.assertEqual(len(writer.calls), 1)                        # nothing picked for line 11: no writer call
+        self.assertEqual(got['report'], {'segments': 2, 'notes': 1, 'empty': 1, 'failed': 0, 'skipped_deadline': 0,
+                                         'nothing_picked': 1})
+        self.assertEqual(got['bindings'], {'b.py:10': 'speech:104'})
 
     def test_speech_note_is_checked_and_bound_first_to_its_line(self):
         prepared, contexts = speech_lecture()
@@ -239,7 +261,7 @@ class SpeechTests(unittest.TestCase):
         empty = {'question': '', 'answer': ''}
         runner = FakeRunner([echo, good, framed, empty])   # line 10: echo rejected, retried; line 11: framed, then empty
         with tempfile.TemporaryDirectory() as t:
-            got = speech_notes(runner, prepared, contexts, t)
+            got = speech_notes(runner, prepared, contexts, t, window='slack')
         self.assertEqual(got['report'], {'segments': 2, 'notes': 1, 'empty': 1, 'failed': 0, 'skipped_deadline': 0})
         self.assertEqual(got['bindings'], {'b.py:10': 'speech:104'})
         self.assertEqual(got['units'][0]['text'], 'How can it cope with missing values? Unobserved variables are simply '
@@ -258,9 +280,9 @@ class SpeechTests(unittest.TestCase):
         good = {'label': 'Mechanism', 'question': 'How?', 'answer': 'Unobserved variables are marginalized out.',
                 'sources': ['L:c3']}
         with tempfile.TemporaryDirectory() as t:
-            speech_notes(FakeRunner([good, {'question': '', 'answer': ''}]), prepared, contexts, t)
+            speech_notes(FakeRunner([good, {'question': '', 'answer': ''}]), prepared, contexts, t, window='slack')
             again = FakeRunner([])
-            got = speech_notes(again, prepared, contexts, t)
+            got = speech_notes(again, prepared, contexts, t, window='slack')
         self.assertEqual(again.calls, [])
         self.assertEqual(got['report']['notes'], 1)
 

@@ -56,7 +56,10 @@ NEAR_BONUS = 0.1        # the note cites the line's moment in the lecture or a s
 RESTATES = 0.5          # fresh=True: skip a note on a line when this share of its words is already on the line
 SMALL_CODE_RANGE = 15
 SEGMENT_MIN, SEGMENT_MAX = 12, 75   # speech that belongs to a line: its timestamp to the next line's (min 12 s if that is under 6 s, max 75 s)
-SEGMENT_SLACK = 10                  # ...plus this much past the next line's timestamp: alignment is often a few seconds early
+SEGMENT_SLACK = 10                  # window 'slack': ...plus this much past the next line's timestamp
+SPEECH_WINDOW = 'pick'              # 'cut' (timestamp to next timestamp), 'slack' (+SEGMENT_SLACK) or 'pick' (below)
+PICK_AFTER = 30                     # 'pick': candidates run from one caption before the line's speech to 30 s after it,
+                                    # and the model first picks the captions that are about the line (window study, 42 groups)
 SPEECH_WORDS = 40                   # a speech note's answer length limit (plus a question of at most 15 words)     # (a whole generation section is longer, so citing it is not "near")
 
 
@@ -118,9 +121,11 @@ SPEECH_TASK = (
 SPEECH_LABELS = {'Concept', 'Mechanism', 'Connection', 'Contrast', 'Trade-off', 'Example'}
 
 
-def speech_segments(prepared, contexts):
-    """[{anchor, keys, caption_ids}]: the speech from each discussed timestamp up to the next one. Lines that share
-    a timestamp (shown together) share a segment."""
+def speech_segments(prepared, contexts, window=None):
+    """[{anchor, keys, caption_ids}]: the speech from each discussed timestamp up to the next one (window 'cut'),
+    10 s further ('slack'), or the candidates a model picks from ('pick': one caption earlier, 30 s further). Lines
+    that share a timestamp (shown together) share a segment; one with under 8 words of speech in its cut has none."""
+    window = window or SPEECH_WINDOW
     import bisect
     captions = prepared['captions']
     order = sorted(captions, key=lambda c: captions[c]['start'])
@@ -132,12 +137,17 @@ def speech_segments(prepared, contexts):
     anchors = sorted(groups)
     segments = []
     for n, a in enumerate(anchors):
-        end = min(anchors[n + 1] + SEGMENT_SLACK if n + 1 < len(anchors) else a + SEGMENT_MAX, a + SEGMENT_MAX)
-        end = max(end, a + SEGMENT_MIN)
-        ids = order[bisect.bisect_left(starts, a - 2):bisect.bisect_left(starts, end)]
-        if sum(len(captions[c]['text'].split()) for c in ids) >= 8:
-            keys = sorted(groups[a], key=lambda k: int(k.rsplit(':', 1)[1]))
-            segments.append({'anchor': a, 'keys': keys, 'caption_ids': ids})
+        nxt = anchors[n + 1] if n + 1 < len(anchors) else a + SEGMENT_MAX
+        end = max(min(nxt + (SEGMENT_SLACK if window == 'slack' else 0), a + SEGMENT_MAX), a + SEGMENT_MIN)
+        lo, hi = bisect.bisect_left(starts, a - 2), bisect.bisect_left(starts, end)
+        if sum(len(captions[c]['text'].split()) for c in order[lo:hi]) < 8:
+            continue
+        if window == 'pick':
+            last = starts[hi - 1] if hi > lo else a
+            lo = lo - 1 if lo and starts[lo - 1] >= a - 15 else lo
+            hi = bisect.bisect_right(starts, last + PICK_AFTER)
+        keys = sorted(groups[a], key=lambda k: int(k.rsplit(':', 1)[1]))
+        segments.append({'anchor': a, 'keys': keys, 'caption_ids': order[lo:hi]})
     return segments
 
 
@@ -181,8 +191,42 @@ def speech_request(seg, contexts, keys_sorted, position, captions):
     return ids, payload, check
 
 
-def speech_notes(runner, prepared, contexts, out, deadline=None):
+PICK_TASK = (
+    'You are labeling a lecture transcript. A student reading the lecture notes is on the TARGET line(s). The notes '
+    'lines just before and just after are given for context. Below is the speech from around that moment, one caption '
+    'per numbered item, in order.\n\nFor EACH caption, label what the lecturer is talking about:\n'
+    '  T = the TARGET line(s): saying, explaining, motivating, elaborating on, or giving an example of what the target '
+    'line says\n  O = something else: a previous or next line of the notes, or another topic\n'
+    '  F = filler with no content (e.g. "Okay.", "Um, so", logistics)\n'
+    'A caption that continues a point about the target line (e.g. "Well, those are just ...") is T even if it does not '
+    'repeat its words. Judge by meaning, not by word overlap.\n\n'
+    'Return only JSON: {"labels": {"1": "T", "2": "O", ...}} with one entry per caption number.')
+
+
+def pick_request(seg, contexts, keys_sorted, position, captions):
+    """(payload, check) asking which candidate captions are about the segment's lines; check returns the picked ids."""
+    show = lambda k: (contexts[k].get('display') or contexts[k].get('code', '')).strip()
+    first, last = position[seg['keys'][0]], position[seg['keys'][-1]]
+    ids = seg['caption_ids']
+    payload = {'notes_before': [show(k) for k in keys_sorted[max(0, first - 4):first]],
+               'TARGET': [show(k) for k in seg['keys']][:6],
+               'notes_after': [show(k) for k in keys_sorted[last + 1:last + 5]],
+               'captions': {str(i + 1): captions[c]['text'] for i, c in enumerate(ids)}}
+
+    def check(value):
+        labels = value.get('labels')
+        if not isinstance(labels, dict) or any(str(i + 1) not in labels for i in range(len(ids))):
+            raise ValueError('Return {"labels": {...}} with one entry per caption number')
+        got = {str(i + 1): str(labels[str(i + 1)]).strip().upper()[:1] for i in range(len(ids))}
+        if not set(got.values()) <= {'T', 'O', 'F'}:
+            raise ValueError('Each label is T, O or F')
+        return [c for i, c in enumerate(ids) if got[str(i + 1)] == 'T']
+    return payload, check
+
+
+def speech_notes(runner, prepared, contexts, out, deadline=None, window=None, picker=None):
     """One note per discussed timestamp from what was said then. Returns {units, evidence, bindings, report}.
+    With window 'pick', `picker` (default: the writer's runner) first picks the captions about the line.
     Answers are saved in out/notes.json, so an interrupted run resumes; past the deadline, the rest are skipped."""
     from .local_teaching import checked_completion
     out = Path(out)
@@ -191,8 +235,11 @@ def speech_notes(runner, prepared, contexts, out, deadline=None):
     keys_sorted = sorted(contexts, key=lambda k: int(k.rsplit(':', 1)[1]))
     position = {k: i for i, k in enumerate(keys_sorted)}
     units, evidence, bindings = [], {}, {}
+    window = window or SPEECH_WINDOW
     report = {'segments': 0, 'notes': 0, 'empty': 0, 'failed': 0, 'skipped_deadline': 0}
-    for seg in speech_segments(prepared, contexts):
+    if window == 'pick':
+        report['nothing_picked'] = 0
+    for seg in speech_segments(prepared, contexts, window):
         report['segments'] += 1
         tag = f"{seg['anchor']:.0f}"
         if tag not in saved:
@@ -202,9 +249,18 @@ def speech_notes(runner, prepared, contexts, out, deadline=None):
                 except TimeoutError:
                     report['skipped_deadline'] += 1
                     continue
-            ids, payload, check = speech_request(seg, contexts, keys_sorted, position, captions)
             try:
-                saved[tag] = checked_completion(runner, SPEECH_TASK, payload, 220, check)
+                if window == 'pick':
+                    pick_payload, pick_check = pick_request(seg, contexts, keys_sorted, position, captions)
+                    picked = checked_completion(picker or runner, PICK_TASK, pick_payload, 400, pick_check)
+                    seg = {**seg, 'caption_ids': picked}
+                    if not picked:
+                        saved[tag] = {'nothing_picked': True}
+                if seg['caption_ids']:
+                    ids, payload, check = speech_request(seg, contexts, keys_sorted, position, captions)
+                    saved[tag] = checked_completion(runner, SPEECH_TASK, payload, 220, check)
+                    if saved[tag] and window == 'pick':
+                        saved[tag]['picked'] = seg['caption_ids']
             except ValueError:
                 saved[tag] = {'failed': True}
             except TimeoutError:
@@ -212,6 +268,9 @@ def speech_notes(runner, prepared, contexts, out, deadline=None):
                 continue
             write_json(out / 'notes.json', saved)
         got = saved[tag]
+        if got and got.get('nothing_picked'):
+            report['nothing_picked'] += 1
+            got = None
         if not got:
             report['empty'] += 1
             continue
@@ -248,7 +307,7 @@ def speech_coverage(bindings, units, contexts, prepared):
     df = Counter(w for c in captions.values() for w in set(toks(c['text'])))
     total = len(captions)
     scores = []
-    for seg in speech_segments(prepared, contexts):
+    for seg in speech_segments(prepared, contexts, 'cut'):
         tf = Counter(w for c in seg['caption_ids'] for w in toks(captions[c]['text']))
         for k in seg['keys']:
             on_slide = set(toks(contexts[k].get('display', '') + ' ' + contexts[k].get('code', '')))
