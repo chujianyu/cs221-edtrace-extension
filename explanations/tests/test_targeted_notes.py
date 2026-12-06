@@ -229,17 +229,21 @@ class SpeechTests(unittest.TestCase):
 
     def test_speech_note_is_checked_and_bound_first_to_its_line(self):
         prepared, contexts = speech_lecture()
-        good = {'label': 'Mechanism', 'note': 'Unobserved variables are simply marginalized out, so missing values '
-                'need no special handling.', 'sources': ['L:c3']}
-        echo = {'label': 'Concept', 'note': 'Handles heterogeneously missing information at training and test time.',
-                'sources': ['L:c2']}
-        framed = {'label': 'Mechanism', 'note': 'The lecturer explains that missing values are handled.', 'sources': ['L:c3']}
-        runner = FakeRunner([echo, good, framed, {'note': ''}])   # line 10: echo rejected, retried; line 11: framed, empty
+        good = {'label': 'Mechanism', 'question': 'How can it cope with missing values?',
+                'answer': 'Unobserved variables are simply marginalized out, so missing values need no special handling.',
+                'sources': ['L:c3']}
+        echo = {'label': 'Concept', 'question': 'What does this mean?',
+                'answer': 'Handles heterogeneously missing information at training and test time.', 'sources': ['L:c2']}
+        framed = {'label': 'Mechanism', 'question': 'Why?', 'answer': 'The lecturer explains that missing values are handled.',
+                  'sources': ['L:c3']}
+        empty = {'question': '', 'answer': ''}
+        runner = FakeRunner([echo, good, framed, empty])   # line 10: echo rejected, retried; line 11: framed, then empty
         with tempfile.TemporaryDirectory() as t:
             got = speech_notes(runner, prepared, contexts, t)
         self.assertEqual(got['report'], {'segments': 2, 'notes': 1, 'empty': 1, 'failed': 0, 'skipped_deadline': 0})
         self.assertEqual(got['bindings'], {'b.py:10': 'speech:104'})
-        self.assertIn('marginalized', got['units'][0]['text'])
+        self.assertEqual(got['units'][0]['text'], 'How can it cope with missing values? Unobserved variables are simply '
+                         'marginalized out, so missing values need no special handling.')
         self.assertEqual(got['evidence']['L:c3']['caption_ids'], ['c3'])
         self.assertEqual([s['id'] for s in runner.calls[0]['speech']], ['L:c2', 'L:c3'])
         # binding: the speech note goes first on its line, and only there
@@ -251,9 +255,10 @@ class SpeechTests(unittest.TestCase):
 
     def test_answers_are_saved_so_a_rerun_makes_no_new_calls(self):
         prepared, contexts = speech_lecture()
-        good = {'label': 'Mechanism', 'note': 'Unobserved variables are marginalized out.', 'sources': ['L:c3']}
+        good = {'label': 'Mechanism', 'question': 'How?', 'answer': 'Unobserved variables are marginalized out.',
+                'sources': ['L:c3']}
         with tempfile.TemporaryDirectory() as t:
-            speech_notes(FakeRunner([good, {'note': ''}]), prepared, contexts, t)
+            speech_notes(FakeRunner([good, {'question': '', 'answer': ''}]), prepared, contexts, t)
             again = FakeRunner([])
             got = speech_notes(again, prepared, contexts, t)
         self.assertEqual(again.calls, [])
