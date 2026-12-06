@@ -92,7 +92,7 @@ jobs:
           git init -q "$DEST" && cd "$DEST"
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
           git fetch -q --depth 1 origin test/targeted-notes-results && git checkout -q -b r FETCH_HEAD
-          D="runs/$L/speech-final"; mkdir -p "$D"
+          D="runs/$L/speech-qa"; mkdir -p "$D"
           for f in inputs/prepared.json qwen_selected/targeted/explanations.json qwen_selected/targeted/units.json \
                    qwen_selected/targeted/targeting.json qwen_selected/repaired/explanations.json qwen_selected/speech/speech.json \
                    metrics-targeted/table.md; do
