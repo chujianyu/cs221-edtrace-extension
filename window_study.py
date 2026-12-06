@@ -108,7 +108,7 @@ def label(a):
         return it['id'], None
 
     for m in models:
-        with ThreadPoolExecutor(3) as pool:
+        with ThreadPoolExecutor(4) as pool:
             for gid, out in pool.map(lambda it: one(m, it), items):
                 if out:
                     labels.setdefault(m, {})[gid] = out
