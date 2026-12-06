@@ -138,10 +138,11 @@ def speech_segments(prepared, contexts, window=None):
     segments = []
     for n, a in enumerate(anchors):
         nxt = anchors[n + 1] if n + 1 < len(anchors) else a + SEGMENT_MAX
-        end = max(min(nxt + (SEGMENT_SLACK if window == 'slack' else 0), a + SEGMENT_MAX), a + SEGMENT_MIN)
-        lo, hi = bisect.bisect_left(starts, a - 2), bisect.bisect_left(starts, end)
+        lo, hi = bisect.bisect_left(starts, a - 2), bisect.bisect_left(starts, max(min(nxt, a + SEGMENT_MAX), a + SEGMENT_MIN))
         if sum(len(captions[c]['text'].split()) for c in order[lo:hi]) < 8:
             continue
+        if window == 'slack':
+            hi = bisect.bisect_left(starts, max(min(nxt + SEGMENT_SLACK, a + SEGMENT_MAX), a + SEGMENT_MIN))
         if window == 'pick':
             last = starts[hi - 1] if hi > lo else a
             lo = lo - 1 if lo and starts[lo - 1] >= a - 15 else lo

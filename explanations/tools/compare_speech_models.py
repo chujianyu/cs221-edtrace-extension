@@ -24,12 +24,13 @@ from explanations.targeted_notes import SPEECH_TASK, speech_request, speech_segm
 class Endpoint:
     """Minimal OpenAI-compatible chat runner for checked_completion. Generous max_tokens so reasoning models can think."""
     max_attempts = 3
+    max_tokens = 4000
 
     def __init__(self, model):
         self.model, self.tokens = model, 0
 
     def complete(self, task, payload, limit):
-        body = {'model': self.model, 'temperature': 0.3, 'max_tokens': 4000,
+        body = {'model': self.model, 'temperature': 0.3, 'max_tokens': self.max_tokens,
                 'messages': [{'role': 'user', 'content': task + '\n\nInput:\n' + json.dumps(payload, ensure_ascii=False)}]}
         req = urllib.request.Request(os.environ['LLM_BASE_URL'].rstrip('/') + '/chat/completions', json.dumps(body).encode(),
                                      {'Content-Type': 'application/json', 'Authorization': 'Bearer ' + os.environ['LLM_API_KEY']})
