@@ -233,7 +233,8 @@ class SpeechTests(unittest.TestCase):
                 'need no special handling.', 'sources': ['L:c3']}
         echo = {'label': 'Concept', 'note': 'Handles heterogeneously missing information at training and test time.',
                 'sources': ['L:c2']}
-        runner = FakeRunner([echo, good, {'note': ''}])   # line 10: echo rejected then retried; line 11: empty
+        framed = {'label': 'Mechanism', 'note': 'The lecturer explains that missing values are handled.', 'sources': ['L:c3']}
+        runner = FakeRunner([echo, good, framed, {'note': ''}])   # line 10: echo rejected, retried; line 11: framed, empty
         with tempfile.TemporaryDirectory() as t:
             got = speech_notes(runner, prepared, contexts, t)
         self.assertEqual(got['report'], {'segments': 2, 'notes': 1, 'empty': 1, 'failed': 0, 'skipped_deadline': 0})

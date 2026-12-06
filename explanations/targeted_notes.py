@@ -106,10 +106,13 @@ SPEECH_TASK = (
     'Write one short note for a student reading THIS line of the lecture notes. Use only the supplied speech: it is '
     'what the lecturer said while this line was on screen (automatic captions, so ignore obvious mis-transcriptions '
     'and never quote a misheard word). Say what the lecture adds about this line: the reason, mechanism, example or '
-    'consequence the lecturer gives that the line itself does not state. Do not repeat the line\'s wording, do not '
-    'describe the slide, and add no facts that are not in the speech. At most ' + str(SPEECH_WORDS) + ' words, one or '
-    'two sentences. label is one of Concept, Mechanism, Connection, Contrast, Trade-off, Example. If the lecturer only '
-    'reads the line or talks about something else, return an empty note. '
+    'consequence the lecturer gives that the line itself does not state. Write the content itself as a statement '
+    'about the subject: never "The lecturer explains/notes/says...", and name the thing instead of writing "this" or '
+    '"this capability". Keep the technical terms the lecturer uses for the key idea (the method, operation or '
+    'quantity named in the speech). Do not repeat the line\'s wording, do not describe the slide, and add no facts '
+    'that are not in the speech. At most ' + str(SPEECH_WORDS) + ' words, one or two sentences. label is one of '
+    'Concept, Mechanism, Connection, Contrast, Trade-off, Example. If the lecturer only reads the line, only narrates '
+    'what is on screen, or talks about something else, return an empty note. '
     'Return JSON {"label": "...", "note": "...", "sources": ["L:..."]} citing the speech ids you used.')
 SPEECH_LABELS = {'Concept', 'Mechanism', 'Connection', 'Contrast', 'Trade-off', 'Example'}
 
@@ -186,6 +189,8 @@ def speech_notes(runner, prepared, contexts, out, deadline=None):
                 sources = value.get('sources')
                 if not isinstance(sources, list) or not sources or any(x not in ids for x in sources):
                     raise ValueError('Cite one or more of the supplied speech ids')
+                if re.match(r'(?i)\s*(the )?(lecturer|lecture|professor|instructor|speaker)\b', note):
+                    raise ValueError('State the content directly, without "The lecturer..."')
                 if restates(' '.join(displays), note) >= RESTATES:
                     raise ValueError('The note repeats the line; say what the lecturer adds')
                 return {'label': value['label'], 'text': note, 'sources': list(dict.fromkeys(sources))[:8]}
