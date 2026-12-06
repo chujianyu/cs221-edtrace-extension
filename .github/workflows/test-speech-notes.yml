@@ -6,7 +6,7 @@ on:
   push:
     branches: [test/speech-notes]
 permissions:
-  contents: read
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -83,3 +83,25 @@ jobs:
           for u in units[:12]:
               print("SPEECH NOTE", u["id"], "|", u["label"], "|", u["text"])
           PY
+      - name: Save the notes to test/targeted-notes-results
+        if: always()
+        run: |
+          L=${{ matrix.lecture }}
+          R="$RUNNER_TEMP/run/$L"
+          DEST="$RUNNER_TEMP/results"
+          git init -q "$DEST" && cd "$DEST"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git fetch -q --depth 1 origin test/targeted-notes-results && git checkout -q -b r FETCH_HEAD
+          D="runs/$L/speech-final"; mkdir -p "$D"
+          for f in inputs/prepared.json qwen_selected/targeted/explanations.json qwen_selected/targeted/units.json \
+                   qwen_selected/targeted/targeting.json qwen_selected/repaired/explanations.json qwen_selected/speech/speech.json \
+                   metrics-targeted/table.md; do
+            [ -f "$R/$f" ] && mkdir -p "$D/$(dirname "$f")" && cp "$R/$f" "$D/$f"
+          done
+          git add -f runs
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Speech-note run: $L"
+          for i in 1 2 3 4 5; do
+            git push -q origin HEAD:test/targeted-notes-results && break
+            git fetch -q origin test/targeted-notes-results && git -c user.name=ci -c user.email=ci@users.noreply.github.com rebase -q FETCH_HEAD
+            sleep $((i*5))
+          done
