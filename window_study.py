@@ -85,8 +85,11 @@ Return only JSON: {"labels": {"1": "T", "2": "O", ...}} with one entry per capti
 
 def label(a):
     items = json.load(open(a.out / 'items.json'))
+    if a.candidates:   # selection test: the model sees only the candidate window (1 caption before the line's time .. +30 s)
+        keep = json.load(open(a.candidates))
+        items = [{**it, 'captions': [c for c in it['captions'] if c['id'] in keep[it['id']]]} for it in items]
     models = [m.strip() for m in a.models.split(',')]
-    path = a.out / 'labels.json'
+    path = a.out / a.labels_name
     labels = json.load(open(path)) if path.exists() else {}
     from concurrent.futures import ThreadPoolExecutor
 
@@ -166,6 +169,8 @@ if __name__ == '__main__':
     p.add_argument('--runs', type=Path)
     p.add_argument('--post', type=Path)
     p.add_argument('--repo', default='.')
+    p.add_argument('--candidates', type=Path)
+    p.add_argument('--labels-name', default='labels.json')
     p.add_argument('--per-lecture', type=int, default=14)
     p.add_argument('--models', default='deepseek-ai/DeepSeek-V4-Pro-0813,moonshotai/Kimi-K3.1-Pro')
     a = p.parse_args()
